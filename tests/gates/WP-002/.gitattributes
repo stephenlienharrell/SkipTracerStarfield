@@ -1,0 +1,5 @@
+# Evidence copied from bor and the fixtures that imitate it keep their exact bytes: PowerShell 5.1 writes UTF-16LE
+# with CRLF, and the repo-wide "*.txt text eol=crlf" / "*.md eol=lf" rules would corrupt UTF-16 files
+# (a converted 0x0A byte inside a UTF-16 character) and change the CRLF the gate scripts check.
+evidence/** -text
+fixtures/** -text

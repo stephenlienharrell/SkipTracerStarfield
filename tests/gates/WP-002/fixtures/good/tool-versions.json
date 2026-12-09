@@ -1,0 +1,160 @@
+﻿{
+  "recorded_utc": "2026-12-10T04:30:00Z",
+  "tools": [
+    {
+      "row": "Starfield (dev copy)",
+      "status": "installed",
+      "name": "Starfield",
+      "path": "E:\\SkipTracerDev\\Stock Game\\Starfield.exe",
+      "version": "1.16.244.0"
+    },
+    {
+      "row": "Creation Kit",
+      "status": "installed",
+      "name": "Creation Kit",
+      "path": "E:\\SkipTracerDev\\Stock Game\\CreationKit.exe",
+      "version": "1.16.244.0",
+      "steam_buildid": "21234567"
+    },
+    {
+      "row": "Papyrus compiler, Archive2",
+      "status": "installed",
+      "name": "Papyrus compiler",
+      "path": "E:\\SkipTracerDev\\Stock Game\\Tools\\Papyrus Compiler\\PapyrusCompiler.exe",
+      "version": "1.16.244.0"
+    },
+    {
+      "row": "Papyrus compiler, Archive2",
+      "status": "installed",
+      "name": "Archive2",
+      "path": "E:\\SkipTracerDev\\Stock Game\\Tools\\Archive2\\Archive2.exe",
+      "version": "1.1.0.4"
+    },
+    {
+      "row": "CKPE",
+      "status": "installed",
+      "name": "CKPE",
+      "path": "E:\\SkipTracerDev\\Stock Game\\CreationKitPlatformExtended.dll",
+      "version": "0.6.214",
+      "for_ck": "1.16.244",
+      "release_url": "https://github.com/Perchik71/Creation-Kit-Platform-Extended/releases/tag/0.6.214"
+    },
+    {
+      "row": "SF1Edit",
+      "status": "installed",
+      "name": "SF1Edit",
+      "path": "E:\\SkipTracerDev\\Tools\\SF1Edit\\SF1Edit64.exe",
+      "version": "4.1.5.0",
+      "sha256": "3ba00537124ec016893eab8963133245cf0b8a9ea1dbdc4b83c590136386d645"
+    },
+    {
+      "row": "Spriggit CLI",
+      "status": "installed",
+      "name": "Spriggit CLI",
+      "path": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe",
+      "version": "0.41.2"
+    },
+    {
+      "row": "MO2",
+      "status": "installed",
+      "name": "MO2",
+      "path": "E:\\SkipTracerDev\\MO2\\ModOrganizer.exe",
+      "version": "2.5.2.0"
+    },
+    {
+      "row": "MO2",
+      "status": "installed",
+      "name": "MO2 Starfield plugin fix (drvictorvs)",
+      "path": "E:\\SkipTracerDev\\MO2\\plugins\\game_starfield.dll",
+      "version": "1.2.0"
+    },
+    {
+      "row": "Node.js",
+      "status": "installed",
+      "name": "Node.js",
+      "path": "C:\\Users\\bor\\AppData\\Local\\Programs\\node\\node.exe",
+      "version": "v22.12.0"
+    },
+    {
+      "row": "Python",
+      "status": "installed",
+      "name": "Python",
+      "path": "C:\\Users\\bor\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "version": "3.12.8",
+      "launcher": "py -3",
+      "venv": "E:\\SkipTracerDev\\repo\\.venv\\"
+    },
+    {
+      "row": "git (no git-lfs, §1.2 O3)",
+      "status": "installed",
+      "name": "git",
+      "path": "E:\\SkipTracerDev\\Tools\\PortableGit\\cmd\\git.exe",
+      "version": "2.47.1.windows.1",
+      "lfs": "absent"
+    },
+    {
+      "row": "OBS portable",
+      "status": "installed",
+      "name": "OBS portable",
+      "path": "E:\\SkipTracerDev\\Tools\\OBS\\bin\\64bit\\obs64.exe",
+      "version": "31.0.2"
+    },
+    {
+      "row": "PresentMon CLI",
+      "status": "installed",
+      "name": "PresentMon CLI",
+      "path": "E:\\SkipTracerDev\\Tools\\PresentMon\\PresentMon.exe",
+      "version": "2.3.0"
+    },
+    {
+      "row": "unlazy",
+      "name": "unlazy",
+      "status": "installed",
+      "commit": "16671491f6679ad9378f52604d3bc2415b4120c7",
+      "version": "16671491f6679ad9378f52604d3bc2415b4120c7",
+      "path": "E:\\SkipTracerDev\\repo\\tools\\unlazy"
+    },
+    {
+      "row": "Wwise (added by the final audit, P-47, VO-10)",
+      "status": "installed",
+      "name": "Wwise",
+      "path": "C:\\Audiokinetic\\Wwise2021.1.14.8108\\Authoring\\x64\\Release\\bin\\Wwise.exe",
+      "version": "2021.1.14.8108"
+    },
+    {
+      "row": "FaceFX compiler (P-47)",
+      "name": "FaceFX compiler",
+      "status": "with-ck",
+      "version": "1.16.244.0",
+      "path": "E:\\SkipTracerDev\\Stock Game\\CreationKit.exe"
+    },
+    {
+      "row": "`.wem` decoder, Starfield Voice Tool (P-47, TP-10)",
+      "status": "installed",
+      "name": "vgmstream",
+      "path": "E:\\SFVoiceWork\\tools\\vgmstream\\vgmstream-cli.exe",
+      "version": "r2168"
+    },
+    {
+      "row": "`.wem` decoder, Starfield Voice Tool (P-47, TP-10)",
+      "status": "installed",
+      "name": "Starfield Voice Tool",
+      "path": "E:\\SFVoiceWork\\tools\\svt\\StarfieldVoiceTool.exe",
+      "version": "0.10.1"
+    },
+    {
+      "row": "Audio packages for the splice builder (P-45)",
+      "name": "Audio packages",
+      "status": "deferred",
+      "owner": "WP-114",
+      "note": "tools/voice/requirements.txt does not exist yet"
+    },
+    {
+      "row": "Archive2 options (TP-10, P-09)",
+      "name": "Archive2 options",
+      "status": "deferred",
+      "owner": "WP-007",
+      "note": "set by WP-007"
+    }
+  ]
+}

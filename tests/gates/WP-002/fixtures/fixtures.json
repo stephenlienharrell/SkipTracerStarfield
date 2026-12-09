@@ -1,0 +1,346 @@
+{
+  "bad-shell-late": {
+    "script": "tools/gates/wp-002/check-shell.mjs",
+    "code": "E_ORDER",
+    "changes": [
+      "shell.txt"
+    ]
+  },
+  "bad-shell-python3": {
+    "script": "tools/gates/wp-002/check-shell.mjs",
+    "code": "E_PYTHON",
+    "changes": [
+      "shell.txt"
+    ]
+  },
+  "bad-node-old": {
+    "script": "tools/gates/wp-002/check-node.mjs",
+    "code": "E_VERSION",
+    "changes": [
+      "node-version.txt"
+    ]
+  },
+  "bad-tool-below-target": {
+    "script": "tools/gates/wp-002/check-tool-versions.mjs",
+    "code": "E_TARGET",
+    "changes": [
+      "tool-versions.json"
+    ]
+  },
+  "bad-tool-missing": {
+    "script": "tools/gates/wp-002/check-tool-versions.mjs",
+    "code": "E_MISSING_TOOL",
+    "changes": [
+      "tool-versions.json"
+    ]
+  },
+  "bad-tool-pip-missing": {
+    "script": "tools/gates/wp-002/check-tool-versions.mjs",
+    "code": "E_TARGET",
+    "changes": [
+      "pip-freeze.txt"
+    ]
+  },
+  "bad-freespace-after-copy": {
+    "script": "tools/gates/wp-002/check-freespace.mjs",
+    "code": "E_ORDER",
+    "changes": [
+      "freespace-before.txt"
+    ]
+  },
+  "bad-freespace-not-enough": {
+    "script": "tools/gates/wp-002/check-freespace.mjs",
+    "code": "E_NOT_ENOUGH",
+    "changes": [
+      "freespace-before.txt"
+    ]
+  },
+  "bad-n10-low": {
+    "script": "tools/gates/wp-002/check-freespace-n10.mjs",
+    "code": "E_N10",
+    "changes": [
+      "freespace-before.txt"
+    ]
+  },
+  "bad-ck-not-mo2": {
+    "script": "tools/gates/wp-002/check-ck-launch.mjs",
+    "code": "E_NOT_MO2",
+    "changes": [
+      "ck-process.txt"
+    ]
+  },
+  "bad-ck-no-sfbgs003": {
+    "script": "tools/gates/wp-002/check-ck-launch.mjs",
+    "code": "E_MASTERS",
+    "changes": [
+      "ck-load.log"
+    ]
+  },
+  "bad-sf1edit-overwrite": {
+    "script": "tools/gates/wp-002/check-sf1edit-readonly.mjs",
+    "code": "E_OVERWRITE",
+    "changes": [
+      "overwrite-after-sf1edit.txt"
+    ]
+  },
+  "bad-sf1edit-saved": {
+    "script": "tools/gates/wp-002/check-sf1edit-readonly.mjs",
+    "code": "E_SAVED",
+    "changes": [
+      "sf1edit-session.log"
+    ]
+  },
+  "bad-spriggit-mismatch": {
+    "script": "tools/gates/wp-002/check-spriggit.mjs",
+    "code": "E_MISMATCH",
+    "changes": [
+      "spriggit-version.txt"
+    ]
+  },
+  "bad-owned-missing-sfta": {
+    "script": "tools/gates/wp-002/check-owned-snapshot.mjs",
+    "code": "E_REQUIRED",
+    "changes": [
+      "owned-creations-hashes.csv"
+    ]
+  },
+  "bad-owned-unlisted-file": {
+    "script": "tools/gates/wp-002/check-owned-snapshot.mjs",
+    "code": "E_HASH_LIST",
+    "changes": [
+      "dev-listing.txt"
+    ]
+  },
+  "bad-rc-idle-short": {
+    "script": "tools/gates/wp-002/check-rc-idle.mjs",
+    "code": "E_TOO_SHORT",
+    "changes": [
+      "rc-idle.md"
+    ]
+  },
+  "bad-ack-present": {
+    "script": "tools/gates/wp-002/check-no-ack.mjs",
+    "code": "E_ACK_PRESENT",
+    "changes": [
+      "dev-listing.txt"
+    ]
+  },
+  "bad-install-store-python": {
+    "script": "tools/gates/wp-002/check-install-paths.mjs",
+    "code": "E_PYTHON",
+    "changes": [
+      "py-launcher.txt",
+      "tool-versions.json"
+    ]
+  },
+  "bad-install-lfs-present": {
+    "script": "tools/gates/wp-002/check-install-paths.mjs",
+    "code": "E_GIT_LFS",
+    "changes": [
+      "git-lfs.txt"
+    ]
+  },
+  "bad-ck-updated-after-copy": {
+    "script": "tools/gates/wp-002/check-ck-before-copy.mjs",
+    "code": "E_ORDER",
+    "changes": [
+      "appmanifest_2722710.acf"
+    ]
+  },
+  "bad-mo2-not-fresh": {
+    "script": "tools/gates/wp-002/check-mo2-fresh.mjs",
+    "code": "E_NOT_FRESH",
+    "changes": [
+      "mo2-download.md"
+    ]
+  },
+  "bad-mo2-wrong-source": {
+    "script": "tools/gates/wp-002/check-mo2-fresh.mjs",
+    "code": "E_URL",
+    "changes": [
+      "mo2-download.md"
+    ]
+  },
+  "bad-steam-wrong-library": {
+    "script": "tools/gates/wp-002/check-steam-path.mjs",
+    "code": "E_LIBRARY",
+    "changes": [
+      "steam-path.txt"
+    ]
+  },
+  "bad-game-build-mismatch": {
+    "script": "tools/gates/wp-002/check-game-build.mjs",
+    "code": "E_MISMATCH",
+    "changes": [
+      "game-build.txt"
+    ]
+  },
+  "bad-dev-no-lockedorder": {
+    "script": "tools/gates/wp-002/check-dev-setup.mjs",
+    "code": "E_PROFILE",
+    "changes": [
+      "dev-config/profiles/SkTr-dev/lockedorder.txt"
+    ]
+  },
+  "bad-dev-local-saves-off": {
+    "script": "tools/gates/wp-002/check-dev-setup.mjs",
+    "code": "E_LOCAL",
+    "changes": [
+      "dev-config/profiles/SkTr-vanilla/settings.ini"
+    ]
+  },
+  "bad-dev-exe-sfse": {
+    "script": "tools/gates/wp-002/check-dev-setup.mjs",
+    "code": "E_EXE",
+    "changes": [
+      "dev-config/ModOrganizer.ini"
+    ]
+  },
+  "bad-dev-fresh-extra-ini": {
+    "script": "tools/gates/wp-002/check-dev-setup.mjs",
+    "code": "E_INI",
+    "changes": [
+      "dev-config/profiles/SkTr-fresh/StarfieldCustom.ini"
+    ]
+  },
+  "bad-sfse-loader": {
+    "script": "tools/gates/wp-002/check-no-sfse.mjs",
+    "code": "E_SFSE_LOADER",
+    "changes": [
+      "dev-listing.txt"
+    ]
+  },
+  "bad-sfse-dll-in-mod": {
+    "script": "tools/gates/wp-002/check-no-sfse.mjs",
+    "code": "E_DLL_PLUGIN",
+    "changes": [
+      "dev-listing.txt"
+    ]
+  },
+  "bad-wabbajack-changed": {
+    "script": "tools/gates/wp-002/check-wabbajack-unchanged.mjs",
+    "code": "E_CHANGED",
+    "changes": [
+      "wabbajack-listing-after.txt"
+    ]
+  },
+  "bad-ck-paths-not-landed": {
+    "script": "tools/gates/wp-002/check-ck-paths.mjs",
+    "code": "E_NOT_LANDED",
+    "changes": [
+      "overwrite-after-ck.txt"
+    ]
+  },
+  "bad-ck-profile-extra-plugin": {
+    "script": "tools/gates/wp-002/check-ck-paths.mjs",
+    "code": "E_CK_PLUGINS",
+    "changes": [
+      "dev-config/profiles/SkTr-ck/plugins.txt"
+    ]
+  },
+  "bad-ck-ini-no-multimaster": {
+    "script": "tools/gates/wp-002/check-ck-ini-ckpe.mjs",
+    "code": "E_INI",
+    "changes": [
+      "creationkitcustom-ini.txt"
+    ]
+  },
+  "bad-ck-ini-not-in-toolchain": {
+    "script": "tools/gates/wp-002/check-ck-ini-ckpe.mjs",
+    "code": "E_TOOLCHAIN",
+    "changes": [
+      "toolchain.md"
+    ]
+  },
+  "bad-ckpe-in-game": {
+    "script": "tools/gates/wp-002/check-ckpe-not-in-game.mjs",
+    "code": "E_CKPE_LOADED",
+    "changes": [
+      "starfield-modules.txt"
+    ]
+  },
+  "bad-real-ini-changed": {
+    "script": "tools/gates/wp-002/check-real-saves.mjs",
+    "code": "E_CHANGED",
+    "changes": [
+      "real-saves-ini-hashes-after.txt"
+    ]
+  },
+  "bad-real-saves-not-local": {
+    "script": "tools/gates/wp-002/check-real-saves.mjs",
+    "code": "E_LOCAL",
+    "changes": [
+      "profile-saves-after.txt"
+    ]
+  },
+  "bad-sf1edit-other-source": {
+    "script": "tools/gates/wp-002/check-sf1edit-source.mjs",
+    "code": "E_SOURCE",
+    "changes": [
+      "sf1edit-source.md"
+    ]
+  },
+  "bad-sf1edit-extra-dll": {
+    "script": "tools/gates/wp-002/check-sf1edit-source.mjs",
+    "code": "E_EXTRA",
+    "changes": [
+      "dev-listing.txt"
+    ]
+  },
+  "bad-ta-missing": {
+    "script": "tools/gates/wp-002/check-terran-armada.mjs",
+    "code": "E_NOT_IN_SNAPSHOT",
+    "changes": [
+      "owned-creations-hashes.csv"
+    ]
+  },
+  "bad-night-sleep-on": {
+    "script": "tools/gates/wp-002/check-night-settings.mjs",
+    "code": "E_SLEEP",
+    "changes": [
+      "powercfg-sleep.txt"
+    ]
+  },
+  "bad-night-no-ck-dumps": {
+    "script": "tools/gates/wp-002/check-night-settings.mjs",
+    "code": "E_DUMPS",
+    "changes": [
+      "localdumps-reg.txt"
+    ]
+  },
+  "bad-admin-not-done": {
+    "script": "tools/gates/wp-002/check-admin-installs.mjs",
+    "code": "E_NOT_DONE",
+    "changes": [
+      "admin-installs.md"
+    ]
+  },
+  "bad-first-hour-no-evidence": {
+    "script": "tools/gates/wp-002/check-first-hour.mjs",
+    "code": "E_EVIDENCE_MISSING",
+    "changes": [
+      "fh/FH-05.md"
+    ]
+  },
+  "bad-first-hour-plan03-order": {
+    "script": "tools/gates/wp-002/check-first-hour.mjs",
+    "code": "E_WRONG_TEST",
+    "changes": [
+      "first-hour.md"
+    ]
+  },
+  "bad-first-hour-pending": {
+    "script": "tools/gates/wp-002/check-first-hour.mjs",
+    "code": "E_NO_RESULT",
+    "changes": [
+      "first-hour.md"
+    ]
+  },
+  "bad-toolchain-empty-pin": {
+    "script": "tools/gates/wp-002/check-toolchain-part.mjs",
+    "code": "E_EMPTY",
+    "changes": [
+      "toolchain.md"
+    ]
+  }
+}

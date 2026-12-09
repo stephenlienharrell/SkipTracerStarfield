@@ -1,0 +1,4 @@
+recorded_utc: 2026-12-10T01:22:00Z
+steam_ck_path: D:\SteamLibrary\steamapps\common\Starfield\CreationKit.exe
+steam_ck_sha256: 8b490cb566e4c2e1850f420d1a7f25a0076dab558a66a887564e40709efd5b01
+dev_ck_sha256: 8b490cb566e4c2e1850f420d1a7f25a0076dab558a66a887564e40709efd5b01

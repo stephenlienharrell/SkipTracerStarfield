@@ -1,0 +1,21 @@
+# Claims snapshot for WP-028, written by tools/gates/wp-028/extract-claims.mjs from the claims guide [S1].
+CLAIM|US10926179-1|A,B,C,D,E,F
+CLAIM|US10926179-19|A,B,C,D,E,F
+CLAIM|US10926179-36|A,B,C,D,E,F
+CLAIM|US11660540-1|A,B,C′,D,E,F′
+CLAIM|US11660540-14|A,B,C′,D,E,F′
+CLAIM|US12201908-1|A,G,H,I,J,K
+CLAIM|US12201908-13|A,G,H,I,J,K
+CLAIM|US12201908-20|A,G,H,I,J,K
+CLAIM|US20250108303-37|A′,L,H,M,J′,K
+CLAIM|US20250108303-44|A′,L,H,M,J′,K
+CLAIM|US20250108303-51|A′,L,H,M,J′,K
+GROUP|Trigger is avatar death or avatar entering a new zone
+GROUP|Change is a status change in an NPC faction
+GROUP|Ranked hierarchy, rank tied to power; promote, demote, add or remove
+GROUP|Third NPC's status changes too
+GROUP|Change is to appearance, personality trait, ability, "player interaction score" (chance to beat the player), or power center (fort)
+GROUP|Dialog selected from the event
+GROUP|First NPC's own parameters change too
+GROUP|Online: send faction data to a server or another player's game, track defeat of their top member, give rewards, send notices
+GROUP|Detecting a predefined game event involving NPC #1

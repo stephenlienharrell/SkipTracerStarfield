@@ -3,3 +3,5 @@
 tools/gates/wp-003/check-ignore.mjs | WP-003's .gitignore gate lists SkipTracer.esp and .esl as sample binaries that must be ignored; not a plugin name we use
 tests/gates/WP-039/fixtures/ | positive-control fixtures of leaf-wp-039.1:G2, G5, G6 and G8; tree-bad names wrong plugin and archive files on purpose
 tests/gates/WP-039/leaf-wp-039.1.md | the committed ledger copy quotes the planted fixture defects (SkipTracer.esp, a wrong archive) in its G5 control line
+tools/gates/wp-007/check-package-lint.mjs | positive-control fixture of the WP-007 package lint renames the Main archive to a wrong name on purpose
+tools/lint/console-safe-rules.json | the voice-folder rule is a lowercased regex of Sound\Voice\SkipTracer.esm, not a different folder

@@ -1,0 +1,24 @@
+{
+  "comment": "Example config for tools/build.ps1 (WP-007). Copy to E:\\SkipTracerDev\\build.config.json on bor (the default -Config path, outside the repo so it is never committed) and fill every path from docs/toolchain.md (WP-002 records where the pinned CK put PapyrusCompiler.exe, its flags file, Archive2.exe and the vanilla script sources). Paths below are the expected layout of plan/03 section 3.1 [Unverified until WP-002]. compilerExtraArgs may never hold -release or -final (build.ps1 refuses). voiceArchive is Main or Voices_en, as WP-023 decides; the Voices_en archive then gets compression None if WP-023 says so.",
+  "plugin": "SkipTracer.esm",
+  "node": "node",
+  "esmSource": "E:\\SkipTracerDev\\MO2\\mods\\SkipTracer-work",
+  "assetRoot": "E:\\SkipTracerDev\\assets",
+  "papyrusCompiler": "E:\\SkipTracerDev\\Stock Game\\Tools\\Papyrus Compiler\\PapyrusCompiler.exe",
+  "papyrusFlags": "E:\\SkipTracerDev\\Stock Game\\Data\\Scripts\\Source\\Starfield_Papyrus_Flags.flg",
+  "vanillaSourceDirs": ["E:\\SkipTracerDev\\Stock Game\\Data\\Scripts\\Source\\Base"],
+  "compilerExtraArgs": [],
+  "archive2": "E:\\SkipTracerDev\\Stock Game\\Tools\\Archive2\\Archive2.exe",
+  "archive2ExtraArgs": [],
+  "archives": {
+    "Main": { "format": "General", "compression": "Default", "folders": ["Scripts", "Meshes", "Geometries", "Materials", "Sound", "Interface"] },
+    "Textures": { "format": "DDS", "compression": "Default", "folders": ["Textures"] },
+    "Voices_en": { "format": "General", "compression": "None", "folders": [] }
+  },
+  "voiceArchive": "Main",
+  "sf1editCheck": true,
+  "xeditProfile": "SkTr-ck",
+  "referenceMediumMaster": "E:\\SkipTracerDev\\Stock Game\\Data\\SFBGS003.esm",
+  "workDir": "E:\\SkipTracerDev\\build",
+  "distDir": "E:\\SkipTracerDev\\dist"
+}

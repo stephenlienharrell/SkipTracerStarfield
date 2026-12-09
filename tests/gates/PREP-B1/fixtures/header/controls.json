@@ -1,0 +1,39 @@
+{
+  "comment": "Positive controls for tools/gates/wp-004/check-header.mjs (leaf-prep-b1-tooling:G6): each report must fail for the reason given; good.txt must pass against previous.txt. Synthetic SKTR_HEADERGATE v1 reports written from the format in tools/xedit/SkTr_HeaderGate.pas; bor replaces nothing here, it runs the same check on real reports.",
+  "cases": {
+    "bad-localized.txt": {
+      "reason": "LOCALIZED=1"
+    },
+    "bad-localized-bits.txt": {
+      "reason": "LOCALIZED=1"
+    },
+    "bad-third-master.txt": {
+      "reason": "want exactly Starfield.esm,SFBGS003.esm"
+    },
+    "bad-missing-master.txt": {
+      "reason": "want exactly Starfield.esm,SFBGS003.esm"
+    },
+    "bad-not-medium.txt": {
+      "reason": "medium flag not set"
+    },
+    "bad-not-medium-bits.txt": {
+      "reason": "medium flag not set"
+    },
+    "bad-ref-bit.txt": {
+      "reason": "assumed medium bit is wrong"
+    },
+    "bad-outofrange.txt": {
+      "reason": "own IDs must be 4 hex digits"
+    },
+    "bad-override.txt": {
+      "reason": "OVERRIDES=1"
+    },
+    "bad-countdrop.txt": {
+      "reason": "record count REFR fell 1 -> 0",
+      "previous": "previous.txt"
+    }
+  },
+  "passes": [
+    "good-bits.txt"
+  ]
+}

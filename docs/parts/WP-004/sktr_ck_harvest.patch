@@ -1,0 +1,62 @@
+--- a/tools/pc/sktr_ck_harvest.py	2026-12-09 17:54:28.062119129 +0000
++++ b/tools/pc/sktr_ck_harvest.py	2026-12-09 17:54:28.083118626 +0000
+@@ -19,9 +19,11 @@
+  4. Header gate on the saved plugin (sktr_xedit.py run SkTr_Report.pas on SkTr-ck, or --header-report):
+     masters exactly Starfield.esm and SFBGS003.esm, medium flag, LOCALIZED=0, own IDs in the medium range,
+     record count per signature against the last harvest (a drop needs --allow-decrease) (exit 8).
+- 5. Exports text: the SF1Edit dump (tools/pc/xedit/SkTr_DumpPlugin.pas, written by WP-004) into
+-    plugin/dump/, and Spriggit one-way into plugin/SkipTracer/ when --spriggit is given (exit 7 on failure;
+-    --skip-dump only while WP-004 has not written the dump script, and it is printed).
++ 5. Exports text: the SF1Edit dump (tools/xedit/SkTr_DumpPlugin.pas, the alias of SkTr_DumpRecords.pas, WP-004)
++    as one stream into the evidence folder, split by tools/xedit/split-dump.mjs into one file per record under
++    plugin/dump/SkipTracer.esm/; the SkTr_HeaderGate.pas report is checked by tools/gates/wp-004/check-header.mjs
++    against the last committed plugin/header/SkTr_HeaderGate.txt and then replaces it; Spriggit one-way into
++    plugin/SkipTracer/ when --spriggit is given (exit 7 on failure; exit 8 when the header gate fails).
+  6. Records the SHA-256 of every harvested file in the manifest, commits the repo text files with
+     --commit (binaries stay on bor), and checks that overwrite is empty (exit 3 if not).
+ Exit codes: 0 ok, 2 usage, 3 overwrite not empty at the end, 5 unknown path (nothing moved), 6 MO2 or the
+@@ -127,7 +129,8 @@
+     ap.add_argument("--allow-decrease", action="store_true")
+     ap.add_argument("--skip-dump", action="store_true", help="no SF1Edit text dump (only until WP-004 writes SkTr_DumpPlugin.pas)")
+     ap.add_argument("--spriggit", help="Spriggit CLI exe: also export plugin/SkipTracer/ one way")
+-    ap.add_argument("--xedit-dir", default=str(HERE / "xedit"), help="where SkTr_DumpPlugin.pas is looked for")
++    ap.add_argument("--xedit-dir", default=str(REPO_ROOT / "tools" / "xedit"), help="where SkTr_DumpPlugin.pas and SkTr_HeaderGate.pas are looked for")
++    ap.add_argument("--node", default="node", help="Node.js for the WP-004 splitter and header check")
+     ap.add_argument("--commit", action="store_true")
+     ap.add_argument("--dry-run", action="store_true", help="classify only")
+     args = ap.parse_args(argv)
+@@ -231,11 +234,31 @@
+             print("STOP: no %s yet (WP-004); rerun with --skip-dump to harvest without the text export" % dump_script.name, file=sys.stderr)
+             return 7
+         else:
+-            out = repo / "plugin" / "dump" / "SkipTracer.dump.txt"
+-            guard_write(out)
++            gate_script = Path(args.xedit_dir) / "SkTr_HeaderGate.pas"
++            gate_out = dev_path("evidence", "harvest", "SkTr_HeaderGate-%s.txt" % timestamp())
++            committed = repo / "plugin" / "header" / "SkTr_HeaderGate.txt"
++            guard_write(committed)
++            if run_xedit(args, str(gate_script), gate_out, gate=False) != 0:
++                return 8
++            check = [args.node, str(repo / "tools" / "gates" / "wp-004" / "check-header.mjs"), str(gate_out)]
++            if committed.is_file():
++                check += ["--previous", str(committed)]
++            if args.allow_decrease:
++                check.append("--allow-decrease")
++            if subprocess.run(check).returncode != 0:
++                print("STOP: header gate (SkTr_HeaderGate) failed; nothing is committed (file S1)", file=sys.stderr)
++                return 8
++            committed.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copy2(gate_out, committed)
++            repo_written.append("plugin/header/SkTr_HeaderGate.txt")
++            out = dev_path("evidence", "harvest", "SkTr_DumpPlugin-%s.txt" % timestamp())
+             if run_xedit(args, str(dump_script), out, gate=False) != 0:
+                 return 7
+-            repo_written.append("plugin/dump/SkipTracer.dump.txt")
++            dump_root = repo / "plugin" / "dump"
++            guard_write(dump_root)
++            if subprocess.run([args.node, str(repo / "tools" / "xedit" / "split-dump.mjs"), str(out), str(dump_root)]).returncode != 0:
++                return 7
++            repo_written.append("plugin/dump/SkipTracer.esm")
+         if args.spriggit:
+             exe = guard_exec(args.spriggit)
+             target = repo / "plugin" / "SkipTracer"

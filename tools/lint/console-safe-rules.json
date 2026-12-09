@@ -1,0 +1,115 @@
+{
+  "comment": "Rules data for tools/lint/console-safe.mjs (WP-007 draft, leaf-prep-b1-tooling). MASTER-PLAN s.2.4 (LockGuard rules a-d, fragments hold one call, no stray references), s.2.5 step 4b (console-safety lint, D85, D88, D205), s.2.6 (no Debug call other than Trace; trace text only inside the log-level check, P-01). Entries marked [Unverified] are confirmed on bor by WP-007's PC leaf; logGuardPattern is a placeholder until WP-005 names the SkTr:Log level check.",
+  "refTypes": [
+    "Actor",
+    "ObjectReference",
+    "SpaceshipReference"
+  ],
+  "aliasBaseTypes": [
+    "ReferenceAlias",
+    "RefCollectionAlias",
+    "LocationAlias",
+    "Alias"
+  ],
+  "aliasScriptNamePattern": "Alias_",
+  "encounterScriptPattern": "^SkTr:(Encounters?:|Enc)",
+  "encounterPathPattern": "/SkTr/Encounters/",
+  "latentInGuard": [
+    "Wait",
+    "WaitMenuMode",
+    "WaitGameTime",
+    "MoveTo",
+    "MoveToNode",
+    "Enable",
+    "Disable",
+    "Start",
+    "Stop",
+    "Reset",
+    "Show",
+    "ShowAsHelpMessage",
+    "SetStage",
+    "PlaceAtMe",
+    "PlaceActorAtMe",
+    "PlaceShipAtMe",
+    "Delete",
+    "Kill",
+    "Activate",
+    "AddItem",
+    "RemoveItem",
+    "SendStoryEvent",
+    "SendStoryEventAndWait",
+    "Say",
+    "EvaluatePackage",
+    "StartCombat",
+    "StopCombat"
+  ],
+  "arrayMethods": [
+    "Find",
+    "FindStruct",
+    "RFind",
+    "RFindStruct",
+    "Add",
+    "Insert",
+    "Remove",
+    "RemoveLast",
+    "Clear"
+  ],
+  "pureReceivers": [
+    "Math"
+  ],
+  "lockOrder": [
+    "Ledger",
+    "Memory",
+    "Roster",
+    "Director"
+  ],
+  "menuFunctionPattern": "^(On)?Menu",
+  "sfsePattern": "\\bSFSE\\b|\\bF4SE\\b",
+  "logCallPattern": "^(SkTr:Log\\.\\w+|Debug\\.Trace)$",
+  "logScriptName": "SkTr:Log",
+  "logGuardPattern": "SkTr:Log\\.(IsOn|Enabled|ShouldLog|LevelOn)\\b|\\bLogLevel\\b|\\bLogOn\\b",
+  "package": {
+    "plugins": {
+      "SkipTracer.esm": [
+        "Starfield.esm",
+        "SFBGS003.esm"
+      ]
+    },
+    "archiveSuffixes": {
+      "Main": "GNRL"
+    },
+    "optionalArchiveSuffixes": {
+      "Textures": "DX10",
+      "Voices_en": "GNRL"
+    },
+    "allowedRootFiles": [
+      "^readme[^/]*\\.(txt|md)$",
+      "^changelog[^/]*\\.(txt|md)$"
+    ],
+    "bannedAnywhere": [
+      "\\.dll$",
+      "\\.asi$",
+      "\\.exe$",
+      "\\.ini$",
+      "(^|/)sfse(_[^/]*)?(/|$)",
+      "(^|/)sfse_loader[^/]*$",
+      "\\.esp$",
+      "\\.esl$"
+    ],
+    "bannedInArchive": [
+      "\\.wav$",
+      "\\.animset$",
+      "\\.log$",
+      "\\.png$",
+      "\\.tga$",
+      "\\.bmp$",
+      "\\.jpe?g$",
+      "\\.psd$",
+      "\\.ini$",
+      "\\.dll$",
+      "\\.es[mpl]$"
+    ],
+    "voiceFolderPattern": "^sound/voice/skiptracer\\.esm/",
+    "lipExtension": ".ffxanim"
+  }
+}

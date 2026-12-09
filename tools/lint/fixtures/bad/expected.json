@@ -1,0 +1,58 @@
+{
+  "comment": "Positive controls for tools/lint/console-safe.mjs (leaf-prep-b1-tooling:G14): each file must be flagged with exactly these rule ids (as a set).",
+  "files": {
+    "SkTr/BadDebug.psc": [
+      "debug-notification",
+      "debug-messagebox",
+      "debug-other"
+    ],
+    "SkTr/BadImport.psc": [
+      "import-debug",
+      "debug-notification"
+    ],
+    "SkTr/BadGuardLatent.psc": [
+      "guard-latent"
+    ],
+    "SkTr/BadGuardCall.psc": [
+      "guard-call"
+    ],
+    "SkTr/BadGuardOrder.psc": [
+      "guard-order"
+    ],
+    "SkTr/BadGuardMenu.psc": [
+      "guard-menu"
+    ],
+    "SkTr/BadGuardShow.psc": [
+      "guard-latent",
+      "guard-menu"
+    ],
+    "SkTr/BadRefArray.psc": [
+      "ref-array",
+      "ref-struct-member"
+    ],
+    "SkTr/Encounters/BadEncounter.psc": [
+      "encounter-ref"
+    ],
+    "SkTr/BadLinkedRef.psc": [
+      "setlinkedref-promote"
+    ],
+    "SkTr/BadSfse.psc": [
+      "sfse-call",
+      "native-decl"
+    ],
+    "SkTr/BadLog.psc": [
+      "log-string"
+    ],
+    "Fragments/Quests/QF_SkTr_Logic_02000900.psc": [
+      "fragment-calls",
+      "fragment-logic"
+    ],
+    "Fragments/Quests/QF_SkTr_Two_02000901.psc": [
+      "fragment-calls"
+    ],
+    "Fragments/Scenes/SF_SkTr_Self_02000902.psc": [
+      "fragment-calls",
+      "fragment-logic"
+    ]
+  }
+}

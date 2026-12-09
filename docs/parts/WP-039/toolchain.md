@@ -1,0 +1,10 @@
+# WP-039 part for docs/toolchain.md: plugin filename freeze
+
+Merge note for the orchestrator: add the section below to `docs/toolchain.md` after "## Game-update freeze policy (from §2.11)", heading included. The WP-039 filename gate (`tools/gates/wp-039/check-filename.mjs`) checks `docs/toolchain.md` as soon as it carries this heading.
+
+## Plugin filename freeze (WP-039)
+
+- The plugin file is **`SkipTracer.esm`** (D131). It is **frozen from WP-039 on** (frozen 2026-12-09, pending Stephen's OK recorded in `docs/title-check.md`; MASTER-PLAN §2.3, final audit P-05). Series-level: never a chapter subtitle, never `.esp` or `.esl`, no other spelling or casing.
+- Keyed on it, extension included, so they never change: the voice folder `Sound\Voice\SkipTracer.esm\<voice type>\`, the lip files in that folder, the FaceGen paths (the FaceGen folders named `SkipTracer.esm` under `Meshes\` and `Textures\`, as `tools/pc/sktr_ck_harvest.py` classifies them; WP-046 records the exact folders on its first export), and the archive names `SkipTracer - Main.ba2` and `SkipTracer - Textures.ba2` (plus any voice archive WP-023 adds, also `SkipTracer - <part>.ba2`).
+- Every tool takes the name from this freeze: `tools/build.ps1` (WP-007) names `SkipTracer.esm` and builds the archive names from `SkipTracer`; `tools/pc/` already does. The gate `node tools/gates/wp-039/check-filename.mjs --project-files <project files>` fails the build review if any repo file, MASTER-PLAN §2.3, this section or `tools/build.ps1` names another plugin file. Until WP-007 adds `tools/build.ps1` the gate reports that file as absent (partial). A file that must name a wrong plugin or archive on purpose (a negative fixture, a recorded search query) either carries the marker `filename-check: allow` with a reason on that line or is listed with a reason in `tests/gates/WP-039/filename-allow.txt`.
+- **A later rename is a decision change** for Stephen, with its own gate: re-export FaceGen for every NPC, re-path every voice and lip file, rename the archives, and run the full E8 regression.

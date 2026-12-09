@@ -5,3 +5,5 @@ tests/gates/WP-039/fixtures/ | positive-control fixtures of leaf-wp-039.1:G2, G5
 tests/gates/WP-039/leaf-wp-039.1.md | the committed ledger copy quotes the planted fixture defects (SkipTracer.esp, a wrong archive) in its G5 control line
 tools/gates/wp-007/check-package-lint.mjs | positive-control fixture of the WP-007 package lint renames the Main archive to a wrong name on purpose
 tools/lint/console-safe-rules.json | the voice-folder rule is a lowercased regex of Sound\Voice\SkipTracer.esm, not a different folder
+docs/parts/WP-007/build-notes.md | names a possible voice archive "SkipTracer - Voices_en.ba2" as an unverified option for WP-023 to settle; the part name rule is re-checked when WP-007 writes build.ps1 for real
+tools/gates/wp-004/roundtrip.mjs | a case-insensitive comparison literal for SkipTracer.esm, not another plugin name

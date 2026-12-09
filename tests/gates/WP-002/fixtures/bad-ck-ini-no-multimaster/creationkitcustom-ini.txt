@@ -1,0 +1,10 @@
+[General]
+bAllowMultipleEditors=1
+
+[Papyrus]
+sScriptSourceFolder=.\Data\Scripts\Source
+sScriptCompiledFolder=.\Data\Scripts\
+sAdditionalImports=$(source)
+
+[CreationKit_FaceGen]
+bExportFaceGenOnSave=1

@@ -1,0 +1,155 @@
+{
+  "generator": "tools/dialogue/build-index.mjs",
+  "note": "Inputs are project files (story/ and research/), read only. --check fails when any hash or output differs.",
+  "inputs": [
+    {
+      "path": "story/dialogue/juno-sayle.md",
+      "sha256": "409ae1e8d8ade25fa4e07ee93c735e0eca3fc9375fbcd39000da5e4f669392f9"
+    },
+    {
+      "path": "story/dialogue/patience-varrick.md",
+      "sha256": "c063f9b08d5938d4301f26930eb02a03e195dd0ba389e7a7a5611dd502aefa39"
+    },
+    {
+      "path": "story/dialogue/tally-brask.md",
+      "sha256": "e64ac680e66812d3753903532a6c57210a534a02406714ed25a87fc4c6eaf4ad"
+    },
+    {
+      "path": "story/dialogue/plumb-and-mags.md",
+      "sha256": "3bf3106d1583ca726a1443e7778194d16d0ec5ed8421ccc6562a2ab2f960b8b5"
+    },
+    {
+      "path": "story/dialogue/marrick.md",
+      "sha256": "020a1cb7a6e06cc120af47ab32be4cb19547f80b3f8f67a0b88d6b53f4614b41"
+    },
+    {
+      "path": "story/dialogue/merriday.md",
+      "sha256": "6db06fda3c10f6eaeda13742ab95fdc27b1ac2777fd906b5486bc58d5f59a5c0"
+    },
+    {
+      "path": "story/dialogue/boss-hunters.md",
+      "sha256": "61a03b150140bcc485b53325f841aff0002484cb07be5fbbc9c1ad62999d935e"
+    },
+    {
+      "path": "story/dialogue/vanilla-characters.md",
+      "sha256": "7ce1eba9d6c2762f42c883c7b905dd9a5730f657eeaa6adad075d7a42eae85aa"
+    },
+    {
+      "path": "story/dialogue/broker.md",
+      "sha256": "6931ee201b63307417d991cef3a08da14d020a6b78156c3b9e6e5fe65c866a9d"
+    },
+    {
+      "path": "story/dialogue/README.md",
+      "sha256": "72636bde1cf941456ad8afab4871e3f008f2ea14417a7c6683be98d1a1427025"
+    },
+    {
+      "path": "story/content/minor-hunters.md",
+      "sha256": "c96812d8d5ec6025b2ddeaa9b27ceded67c3706ef80ebc1831b83b176c051be6"
+    },
+    {
+      "path": "research/vanilla-voices/07-resolved-cut-list.csv",
+      "sha256": "85752b2618d7ddd1bebf8c9a9e0b0abc1ce9c54e8ab70a99470995728488a939"
+    },
+    {
+      "path": "research/vanilla-voices/transcripts/vanilla_voiced_lines.csv.gz",
+      "sha256": "7ee46211033ba35ea29e24f12c816410cbd89285f12999b7086b537d01abf8f7"
+    }
+  ],
+  "overrides": "tools/dialogue/emotion-overrides.csv",
+  "totals": {
+    "built-rows": 170,
+    "distinct-masters": 164,
+    "minor:hunters": 16,
+    "minor:lines": 80,
+    "minor:per-hunter": 5,
+    "player:all": 71,
+    "player:PLAYER": 60,
+    "player:SILENT": 11,
+    "remote": 155,
+    "source:own reference": 267,
+    "source:own reference or speaker actor": 55,
+    "source:speaker actor": 91,
+    "source:talking activator": 9,
+    "splice-size:1": 20,
+    "splice-size:2": 64,
+    "splice-size:3": 70,
+    "splice-size:4": 4,
+    "splice-size:5": 1,
+    "SPLICE:@all": 159,
+    "SPLICE:@vanilla": 0,
+    "SPLICE:brask": 27,
+    "SPLICE:harrow": 5,
+    "SPLICE:juno sayle": 0,
+    "SPLICE:mags": 16,
+    "SPLICE:marrick": 24,
+    "SPLICE:merriday": 18,
+    "SPLICE:patience": 22,
+    "SPLICE:pell": 9,
+    "SPLICE:plumb": 26,
+    "SPLICE:rhee": 6,
+    "SPLICE:tick": 6,
+    "staging:after-escape": 9,
+    "staging:comms": 43,
+    "staging:comms/hail": 8,
+    "staging:hail": 31,
+    "staging:helmet": 31,
+    "staging:helmet/hail": 9,
+    "staging:in-person": 236,
+    "staging:in-person/hail": 46,
+    "staging:PA": 9,
+    "text:character-files": 13,
+    "TRIM:@all": 11,
+    "TRIM:@vanilla": 11,
+    "TRIM:brask": 0,
+    "TRIM:harrow": 0,
+    "TRIM:juno sayle": 0,
+    "TRIM:mags": 0,
+    "TRIM:marrick": 0,
+    "TRIM:merriday": 0,
+    "TRIM:patience": 0,
+    "TRIM:pell": 0,
+    "TRIM:plumb": 0,
+    "TRIM:rhee": 0,
+    "TRIM:tick": 0,
+    "voiced:@all": 422,
+    "voiced:@all-again": 422,
+    "voiced:@vanilla": 58,
+    "voiced:agent no. 1": 18,
+    "voiced:andreja": 1,
+    "voiced:barrett": 2,
+    "voiced:betty": 2,
+    "voiced:brask": 64,
+    "voiced:delgado": 18,
+    "voiced:harrow": 29,
+    "voiced:inevitable": 6,
+    "voiced:juno sayle": 8,
+    "voiced:kidnapper": 2,
+    "voiced:mags": 45,
+    "voiced:marrick": 30,
+    "voiced:merriday": 22,
+    "voiced:patience": 54,
+    "voiced:pell": 25,
+    "voiced:plumb": 33,
+    "voiced:rhee": 27,
+    "voiced:roach": 1,
+    "voiced:sam": 1,
+    "voiced:sarah": 2,
+    "voiced:shinya": 4,
+    "voiced:tick": 27,
+    "voiced:walter": 1,
+    "whole-filtered": 71,
+    "WHOLE:@all": 252,
+    "WHOLE:@vanilla": 47,
+    "WHOLE:brask": 37,
+    "WHOLE:harrow": 24,
+    "WHOLE:juno sayle": 8,
+    "WHOLE:mags": 29,
+    "WHOLE:marrick": 6,
+    "WHOLE:merriday": 4,
+    "WHOLE:patience": 32,
+    "WHOLE:pell": 16,
+    "WHOLE:plumb": 7,
+    "WHOLE:rhee": 21,
+    "WHOLE:tick": 21
+  }
+}

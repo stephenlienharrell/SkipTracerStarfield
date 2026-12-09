@@ -1,0 +1,52 @@
+SKTR_DUMP v1
+@@FILE NAME=SkTr_Proto_WP004.esm MASTERS=Starfield.esm,SFBGS003.esm FLAGS=0x00000401
+@@HEADER
+CNAM - Author = SkTr fixture
+HEDR - Header\Next Object ID = 000806
+HEDR - Header\Number of Records = 6
+HEDR - Header\Version = 0.960000
+Master Files\Master File[0000]\MAST - Filename = Starfield.esm
+Master Files\Master File[0001]\MAST - Filename = SFBGS003.esm
+Record Flags = ESM, Medium
+@@RECORD SIG=GLOB OBJ=000800 FID=02000800 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP004.esm EDID=SkTr_G_DebugMode
+EDID - Editor ID = SkTr_G_DebugMode
+FLTV - Value = 0.000000
+FNAM - Type = Short
+Record Flags = 
+@@RECORD SIG=QUST OBJ=000801 FID=02000801 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP004.esm EDID=SkTr_Core
+DNAM - General\Flags\Run Once = 1
+DNAM - General\Flags\Start Game Enabled = 1
+DNAM - General\Priority = 50
+EDID - Editor ID = SkTr_Core
+Record Flags = 
+VMAD - Virtual Machine Adapter\Scripts\Script[0000]\ScriptName = SkTr:CoreQuest
+VMAD - Virtual Machine Adapter\Scripts\Script[0000]\Properties\Property[0000]\Value\Object Union\Object v2\FormID = @REF GLOB:SkTr_Proto_WP004.esm:000800 SkTr_G_DebugMode
+VMAD - Virtual Machine Adapter\Scripts\Script[0000]\Properties\Property[0000]\propertyName = DebugMode
+VMAD - Virtual Machine Adapter\Scripts\Script[0000]\Properties\Property[0001]\Value\Object Union\Object v2\FormID = @REF NPC_:SFBGS003.esm:000E93 SFBGS003_AgentNo1
+VMAD - Virtual Machine Adapter\Scripts\Script[0000]\Properties\Property[0001]\propertyName = AgentOne
+VMAD - Virtual Machine Adapter\Script Fragments\Script\ScriptName = Fragments:Quests:QF_SkTr_Core_02000801
+@@RECORD SIG=MESG OBJ=000802 FID=02000802 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP004.esm EDID=SkTr_MSG_DebugOn
+DESC - Description = Debug mode is on.\r\nSkip Tracer test build.
+EDID - Editor ID = SkTr_MSG_DebugOn
+FULL - Name = Skip Tracer
+Record Flags = 
+@@RECORD SIG=CELL OBJ=000803 FID=02000803 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP004.esm EDID=SkTr_TestCell
+DATA - Flags = Is Interior Cell
+EDID - Editor ID = SkTr_TestCell
+FULL - Name = Skip Tracer Test Cell
+Record Flags = Persistent
+XCLL - Lighting\Ambient Color = 32 32 32
+@@RECORD SIG=REFR OBJ=000804 FID=02000804 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP004.esm EDID=
+Cell = @REF CELL:SkTr_Proto_WP004.esm:000803 SkTr_TestCell
+DATA - Position/Rotation\Position\X = 12.500000
+DATA - Position/Rotation\Position\Y = -3.000000
+DATA - Position/Rotation\Position\Z = 0.000000
+NAME - Base = @REF STAT:Starfield.esm:000034 XMarkerHeading
+Record Flags = Persistent
+@@RECORD SIG=TMLM OBJ=000805 FID=02000805 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP004.esm EDID=SkTr_TMLM_Debug
+BODY = <skipped: SF1Edit 4.1.5s cannot parse TMLM>
+@@RECORD SIG=KYWD OBJ=000806 FID=02000806 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP004.esm EDID=SkTr_KW_Spawned
+EDID - Editor ID = SkTr_KW_Spawned
+Record Flags = 
+@@ENDFILE RECORDS=7
+SKTR_DUMP_END files=1

@@ -1,0 +1,49 @@
+SKTR_DUMP v1
+@@FILE NAME=SkipTracer.esm MASTERS=Starfield.esm,SFBGS003.esm FLAGS=0x00000401
+@@HEADER
+CNAM - Author = SkTr fixture
+HEDR - Header\Next Object ID = 000806
+HEDR - Header\Number of Records = 6
+HEDR - Header\Version = 0.960000
+Master Files\Master File[0000]\MAST - Filename = Starfield.esm
+Master Files\Master File[0001]\MAST - Filename = SFBGS003.esm
+Record Flags = ESM, Medium
+@@RECORD SIG=TMLM OBJ=000805 FID=02000805 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_TMLM_Debug
+BODY = <skipped: SF1Edit 4.1.5s cannot parse TMLM>
+@@RECORD SIG=REFR OBJ=000804 FID=02000804 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=
+Record Flags = Persistent
+NAME - Base = @REF STAT:Starfield.esm:000034 XMarkerHeading
+DATA - Position/Rotation\Position\Z = 0.000000
+DATA - Position/Rotation\Position\Y = -3.000000
+DATA - Position/Rotation\Position\X = 12.500000
+Cell = @REF CELL:SkipTracer.esm:000803 SkTr_TestCell
+@@RECORD SIG=CELL OBJ=000803 FID=02000803 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_TestCell
+XCLL - Lighting\Ambient Color = 32 32 32
+Record Flags = Persistent
+FULL - Name = Skip Tracer Test Cell
+EDID - Editor ID = SkTr_TestCell
+DATA - Flags = Is Interior Cell
+@@RECORD SIG=MESG OBJ=000802 FID=02000802 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_MSG_DebugOn
+Record Flags = 
+FULL - Name = Skip Tracer
+EDID - Editor ID = SkTr_MSG_DebugOn
+DESC - Description = Debug mode is on.\r\nSkip Tracer test build.
+@@RECORD SIG=QUST OBJ=000801 FID=02000801 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_Core
+VMAD - Virtual Machine Adapter\Script Fragments\Script\ScriptName = Fragments:Quests:QF_SkTr_Core_02000801
+VMAD - Virtual Machine Adapter\Scripts\Script[0000]\Properties\Property[0001]\propertyName = AgentOne
+VMAD - Virtual Machine Adapter\Scripts\Script[0000]\Properties\Property[0001]\Value\Object Union\Object v2\FormID = @REF NPC_:SFBGS003.esm:000E93 SFBGS003_AgentNo1
+VMAD - Virtual Machine Adapter\Scripts\Script[0000]\Properties\Property[0000]\propertyName = DebugMode
+VMAD - Virtual Machine Adapter\Scripts\Script[0000]\Properties\Property[0000]\Value\Object Union\Object v2\FormID = @REF GLOB:SkipTracer.esm:000800 SkTr_G_DebugMode
+VMAD - Virtual Machine Adapter\Scripts\Script[0000]\ScriptName = SkTr:CoreQuest
+Record Flags = 
+EDID - Editor ID = SkTr_Core
+DNAM - General\Priority = 50
+DNAM - General\Flags\Start Game Enabled = 1
+DNAM - General\Flags\Run Once = 1
+@@RECORD SIG=GLOB OBJ=000800 FID=02000800 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_G_DebugMode
+Record Flags = 
+FNAM - Type = Short
+FLTV - Value = 0.000000
+EDID - Editor ID = SkTr_G_DebugMode
+@@ENDFILE RECORDS=6
+SKTR_DUMP_END files=1

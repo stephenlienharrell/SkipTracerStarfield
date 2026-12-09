@@ -5,12 +5,12 @@
 // Every expected value is read at run time from the project files (story/content, story/dialogue/README.md,
 // story/decisions.md) and the repo's docs/dialogue-index.csv; no name, voice or number of the brief is held here.
 // Rules: count, extras, voices, sources, slice, weakness, closing, protected, recruit, buyoff, faces, mantis,
-// juno, repo, slots. Each prints its success token, or with --must-flag its control token when every planted
+// juno, repo, slots, seats. Each prints its success token, or with --must-flag its control token when every planted
 // fault key is flagged.
 import path from "node:path";
 import {
   run, argValue, decide, projectDir, readText, repoFile, norm, loadRoster, loadMinors, loadDossiers, loadClosing,
-  loadReadmeVoices, loadDecisions, parseCsv, stripParen, surname, isHunter, isRosterHunter, isAwaiting,
+  loadReadmeVoices, loadDecisions, parseCsv, stripParen, surname, isHunter, isRosterHunter, isAwaiting, tableAfter, markedTables,
 } from "./lib.mjs";
 
 const TOKENS = {
@@ -29,7 +29,19 @@ const TOKENS = {
   juno: "JUNO OK",
   repo: "REPO KIDNAPPER OK",
   slots: "FIXED SLOTS OK",
+  seats: "SEAT MAP OK",
 };
+
+// The D233 decided draft gives the ships dossiers.md leaves open (Plumb, Mags): its table row names the slot.
+const SHIP_DRAFT = ["story", "content", "tuning-and-ship-drafts.md"];
+function draftShip(project, slot) {
+  const text = readText(path.join(project, ...SHIP_DRAFT));
+  const status = (text.match(/^status:\s*(.+)$/m) || [])[1] || "";
+  const rows = tableAfter(text, /^## The table/).rows.filter((r) => String(r["Cell"]).includes("`" + slot + "`"));
+  if (rows.length !== 1) return { status, value: null };
+  const value = rows[0]["Proposed value"];
+  return { status, value, name: (value.match(/^\*\*\*([^*]+)\*\*\*/) || [])[1] || null };
+}
 
 const fail = (out, key, msg) => out.push({ key, msg });
 const keyOf = (s) => String(s).replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "");
@@ -192,7 +204,20 @@ const rules = {
       const quoteShip = (e.body.match(/^> .*?Ship: ([^\n]+?)\.(?:\s|$)/m) || [])[1];
       if (quoteShip) {
         if (isAwaiting(r.Ship) || !norm(r.Ship).startsWith(norm(quoteShip))) fail(out, k("ship"), "dossiers.md gives the ship as: " + quoteShip);
-      } else if (!isAwaiting(r.Ship)) fail(out, k("ship"), "dossiers.md gives no ship, so the cell must read awaiting D217 draft");
+      } else {
+        // dossiers.md gives no ship: the decided D233 draft must, else the cell reads awaiting D217 draft
+        const d = draftShip(project, r.Slot);
+        if (!d.name) {
+          if (!isAwaiting(r.Ship)) fail(out, k("ship"), "neither dossiers.md nor the D233 draft gives a ship, so the cell must read awaiting D217 draft");
+        } else if (!/^decided\b/i.test(d.status)) {
+          if (!isAwaiting(r.Ship)) fail(out, k("ship"), "the ship draft is not decided (" + d.status + "), so the cell must read awaiting D217 draft");
+        } else {
+          const cell = String(r.Ship);
+          if (!norm(cell).startsWith(norm("*" + d.name + "*")) || !/\bD233\b/.test(cell)) fail(out, k("ship"), "cell must start with *" + d.name + "* (the decided draft) and cite D233");
+          const body = cell.replace(/^\*[^*]+\*,?\s*/, "").replace(/\s*\((?:D\d+(?:, )?)+\)\s*$/, "");
+          for (const part of body.split(/[;,] /)) if (part.trim() && !norm(d.value).includes(norm(part).replace(/\.$/, ""))) fail(out, k("ship"), "design text not in the D233 draft: " + part);
+        }
+      }
       if (norm(r.Reason) !== norm(e.reason || "")) fail(out, k("reason"), "differs from the dossiers.md Contract line");
       const tokens = [...String(r.Client).matchAll(/`([^`]+)`/g)].map((m) => m[1]);
       const pool = norm(e.body + "\n" + broker);
@@ -400,6 +425,60 @@ const rules = {
     if (!/filled by a template crew, never by another named hunter/.test(rosterText)) fail(out, "slots:rule", "the roster must state that a slot whose hunter is not Active is filled by a template crew, never by another named hunter");
     ctx.notes.push("fixed slot IDs: " + rows.filter(isHunter).length + " named hunters, all unique: " + (seen.size === rows.length));
   },
+};
+
+rules.seats = function seats(ctx, out) {
+  const { rows, rosterText, decisions } = ctx;
+  const d63 = decisions.get("D63");
+  const d104 = decisions.get("D104");
+  const d229 = decisions.get("D229");
+  for (const [id, d] of [["D63", d63], ["D104", d104], ["D229", d229]]) if (!d || d.status !== "Decided") return fail(out, "seats:source", id + " not Decided");
+  const seatsPer = new Map([...norm(d63.text).matchAll(/(\d+) at band (\d)/g)].map((m) => [Number(m[2]), Number(m[1])]));
+  const low = Number((norm(d104.text).match(/band (\d) and up/) || [])[1]);
+  const bands = [...seatsPer.keys()].filter((b) => b >= low).sort();
+  if (!bands.length || !low) return fail(out, "seats:source", "could not read seats per band from D63 or the lowest band from D104");
+  const t = markedTables(rosterText).get("seat-map");
+  if (!t) return fail(out, "seats:table", "no seat-map table in the roster");
+  const cols = t.header.filter((h) => /^Band \d seat$/.test(h)).map((h) => Number(h.match(/\d/)[0]));
+  if (cols.join() !== bands.join()) fail(out, "seats:table", "seat columns for bands " + cols.join(",") + ", D63/D104 give " + bands.join(","));
+  const hunters = rows.filter(isHunter);
+  const bySlot = new Map();
+  for (const r of t.rows) {
+    if (bySlot.has(r.Slot)) fail(out, "seats:twice:" + r.Slot, "slot listed twice in the seat map");
+    bySlot.set(r.Slot, r);
+    if (!hunters.some((h) => h.Slot === r.Slot)) fail(out, "seats:unknown:" + r.Slot, "not a named hunter of the roster table (Juno and non-hunters have no seat)");
+    if (r["Director slot"] !== r.Slot) fail(out, "seats:slot:" + r.Slot, "director slot must be the hunter's own fixed slot ID");
+  }
+  for (const h of hunters) if (!bySlot.has(h.Slot)) fail(out, "seats:missing:" + h.Slot, "named hunter has no seat-map row");
+  const notes = [];
+  for (const b of bands) {
+    const used = new Map();
+    let maxR = 0;
+    for (const r of t.rows) {
+      const m = String(r["Band " + b + " seat"]).match(/^`B(\d)-R(\d+)-S(\d+)`$/);
+      if (!m || Number(m[1]) !== b) {
+        fail(out, "seats:format:" + r.Slot, "band " + b + " seat '" + r["Band " + b + " seat"] + "' is not `B" + b + "-R<n>-S<n>`");
+        continue;
+      }
+      const R = Number(m[2]), S = Number(m[3]);
+      if (S < 1 || S > seatsPer.get(b) || R < 1) fail(out, "seats:range:" + r.Slot, "seat " + m[0] + " outside band " + b + "'s " + seatsPer.get(b) + " seats (D63)");
+      const key = b + "-" + R + "-" + S;
+      if (used.has(key)) fail(out, "seats:dup:B" + key.replace(/^(\d)-(\d+)-(\d+)$/, "$1-R$2-S$3"), r.Slot + " shares a seat with " + used.get(key));
+      used.set(key, r.Slot);
+      maxR = Math.max(maxR, R);
+    }
+    const empty = [];
+    for (let R = 1; R <= maxR; R++) {
+      const named = [...used.keys()].filter((k) => k.startsWith(b + "-" + R + "-")).length;
+      if (!named) fail(out, "seats:rotation:B" + b + "-R" + R, "rotation " + R + " of band " + b + " has no named hunter (rotations run 1.." + maxR + ")");
+      for (let S = 1; S <= seatsPer.get(b); S++) if (!used.has(b + "-" + R + "-" + S)) empty.push("B" + b + "-R" + R + "-S" + S);
+    }
+    for (const e of empty) if (!rosterText.includes("`" + e + "`")) fail(out, "seats:empty:" + e, "template-only cell not named in the seat-map text");
+    notes.push("band " + b + ": " + seatsPer.get(b) + " seats x " + maxR + " rotations, " + used.size + " named, template-only " + (empty.join(" ") || "none"));
+  }
+  if (!/\*\*Rotation:\*\*[^\n]*`SkTr_G_[A-Za-z0-9_]+`[^\n]*player-side counter/.test(rosterText)) fail(out, "seats:rotation", "the seat map must name its rotation counter (a SkTr_G_ global) as a player-side counter");
+  if (!/never another named hunter/.test(rosterText)) fail(out, "seats:rule", "the seat map must say a seat holds its own hunter or a template crew, never another named hunter");
+  ctx.notes.push(...notes, "named hunters with a seat row: " + hunters.filter((h) => bySlot.has(h.Slot)).length + " of " + hunters.length);
 };
 
 run(async () => {

@@ -1,8 +1,8 @@
 # Tuning sheet: prices, bands, quiet windows, buy-offs, Open Season and every timer
 
-Written by WP-031 (leaf-wp-031.1) on 2026-12-09. Feature blocks F-10, F-11, F-15, F-31, F-39 (`plan/01-technical-features.md`); decisions in `story/decisions.md` (Decided rows only); the repo's `docs/save-rules.md` §3 and `docs/patent-self-check.md` §6-§7. Read by WP-040 (ledger), WP-047 (director), WP-071 (price sources), WP-107 (Open Season) and the reward WPs.
+Written by WP-031 (leaf-wp-031.1) on 2026-12-09; values filled the same day from `story/content/tuning-and-ship-drafts.md`, decided by Stephen as D233 with two changes (every per-mission price doubled; buy-off 50% of the band total). Feature blocks F-10, F-11, F-15, F-31, F-39 (`plan/01-technical-features.md`); decisions in `story/decisions.md` (Decided rows only; m0 contract rev 3 added D226-D233); the repo's `docs/save-rules.md` §3 and `docs/patent-self-check.md` §6-§7. Read by WP-040 (ledger), WP-047 (director), WP-071 (price sources), WP-107 (Open Season) and the reward WPs.
 
-**Nothing here is invented.** Every row names one source (a D-ID, an F-ID or a file) and quotes it; `tools/gates/wp-031/check-tuning.mjs` checks that each quote is in that source, that each D-ID is Decided, and that every number below is the number in its quote. Where no decided source gives a value, the cell reads **awaiting D217 draft**: Claude drafts the number for Stephen's review (D217), and WP-031 stays open until it is filled. The row's quote then shows where the value is needed.
+**Nothing here is invented.** Every row names one source (a D-ID, an F-ID or a file) and quotes it; `tools/gates/wp-031/check-tuning.mjs` checks that each quote is in that source, that each D-ID is Decided, and that every number below is the number in its quote. Rows sourced from `story/content/tuning-and-ship-drafts.md` quote that row's "Proposed value" cell of the decided draft (D233), and the gate also checks that the draft row has the same ID, the same price model and the same clock. Where no decided source gives a value, a cell would read **awaiting D217 draft** and keep WP-031 open (D217); since D233 no cell does.
 
 ## The three clocks (audit P-28)
 
@@ -20,25 +20,25 @@ A deadline that runs out during a wait or sleep is deferred with a 24-hour grace
 ## 1. Price per mission and per kill
 
 **Switch:** `SkTr_G_PriceModel` (a global in our plugin, read by the price writer of F-11): `0` = per mission, `1` = per kill.
-**Default: per mission (pending Stephen, patent self-check §7).** The self-check recommends per mission (`docs/patent-self-check.md` §7, §10 item 1); Stephen has not answered (D02 decision change). WP-071 builds both modes and ships the default he picks. If he keeps per kill, DR-5 applies (row PR-07).
+**Default: per mission (D228).** Stephen took the self-check's recommendation (`docs/patent-self-check.md` §7, §10 item 1): the price rises for finished jobs, heists and arc stages, not for each kill; D02 is superseded by D228. WP-071 builds both modes and ships per mission as the default; per kill stays behind the switch. In either mode a named-hunter kill adds 0 (row PR-07, DR-5). The amounts are D233's: per-mission prices doubled from the draft, per-kill amounts unchanged. Pacing (D233): band 3 after arc quest 2, band 4 on your own price at the end of arc quest 3; paydowns and buy-offs pull this back.
 
-Model column: `per mission` rows add only when the switch is 0, `per kill` rows only when it is 1, `both` rows in either mode.
+Model column: `per mission` rows add only when the switch is 0, `per kill` rows only when it is 1, `both` rows in either mode. Prices are flat credits, not level-scaled: the band edges are fixed (D06), so the price is too; only pay is level-scaled (D183). The settings terminal's hunt-frequency and cooldown options (D54) multiply the windows and timers below; the values here are the defaults.
 
 <!-- wp031:table prices -->
 | ID | Model | Event | Price written | Amount | Source | Quote |
 |---|---|---|---|---|---|---|
-| PR-01 | per mission | Tracker board contract completed (Tracker side) | Fleet price | awaiting D217 draft | docs/patent-self-check.md | Our Fleet and Tracker prices rise when a board contract, heist, side job or story stage completes, by an authored amount per mission (tuned in docs/tuning.md, WP-031). |
-| PR-02 | per mission | Free-roam kill, either side | none | 0 | docs/patent-self-check.md | Free-roam kills add nothing to our prices. |
-| PR-03 | both | Our own Fleet heist completed (Fleet side) | Tracker price (our own ledger number, never vanilla crime gold, D158) | awaiting D217 draft | D10 | We write our own Fleet heists, and they add to your bounty. |
-| PR-04 | both | Fleet quest or side job completed (Fleet side) | Tracker price | awaiting D217 draft | D02 | Fleet side: Fleet quests, heists and each Tracker you kill raise it. |
-| PR-05 | both | Authored story stage | the enemy side's price | awaiting D217 draft | D114 | story stages can raise your price themselves |
-| PR-06 | per kill | Fleet NPC killed (Tracker side) | Fleet price | awaiting D217 draft | D02 | Tracker side: each Fleet NPC you kill raises the Fleet's bounty on you. |
-| PR-07 | per kill | One of our named hunters killed | none | 0 | docs/patent-self-check.md | If Stephen keeps per-kill, DR-5 applies: kills of our named hunters add nothing |
-| PR-08 | per kill | Tracker killed (Fleet side, or an independent at band 2 or higher, D11) | Tracker price | awaiting D217 draft | D02 | Fleet side: Fleet quests, heists and each Tracker you kill raise it. |
+| PR-01 | per mission | Tracker board contract completed (Tracker side) | Fleet price | +5,000 per contract (D233) | story/content/tuning-and-ship-drafts.md | +5,000 per contract (doubled by Stephen, D233; draft was 2,500) |
+| PR-02 | per mission | Free-roam kill, either side | none | 0 | D228 | The bounty price rises for finished jobs, heists and arc stages, not for each kill. |
+| PR-03 | both | Our own Fleet heist completed (Fleet side; D10); a heist that is also an arc-quest stage pays once, the higher of PR-03 and PR-05 | Tracker price (our own ledger number, never vanilla crime gold, D158) | +15,000 per heist (D233) | story/content/tuning-and-ship-drafts.md | +15,000 per heist (doubled by Stephen, D233; draft was 7,500) |
+| PR-04 | both | Fleet quest or side job completed (Fleet side); arc quests use PR-05 and our heists PR-03 instead | Tracker price | +5,000 per job (D233) | story/content/tuning-and-ship-drafts.md | +5,000 per job (doubled by Stephen, D233; draft was 2,500) |
+| PR-05 | both | Authored story stage (D114): each arc-quest completion, quests 1 to 3 on both sides (*Sworn* and *Buy-In* count as quest 1); finale stages add 0 and use the band-4 floor (D146, BI-06) | the enemy side's price | +20,000 at each arc-quest completion (D233) | story/content/tuning-and-ship-drafts.md | +20,000 at each arc-quest completion (doubled by Stephen, D233; draft was 10,000) |
+| PR-06 | per kill | Fleet NPC killed (Tracker side); a destroyed Fleet ship counts once, not per crew | Fleet price | +250 per Fleet NPC; named hunters 0 (PR-07) | story/content/tuning-and-ship-drafts.md | +250 per Fleet NPC; a destroyed Fleet ship counts once, not per crew. Named hunters 0 (PR-07). |
+| PR-07 | both | One of our named hunters killed | none | 0 | D228 | in either model, killing one of our named hunters adds nothing to the price |
+| PR-08 | per kill | Tracker killed (Fleet side, or an independent at band 2 or higher, D11) | Tracker price | +500 per Tracker; named hunters 0 (PR-07) | story/content/tuning-and-ship-drafts.md | +500 per Tracker; named hunters 0 (PR-07) |
 | PR-09 | both | Fleet kill inside a main-quest scene (*One Small Step*, *Back to Vectera* and others) | none | 0 | D167 | Main-quest Fleet kills don't start a Fleet bounty |
-| PR-10 | both | First Fleet kill while neutral with no bounty: opens the Fleet file (first mark, F-12) | Fleet price | awaiting D217 draft | D04 | with no bounty, killing any Fleet member starts a Fleet bounty |
+| PR-10 | both | First Fleet kill while neutral with no bounty: opens the Fleet file (first mark, F-12; D04; the dossier names the warrant and the hunter comes on the director's schedule, D232) | Fleet price | 1,000 (set, in place of PR-06 or PR-02 for that kill) | story/content/tuning-and-ship-drafts.md | 1,000 (set, in place of PR-06 or PR-02 for that kill) |
 | PR-11 | both | Wanted trait at mod start or when gained | Wanted entry on our ledger | 1,000 | D98 | The Wanted trait seeds a 1,000 Wanted entry on our ledger |
-| PR-12 | both | Vanilla Fleet captain save at mod start | Tracker price | awaiting D217 draft | D121 | A vanilla Fleet captain starts with a Tracker price |
+| PR-12 | both | Vanilla Fleet captain save at mod start (D121) | Tracker price | 15,000 | story/content/tuning-and-ship-drafts.md | 15,000 |
 
 ## 2. Bands and hysteresis
 
@@ -70,28 +70,28 @@ What the band adds up, per side state:
 
 ## 3. Quiet windows per band
 
-After each strike the director waits a quiet window before the next foreshadow (D36, F-15). Each window is universal game time with a play-time floor, so waiting or fast travel cannot compress it; the window ends when both have passed. Research constraint (not a decision): "Shorter at higher bands, never zero." (`research/hunter-memory/part-c-director-and-open-season.md` §2.2). No decided source gives the hours.
+After each strike the director waits a quiet window before the next foreshadow (D36, F-15). Each window is universal game time with a play-time floor, so waiting or fast travel cannot compress it; the window ends when both have passed. Research constraint (not a decision): "Shorter at higher bands, never zero." (`research/hunter-memory/part-c-director-and-open-season.md` §2.2). The hours are D233's (`story/content/tuning-and-ship-drafts.md`).
 
 <!-- wp031:table quiet-windows -->
 | ID | Band | Quiet window | Clock | Source | Quote |
 |---|---|---|---|---|---|
-| QW-1 | 1 | awaiting D217 draft | universal game time | F-15 | quiet windows per band plus a real-time floor |
-| QW-2 | 2 | awaiting D217 draft | universal game time | F-15 | quiet windows per band plus a real-time floor |
-| QW-3 | 3 | awaiting D217 draft | universal game time | F-15 | quiet windows per band plus a real-time floor |
-| QW-4 | 4 | awaiting D217 draft | universal game time | F-15 | quiet windows per band plus a real-time floor |
-| QW-F | all | play-time floor under every quiet window: awaiting D217 draft | play time | F-15 | quiet windows per band plus a real-time floor |
+| QW-1 | 1 | 72 hours | universal game time | story/content/tuning-and-ship-drafts.md | 72 hours |
+| QW-2 | 2 | 48 hours | universal game time | story/content/tuning-and-ship-drafts.md | 48 hours |
+| QW-3 | 3 | 24 hours | universal game time | story/content/tuning-and-ship-drafts.md | 24 hours |
+| QW-4 | 4 | 12 hours | universal game time | story/content/tuning-and-ship-drafts.md | 12 hours |
+| QW-F | all | play-time floor under every quiet window: 20 minutes of play | play time | story/content/tuning-and-ship-drafts.md | 20 minutes of play |
 
 ## 4. Buy-off (bribe) formula and the other costs
 
-The buy-off amount comes from the band, with a Persuasion-style check for the talk-down (F-31). The outcome goes to that hunter's own record only (D19). Per-hunter hooks (who takes what) are in `docs/roster.md` §4 and `story/content/minor-hunters.md`; they shape a hunter's behaviour, not the formula. Patent guard: no crew perk or other hunter's state changes a buy-off price (D24, rewards spec §8).
+The buy-off amount comes from the band, with a Persuasion-style check for the talk-down (F-31). The outcome goes to that hunter's own record only (D19). Per-hunter hooks (who takes what) are in `docs/roster.md` §4 and `story/content/minor-hunters.md`; they shape a hunter's behaviour, not the formula. Patent guard: no crew perk or other hunter's state changes a buy-off price (D24, rewards spec §8); CO-01's optional x1.5 step reads only that hunter's own record (D19, D61). Per-hunter buy-off hooks in `minor-hunters.md` (Lucky "always takes it", Repo "cash at the hatch") are behaviour and lines; if one ever needs a price change it must be a constant on that hunter alone (D24).
 
 <!-- wp031:table costs -->
 | ID | Item | Value | Source | Quote |
 |---|---|---|---|---|
-| CO-01 | Buy-off amount (bribe formula) | awaiting D217 draft (input: the band) | F-31 | bribe amount from band and a Persuasion-style check |
-| CO-02 | Talk-down check | awaiting D217 draft (a skill or speech-challenge pattern from vanilla) | F-31 | Talk-down check (skill or speech challenge pattern from vanilla) |
-| CO-03 | Venator payoff (tier-1 hunters pay you off) | small: awaiting D217 draft; at most once per in-game day (TM-17) | D198 | Tier-1 payoffs are small, only from strikes the director sends anyway, at most once per in-game day. |
-| CO-04 | Betrayal premium | current price + 10% per band, as a debt (deadline TM-10) | D188 | Your current price plus 10% per band |
+| CO-01 | Buy-off amount (bribe formula; input: the band) | Larger of a band minimum and 50% of your band total (D233). Minimums: band 1 2,000, band 2 4,000, band 3 8,000, band 4 15,000. Band total = vanilla bounty + the price that sets your band (BI-01..03). Optional self-only step: x1.5 for each earlier buy-off of this same hunter, capped at x3. | story/content/tuning-and-ship-drafts.md | Larger of a band minimum and 50% of your band total (Stephen, D233; draft was 10%). Minimums: band 1 2,000, band 2 4,000, band 3 8,000, band 4 15,000. Band total = vanilla bounty + the price that sets your band (BI-01..03). Optional self-only step: x1.5 for each earlier buy-off of this same hunter, capped at x3. |
+| CO-02 | Talk-down check | Vanilla Persuasion speech challenge (the turn-based points challenge), offered only once the hunter has yielded. Difficulty by effective tier: tier 1 easy, 2 medium, 3 hard, 4 very hard. One step easier for a Mantis player against Spacers (D47). One try per encounter; a fail resumes combat. | story/content/tuning-and-ship-drafts.md | Vanilla Persuasion speech challenge (the turn-based points challenge), offered only once the hunter has yielded. Difficulty by effective tier: tier 1 easy, 2 medium, 3 hard, 4 very hard. One step easier for a Mantis player against Spacers (D47). One try per encounter; a fail resumes combat. |
+| CO-03 | Venator payoff (tier-1 hunters pay you off; small, D198) | 1,000 credits per payoff, flat; at most once per in-game day (TM-17) | story/content/tuning-and-ship-drafts.md | 1,000 credits per payoff, flat; at most once per in-game day (TM-17, kept) |
+| CO-04 | Betrayal premium (paid at once or carried as a debt; either way the Broker's slate opens the Counting Room, D227) | current price + 10% per band, as a debt (deadline TM-10) | D188 | Your current price plus 10% per band |
 | CO-05 | Mags's sponsor's liability | the betrayal premium at the time of betrayal, capped at 50,000; paid to her in person only | story/content/misc-gaps.md | equal to the betrayal premium at the time of betrayal, capped at 50,000 |
 | CO-06 | Pay-down at our kiosk activator | 1 credit per 1 of price | story/rewards/rewards-design-v1.md | Paydown at our kiosk activator, 1 credit per 1 of price |
 | CO-07 | Fleet fixer laundering fee | about 25% | D66 | A Fleet fixer launders bounty for a fee of about 25%. |
@@ -103,7 +103,7 @@ The buy-off amount comes from the band, with a Persuasion-style check for the ta
 
 ## 5. Open Season
 
-Scheduled only from player state (D40), at band 3 and up (D104). Seats are fixed per band; empty seats go to fresh template crews, never another named hunter (D63). Which named hunter's slot sits in which seat is the authored seat map of DR-1, pending Stephen (`docs/roster.md` "Pending decisions"); it is not in this sheet. Waves treat every outcome the same (DR-8).
+Scheduled only from player state (D40), at band 3 and up (D104). Seats are fixed per band; empty seats go to fresh template crews, never another named hunter (D63). Which named hunter sits in which seat is the authored seat map in `docs/roster.md` §1a (D229, DR-1), rotated only by a player-side counter; a seat whose hunter is not Active gets a template crew. Waves treat every outcome the same (DR-8).
 
 <!-- wp031:table open-season -->
 | ID | Item | Value | Source | Quote |
@@ -123,9 +123,9 @@ Open Season timers:
 |---|---|---|---|---|---|---|
 | OT-01 | Warning before it starts (Broker hail or poster) | 24 game hours | universal game time | F-39 | D63 | a Broker hail or poster gives you 24 game hours of warning |
 | OT-02 | Play-time floor under the warning | 20 minutes of play | play time | F-39 | F-39 | a play-time floor (default 20 minutes of play) |
-| OT-03 | Open Season timeout | awaiting D217 draft | universal game time | F-39 | D93 | Open Season also ends on its own when its seats are spent or a timer runs out. |
-| OT-04 | Gap between waves (the same whatever ended the last wave) | awaiting D217 draft | play time | F-39 | docs/patent-self-check.md | The next wave starts after the same gap whatever ended the last one |
-| OT-05 | Time at band 3+ that schedules one | awaiting D217 draft | universal game time | F-39 | F-39 | time at band 3+ |
+| OT-03 | Open Season timeout (D93; non-story; a story Open Season ends when its floor lifts, TM-05) | 72 hours | universal game time | F-39 | story/content/tuning-and-ship-drafts.md | 72 hours (non-story Open Season; a story one ends when its floor lifts, TM-05) |
+| OT-04 | Gap between waves (the same whatever ended the last wave: dead, fled, bought off, out of range or a grav jump, DR-8) | 120 seconds | play time | F-39 | story/content/tuning-and-ship-drafts.md | 120 seconds |
+| OT-05 | Time at band 3+ that schedules one (without paying below band 3) | 7 in-game days in a row at band 3+ | universal game time | F-39 | story/content/tuning-and-ship-drafts.md | 7 in-game days in a row at band 3+ without paying below band 3 |
 
 OT-02's floor applies because Stephen pre-approved the play-time floor for D63's warning (MASTER-PLAN §1.2 N20 (h), answered 2026-12-09; D225 "The gate fallbacks in N20 are all pre-approved"). Its 20 minutes is F-39's default.
 
@@ -134,21 +134,21 @@ OT-02's floor applies because Stephen pre-approved the play-time floor for D63's
 <!-- wp031:table timers -->
 | ID | Timer | Value | Clock | Owner | Source | Quote |
 |---|---|---|---|---|---|---|
-| TM-01 | Director fallback wake | awaiting D217 draft | universal game time | F-15 | F-15 | a game-time fallback timer |
-| TM-02 | Director wake debounce (folds a burst of events into one evaluation) | awaiting D217 draft | play time | F-15 | F-15 | restart one debounce timer |
-| TM-03 | Encounter watchdog age (asks for the cleanup stage only) | awaiting D217 draft | universal game time | F-15 | F-15 | Watchdog for any encounter quest older than N hours |
-| TM-04 | Lower effective tier after a scrub, jammer, swapped or spoofed ship | awaiting D217 draft | universal game time | F-16 | D57 | lowers your effective reach tier for a while |
+| TM-01 | Director fallback wake | 4 hours | universal game time | F-15 | story/content/tuning-and-ship-drafts.md | 4 hours |
+| TM-02 | Director wake debounce (folds a burst of events into one evaluation) | 3 seconds | play time | F-15 | story/content/tuning-and-ship-drafts.md | 3 seconds |
+| TM-03 | Encounter watchdog age (asks for the cleanup stage only) | 96 hours | universal game time | F-15 | story/content/tuning-and-ship-drafts.md | 96 hours |
+| TM-04 | Lower effective tier after a scrub, jammer, swapped or spoofed ship ("for a while", D57) | 72 hours after a one-off act (beacon scrubbed, registration spoofed, ship swapped); a fitted jammer or an unregistered ship lowers the tier for as long as it lasts (D184), then 72 hours more | universal game time | F-16 | story/content/tuning-and-ship-drafts.md | 72 hours after a one-off act (beacon scrubbed, registration spoofed, ship swapped). A fitted jammer or an unregistered ship lowers the tier for as long as it lasts (D184), then 72 hours more. |
 | TM-05 | Story band-4 floor: away from an unresolved confrontation | 3 in-game days (starts when the player leaves the confrontation's location; starts again on return and leaving) | universal game time | F-10 | D213 | the story band-4 floor lifts after 3 in-game days away |
-| TM-06 | Play-time floor under TM-05 | awaiting D217 draft | play time | F-10 | plan/MASTER-PLAN.md | D63's 24-hour warning and D213's 3-day clock gain a play-time floor |
+| TM-06 | Play-time floor under TM-05 (D213's clock; MASTER-PLAN §1.2 N20 (h)) | 60 minutes of play | play time | F-10 | story/content/tuning-and-ship-drafts.md | 60 minutes of play |
 | TM-07 | Deal truce (no new price growth from the leader's side) | 30 in-game days | universal game time | F-56 | story/content/00-index.md | Truce length in all three Deals: 30 in-game days. |
 | TM-08 | Parley invitation lapses if ignored | 7 in-game days | universal game time | F-55 | story/content/misc-gaps.md | If ignored for 7 in-game days it lapses with no penalty. |
 | TM-09 | Epilogue after the confrontation resolves; Broker card after it | 1 in-game hour (or leaving the area); card 1 in-game day later | universal game time | F-57 | story/content/misc-gaps.md | Right after the confrontation resolves (leave the area, or 1 in-game hour). The Broker card comes 1 in-game day later by courier. |
 | TM-10 | Betrayal debt deadline | 7 in-game days | universal game time | F-57 | D188 | payable as a debt with a 7 in-game-day deadline (D100) |
 | TM-11 | Tracker member at 15,000+ vanilla bounty: pay-below deadline (starts at *Sworn* when already over, D144) | 7 in-game days | universal game time | F-46 | story/content/00-index.md | 7 in-game days, matching D100/D188 |
 | TM-12 | Probation "Delivery": the deserter counts as escaped when out of range for | 2 in-game hours | universal game time | F-57 | story/content/misc-gaps.md | Marchetti escapes (out of range for 2 in-game hours) |
-| TM-13 | Kidnapped companion released after a time limit | awaiting D217 draft | universal game time | F-42 | D94 | A held companion is released automatically when quest-safe mode trips or after a time limit. |
+| TM-13 | Kidnapped companion released after a time limit (D94; one of the four releases of D231: the player's act on the hostage, paying, a trade, or this limit; never because the kidnapper died or was beaten) | 7 in-game days after the take | universal game time | F-42 | story/content/tuning-and-ship-drafts.md | 7 in-game days after the take |
 | TM-14 | Grace when a deadline runs out during a wait or sleep | 24 hours | universal game time | all deadlines | docs/save-rules.md | A deadline that runs out during a wait or sleep is deferred with a 24-hour grace. |
-| TM-15 | Go to ground: how long the hunts pause | awaiting D217 draft | universal game time | F-58 | D80 | The hunts pause for a while |
+| TM-15 | Go to ground: how long the hunts pause (fee or *Dead Letter*, D80, D189) | 14 in-game days | universal game time | F-58 | story/content/tuning-and-ship-drafts.md | 14 in-game days (fee or Dead Letter) |
 | TM-16 | Scan-sweep probe countdown (tier 2+, non-aligned space) | about forty seconds | play time | F-33 | story/narrative/v1-narrative.md | about forty seconds to make it |
 | TM-17 | Venator payoff cap | at most once per in-game day | universal game time | F-90 | D198 | at most once per in-game day |
 | TM-18 | Harrow's hail: weapons held until the warning ends | about 15-20 s; tune in playtest | play time | F-29 | story/content/dossiers.md | a scripted hail stage with weapons held until it ends (about 15-20 s; tune in playtest) |

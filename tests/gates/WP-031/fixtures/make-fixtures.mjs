@@ -61,6 +61,13 @@ const rosterFaults = [
   ["| *Dog Days*, Class A, much repaired |", "| awaiting D217 draft |", "awaiting"],
   // extras: Brask filed as a story hunter
   ["| SkTr_Slot_Rival_Brask | Teodor Brask | Tally | rival |", "| SkTr_Slot_Rival_Brask | Teodor Brask | Tally | story hunter |", "extras"],
+  // sources (D233 ships): Plumb's ship renamed; Mags's design padded with text the draft does not have
+  ["| *In Triplicate*, a plain grey", "| *Paper Trail*, a plain grey", "ship name vs draft"],
+  ["self-upgrade 3 adds boarders, not guns;", "self-upgrade 3 adds boarders and a railgun;", "ship design vs draft"],
+  // seats (D229): Callow shares Tolliver's band-3 seat; Hale sits in a sixth band-4 seat; Merriday has no seat row
+  ["| SkTr_Slot_T1_M01_Callow | SkTr_Slot_T1_M01_Callow | `B3-R2-S2` |", "| SkTr_Slot_T1_M01_Callow | SkTr_Slot_T1_M01_Callow | `B3-R1-S1` |", "shared seat"],
+  ["| SkTr_Slot_T4_M13_Hale | SkTr_Slot_T4_M13_Hale | `B3-R2-S3` | `B4-R2-S4` |", "| SkTr_Slot_T4_M13_Hale | SkTr_Slot_T4_M13_Hale | `B3-R2-S3` | `B4-R2-S6` |", "seat out of range"],
+  [/\n\| SkTr_Slot_Starborn_Merriday \| SkTr_Slot_Starborn_Merriday \|[^\n]*/.exec(read("docs/roster.md"))[0], "", "drop Merriday's seat"],
 ];
 
 const tuningFaults = [
@@ -68,10 +75,16 @@ const tuningFaults = [
   ["| about forty seconds | play time |", "| about forty seconds |  |", "clock blank"],
   ["| OS-01 | Lowest band | 3 |", "| OS-01 | Lowest band | 3 days |", "timed value without clock"],
   ["## 3. Quiet windows per band\n", "## 3. Quiet stretches\n", "section heading"],
-  ["**Default: per mission (pending Stephen, patent self-check §7).**", "**Default: per mission.**", "default"],
+  // switch: the default line goes back to the undecided wording; no per-kill rows left
+  ["**Default: per mission (D228).**", "**Default: per mission (pending Stephen, patent self-check §7).**", "default"],
   ["| PR-06 | per kill |", "| PR-06 | both |", "model 1"],
-  ["| PR-07 | per kill |", "| PR-07 | both |", "model 2"],
   ["| PR-08 | per kill |", "| PR-08 | both |", "model 3"],
+  // missions (D228): the named-hunter kill only under per kill; the board contract moved to per kill
+  ["| PR-07 | both |", "| PR-07 | per kill |", "named kill model"],
+  ["| PR-01 | per mission |", "| PR-01 | per kill |", "board contract model"],
+  // sources (D233 draft binding): PR-04 quotes PR-01's draft cell; TM-02's clock differs from the draft
+  ["| +5,000 per job (D233) | story/content/tuning-and-ship-drafts.md | +5,000 per job (doubled by Stephen, D233; draft was 2,500) |", "| +5,000 per job (D233) | story/content/tuning-and-ship-drafts.md | +5,000 per contract (doubled by Stephen, D233; draft was 2,500) |", "quote from another draft row"],
+  ["| 3 seconds | play time |", "| 3 seconds | universal game time |", "clock vs draft"],
   ["| payable as a debt with a 7 in-game-day deadline (D100) |", "| payable as a debt with a 9 in-game-day deadline (D100) |", "quote"],
   ["| about 25% | D66 |", "| about 25% | D09 |", "superseded source"],
   ["| TM-08 | Parley invitation lapses if ignored | 7 in-game days |", "| TM-08 | Parley invitation lapses if ignored | 8 in-game days |", "number"],

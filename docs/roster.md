@@ -1,23 +1,24 @@
 # Roster sheet: every named hunter and the regrouped Fleet's leader
 
-Written by WP-031 (leaf-wp-031.1) on 2026-12-09. Feature blocks F-20, F-84, F-19, F-15, F-39 (`plan/01-technical-features.md`). Decisions D31, D55, D78, D81, D91, D103, D110, D124, D129, D134 (superseded by D212), D135, D136, D138, D145, D156, D166, D168, D192, D212, D217, D220. Copied from the project files, never invented: `story/content/minor-hunters.md`, `story/content/dossiers.md`, `story/content/closing-beats.md`, `story/content/juno-sayle.md`, `story/content/misc-gaps.md`, `story/dialogue/README.md` (voice table), `story/dialogue/broker.md` (contract slates), `story/narrative/v1-narrative.md` §2 and §11, and the repo's `docs/dialogue-index.csv` (WP-033). Every voice type below equals the README voice table (named characters), `minor-hunters.md` (minors) and the voice type the dialogue index gives the same speaker; `tools/gates/wp-031/check-roster.mjs` checks all of it against those files.
+Written by WP-031 (leaf-wp-031.1) on 2026-12-09. Feature blocks F-20, F-84, F-19, F-15, F-39 (`plan/01-technical-features.md`). Decisions D31, D55, D78, D81, D91, D103, D110, D124, D129, D134 (superseded by D212), D135, D136, D138, D145, D156, D166, D168, D192, D212, D217, D220, and from m0 contract rev 3 D229 (fixed slots and seats), D230, D231 and D233 (the two story ships). Copied from the project files, never invented: `story/content/minor-hunters.md`, `story/content/dossiers.md`, `story/content/closing-beats.md`, `story/content/juno-sayle.md`, `story/content/misc-gaps.md`, `story/content/tuning-and-ship-drafts.md` (Plumb's and Mags's ships, decided as D233), `story/dialogue/README.md` (voice table), `story/dialogue/broker.md` (contract slates), `story/narrative/v1-narrative.md` §2 and §11, and the repo's `docs/dialogue-index.csv` (WP-033). Every voice type below equals the README voice table (named characters), `minor-hunters.md` (minors) and the voice type the dialogue index gives the same speaker; `tools/gates/wp-031/check-roster.mjs` checks all of it against those files.
 
-A cell that `story/content/` does not fill reads **awaiting D217 draft**; it is reported to the orchestrator and keeps WP-031 open (MASTER-PLAN WP-031 Acceptance). No other cell is the builder's own wording except where a cell says "builder pick".
+A cell that `story/content/` does not fill would read **awaiting D217 draft** and keep WP-031 open (MASTER-PLAN WP-031 Acceptance); since D233 filled the two ship cells, none does. No other cell is the builder's own wording except where a cell or section says "builder pick".
 
 ## Rules this sheet follows
 
 - **Static roster (D24, D41, D91, D129).** 20 roster hunters: one tier boss and four minors per tier, tiers 1 to 4. Six story hunters sit outside the 20 (D129): the two rivals, the Mantis's Shadow, the two betrayed-ally hunters and the Starborn hunter (D103). Nobody is promoted, nobody replaces anybody, no hunter moves tier. Grunts come from tier templates, never from this sheet.
-- **Fixed slots (patent self-check DR-1; pending Stephen, see below).** Every named hunter owns one fixed slot ID, given in the first table. A slot belongs to that hunter for the whole playthrough. When the hunter is not Active (Dead, Retired, Recruited, escaped and not yet back), the slot is filled by a template crew, never by another named hunter. No ordering of hunters exists in this sheet: the row order is the order of the source files and means nothing to the director.
+- **Fixed slots and seats (D229, patent self-check DR-1).** Every named hunter owns one fixed director slot ID, given in the first table, and one Open Season seat per band in the seat map of §1a. A slot belongs to that hunter for the whole playthrough. When the hunter is not Active (Dead, Retired, Recruited, escaped and not yet back), the slot is filled by a template crew, never by another named hunter. No hunter's chance of being picked depends on another hunter's status, so named strikes get rarer as hunters are closed out (D229). No ordering of hunters exists in this sheet: the row order is the order of the source files and means nothing to the director.
+- **No associate crews (D230; D70 superseded).** Vanilla Fleet outcomes (Burden of Proof evidence, Mathis, Rake, Estelle) choose only who a slate says hired the hunter and why; they never add a hunter or a crew to this sheet.
 - **Self-only memory (D19, D61, D139).** Weakness, closing beat, upgrades and lines belong to that hunter alone. No cell refers to another hunter's fate.
 - **Voice (D136).** Each named character has a voice type no one else uses (README voice table, `minor-hunters.md` "Voice types are unique"). Minors speak only 5 picked WHOLE lines of their own voice type plus engine barks (`docs/bark-policy.md`); 0 splices.
 - **Look (D78, D91, D220).** The 4 tier bosses and every story character have a unique face. The 16 minors share 8 vanilla generic face presets, one male and one female per tier; each preset is worn by exactly two minors of its tier, and body sex matches the voice type. Each tier's minors share one ship design and carry their own hull name.
 - **Pools (D45, D117, D118, D138, D220).** Tier bosses and minors take both kinds of money: Fleet money when the player is a Tracker, Alliance-warrant resale through the Broker for everyone else. The Mantis pool is Spacer template crews plus Marrick only; no minor (and no tier boss) is in it.
 - **Escape and endings.** A tier boss escapes when beaten (D60); the closing raid opens after the 2nd escape, no permanent kill before (Q-C1, D220). A minor escapes after the 1st and 2nd defeat and is ended on the 3rd; buy-off and talk-down are not defeats (Q-M2, D220). Every named hunter's story closes (D156).
 
-## Pending decisions this sheet does not take (from `docs/patent-self-check.md` §6, §7, §10)
+## Decisions taken since the first draft (from `docs/patent-self-check.md` §6, §7, §10)
 
-- **DR-1 fixed slots for named hunters** (self-check §10 item 2, waiting on Stephen). The slot IDs below give every named hunter a fixed place and nothing in this sheet lets one hunter move into another's slot. The authored Open Season seat map (which slot sits in which seat at band 3 and band 4, and the player-side counter that may rotate it) is not written here: it belongs to WP-107 once Stephen answers. Whatever Stephen decides about the seat map, the slot IDs stand.
-- **Price per mission or per kill** (D02; self-check §7 and §10 item 1, waiting on Stephen). Lives in `docs/tuning.md` §1.
+- **DR-1 fixed slots and seats** is decided as D229. The slot IDs below stand, and the authored Open Season seat map is §1a of this sheet (MASTER-PLAN WP-031, m0 rev 3). WP-107 builds it.
+- **Price per mission or per kill** is decided as D228 (per mission by default, per kill behind the switch; D02 is superseded by D228). The amounts are D233's. Lives in `docs/tuning.md` §1.
 
 ## 1. Who is on the roster
 
@@ -56,6 +57,46 @@ Kind is one of: tier boss, minor, rival, story hunter, leader (not a hunter). Ti
 
 Counts (measured by the roster gate from this table): 20 roster hunters (4 tier bosses, 16 minors), 6 story hunters outside the 20, 1 leader who is not a hunter; 26 named hunters with a fixed slot; 8 in the first slice.
 
+## 1a. Fixed director slots and the Open Season seat map (D229, DR-1)
+
+Each named hunter has one fixed director slot (the single-strike director picks a slot from player state) and one fixed Open Season seat in each band's map. Open Season runs at band 3 and up (D104) with 3 seats at band 3 and 5 at band 4 (D63), so each band's map is a grid of rotations by seats: seat `B3-R2-S1` is band 3, rotation 2, seat 1. One Open Season uses one rotation of its band's map, and its wave membership is that rotation's snapshot at the start (DR-8).
+
+**Rotation:** rotation = (`SkTr_G_OpenSeasonCount` mod the number of rotations in that band's map) + 1, where `SkTr_G_OpenSeasonCount` is a player-side counter: the number of Open Seasons the player has had (DR-1, F-39). Nothing else rotates or reorders the map; the counter name is a builder pick for WP-107 to keep or rename.
+
+**A seat holds its own hunter or a template crew, never another named hunter (D63, D229).** The seat goes to a fresh template crew when its hunter is not Active (Dead, Retired, Recruited, escaped and not yet back) or not eligible when read: band below the hunter's authored tier, or the hunter's own pool or story gate shut (the Mantis pool for Marrick, the betrayal for Plumb and Mags, the Artifact count for Merriday, the player's side for the rivals). A cell this table gives to no hunter (band 3: `B3-R9-S3`; band 4: `B4-R3-S5`, `B4-R4-S5`, `B4-R5-S5`, `B4-R6-S5`) always holds a template crew. Eligibility reads only player state and that hunter's own record, so closing out one hunter changes no other hunter's seat or chance of being picked, and named seats get rarer as hunters are closed out (D229).
+
+Builder pick (D229 gives the rule, not the cells): every band-3 rotation holds at least one roster hunter of tiers 1 to 3 (the tiers eligible at band 3); every band-4 rotation holds three or four roster hunters of mixed tiers and one story hunter. The map has no order of importance; WP-107 or the orchestrator may reshuffle cells as long as the seat gate still passes. Juno Sayle is not a hunter and has no slot or seat.
+
+<!-- wp031:table seat-map -->
+| Slot | Director slot | Band 3 seat | Band 4 seat |
+|---|---|---|---|
+| SkTr_Slot_T1_Boss_Tolliver | SkTr_Slot_T1_Boss_Tolliver | `B3-R1-S1` | `B4-R1-S2` |
+| SkTr_Slot_T1_M01_Callow | SkTr_Slot_T1_M01_Callow | `B3-R2-S2` | `B4-R2-S2` |
+| SkTr_Slot_T1_M02_Marsh | SkTr_Slot_T1_M02_Marsh | `B3-R3-S2` | `B4-R3-S2` |
+| SkTr_Slot_T1_M03_Pruett | SkTr_Slot_T1_M03_Pruett | `B3-R4-S1` | `B4-R4-S1` |
+| SkTr_Slot_T1_M04_Lund | SkTr_Slot_T1_M04_Lund | `B3-R5-S1` | `B4-R5-S1` |
+| SkTr_Slot_T2_Boss_Harrow | SkTr_Slot_T2_Boss_Harrow | `B3-R2-S1` | `B4-R3-S1` |
+| SkTr_Slot_T2_M05_Quell | SkTr_Slot_T2_M05_Quell | `B3-R1-S2` | `B4-R1-S3` |
+| SkTr_Slot_T2_M06_Vey | SkTr_Slot_T2_M06_Vey | `B3-R4-S2` | `B4-R2-S3` |
+| SkTr_Slot_T2_M07_Sato | SkTr_Slot_T2_M07_Sato | `B3-R5-S2` | `B4-R4-S2` |
+| SkTr_Slot_T2_M08_Adebayo | SkTr_Slot_T2_M08_Adebayo | `B3-R6-S2` | `B4-R6-S1` |
+| SkTr_Slot_T3_Boss_Pell | SkTr_Slot_T3_Boss_Pell | `B3-R3-S1` | `B4-R2-S1` |
+| SkTr_Slot_T3_M09_Doss | SkTr_Slot_T3_M09_Doss | `B3-R6-S1` | `B4-R5-S2` |
+| SkTr_Slot_T3_M10_Ilves | SkTr_Slot_T3_M10_Ilves | `B3-R7-S1` | `B4-R1-S4` |
+| SkTr_Slot_T3_M11_Ardanza | SkTr_Slot_T3_M11_Ardanza | `B3-R8-S1` | `B4-R3-S3` |
+| SkTr_Slot_T3_M12_Sorel | SkTr_Slot_T3_M12_Sorel | `B3-R9-S1` | `B4-R6-S2` |
+| SkTr_Slot_T4_Boss_Rhee | SkTr_Slot_T4_Boss_Rhee | `B3-R1-S3` | `B4-R1-S1` |
+| SkTr_Slot_T4_M13_Hale | SkTr_Slot_T4_M13_Hale | `B3-R2-S3` | `B4-R2-S4` |
+| SkTr_Slot_T4_M14_Achterberg | SkTr_Slot_T4_M14_Achterberg | `B3-R3-S3` | `B4-R4-S3` |
+| SkTr_Slot_T4_M15_Kael | SkTr_Slot_T4_M15_Kael | `B3-R4-S3` | `B4-R5-S3` |
+| SkTr_Slot_T4_M16_Grey | SkTr_Slot_T4_M16_Grey | `B3-R5-S3` | `B4-R6-S3` |
+| SkTr_Slot_Rival_Varrick | SkTr_Slot_Rival_Varrick | `B3-R6-S3` | `B4-R1-S5` |
+| SkTr_Slot_Rival_Brask | SkTr_Slot_Rival_Brask | `B3-R7-S2` | `B4-R2-S5` |
+| SkTr_Slot_Mantis_Marrick | SkTr_Slot_Mantis_Marrick | `B3-R7-S3` | `B4-R3-S4` |
+| SkTr_Slot_Betrayed_Plumb | SkTr_Slot_Betrayed_Plumb | `B3-R8-S2` | `B4-R4-S4` |
+| SkTr_Slot_Betrayed_Coyle | SkTr_Slot_Betrayed_Coyle | `B3-R8-S3` | `B4-R5-S4` |
+| SkTr_Slot_Starborn_Merriday | SkTr_Slot_Starborn_Merriday | `B3-R9-S2` | `B4-R6-S4` |
+
 ## 2. Voice, face and ship
 
 Voice plan in short; the lines themselves are in `story/dialogue/` and `docs/dialogue-index.csv` under the Index speaker key. Face per the Look rule above; a minor's face is its tier's shared preset pair from `minor-hunters.md` "Tier summary".
@@ -86,8 +127,8 @@ Voice plan in short; the lines themselves are in `story/dialogue/` and `docs/dia
 | SkTr_Slot_Rival_Varrick | F | `genericfemale10` | Patience | Spliced plus WHOLE lines, flat and stern takes only (`story/dialogue/patience-varrick.md`) | unique (D78, F-20) | *Vantage* (Q-D4, D220) |
 | SkTr_Slot_Rival_Brask | M | `crimsonfleetmale01` | Brask | Spliced plus WHOLE lines (`story/dialogue/tally-brask.md`) | unique (D78, F-20) | *Bad Penny*, a boarding frigate |
 | SkTr_Slot_Mantis_Marrick | M | `genericmalerough` | Marrick | Spliced plus WHOLE lines through a sealed Spacer helmet (`story/dialogue/marrick.md`, D49, D136) | unique (D78, F-20) | *Wake*, Class B (Q-D4, D220) |
-| SkTr_Slot_Betrayed_Plumb | M | `genericmale02` | Plumb | Spliced plus WHOLE lines, helmet on for every in-person line (`story/dialogue/plumb-and-mags.md`) | unique (D78, F-20) | awaiting D217 draft (story/content gives only "his ship at a Tracker waystation": no name or design) |
-| SkTr_Slot_Betrayed_Coyle | F | `crimsonfleetfemale01` | Mags | Spliced plus WHOLE lines (`story/dialogue/plumb-and-mags.md`) | unique (D78, F-20) | awaiting D217 draft (story/content gives only "her ship at a Fleet hideout": no name or design) |
+| SkTr_Slot_Betrayed_Plumb | M | `genericmale02` | Plumb | Spliced plus WHOLE lines, helmet on for every in-person line (`story/dialogue/plumb-and-mags.md`) | unique (D78, F-20) | *In Triplicate*, a plain grey Tracker Class B patrol interceptor, kept clean and squared off; oversized comms array on the spine; a two-cell brig; self-upgrade 3 is a heavier hull of the same name; parked at the Tracker waystation for his raid (D233) |
+| SkTr_Slot_Betrayed_Coyle | F | `crimsonfleetfemale01` | Mags | Spliced plus WHOLE lines (`story/dialogue/plumb-and-mags.md`) | unique (D78, F-20) | *Good Word*, a patched Crimson Fleet Class B boarding ship in faded Fleet red; a forward docking port and crew bunks for her whole boarding party; when she boards she leaves it docked to yours with a skeleton crew; self-upgrade 3 adds boarders, not guns; parked at a Fleet hideout for her raid (D233) |
 | SkTr_Slot_Starborn_Merriday | M | `genericmale03` | Merriday | Spliced plus WHOLE lines; vanilla generic barks in combat (`story/dialogue/merriday.md`, D90, D136) | unique (D78, F-20); looks ordinary, no Starborn gear (D90) | Class B, unnamed on the register (a middling Class B; D90) |
 | SkTr_Cast_Sayle | F | `crimsonfleetfemale03` | Juno | WHOLE lines only, no splices (D220; `story/content/juno-sayle.md`, `story/dialogue/juno-sayle.md`) | unique: one authored face (D78) | *Unpaid Debt*, a Fleet Class B frigate, repainted dull red |
 
@@ -169,4 +210,5 @@ CLIENT for the tier bosses and the minors comes from the player's state, never f
 - **Bark filters** are needed for Doss, Ilves, Hale and Achterberg (`minor-hunters.md`); the policy per voice type is `docs/bark-policy.md` (WP-033).
 - **Doss's first-contact line** ("How much are they paying you, rook?") is for side players only (D220).
 - **Face presets** are named by the tier summary of `minor-hunters.md`; the actual vanilla preset records are picked in the CK by WP-046 or the art WPs, one male and one female per tier.
-- **Ship records**: the four boss ships and the rivals' ships are signature ships (D60, D181, D184); minors' tier ships come unregistered when taken (D184). Plumb's and Mags's ships await a D217 draft (above).
+- **Ship records**: the four boss ships and the rivals' ships are signature ships (D60, D181, D184); minors' tier ships come unregistered when taken (D184). Plumb's *In Triplicate* and Mags's *Good Word* are D233's; the draft marks both **[verify]**: the base ship record in xEdit and a vanilla FULL-name search for clashes are still to do (the draft checked only `research/` and `story/`).
+- **Kidnap release (D231).** Repo's held companion is freed by the player's act on the hostage, by paying (his buy-off is the ransom), by a trade, or by the time limit (`docs/tuning.md` TM-13), never because he died or was beaten.

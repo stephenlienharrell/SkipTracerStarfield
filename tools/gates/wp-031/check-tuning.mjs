@@ -6,22 +6,45 @@
 //   clocks    every timer row names exactly one of the three clocks (audit P-28); no timed value hides in a
 //             table without a Clock column unless it points at a timer row that has one.
 //   sections  the five subjects of the WP Outputs line each have a section with a table; one quiet window per band.
-//   switch    the price table carries both models behind one named switch, default per mission, marked pending
-//             Stephen (patent self-check §7); the self-check still recommends per mission and no decision row
-//             has settled the model.
+//   switch    the price table carries both models behind one named switch; the default line names the model the
+//             one Decided "price per <model>" row rules (D228 at the time of writing) and cites it; every Decided
+//             row that mentions the price model is cited in section 1, so a later decision row that changes the
+//             model fails this gate until the sheet follows it (G41).
 //   sources   nothing invented: every row's quote is in its cited source, every cited D-ID is Decided, every
-//             number in a value cell is a number of its quote.
+//             number in a value cell is a number of its quote; a story/content source must have a decided status,
+//             and a row sourced from the D233 tuning draft must quote that draft row's value cell (same ID), with
+//             the same price model and the same clock.
+//   missions  D228: per-mission price steps for board contract, side job, heist and arc stage, each a positive
+//             amount in a per mission or both row; per-kill rows hold kill events only; a kill adds 0 outside the
+//             per-kill rows except the first-mark seed; a named-hunter kill is 0 in both models, sourced D228.
 //   bands     the band edges equal D06's, the "leaves below" column is the edge less F-10's hysteresis, and the
 //             independent player's band follows D226.
 import path from "node:path";
-import { run, argValue, decide, projectDir, readText, repoFile, norm, markedTables, loadDecisions, featureBlock, isAwaiting } from "./lib.mjs";
+import { run, argValue, decide, projectDir, readText, repoFile, norm, markedTables, tableAfter, loadDecisions, featureBlock, isAwaiting } from "./lib.mjs";
 
 const CLOCKS = ["universal game time", "local time", "play time"];
-const TOKENS = { clocks: "EVERY TIMER NAMES ITS CLOCK", sections: "TUNING SECTIONS OK", switch: "PRICE SWITCH OK", sources: "TUNING MATCHES SOURCES", bands: "BANDS MATCH D06 F-10 D226" };
+const TOKENS = { clocks: "EVERY TIMER NAMES ITS CLOCK", sections: "TUNING SECTIONS OK", switch: "PRICE SWITCH OK", sources: "TUNING MATCHES SOURCES", bands: "BANDS MATCH D06 F-10 D226", missions: "PER-MISSION PRICES OK" };
 const VALUE_COLS = ["Value", "Amount", "Enters at", "Quiet window"];
 const TIME_UNIT = /\b(seconds?|minutes?|hours?|days?)\b|\b\d+(\.\d+)?\s?s\b/i;
 const ID_REF = /\b(?:[A-Z]{2}-[A-Z0-9]+|D\d+|F-\d+|Q-[A-Z0-9]+|G-\d+|[TFS]\d)\b/g;
 const fail = (out, key, msg) => out.push({ key, msg });
+const DRAFT = "story/content/tuning-and-ship-drafts.md";
+const MODELS = ["per mission", "per kill", "both"];
+
+// The D233 draft's table, one entry per row ID ("**PR-01** (per mission) ..." -> PR-01).
+function draftRows(ctx) {
+  if (ctx.draft) return ctx.draft;
+  const text = readText(path.join(ctx.project, ...DRAFT.split("/")));
+  const status = (text.match(/^status:\s*(.+)$/m) || [])[1] || "";
+  const t = tableAfter(text, /^## The table/);
+  const map = new Map();
+  for (const r of t.rows) {
+    const m = norm(r["Cell"]).match(/^([a-z]{2}-[a-z0-9]+)\b(?:\s*\(([^)]+)\))?/);
+    if (m) map.set(m[1].toUpperCase(), { value: r["Proposed value"], clock: r["Clock / unit"], model: m[2] || null });
+  }
+  ctx.draft = { status, map, rows: t.rows };
+  return ctx.draft;
+}
 
 function numbers(s) {
   return (String(s).replace(ID_REF, " ").match(/\d[\d,]*(?:\.\d+)?/g) || []).map((n) => n.replace(/,/g, "")).filter((n) => Number(n) !== 0);
@@ -117,15 +140,29 @@ const rules = {
     else {
       if (!new RegExp("`0` = per mission").test(t) || !new RegExp("`1` = per kill").test(t)) fail(out, "switch:values", "switch values 0 = per mission and 1 = per kill not stated");
     }
-    if (!t.includes("Default: per mission (pending Stephen, patent self-check §7)")) fail(out, "switch:default", "default not marked per mission (pending Stephen, patent self-check §7)");
+    // The model is settled by the Decided row that says "price per <model>"; every Decided row that mentions the
+    // model must be cited in section 1, and the default line must name the ruled model and cite the ruling row.
+    const mentions = [...ctx.decisions.values()].filter((d) => /^Decided\b/.test(d.status) && /per[- ]mission|per[- ]kill/i.test(d.text));
+    const rulings = mentions.filter((d) => /\bprice per (mission|kill)\b/i.test(d.text));
+    const sec1 = (t.split(/\n## 1\. /)[1] || "").split(/\n## /)[0];
+    for (const d of mentions) if (!new RegExp("\\b" + d.id + "\\b").test(sec1)) fail(out, "switch:decided", d.id + " rules on or tunes the price model but section 1 does not cite it");
+    const line = (t.match(/^\*\*Default: ([^*]+)\.\*\*/m) || [])[1] || "";
+    if (rulings.length !== 1) fail(out, "switch:decided", "expected one Decided row ruling 'price per mission' or 'price per kill', found " + rulings.map((d) => d.id).join(",") + " (" + rulings.length + ")");
+    else {
+      const ruled = "per " + rulings[0].text.match(/\bprice per (mission|kill)\b/i)[1].toLowerCase();
+      if (line !== ruled + " (" + rulings[0].id + ")") fail(out, "switch:default", "default line reads '" + line + "', want '" + ruled + " (" + rulings[0].id + ")'");
+    }
+    if (/pending/i.test(line)) fail(out, "switch:default", "default line still says pending");
     const prices = ctx.tables.get("prices");
     const models = new Set((prices ? prices.rows : []).map((r) => r.Model));
     for (const m of models) if (!["per mission", "per kill", "both"].includes(m)) fail(out, "switch:model", "unknown model " + m);
     if (!models.has("per mission") || !models.has("per kill")) fail(out, "switch:model", "the price table must carry both models");
+    // the per-kill model must still price kills: at least one per-kill kill row with a positive amount
+    const pricedKill = (prices ? prices.rows : []).filter((r) => r.Model === "per kill" && /\bkill(ed)?\b/i.test(r.Event) && !isAwaiting(r.Amount) && /[1-9]/.test(String(r.Amount).replace(/\b[A-Z]{2}-[A-Z0-9]+\b/g, "")));
+    if (!pricedKill.length) fail(out, "switch:model", "no per-kill row prices a kill");
     const sc = readText(repoFile(path.join("docs", "patent-self-check.md")));
     if (!/^## 7\. Per-kill vs per-mission price/m.test(sc) || !/\*\*Recommendation: per-mission/.test(sc)) fail(out, "switch:selfcheck", "patent self-check §7 no longer recommends per-mission");
-    for (const d of ctx.decisions.values()) if (/per[- ]mission|per[- ]kill/i.test(d.text)) fail(out, "switch:decided", d.id + " now rules on the price model; update the default and drop 'pending Stephen'");
-    ctx.notes.push("switch " + sw + "; models in the price table: " + [...models].join(", "));
+    ctx.notes.push("switch " + sw + "; default '" + line + "'; model rows cited: " + mentions.map((d) => d.id).join(",") + "; models in the price table: " + [...models].join(", "));
   },
 
   sources(ctx, out) {
@@ -148,6 +185,20 @@ const rules = {
           fail(out, key, "quote not found in " + r.Source + ": " + r.Quote);
           continue;
         }
+        const srcName = String(r.Source).trim();
+        if (/^story\/content\//.test(srcName)) {
+          const st = (src.text.match(/^status:\s*(.+)$/m) || [])[1] || "";
+          if (!/^decided\b/i.test(st)) fail(out, key, srcName + " status is '" + st + "', not decided");
+        }
+        if (srcName === DRAFT) {
+          const d = draftRows(ctx).map.get(r.ID);
+          if (!d) fail(out, key, "no row " + r.ID + " in " + DRAFT);
+          else {
+            if (!norm(d.value).includes(norm(r.Quote))) fail(out, key, "quote is not in the draft's " + r.ID + " value cell");
+            if (r.Model !== undefined && d.model && d.model !== r.Model) fail(out, key, "model " + r.Model + ", the draft's " + r.ID + " row says " + d.model);
+            if (r.Clock !== undefined && !norm(d.clock).includes(norm(r.Clock))) fail(out, key, "clock " + r.Clock + ", the draft's " + r.ID + " row says " + d.clock);
+          }
+        }
         if (t.name === "bands") continue; // computed column, checked by the bands rule
         const qn = new Set(numbers(r.Quote));
         for (const c of VALUE_COLS) {
@@ -157,6 +208,37 @@ const rules = {
       }
     }
     ctx.notes.push("sourced rows checked: " + n);
+  },
+
+  missions(ctx, out) {
+    const d228 = ctx.decisions.get("D228");
+    if (!d228 || d228.status !== "Decided") return fail(out, "missions:D228", "D228 not Decided");
+    const rows = (ctx.tables.get("prices") || { rows: [] }).rows;
+    const amount = (r) => (isAwaiting(r.Amount) ? NaN : Number(((String(r.Amount).replace(ID_REF, " ").match(/\d[\d,]*/) || ["0"])[0]).replace(/,/g, "")));
+    const steps = [
+      ["board-contract", /board contract completed/i],
+      ["side-job", /side job completed/i],
+      ["heist", /heist completed/i],
+      ["arc-stage", /arc-quest completion/i],
+    ];
+    for (const [k, re] of steps) {
+      const hit = rows.filter((r) => re.test(r.Event) && !/\bkill/i.test(r.Event) && (r.Model === "per mission" || r.Model === "both"));
+      if (!hit.length) fail(out, "missions:" + k, "no per mission or both row for the " + k + " step");
+      for (const r of hit) if (!(amount(r) > 0)) fail(out, "missions:" + k, r.ID + " amount '" + r.Amount + "' is not a positive price");
+    }
+    for (const r of rows) {
+      if (!MODELS.includes(r.Model)) fail(out, "missions:model:" + r.ID, "unknown model " + r.Model);
+      const kill = /\bkill(ed)?\b/i.test(r.Event);
+      if (r.Model === "per kill" && !kill) fail(out, "missions:perkill:" + r.ID, "a per-kill row must be a kill event (switch = 1 only)");
+      if (kill && r.Model !== "per kill" && amount(r) !== 0 && !/first mark/i.test(r.Event)) fail(out, "missions:kill:" + r.ID, "a kill adds a price outside the per-kill rows");
+    }
+    const named = rows.filter((r) => /named hunters? killed/i.test(r.Event));
+    if (named.length !== 1) fail(out, "missions:named", "expected one named-hunter kill row, found " + named.length);
+    else {
+      const r = named[0];
+      if (r.Model !== "both" || amount(r) !== 0 || r.Source !== "D228" || !norm(d228.text).includes(norm(r.Quote))) fail(out, "missions:named", r.ID + " must be model both, amount 0, sourced and quoted from D228");
+    }
+    ctx.notes.push("per-mission steps: " + steps.map(([k, re]) => k + "=" + rows.filter((r) => re.test(r.Event) && !/\bkill/i.test(r.Event) && r.Model !== "per kill").map((r) => r.ID + ":" + amount(r)).join("/")).join(" ") + "; per-kill rows: " + rows.filter((r) => r.Model === "per kill").map((r) => r.ID).join(","));
   },
 
   bands(ctx, out) {

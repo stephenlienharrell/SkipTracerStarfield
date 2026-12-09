@@ -1,0 +1,62 @@
+{
+  "comment": "Rules for tools/pc/text_lint.py (WP-037; plan/03 s.4.1). Sources: D131 (title, plugin file name, never the banned word of D131 (carried from D23; spelled here only as a pattern so the word itself never appears in the repo)), D24 and D139 (a hunter line refers only to that hunter's own encounters with the player: no other hunter named, no NPC changed because of another), D168 (Merriday's run-1 lines carry hindsight-only tells), D160 (Mantis lore: the Mantis before the player was Doriane Voclain, the lair is hers, Leon is her son). Hunter names from story/dialogue/README.md and story/content/minor-hunters.md (2026-12-09); WP-031's docs/roster.md is the source once it exists: update this list from it. Regexes are Python syntax; 'i' in flags = ignore case.",
+  "hunters": [
+    {"key": "varrick",    "speaker": ["varrick", "patience"], "names": ["Odile Varrick", "Varrick", "Odile"], "nicknames": ["\"Patience\""]},
+    {"key": "brask",      "speaker": ["brask", "tally"],      "names": ["Teodor Brask", "Brask", "Teodor"], "nicknames": ["Tally"]},
+    {"key": "plumb",      "speaker": ["plumb"],               "names": ["Plumb"], "nicknames": []},
+    {"key": "mags",       "speaker": ["mags", "coyle"],       "names": ["Mags Coyle", "Coyle", "Mags"], "nicknames": []},
+    {"key": "marrick",    "speaker": ["marrick", "shadow"],   "names": ["Joss Marrick", "Marrick", "Joss"], "nicknames": ["Mantis's Shadow"]},
+    {"key": "merriday",   "speaker": ["merriday", "hollis"],  "names": ["Hollis Merriday", "Merriday", "Hollis"], "nicknames": []},
+    {"key": "tolliver",   "speaker": ["tolliver"],    "names": ["Tick Tolliver", "Tolliver"], "nicknames": ["Tick"]},
+    {"key": "harrow",     "speaker": ["harrow", "ines"],      "names": ["Ines Harrow", "Harrow", "Ines"], "nicknames": []},
+    {"key": "pell",       "speaker": ["pell", "augustin"],    "names": ["Augustin Pell", "Pell", "Augustin"], "nicknames": []},
+    {"key": "rhee",       "speaker": ["rhee", "lasko"],       "names": ["Lasko Rhee", "Rhee", "Lasko"], "nicknames": []},
+    {"key": "callow",     "speaker": ["callow", "scrapjack"], "names": ["Hob Callow", "Callow"], "nicknames": ["Scrapjack"]},
+    {"key": "marsh",      "speaker": ["dellamarsh", "della", "tinder"], "names": ["Della Marsh", "Della"], "nicknames": []},
+    {"key": "pruett",     "speaker": ["pruett"],              "names": ["Abel Pruett", "Pruett"], "nicknames": []},
+    {"key": "lund",       "speaker": ["lund", "magpie"],      "names": ["Petra Lund", "Petra"], "nicknames": []},
+    {"key": "quell",      "speaker": ["quell", "notary"],     "names": ["Mara Quell", "Quell"], "nicknames": []},
+    {"key": "vey",        "speaker": ["ruslan", "twojumps"],  "names": ["Ruslan Vey", "Ruslan"], "nicknames": []},
+    {"key": "sato",       "speaker": ["emilsato", "tailor"],  "names": ["Emil Sato", "Emil"], "nicknames": []},
+    {"key": "adebayo",    "speaker": ["adebayo", "tollgate"], "names": ["Bryn Adebayo", "Adebayo"], "nicknames": []},
+    {"key": "doss",       "speaker": ["doss", "hullbreaker"], "names": ["Garrick Doss", "Garrick"], "nicknames": ["Hullbreaker"]},
+    {"key": "ilves",      "speaker": ["ilves", "shrapnel"],   "names": ["Tamar Ilves", "Ilves"], "nicknames": []},
+    {"key": "ardanza",    "speaker": ["ardanza"],             "names": ["Lazlo Ardanza", "Ardanza"], "nicknames": []},
+    {"key": "sorel",      "speaker": ["sorel", "wildcard"],   "names": ["Dagny Sorel", "Sorel", "Dagny"], "nicknames": []},
+    {"key": "hale",       "speaker": ["konstantin", "bastion"], "names": ["Konstantin Hale", "Konstantin"], "nicknames": []},
+    {"key": "achterberg", "speaker": ["achterberg"],          "names": ["Rosalind Achterberg", "Achterberg", "Rosalind"], "nicknames": []},
+    {"key": "kael",       "speaker": ["kael", "quietmoney"],  "names": ["Idris Kael", "Kael", "Idris"], "nicknames": []},
+    {"key": "grey",       "speaker": ["odalys", "lastcall"],  "names": ["Odalys Grey", "Odalys"], "nicknames": []}
+  ],
+  "d24_changed": [
+    {"re": "\\b(?:another|other|the other|that other|the last|your last) hunters?\\b", "flags": "i", "msg": "refers to another hunter (D24, D139)"},
+    {"re": "\\b(?:took|take|taking|filled?|filling) (?:his|her|their) (?:place|spot|seat|slot|job|contract|bounty)\\b", "flags": "i", "msg": "a vacancy filled by another NPC (D24: no vacancy filling)"},
+    {"re": "\\b(?:promoted|promotion|moved up the board|replac(?:e|ed|ing) (?:him|her|them))\\b", "flags": "i", "msg": "a promotion or replacement (D24)"},
+    {"re": "\\bwhat (?:you did|happened) to (?:him|her|them)\\b", "flags": "i", "msg": "a change caused by what happened to someone else (D139)"}
+  ],
+  "banned_word": [{"re": "n[e]m[e]sis", "flags": "i", "msg": "the banned word is never used (D131, carried from D23)"}],
+  "title": [
+    {"re": "\\bSkip[ -]?Tracers\\b", "flags": "i", "msg": "plural; the title is \"Skip Tracer: Settled Systems\" (D131)"},
+    {"re": "\\bSkip-Tracer\\b", "flags": "i", "msg": "hyphenated; the title is \"Skip Tracer: Settled Systems\" (D131)"},
+    {"re": "\\b(?!SkipTracer\\b)[Ss][Kk][Ii][Pp][Tt][Rr][Aa][Cc][Ee][Rr]\\b", "flags": "", "msg": "plugin-name casing; the file is SkipTracer.esm and the title \"Skip Tracer: Settled Systems\" (D131)"},
+    {"re": "\\bSkipTracer\\.(?:esp|esl)\\b", "flags": "i", "msg": "wrong plugin file; it is SkipTracer.esm (D131)"},
+    {"re": "\\bSkip Tracer\\s*[-\\u2013\\u2014|]\\s*Settled Systems\\b", "flags": "", "msg": "wrong separator; the title is \"Skip Tracer: Settled Systems\" (D131)"},
+    {"re": "\\bSkip Tracer\\s+Settled Systems\\b", "flags": "", "msg": "missing colon; the title is \"Skip Tracer: Settled Systems\" (D131)"},
+    {"re": "\\bSkip Tracer:\\s*(?!Settled Systems\\b|Born of the Stars\\b)[A-Z]", "flags": "", "msg": "unknown subtitle (D131: Settled Systems; D79/D131: Born of the Stars)"},
+    {"re": "\\bOn the Run\\b", "flags": "", "msg": "the old code name (D23, superseded by D131); a vanilla quest of that name needs its own wording"}
+  ],
+  "hindsight_speakers": ["merriday", "hollis"],
+  "hindsight": [
+    {"re": "\\b(?:Starborn|Unity|multiverse|universes?|Artifacts?|Emissary|powers?)\\b", "flags": "i", "msg": "names the Starborn truth in run 1 (D168: hindsight-only tells)"},
+    {"re": "\\b(?:past lives?|another life|last time around|this time around|again and again|every time you|I remember you|we've met before|we have met before|lifetimes?)\\b", "flags": "i", "msg": "an overt tell in run 1 (D168: tells read as ordinary swagger in run 1)"}
+  ],
+  "mantis_lore": [
+    {"re": "\\bdead man'?s name\\b", "flags": "i", "msg": "the Mantis before you was Doriane Voclain, a woman (D160)"},
+    {"re": "\\b(?:old|first|previous|last|real|original|former) Mantis\\b[^.!?]{0,60}\\b(?:he|his|him|himself)\\b", "flags": "i", "msg": "the previous Mantis was Doriane Voclain, a woman (D160)"},
+    {"re": "\\bMantis\\b[^.!?]{0,40}\\bwas a man\\b", "flags": "i", "msg": "the previous Mantis was a woman, Doriane Voclain (D160)"},
+    {"re": "\\b(?:Leon|Marrick|the Hollow Wake|the Shadow)'s lair\\b", "flags": "i", "msg": "the lair is Doriane Voclain's (D160)"},
+    {"re": "\\bLeon(?:'s)? (?:father|dad|husband|brother)\\b|\\b(?:Doriane|Voclain)'s (?:daughter|husband|brother|father)\\b", "flags": "i", "msg": "Leon is Doriane Voclain's son (D160)"}
+  ],
+  "typos": ["teh", "recieve", "recieved", "seperate", "occured", "definately", "wierd", "untill", "accross", "alot", "thier", "becuase", "goverment", "neccessary", "occurence", "persistant", "refered", "sucess", "tommorow", "truely", "wich", "arguement", "begining", "beleive", "calender", "comming", "existance", "foriegn", "independant", "millenium", "noticable", "posession", "publically", "reccomend", "suprise", "threshhold", "freind", "bounites", "huntre", "credtis", "contarct", "captian"],
+  "cite": {"re": "\\bD\\d{1,3}\\b", "msg": "row cites no D-ID"}
+}

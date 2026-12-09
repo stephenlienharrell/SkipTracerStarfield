@@ -1,0 +1,4 @@
+# POSITIVE CONTROL for leaf-wp-037.1:G21: the old load-order rule (audit P-39b, TP-08).
+ID: E1-X95
+CONSOLE: help SkTr_Core 4 QUST
+PASS: the top byte equals the index in plugins.txt

@@ -1,0 +1,12 @@
+# Pinned Python packages for tools\pc\ (WP-037; MASTER-PLAN section 1.2 A3).
+# Install on bor into the repo venv, never with a bare python3:
+#   py -3 -m venv E:\SkipTracerDev\repo\.venv
+#   E:\SkipTracerDev\repo\.venv\Scripts\python.exe -m pip install -r E:\SkipTracerDev\repo\tools\pc\requirements.txt
+# Every package (transitive ones too) is pinned with ==; wheels exist for CPython 3.12 and 3.13
+# on win_amd64 and manylinux x86_64. Plain signal processing and screen capture only, no ML.
+numpy==2.2.6
+soundfile==0.13.1
+soundcard==0.4.4
+mss==10.1.0
+cffi==1.17.1
+pycparser==2.22

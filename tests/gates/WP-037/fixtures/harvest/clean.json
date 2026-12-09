@@ -1,0 +1,22 @@
+{
+  "comment": "leaf-wp-037.1:G18 clean case: every path is one sktr_ck_harvest.py knows. Files are created in a temp copy (binary extensions are gitignored, so the tree is built from this list).",
+  "overwrite": {
+    "SkipTracer.esm": "TES4 fake plugin saved by the CK, v2",
+    "SkTr_Proto_WP012.esm": "TES4 fake throwaway gate plugin",
+    "Scripts/SkTr/Ledger.pex": "fake compiled SkTr:Ledger",
+    "Scripts/Source/SkTr/Ledger.psc": "ScriptName SkTr:Ledger extends Quest\r\n; edited in the CK\r\n",
+    "Scripts/Source/Fragments/Quests/QF_SkTr_Core_00000800.psc": "ScriptName Fragments:Quests:QF_SkTr_Core_00000800 extends Quest Hidden\r\n",
+    "Scripts/Fragments/Quests/QF_SkTr_Core_00000800.pex": "fake compiled fragment",
+    "Meshes/Actors/Character/FaceGenData/FaceGeom/SkipTracer.esm/00000801.nif": "fake facegen mesh",
+    "Sound/Voice/SkipTracer.esm/genericmalerough/00000900_1.wem": "fake voice"
+  },
+  "work": {
+    "SkipTracer.esm": "TES4 fake plugin, v1 from the last harvest"
+  },
+  "expectRepo": ["scripts/Source/SkTr/Ledger.psc", "scripts/Source/Fragments/Quests/QF_SkTr_Core_00000800.psc"],
+  "expectWork": ["SkipTracer.esm", "Scripts/SkTr/Ledger.pex", "Scripts/Source/SkTr/Ledger.psc",
+                 "Scripts/Source/Fragments/Quests/QF_SkTr_Core_00000800.psc", "Scripts/Fragments/Quests/QF_SkTr_Core_00000800.pex",
+                 "Meshes/Actors/Character/FaceGenData/FaceGeom/SkipTracer.esm/00000801.nif",
+                 "Sound/Voice/SkipTracer.esm/genericmalerough/00000900_1.wem"],
+  "expectMods": ["SkTr-Proto-WP012/SkTr_Proto_WP012.esm"]
+}

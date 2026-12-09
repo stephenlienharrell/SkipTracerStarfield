@@ -1,0 +1,18 @@
+{
+  "comment": "leaf-wp-037.1:G11. Each must-flag fixture, linted with --all, must be flagged by its rule and by no other rule; the clean fixtures must pass --all. banned-word.md is written by the gate from banned-word.rot13.md (ROT13) into a temp folder, so the banned word itself never sits in the repo.",
+  "mustFlag": {
+    "typos.md": "typos",
+    "title.md": "title",
+    "d24-named.md": "d24",
+    "d24-changed.md": "d24",
+    "d24-dump.tsv": "d24",
+    "hindsight.md": "hindsight",
+    "mantis-lore.md": "mantis-lore",
+    "cite.md": "cite",
+    "banned-word.md": "banned-word"
+  },
+  "clean": [
+    "clean.md",
+    "clean-dump.tsv"
+  ]
+}

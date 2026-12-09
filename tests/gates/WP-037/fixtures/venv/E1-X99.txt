@@ -1,0 +1,4 @@
+# POSITIVE CONTROL for leaf-wp-037.1:G17: a case file that calls Python directly.
+ID: E1-X99
+STEP: python3 tools/pc/sktr_log.py rate E1-X99
+PASS: never used

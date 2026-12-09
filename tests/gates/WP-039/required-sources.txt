@@ -1,0 +1,16 @@
+# Required sources for docs/title-check.md (leaf-wp-039.1:G1). One line each: id | what the acceptance or brief names | regex matched against the Source cell
+# Trademark records (acceptance: "public trademark records", "the old SKIPTRACERS mark"; brief: USPTO search / TSDR, EUIPO, WIPO)
+uspto-search | USPTO trademark search | USPTO Trademark Search
+uspto-tsdr | USPTO TSDR status | TSDR
+skiptracers | the old SKIPTRACERS mark (US serial 75866053) | SKIPTRACERS.*75866053
+euipo | EUIPO eSearch or TMview | EUIPO
+wipo | WIPO Global Brand Database | WIPO
+# Game titles (acceptance: "game ... titles"; brief: Steam, itch.io, IGDB/MobyGames)
+steam | Steam | Steam
+itch | itch.io | itch\.io
+igdb | IGDB | IGDB
+mobygames | MobyGames | MobyGames
+# Mod titles (acceptance: "mod titles", "Nexus Starfield mod 3617"; brief: Nexus Mods Starfield incl. mod 3617, Bethesda Creations)
+nexus-3617 | Nexus Starfield mod 3617 | Nexus.*Starfield.*3617
+nexus-starfield | other Nexus Starfield mod titles | Nexus.*Starfield.*other
+creations | Bethesda Creations | Bethesda Creations

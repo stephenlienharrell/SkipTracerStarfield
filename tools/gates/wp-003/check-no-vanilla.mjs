@@ -42,7 +42,10 @@ function scan(cwd) {
     else if (ext === ".ba2" && !/^skiptracer/i.test(base)) flag(file, "R2", "archive not named SkipTracer*");
     if (parts.slice(0, -1).some((p) => p.toLowerCase() === "vanilla")) flag(file, "R3", "inside a Vanilla folder");
 
-    if (ext === ".psc") {
+    // m0 contract rev 4 (orchestrator, 2026-12-09): our own lint fixtures and CK fragment drafts live
+    // outside scripts/Source by design; R1-R3 and R6 still apply to them, R4/R5 (placement and namespace) do not.
+    const OWN_FIXTURE_PREFIXES = ["tests/gates/", "tools/lint/fixtures/", "docs/parts/"];
+    if (ext === ".psc" && !OWN_FIXTURE_PREFIXES.some((p) => lower.startsWith(p))) {
       const inSkTr = lower.startsWith("scripts/source/sktr/");
       const inFragments = lower.startsWith("scripts/source/fragments/");
       if (!inSkTr && !inFragments) flag(file, "R4", "Papyrus source outside scripts/Source/SkTr/ and scripts/Source/Fragments/");

@@ -1,0 +1,20 @@
+{
+  "_about": "Key prefix(es) that stand for each dump key group plan/03 §8.1 names (leaf-prep-b1.1:G8). A group is present when at least one dump key starts with one of its prefixes. Written by the cloud prep; later WPs keep the prefixes and add keys under them (roster entries as roster.<nn>.<field>, which sktr_log.py roster-diff groups by entry).",
+  "ledger": ["ledger."],
+  "band": ["band"],
+  "prices": ["price."],
+  "side": ["side"],
+  "ranks": ["rank."],
+  "director phase and timers": ["director.phase", "director.timers"],
+  "roster entries": ["roster."],
+  "live actors": ["actors.live"],
+  "encounter quests": ["enc."],
+  "flags": ["flag."],
+  "compat flags": ["compat."],
+  "vanilla quest reads": ["vanilla."],
+  "capture and kidnap state": ["capture.", "kidnap."],
+  "arc state": ["arc."],
+  "game_days=": ["game_days"],
+  "debug_mode=": ["debug_mode"],
+  "test_quests_running=": ["test_quests_running"]
+}

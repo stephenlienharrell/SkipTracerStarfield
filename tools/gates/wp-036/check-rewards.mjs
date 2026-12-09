@@ -13,7 +13,8 @@
 //   names       uniques, other named rewards and Commendations match item-names-v1.md exactly (D191, with
 //               Camulus Fire Control); every non-awaiting reward name comes verbatim from a decided source
 //   clash       the D222 names stand in their rows; no reward name equals a quest or ending title or another
-//               reward name; the Elusive cosmetic and Eleos note options are 2-3 each and clash-free (D196, N25)
+//               reward name; the Elusive cosmetic and Eleos note options are 2-3 each and clash-free (D196, N25);
+//               the Elusive, Eleos and rank-4 rows carry Stephen's D234 pick, one of the drafted options
 //   lint        player-facing name and text cells name no other hunter and no other NPC's fate (D24, D139)
 //   selfonly    every crew perk, rank-4 option and perk changes only the player, ship or pay (D190, D24)
 //   globals     every number in a value cell is the default of a global named on its row (F-87)
@@ -33,7 +34,8 @@
 //   bands       band after each ending equals D187
 //   outputs     every output the WP names is present and complete
 //   records     the record count adds up and matches the tables
-//   awaiting    every awaiting cell points to an item of §17, and every §17 item has a suggestion and reason
+//   awaiting    every awaiting cell points to an item of §17, every §17 item has a suggestion and reason, and
+//               no cell still awaits an item whose Decided cell cites a Decided row (D234)
 import path from "node:path";
 import {
   run, argValue, projectDir, readText, docPath, norm, decide, markedTables, table, tableAfter,
@@ -182,13 +184,13 @@ function ruleNames() {
   const comm = table(T, "commendations").rows.map((r) => r.Name);
   for (const c of src.comm) if (!comm.includes(c)) fail("names:" + c, "Commendation from item-names-v1.md missing or misspelled");
   for (const c of comm) if (!src.comm.includes(c)) fail("names:" + c, "Commendation not in item-names-v1.md");
-  // 4. nothing invented: every non-awaiting Name comes verbatim from item-names, decisions D222/D225 or spec §8
+  // 4. nothing invented: every non-awaiting Name comes verbatim from item-names, decisions D222/D225/D234 or spec §8
   const spec = readText(P("story", "rewards", "rewards-design-v1.md"));
   const spec8 = spec.split(/^## 8\. /m)[1].split(/^## 9\. /m)[0];
-  const pool = src.text + "\n" + decisionText(decisions, "D222") + "\n" + decisionText(decisions, "D225") + "\n" + spec8;
+  const pool = src.text + "\n" + decisionText(decisions, "D222") + "\n" + decisionText(decisions, "D225") + "\n" + decisionText(decisions, "D234") + "\n" + spec8;
   for (const r of namedRows()) {
     if (isAwaiting(r.Name)) continue;
-    if (!pool.includes(r.Name)) fail("names:" + r.Name, "name not found in item-names-v1.md, D222, D225 or spec §8: invented?");
+    if (!pool.includes(r.Name)) fail("names:" + r.Name, "name not found in item-names-v1.md, D222, D225, D234 or spec §8: invented?");
   }
 }
 
@@ -207,15 +209,36 @@ function d222() {
   };
 }
 
+// Stephen's picks among the drafted options (D234, "rewards picks are good"), read from the row.
+function d234() {
+  const d = decisions.get("D234");
+  if (!d) throw new Error("decision row missing: D234");
+  if (!/^Decided/.test(d.status)) throw new Error("D234 is '" + d.status + "', not Decided");
+  const get = (re, what) => {
+    const m = d.text.match(re);
+    if (!m) throw new Error("D234 does not give the " + what);
+    return m[1];
+  };
+  return {
+    elusive: get(/Elusive cosmetic \*([^*]+)\*/, "Elusive cosmetic"),
+    eleos: get(/Eleos note \*([^*]+)\*/, "Eleos note"),
+    rank4: get(/rank-4 perk \*([^*]+)\*/, "rank-4 perk"),
+  };
+}
+
 function rewardNameSet() {
   // reward names: items, perks, places, Commendations, the 18 uniques and the drafted options. Ship names and
   // rank titles are not in it: D191 approves the weapon names shared with their own ships, and D180 the ranks.
+  // "group" ties a drafted option to the named row it was drafted for (N-27, N-28 from the For cell; the
+  // rank-4 options to the named rank-4 row), so the picked option may share its name with that row only.
   const names = [];
-  for (const r of namedRows()) if (!isAwaiting(r.Name)) names.push({ name: r.Name, where: "named " + r.ID });
+  const named = namedRows();
+  const rank4Row = named.find((r) => /rank 4 perk/i.test(r.Kind));
+  for (const r of named) if (!isAwaiting(r.Name)) names.push({ name: r.Name, where: "named " + r.ID, group: r.ID, named: true });
   for (const r of table(T, "uniques").rows) names.push({ name: r.Name, where: "uniques " + r.ID });
   for (const r of table(T, "commendations").rows) names.push({ name: r.Name, where: "commendations " + r.ID });
-  for (const r of table(T, "name-options").rows) names.push({ name: r["Suggested name"], where: "name-options " + r.ID });
-  for (const r of table(T, "rank4-options").rows) names.push({ name: r["Suggested name"], where: "rank4-options " + r.Option });
+  for (const r of table(T, "name-options").rows) names.push({ name: r["Suggested name"], where: "name-options " + r.ID, group: (String(r.For).match(/\b(N-\d+)\b/) || [])[1] });
+  for (const r of table(T, "rank4-options").rows) names.push({ name: r["Suggested name"], where: "rank4-options " + r.Option, group: rank4Row && rank4Row.ID });
   return names;
 }
 
@@ -239,21 +262,35 @@ function ruleClash() {
   for (const m of d196.matchAll(/\*([^*]+)\*/g)) titles.add(norm(m[1]));
   const names = rewardNameSet();
   for (const n of names) if (titles.has(norm(n.name))) fail("clash:title:" + n.name, n.where + " reuses a quest or ending title");
-  // no two rewards share a name (a reward listed twice must not be listed with the same ID twice)
+  // no two rewards share a name; the one exception is a named row and the option picked for it (same group)
   const seen = new Map();
   for (const n of names) {
     const k = norm(n.name);
-    if (seen.has(k)) fail("clash:dup:" + n.name, n.where + " and " + seen.get(k) + " share a name");
-    else seen.set(k, n.where);
+    const prior = seen.get(k) || [];
+    for (const p of prior) {
+      const picked = p.group && p.group === n.group && p.named !== n.named;
+      if (!picked) fail("clash:dup:" + n.name, n.where + " and " + p.where + " share a name");
+    }
+    seen.set(k, prior.concat([n]));
   }
-  // the Elusive cosmetic and the Eleos note: 2-3 options each, clash-free (covered above), awaiting Stephen
+  // the Elusive cosmetic and the Eleos note: 2-3 options each, clash-free (covered above); the named row
+  // carries Stephen's pick as D234 records it, and that pick is one of the drafted options (D178, N25)
+  const pick = d234();
   const opts = table(T, "name-options").rows;
   for (const [what, re] of [["elusive", /Elusive/i], ["eleos", /Eleos/i]]) {
-    const n = opts.filter((r) => re.test(r.For)).length;
-    if (n < 2 || n > 3) fail("clash:options:" + what, n + " options; D178/N25 asks 2-3 for Stephen to pick");
+    const mine = opts.filter((r) => re.test(r.For));
+    if (mine.length < 2 || mine.length > 3) fail("clash:options:" + what, mine.length + " options; D178/N25 asks 2-3 for Stephen to pick");
+    if (!mine.some((r) => r["Suggested name"] === pick[what])) fail("clash:pick:" + what, "D234's pick '" + pick[what] + "' is not one of the drafted options");
     const row = named.find((r) => re.test(r.Kind));
-    if (!row || !isAwaiting(row.Name)) fail("clash:options:" + what, "the named row must stay awaiting until Stephen picks");
+    if (!row || row.Name !== pick[what]) fail("clash:pick:" + what, "the named row is '" + (row && row.Name) + "', D234 records Stephen's pick '" + pick[what] + "'");
   }
+  // the rank-4 perk: D234's pick is a drafted option, and the named row and the perk row carry it (D209)
+  const r4opts = table(T, "rank4-options").rows;
+  if (!r4opts.some((r) => r["Suggested name"] === pick.rank4)) fail("clash:pick:rank4", "D234's pick '" + pick.rank4 + "' is not one of the rank-4 options");
+  const r4named = named.find((r) => /rank 4 perk/i.test(r.Kind));
+  if (!r4named || r4named.Name !== pick.rank4) fail("clash:pick:rank4", "the named rank-4 row is '" + (r4named && r4named.Name) + "', D234 records '" + pick.rank4 + "'");
+  const r4perk = table(T, "perks").rows.find((r) => /rank 4 perk/i.test(r.Effect));
+  if (!r4perk || r4perk.Name !== pick.rank4) fail("clash:pick:rank4", "the rank-4 perk row is '" + (r4perk && r4perk.Name) + "', D234 records '" + pick.rank4 + "'");
 }
 
 // Columns whose text a player reads (names, card text, award lines) per table.
@@ -712,6 +749,20 @@ function ruleAwaiting() {
         const ref = [...String(v).matchAll(/\b([AVQ]-\d{2})\b/g)].map((m) => m[1]);
         const ok = ref.some((x) => ids.has(x)) || new RegExp("\\b" + String(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(where);
         if (!ok) fail("awaiting:" + name + ":" + id, "'" + c + "' awaits Stephen but no §17 item lists it");
+      }
+    }
+  }
+  // an item §17 records as decided (its Decided cell cites a Decided row) is awaited by no cell any more
+  for (const r of aw) {
+    const cites = [...String(r.Decided || "").matchAll(/\bD(\d{2,3})\b/g)].map((m) => "D" + m[1]);
+    const decided = cites.some((d) => decisions.has(d) && /^Decided/.test(decisions.get(d).status));
+    if (!decided) continue;
+    for (const [name, t] of T) {
+      if (name === "awaiting") continue;
+      for (const row of t.rows) {
+        for (const v of Object.values(row)) {
+          if (isAwaiting(v) && new RegExp("\\b" + r.ID + "\\b").test(v)) fail("awaiting:stale:" + r.ID, name + " " + rowId(row) + " still awaits " + r.ID + ", which §17 records as decided (" + cites.join(", ") + ")");
+        }
       }
     }
   }

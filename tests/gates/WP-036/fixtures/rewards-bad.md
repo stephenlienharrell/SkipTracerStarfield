@@ -3,9 +3,9 @@
 
 Written by WP-036 (leaf-wp-036.1) on 2026-12-09. Feature blocks F-87 (reward ledger and pay; D999, D02), F-88 (signature uniques and drops), F-89 (reward ships and the Camulus module), F-90 (perks, titles and side ranks), F-91 (side rooms and the Ledger Wall), F-92 (converted hunters as crew), F-93 (ending rewards and band after) in `plan/01-technical-features.md`. Read by the reward WPs that build those features, by WP-040 (ledger), WP-071 (price sources), WP-107 (Open Season) and WP-111 (challenge contracts).
 
-**Sources, in order of authority.** Decision rows in `story/decisions.md` (D178-D209, D222, D225, D228-D233 and the older rows they cite) win over everything else. Then the spec `story/rewards/rewards-design-v1.md` (adopted by D178), the names file `story/rewards/item-names-v1.md` (approved by D191, completed by D222), the repo's `docs/roster.md` and `docs/tuning.md` (WP-031), `docs/patent-self-check.md` (WP-028) and the decided drafts in `story/content/` (D217, D220). Technique: `research/rewards/02-reward-implementation-tech.md`. WP-035's results had not landed when this was written; nothing here depends on them.
+**Sources, in order of authority.** Decision rows in `story/decisions.md` (D178-D209, D222, D225, D228-D233, D234 and the older rows they cite) win over everything else. Then the spec `story/rewards/rewards-design-v1.md` (adopted by D178), the names file `story/rewards/item-names-v1.md` (approved by D191, completed by D222), the repo's `docs/roster.md` and `docs/tuning.md` (WP-031), `docs/patent-self-check.md` (WP-028) and the decided drafts in `story/content/` (D217, D220). Technique: `research/rewards/02-reward-implementation-tech.md`. WP-035's results had not landed when this was written; nothing here depends on them.
 
-**What this sheet invents: nothing silently.** Every value cell names its source. Where no decided source gives a name or a number this sheet needs, the cell reads **awaiting name (D217)** or **awaiting value (D217)**, and the suggestion and its reason sit in §17 for Stephen to accept or change in one go. A suggestion is never built until Stephen has picked it. Stephen checks every name and the whole pay table before the reward WPs start (WP-036 "Runs: S").
+**What this sheet invents: nothing silently.** Every value cell names its source. Where no decided source gave a name or a number this sheet needs, the cell read "awaiting name" or "awaiting value" (D217), and the suggestion and its reason went to Stephen in §17. Stephen approved every §17 suggestion on 2026-12-09 ("rewards picks are good", decision D234), so every such cell now carries the D234 name or value, and each one cites D234. The list he approved also pointed him to the names (§4, §5, §10, §13) and the pay table (§2, §15, §16) of this sheet (WP-036 "Runs: S").
 
 **Tags used in value cells.** `(D183 x1.15)`: the spec's §2 number times 1.15, rounded to the credit (every product is a whole number). `(vanilla)`: a vanilla value we read, never ours to tune, so it has no global. Every other number has a global (`SkTr_G_<Name>`, docs/naming.md) listed in §16, so tuning needs no rebuild (F-87).
 
@@ -46,7 +46,7 @@ Notes. PAY-05 is derived, not quoted: the spec gives no separate "Wow" row, but 
 | PM-03 | Astra, vanilla worth (Stache trades 1/2/3 Astra for a Rare/Epic/Legendary item) | 5,000 (vanilla) | none: vanilla value | spec §2; research 01 §1.4 |
 | PM-04 | The Key's fixer buys Astra (Fleet players can't use Stache, D83) | 3,000 credits each | none | spec §11, F-87 |
 | PM-05 | *Big Score* vault cut | 5 Astra | SkTr_G_Pay_BigScoreAstra | D183 |
-| PM-06 | Fleet pay keeps up with your Tracker price: base pay plus a cut that grows with your band | awaiting value (D217): suggested +10% of PAY-01 per band above 0 (§17 V-03) | SkTr_G_Pay_FleetBandCutPct | D66, spec §2 |
+| PM-06 | Fleet pay keeps up with your Tracker price: base pay plus a cut that grows with your band | +10% of PAY-01 for each band of your Tracker price (D234, §17 V-03) | SkTr_G_Pay_FleetBandCutPct | D66, D234, spec §2 |
 | PM-07 | Harrow's crew perk *Bring 'Em Breathing*: live captures on the board pay more | +10% of the contract pay | SkTr_G_Crew_HarrowCapturePct | D190, D222, spec §8 |
 | PM-08 | Rhee's crew perk *Outbid*: board and kiosk-job pay | +10% of the job pay | SkTr_G_Crew_RheeJobPct | D190, spec §8 |
 | PM-09 | Uplift over the spec's §2 table | 15% | SkTr_G_Pay_UpliftPct | D183 |
@@ -86,15 +86,15 @@ One row per named hunter of `docs/roster.md` (slot IDs are the roster's). Ending
 | SkTr_Slot_Mantis_Marrick | Joss Marrick | story hunter | Inheritance | Wake Captain | none: authored set only (D178) | set at his stage + PAY-04 purse + *Wake* (raid, wreck field) | last message + tip-off contact, no item (D166) | never (D166, D192) | *Wake*, registered trophy (D184, closing-beats.md) |
 | SkTr_Slot_Betrayed_Plumb | Plumb | story hunter | Evaluation Revised | Collection Notice | none: authored set only (D178) | set at his stage + PAY-04 purse + *In Triplicate* (raid, Tracker waystation) | helmet left + slate | never (D192) | *In Triplicate*, registered trophy (D184, D233) |
 | SkTr_Slot_Betrayed_Coyle | Marguerite "Mags" Coyle | story hunter | Rook's Debt | Sponsor's Due | none: authored set only (D178) | set at her stage + PAY-04 purse + *Good Word* (raid, Fleet hideout); paying her liability in person instead ends her hunt (`docs/tuning.md` CO-05) | slate + *Good Word* registration | never (D192) | *Good Word*, registered trophy (D184, D233) |
-| SkTr_Slot_Starborn_Merriday | Hollis Merriday | story hunter | none: store-bought gear (spec §13, D90) | none (spec §13) | none (D90) | store gear + a slate of odd notes; no purse beyond PAY-03 at his tier-4 end | "See you around." + slate | never (D192) | none: his Class B stays his (D90) |
+| SkTr_Slot_Starborn_Merriday | Hollis Merriday | story hunter | none: store-bought gear (spec §13, D90) | none (spec §13) | none (D90) | store gear + a slate of odd notes + PAY-03 purse at its tier-4 end (D234 Q-04) | "See you around." + slate | never (D192) | none: his Class B stays his (D90) |
 
-Ship rules (D184, F-89). A registered trophy ship comes with `SpaceshipRegistration` set; captor and minor ships come unregistered and lower your effective tier until registered (D57, `docs/tuning.md` TM-04). A full fleet or too little Piloting gives credits from that hunter's purse row instead (F-89; G-52 decides the exact fallback). Boss ship classes stay A-C, never Class M. A hunter whose ship you took comes back in a replacement of their own (D60), self-only. Open question Q-03 (§17): the spec names four registered boss ships; this sheet applies D184's "signature ship, registered" to the rivals' and story hunters' signature ships too, as `story/content/closing-beats.md` lists them in each Dead ending.
+Ship rules (D184, F-89). A registered trophy ship comes with `SpaceshipRegistration` set; captor and minor ships come unregistered and lower your effective tier until registered (D57, `docs/tuning.md` TM-04). A full fleet or too little Piloting gives credits from that hunter's purse row instead (F-89; G-52 decides the exact fallback). Boss ship classes stay A-C, never Class M. A hunter whose ship you took comes back in a replacement of their own (D60), self-only. Q-03, decided by D234: the spec names four registered boss ships, and the rivals' and story hunters' signature ships come registered too (D184's "signature ship, registered"), as `story/content/closing-beats.md` lists them in each Dead ending.
 
-Merriday's purse: the spec gives him no purse row; "no purse beyond PAY-03" reads his "store-bought" run-1 loot as a minor's purse at most. Open question Q-04 (§17).
+Merriday's purse: the spec gives him no purse row; Q-04, decided by D234: his purse is the minor purse (PAY-03) at its tier-4 end, matching his "store-bought" run-1 loot.
 
 ### 3.1 Hideout and signature-ship raids (D60, spec §3.4)
 
-Ending a boss or story hunter for good raids their hideout or signature ship: a **stash** with credits and tier-appropriate authored gear (never random legendaries), **their books** (intel: Broker lot numbers, D108; any beaten boss or Dace Orrin also drops the midpoint books, D157), and **their signature ship** if you take the helm (table above). Stash credits: **awaiting value (D217)**, §17 V-05. The raid opens after a boss's 2nd escape (`docs/roster.md` §3, D220).
+Ending a boss or story hunter for good raids their hideout or signature ship: a **stash** with credits and tier-appropriate authored gear (never random legendaries), **their books** (intel: Broker lot numbers, D108; any beaten boss or Dace Orrin also drops the midpoint books, D157), and **their signature ship** if you take the helm (table above). Stash credits: the minor purse (PAY-03) at that hunter's tier, as a percentage in `SkTr_G_Stash_MinorPursePct` (default 100; D234, §17 V-05); the escape books' stash (E-02) uses the same rule. The raid opens after a boss's 2nd escape (`docs/roster.md` §3, D220).
 
 ### 3.2 Harrow's trophy (spec §3.5, D178)
 
@@ -145,8 +145,8 @@ Notes. *Inheritance* (Marrick) is the D191-approved name; "he inherited the grud
 | N-10 | Doesn't Come Off | crew perk | SkTr_Slot_T1_Boss_Tolliver | D190, spec §8 | approved (D178, D190) |
 | N-11 | Old Soldier | crew perk | SkTr_Slot_T3_Boss_Pell | D190, spec §8 | approved (D178, D190) |
 | N-12 | Outbid | crew perk | SkTr_Slot_T4_Boss_Rhee | D190, spec §8 | approved (D178, D190) |
-| N-13 | awaiting name (D217) | crew perk (Patience) | SkTr_Slot_Rival_Varrick | D190, spec §8 | awaiting name (D217): §17 A-04 |
-| N-14 | awaiting name (D217) | crew perk (Brask) | SkTr_Slot_Rival_Brask | D190, spec §8 | awaiting name (D217): §17 A-05 |
+| N-13 | awaiting name (D217) | crew perk (Patience) | SkTr_Slot_Rival_Varrick | D190, D234, spec §8 | awaiting name (D217): §17 A-04 |
+| N-14 | Open Channel | crew perk (Brask) | SkTr_Slot_Rival_Brask | D190, D234, spec §8 | decided (D234; §17 A-05) |
 | N-15 | Hollow Wake Raider | armour set (Epic): helmet, suit, pack | none | spec §11, D47 | approved (D191) |
 | N-16 | Mantis Shield | wall trophy | none | spec §11 | approved (D191) |
 | N-17 | The Broker's Scale | wall trophy (his brass stamp) | none | spec §11, D108 | approved (D191) |
@@ -159,27 +159,27 @@ Notes. *Inheritance* (Marrick) is the D191-approved name; "he inherited the grud
 | N-24 | Collector's Office | side room (Trackers) | none | D187, D209 | approved (D191) |
 | N-25 | Captain's Berth | side room (Fleet, at The Key) | none | D187, D209 | approved (D191) |
 | N-26 | Recovered effects | device container for a parked body's signature items | none | D225 | decided (D225) |
-| N-27 | awaiting name (D217) | the Elusive contract's unique cosmetic | none | D76, spec §11, MASTER-PLAN §6 N25 | awaiting name (D217): Stephen picks from §12 |
-| N-28 | awaiting name (D217) | the Eleos "unique note" | none | D65, D163, spec §11, MASTER-PLAN §6 N25 | awaiting name (D217): Stephen picks from §12 |
-| N-29 | awaiting name (D217) | T1 ending: the leader's Fleet war-chest key | none | D187, spec §12 | awaiting name (D217): §17 A-06 |
-| N-30 | awaiting name (D217) | T2 and F2 ending: the Deal's truce as the device shows it | none | D187, D220, spec §12 | awaiting name (D217): §17 A-07 |
-| N-31 | awaiting name (D217) | rank 4 perk (Trackers and Fleet), one of three options | none | D209 | awaiting name (D217): Stephen picks from §7.2 |
+| N-27 | Last Posting | the Elusive contract's unique cosmetic | none | D76, D234, spec §11, MASTER-PLAN §6 N25 | decided (D234; option A of §12.1, §17 A-01) |
+| N-28 | Second Sentence | the Eleos "unique note" | none | D65, D163, D234, spec §11, MASTER-PLAN §6 N25 | decided (D234; option A of §12.1, §17 A-02) |
+| N-29 | Fleet War Chest Key | T1 ending: the leader's Fleet war-chest key | none | D187, D234, spec §12 | decided (D234; §17 A-06) |
+| N-30 | Bought Quiet | T2 and F2 ending: the Deal's truce as the device shows it | none | D187, D220, D234, spec §12 | decided (D234; §17 A-07) |
+| N-31 | Friends in Accounting | rank 4 perk (Trackers and Fleet): option R4-A of §7.3 | none | D209, D234 | decided (D234; §17 A-03) |
 
 Brask's helmet codenames are in §13. Commendations are in §10. "Venator" stays as the title although a vanilla NG+ item shares the word; the mask and longcoat are checked so they don't read as vanilla gear (D220). The Merriday recognition perk is a hidden perk with no display name (`SkTr_EchoPerk`, D79, D186); it is built with Merriday, not here.
 
 ## 6. Crew: who can be recruited and their perks (D190, D192, D201)
 
-Recruitable: the 4 tier bosses and the 2 rivals, and nobody else (D192). Never Plumb or Mags, nor Marrick (D192, D166); Marrick becomes a tip-off contact instead. Each convert joins as elite crew, keeps their signature gear, gets 2-3 vanilla crew skills (spec §8; the CK reads the skill perks, G-57), a short crew line set from their own voice type through splice QA (D201, D139; text only with Stephen's OK, D143), and one unique crew perk that changes **only** the player, the player's ship or the player's pay (D190). No crew perk changes how another hunter acts, fights, flees or prices a buy-off (D24; self-check G5). The perk is on that NPC alone and works only while that hunter is crew.
+Recruitable: the 4 tier bosses and the 2 rivals, and nobody else (D192). Never Plumb or Mags, nor Marrick (D192, D166); Marrick becomes a tip-off contact instead. Each convert joins as elite crew, keeps their signature gear, gets 2-3 vanilla crew skills (spec §8; the CK reads the skill perks, G-57), a short crew line set from their own voice type through splice QA (D201, D139; text only with Stephen's OK, D143), and one unique crew perk that changes **only** the player, the player's ship or the player's pay (D190). The rivals' perk names, Pell's and Tick's values are D234's. No crew perk changes how another hunter acts, fights, flees or prices a buy-off (D24; self-check G5). The perk is on that NPC alone and works only while that hunter is crew.
 
 <!-- wp036:table recruit -->
 | Slot | Name | Crew perk | Effect | Changes | Crew skills (spec §8) | Value | Globals |
 |---|---|---|---|---|---|---|---|
-| SkTr_Slot_T1_Boss_Tolliver | Bram "Tick" Tolliver | Doesn't Come Off | your scan-sweep warning arrives earlier | player | Scavenging | awaiting value (D217): suggested 20 seconds earlier (§17 V-02) | SkTr_G_Crew_TickWarnSeconds |
+| SkTr_Slot_T1_Boss_Tolliver | Bram "Tick" Tolliver | Doesn't Come Off | your scan-sweep warning arrives earlier | player | Scavenging | 20 seconds earlier (D234, §17 V-02) | SkTr_G_Crew_TickWarnSeconds |
 | SkTr_Slot_T2_Boss_Harrow | Ines Harrow | Bring 'Em Breathing | your live captures on the board pay 10% more | player's pay | Rifle Certification, Targeting | +10% | SkTr_G_Crew_HarrowCapturePct |
-| SkTr_Slot_T3_Boss_Pell | Augustin Pell | Old Soldier | your ship's shields are stronger while he is crew | player's ship | Shield Systems, Security | awaiting value (D217): suggested +10% (§17 V-01) | SkTr_G_Crew_PellShieldPct |
+| SkTr_Slot_T3_Boss_Pell | Augustin Pell | Old Soldier | your ship's shields are stronger while he is crew | player's ship | Shield Systems, Security | +10% (D234, §17 V-01) | SkTr_G_Crew_PellShieldPct |
 | SkTr_Slot_T4_Boss_Rhee | Lasko Rhee | Outbid | your board and kiosk-job pay is 10% higher | player's pay | Starship Design, Ballistic Weapon Systems, Payloads | +10% | SkTr_G_Crew_RheeJobPct |
-| SkTr_Slot_Rival_Varrick | Odile "Patience" Varrick | awaiting name (D217) (§17 A-04) | once per band, she tells you the next named hunter coming | player | 2-3 vanilla skills, picked at G-57 (spec §8 names none) | 1 per band | SkTr_G_Crew_RivalTipsPerBand |
-| SkTr_Slot_Betrayed_Plumb | Plumb | awaiting name (D217) (§17 A-05) | once per band, he tells you the next named hunter coming | player | 2-3 vanilla skills, picked at G-57 (spec §8 names none) | 1 per band | SkTr_G_Crew_RivalTipsPerBand |
+| SkTr_Slot_Rival_Varrick | Odile "Patience" Varrick | Already There | once per band, she tells you the next named hunter coming | player | 2-3 vanilla skills, picked at G-57 (spec §8 names none) | 1 per band | SkTr_G_Crew_RivalTipsPerBand |
+| SkTr_Slot_Betrayed_Plumb | Plumb | Open Channel | once per band, he tells you the next named hunter coming | player | 2-3 vanilla skills, picked at G-57 (spec §8 names none) | 1 per band | SkTr_G_Crew_RivalTipsPerBand |
 
 "The next named hunter coming" is read from the director's own schedule (player state and that hunter's fixed slot, D229); the tip changes nothing about that hunter and lists the player's intel only (DR-7). The convert leaves the roster pool for good (status Recruited, F-19). "Prepare to uninstall" unassigns each convert and removes them from available crew (F-92).
 
@@ -192,11 +192,11 @@ Recruitable: the 4 tier bosses and the 2 rivals, and nobody else (D192). Never P
 |---|---|---|---|---|---|
 | V-01 | Trigger | the first time your price reaches band 4, the story's band-4 floor at a finale included (BI-06 in `docs/tuning.md`) | own price at or over the band-4 edge (100,000, `docs/tuning.md` BD-4) | SkTr_G_Band4Edge | D194, D74 |
 | V-02 | Title | **Venator**: authored text on the device home screen, every Broker slate and band-4 hails; Fleet players get it from the Broker as a text card (misc-gaps.md G-18) | once, kept for the playthrough | none: no number | D179, D74, D220 |
-| V-03 | Perk | **Not Worth the Bounty**: tier-1 opportunists flee or pay you off on sight; reads player state only (the Mantis fear rule of D46, extended to you) | always on once earned | none: no number | D179, D46, D222 |
+| V-03 | Perk | **Not Worth the Bounty**: tier-1 template crews flee or pay you off on sight; named tier-1 hunters keep their own behaviour (D234 Q-01); reads player state only (the Mantis fear rule of D46, extended to you) | always on once earned | none: no number | D179, D46, D222, D234 |
 | V-04 | Payoff | small, only from a strike the director sends anyway, at most twice per in-game day (`docs/tuning.md` TM-17) | 1,000 credits per payoff, at most 1 per in-game day | SkTr_G_Pay_VenatorPayoff, SkTr_G_Venator_PayoffsPerDay | D198, D233 |
 | V-05 | Wearables | the Venator Mask and the Venator Longcoat, worn as one look | both, once | none: no number | D179, D191 |
 
-The payoff never creates a strike: the director schedules strikes from player state as always (D40, D229), and the perk only changes what a tier-1 strike that comes anyway does when it meets you. Open question Q-01 (§17): whether named tier-1 hunters (Tick and the four tier-1 minors) also flee or only template crews do.
+The payoff never creates a strike: the director schedules strikes from player state as always (D40, D229), and the perk only changes what a tier-1 strike that comes anyway does when it meets you. Q-01, decided by D234: only template crews flee; the named tier-1 hunters keep the behaviour their own record gives them (D41, D61).
 
 ### 7.2 Side ranks (D180, D197, D209)
 
@@ -206,9 +206,9 @@ Ranks live in our own factions (`ModFactionRank`). Ranks 1-3 rise with board con
 | Rank | Trackers | Fleet | How you get it | Contracts | Service | Value | Globals | Decisions |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Sworn | Rook | joining: *Sworn* (Trackers) or Buy-In (Fleet) completed | none: joining | access to our board (Trackers) or kiosk jobs (Fleet) | none: access only | none: no number | D180, D133 |
-| 2 | Agent | Raider | board contracts completed | awaiting value (D217): suggested 3 (§17 V-04) | kiosk paydown and laundering 5% cheaper (`docs/tuning.md` CO-09) | 5% | SkTr_G_Rank2Contracts, SkTr_G_Rank2DiscountPct | D180, D197 |
-| 3 | Senior Agent | Captain | board contracts completed; also the cap for a side joined later, and the rank a betrayer gets after probation | awaiting value (D217): suggested 8 (§17 V-04) | one free "who's hunting me" intel ping per band | 1 per band | SkTr_G_Rank3Contracts, SkTr_G_Rank3PingsPerBand | D180, D197 |
-| 4 | Collector | Corsair | **only** your own side's finale (endings T1-T4, S1-S3, F1-F3); never from contracts, never for a side joined later, never for a betrayer | none: finale only | the side's room, a title plus one small perk, picked by Stephen from §7.3 | one perk | none: no number | D197, D209 |
+| 2 | Agent | Raider | board contracts completed | 3 (D234, §17 V-04) | kiosk paydown and laundering 5% cheaper (`docs/tuning.md` CO-09) | 5% | SkTr_G_Rank2Contracts, SkTr_G_Rank2DiscountPct | D180, D197, D234 |
+| 3 | Senior Agent | Captain | board contracts completed; also the cap for a side joined later, and the rank a betrayer gets after probation | 8 (D234, §17 V-04) | one free "who's hunting me" intel ping per band | 1 per band | SkTr_G_Rank3Contracts, SkTr_G_Rank3PingsPerBand | D180, D197, D234 |
+| 4 | Collector | Corsair | **only** your own side's finale (endings T1-T4, S1-S3, F1-F3); never from contracts, never for a side joined later, never for a betrayer | none: finale only | the side's room, a title plus one small perk: *Friends in Accounting* (§7.3 R4-A, D234) | one perk | none: no number | D197, D209, D234 |
 
 <!-- wp036:table rank-rules -->
 | ID | Rule | Decisions |
@@ -219,18 +219,18 @@ Ranks live in our own factions (`ModFactionRank`). Ranks 1-3 rise with board con
 | RR-04 | A betrayer gets rank 3 after the probation job ("Delivery" or "Cache"), not before; failing probation twice expels you to independent (misc-gaps.md G-7) | D197, D124 |
 | RR-05 | The side's room is an ending reward (betrayers included), not a rank-4 service | D209, D187 |
 
-### 7.3 Rank 4 perk: options for Stephen (D209)
+### 7.3 Rank 4 perk: the options Stephen picked from (D209, D234)
 
-D209 asks WP-036 to draft the rank-4 perk with 2-3 options for Stephen. Each option is small, reads player state only and changes only the player (D24). The same option is used by both sides. **Awaiting Stephen's pick (D209).** Names are suggestions: **awaiting name (D217)** until he picks.
+D209 asks WP-036 to draft the rank-4 perk with 2-3 options for Stephen. Each option is small, reads player state only and changes only the player (D24). The same option is used by both sides. **Stephen picked R4-A, *Friends in Accounting* (D234, 2026-12-09).** R4-B and R4-C stay listed as the options he was shown; they are not built and have no globals.
 
 <!-- wp036:table rank4-options -->
 | Option | Suggested name | Effect | Changes | Value | Globals | Why |
 |---|---|---|---|---|---|---|
 | R4-A | Friends in Accounting | kiosk paydowns and laundering a further 5% cheaper, on top of rank 2 | player | 5% | SkTr_G_Rank4DiscountPct | extends the rank-2 service the player already knows; heat relief, not power (spec §10) |
-| R4-B | Second Opinion | one more free "who's hunting me" ping per band, on top of rank 3 | player | 1 per band | SkTr_G_Rank4PingsPerBand | extends the rank-3 service; intel, never another hunter's state (DR-7) |
-| R4-C | House Rate | board and kiosk-job pay 5% higher | other hunters | 5% | SkTr_G_Rank4JobPayPct | money stops mattering late (spec rule 5), so this is the weakest; listed for choice |
+| R4-B | Second Opinion | one more free "who's hunting me" ping per band, on top of rank 3 | player | none: not picked (D234) | none: not built | extends the rank-3 service; intel, never another hunter's state (DR-7) |
+| R4-C | House Rate | board and kiosk-job pay 5% higher | other hunters | none: not picked (D234) | none: not built | money stops mattering late (spec rule 5), so this is the weakest; listed for choice |
 
-Suggested pick: R4-A. A rank-4 player has the story's highest prices behind them, and paydowns are where a late-game player still spends.
+Suggested and picked (D234): R4-A. A rank-4 player has the story's highest prices behind them, and paydowns are where a late-game player still spends.
 
 ### 7.4 Slipped the Cuffs and the other perks
 
@@ -243,7 +243,7 @@ Suggested pick: R4-A. A rank-4 player has the story's highest prices behind them
 | P-04 | Slipped the Cuffs, rank 3: Ghost Out | after an escape, your effective reach tier is 1 lower for 24 hours | player | -1 tier for 24 hours | SkTr_G_Cuffs_GhostTiers, SkTr_G_Cuffs_GhostHours | yes (D186) | D185, D186 |
 | P-05 | Alliance Commendation | 10% off every kiosk paydown, for good (`docs/tuning.md` CO-10) | player | 10% | SkTr_G_AllianceCommendationPct | no | D187 |
 | P-06 | The Fleet's Copy | the device always shows which named hunter is coming and from where | player | none | none: no number | no | D187, D229 |
-| P-07 | awaiting name (D217): rank 4 perk | Stephen's pick from §7.3 | player | per §7.3 | per §7.3 | no | D209 |
+| P-07 | House Rate | rank 4 perk (§7.3 R4-A): kiosk paydowns and laundering a further 5% cheaper, on top of rank 2 | player | 5% | SkTr_G_Rank4DiscountPct | no | D209, D234 |
 
 Each is our own PERK given with `AddPerk`; G-54 decides what shows under Status. The burn items and the price wipe (Warrant Stock, Your Lot File, The Leader's Marker) are one-use with a plain confirm (F-86 helper).
 
@@ -255,10 +255,10 @@ You always get your gear back from the evidence locker first. A failed escape is
 | ID | Option | What you get | Used up when | If used up | Value | Globals | Decisions |
 |---|---|---|---|---|---|---|---|
 | E-01 | The captor's ship | that captor's ship, unregistered (§3) | your fleet is full (or Piloting too low for its class) | not offered this escape | none: the ship | none: no number | D184, D204, D57 |
-| E-02 | The captor's books | a Broker clue (D108) + that captor's fixed weakness revealed on your device (D55) + a stash location with credits | never | n/a: always offered | stash credits awaiting value (D217) (§17 V-05) | SkTr_G_Escape_BooksStash_L10, SkTr_G_Escape_BooksStash_L30, SkTr_G_Escape_BooksStash_L60 | D185, D204 |
+| E-02 | The captor's books | a Broker clue (D108) + that captor's fixed weakness revealed on your device (D55) + a stash location with credits | never | n/a: always offered | stash credits: 100% of the PAY-03 minor purse at the captor's tier (D234, §17 V-05) | SkTr_G_Stash_MinorPursePct, the PAY-03 globals | D185, D204, D234 |
 | E-03 | A new contact (one of three, each once, kept for the game) | The Fixer, The Dock Clerk or The Informant (§8.1) | never | not offered | none: a service | none: no number | D185, D204 |
 | E-04 | A rank of Slipped the Cuffs | the next rank: Holdout, Cell Reader, Ghost Out | rank 3 reached | not offered | 3 ranks | SkTr_G_Cuffs_MaxRank | D185, D186, D204 |
-| E-05 | Fallback: nothing left to offer | credits from the captor's purse | n/a | n/a | the captor's purse row (PAY-03 or PAY-04 at the captor's tier); a template-crew captor: awaiting value (D217) (§17 V-06) | the PAY-03 and PAY-04 globals | D204 |
+| E-05 | Fallback: nothing left to offer | credits from the captor's purse | n/a | n/a | the captor's purse row (PAY-03 or PAY-04 at the captor's tier); a template-crew captor: PAY-03 at the strike's tier (D234, §17 V-06) | the PAY-03 and PAY-04 globals | D204, D234 |
 
 All four are player-side only (DR-7): the escape writes nothing about the captor except that captor's own record (its ship flagged stolen, D60, self-only).
 
@@ -278,10 +278,10 @@ All four are player-side only (DR-7): the escape writes nothing about the captor
 |---|---|---|---|---|---|---|---|
 | CH-01 | Death Threat | boss or story hunter | double that hunter's purse (PAY-04 x2) | the challenged hunter's top-stage set: every piece of §4 as worn at stage 3 | purse x2 | SkTr_G_DeathThreat_PurseMult | D76, D181 |
 | CH-02 | Death Threat | minor hunter | double the purse (PAY-03 x2) plus the "Wow" pay (PAY-05) | the challenged hunter's top-stage set | purse x2 + Wow | SkTr_G_DeathThreat_PurseMult | D206, D193 |
-| CH-03 | Elusive contract | a rare, time-limited board posting; one attempt once you commit | the "Wow" pay (PAY-05) | the Elusive cosmetic (N-27, name from §12) | Wow | the PAY-05 globals | D76, MASTER-PLAN §6 N25 |
+| CH-03 | Elusive contract | a rare, time-limited board posting; one attempt once you commit | the "Wow" pay (PAY-05); a later Elusive success pays the "Wow" pay only (D234 Q-02) | *Last Posting*, the Elusive cosmetic (N-27), first success only | Wow | the PAY-05 globals | D76, D234, MASTER-PLAN §6 N25 |
 | CH-04 | Hollow Wake contract (Mantis Tracker) | a Spacer crew; no mention of Marrick (misc-gaps.md G-20) | board "Wow" pay (PAY-05) | the Hollow Wake Raider set (Epic) and the Mantis Plaque for the wall; no effect on Marrick | Wow | the PAY-05 globals | D47, D138, D139 |
 
-Death Threat: you raise your own price or challenge a named hunter; that hunter prepares, upgrading only themselves (D76, D41). Elusive contracts are missable by design (one attempt); failure pays nothing but never costs you gear (spec §11). Open question Q-02 (§17): the cosmetic is one item; whether a second Elusive success pays the "Wow" pay only.
+Death Threat: you raise your own price or challenge a named hunter; that hunter prepares, upgrading only themselves (D76, D41). Elusive contracts are missable by design (one attempt); failure pays nothing but never costs you gear (spec §11). Q-02, decided by D234: the cosmetic is one item, so a second Elusive success pays the "Wow" pay only.
 
 ## 10. Commendations (D182, D194, D196, D208, D222)
 
@@ -306,18 +306,18 @@ Every ending (D187): the side's flat finale pay (PAY-06, 115,000, D183), **the s
 <!-- wp036:table endings -->
 | Ending | Name | Finale pay | Room | Rank | Ending coin | Band after | Globals | Decisions |
 |---|---|---|---|---|---|---|---|---|
-| T1 | Collected (leader killed) | 115,000 | Collector's Office | 4 (Collector) | the leader's Fleet war-chest key (N-29) opens our cache: a crew ship-parts unlock or credits (awaiting value (D217), §17 V-07); the board posts your codename beside the founders' | 1 | SkTr_G_Pay_Finale, SkTr_G_Ending_T1_CacheCredits, SkTr_G_BandAfter_T1 | D187 |
-| T2 | The Deal (Tracker) | 115,000 | Collector's Office | 4 (Collector) | the buyout money (extra 50,000) and a truce (N-30): the Fleet's price on you stops growing for 30 in-game days (`docs/tuning.md` TM-07) | 2 | SkTr_G_Pay_Finale, SkTr_G_Ending_DealBuyout, SkTr_G_Ending_DealTruceDays, SkTr_G_BandAfter_T2 | D187, D165, D169, D220 |
+| T1 | Collected (leader killed) | 115,000 | Collector's Office | 4 (Collector) | the leader's *Fleet War Chest Key* (N-29) opens our cache: a crew ship-parts unlock or 25,000 credits (D234, §17 V-07); the board posts your codename beside the founders' | 1 | SkTr_G_Pay_Finale, SkTr_G_Ending_T1_CacheCredits, SkTr_G_BandAfter_T1 | D187, D234 |
+| T2 | The Deal (Tracker) | 115,000 | Collector's Office | 4 (Collector) | the buyout money (extra 50,000) and a truce, *Bought Quiet* (N-30): the Fleet's price on you stops growing for 30 in-game days (`docs/tuning.md` TM-07) | 2 | SkTr_G_Pay_Finale, SkTr_G_Ending_DealBuyout, SkTr_G_Ending_DealTruceDays, SkTr_G_BandAfter_T2 | D187, D165, D169, D220 |
 | T3 | Mercy (leader spared) | 115,000 | Collector's Office | 4 (Collector) | The Leader's Marker: a one-time wipe of the Fleet's price, when you choose | 1 | SkTr_G_Pay_Finale, SkTr_G_BandAfter_T3 | D187 |
 | T4 | Brought In (arrest) | 115,000 | Collector's Office | 4 (Collector) | Alliance Commendation: 10% off every kiosk paydown for good; the only closed record in the mod | 0 | SkTr_G_Pay_Finale, SkTr_G_AllianceCommendationPct, SkTr_G_BandAfter_T4 | D187, D220 |
 | S1 | The Regrouped Fleet, as T1 (Juno Sayle killed) | 115,000 | Collector's Office | 4 (Collector) | as T1 | 1 | SkTr_G_Pay_Finale, SkTr_G_Ending_T1_CacheCredits, SkTr_G_BandAfter_T1 | D187, D212 |
 | S2 | The Regrouped Fleet, as T3 (Juno Sayle spared) | 115,000 | Collector's Office | 4 (Collector) | as T3 | 1 | SkTr_G_Pay_Finale, SkTr_G_BandAfter_T3 | D187, D212 |
 | S3 | The Regrouped Fleet, as T4 (Juno Sayle arrested) | 115,000 | Collector's Office | 4 (Collector) | as T4 | 0 | SkTr_G_Pay_Finale, SkTr_G_AllianceCommendationPct, SkTr_G_BandAfter_T4 | D187, D212 |
 | F1 | Records Burned (Agent No. 1 killed) | 115,000 | Captain's Berth | 4 (Corsair) | Warrant Stock: burn it once for band -1, whenever you want | 1 | SkTr_G_Pay_Finale, SkTr_G_BurnBandDrop, SkTr_G_BandAfter_F1 | D187 |
-| F2 | The Deal (Fleet) | 115,000 | Captain's Berth | 4 (Corsair) | the buyout money (extra 50,000) and a truce (N-30): no new Alliance warrants on you for 30 in-game days (`docs/tuning.md` TM-07) | 2 | SkTr_G_Pay_Finale, SkTr_G_Ending_DealBuyout, SkTr_G_Ending_DealTruceDays, SkTr_G_BandAfter_F2 | D187, D165, D169, D220 |
+| F2 | The Deal (Fleet) | 115,000 | Captain's Berth | 4 (Corsair) | the buyout money (extra 50,000) and a truce, *Bought Quiet* (N-30): no new Alliance warrants on you for 30 in-game days (`docs/tuning.md` TM-07) | 2 | SkTr_G_Pay_Finale, SkTr_G_Ending_DealBuyout, SkTr_G_Ending_DealTruceDays, SkTr_G_BandAfter_F2 | D187, D165, D169, D220 |
 | F3 | Leverage (records kept) | 115,000 | Captain's Berth | 4 (Corsair) | The Fleet's Copy: the device shows the next named hunter coming | 1 | SkTr_G_Pay_Finale, SkTr_G_BandAfter_F3 | D187 |
 | T5 | Turned to the Fleet (betrayer) | 115,000, held until the debt is paid (D100) | none (rank 4 perk) | 4 (Corsair) | the new side's room and rank; the Broker's slate opens the Counting Room (D227) | 2 until the debt is paid, then 1 | SkTr_G_Pay_Finale, SkTr_G_BandAfter_Betrayal, SkTr_G_BandAfter_BetrayalPaid | D187, D155, D197, D209, D227 |
-| F4 | Turned to the Trackers (betrayer) | 115,000, held until the debt is paid (D100) | Collector's Office (the Trackers' room) | 3 (Senior Agent) after the probation job "Cache" | the new side's room and rank; the Fleet records you handed over count as your arrest-style commendation (§17 Q-05); the Broker's slate opens the Counting Room (D227) | 2 until the debt is paid, then 1 | SkTr_G_Pay_Finale, SkTr_G_BandAfter_Betrayal, SkTr_G_BandAfter_BetrayalPaid | D187, D155, D197, D209, D227 |
+| F4 | Turned to the Trackers (betrayer) | 115,000, held until the debt is paid (D100) | Collector's Office (the Trackers' room) | 3 (Senior Agent) after the probation job "Cache" | the new side's room and rank; the Fleet records you handed over count as your arrest-style commendation: a Commendations line, not T4's Alliance Commendation perk (D234, §17 Q-05); the Broker's slate opens the Counting Room (D227) | 2 until the debt is paid, then 1 | SkTr_G_Pay_Finale, SkTr_G_BandAfter_Betrayal, SkTr_G_BandAfter_BetrayalPaid | D187, D155, D197, D209, D227, D234 |
 | X1 | Burned (not an ending) | none (D203) | none (D203) | unchanged | none: no bundle | unchanged | none: no number | D203, D150 |
 | X2 | Unsigned (not an ending) | none (D203) | none (D203) | unchanged | none: no bundle | unchanged | none: no number | D203, D150 |
 
@@ -339,9 +339,9 @@ Endings and rules that go with them: on Tracker saves without *Rook Meets King*,
 
 The rooms are ending rewards only, never rank perks (D209). Room containers, racks, mannequins and display cases never respawn and the cell's location never resets (F-91).
 
-### 12.1 Elusive cosmetic and Eleos note: options for Stephen (MASTER-PLAN §6 N25)
+### 12.1 Elusive cosmetic and Eleos note: the options Stephen picked from (MASTER-PLAN §6 N25, D234)
 
-D178: Claude drafts, Stephen picks. **Awaiting Stephen's pick; every name below is awaiting name (D217).** WP-111 cites this section for the Elusive cosmetic.
+D178: Claude drafts, Stephen picks. **Stephen picked option A of each (D234, 2026-12-09): the Elusive cosmetic is *Last Posting* (N-27) and the Eleos note is *Letter from Eleos* (N-28).** The other options stay listed as what he was shown; they are not built. WP-111 cites this section for the Elusive cosmetic.
 
 <!-- wp036:table name-options -->
 | ID | For | Option | Suggested name | What it is | Why |
@@ -357,7 +357,7 @@ Counting the Elusive cosmetic: it is one item outside D181's 18 uniques (a 19th 
 
 ## 13. Brask's *Tally Marks* codenames (D196)
 
-D196: Brask's helmet codenames are **fixed backstory names**, never roster hunters, never changed by play (D24). His dossier says twenty-two Trackers at last count (`story/content/dossiers.md`: "twenty-two at last count"), so the list has 22. The per-encounter "new scratch" of his self-upgrade track is a visual stage of the same 22, never a name taken from play; a convert scratches the player's codename **off** (tally-brask.md e6), which changes no list. **Suggested list, awaiting Stephen (D217):** none equals a name, surname or codename in `docs/roster.md`, any of the 10 vanilla Starjacker callsigns, a vanilla named Tracker's callsign, or a reward name in this sheet (the gate checks all four).
+D196: Brask's helmet codenames are **fixed backstory names**, never roster hunters, never changed by play (D24). His dossier says twenty-two Trackers at last count (`story/content/dossiers.md`: "twenty-two at last count"), so the list has 22. The per-encounter "new scratch" of his self-upgrade track is a visual stage of the same 22, never a name taken from play; a convert scratches the player's codename **off** (tally-brask.md e6), which changes no list. **The list, decided by D234 (§17 A-08):** none equals a name, surname or codename in `docs/roster.md`, any of the 10 vanilla Starjacker callsigns, a vanilla named Tracker's callsign, or a reward name in this sheet (the gate checks all four).
 
 <!-- wp036:table codenames -->
 | # | Codename |
@@ -393,16 +393,16 @@ D196: Brask's helmet codenames are **fixed backstory names**, never roster hunte
 | S-01 | *Sworn* (Trackers join, after the vanilla join) | Tracker rank 1 (Sworn), our board, a Tracker field kit of vanilla SFBGS003 gear, 1 Astra; story quest pay (PAY-02, quest 1) | 1 Astra | SkTr_G_Pay_SwornAstra | D133, D141, D180, D183 |
 | S-02 | Buy-In (Fleet join) | Fleet rank 1 (Rook), the *Due Process* cargo cut (credits + hot cargo), Mags as sponsor; story quest pay (PAY-02, quest 1) | PAY-02 | the PAY-02 globals | D180, D183 |
 | S-03 | Board contracts | PAY-01; Tracker alive capture +50% and 1 Astra (PM-01, PM-02); Fleet pay keeps up with your price (PM-06) | PAY-01 | the PAY-01 globals | D32, D66, D183 |
-| S-04 | Eleos contract (target Lio Barras) | let him go: no pay, and a contact (Eleos staff) or the Eleos note (N-28); bring him in: the board rate (PAY-01 with the alive bonus). Equal value, different coin. A state check keeps it from contradicting *Peacemaker* | PAY-01 | the PAY-01 globals | D65, D163, D178 |
+| S-04 | Eleos contract (target Lio Barras) | let him go: no pay, and a contact (Eleos staff) or *Letter from Eleos* (N-28, D234); bring him in: the board rate (PAY-01 with the alive bonus). Equal value, different coin. A state check keeps it from contradicting *Peacemaker* | PAY-01 | the PAY-01 globals | D65, D163, D178 |
 | S-05 | *Big Score* (Fleet arc quest 2) | story quest pay (PAY-02) and a 5-Astra vault cut; Fleet players fence Astra at The Key (PM-04) or keep them | 5 Astra | SkTr_G_Pay_BigScoreAstra | D183 |
 | S-06 | *Follow the Money* (Tracker arc quest 3), *Counter-Contract* (Tracker quest 2), *Top of the Board* (Fleet quest 3) | story quest pay (PAY-02) | PAY-02 | the PAY-02 globals | D183, D114 |
 | S-07 | Parley (D33) | no item; a flag for the climax only | none | none: no number | D33 |
 | S-08 | Midpoint books (D157) | intel only; any beaten boss hunter or Dace Orrin drops them; capture not needed | none | none: no number | D157 |
-| S-09 | Forged credential (*Top of the Board*) | bought from the Key's fixer (Bart Quist); no capture needed | price awaiting value (D217) (§17 V-08) | SkTr_G_Cost_ForgedCredential | D157 |
+| S-09 | Forged credential (*Top of the Board*) | bought from the Key's fixer (Bart Quist); no capture needed | 5,000 credits (D234, §17 V-08) | SkTr_G_Cost_ForgedCredential | D157, D234 |
 | S-10 | Rival's set piece | the rival's drop per §3 (dead, broken or converted) | per §3 | the PAY-04 globals | D110, D181 |
 | S-11 | Hollow Wake contract | §9 CH-04 | PAY-05 | the PAY-05 globals | D47, D138 |
 | S-12 | Marrick | dead: his set and weapon (§3); spared: last message and tip-off contact | per §3 | the PAY-04 globals | D166 |
-| S-13 | Kidnap rescue by force | you beat the kidnapper, then free the hostage yourself (D231): no ransom, the kidnapper's purse, and the companion gains affinity (vanilla affinity, G-34). Paying instead: companion neutral, insurance 75/50/25 (CO-12) | Repo: PAY-03 at tier 3; the template kidnapper: awaiting value (D217) (§17 V-06) | the PAY-03 globals | D189, D231, D135 |
+| S-13 | Kidnap rescue by force | you beat the kidnapper, then free the hostage yourself (D231): no ransom, the kidnapper's purse, and the companion gains affinity (vanilla affinity, G-34). Paying instead: companion neutral, insurance 75/50/25 (CO-12) | Repo: PAY-03 at tier 3; the template kidnapper: PAY-03 at the strike's tier (D234, §17 V-06) | the PAY-03 globals | D189, D231, D135, D234 |
 | S-14 | Open Season survived (seats spent) | each named hunter's normal drop + every crew's vanilla loot, plus the No Seat Left Commendation and a stamped "Lot closed" poster; no extra payout | none | none: no number | D189 |
 | S-15 | Death Threat, Elusive | §9 | §9 | §9 | D76, D206 |
 | S-16 | Counting Room (D108) | the Broker's float, The Broker's Scale (wall trophy) and Your Lot File (burn for band -1) | 25,000 credits | SkTr_G_Pay_CountingRoomFloat | D108, D220 |
@@ -434,7 +434,7 @@ Values are `docs/tuning.md`'s (WP-031, decided by D233 and the rows below); the 
 
 ## 16. Globals (every number above, in one place)
 
-Every number this sheet gives is one of these globals, so tuning needs no rebuild (F-87). Defaults marked "awaiting value" stay at the §17 suggestion only after Stephen accepts it.
+Every number this sheet gives is one of these globals, so tuning needs no rebuild (F-87). The defaults that §17 put to Stephen are the values he approved in D234.
 
 <!-- wp036:table globals -->
 | Global | Default | Unit | Used by |
@@ -472,36 +472,32 @@ Every number this sheet gives is one of these globals, so tuning needs no rebuil
 | SkTr_G_Pay_AliveAstra | 1 | Astra | PM-02 |
 | SkTr_G_Pay_AstraFenceValue | 3000 | credits | PM-04 |
 | SkTr_G_Pay_BigScoreAstra | 5 | Astra | PM-05, S-05 |
-| SkTr_G_Pay_FleetBandCutPct | awaiting value (D217) | % per band | PM-06 |
+| SkTr_G_Pay_FleetBandCutPct | 10 | % per band (D234) | PM-06 |
 | SkTr_G_Crew_HarrowCapturePct | 10 | % | PM-07, recruit |
 | SkTr_G_Crew_RheeJobPct | 10 | % | PM-08, recruit |
 | SkTr_G_Pay_VenatorPayoff | 1000 | credits | PM-10, V-04, P-01 |
 | SkTr_G_Venator_PayoffsPerDay | 1 | payoffs per in-game day | V-04, P-01 |
 | SkTr_G_Band4Edge | 100000 | price | V-01 |
-| SkTr_G_Crew_TickWarnSeconds | awaiting value (D217) | seconds | recruit |
-| SkTr_G_Crew_PellShieldPct | awaiting value (D217) | % | recruit |
+| SkTr_G_Crew_TickWarnSeconds | 20 | seconds (D234) | recruit |
+| SkTr_G_Crew_PellShieldPct | 10 | % (D234) | recruit |
 | SkTr_G_Crew_RivalTipsPerBand | 1 | tips per band | recruit |
-| SkTr_G_Rank2Contracts | awaiting value (D217) | contracts | ranks |
+| SkTr_G_Rank2Contracts | 3 | contracts (D234) | ranks |
 | SkTr_G_Rank2DiscountPct | 5 | % | ranks, K-07 |
-| SkTr_G_Rank3Contracts | awaiting value (D217) | contracts | ranks |
+| SkTr_G_Rank3Contracts | 8 | contracts (D234) | ranks |
 | SkTr_G_Rank3PingsPerBand | 1 | pings per band | ranks |
-| SkTr_G_Rank4DiscountPct | 5 | % | R4-A |
-| SkTr_G_Rank4PingsPerBand | 1 | pings per band | R4-B |
-| SkTr_G_Rank4JobPayPct | 5 | % | R4-C |
+| SkTr_G_Rank4DiscountPct | 5 | % | R4-A, P-07 |
 | SkTr_G_Cuffs_HoldoutItems | 1 | sidearm | P-02 |
 | SkTr_G_Cuffs_LockTiers | 1 | lock tier | P-03 |
 | SkTr_G_Cuffs_GhostTiers | 1 | reach tier | P-04 |
 | SkTr_G_Cuffs_GhostHours | 24 | in-game hours | P-04 |
 | SkTr_G_Cuffs_MaxRank | 3 | ranks | E-04 |
 | SkTr_G_AllianceCommendationPct | 10 | % | P-05, T4, S3, K-08 |
-| SkTr_G_Escape_BooksStash_L10 | awaiting value (D217) | credits | E-02 |
-| SkTr_G_Escape_BooksStash_L30 | awaiting value (D217) | credits | E-02 |
-| SkTr_G_Escape_BooksStash_L60 | awaiting value (D217) | credits | E-02 |
+| SkTr_G_Stash_MinorPursePct | 100 | % of the PAY-03 purse at the hunter's tier (D234) | E-02, §3.1 |
 | SkTr_G_Contact_FixerFeePct | 15 | % | C-01, K-06 |
 | SkTr_G_Contact_ClerkScrubsPerBand | 1 | scrubs per band | C-02 |
 | SkTr_G_Contact_InformantWarnings | 1 | extra warnings | C-03 |
 | SkTr_G_DeathThreat_PurseMult | 2 | x purse | CH-01, CH-02 |
-| SkTr_G_Ending_T1_CacheCredits | awaiting value (D217) | credits | T1, S1 |
+| SkTr_G_Ending_T1_CacheCredits | 25000 | credits (D234) | T1, S1 |
 | SkTr_G_Ending_DealBuyout | 50000 | credits | T2, F2 |
 | SkTr_G_Ending_DealTruceDays | 30 | in-game days | T2, F2 |
 | SkTr_G_BandAfter_T1 | 1 | band | T1, S1 |
@@ -516,7 +512,7 @@ Every number this sheet gives is one of these globals, so tuning needs no rebuil
 | SkTr_G_Pay_SwornAstra | 1 | Astra | S-01 |
 | SkTr_G_BurnBandDrop | 1 | bands | F1, N-18, N-19 |
 | SkTr_G_Pay_CountingRoomFloat | 25000 | credits | S-16 |
-| SkTr_G_Cost_ForgedCredential | awaiting value (D217) | credits | S-09 |
+| SkTr_G_Cost_ForgedCredential | 5000 | credits (D234) | S-09 |
 | SkTr_G_BuyOff_TotalPct | 50 | % of band total | K-01, K-11 |
 | SkTr_G_BuyOff_MinBand1 | 2000 | credits | K-01 |
 | SkTr_G_BuyOff_MinBand2 | 4000 | credits | K-01 |
@@ -538,34 +534,34 @@ Every number this sheet gives is one of these globals, so tuning needs no rebuil
 | SkTr_G_DeadLetter_BodyCostPersuaded | 1500 | credits | S-19 |
 | SkTr_G_DeadLetter_RegisterCost | 1000 | credits | S-19 |
 
-## 17. Awaiting Stephen: names, values and questions (D217)
+## 17. Names, values and questions put to Stephen (D217), decided by D234
 
-Each item has a suggestion and one line of reason. Nothing here is built until Stephen picks. Together with the manual gates of this WP (he has read every name and the pay table; his picks for §7.3 and §12.1), this is the one list to put to him.
+Each item has a suggestion and one line of reason. **Decided:** Stephen approved every suggestion below on 2026-12-09, 11:38 AM CT ("rewards picks are good"), recorded as D234 (`story/decisions.md`; the list he read is `plan/asks/2026-12-09-rewards-picks.md`). The Decided column gives what D234 settles; every cell that awaited an item now carries it and cites D234.
 
 <!-- wp036:table awaiting -->
-| ID | Kind | Where | Suggestion | Reason |
-|---|---|---|---|---|
-| A-01 | name | N-27 Elusive cosmetic (§12.1) | Last Posting | names the job (one try at a posting), not a person |
-| A-02 | name | N-28 Eleos note (§12.1) | Letter from Eleos | names the place, not a person; the choice stays private |
-| A-03 | name | N-31 / P-07 rank 4 perk (§7.3) | R4-A Friends in Accounting | extends the rank-2 discount; heat relief, not power |
-| A-04 | name | N-13 Patience's crew perk | Already There | her dossier line: she's already where you'll be; the perk tells you who is coming before they arrive |
-| A-05 | name | N-14 Brask's crew perk | Open Channel | he talks on open comms; the perk is him telling you who is coming |
-| A-06 | name | N-29 T1 war-chest key | Fleet War Chest Key | plain item name; says what it opens and names no person (also used for S1, where the leader is Juno Sayle) |
-| A-07 | name | N-30 T2 and F2 truce | Bought Quiet | how the device line reads during the 30 days; the Deal's own words, no person named |
-| A-08 | name | §13 Brask's 22 codenames | the list in §13 | fixed backstory callsigns in the vanilla Tracker style; none is a roster, vanilla or reward name |
-| V-01 | value | Pell's Old Soldier shield bonus (spec "+X%") | +10% | same size as the other crew perks' 10% |
-| V-02 | value | Tick's Doesn't Come Off: how much earlier the scan-sweep warning comes | 20 seconds earlier | half of the about-forty-second probe countdown (`docs/tuning.md` TM-16) |
-| V-03 | value | PM-06 Fleet pay cut per band | +10% of PAY-01 per band above 0 | band 4 then pays 40% over base, close to the Tracker alive bonus (+50%) |
-| V-04 | value | contracts for rank 2 and rank 3 | rank 2 at 3 contracts, rank 3 at 8 | the same counts as the arc-quest gates (misc-gaps.md G-4: 3, then 5 more), so ranks rise with the story |
-| V-05 | value | hideout stash credits (§3.1) and the escape books' stash (E-02) | the minor purse row PAY-03 at the hunter's tier | a stash is a purse you find instead of take; no new scale |
-| V-06 | value | purse of a template-crew captor (E-05) and of the template kidnapper (S-13) | PAY-03 at the strike's tier | D189 and D204 pay "the captor's/kidnapper's purse", but template crews carry no purse (D178); a minor's purse is the smallest named purse |
-| V-07 | value | T1 cache: credits when the crew ship-parts unlock is not taken | 25,000 credits | the same size as the Counting Room float (S-16) |
-| V-08 | value | S-09 forged credential price at the Key's fixer | 5,000 credits |  |
-| Q-01 | question | Not Worth the Bounty: who flees | template crews only; named tier-1 hunters keep their own behaviour | a named hunter's behaviour comes from its own record (D41, D61); keeps the perk on template strikes |
-| Q-02 | question | Elusive: a second success | "Wow" pay only after the first cosmetic | the cosmetic is one item (N25: a 19th reward wearable) |
-| Q-03 | question | rivals' and story hunters' signature ships | registered trophy, like the four boss ships | D184 says boss signature ships come registered; closing-beats.md gives each of them a ship in the Dead ending |
-| Q-04 | question | Merriday's purse | PAY-03 at the tier-4 end | the spec gives him store-bought loot and "nothing special" (spec §13, D90) |
-| Q-05 | question | F4: "the Fleet records you handed over count as your arrest-style commendation" (spec §12) | a Commendations line only, not the T4 Alliance Commendation perk | the 10% paydown perk is T4's own coin (D187); the spec's wording reads as the list entry |
+| ID | Kind | Where | Suggestion | Reason | Decided |
+|---|---|---|---|---|---|
+| A-01 | name | N-27 Elusive cosmetic (§12.1) | Last Posting | names the job (one try at a posting), not a person | accepted (D234): N-27 *Last Posting* |
+| A-02 | name | N-28 Eleos note (§12.1) | Letter from Eleos | names the place, not a person; the choice stays private | accepted (D234): N-28 *Letter from Eleos* |
+| A-03 | name | N-31 / P-07 rank 4 perk (§7.3) | R4-A Friends in Accounting | extends the rank-2 discount; heat relief, not power | accepted (D234): R4-A *Friends in Accounting* |
+| A-04 | name | N-13 Patience's crew perk | Already There | her dossier line: she's already where you'll be; the perk tells you who is coming before they arrive | accepted (D234): N-13 *Already There* |
+| A-05 | name | N-14 Brask's crew perk | Open Channel | he talks on open comms; the perk is him telling you who is coming | accepted (D234): N-14 *Open Channel* |
+| A-06 | name | N-29 T1 war-chest key | Fleet War Chest Key | plain item name; says what it opens and names no person (also used for S1, where the leader is Juno Sayle) | accepted (D234): N-29 *Fleet War Chest Key* |
+| A-07 | name | N-30 T2 and F2 truce | Bought Quiet | how the device line reads during the 30 days; the Deal's own words, no person named | accepted (D234): N-30 *Bought Quiet* |
+| A-08 | name | §13 Brask's 22 codenames | the list in §13 | fixed backstory callsigns in the vanilla Tracker style; none is a roster, vanilla or reward name | accepted (D234): the 22 names of §13 |
+| V-01 | value | Pell's Old Soldier shield bonus (spec "+X%") | +10% | same size as the other crew perks' 10% | accepted (D234): SkTr_G_Crew_PellShieldPct |
+| V-02 | value | Tick's Doesn't Come Off: how much earlier the scan-sweep warning comes | 20 seconds earlier | half of the about-forty-second probe countdown (`docs/tuning.md` TM-16) | accepted (D234): SkTr_G_Crew_TickWarnSeconds |
+| V-03 | value | PM-06 Fleet pay cut per band | +10% of PAY-01 per band above 0 | band 4 then pays 40% over base, close to the Tracker alive bonus (+50%) | accepted (D234): SkTr_G_Pay_FleetBandCutPct |
+| V-04 | value | contracts for rank 2 and rank 3 | rank 2 at 3 contracts, rank 3 at 8 | the same counts as the arc-quest gates (misc-gaps.md G-4: 3, then 5 more), so ranks rise with the story | accepted (D234): SkTr_G_Rank2Contracts, SkTr_G_Rank3Contracts |
+| V-05 | value | hideout stash credits (§3.1) and the escape books' stash (E-02) | the minor purse row PAY-03 at the hunter's tier | a stash is a purse you find instead of take; no new scale | accepted (D234): SkTr_G_Stash_MinorPursePct |
+| V-06 | value | purse of a template-crew captor (E-05) and of the template kidnapper (S-13) | PAY-03 at the strike's tier | D189 and D204 pay "the captor's/kidnapper's purse", but template crews carry no purse (D178); a minor's purse is the smallest named purse | accepted (D234): the PAY-03 globals at the strike's tier |
+| V-07 | value | T1 cache: credits when the crew ship-parts unlock is not taken | 25,000 credits | the same size as the Counting Room float (S-16) | accepted (D234): SkTr_G_Ending_T1_CacheCredits |
+| V-08 | value | S-09 forged credential price at the Key's fixer | 5,000 credits |  | accepted (D234): SkTr_G_Cost_ForgedCredential |
+| Q-01 | question | Not Worth the Bounty: who flees | template crews only; named tier-1 hunters keep their own behaviour | a named hunter's behaviour comes from its own record (D41, D61); keeps the perk on template strikes | answered (D234): template crews only (§7.1 V-03) |
+| Q-02 | question | Elusive: a second success | "Wow" pay only after the first cosmetic | the cosmetic is one item (N25: a 19th reward wearable) | answered (D234): yes, "Wow" pay only (§9 CH-03) |
+| Q-03 | question | rivals' and story hunters' signature ships | registered trophy, like the four boss ships | D184 says boss signature ships come registered; closing-beats.md gives each of them a ship in the Dead ending | answered (D234): yes, registered (§3) |
+| Q-04 | question | Merriday's purse | PAY-03 at the tier-4 end | the spec gives him store-bought loot and "nothing special" (spec §13, D90) | answered (D234): PAY-03 at the tier-4 end (§3) |
+| Q-05 | question | F4: "the Fleet records you handed over count as your arrest-style commendation" (spec §12) | a Commendations line only, not the T4 Alliance Commendation perk | the 10% paydown perk is T4's own coin (D187); the spec's wording reads as the list entry | answered (D234): a Commendations line (§11 F4) |
 
 ## 18. Answers D192-D204 and D206-D209 (MASTER-PLAN §6 N20-N37)
 
@@ -609,8 +605,8 @@ Counted from the tables above. "Preferred" assumes G-49 passes (quality OMOD att
 | GBFM | Camulus Fire Control ship part | 1 | 1 | N-04 |
 | CELL | Collector's Office, Captain's Berth | 2 | 2 | RM-01, RM-02 |
 | MESG | Commendation lines | 8 | 8 | §10 |
-| GLOB | globals in §16 | 98 | 98 | §16 |
+| GLOB | globals in §16 | 94 | 94 | §16 |
 | QUST | SkTr_Rewards | 1 | 1 | F-87 |
-| Total | | 175 | 300 | sum of the rows above |
+| Total | | 171 | 296 | sum of the rows above |
 
 Not counted, because their WPs own them: the PKIN, STMP and MSTT records a ship part may need (F-89, G-53 decides), display-case containers and filter FormLists of the Ledger Wall (F-91, G-56), wanted posters (F-91), crew quests and crew NPC setup (F-92), and the Merriday recognition perk (D79).

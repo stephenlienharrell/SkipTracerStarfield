@@ -52,7 +52,7 @@ const faults = [
   ["| 3 | Halyard |", "| 3 | Scrapjack |", "codename roster"],
   ["| 18 | Comet |", "| 18 | Nova |", "codename callsign"],
   // recruit: Plumb on the recruit list; a minor with a signature weapon and a legendary roll
-  ["| SkTr_Slot_Rival_Brask | Teodor \"Tally\" Brask | awaiting name (D217) (§17 A-05) |", "| SkTr_Slot_Betrayed_Plumb | Plumb | awaiting name (D217) (§17 A-05) |", "recruit Plumb"],
+  ["| SkTr_Slot_Rival_Brask | Teodor \"Tally\" Brask | Open Channel |", "| SkTr_Slot_Betrayed_Plumb | Plumb | Open Channel |", "recruit Plumb"],
   ["| SkTr_Slot_T1_M01_Callow | Hob Callow | minor | none (D193) | none (D193) | never (D193) |", "| SkTr_Slot_T1_M01_Callow | Hob Callow | minor | Turret Wrench | none (D193) | rare |", "drops minor"],
   // ranks: a later side reaching rank 4; a betrayer at rank 4
   ["tops out at rank 3 | D197, D150 |", "tops out at rank 4 | D197, D150 |", "ranks later"],
@@ -71,14 +71,19 @@ const faults = [
   ["| **only** when your own price reaches band 4; the story's finale floor never counts |", "| when your price reaches band 4, the story's finale floor included |", "band4"],
   // rank4room: a betrayer without the room; the room as a rank-4 service
   ["| Captain's Berth (the Fleet's room) |", "| none (rank 4 perk) |", "rank4room room"],
-  ["| a title plus one small perk, picked by Stephen from §7.3 |", "| the side's room, a title plus one small perk, picked by Stephen from §7.3 |", "rank4room service"],
+  ["| a title plus one small perk: *Friends in Accounting* (§7.3 R4-A, D234) |", "| the side's room, a title plus one small perk: *Friends in Accounting* (§7.3 R4-A, D234) |", "rank4room service"],
   // bands: F1 band after changed
   ["| 2 | SkTr_G_Pay_Finale, SkTr_G_BurnBandDrop, SkTr_G_BandAfter_F1 |", "| 1 | SkTr_G_Pay_Finale, SkTr_G_BurnBandDrop, SkTr_G_BandAfter_F1 |", "bands F1"],
   // outputs: a unique with no effects; the D199 answer row dropped
   ["| Instigating, Titanium Build, Explosive (spec §4) |", "|  |", "outputs effects"],
   [/\n\| D199 \| N29 \|[^\n]*/.exec(read("docs/rewards.md"))[0], "", "outputs answer"],
   // records: the total no longer adds up
-  ["| Total | | 174 | 300 |", "| Total | | 175 | 300 |", "records total"],
+  ["| Total | | 170 | 296 |", "| Total | | 171 | 296 |", "records total"],
+  // clash pick: the Eleos note row and the rank-4 perk row no longer carry Stephen's D234 picks
+  ["| N-28 | Letter from Eleos |", "| N-28 | Second Sentence |", "clash pick eleos"],
+  ["| P-07 | Friends in Accounting |", "| P-07 | House Rate |", "clash pick rank4"],
+  // awaiting stale: a cell still awaits A-04, which §17 records as decided by D234
+  ["| N-13 | Already There | crew perk (Patience) | SkTr_Slot_Rival_Varrick | D190, D234, spec §8 | decided (D234; §17 A-04) |", "| N-13 | awaiting name (D217) | crew perk (Patience) | SkTr_Slot_Rival_Varrick | D190, D234, spec §8 | awaiting name (D217): §17 A-04 |", "awaiting stale"],
   // awaiting: V-08 loses its reason
   ["| a Small mission's pay at L30 (PAY-01); a bought shortcut should cost about one job |", "|  |", "awaiting reason"],
 ];

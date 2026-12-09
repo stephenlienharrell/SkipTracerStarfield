@@ -1,0 +1,40 @@
+# unlazy state: per machine, never tracked (MASTER-PLAN §1.1; the durable copy is plan/unlazy-state/ in project files)
+.unlazy/
+.unlazy-hook-state.json
+.claude/settings.local.json
+.claude/settings.local.json.unlazy.bak
+.claude/settings.json.unlazy.bak
+
+# Binaries stay on bor with SHA-256 hashes in the repo; no Git LFS (MASTER-PLAN §1.2 O3, D220)
+*.esm
+*.esp
+*.esl
+*.ba2
+*.nif
+*.mesh
+*.dds
+*.wem
+*.ffxanim
+*.pex
+*.lip
+*.wav
+# Recordings and screenshots never go into git (MASTER-PLAN §2.1)
+*.mkv
+*.mp4
+*.png
+*.jpg
+# Vanilla Papyrus sources stay on bor (MASTER-PLAN §1.2 O5, D220); tagged build zips stay on bor
+Scripts.zip
+*.zip
+*.7z
+
+# Tool environments and caches
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+*.tmp
+# (no *.log rule: gate evidence logs live in tests/gates/WP-NNN/evidence/ and are tracked)
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,24 @@
+{
+  "description": "Positive control for leaf-wp-003.1:G5. check-no-vanilla.mjs --fixture builds a throwaway git repo in the OS temp folder from these entries, force-adds them, and runs the same scan as G4. The vanilla-looking script is a made-up stand-in written for this test (fake name, one comment line); it is not Bethesda content. It sits in the path a careless copy from the CK's Scripts.zip would use.",
+  "files": [
+    {
+      "path": "scripts/Source/Vanilla/FakeVanillaDoorScript.psc",
+      "content": "ScriptName FakeVanillaDoorScript extends ObjectReference\r\n; Made-up stand-in for a vanilla Papyrus source, written for the WP-003 positive control.\r\n"
+    },
+    {
+      "path": "scripts/Source/SkTr/CoreQuest.psc",
+      "content": "ScriptName SkTr:CoreQuest extends Quest\r\n; Our own script (docs/naming.md: the file path follows the script name), so the scan must not flag it.\r\n"
+    },
+    {
+      "path": "scripts/Source/Fragments/Quests/QF_SkTr_Core_01000800.psc",
+      "content": "ScriptName Fragments:Quests:QF_SkTr_Core_01000800 extends Quest Hidden Const\r\n; A CK fragment of our quest, so the scan must not flag it.\r\n"
+    }
+  ],
+  "mustFlag": [
+    "scripts/Source/Vanilla/FakeVanillaDoorScript.psc"
+  ],
+  "mustPass": [
+    "scripts/Source/SkTr/CoreQuest.psc",
+    "scripts/Source/Fragments/Quests/QF_SkTr_Core_01000800.psc"
+  ]
+}

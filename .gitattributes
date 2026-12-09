@@ -1,0 +1,62 @@
+# Line endings for Skip Tracer: Settled Systems.
+# No Git LFS anywhere (MASTER-PLAN §1.2 O3, D220): no line in this file may set filter=lfs.
+# Binaries (ESM, BA2, NIF, mesh, DDS, WEM, FFXANIM, FaceGen, recordings, screenshots) are not
+# tracked at all; they stay on bor with SHA-256 hashes recorded in the repo (.gitignore,
+# tools/gates/wp-003/check-no-binary.mjs).
+
+# Default: git decides text or binary; text is stored with LF.
+*               text=auto
+
+# Repo text that Node, Python and git read: LF in the working tree on every OS, so hashes,
+# gate evidence and diffs are the same on bor (Windows) and in the cloud.
+*.md            text eol=lf
+*.mjs           text eol=lf
+*.js            text eol=lf
+*.json          text eol=lf
+*.yaml          text eol=lf
+*.yml           text eol=lf
+*.csv           text eol=lf
+*.py            text eol=lf
+*.sh            text eol=lf
+*.sha256        text eol=lf
+.gitattributes  text eol=lf
+.gitignore      text eol=lf
+
+# Files that Windows tools on bor read or write: CRLF in the working tree.
+# PowerShell 5.1 and cmd.exe batch files misparse LF-only files in some cases (labels, here-strings);
+# the Creation Kit writes Papyrus sources (incl. harvested fragments) with CRLF, so .psc stays CRLF to
+# avoid whole-file diffs after every CK session; xEdit Pascal scripts and the EditorID owner lists
+# (plugin/owners/*.txt) are read by SF1Edit; requirements.txt and other .txt lists are opened in
+# Notepad on bor. Node gate scripts that read .txt files accept both CRLF and LF.
+*.ps1           text eol=crlf
+*.psm1          text eol=crlf
+*.psd1          text eol=crlf
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+*.psc           text eol=crlf
+*.pas           text eol=crlf
+*.txt           text eol=crlf
+
+# Vendored unlazy: byte-identical to upstream at the pinned commit (LF). Never convert line endings,
+# or the offline SHA-256 check in tools/unlazy/UPSTREAM fails on a Windows checkout.
+tools/unlazy/** -text
+
+# Binary types: never diffed or converted if one is ever force-added (the no-binary gate then fails).
+*.esm           binary
+*.esp           binary
+*.esl           binary
+*.ba2           binary
+*.pex           binary
+*.nif           binary
+*.mesh          binary
+*.dds           binary
+*.wem           binary
+*.wav           binary
+*.ffxanim       binary
+*.lip           binary
+*.png           binary
+*.jpg           binary
+*.mkv           binary
+*.mp4           binary
+*.zip           binary
+*.7z            binary

@@ -1,0 +1,14 @@
+# D24 rules for leaf-wp-003.1:G3, copied 2026-12-09 from the D24 row of story/decisions.md
+# (project files; status "Decided (project rule)", date 2026-12-07).
+# ROW holds the row's decision text up to "Source:". The source path is left out on purpose: it names
+# a research folder whose name uses the word this project never writes (AGENTS.md, D131).
+# check-design-log.mjs asserts every rule text below is a substring of ROW, and (with --decisions)
+# that ROW is still a substring of the live D24 row.
+ROW: **Patent rule:** an event involving one NPC never changes a different existing NPC. New hunters spawn from fixed tiers, memory is self-only, and there are no promotions or vacancy-filling.
+DATE: 2026-12-07
+# One rule per line: <id>|<rule text exactly as in ROW>
+D24-R1|an event involving one NPC never changes a different existing NPC
+D24-R2|New hunters spawn from fixed tiers
+D24-R3|memory is self-only
+D24-R4|no promotions
+D24-R5|vacancy-filling

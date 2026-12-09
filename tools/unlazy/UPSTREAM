@@ -1,0 +1,36 @@
+# Vendored copy of the unlazy skill. Do not edit these files: tools/gates/wp-003/check-unlazy-vendor.mjs
+# compares every file below with its SHA-256 (offline) and with upstream at the pinned commit (network).
+repo: https://github.com/leonxlnx/unlazy
+commit: 16671491f6679ad9378f52604d3bc2415b4120c7
+commit-date: 2026-09-03T17:31:08+08:00
+commit-subject: fix: bind gate evidence and harden Windows identity
+vendored: 2026-12-09
+vendored-by: WP-003 (leaf-wp-003.1)
+license: MIT (LICENSE, "Copyright (c) 2026 Leonxlnx"), kept with the copy
+selection: the 24 files listed in research/modding-practice/unlazy-skill.md, confirmed with `git ls-tree -r` of a scratch clone at the commit
+not-vendored: .github/workflows/test.yml, .gitignore, CONTRIBUTING.md, README.md, package.json, research/validation-protocol.md, tests/*
+files: sha256  bytes  path
+0d18cc0086b502100bd630555f73c826342caaedb438a09b7bf7a0d9c98c28b9  16636  CHANGELOG.md
+4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df  1065  LICENSE
+1d3995733df3e0512d974f476bad3537b56aa3fc9b89fb1367b9b61f7f18cc80  12742  SECURITY.md
+0ea144724398f9df5ce4cb880ff472c8afee0193179eb2f2a5d82f1a0f633450  10520  SKILL.md
+83ed124ed772660b4a96d05b279a145baaa671c2d6833e2478a9f183d0174def  250  agents/openai.yaml
+39633b600475711a53ea1ba5393b4dc05ec0cb3439fff8b787d40c5b9038cf7e  5901  references/dispatch.md
+83a70b12f1b5058d1f1554fe42f350307bcb83fd33e8c102c60d20955def423c  15368  references/gates.md
+4644bbaabea7f99fb7a21e84cd771715e619742ce7c8fe2e7a29c094d2e9709e  3853  references/method.md
+812d909c60b7cf717839a6ae685d138f501e5577edf8df378d7e10b9c2e4fc79  7324  references/orchestration.md
+2d1294eb01e20f752c6ad5306a7c12817ae0882b2df795da0347c49ee75bca4b  6596  references/parallel.md
+cf6875e69bb73e082a24360232a6051124ebc3f447f3f167259db417ecacb7ae  3288  references/token-economy.md
+8c6826144ba6f1865e4e2fde858c73781f93c58cb249bc6ef03ac78defe6712a  6250  scripts/dispatch-check.mjs
+29dee3acfdf566c24eedace85163a4e7a66eda01b712c5b4b76a99eae1eda8a1  39966  scripts/gate-check.mjs
+12fedaa4ad7bcfacf6da8d66f4ead0d186115e03fe941d3d20efd361dec7ee7e  9540  scripts/gate-lint.mjs
+cf61da1f265f0a4c2fb23512eda3beb03cf7bad61461c1e948d47b6b1995b7d6  8639  scripts/install-hooks.mjs
+2bf15a383c0e64f77024820fedf9da8045c02cca9051ec0e6444e85814eb8c3b  1462  scripts/lib/check-supervisor.mjs
+101cc06361f2eae77946d5fa1d9dd5dd9effcfc039f376967565951909ad1baf  13299  scripts/lib/dispatch.mjs
+12758e27c415e619a93148fb71cd217d0c1b81de39fe932b2dda344fac778809  39395  scripts/lib/gates.mjs
+2b6c28613b2686e3afaa32a0196eaa3c67fafa283fbbba11df872f4deb993682  5994  scripts/lib/process-tree.mjs
+76a9448f3c1b15b4904239608bd50381ee609e1edf0c6ac281d3f30473b36e0b  282  scripts/lib/regex-worker.mjs
+f18f2f189a3be2ff1bcdd01b09eea0ac53edcf9a3f9d9b1ba64817661ce4b683  9230  scripts/stop-hook.mjs
+dffcf92500d4a4cb9eb15b4665388ff3e488398a8038198566db531a653537d0  6492  templates/PLAN.md
+2bf0dad7c8325d28033ab4b95b6af7af2921763c5939a508bf5bfcd29c696f4e  2067  templates/gates-leaf.md
+3bfa7e7811b817904be1d2681c964bf99147a50ad4c08fb9a2a86f0b495f95a6  2139  templates/gates-node.md

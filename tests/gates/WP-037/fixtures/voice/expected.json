@@ -1,0 +1,6 @@
+{
+  "comment": "leaf-wp-037.1:G19. fired = SAY or SCENE joined through the manifest only. Lip: the gate creates every wav and lip, then makes MER-a5's lip older than its WAV and leaves MER-d1's lip out.",
+  "fired": {"MAR-m1": "say", "MAR-m2": "scene:SkTr_Scene_MarrickFirst|intro", "MAR-m3": "scene:SkTr_Scene_MarrickFirst|intro"},
+  "notFired": ["MAR-m4", "MER-a1", "MER-a5", "MER-d1"],
+  "lip": {"MER-a5": "lip-older-than-wav", "MER-d1": "lip-missing", "MAR-m1": "ok"}
+}

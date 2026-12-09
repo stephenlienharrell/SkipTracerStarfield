@@ -1,0 +1,5 @@
+# Must PASS in leaf-wp-037.1:G21: SFBGS003.esm keeps the fixed FD00 slot (V-01 TRIM row), and the check names SLOT.
+ID: E1-X94
+CONSOLE: help SkTr_Core 4 QUST
+NOTE: FD000E0A is SFBGS003 and may be written
+PASS: FD plus the SLOT=FDxx the SF1Edit report gives

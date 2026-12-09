@@ -1,0 +1,11 @@
+# Bad-pattern list for sktr_log.py summary (plan/03 §4.1, §12; audit TP-25). CRLF; class|regex, case-insensitive.
+# The first class whose regex matches an entry's head line wins, so specific classes come first.
+# The five classes the plan names: cannot be bound, cannot open or find a script, missing property, None object, stack dump.
+# Fixtures: tests/gates/WP-037/fixtures/badpatterns/ (SYNTHETIC until leaf-wp-037.2 replaces them with lines captured on bor, WP-008).
+# Message shapes follow the Papyrus VM of Skyrim and Fallout 4 [FO4/Skyrim; Inferred for Starfield until the bor captures].
+cannot-bind|cannot be bound|unable to bind script|because their base types do not match
+script-missing|cannot open store for class|missing file\?|unable to (?:find|load) script|cannot find script|could not find (?:the )?script|no script named
+missing-property|property .{1,120}? (?:not found|cannot be initialized|could not be found|on script .{1,120}? (?:not found|does not exist))|variable .{1,120}? not found|failed to (?:set|get) property
+none-object|on a none object|none object|assigning none to a non-object
+stack-dump|suspended stack count is over our warning threshold|dumping stacks?:?
+other-error|^error:

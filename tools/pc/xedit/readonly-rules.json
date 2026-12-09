@@ -1,0 +1,18 @@
+{
+  "comment": "Read-only rules for the SF1Edit scripts in tools/pc/xedit (WP-037; plan/03 §2 rule 3, §4.1). Shared by tools/gates/wp-037/check-xedit-readonly.mjs and tools/pc/sktr_xedit.py. Pascal is case-insensitive; comments and string literals are removed before identifiers are matched.",
+  "forbidden": [
+    "AddElement", "AddMasterIfMissing", "AddMasters", "AddNewFile", "AddNewFileName", "AddRequiredElementMasters",
+    "wbCopyElementToFile", "wbCopyElementToFileWithPrefix", "CopyElementToFile", "wbCopyElementToRecord",
+    "ElementAssign", "RemoveElement", "RemoveNode", "RemoveByIndex", "RemoveMaster",
+    "SetEditValue", "SetElementEditValues", "SetNativeValue", "SetElementNativeValues", "SetEditorID",
+    "SetLoadOrderFormID", "SetFormID", "SetIsDeleted", "SetIsPersistent", "SetIsInitiallyDisabled",
+    "SetIsVisibleWhenDistant", "SetIsESM", "SetIsESL", "SetIsMediumFile", "SetFormVersion", "SetFormVCS1", "SetFormVCS2",
+    "SetLinksTo", "SetToDefault", "SetElementState", "SetFlag", "SetEditValues",
+    "ChangeFormSignature", "MoveUp", "MoveDown", "InsertElement", "MarkModifiedRecursive",
+    "SortMasters", "CleanMasters", "Undelete", "wbRemoveOffsetData", "SaveFile", "SaveFileAs",
+    "NifSave", "ResourceCopy", "CreateDir", "ForceDirectories", "DeleteFile", "RenameFile", "CopyFile",
+    "FileCreate", "Rewrite", "AssignFile", "BlockWrite", "FileWrite"
+  ],
+  "forbiddenUnlessMethod": ["Add", "Remove", "Delete", "Insert", "Assign"],
+  "saveToFilePrefix": "ProgramPath + 'SkTr-reports\\"
+}

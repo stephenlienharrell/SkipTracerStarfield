@@ -1,0 +1,11 @@
+[12/09/2026 - 10:15:30PM] Papyrus log opened (PC-64)
+[12/09/2026 - 10:15:31PM] [Core] init SkTr_Core
+[12/09/2026 - 10:15:32PM] SKTR|MARK|E1-M01
+[12/09/2026 - 10:15:33PM] error: Cannot call GetValue() on a None object, aborting function call
+stack:
+	[sktr_ledger (FD01080A)].sktr:ledger.Recompute() - "SkTr\Ledger.psc" Line 88
+[12/09/2026 - 10:15:34PM] warning: Property Owner on script defaultobject attached to  (FD010A2C) cannot be initialized because the script no longer contains that property
+[12/09/2026 - 10:15:35PM] [skTR_Proto] lower and mixed case tag
+[12/09/2026 - 10:15:36PM] warning: Property Board on script sq_trackersscript attached to  (FD000E93) cannot be initialized because the script no longer contains that property
+[12/09/2026 - 10:15:37PM] warning: Property Cargo on script defaultobject attached to  (FD020B11) cannot be initialized because the script no longer contains that property
+[12/09/2026 - 10:15:38PM] VANILLA: nothing of ours here

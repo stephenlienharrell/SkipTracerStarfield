@@ -1,0 +1,28 @@
+[12/09/2026 - 10:15:30PM] Papyrus log opened (PC-64)
+[12/09/2026 - 10:15:31PM] Update budget: 1.200000ms (Extra tasklet budget: 1.200000ms, Load screen budget: 500.000000ms)
+[12/09/2026 - 10:15:40PM] SKTR|MARK|E1-T01
+[12/09/2026 - 10:15:41PM] [Core] init SkTr_Core
+[12/09/2026 - 10:15:41PM] [Core] init SkTr_Ledger
+[12/09/2026 - 10:15:42PM] [Ledger] band 0->1 reason=crime
+[12/09/2026 - 10:15:43PM] VANILLA: some unrelated vanilla line
+[12/09/2026 - 10:15:44PM] SKTR|STATE|BEGIN|id=1
+[12/09/2026 - 10:15:44PM] SKTR|STATE|ledger_uc=14999
+[12/09/2026 - 10:15:44PM] SKTR|STATE|band=1
+[12/09/2026 - 10:15:44PM] SKTR|STATE|roster.03.status=Active
+[12/09/2026 - 10:15:44PM] SKTR|STATE|roster.07.status=Parked
+[12/09/2026 - 10:15:44PM] SKTR|STATE|debug_mode=1
+[12/09/2026 - 10:15:44PM] SKTR|STATE|END|id=1|lines=5
+[12/09/2026 - 10:16:00PM] [Director] tick phase=quiet
+[12/09/2026 - 10:16:20PM] [Director] tick phase=quiet
+[12/09/2026 - 10:16:40PM] [Director] tick phase=quiet
+[12/09/2026 - 10:17:30PM] [Ledger] band 1->2 reason=crime
+[12/09/2026 - 10:17:31PM] SKTR|STATE|BEGIN|id=2
+[12/09/2026 - 10:17:31PM] SKTR|STATE|ledger_uc=15000
+[12/09/2026 - 10:17:31PM] SKTR|STATE|band=2
+[12/09/2026 - 10:17:31PM] SKTR|STATE|roster.03.status=Hunting
+[12/09/2026 - 10:17:31PM] SKTR|STATE|roster.11.status=Active
+[12/09/2026 - 10:17:31PM] SKTR|STATE|debug_mode=1
+[12/09/2026 - 10:17:31PM] SKTR|STATE|END|id=2|lines=5
+[12/09/2026 - 10:17:40PM] SKTR|HB|late_ms=12
+[12/09/2026 - 10:17:45PM] SKTR|HB|late_ms=40
+[12/09/2026 - 10:17:50PM] SKTR|HB|late_ms=310

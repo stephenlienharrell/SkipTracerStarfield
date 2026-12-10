@@ -41,6 +41,7 @@ Float Property INIT_RETRY_SECONDS = 5.0 AutoReadOnly
 
 Int Property STOP_NONE = 0 AutoReadOnly
 Int Property STOP_VERSION = 1 AutoReadOnly
+Int Property STOP_FORMS = 2 AutoReadOnly
 
 ; Guards only this script's own flags (§2.4 rule a). Event handlers run on their own threads, so the timer and the load
 ; event can both reach InitPass(); the guard lets one pass run at a time.
@@ -73,6 +74,17 @@ EndEvent
 
 Event Actor.OnPlayerLoadGame(Actor akSender)
 	Log.Refresh()
+	If !FormsPresent()
+		; A form went missing since the save was made (plugin and scripts out of step): stop, never half-run (§2.8).
+		If iStopReason != STOP_FORMS
+			StopSystems(STOP_FORMS)
+		EndIf
+		Return
+	EndIf
+	If iStopReason == STOP_FORMS
+		; Stopped for missing forms on an earlier load and the files are whole again: carry on.
+		ResumeSystems()
+	EndIf
 	If !bAllInitDone
 		; A save made before init finished: carry on from where it stopped.
 		StartTimer(INIT_FIRST_DELAY, TIMER_INIT)
@@ -89,7 +101,9 @@ Event Actor.OnPlayerLoadGame(Actor akSender)
 		i += 1
 	EndWhile
 	If SkTr_G_DebugMode.GetValueInt() == 1
+		; A HUD notice (no buttons), so a load never waits on it; the line below is what a log reader sees of it.
 		SkTr_MSG_Debug_Loaded.Show(Memory.GetDataVersion() as Float, SCRIPT_VERSION as Float)
+		Log.Info("Core", "debug message shown on load")
 	EndIf
 EndEvent
 
@@ -173,6 +187,12 @@ Function InitPass()
 		Return
 	EndIf
 	TryRegisterLoad()
+	If !FormsPresent()
+		; Plugin and scripts out of step (an old plugin, a missing archive): stop for good, never half-start (§2.8).
+		EndInitPass()
+		StopSystems(STOP_FORMS)
+		Return
+	EndIf
 	If Game.GetPlayerHomeSpaceShip() == None
 		If !bWaitLogged
 			bWaitLogged = True
@@ -208,6 +228,26 @@ Function InitPass()
 	VersionCheck("init")
 EndFunction
 
+; Every form this script needs is there (save rule: a system checks its forms are not None and stops itself if not).
+Bool Function FormsPresent()
+	SkTr:Core:ManagerQuest[] order = ManagersInOrder()
+	Bool ok = SkTr_G_DebugMode != None && SkTr_G_PluginVersion != None && SkTr_MSG_Debug_Loaded != None && SkTr_MSG_VersionMismatch != None
+	Int i = 0
+	While i < order.Length
+		If order[i] == None
+			ok = False
+			If Log.ErrorOn()
+				Log.Error("Core", "form missing: " + ManagerName(i) + "; systems stopped")
+			EndIf
+		EndIf
+		i += 1
+	EndWhile
+	If !ok && Log.ErrorOn()
+		Log.Error("Core", "forms missing (plugin and scripts out of step); systems stopped")
+	EndIf
+	Return ok
+EndFunction
+
 Bool Function IsReady()
 	Return bAllInitDone && iStopReason == STOP_NONE
 EndFunction
@@ -224,7 +264,7 @@ Function VersionCheck(String asWhen)
 		StopSystems(STOP_VERSION)
 		If !bMismatchShown
 			bMismatchShown = True
-			SkTr_MSG_VersionMismatch.Show(plugin as Float, SCRIPT_VERSION as Float)
+			SkTr_MSG_VersionMismatch.Show()
 		EndIf
 		Return
 	EndIf
@@ -265,7 +305,9 @@ Function StopSystems(Int aiReason)
 	SkTr:Core:ManagerQuest[] order = ManagersInOrder()
 	Int i = order.Length - 1
 	While i >= 0
-		order[i].Shutdown()
+		If order[i] != None
+			order[i].Shutdown()
+		EndIf
 		i -= 1
 	EndWhile
 EndFunction
@@ -275,10 +317,12 @@ Function ResumeSystems()
 	SkTr:Core:ManagerQuest[] order = ManagersInOrder()
 	Int i = 0
 	While i < order.Length
-		order[i].Resume()
+		If order[i] != None
+			order[i].Resume()
+		EndIf
 		i += 1
 	EndWhile
-	Log.Info("Core", "versions in step again; systems resumed")
+	Log.Info("Core", "systems resumed")
 	If !bAllInitDone
 		StartTimer(INIT_FIRST_DELAY, TIMER_INIT)
 	EndIf

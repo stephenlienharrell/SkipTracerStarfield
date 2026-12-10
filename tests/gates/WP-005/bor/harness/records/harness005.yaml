@@ -1,0 +1,28 @@
+# Dev-only record spec for the WP-005 harness plugin SkTr_Harness005.esm (leaf-wp-005.2). Never shipped, never in
+# plugin/records/. Built on bor with tests/gates/WP-005/bor/harness/records.config.json. wp005_runs.py writes one copy
+# of this file per session with Mode, SaveName, SessionId (and, when asked, SaveMethod, FallbackShipId) replaced, and builds each
+# copy against the same frozen lock. CoreFormId and DebugModeFormId are the decimal local IDs of SkTr_Core and
+# SkTr_G_DebugMode in plugin/records/formids.lock.json (tools/gates/wp-005/check-harness.mjs keeps them equal).
+# Properties in name order (PE-3).
+masters: [Starfield.esm]
+records:
+  - kind: Quest
+    editorId: SkTr_Harness005_Quest
+    name: SkTr harness WP-005 (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    scripts:
+      - name: SkTr_Harness005
+        properties:
+          - {name: CoreFormId, type: int, value: 2048}
+          - {name: CorePlugin, type: string, value: SkipTracer.esm}
+          - {name: DebugModeFormId, type: int, value: 2059}
+          - {name: FallbackShipId, type: int, value: 0}
+          - {name: HoldSeconds, type: float, value: 20.0}
+          - {name: LogName, type: string, value: SkTr_Harness005}
+          - {name: Mode, type: string, value: CHECK}
+          - {name: ReadyTimeout, type: float, value: 300.0}
+          - {name: SaveMethod, type: string, value: byname}
+          - {name: SaveName, type: string, value: ""}
+          - {name: SessionId, type: string, value: ""}
+          - {name: SettleSeconds, type: float, value: 20.0}

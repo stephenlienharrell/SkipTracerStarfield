@@ -1,0 +1,134 @@
+# Gates: leaf-wp-005.2 WP-005 Core shells (bor: build, record export, SF1Edit readback, compile, in-game init runs)
+
+OWNS: tests/gates/WP-005/leaf-wp-005.2.md, tests/gates/WP-005/evidence/**, plugin/SkipTracer/**, plugin/dump/SkipTracer.esm/**, plugin/SkipTracer.esm.sha256, plugin/harvest-manifest.json, docs/parts/WP-005/compile-flags.md
+
+Scope: on bor (E:\SkipTracerDev\repo, cmd.exe as WP-002 recorded, Python only through .venv\Scripts\python.exe), the run of docs/parts/WP-005/bor-run.md: build SkipTracer.esm from plugin/records (eleven section 2.10 quests, the SkTr_G_* globals, two Messages; FormIDs in the WP-005 block 000800-0009FF), record its hash, export it with Spriggit (committed under plugin/SkipTracer/), read it back with SF1Edit, compile every script without -release and SkTr/Log.psc again with -release, and run the in-game init-count sessions text only through tests/gates/WP-005/bor/wp005_runs.py (tools/pc/sktr_game.py: startup bat, dev-only harness SkTr_Harness005 writes SKTR| lines and quits the game itself). Each gate's description starts with its window class: "windowless" runs from a shell while Stephen uses the PC; "PC free" needs evidence from a session that opens SF1Edit or the game, which runs only after Stephen says "PC free" (the CHECK itself only reads evidence files). A scratch start is a coc start from the main menu, not a new game; the coc cell is NewAtlantisSpaceport, because SkTr_TestCell is WP-006's and not built yet. Every in-game case is a fresh launch: "five reloads" are five launches that each load the same save. The "new game started from the menu" case is Stephen's (MASTER-PLAN section 1.2 N25): it stays "not run" until he does it; a coc start never stands in for it. The WP-005 block and the clause-to-gate map are in tests/gates/WP-005/leaf-wp-005.1.md. Manual gates: B19, B21, B22.
+
+- [ ] B0: (windowless) this ledger passes strict lint with no error and no warning except the manual-gate warnings of B19, B21 and B22
+  CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/WP-005/leaf-wp-005.2.md --manual B19,B21,B22
+  EXPECT: LEDGER LINT OK manual=3
+  EVIDENCE: pending
+
+- [ ] B1: (windowless) the generator build of plugin/records with the frozen lock planned, wrote, read back and verified every record, converted to a medium master and passed the header check with masters exactly Starfield.esm, SFBGS003.esm and a record count equal to the lock (bor-run A1)
+  CHECK: node tools/gates/wp-004/check-bor-evidence.mjs build-log tests/gates/WP-005/evidence/build-core.txt --lock plugin/records/formids.lock.json --esm SkipTracer.esm
+  EXPECT: BUILD LOG OK records=28
+  EVIDENCE: pending
+
+- [ ] B2: (windowless) the built SkipTracer.esm hashes as plugin/SkipTracer.esm.sha256 and the harvest manifest record, which tools/build.ps1 step 1 checks (bor-run A2)
+  CHECK: node tools/gates/wp-004/check-bor-evidence.mjs esm-record tools/records/out/wp005/SkipTracer.esm --record plugin/SkipTracer.esm.sha256 --manifest plugin/harvest-manifest.json
+  EXPECT: ESM RECORD OK
+  EVIDENCE: pending
+
+- [ ] B3: (windowless) the independent Node header check reads the built plugin as a medium master with masters exactly Starfield.esm, SFBGS003.esm (bor-run A2)
+  CHECK: node tools/build/esm-check.mjs tools/records/out/wp005/SkipTracer.esm --masters Starfield.esm,SFBGS003.esm
+  EXPECT: ESM HEADER OK
+  EVIDENCE: pending
+
+- [ ] B4: (windowless) Outputs "the Spriggit files of the section 2.10 quests and SkTr_G_* globals": the Spriggit round trip of the built plugin passed and the committed export plugin/SkipTracer holds exactly the files it wrote (bor-run A3)
+  CHECK: node tools/gates/wp-004/check-bor-evidence.mjs spriggit tests/gates/WP-005/evidence/spriggit-core.txt --record plugin/SkipTracer.esm.sha256 --export plugin/SkipTracer
+  EXPECT: SPRIGGIT RESULT OK
+  EVIDENCE: pending
+
+- [ ] B5: (windowless) a fresh Spriggit export of the built plugin equals the committed plugin/SkipTracer tree (no diff) (bor-run A3)
+  CHECK: node tools/gates/wp-004/check-bor-evidence.mjs spriggit tests/gates/WP-005/evidence/spriggit-core-compare.txt --record plugin/SkipTracer.esm.sha256 --expect-no-diff
+  EXPECT: SPRIGGIT RESULT OK
+  EVIDENCE: pending
+
+- [ ] B6: (windowless) acceptance "SkTr_Memory has no aliases (runnable: a Node scan of the record export)": the committed Spriggit export of SkTr_Memory has no alias (bor-run A3; the scan's positive control is leaf-wp-005.1)
+  CHECK: node tools/gates/wp-005/check-memory-aliases.mjs --spriggit plugin/SkipTracer
+  EXPECT: MEMORY HAS NO ALIASES source=spriggit
+  EVIDENCE: pending
+
+- [ ] B7: (windowless) acceptance "compiles clean": every .psc under scripts/Source compiled without -release or -final (exit 0, a .pex each, the same set as the repo holds now), the harness compiled, and the runs use the recorded plugin and one .pex per script (bor-run A4-A6)
+  CHECK: node tools/gates/wp-005/check-dev-build.mjs
+  EXPECT: DEV BUILD OK scripts=17
+  EVIDENCE: pending
+
+- [ ] B8: (PC free) SF1Edit's header gate on the built SkipTracer.esm passes: medium master, masters exactly the two, own IDs in range (bor-run X1)
+  CHECK: node tools/gates/wp-004/check-header.mjs tests/gates/WP-005/evidence/core-headergate.txt --file SkipTracer.esm
+  EXPECT: HEADER GATE OK
+  EVIDENCE: pending
+
+- [ ] B9: (PC free) the SF1Edit text dump of SkipTracer.esm is split into plugin/dump/SkipTracer.esm with every record (the dump tools/build.ps1's closure check reads) (bor-run X1)
+  CHECK: node tools/gates/wp-004/check-split.mjs tests/gates/WP-005/evidence/core-dump.txt --file SkipTracer.esm
+  EXPECT: SPLIT DUMP OK
+  EVIDENCE: pending
+
+- [ ] B10: (PC free) the SF1Edit dump shows no record of SkipTracer.esm that overrides a vanilla record (bor-run X1)
+  CHECK: node tools/gates/wp-004/check-no-overrides.mjs tests/gates/WP-005/evidence/core-dump.txt --file SkipTracer.esm
+  EXPECT: NO VANILLA OVERRIDES
+  EVIDENCE: pending
+
+- [ ] B11: (PC free) every session of the default chain ran in its mode, ended DONE with no FAIL line, quit by itself and left its own Papyrus log (bor-run X2)
+  CHECK: node tools/gates/wp-005/check-sessions.mjs --sessions vanilla,scratch,midsave,reload1,reload2,reload3,reload4,reload5,quitb,shot,flagsrel --mode vanilla:VANILLA --mode scratch:FIRST --mode midsave:CHECK_SAVE --mode reload5:CHECK_SAVE --mode quitb:CHECK_SETDEBUG_SAVE --mode shot:SHOT --mode flagsrel:FIRST
+  EXPECT: SESSIONS OK vanilla,scratch,midsave,reload1,reload2,reload3,reload4,reload5,quitb,shot,flagsrel
+  EVIDENCE: pending
+
+- [ ] B12: (PC free) acceptance "exactly one [Core] init line per quest" after a scratch start (coc from the main menu with the plugin on), Core's line first and the others in the section 2.10 order (bor-run X2)
+  CHECK: node tools/gates/wp-005/check-init-log.mjs tests/gates/WP-005/evidence/sessions/scratch/papyrus.log
+  EXPECT: INIT LOG OK
+  EVIDENCE: pending
+
+- [ ] B13: (PC free) acceptance "exactly one [Core] init line per quest" after a mid-save install: the vanilla save's session (plugin off) and the session that loads it with the plugin on (bor-run X2)
+  CHECK: node tools/gates/wp-005/check-init-log.mjs tests/gates/WP-005/evidence/sessions/vanilla/papyrus.log tests/gates/WP-005/evidence/sessions/midsave/papyrus.log
+  EXPECT: INIT LOG OK
+  EVIDENCE: pending
+
+- [ ] B14: (PC free) acceptance "exactly one [Core] init line per quest" after five reloads: the install session and five launches that each load its save add no init line (bor-run X2)
+  CHECK: node tools/gates/wp-005/check-init-log.mjs --only count tests/gates/WP-005/evidence/sessions/midsave/papyrus.log tests/gates/WP-005/evidence/sessions/reload1/papyrus.log tests/gates/WP-005/evidence/sessions/reload2/papyrus.log tests/gates/WP-005/evidence/sessions/reload3/papyrus.log tests/gates/WP-005/evidence/sessions/reload4/papyrus.log tests/gates/WP-005/evidence/sessions/reload5/papyrus.log
+  EXPECT: INIT LOG OK
+  EVIDENCE: pending
+
+- [ ] B15: (PC free) acceptance "reloading the save runs the version check once and does nothing": each of the five reload launches and the load after the quit has exactly one "[Core] version check when=load" line, with action=none (bor-run X2)
+  CHECK: node tools/gates/wp-005/check-init-log.mjs --only loads --per-log-loads 1 tests/gates/WP-005/evidence/sessions/reload1/papyrus.log tests/gates/WP-005/evidence/sessions/reload2/papyrus.log tests/gates/WP-005/evidence/sessions/reload3/papyrus.log tests/gates/WP-005/evidence/sessions/reload4/papyrus.log tests/gates/WP-005/evidence/sessions/reload5/papyrus.log tests/gates/WP-005/evidence/sessions/quitb/papyrus.log
+  EXPECT: INIT LOG OK
+  EVIDENCE: pending
+
+- [ ] B16: (PC free) acceptance "exactly one [Core] init line per quest" after quit to desktop and load: the install session, the session that saved and quit, and the launch that loads that save (bor-run X2)
+  CHECK: node tools/gates/wp-005/check-init-log.mjs --only count tests/gates/WP-005/evidence/sessions/midsave/papyrus.log tests/gates/WP-005/evidence/sessions/reload5/papyrus.log tests/gates/WP-005/evidence/sessions/quitb/papyrus.log
+  EXPECT: INIT LOG OK
+  EVIDENCE: pending
+
+- [ ] B17: (PC free) acceptance "only SkTr_Core acts at start and calls the others' Init() in the section 2.10 order (runnable on evidence files: the order of the init lines)" on the mid-save install (the scratch start's order is in B12) (bor-run X2)
+  CHECK: node tools/gates/wp-005/check-init-log.mjs --only order tests/gates/WP-005/evidence/sessions/midsave/papyrus.log
+  EXPECT: INIT LOG OK
+  EVIDENCE: pending
+
+- [ ] B18: (PC free) acceptance "with debug mode on, a debug Message shows on load" (log half): the load with SkTr_G_DebugMode set to 1 logs "[Core] debug message shown on load" and the load before it, with debug mode off, does not (bor-run X2)
+  CHECK: node tools/gates/wp-005/check-sessions.mjs --sessions quitb,shot --expect "shot:\[core\] debug message shown on load" --absent "quitb:\[core\] debug message shown on load"
+  EXPECT: SESSIONS OK quitb,shot
+  EVIDENCE: pending
+
+- [ ] B19: (PC free) acceptance "with debug mode on, a debug Message shows on load" (screen half): a window capture of the shot session shows the Skip Tracer debug notice on the HUD; reviewer: the orchestrator or Stephen looks at the captures that the shot session's shots.txt lists (bor-run, game sessions step)
+  EVIDENCE: pending
+
+- [ ] B20: (PC free) acceptance "one script is compiled with and without -release, both run, and what reaches the log is recorded in docs/parts/WP-005/compile-flags.md (runnable on evidence files)": the measured rows of the scratch and flagsrel sessions are in the doc (bor-run C1)
+  CHECK: node tools/gates/wp-005/check-compile-flags.mjs
+  EXPECT: COMPILE FLAGS RECORDED
+  EVIDENCE: pending
+
+- [ ] B21: (PC free) acceptance "all eleven quests are hidden (no journal entry) (manual: a screenshot of the journal)": during the journal session's hold the journal's quest list shows no Skip Tracer entry; reviewer: the orchestrator or Stephen reads the screenshot (bor-run, journal step)
+  EVIDENCE: pending
+
+- [ ] B22: (PC free) acceptance "a new game started from the menu with the plugin on" (Stephen's open item in the MASTER-PLAN open-items list): Stephen starts a New Game from the main menu with the plugin on and plays until the Frontier is his home ship; the harness then checks Core and quits; Claude reads the log with check-init-log and check-sessions on the newgame session. Not run until he does it (bor-run, Stephen's step)
+  EVIDENCE: pending
+
+- [ ] B23: (windowless) a real tools\build.ps1 dev build of the WP-005 plugin and scripts (compile, ESM header, console-safety lint, script closure against the new SF1Edit dump) ends BUILD OK and its package listing holds SkipTracer.esm (bor-run C2)
+  CHECK: node tools/gates/wp-004/check-bor-evidence.mjs release tests/gates/WP-005/evidence/release-build.txt tests/gates/WP-005/evidence/release-listing.txt
+  EXPECT: RELEASE BUILD OK
+  EVIDENCE: pending
+
+- [ ] B24: (windowless) the release package listing holds no SkTr_Harness entry (the WP-005 harness never ships) (bor-run C2)
+  CHECK: node tools/gates/wp-141/check-harness.mjs --listing tests/gates/WP-005/evidence/release-listing.txt
+  EXPECT: HARNESS DEV-ONLY OK
+  EVIDENCE: pending
+
+- [ ] B25: (windowless) no file the bor session commits for WP-005 holds the banned word, a Windows user folder other than the redacted one, a Steam ID or an e-mail address (bor-run C3)
+  CHECK: node tools/gates/wp-004/check-hygiene.mjs --paths tests/gates/WP-005/evidence,plugin/SkipTracer,plugin/dump/SkipTracer.esm,plugin/SkipTracer.esm.sha256,plugin/harvest-manifest.json,docs/parts/WP-005/compile-flags.md
+  EXPECT: WP004 HYGIENE OK
+  EVIDENCE: pending
+
+- [ ] B26: (windowless) every file of the record export plugin/SkipTracer and of the split dump plugin/dump/SkipTracer.esm is in git (staged or committed): the repo's "*.esm" ignore rule also matches their record folders, so bor-run C4 adds them with git add -f before this check
+  CHECK: node tools/gates/wp-005/check-tracked.mjs --paths plugin/SkipTracer,plugin/dump/SkipTracer.esm
+  EXPECT: TRACKED OK
+  EVIDENCE: pending

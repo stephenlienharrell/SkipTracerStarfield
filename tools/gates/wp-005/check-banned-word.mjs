@@ -39,6 +39,11 @@ const OWNED = [
   "tools/gates/wp-006",
   "tests/gates/WP-005",
   "tests/gates/WP-006",
+  "plugin/records/core.yaml",
+  "plugin/records/formids.lock.json",
+  "tools/records/records.config.json",
+  "tools/records/recordslib/planner.py",
+  "tools/records/tests/test_blocks.py",
 ];
 
 function walk(p, out) {

@@ -67,10 +67,11 @@ Function Run(String asVerb, String asArg1 = "", String asArg2 = "", String asArg
 	dq.RunVerb(asVerb, asArg1, asArg2, asArg3)
 EndFunction
 
-; CK-FILL: after the CK session creates SkTr_Debug, put the low four hex digits of its FormID here (medium master local ID,
-; E-12) and recompile. 0x0000 is never a valid local ID, so an unfilled build logs ...|failed|no_debug_quest.
+; The local FormID of SkTr_Debug (medium master local ID, E-12): records as code give it for good in
+; plugin/records/formids.lock.json (WP-005 block 000800-0009FF); tools/gates/wp-005/check-records.mjs keeps this literal
+; equal to the lock. 0x0000 would never be a valid local ID (an unfilled build logs ...|failed|no_debug_quest).
 Int Function DebugQuestLocalID() Global
-	Return 0x0000
+	Return 0x080A
 EndFunction
 
 ; ---------------------------------------------------------------- the one code path

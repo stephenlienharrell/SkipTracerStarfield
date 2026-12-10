@@ -1,5 +1,13 @@
 # WP-005 CK build sheet: core quests, globals, messages
 
+> **Superseded (WP-005, 2026-12-10).** Records are code now (MASTER-PLAN section 2.2, PE-8): the source of truth for
+> these records is `plugin/records/core.yaml`, built by `tools/records` with FormIDs from the WP-005 block
+> (`plugin/records/formids.lock.json`, 000800-0009FF) and checked by `tools/gates/wp-005/check-spec.mjs`,
+> `check-globals.mjs`, `check-memory-aliases.mjs` and `check-formid-block.mjs`. No CK session builds them. This
+> sheet stays as the prep record that leaf-prep-b1.1 checked; where it and the spec differ, the spec wins (for
+> example: the debug Message on load is a HUD notice, not a message box; the version-mismatch Message has no text
+> tokens; scripts sit at `SkTr/<Name>.psc` per the section 2.4 path rule, confirmed by the WP-004 dev build).
+
 Draft by the cloud prep for PC batch B1 (branch `prep-b1-papyrus`, 2026-12-09). The WP-005 PC-CK leaf builds these records in `SkipTracer.esm` in the Creation Kit, in the order below, then compiles the scripts in `scripts/Source/SkTr/`. Sources: MASTER-PLAN §2.3-§2.10, F-02, F-03, F-04, E-01, E-07, E-10, E-11; WP-005 block (copied in `tests/gates/WP-005/wp-005-block.md`). Nothing here overrides a vanilla record (D26); every EditorID starts with `SkTr_`.
 
 **How to read a record.** Each record is a `###` heading `<EditorID> (<signature>)`, a field table (field, value), and for quests a script list and a property-fill table (script, property, type, fill). A fill names our EditorID, a vanilla form as `Starfield.esm <FormID>` with its source, `(empty)` for an array left empty, or `(WP-006)` when the WP-006 session fills it. The gate `tools/gates/wp-005/check-records.mjs` checks the fill tables against the scripts' properties, so the sheet and the scripts cannot drift.

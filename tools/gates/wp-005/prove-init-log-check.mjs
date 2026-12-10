@@ -1,4 +1,6 @@
-// leaf-prep-b1.1 G11: the draft PC gate check-init-log.mjs passes a good scenario log and fails three bad ones.
+// leaf-wp-005.1 (was leaf-prep-b1.1 G11): the PC gate check-init-log.mjs passes good scenario logs and fails bad ones,
+// in both timestamp forms (retail "[hh:mm:ss] text" and the older date form), with case folded the way the Papyrus
+// string table folds it, per check (--only) and per log (--per-log-loads).
 // The fixture lines are rendered from the drafts themselves: SkTr:Log.Info's format with the literals SkTr:CoreQuest logs
 // ("init SkTr_Core", "init " + ManagerName(i), the version-check text), so a format change in the scripts shows here.
 import path from "node:path";
@@ -30,8 +32,40 @@ const a = swapped.indexOf(info("Core", initPrefix + names[1])), b = swapped.inde
 [swapped[a], swapped[b]] = [swapped[b], swapped[a]];
 const migratedOnLoad = good.map((l) => (l === versionLoad ? versionLoad.replace("action=none", "action=migrated") : l));
 
+// Retail Starfield form "[hh:mm:ss] text" (PROVEN on bor, run 141.5).
+const retail = (lines) => ["[22:20:10] Papyrus log opened (PC-64)", ...lines.map((t, i) => `[22:20:${String(11 + (i % 40)).padStart(2, "0")}] ${t}`)].join("\r\n") + "\r\n";
+const gate = fromRoot("tools", "gates", "wp-005", "check-init-log.mjs");
+const expect = (label, argsList, pass) => {
+  const r = node([gate, ...argsList]);
+  const passed = r.code === 0 && /INIT LOG OK/.test(r.out);
+  console.log(`${label}: ${passed ? "pass" : "fail"} (want ${pass ? "pass" : "fail"})`);
+  if (passed !== pass) failures.push(`${label} should ${pass ? "pass" : "fail"}: ${r.all}`);
+};
 const tmp = tmpDir();
 try {
+  // retail timestamps, case folded ("SkTr_Core" logged as "sktr_core"), still one scenario
+  const folded = good.map((l) => l.replace("init SkTr_Core", "init sktr_core").replace("[Core]", "[CORE]"));
+  writeText(path.join(tmp, "retail.log"), retail(folded));
+  expect("retail-folded", ["--loads", "5", path.join(tmp, "retail.log")], true);
+  writeText(path.join(tmp, "retail-dup.log"), retail([...folded, info("Core", initPrefix + names[3])]));
+  expect("retail-duplicate", ["--loads", "5", path.join(tmp, "retail-dup.log")], false);
+  // a stop line fails the count check
+  writeText(path.join(tmp, "stopped.log"), retail([...good, info("Core", "forms missing (plugin and scripts out of step); systems stopped")]));
+  expect("forms-missing", ["--only", "count", path.join(tmp, "stopped.log")], false);
+  // --only: a log with a duplicate passes "order" alone and fails "count"; a swapped log passes "count" and fails "order"
+  writeText(path.join(tmp, "only-dup.log"), retail(dup));
+  expect("only-order-on-duplicate", ["--only", "order", path.join(tmp, "only-dup.log")], true);
+  expect("only-count-on-duplicate", ["--only", "count", path.join(tmp, "only-dup.log")], false);
+  writeText(path.join(tmp, "only-swap.log"), retail(swapped));
+  expect("only-count-on-swapped", ["--only", "count", path.join(tmp, "only-swap.log")], true);
+  expect("only-order-on-swapped", ["--only", "order", path.join(tmp, "only-swap.log")], false);
+  // --per-log-loads: five reload logs with one load check each pass; one log with two fails; one with none fails
+  const reloads = [1, 2, 3, 4, 5].map((k) => { const f = path.join(tmp, `reload${k}.log`); writeText(f, retail([versionLoad])); return f; });
+  expect("per-log-five", ["--only", "loads", "--per-log-loads", "1", ...reloads], true);
+  const two = path.join(tmp, "reload-two.log"); writeText(two, retail([versionLoad, versionLoad]));
+  expect("per-log-two", ["--only", "loads", "--per-log-loads", "1", ...reloads.slice(0, 4), two], false);
+  const none = path.join(tmp, "reload-none.log"); writeText(none, retail([info("Core", "systems resumed")]));
+  expect("per-log-none", ["--only", "loads", "--per-log-loads", "1", ...reloads.slice(0, 4), none], false);
   const cases = [["good", good, true], ["duplicate", dup, false], ["missing", missing, false], ["out-of-order", swapped, false], ["load-did-something", migratedOnLoad, false]];
   // a quit-and-load scenario split over two logs must pass as one scenario
   const split = Math.floor(good.length / 2);

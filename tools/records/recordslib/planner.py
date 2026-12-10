@@ -11,6 +11,14 @@ EditorIDs, references to vanilla records use "XXXXXX:Starfield.esm" or "XXXX:SFB
 
 FormIDs come from the lock file (EditorID -> local FormID). New EditorIDs get the next free ID; an
 EditorID that leaves the specs is moved to "retired" and its ID is never given to another record.
+
+FormID blocks (MASTER-PLAN section 1.1 rule 4 and section 2.2, PE-1; WP-005): the config's "blocks" map gives each
+work package that adds records its own range of the medium-master IDs, e.g. {"WP-005": {"first": "000800",
+"last": "0009FF"}}. A spec file names its block with a top-level "block": "WP-005"; its new EditorIDs take the next
+free ID inside that block, and a locked ID outside the file's block is an error (E_BLOCK). When the planned spec
+folder is the config's own specDir (the shipped plugin), every file with records must name a block, so branches
+built in parallel never hand one FormID to two EditorIDs. Other spec folders (examples, fixtures, dev-only
+harness plugins with their own lock) may leave the block out and keep the plain next-free rule.
 """
 from __future__ import annotations
 
@@ -62,9 +70,10 @@ def load_config(path=None):
 
 # ---------------------------------------------------------------- spec loading
 
-def load_specs(spec_dir, declared_masters=None):
+def load_specs(spec_dir, declared_masters=None, file_blocks=None):
     """Return [(source, record_dict)] from every spec file under spec_dir, sorted by path.
-    declared_masters: a list that receives (source, value) for every top-level "masters" key."""
+    declared_masters: a list that receives (source, value) for every top-level "masters" key.
+    file_blocks: a dict that receives {source file: block name or None} for every file that holds records."""
     root = Path(spec_dir)
     if not root.is_dir():
         raise PlanError([f"E_NO_SPECS: spec folder {spec_dir} not found"])
@@ -93,9 +102,13 @@ def load_specs(spec_dir, declared_masters=None):
         if not isinstance(doc, dict) or not isinstance(doc.get("records"), list):
             errors.append(f"E_PARSE: {rel}: top level must be a mapping with a 'records' list")
             continue
-        extra = set(doc) - {"records", "notes", "masters"}
+        extra = set(doc) - {"records", "notes", "masters", "block"}
         if "masters" in doc and declared_masters is not None:
             declared_masters.append((rel, doc["masters"]))
+        if "block" in doc and not (isinstance(doc["block"], str) and doc["block"]):
+            errors.append(f"E_PARSE: {rel}: block must be a work-package name such as WP-005")
+        elif file_blocks is not None and (doc["records"] or "block" in doc):
+            file_blocks[rel] = doc.get("block")
         if extra:
             errors.append(f"E_UNKNOWN_FIELD: {rel}: top-level keys {sorted(extra)}")
         for i, r in enumerate(doc["records"]):
@@ -120,6 +133,8 @@ class Planner:
         self.errors = []
         self.records = []  # flattened (kind, src, spec, parent_edid)
         self.by_edid = {}
+        self.file_blocks = {}  # spec file -> block name (None: the file names no block)
+        self.require_blocks = False
 
     # -- error helpers
     def err(self, code, where, msg):
@@ -304,20 +319,43 @@ class Planner:
         for e in sorted(set(ids) - set(seen)):
             retired[e] = ids.pop(e)
         nxt = max([first - 1] + list(used)) + 1
+        blocks = self.parse_blocks(first, last)
         for r in self.records:
             e = r["spec"].get("editorId")
             if not isinstance(e, str) or seen.get(e) != r["where"]:
+                continue
+            src = r["where"].split("#", 1)[0]
+            bname = self.file_blocks.get(src)
+            block = blocks.get(bname) if bname is not None else None
+            if bname is not None and block is None:
+                self.err("E_BLOCK", r["where"], f"block '{bname}' is not in the config's blocks "
+                         f"({', '.join(sorted(blocks)) or 'none'}; MASTER-PLAN section 1.1 rule 4)")
+                continue
+            if block is None and self.require_blocks:
+                self.err("E_BLOCK", r["where"], f"{src} names no FormID block: add a top-level 'block: WP-NNN' "
+                         "(the block the orchestrator allocated to the work package; MASTER-PLAN section 1.1 rule 4)")
                 continue
             if e in ids:
                 if ids[e]["kind"] != r["kind"]:
                     self.err("E_KIND_CHANGED", r["where"], f"{e} was a {ids[e]['kind']} in the lock; a FormID never changes kind "
                              "(retire the old EditorID and use a new one)")
+                if block is not None and not block[0] <= int(ids[e]["formId"], 16) <= block[1]:
+                    self.err("E_BLOCK", r["where"], f"{e} is locked at {ids[e]['formId']}, outside block {bname} "
+                             f"({block[0]:06X}..{block[1]:06X}); a FormID never moves (retire it and use a new EditorID)")
+            elif block is not None:
+                bnext = max([block[0] - 1] + [f for f in used if block[0] <= f <= block[1]]) + 1
+                if bnext > block[1]:
+                    self.err("E_RANGE", r["where"], f"block {bname} ({block[0]:06X}..{block[1]:06X}) is full; ask the orchestrator for another block")
+                    continue
+                ids[e] = {"formId": f"{bnext:06X}", "kind": r["kind"]}
+                used[bnext] = e
             else:
                 if nxt > last:
                     self.err("E_RANGE", r["where"], f"no FormID left in {self.cfg['firstFormId']}..{self.cfg['lastFormId']} (medium master)")
                     continue
                 ids[e] = {"formId": f"{nxt:06X}", "kind": r["kind"]}
-                nxt += 1
+                used[nxt] = e
+                nxt = max(nxt, max(used)) + 1
             fid = int(ids[e]["formId"], 16)
             if not first <= fid <= last:
                 self.err("E_RANGE", r["where"], f"locked FormID {ids[e]['formId']} outside the medium-master range")
@@ -329,6 +367,28 @@ class Planner:
         if frozen and changed:
             self.err("E_LOCK_CHANGED", "lock", "the specs need new or retired FormIDs but --frozen was given")
         return lock, changed
+
+    def parse_blocks(self, first, last):
+        """{name: (first, last)} from the config's "blocks" map; ranges inside the medium-master range, no overlaps."""
+        raw = self.cfg.get("blocks") or {}
+        out = {}
+        if not isinstance(raw, dict):
+            self.err("E_BLOCK", "config", "blocks must map a work package to {first, last}")
+            return out
+        for name, b in sorted(raw.items()):
+            try:
+                lo, hi = int(b["first"], 16), int(b["last"], 16)
+            except (TypeError, KeyError, ValueError):
+                self.err("E_BLOCK", "config", f"block {name}: want {{\"first\": \"XXXXXX\", \"last\": \"XXXXXX\"}} (hex)")
+                continue
+            if not first <= lo <= hi <= last:
+                self.err("E_BLOCK", "config", f"block {name} {lo:06X}..{hi:06X} is not inside {first:06X}..{last:06X}")
+                continue
+            for other, (olo, ohi) in out.items():
+                if lo <= ohi and olo <= hi:
+                    self.err("E_BLOCK", "config", f"blocks {other} and {name} overlap")
+            out[name] = (lo, hi)
+        return out
 
     # ------------------------------------------------------------ per-kind builders
     def build_global(self, w, s):
@@ -695,8 +755,10 @@ class Planner:
                     out.add(m)
         return out
 
-    def plan(self, specs, lock=None, frozen=False, declared_masters=None):
+    def plan(self, specs, lock=None, frozen=False, declared_masters=None, file_blocks=None, require_blocks=False):
         self.fragment_sources = []
+        self.file_blocks = dict(file_blocks or {})
+        self.require_blocks = require_blocks
         masters_declared = self.declared(declared_masters)
         self.collect(specs)
         lock, changed = self.assign_ids(lock, frozen)
@@ -747,10 +809,24 @@ def dumps(obj):
     return json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=False) + "\n"
 
 
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+
+
+def is_config_spec_dir(spec_dir, config):
+    """True when spec_dir is the config's own specDir (the plugin the config builds), where FormID blocks are required."""
+    own = Path(config.get("specDir", ""))
+    own = own if own.is_absolute() else REPO_ROOT / own
+    try:
+        return Path(spec_dir).resolve() == own.resolve()
+    except OSError:
+        return False
+
+
 def make_plan(spec_dir, config, lock_path=None, frozen=False):
-    declared = []
-    specs = load_specs(spec_dir, declared)
+    declared, file_blocks = [], {}
+    specs = load_specs(spec_dir, declared, file_blocks)
     lock = load_json(lock_path) if lock_path and Path(lock_path).exists() else None
     if frozen and lock is None:
         raise PlanError([f"E_LOCK_CHANGED: lock: --frozen needs an existing lock file ({lock_path})"])
-    return Planner(config).plan(specs, lock, frozen, declared)
+    require = bool(config.get("blocks")) and is_config_spec_dir(spec_dir, config)
+    return Planner(config).plan(specs, lock, frozen, declared, file_blocks, require)

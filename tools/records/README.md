@@ -36,7 +36,10 @@ masters and their styles, the FormID range of a medium master (`000800`-`00FFFF`
 ## Specs
 
 Every `*.yaml`, `*.yml` and `*.json` file under the spec folder (recursive, sorted by path) holds
-`records: [...]`. A record names its `kind` and `editorId` (`SkTr_` prefix, letters, digits, `_`). References to
+`records: [...]`. A file may also declare `masters: [...]`: allowed masters the plugin lists even when no record
+refers to them; the plan's masters are these plus the ones records use, in the config's order (WP-004:
+`plugin/records/plugin.yaml` declares Starfield.esm and SFBGS003.esm, so SkipTracer.esm always lists exactly both,
+MASTER-PLAN section 2.3; the C# writer passes them to Mutagen's `WithExtraIncludedMasters`). A record names its `kind` and `editorId` (`SkTr_` prefix, letters, digits, `_`). References to
 our own records use EditorIDs; references to vanilla records use the plugin-local ID and the plugin name, for
 example `2BBC09:Starfield.esm` or `052D:SFBGS003.esm` (never a load-order `FD...` ID). `tools/records/examples/`
 has one of everything. Unknown fields are errors, so a typo never silently drops data.

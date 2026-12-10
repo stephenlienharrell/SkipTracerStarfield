@@ -1,0 +1,8 @@
+# CONTROL FIXTURE: a build whose plugin lists only Starfield.esm (check-bor-evidence.mjs build-log --must-flag E_MASTERS)
+PLAN OK records=0 masters=Starfield.esm lockChanged=false 
+WRITE OK E:\SkipTracerDev\repo\tools\records\out\wp004\SkipTracer.esp records=0 bytes=120
+DUMP OK E:\SkipTracerDev\repo\tools\records\out\wp004\dump.json records=0
+VERIFY OK records=0
+CONVERT OK {"in": "SkipTracer.esp", "out": "SkipTracer.esm", "bytes": 120, "flagsBefore": "0x0", "flagsAfter": "0x401", "masters": ["Starfield.esm"], "changedOffsets": [8, 9], "sha256In": "0", "sha256Out": "1"}
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 0, "nextObjectId": 2048}, "headerBytes": 120}
+BUILD OK E:\SkipTracerDev\repo\tools\records\out\wp004\SkipTracer.esm

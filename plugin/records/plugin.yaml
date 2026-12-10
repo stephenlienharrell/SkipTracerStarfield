@@ -1,0 +1,12 @@
+# SkipTracer.esm plugin header spec (WP-004 "Create the plugin"; MASTER-PLAN sections 2.2 and 2.3; F-01).
+# The plugin lists exactly these two masters, in this order, from its first build on (D214: no DLC master; every
+# other plugin is detected at run time). The generator adds them even while no record refers to SFBGS003.esm, so the
+# master list never changes later (a new master would renumber every own record's file FormID).
+# Medium master, not localized: the build's convert step sets the Master and Medium header flags and never Localized
+# (tools/records/recordslib/esp.py). Zero overrides: the planner refuses any record that is not new (D26).
+# WP-004 creates the plugin empty; records arrive in their own spec files (one per area or work package, WP-005 on).
+notes: WP-004 empty plugin header; records are added by later work packages in their own files
+masters:
+  - Starfield.esm
+  - SFBGS003.esm
+records: []

@@ -176,6 +176,37 @@ class SpecFiles(unittest.TestCase):
         plan, _, _ = planner.make_plan(d, config(), None)
         self.assertEqual(len(plan["records"]), 1)
 
+    def test_declared_masters_with_no_records(self):
+        # WP-004: the empty SkipTracer.esm declares both masters; no record refers to them.
+        d = tmpdir()
+        (d / "plugin.yaml").write_text("masters: [SFBGS003.esm, Starfield.esm]\nrecords: []\n", encoding="utf-8")
+        plan, lock, changed = planner.make_plan(d, config(), None)
+        self.assertEqual(plan["masters"], ["Starfield.esm", "SFBGS003.esm"])  # config order, not spec order
+        self.assertEqual(plan["records"], [])
+        self.assertEqual(lock["ids"], {})
+
+    def test_declared_masters_merge_with_used(self):
+        d = tmpdir()
+        (d / "plugin.yaml").write_text("masters: [SFBGS003.esm]\nrecords: []\n", encoding="utf-8")
+        write_spec(d, "a.json", [{"kind": "Faction", "editorId": "SkTr_F_A",
+                                  "relations": [{"target": "01A3E2:Starfield.esm", "reaction": "Enemy"}]}])
+        plan, _, _ = planner.make_plan(d, config(), None)
+        self.assertEqual(plan["masters"], ["Starfield.esm", "SFBGS003.esm"])
+
+    def test_declared_master_not_allowed(self):
+        d = tmpdir()
+        (d / "plugin.yaml").write_text("masters: [Starfield.esm, SFBGS003.esm, sfta01.esm]\nrecords: []\n", encoding="utf-8")
+        with self.assertRaises(planner.PlanError) as cm:
+            planner.make_plan(d, config(), None)
+        self.assertEqual(cm.exception.codes(), ["E_MASTER_NOT_ALLOWED"])
+
+    def test_declared_masters_must_be_a_list(self):
+        d = tmpdir()
+        (d / "plugin.yaml").write_text("masters: Starfield.esm\nrecords: []\n", encoding="utf-8")
+        with self.assertRaises(planner.PlanError) as cm:
+            planner.make_plan(d, config(), None)
+        self.assertEqual(cm.exception.codes(), ["E_TYPE"])
+
 
 def _fixture_case(name):
     def t(self):

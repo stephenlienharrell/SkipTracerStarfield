@@ -1,0 +1,13 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Starfield
+  Version: 0.41
+ModKey: SkipTracer.esm
+GameRelease: Starfield
+ModHeader:
+  Flags:
+  - Master
+  - Medium
+  Author: 'Skip Tracer: Settled Systems (records generator)'
+  MasterReferences:
+  - Master: Starfield.esm
+  - Master: SFBGS003.esm

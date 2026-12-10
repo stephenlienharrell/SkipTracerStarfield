@@ -1,0 +1,13 @@
+SKTR_DUMP v1
+@@FILE NAME=SkipTracer.esm MASTERS=Starfield.esm,SFBGS003.esm FLAGS=0x00000401
+@@HEADER
+CNAM - Author = Skip Tracer: Settled Systems (records generator)
+HEDR - Header\Next Object ID = $00000000
+HEDR - Header\Number of Records = 0
+HEDR - Header\Version = 0.960000
+INCC - Interior Cell Count = 0
+Master Files\Master File[0000]\MAST - FileName = Starfield.esm
+Master Files\Master File[0001]\MAST - FileName = SFBGS003.esm
+Record Flags = 10000000001
+@@ENDFILE RECORDS=0
+SKTR_DUMP_END files=1

@@ -44,7 +44,7 @@ Int Property STOP_VERSION = 1 AutoReadOnly
 
 ; Guards only this script's own flags (§2.4 rule a). Event handlers run on their own threads, so the timer and the load
 ; event can both reach InitPass(); the guard lets one pass run at a time.
-Guard InitPassGuard
+Guard InitPassGuard ProtectsFunctionLogic
 
 Bool bInitPassRunning = False
 Bool bLoadRegistered = False

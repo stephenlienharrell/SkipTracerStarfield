@@ -92,12 +92,18 @@ public static class Io
     static ModKey[] LoadOrder(JsonObject plan) =>
         (plan["masterStyles"] as JsonObject ?? new JsonObject()).Select(kv => ModKey.FromFileName(kv.Key)).ToArray();
 
+    // The plan's masters: the ones its records refer to plus the ones a spec declares (WP-004: SkipTracer.esm lists
+    // exactly Starfield.esm and SFBGS003.esm, even while no record refers to SFBGS003.esm).
+    public static ModKey[] PlanMasters(JsonObject plan) =>
+        Plan.Arr(plan, "masters").Select(m => ModKey.FromFileName(m!.GetValue<string>())).ToArray();
+
     public static void Write(StarfieldMod mod, JsonObject plan, string outPath, string? data)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outPath))!);
         var choice = mod.BeginWrite.ToPath(outPath).WithLoadOrder(LoadOrder(plan));
-        if (data != null) choice.WithDataFolder(data).Write();
-        else choice.WithKnownMasters(KnownMasters(plan)).Write();
+        var masters = PlanMasters(plan);
+        if (data != null) choice.WithDataFolder(data).WithExtraIncludedMasters(masters).Write();
+        else choice.WithKnownMasters(KnownMasters(plan)).WithExtraIncludedMasters(masters).Write();
     }
 
     public static IStarfieldModDisposableGetter Read(string path, JsonObject plan, string? data)

@@ -99,19 +99,17 @@ Scope: on bor (E:\SkipTracerDev\repo, cmd.exe as WP-002 recorded, Python only th
   EXPECT: SESSIONS OK quitb,shot
   EVIDENCE: automatic-evidence=v1; definition-sha256=1c051307fdcea4413db1491dc10ab7272fcb86e7e42bb48ea9b09f04165e387b; exit=0; EXPECT=matched; output-sha256=e3315bfa20f1f974bbe5e4eb467f2e6100df07f9457f6a719013455f0fb63c3d; output-bytes=23; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=a4f09f077df5/19 entries
 
-- [ ] B19: (PC free) acceptance "with debug mode on, a debug Message shows on load" (screen half): a window capture of the shot session shows the Skip Tracer debug notice on the HUD; reviewer: the orchestrator or Stephen looks at the captures that the shot session's shots.txt lists (bor-run, game sessions step)
-  EVIDENCE: pending
+- [x] B19: (PC free) acceptance "with debug mode on, a debug Message shows on load" (screen half): a window capture of the shot session shows the Skip Tracer debug notice on the HUD; reviewer: the orchestrator or Stephen looks at the captures that the shot session's shots.txt lists (bor-run, game sessions step)
+  EVIDENCE: manual-review: orchestrator 2026-12-10 22:45Z read E:\SkipTracerDev\evidence\E1\WP005-debugmsg-00.png (sha256 7804cc26..., listed in shots.txt): top-right HUD notice "SKIP TRACER DEBUG MODE IS ON (DATAVERSION 1, SCRIPTS 1). SET SKTR_G_DEBUGMODE TO 0 BEFORE A HAND-OFF SAVE." shown during the shot session
 
 - [x] B20: (PC free) acceptance "one script is compiled with and without -release, both run, and what reaches the log is recorded in docs/parts/WP-005/compile-flags.md (runnable on evidence files)": the measured rows of the scratch and flagsrel sessions are in the doc (bor-run C1)
   CHECK: node tools/gates/wp-005/check-compile-flags.mjs
   EXPECT: COMPILE FLAGS RECORDED
   EVIDENCE: automatic-evidence=v1; definition-sha256=8c7408d6b1052f24c46cd9e97ec691f7faeec794aecd77054a7eb5d002ff7a20; exit=0; EXPECT=matched; output-sha256=3357101e9e4952daacb6c7a4a91acce31b841d50440691d443ce3a7725d1b9b0; output-bytes=73; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=a4f09f077df5/19 entries
 
-- [ ] B21: (PC free) acceptance "all eleven quests are hidden (no journal entry) (manual: a screenshot of the journal)": during the journal session's hold the journal's quest list shows no Skip Tracer entry; reviewer: the orchestrator or Stephen reads the screenshot (bor-run, journal step)
-  EVIDENCE: pending
+Note (B21): moved to WP-008's Stephen session S under contract rev 10; the gate text is kept in docs/parts/WP-008/carried-gates.md.
 
-- [ ] B22: (PC free) acceptance "a new game started from the menu with the plugin on" (Stephen's open item in the MASTER-PLAN open-items list): Stephen starts a New Game from the main menu with the plugin on and plays until the Frontier is his home ship; the harness then checks Core and quits; Claude reads the log with check-init-log and check-sessions on the newgame session. Not run until he does it (bor-run, Stephen's step)
-  EVIDENCE: pending
+Note (B22): moved to WP-008's Stephen session S under contract rev 10; the gate text is kept in docs/parts/WP-008/carried-gates.md.
 
 - [x] B23: (windowless) a real tools\build.ps1 dev build of the WP-005 plugin and scripts (compile, ESM header, console-safety lint, script closure against the new SF1Edit dump) ends BUILD OK and its package listing holds SkipTracer.esm (bor-run C2)
   CHECK: node tools/gates/wp-004/check-bor-evidence.mjs release tests/gates/WP-005/evidence/release-build.txt tests/gates/WP-005/evidence/release-listing.txt

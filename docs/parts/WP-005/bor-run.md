@@ -52,7 +52,7 @@ git fetch origin
 git checkout wp-005-core
 git pull --ff-only
 if not exist tests\gates\WP-005\evidence mkdir tests\gates\WP-005\evidence
-node tools\gates\wp-004\lint-ledger.mjs tests\gates\WP-005\leaf-wp-005.2.md --manual B19,B21,B22
+node tools\gates\wp-004\lint-ledger.mjs tests\gates\WP-005\leaf-wp-005.2.md --manual B19
 ```
 Gates: B0
 
@@ -167,9 +167,9 @@ Gates: B11, B12, B13, B14, B15, B16, B17, B18, B19
 ```
 The harness holds the loaded game for four minutes after `hold-now`. In that time open the journal (Quests) and take
 one screenshot of the quest list (`tools\pc\sktr_shot.py WP005 journal --epoch E1 --window Starfield.exe`). No Skip
-Tracer entry may show. The game quits itself afterwards. Record the PNG name and what it shows in B21. If nobody can
-open the journal now, leave B21 pending for Stephen's S1 sitting.
-Gates: B21
+Tracer entry may show. The game quits itself afterwards. Record the PNG name and what it shows in WP-008 carried gate WP005-B21. If nobody can
+open the journal now, leave WP-008 carried gate WP005-B21 pending for Stephen's S1 sitting.
+Gates: none here (carried to WP-008)
 
 ### Then
 Tell Stephen the PC is his again (the game, MO2 and SF1Edit closed).
@@ -182,13 +182,13 @@ Tell Stephen the PC is his again (the game, MO2 and SF1Edit closed).
 The game starts at the main menu through MO2 with the plugin and the harness on. Stephen clicks New Game and plays
 until the Frontier is his ship (Core waits for the player's home ship before it initialises anything). The harness
 waits up to 50 minutes for Core, checks it, and quits the game by itself, which ends the session. Then Claude (or
-anyone) checks the log and records B22's EVIDENCE with the two outputs:
+anyone) checks the log and records WP-008 carried gate WP005-B22's EVIDENCE with the two outputs:
 ```
 node tools\gates\wp-005\check-sessions.mjs --sessions newgame --mode newgame:FIRST
 node tools\gates\wp-005\check-init-log.mjs tests\gates\WP-005\evidence\sessions\newgame\papyrus.log
 ```
-Until then B22 stays pending ("not run"). A coc start never stands in for it.
-Gates: B22
+Until then WP-008 carried gate WP005-B22 stays pending ("not run"). A coc start never stands in for it.
+Gates: none here (carried to WP-008)
 
 ## Part C: windowless, after Part B, about 10 min
 
@@ -236,6 +236,6 @@ folders (`Quests\SkTr_Core - 000800_SkipTracer.esm\`) and the split dump `plugin
 and the dump hold only text. `check-tracked.mjs` must print `TRACKED OK` before the commit.
 Gates: B26
 
-Use the commit trailers of the session brief. B19, B21 and B22 are manual: their EVIDENCE lines are written by the
-person who looked (B22 after Stephen's S1). B2, B3 read `tools\records\out\wp005\SkipTracer.esm`, which exists only on
+Use the commit trailers of the session brief. B19 is manual (the journal and New Game checks moved to WP-008 session S): their EVIDENCE lines are written by the
+person who looked (the New Game check after Stephen's S1, in WP-008). B2, B3 read `tools\records\out\wp005\SkipTracer.esm`, which exists only on
 bor: they re-verify on bor, not in the cloud.

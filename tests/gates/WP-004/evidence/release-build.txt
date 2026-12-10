@@ -1,0 +1,23 @@
+Skip Tracer build dev-b307667 work=E:\SkipTracerDev\build\dev-b307667
+== input hashes
+INPUTS OK files=1
+== compile 17 script(s)
+Papyrus Compiler Version 4.7.0.5 for Starfield
+Copyright (C) ZeniMax Media. All rights reserved.
+Starting 1 compile threads for 1 files...
+Compiling "SkTr\CoreQuest.psc"...
+E:\SkipTracerDev\repo\scripts\Source\SkTr\Debug.psc(394,1): no viable alternative at input 'Int'
+E:\SkipTracerDev\repo\scripts\Source\SkTr\Debug.psc(394,12): required (...)+ loop did not match anything at input '='
+E:\SkipTracerDev\repo\scripts\Source\SkTr\Debug.psc(394,30): required (...)+ loop did not match anything at input '('
+E:\SkipTracerDev\repo\scripts\Source\SkTr\Debug.psc(394,1): no viable alternative at input 'Int'
+E:\SkipTracerDev\repo\scripts\Source\SkTr\Debug.psc(394,12): required (...)+ loop did not match anything at input '='
+E:\SkipTracerDev\repo\scripts\Source\SkTr\Debug.psc(394,30): required (...)+ loop did not match anything at input '('
+E:\SkipTracerDev\repo\scripts\Source\SkTr\Debug.psc(394,1): no viable alternative at input 'Int'
+E:\SkipTracerDev\repo\scripts\Source\SkTr\Debug.psc(394,12): required (...)+ loop did not match anything at input '='
+E:\SkipTracerDev\repo\scripts\Source\SkTr\Debug.psc(394,30): required (...)+ loop did not match anything at input '('
+No output generated for SkTr\CoreQuest.psc, compilation failed.
+
+Batch compile of 1 files finished. 0 succeeded, 1 failed.
+Failed on SkTr\CoreQuest.psc
+BUILD STOPPED: compile failed: SkTr\CoreQuest.psc (see E:\SkipTracerDev\build\dev-b307667\logs\compile.log)
+work folder (kept for evidence): E:\SkipTracerDev\build\dev-b307667

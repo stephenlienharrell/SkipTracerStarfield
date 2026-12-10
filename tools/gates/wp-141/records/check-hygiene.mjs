@@ -30,8 +30,11 @@ for (const t of targets) {
   if (!fs.existsSync(t)) { r.flag("E_MISSING", `${t} does not exist`); continue; }
   for (const f of walk(t)) {
     if (!TEXT.test(f)) continue;
-    n++;
     const rel = path.relative(REPO, f).split(path.sep).join("/");
+    // tools/records/out/ is the generator's git-ignored build output (tools/records/.gitignore), never committed:
+    // its Spriggit logs hold the local user folder (bor-m0b fix F10).
+    if (rel.startsWith("tools/records/out/")) continue;
+    n++;
     const lines = fs.readFileSync(f, "utf8").split(/\r?\n/);
     lines.forEach((line, i) => {
       for (const [code, re, applies] of rules) if (applies(rel) && re.test(line)) r.flag(code, `${rel}:${i + 1}`);

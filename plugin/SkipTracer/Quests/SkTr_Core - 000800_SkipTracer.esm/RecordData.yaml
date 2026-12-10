@@ -1,0 +1,62 @@
+FormKey: 000800:SkipTracer.esm
+EditorID: SkTr_Core
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SkTr:CoreQuest
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Alerts
+      Object: 000809:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Compat
+      Object: 000802:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DebugQuest
+      Object: 00080A:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Device
+      Object: 000808:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Director
+      Object: 000807:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Ledger
+      Object: 000803:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Log
+      Object: 000800:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Memory
+      Object: 000804:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Roster
+      Object: 000805:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Settings
+      Object: 000801:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Sides
+      Object: 000806:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_DebugMode
+      Object: 00080B:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_PluginVersion
+      Object: 00080D:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_MSG_Debug_Loaded
+      Object: 00081A:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_MSG_VersionMismatch
+      Object: 00081B:SkipTracer.esm
+  - Name: SkTr:Log
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_LogLevel
+      Object: 00080C:SkipTracer.esm
+  Script:
+    Name: ''
+Data:
+  Flags:
+  - StartGameEnabled
+  Unused: 0x000000

@@ -1,0 +1,15 @@
+FormKey: 000802:SkipTracer.esm
+EditorID: SkTr_Compat
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SkTr:Compat
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Log
+      Object: 000800:SkipTracer.esm
+  Script:
+    Name: ''
+Data:
+  Flags:
+  - StartGameEnabled
+  Unused: 0x000000

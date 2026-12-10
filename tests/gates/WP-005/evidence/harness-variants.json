@@ -1,0 +1,99 @@
+{
+ "fallback_ship": 0,
+ "format": "sktr-wp005-variants/1",
+ "recorded_utc": "2026-12-10T21:46:57Z",
+ "save_method": "byname",
+ "variants": [
+  {
+   "exit": 0,
+   "mode": "VANILLA",
+   "save": "SkTr005_vanilla",
+   "session": "vanilla",
+   "sha256": "fc109d0d5a11408c2716e39f9841d005831ed8b34376f01cf295269608b1feb2"
+  },
+  {
+   "exit": 0,
+   "mode": "FIRST",
+   "save": "",
+   "session": "scratch",
+   "sha256": "799c9923b008410cf7e7a73718235d877165c9b6284dcb85c259be84ae37c751"
+  },
+  {
+   "exit": 0,
+   "mode": "CHECK_SAVE",
+   "save": "SkTr005_mid",
+   "session": "midsave",
+   "sha256": "9e37ad8c968b317d7f524e153f96c40613365765bb21740ddce8b3ed82cd7a1f"
+  },
+  {
+   "exit": 0,
+   "mode": "CHECK",
+   "save": "",
+   "session": "reload1",
+   "sha256": "8da6b620b4bfa2b4d87315bb8ddd9d2f904518bcba833e34b57043f6d3849d96"
+  },
+  {
+   "exit": 0,
+   "mode": "CHECK",
+   "save": "",
+   "session": "reload2",
+   "sha256": "0000e28e01e15ce7b26ad1471ea88ae01e424685c07a322f61c492fbfc9c2651"
+  },
+  {
+   "exit": 0,
+   "mode": "CHECK",
+   "save": "",
+   "session": "reload3",
+   "sha256": "9b058db7992c04ad70cd3ba0bef8772208af5642b4818e2b103f445a83a49cf0"
+  },
+  {
+   "exit": 0,
+   "mode": "CHECK",
+   "save": "",
+   "session": "reload4",
+   "sha256": "68586072504247885907455264bf7da9c258eebafef36643dff4bb421bfba4b4"
+  },
+  {
+   "exit": 0,
+   "mode": "CHECK_SAVE",
+   "save": "SkTr005_quit",
+   "session": "reload5",
+   "sha256": "95d0a89c22fb27e751a73633268e30720910d3e7b148b4962cd112c947f4fe2b"
+  },
+  {
+   "exit": 0,
+   "mode": "CHECK_SETDEBUG_SAVE",
+   "save": "SkTr005_debug",
+   "session": "quitb",
+   "sha256": "0131d8435aaa95b2324124fa3ad9da375f35d7ad94ccac4ae9c8a708a6d41c96"
+  },
+  {
+   "exit": 0,
+   "mode": "SHOT",
+   "save": "",
+   "session": "shot",
+   "sha256": "497d52311d74c8456f510f0e83323b7a466484de2dcdf28bca3d584e79583225"
+  },
+  {
+   "exit": 0,
+   "mode": "FIRST",
+   "save": "",
+   "session": "flagsrel",
+   "sha256": "7fd456bd8b139c05dcbd664a0605c75f00845ed0327bf4ce43760154accf5886"
+  },
+  {
+   "exit": 0,
+   "mode": "JOURNAL",
+   "save": "",
+   "session": "journal",
+   "sha256": "25311d1c1e15779a94b83729062f840b2464456b430902f090c0dce6bbc0ae53"
+  },
+  {
+   "exit": 0,
+   "mode": "FIRST",
+   "save": "",
+   "session": "newgame",
+   "sha256": "89c4e928a489393e18c89d8acc491a58b709b160b356503006a5812d4af45931"
+  }
+ ]
+}

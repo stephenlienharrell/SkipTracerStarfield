@@ -4,45 +4,45 @@ OWNS: tests/gates/WP-005/leaf-wp-005.2.md, tests/gates/WP-005/evidence/**, plugi
 
 Scope: on bor (E:\SkipTracerDev\repo, cmd.exe as WP-002 recorded, Python only through .venv\Scripts\python.exe), the run of docs/parts/WP-005/bor-run.md: build SkipTracer.esm from plugin/records (eleven section 2.10 quests, the SkTr_G_* globals, two Messages; FormIDs in the WP-005 block 000800-0009FF), record its hash, export it with Spriggit (committed under plugin/SkipTracer/), read it back with SF1Edit, compile every script without -release and SkTr/Log.psc again with -release, and run the in-game init-count sessions text only through tests/gates/WP-005/bor/wp005_runs.py (tools/pc/sktr_game.py: startup bat, dev-only harness SkTr_Harness005 writes SKTR| lines and quits the game itself). Each gate's description starts with its window class: "windowless" runs from a shell while Stephen uses the PC; "PC free" needs evidence from a session that opens SF1Edit or the game, which runs only after Stephen says "PC free" (the CHECK itself only reads evidence files). A scratch start is a coc start from the main menu, not a new game; the coc cell is NewAtlantisSpaceport, because SkTr_TestCell is WP-006's and not built yet. Every in-game case is a fresh launch: "five reloads" are five launches that each load the same save. The "new game started from the menu" case is Stephen's (MASTER-PLAN section 1.2 N25): it stays "not run" until he does it; a coc start never stands in for it. The WP-005 block and the clause-to-gate map are in tests/gates/WP-005/leaf-wp-005.1.md. Manual gates: B19, B21, B22.
 
-- [ ] B0: (windowless) this ledger passes strict lint with no error and no warning except the manual-gate warnings of B19, B21 and B22
+- [x] B0: (windowless) this ledger passes strict lint with no error and no warning except the manual-gate warnings of B19, B21 and B22
   CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/WP-005/leaf-wp-005.2.md --manual B19,B21,B22
   EXPECT: LEDGER LINT OK manual=3
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ac543ff85f1ec88f93e7cec1e7ae965356121a38662927832e8764fa003cd141; exit=0; EXPECT=matched; output-sha256=5c86757ce2df5368f05836780235c2b2d9741cd8a592fdc7185169f46a8b7c72; output-bytes=24; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B1: (windowless) the generator build of plugin/records with the frozen lock planned, wrote, read back and verified every record, converted to a medium master and passed the header check with masters exactly Starfield.esm, SFBGS003.esm and a record count equal to the lock (bor-run A1)
+- [x] B1: (windowless) the generator build of plugin/records with the frozen lock planned, wrote, read back and verified every record, converted to a medium master and passed the header check with masters exactly Starfield.esm, SFBGS003.esm and a record count equal to the lock (bor-run A1)
   CHECK: node tools/gates/wp-004/check-bor-evidence.mjs build-log tests/gates/WP-005/evidence/build-core.txt --lock plugin/records/formids.lock.json --esm SkipTracer.esm
   EXPECT: BUILD LOG OK records=28
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=0b66e8087a9b354211f2ef838dd788f746e738af2229d25937bb14156dbedcad; exit=0; EXPECT=matched; output-sha256=6fa89758b5030c42ad9e5de4acd48f0085a8f4f5332effc594596d56ecf5c80f; output-bytes=24; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B2: (windowless) the built SkipTracer.esm hashes as plugin/SkipTracer.esm.sha256 and the harvest manifest record, which tools/build.ps1 step 1 checks (bor-run A2)
+- [x] B2: (windowless) the built SkipTracer.esm hashes as plugin/SkipTracer.esm.sha256 and the harvest manifest record, which tools/build.ps1 step 1 checks (bor-run A2)
   CHECK: node tools/gates/wp-004/check-bor-evidence.mjs esm-record tools/records/out/wp005/SkipTracer.esm --record plugin/SkipTracer.esm.sha256 --manifest plugin/harvest-manifest.json
   EXPECT: ESM RECORD OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=582ce2a05d40241a0a2af7f4943d040dcaa01cadc8b5fe114b45c8de4d3fa2cf; exit=0; EXPECT=matched; output-sha256=75b870e4ce83e8b8a229bb7279e300554b3f39f4f0997dab7ea141ea7b0f3315; output-bytes=86; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [ ] B3: (windowless) the independent Node header check reads the built plugin as a medium master with masters exactly Starfield.esm, SFBGS003.esm (bor-run A2)
   CHECK: node tools/build/esm-check.mjs tools/records/out/wp005/SkipTracer.esm --masters Starfield.esm,SFBGS003.esm
   EXPECT: ESM HEADER OK
   EVIDENCE: pending
 
-- [ ] B4: (windowless) Outputs "the Spriggit files of the section 2.10 quests and SkTr_G_* globals": the Spriggit round trip of the built plugin passed and the committed export plugin/SkipTracer holds exactly the files it wrote (bor-run A3)
+- [x] B4: (windowless) Outputs "the Spriggit files of the section 2.10 quests and SkTr_G_* globals": the Spriggit round trip of the built plugin passed and the committed export plugin/SkipTracer holds exactly the files it wrote (bor-run A3)
   CHECK: node tools/gates/wp-004/check-bor-evidence.mjs spriggit tests/gates/WP-005/evidence/spriggit-core.txt --record plugin/SkipTracer.esm.sha256 --export plugin/SkipTracer
   EXPECT: SPRIGGIT RESULT OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=34b0248667b3f2156de5a9afda2b1c49022c811f7d91d775ba855b3100ec6bbe; exit=0; EXPECT=matched; output-sha256=df8e5738d2ea01a9280714018fceec60367df5a0dd8cf4539a434ff84d5cfce5; output-bytes=48; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B5: (windowless) a fresh Spriggit export of the built plugin equals the committed plugin/SkipTracer tree (no diff) (bor-run A3)
+- [x] B5: (windowless) a fresh Spriggit export of the built plugin equals the committed plugin/SkipTracer tree (no diff) (bor-run A3)
   CHECK: node tools/gates/wp-004/check-bor-evidence.mjs spriggit tests/gates/WP-005/evidence/spriggit-core-compare.txt --record plugin/SkipTracer.esm.sha256 --expect-no-diff
   EXPECT: SPRIGGIT RESULT OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=00e537cdeca654833124a8467422da9b5f35cf635553d1add61b54c76b6bffa9; exit=0; EXPECT=matched; output-sha256=df8e5738d2ea01a9280714018fceec60367df5a0dd8cf4539a434ff84d5cfce5; output-bytes=48; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B6: (windowless) acceptance "SkTr_Memory has no aliases (runnable: a Node scan of the record export)": the committed Spriggit export of SkTr_Memory has no alias (bor-run A3; the scan's positive control is leaf-wp-005.1)
+- [x] B6: (windowless) acceptance "SkTr_Memory has no aliases (runnable: a Node scan of the record export)": the committed Spriggit export of SkTr_Memory has no alias (bor-run A3; the scan's positive control is leaf-wp-005.1)
   CHECK: node tools/gates/wp-005/check-memory-aliases.mjs --spriggit plugin/SkipTracer
   EXPECT: MEMORY HAS NO ALIASES source=spriggit
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=1f37f769f4a870af495ce3f66e928e99335c3f7070917922672071b5515f9f44; exit=0; EXPECT=matched; output-sha256=cab1fedf2685bfd333c6dc8f75988984d23f69fbf792dad0345afe5bcb43db55; output-bytes=38; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B7: (windowless) acceptance "compiles clean": every .psc under scripts/Source compiled without -release or -final (exit 0, a .pex each, the same set as the repo holds now), the harness compiled, and the runs use the recorded plugin and one .pex per script (bor-run A4-A6)
+- [x] B7: (windowless) acceptance "compiles clean": every .psc under scripts/Source compiled without -release or -final (exit 0, a .pex each, the same set as the repo holds now), the harness compiled, and the runs use the recorded plugin and one .pex per script (bor-run A4-A6)
   CHECK: node tools/gates/wp-005/check-dev-build.mjs
   EXPECT: DEV BUILD OK scripts=17
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ba80cbea7202583e1a06bf6f3ade1d2db0f28432b4307fc62968c4e231e244bf; exit=0; EXPECT=matched; output-sha256=18e88f7986dbbbb59d78d107bdd6899dbd22b04ba8cdbd013f00aec829dc5c8a; output-bytes=31; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [ ] B8: (PC free) SF1Edit's header gate on the built SkipTracer.esm passes: medium master, masters exactly the two, own IDs in range (bor-run X1)
   CHECK: node tools/gates/wp-004/check-header.mjs tests/gates/WP-005/evidence/core-headergate.txt --file SkipTracer.esm
@@ -123,10 +123,10 @@ Scope: on bor (E:\SkipTracerDev\repo, cmd.exe as WP-002 recorded, Python only th
   EXPECT: HARNESS DEV-ONLY OK
   EVIDENCE: pending
 
-- [ ] B25: (windowless) no file the bor session commits for WP-005 holds the banned word, a Windows user folder other than the redacted one, a Steam ID or an e-mail address (bor-run C3)
+- [x] B25: (windowless) no file the bor session commits for WP-005 holds the banned word, a Windows user folder other than the redacted one, a Steam ID or an e-mail address (bor-run C3)
   CHECK: node tools/gates/wp-004/check-hygiene.mjs --paths tests/gates/WP-005/evidence,plugin/SkipTracer,plugin/dump/SkipTracer.esm,plugin/SkipTracer.esm.sha256,plugin/harvest-manifest.json,docs/parts/WP-005/compile-flags.md
   EXPECT: WP004 HYGIENE OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=2ac101a955568bf24f24f46ad02376011cb276cd375ca7227e238fbd7113eff0; exit=0; EXPECT=matched; output-sha256=cbc25f61dc22793a9483de74852352498c551ecf6a937450a74c8783946c6fe4; output-bytes=26; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [ ] B26: (windowless) every file of the record export plugin/SkipTracer and of the split dump plugin/dump/SkipTracer.esm is in git (staged or committed): the repo's "*.esm" ignore rule also matches their record folders, so bor-run C4 adds them with git add -f before this check
   CHECK: node tools/gates/wp-005/check-tracked.mjs --paths plugin/SkipTracer,plugin/dump/SkipTracer.esm

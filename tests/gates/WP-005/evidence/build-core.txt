@@ -1,0 +1,7 @@
+PLAN OK records=28 masters=Starfield.esm,SFBGS003.esm lockChanged=false Global=15 Message=2 Quest=11
+WRITE OK E:\SkipTracerDev\repo\tools\records\out\wp005\SkipTracer.esp records=28 bytes=3744
+DUMP OK E:\SkipTracerDev\repo\tools\records\out\wp005\dump.json records=28
+VERIFY OK records=28
+CONVERT OK {"in": "SkipTracer.esp", "out": "SkipTracer.esm", "bytes": 3744, "flagsBefore": "0x0", "flagsAfter": "0x401", "masters": ["Starfield.esm", "SFBGS003.esm"], "changedOffsets": [8, 9], "sha256In": "a75b12a78876d612b02c3fc413b705d5f29172a64660271d91b4564c92136f43", "sha256Out": "6623af2c2f139ab852c945cbb20521f4dcfc05473e0f083f4c5f4b95fb56769b"}
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm", "SFBGS003.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 42, "nextObjectId": 2076}, "headerBytes": 136}
+BUILD OK E:\SkipTracerDev\repo\tools\records\out\wp005\SkipTracer.esm

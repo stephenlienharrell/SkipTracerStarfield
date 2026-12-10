@@ -1,0 +1,81 @@
+{
+ "format": "sktr-wp008-run/1",
+ "id": "W08-C",
+ "session": "S",
+ "input": "computer-use console visits (2) and Stephen's wait-menu keypress",
+ "profile": "SkTr-dev",
+ "plugins": [
+  "SkTr_Proto_WP008.esm",
+  "SkTr_Proto_WP008_C.esm"
+ ],
+ "ini": [],
+ "bat_lines": [
+  "coc QASmoke"
+ ],
+ "command": "node REPO/tests/gates/WP-008/fixtures/fake/fake-sktr-game.mjs -Id W08-C -BatFile FIXTURE-ROOT/bats/W08-C.txt -UserLog SkTr_W08 -Timeout 1500 -Mod SkTr-Proto-WP008 -Plugin SkTr_Proto_WP008.esm -Out FIXTURE-ROOT/evidence/runs/W08-C/game -- --quit-grace 60 --plugin SkTr_Proto_WP008_C.esm",
+ "planned_minutes": 6,
+ "shots": [
+  {
+   "name": "W08-C-console-end",
+   "utc": "2026-12-10T19:25:29.137Z",
+   "exit": 0,
+   "path": "E:\\SkipTracerDev\\evidence\\WP008\\W08-W08-C-console-end.png",
+   "sha256": "5fb6c458a3d4c18ce042db1b8d62f5325e07f753eb2071dce08a070893d04fec",
+   "out": "SHOT E:\\SkipTracerDev\\evidence\\WP008\\W08-W08-C-console-end.png via=window size=1302x776 nonblack=0.930 sha256=5fb6c458a3d4c18ce042db1b8d62f5325e07f753eb2071dce08a070893d04fec"
+  }
+ ],
+ "console_bats": [
+  {
+   "name": "sktr_W08-C1",
+   "utc": "2026-12-10T19:25:27.100Z",
+   "lines": [
+    "getglobalvalue SkTr_Proto_W08_G_Marker",
+    "getglobalvalue SkTr_Proto_W08_G_PostStart",
+    "player.showinventory",
+    "prid ff00a1b2",
+    "showinventory",
+    "additem f 5000",
+    "getfactionrelation player",
+    "player.getfactionrelation ff00a1b2",
+    "prid 14",
+    "DumpPapyrusStacks",
+    "cgf \"Debug.Trace\" \"SKTR-CGF-vanilla-console-visit\"",
+    "cgf \"SkTrProto:Echo.Run\" \"console-open\"",
+    "set SkTr_Proto_W08_G_Order to 2",
+    "player.additem f 111",
+    "player.modav CarryWeight 7",
+    "player.setlevel 9",
+    "set GameHour to 11",
+    "set SkTr_Proto_W08_G_ConsoleDone to 1"
+   ]
+  },
+  {
+   "name": "sktr_W08-C2",
+   "utc": "2026-12-10T19:25:28.101Z",
+   "lines": [
+    "set GameDaysPassed to 1.4583",
+    "set SkTr_Proto_W08_G_ConsoleDone to 2"
+   ]
+  }
+ ],
+ "notes": [],
+ "started_utc": "2026-12-10T19:25:26.094Z",
+ "finished_utc": "2026-12-10T19:25:29.631Z",
+ "elapsed_s": 4,
+ "exit_code": 0,
+ "papyrus_lines": 23,
+ "profiling_files": [],
+ "scof": {
+  "found": false,
+  "searched": [
+   "FIXTURE-ROOT/dev/Stock Game",
+   "FIXTURE-ROOT/dev/Stock Game/Data",
+   "FIXTURE-ROOT/mygames",
+   "FIXTURE-ROOT/dev/MO2/overwrite",
+   "FIXTURE-ROOT/dev/MO2/overwrite/Data"
+  ]
+ },
+ "new_saves": [],
+ "scratch_made": false,
+ "done_line": "[00:00:01] SKTR|DONE|W08-C|fail=0|loads=0"
+}

@@ -1,0 +1,48 @@
+{
+ "format": "sktr-wp008-run/1",
+ "id": "W08-W1",
+ "session": "W",
+ "input": "none",
+ "profile": "SkTr-dev",
+ "plugins": [
+  "SkTr_Proto_WP008.esm",
+  "SkTr_Proto_WP008_W.esm"
+ ],
+ "ini": [],
+ "bat_lines": [
+  "coc FixtureLodge01"
+ ],
+ "command": "node REPO/tests/gates/WP-008/fixtures/fake/fake-sktr-game.mjs -Id W08-W1 -BatFile FIXTURE-ROOT/bats/W08-W1.txt -UserLog SkTr_W08 -Timeout 300 -Mod SkTr-Proto-WP008 -Plugin SkTr_Proto_WP008.esm -Out FIXTURE-ROOT/evidence/runs/W08-W1/game -- --quit-grace 60 --plugin SkTr_Proto_WP008_W.esm",
+ "planned_minutes": 2,
+ "shots": [
+  {
+   "name": "W08-W1-wait-place",
+   "utc": "2026-12-10T19:25:22.429Z",
+   "exit": 0,
+   "path": "E:\\SkipTracerDev\\evidence\\WP008\\W08-W08-W1-wait-place.png",
+   "sha256": "4c4abc412ee5befb2c182ae6234b4b63d2d77f9832301822c5c480401883c86c",
+   "out": "SHOT E:\\SkipTracerDev\\evidence\\WP008\\W08-W08-W1-wait-place.png via=window size=1302x776 nonblack=0.930 sha256=4c4abc412ee5befb2c182ae6234b4b63d2d77f9832301822c5c480401883c86c"
+  }
+ ],
+ "console_bats": [],
+ "notes": [],
+ "started_utc": "2026-12-10T19:25:21.396Z",
+ "finished_utc": "2026-12-10T19:25:22.927Z",
+ "elapsed_s": 2,
+ "exit_code": 0,
+ "papyrus_lines": 13,
+ "profiling_files": [],
+ "scof": {
+  "found": false,
+  "searched": [
+   "FIXTURE-ROOT/dev/Stock Game",
+   "FIXTURE-ROOT/dev/Stock Game/Data",
+   "FIXTURE-ROOT/mygames",
+   "FIXTURE-ROOT/dev/MO2/overwrite",
+   "FIXTURE-ROOT/dev/MO2/overwrite/Data"
+  ]
+ },
+ "new_saves": [],
+ "scratch_made": false,
+ "done_line": "[00:00:01] SKTR|DONE|W08-W|fail=0|loads=0"
+}

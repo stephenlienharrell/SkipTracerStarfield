@@ -1,0 +1,63 @@
+{
+ "format": "sktr-records-lock/1",
+ "plugin": "SkipTracer.esp",
+ "ids": {
+  "SkTr_Proto_W08_G_ConsoleDone": {
+   "formId": "000804",
+   "kind": "Global"
+  },
+  "SkTr_Proto_W08_G_EchoCount": {
+   "formId": "000809",
+   "kind": "Global"
+  },
+  "SkTr_Proto_W08_G_Marker": {
+   "formId": "000800",
+   "kind": "Global"
+  },
+  "SkTr_Proto_W08_G_Order": {
+   "formId": "000801",
+   "kind": "Global"
+  },
+  "SkTr_Proto_W08_G_Phase": {
+   "formId": "000808",
+   "kind": "Global"
+  },
+  "SkTr_Proto_W08_G_PostStart": {
+   "formId": "000803",
+   "kind": "Global"
+  },
+  "SkTr_Proto_W08_G_PreCoc": {
+   "formId": "000802",
+   "kind": "Global"
+  },
+  "SkTr_Proto_W08_G_RatioDone": {
+   "formId": "000807",
+   "kind": "Global"
+  },
+  "SkTr_Proto_W08_G_SeqRequest": {
+   "formId": "000805",
+   "kind": "Global"
+  },
+  "SkTr_Proto_W08_G_SeqStarter": {
+   "formId": "000806",
+   "kind": "Global"
+  },
+  "SkTr_Proto_W08_Main": {
+   "formId": "00080B",
+   "kind": "Quest"
+  },
+  "SkTr_Proto_W08_Prof": {
+   "formId": "00080C",
+   "kind": "Quest"
+  },
+  "SkTr_Proto_W08_Ratio": {
+   "formId": "00080D",
+   "kind": "Quest"
+  },
+  "SkTr_Proto_W08_Seq": {
+   "formId": "00080A",
+   "kind": "Quest"
+  }
+ },
+ "retired": {}
+}

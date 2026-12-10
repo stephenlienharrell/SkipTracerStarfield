@@ -1,0 +1,2 @@
+bat=load SkTr_WP008_Scratch | set SkTr_Proto_W08_G_PostStart to 2 | player.additem f 222 | cgf "SkTrProto:Echo.Run" "post-load" | cgf "SkTrProto:Echo.StartSeq" "W08" "50"
+EXIT_REASON=SELF

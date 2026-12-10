@@ -1,0 +1,35 @@
+[00:00:01] SKTR|W08|MAIN|start|via=coc|version=1.16.244.0|rt=50
+[00:00:01] SKTR|W08|MAIN|loaded|3d=TRUE|waited=0.5|cell=[Cell <QASmoke (0000ABCD)>]|loc=None
+[00:00:01] SKTR|W08|MAIN|snap|tag=init|credits=5111|level=7|carryweight=157|hour=10.1|dayspassed=30.42|gametime=30.42|timescale=300|precoc=0|poststart=1|marker=0|order=0|echo=0|seqrequest=0|seqstarter=0|cell=[Cell <QASmoke (0000ABCD)>]|loc=None|rt=60
+[00:00:01] SKTR|W08|MAIN|snap|tag=settled|credits=5111|level=7|carryweight=157|hour=10.1|dayspassed=30.42|gametime=30.42|timescale=300|precoc=0|poststart=1|marker=0|order=0|echo=0|seqrequest=0|seqstarter=0|cell=[Cell <QASmoke (0000ABCD)>]|loc=None|rt=60
+[00:00:01] SKTR|W08|time|console-timescale|days_before=30.42|days_after=30.4547|hours=0.8327999999999349|requested=0.833|gttimer=1|note=timescale_read=300 real_s=10 implied_timescale=300
+[00:00:01] SKTR|W08|time|papyrus-gamehour|days_before=30.46|days_after=30.5434|hours=2.0015999999999394|requested=2|gttimer=1|note=fake
+[00:00:01] SKTR|W08|time|passtime-ontimer|days_before=30.55|days_after=30.6334|hours=2.0016000000000247|requested=2|gttimer=1|note=called=1
+[00:00:01] SKTR|W08|time|passtime-direct|days_before=30.64|days_after=30.7234|hours=2.0016000000000247|requested=2|gttimer=1|note=fake
+[00:00:01] SKTR|SEQ|W08|BEGIN|steps=20|starter=1|rt=61
+[00:00:01] SKTR|SEQ|W08|step=1|starter=1|settled=TRUE|rt=61.25
+[00:00:01] SKTR|SEQ|W08|step=2|starter=1|settled=TRUE|rt=61.5
+[00:00:01] SKTR|SEQ|W08|step=3|starter=1|settled=TRUE|rt=61.75
+[00:00:01] SKTR|SEQ|W08|step=4|starter=1|settled=TRUE|rt=62
+[00:00:01] SKTR|SEQ|W08|step=5|starter=1|settled=TRUE|rt=62.25
+[00:00:01] SKTR|SEQ|W08|step=6|starter=1|settled=TRUE|rt=62.5
+[00:00:01] SKTR|SEQ|W08|step=7|starter=1|settled=TRUE|rt=62.75
+[00:00:01] SKTR|SEQ|W08|step=8|starter=1|settled=TRUE|rt=63
+[00:00:01] SKTR|SEQ|W08|step=9|starter=1|settled=TRUE|rt=63.25
+[00:00:01] SKTR|SEQ|W08|step=10|starter=1|settled=TRUE|rt=63.5
+[00:00:01] SKTR|SEQ|W08|step=11|starter=1|settled=TRUE|rt=63.75
+[00:00:01] SKTR|SEQ|W08|step=12|starter=1|settled=TRUE|rt=64
+[00:00:01] SKTR|SEQ|W08|step=13|starter=1|settled=TRUE|rt=64.25
+[00:00:01] SKTR|SEQ|W08|step=14|starter=1|settled=TRUE|rt=64.5
+[00:00:01] SKTR|SEQ|W08|step=15|starter=1|settled=TRUE|rt=64.75
+[00:00:01] SKTR|SEQ|W08|step=16|starter=1|settled=TRUE|rt=65
+[00:00:01] SKTR|SEQ|W08|step=17|starter=1|settled=TRUE|rt=65.25
+[00:00:01] SKTR|SEQ|W08|step=18|starter=1|settled=TRUE|rt=65.5
+[00:00:01] SKTR|SEQ|W08|step=19|starter=1|settled=TRUE|rt=65.75
+[00:00:01] SKTR|SEQ|W08|step=20|starter=1|settled=TRUE|rt=66
+[00:00:01] SKTR|W08|MAIN|seq|ended=0|starter=1|waited=1
+[00:00:01] SKTR|W08|MAIN|snap|tag=end|credits=5111|level=7|carryweight=157|hour=10.1|dayspassed=30.42|gametime=30.42|timescale=300|precoc=0|poststart=1|marker=0|order=0|echo=0|seqrequest=0|seqstarter=0|cell=[Cell <QASmoke (0000ABCD)>]|loc=None|rt=60
+[00:00:01] SKTR|W08|SHOT|main-end
+[00:00:01] SKTR|DONE|W08-MAIN|fail=0|loads=0
+[00:00:01] SKTR|W08|time|bed-script|activating|bed=[ObjectReference < (FF000B01)>]|base=[Furniture <FixtureBedSingle01 (000A0002)>]|gametime=30.73
+[00:00:01] SKTR|W08|SHOT|bed-after-activate

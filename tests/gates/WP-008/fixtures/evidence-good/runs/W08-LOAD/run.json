@@ -1,0 +1,52 @@
+{
+ "format": "sktr-wp008-run/1",
+ "id": "W08-LOAD",
+ "session": "W",
+ "input": "none",
+ "profile": "SkTr-dev",
+ "plugins": [
+  "SkTr_Proto_WP008.esm",
+  "SkTr_Proto_WP008_LOAD.esm"
+ ],
+ "ini": [],
+ "bat_lines": [
+  "load SkTr_WP008_Scratch",
+  "set SkTr_Proto_W08_G_PostStart to 2",
+  "player.additem f 222",
+  "cgf \"SkTrProto:Echo.Run\" \"post-load\"",
+  "cgf \"SkTrProto:Echo.StartSeq\" \"W08\" \"50\""
+ ],
+ "command": "node REPO/tests/gates/WP-008/fixtures/fake/fake-sktr-game.mjs -Id W08-LOAD -BatFile FIXTURE-ROOT/bats/W08-LOAD.txt -UserLog SkTr_W08 -Timeout 300 -Mod SkTr-Proto-WP008 -Plugin SkTr_Proto_WP008.esm -Out FIXTURE-ROOT/evidence/runs/W08-LOAD/game -- --quit-grace 60 --plugin SkTr_Proto_WP008_LOAD.esm",
+ "planned_minutes": 2,
+ "shots": [
+  {
+   "name": "W08-LOAD-load-end",
+   "utc": "2026-12-10T19:25:25.562Z",
+   "exit": 0,
+   "path": "E:\\SkipTracerDev\\evidence\\WP008\\W08-W08-LOAD-load-end.png",
+   "sha256": "9583dd1c9ed6fadf8b22832f9a1c1e4c3ce005738f75bede29de8e7cbfb5a85d",
+   "out": "SHOT E:\\SkipTracerDev\\evidence\\WP008\\W08-W08-LOAD-load-end.png via=window size=1302x776 nonblack=0.930 sha256=9583dd1c9ed6fadf8b22832f9a1c1e4c3ce005738f75bede29de8e7cbfb5a85d"
+  }
+ ],
+ "console_bats": [],
+ "notes": [],
+ "started_utc": "2026-12-10T19:25:24.522Z",
+ "finished_utc": "2026-12-10T19:25:26.059Z",
+ "elapsed_s": 2,
+ "exit_code": 0,
+ "papyrus_lines": 64,
+ "profiling_files": [],
+ "scof": {
+  "found": false,
+  "searched": [
+   "FIXTURE-ROOT/dev/Stock Game",
+   "FIXTURE-ROOT/dev/Stock Game/Data",
+   "FIXTURE-ROOT/mygames",
+   "FIXTURE-ROOT/dev/MO2/overwrite",
+   "FIXTURE-ROOT/dev/MO2/overwrite/Data"
+  ]
+ },
+ "new_saves": [],
+ "scratch_made": false,
+ "done_line": "[00:00:01] SKTR|DONE|W08-LOAD|fail=0|loads=1"
+}

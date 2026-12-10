@@ -1,0 +1,62 @@
+[00:00:01] SkTr_W08 SKTR|W08|LOAD|start|via=load|version=1.16.244.0|rt=50
+[00:00:01] SkTr_W08 SKTR|W08|LOAD|loaded|3d=TRUE|waited=0.5|cell=[Cell <QASmoke (0000ABCD)>]|loc=None
+[00:00:01] SKTR|ECHO|run|a=post-load|b=|c=|order=0|count=1|rt=55|gametime=0.33
+[00:00:01] SKTR|ECHO|startseq|name=W08|steps=20|request_global=[GlobalVariable < (FE000805)>]|rt=55
+[00:00:01] SkTr_W08 SKTR|W08|LOAD|snap|tag=init|credits=222|level=1|carryweight=150|hour=8|dayspassed=0.3333|gametime=0.3333|timescale=20|precoc=0|poststart=2|marker=0|order=0|echo=0|seqrequest=0|seqstarter=0|cell=[Cell <QASmoke (0000ABCD)>]|loc=None|rt=60
+[00:00:01] SkTr_W08 SKTR|W08|LOAD|snap|tag=settled|credits=222|level=1|carryweight=150|hour=8|dayspassed=0.3333|gametime=0.3333|timescale=20|precoc=0|poststart=2|marker=0|order=0|echo=0|seqrequest=0|seqstarter=0|cell=[Cell <QASmoke (0000ABCD)>]|loc=None|rt=60
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|BEGIN|steps=50|starter=1|rt=61
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=1|starter=1|settled=TRUE|rt=61.25
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=2|starter=1|settled=TRUE|rt=61.5
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=3|starter=1|settled=TRUE|rt=61.75
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=4|starter=1|settled=TRUE|rt=62
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=5|starter=1|settled=TRUE|rt=62.25
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=6|starter=1|settled=TRUE|rt=62.5
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=7|starter=1|settled=TRUE|rt=62.75
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=8|starter=1|settled=TRUE|rt=63
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=9|starter=1|settled=TRUE|rt=63.25
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=10|starter=1|settled=TRUE|rt=63.5
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=11|starter=1|settled=TRUE|rt=63.75
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=12|starter=1|settled=TRUE|rt=64
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=13|starter=1|settled=TRUE|rt=64.25
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=14|starter=1|settled=TRUE|rt=64.5
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=15|starter=1|settled=TRUE|rt=64.75
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=16|starter=1|settled=TRUE|rt=65
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=17|starter=1|settled=TRUE|rt=65.25
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=18|starter=1|settled=TRUE|rt=65.5
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=19|starter=1|settled=TRUE|rt=65.75
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=20|starter=1|settled=TRUE|rt=66
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=21|starter=1|settled=TRUE|rt=66.25
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=22|starter=1|settled=TRUE|rt=66.5
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=23|starter=1|settled=TRUE|rt=66.75
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=24|starter=1|settled=TRUE|rt=67
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=25|starter=1|settled=TRUE|rt=67.25
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=26|starter=1|settled=TRUE|rt=67.5
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=27|starter=1|settled=TRUE|rt=67.75
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=28|starter=1|settled=TRUE|rt=68
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=29|starter=1|settled=TRUE|rt=68.25
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=30|starter=1|settled=TRUE|rt=68.5
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=31|starter=1|settled=TRUE|rt=68.75
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=32|starter=1|settled=TRUE|rt=69
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=33|starter=1|settled=TRUE|rt=69.25
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=34|starter=1|settled=TRUE|rt=69.5
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=35|starter=1|settled=TRUE|rt=69.75
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=36|starter=1|settled=TRUE|rt=70
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=37|starter=1|settled=TRUE|rt=70.25
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=38|starter=1|settled=TRUE|rt=70.5
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=39|starter=1|settled=TRUE|rt=70.75
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=40|starter=1|settled=TRUE|rt=71
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=41|starter=1|settled=TRUE|rt=71.25
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=42|starter=1|settled=TRUE|rt=71.5
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=43|starter=1|settled=TRUE|rt=71.75
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=44|starter=1|settled=TRUE|rt=72
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=45|starter=1|settled=TRUE|rt=72.25
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=46|starter=1|settled=TRUE|rt=72.5
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=47|starter=1|settled=TRUE|rt=72.75
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=48|starter=1|settled=TRUE|rt=73
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=49|starter=1|settled=TRUE|rt=73.25
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|step=50|starter=1|settled=TRUE|rt=73.5
+[00:00:01] SkTr_W08 SKTR|SEQ|W08|END|steps=50|starter=1|real_s=12.5
+[00:00:01] SkTr_W08 SKTR|W08|LOAD|seq|ended=1|starter=1|waited=1
+[00:00:01] SkTr_W08 SKTR|W08|LOAD|snap|tag=end|credits=222|level=1|carryweight=150|hour=8|dayspassed=0.3333|gametime=0.3333|timescale=20|precoc=0|poststart=2|marker=0|order=0|echo=0|seqrequest=0|seqstarter=0|cell=[Cell <QASmoke (0000ABCD)>]|loc=None|rt=60
+[00:00:01] SkTr_W08 SKTR|W08|SHOT|load-end
+[00:00:01] SkTr_W08 SKTR|DONE|W08-LOAD|fail=0|loads=1

@@ -1,0 +1,20 @@
+[00:00:01] SkTr_W08 SKTR|W08|C|start|via=coc|version=1.16.244.0|rt=50
+[00:00:01] SkTr_W08 SKTR|W08|C|loaded|3d=TRUE|waited=0.5|cell=[Cell <QASmoke (0000ABCD)>]|loc=None
+[00:00:01] SkTr_W08 SKTR|W08|C|snap|tag=init|credits=0|level=1|carryweight=150|hour=8|dayspassed=0.3333|gametime=0.3333|timescale=20|precoc=0|poststart=0|marker=0|order=0|echo=0|seqrequest=0|seqstarter=0|cell=[Cell <QASmoke (0000ABCD)>]|loc=None|rt=60
+[00:00:01] SkTr_W08 SKTR|W08|C|snap|tag=settled|credits=0|level=1|carryweight=150|hour=8|dayspassed=0.3333|gametime=0.3333|timescale=20|precoc=0|poststart=0|marker=0|order=0|echo=0|seqrequest=0|seqstarter=0|cell=[Cell <QASmoke (0000ABCD)>]|loc=None|rt=60
+[00:00:01] SkTr_W08 SKTR|W08|C|snap|tag=before-visit|credits=0|level=1|carryweight=150|hour=8|dayspassed=0.3333|gametime=0.3333|timescale=20|precoc=0|poststart=0|marker=0|order=0|echo=0|seqrequest=0|seqstarter=0|cell=[Cell <QASmoke (0000ABCD)>]|loc=None|rt=60
+[00:00:01] SkTr_W08 SKTR|W08|C|npc|ref=[Actor < (FF00A1B2)>]|credits=0
+[00:00:01] SkTr_W08 SKTR|W08|C|READY1|hour=8.000000|days=0.3333|gametime=0.3333|npc=[Actor < (FF00A1B2)>]
+[00:00:01] SKTR-CGF-vanilla-console-visit
+[00:00:01] SKTR|ECHO|run|a=console-open|b=|c=|order=0|count=1|rt=55|gametime=0.33
+[00:00:01] SkTr_W08 SKTR|W08|C|snap|tag=after-visit-1|credits=111|level=9|carryweight=157|hour=11|dayspassed=0.3333|gametime=0.3333|timescale=20|precoc=0|poststart=0|marker=0|order=0|echo=0|seqrequest=0|seqstarter=0|cell=[Cell <QASmoke (0000ABCD)>]|loc=None|rt=60
+[00:00:01] SkTr_W08 SKTR|W08|C|npc-after|ref=[Actor < (FF00A1B2)>]|credits=5000
+[00:00:01] SkTr_W08 SKTR|W08|time|console-gamehour|days_before=0.3333|days_after=0.4583|hours=3|requested=3|gttimer=1|note=set GameHour to <hour+3> in console visit 1
+[00:00:01] SkTr_W08 SKTR|W08|C|READY2|days=0.4583|gametime=0.4583
+[00:00:01] SkTr_W08 SKTR|W08|time|console-gamedays|days_before=0.4583|days_after=1.4583|hours=24|requested=24|gttimer=1|note=set GameDaysPassed to <days+1> in console visit 2
+[00:00:01] SkTr_W08 SKTR|W08|C|snap|tag=after-visit-2|credits=0|level=1|carryweight=150|hour=8|dayspassed=0.3333|gametime=0.3333|timescale=20|precoc=0|poststart=0|marker=0|order=0|echo=0|seqrequest=0|seqstarter=0|cell=[Cell <QASmoke (0000ABCD)>]|loc=None|rt=60
+[00:00:01] SkTr_W08 SKTR|W08|C|READY3|waitmenu|gametime=1.4583
+[00:00:01] SkTr_W08 SKTR|W08|time|waitmenu-stephen|NOTRUN|no wait within 180 s
+[00:00:01] SkTr_W08 SKTR|W08|C|snap|tag=end|credits=0|level=1|carryweight=150|hour=8|dayspassed=0.3333|gametime=0.3333|timescale=20|precoc=0|poststart=0|marker=0|order=0|echo=0|seqrequest=0|seqstarter=0|cell=[Cell <QASmoke (0000ABCD)>]|loc=None|rt=60
+[00:00:01] SkTr_W08 SKTR|W08|SHOT|console-end
+[00:00:01] SkTr_W08 SKTR|DONE|W08-C|fail=0|loads=0

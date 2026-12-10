@@ -1,0 +1,52 @@
+SF1Edit FH04 check 12/9/2026 9:35:50 PM data=E:\SkipTracerDev\scratch\FH\fh08b\data-check\
+file 0	Starfield.esm	loadorder=00
+file 1	Starfield.exe	loadorder=00
+file 2	SkTr_Proto_FH08B.esm	loadorder=01
+  header flags=10000000001
+  master 0 Starfield.esm
+  QUST	fileFormID=01000800	loadOrderFormID=FD000800	SkTr_Proto_FH08BQuest	check=Warning: internal file FormID is a HITME: 01000800 (should be FD000800 )
+      EDID - Editor ID = SkTr_Proto_FH08BQuest
+      DNAM - General = 
+        Flags = 10001
+          Start Game Enabled = 1
+          Starts Enabled = 1
+        Priority = 0
+        Unused = 00 00 00 00 00 00 00
+      NEXT - Marker = 
+      ANAM - Next Alias ID = 0
+  DIAL	fileFormID=01000801	loadOrderFormID=FD000801	SkTr_Proto_FH08BTopic	check=Warning: internal file FormID is a HITME: 01000801 (should be FD000801 )
+      Quest = SkTr_Proto_FH08BQuest [QUST:FD000800]
+      EDID - Editor ID = SkTr_Proto_FH08BTopic
+      PNAM - Priority = 50.000000
+      QNAM - Quest = SkTr_Proto_FH08BQuest [QUST:FD000800]
+      DATA - Data = 
+        Topic Flags = 0000000000000000000000000000000000000000000000000000000000000000
+        Category = Scene
+        Subtype = Custom Scene
+      SNAM - Subtype Name = Custom Scene
+      TIFL - Topic Info List = 
+        Topic #0 = [INFO:FD000802] (''SkTr FH-8b own-plugin voice test line.'' in SkTr_Proto_FH08BTopic [DIAL:FD000801] (in SkTr_Proto_FH08BQuest [QUST:FD000800]))
+      TIFC - Info Count = 1
+  INFO	fileFormID=01000802	loadOrderFormID=FD000802		check=Warning: internal file FormID is a HITME: 01000802 (should be FD000802 )
+      Topic = SkTr_Proto_FH08BTopic [DIAL:FD000801] (in SkTr_Proto_FH08BQuest [QUST:FD000800])
+      ENAM - Response flags = 
+        Flags = 0000000000000000000000000000000000000000000000000000000000000000
+        Reset Hours = 0.00
+      Responses = 
+        Response = 
+          TRDA - Response Data = 
+            Emotion = AnimFaceArchetypeFriendly [KYWD:000C866F]
+            WEM File = 0031BBE8
+            Emotion Out = 0.000000
+          Unknown = 
+            TROT - Unknown = 
+              Voice Type = NPCMBarrett [VTYP:00005B85]
+              Emotion Out = 4.900000
+          NAM1 - Response Text = SkTr FH-8b own-plugin voice test line.
+          NAM2 - Script Notes = 
+          NAM3 - Edits = 
+          NAM4 - Alternate LIP Text = 
+          NAM9 - Text Hash = 90 6F CC 7D B5 3F D8 01
+      NAM0 - Start Scene Phase = 
+      INAM - Subtitle Priority = Normal
+errors=3

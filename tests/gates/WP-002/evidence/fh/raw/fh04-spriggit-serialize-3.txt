@@ -1,0 +1,32 @@
+﻿Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+serialize -i E:\SkipTracerDev\scratch\FH\fh04\in\SkTr_Proto_WP002.esm -o E:\SkipTracerDev\scratch\FH\fh04\yaml3 -g Starfield -p Spriggit.Yaml.Starfield -v 0.41.0 -d E:\SkipTracerDev\Stock Game\Data
+[21:28:28.322 INF] Command to serialize
+[21:28:28.329 INF] Throwing on unknown records: True
+[21:28:28.375 INF] Getting entry point for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+[21:28:28.378 INF] Getting first identity for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+[21:28:28.381 INF] Cached first identity for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }: Spriggit.Yaml.Starfield.0.41.0
+[21:28:28.383 INF] Constructing entry point for Spriggit.Yaml.Starfield.0.41.0
+[21:28:28.888 INF] Running DotNet Entry point install.  Clearing old path C:\Users\USER\AppData\Local\Temp\Spriggit\Translations\Spriggit.Yaml.Starfield\0.41.0
+[21:28:28.891 INF] Running DotNet Entry point install with Args: tool install Spriggit.Yaml.Starfield --version 0.41.0 --tool-path "C:\Users\USER\AppData\Local\Temp\Spriggit\Translations\Spriggit.Yaml.Starfield\0.41.0"
+[21:28:32.000 INF] You can invoke the tool using the following command: Spriggit.Yaml.Starfield
+[21:28:32.000 INF] Tool 'spriggit.yaml.starfield' (version '0.41.0') was successfully installed.
+[21:28:32.012 INF] Cached entry point for Spriggit.Yaml.Starfield.0.41.0
+[21:28:32.013 INF] Starting to serialize from SkTr_Proto_WP002.esm => E:\SkipTracerDev\scratch\FH\fh04\in\SkTr_Proto_WP002.esm to E:\SkipTracerDev\scratch\FH\fh04\yaml3 with SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+[21:28:32.014 INF] Running DotNet Entry point serialize with Args: serialize -i "E:\SkipTracerDev\scratch\FH\fh04\in\SkTr_Proto_WP002.esm" -o "E:\SkipTracerDev\scratch\FH\fh04\yaml3" -g Starfield -p Spriggit.Yaml.Starfield -v 0.41 -d "E:\SkipTracerDev\Stock Game\Data"
+[21:28:32.189 INF] Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+[21:28:32.189 INF] serialize -i E:\SkipTracerDev\scratch\FH\fh04\in\SkTr_Proto_WP002.esm -o E:\SkipTracerDev\scratch\FH\fh04\yaml3 -g Starfield -p Spriggit.Yaml.Starfield -v 0.41 -d E:\SkipTracerDev\Stock Game\Data
+[21:28:32.267 INF] [21:28:32 INF] Throwing on unknown records: True
+[21:28:32.267 INF] [21:28:32 INF] Starting serialization from E:\SkipTracerDev\scratch\FH\fh04\in\SkTr_Proto_WP002.esm to E:\SkipTracerDev\scratch\FH\fh04\yaml3
+[21:28:33.620 INF] [21:28:33 INF] Finished serializing
+[21:28:33.679 INF] Running basic correctness sanity checks:
+[21:28:33.679 INF]   Path: SkTr_Proto_WP002.esm => E:\SkipTracerDev\scratch\FH\fh04\in\SkTr_Proto_WP002.esm
+[21:28:33.680 INF]   Package: Spriggit.Yaml.Starfield.0.41.0
+[21:28:33.680 INF]   Release: Starfield
+[21:28:33.680 INF]   Data Folder: E:\SkipTracerDev\Stock Game\Data
+[21:28:33.680 INF]   Spriggit Folder: E:\SkipTracerDev\scratch\FH\fh04\yaml3
+[21:28:33.683 INF] Running DotNet Tool entry point deserialize with Args: deserialize -i "E:\SkipTracerDev\scratch\FH\fh04\yaml3" -o "C:\Users\USER\AppData\Local\Temp\ni2ne1lr.twv\SkTr_Proto_WP002.esm" -p Spriggit.Yaml.Starfield -v 0.41 -d "E:\SkipTracerDev\Stock Game\Data"
+[21:28:33.752 INF] Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+[21:28:33.753 INF] deserialize -i E:\SkipTracerDev\scratch\FH\fh04\yaml3 -o C:\Users\USER\AppData\Local\Temp\ni2ne1lr.twv\SkTr_Proto_WP002.esm -p Spriggit.Yaml.Starfield -v 0.41 -d E:\SkipTracerDev\Stock Game\Data
+[21:28:33.808 INF] [21:28:33 INF] Starting deserialization from E:\SkipTracerDev\scratch\FH\fh04\yaml3 to C:\Users\USER\AppData\Local\Temp\ni2ne1lr.twv\SkTr_Proto_WP002.esm
+[21:28:34.972 INF] [21:28:34 INF] Finished deserializing
+[21:28:36.164 INF] Finished serializing from SkTr_Proto_WP002.esm => E:\SkipTracerDev\scratch\FH\fh04\in\SkTr_Proto_WP002.esm to E:\SkipTracerDev\scratch\FH\fh04\yaml3 with SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }

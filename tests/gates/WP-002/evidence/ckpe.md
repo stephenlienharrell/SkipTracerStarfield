@@ -1,4 +1,4 @@
-recorded_utc: 2026-12-10T00:25:24Z
+recorded_utc: 2026-12-10T04:19:15Z
 version: 0.6 build 360 (runtime 0.6 build 267; release asset ckpe-sf-master-a2abacd8.zip)
 path: E:\SkipTracerDev\Stock Game\CKPE.dll
 files: CKPE.Common.dll, CKPE.dll, ckpe.log, CKPE.PluginAPI.dll, CKPE.Starfield.dll, ckpe_loader.exe, CreationKitPlatformExtended.toml, CreationKitPlatformExtendedMessagesBlacklist.txt, CreationKitPlatformExtended_SF_Databases.pak, CreationKitPlatformExtended_SF_Dialogs.pak, CreationKitPlatformExtended_SF_QResources.pak

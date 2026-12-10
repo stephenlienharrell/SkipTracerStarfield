@@ -1,0 +1,20 @@
+﻿Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+deserialize -i E:\SkipTracerDev\scratch\FH\fh04\yaml3 -o E:\SkipTracerDev\scratch\FH\fh04\out\SkTr_Proto_WP002.esm -p Spriggit.Yaml.Starfield -v 0.41.0 -d E:\SkipTracerDev\Stock Game\Data
+[21:28:52.706 INF] Command to deserialize
+[21:28:52.763 INF] Getting meta to use for Spriggit.Yaml.Starfield.0.41.0 at path E:\SkipTracerDev\scratch\FH\fh04\yaml3
+[21:28:52.806 INF] Getting entry point for SpriggitModKeyMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield, ModKey = SkTr_Proto_WP002.esm }
+[21:28:52.809 INF] Getting first identity for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+[21:28:52.812 INF] Cached first identity for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }: Spriggit.Yaml.Starfield.0.41.0
+[21:28:52.815 INF] Constructing entry point for Spriggit.Yaml.Starfield.0.41.0
+[21:28:52.959 INF] Cached entry point for Spriggit.Yaml.Starfield.0.41.0
+[21:28:52.965 INF] Not backing up, as target mod did not exist: SkTr_Proto_WP002.esm => E:\SkipTracerDev\scratch\FH\fh04\out\SkTr_Proto_WP002.esm
+[21:28:52.965 INF] Starting to deserialize from E:\SkipTracerDev\scratch\FH\fh04\yaml3 to temp output SkTr_Proto_WP002.esm => C:\Users\USER\AppData\Local\Temp\Spriggit\Translations\dfrabh14.h1z\SkTr_Proto_WP002.esm with SpriggitModKeyMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield, ModKey = SkTr_Proto_WP002.esm }
+[21:28:52.966 INF] Running DotNet Tool entry point deserialize with Args: deserialize -i "E:\SkipTracerDev\scratch\FH\fh04\yaml3" -o "C:\Users\USER\AppData\Local\Temp\Spriggit\Translations\dfrabh14.h1z\SkTr_Proto_WP002.esm" -p Spriggit.Yaml.Starfield -v 0.41 -d "E:\SkipTracerDev\Stock Game\Data"
+[21:28:53.020 INF] Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+[21:28:53.020 INF] deserialize -i E:\SkipTracerDev\scratch\FH\fh04\yaml3 -o C:\Users\USER\AppData\Local\Temp\Spriggit\Translations\dfrabh14.h1z\SkTr_Proto_WP002.esm -p Spriggit.Yaml.Starfield -v 0.41 -d E:\SkipTracerDev\Stock Game\Data
+[21:28:53.076 INF] [21:28:53 INF] Starting deserialization from E:\SkipTracerDev\scratch\FH\fh04\yaml3 to C:\Users\USER\AppData\Local\Temp\Spriggit\Translations\dfrabh14.h1z\SkTr_Proto_WP002.esm
+[21:28:54.242 INF] [21:28:54 INF] Finished deserializing
+[21:28:54.262 INF] Finished deserializing with E:\SkipTracerDev\scratch\FH\fh04\yaml3 to temp output SkTr_Proto_WP002.esm => C:\Users\USER\AppData\Local\Temp\Spriggit\Translations\dfrabh14.h1z\SkTr_Proto_WP002.esm with SpriggitModKeyMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield, ModKey = SkTr_Proto_WP002.esm }
+[21:28:54.263 INF] Creating output directory E:\SkipTracerDev\scratch\FH\fh04\out
+[21:28:54.263 INF] Moving file to final output E:\SkipTracerDev\scratch\FH\fh04\out\SkTr_Proto_WP002.esm
+[21:28:54.269 INF] Moved file to final output E:\SkipTracerDev\scratch\FH\fh04\out\SkTr_Proto_WP002.esm

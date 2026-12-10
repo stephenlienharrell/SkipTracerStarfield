@@ -1,6 +1,6 @@
 # Toolchain pins found on bor (WP-002, B1)
 
-recorded_utc: 2026-12-10T00:25:24Z
+recorded_utc: 2026-12-10T04:19:15Z
 
 | Tool | Target | Pinned | Source and notes |
 |---|---|---|---|
@@ -28,7 +28,7 @@ recorded_utc: 2026-12-10T00:25:24Z
 | Item | Value | Recorded by | Date |
 |---|---|---|---|
 | Shell for gate-check (`--shell`, default cmd.exe) | powershell: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe (Windows PowerShell 5.1.26100.9818) | WP-002 | 2026-12-09 |
-| PATH digest (SHA-256 of the PATH string the approvals are bound to) | 9960af0f349ef0851bb6320cf4b5c23074ac3c8f25ad2ac8f915b55dadf7ed24 | WP-002 | 2026-12-09 |
+| PATH digest (SHA-256 of the PATH string the approvals are bound to) | 2a4821f77b01014e8bafa4320ca25e04e3f0066885f4d805fa7f40309c93f0a2 | WP-002 | 2026-12-09 |
 | Node (`node --version`, full path) | v22.24.0, E:\SkipTracerDev\Tools\node\node.exe | WP-002 | 2026-12-09 |
 | Python launcher (venv `E:\SkipTracerDev\repo\.venv\Scripts\python.exe` or `py -3`) | py -3 (Python 3.12.10); venv E:\SkipTracerDev\repo\.venv\Scripts\python.exe | WP-002 | 2026-12-09 |
 | git (`git --version`, full path) | 2.56.1.windows.2, E:\SkipTracerDev\Tools\PortableGit\cmd\git.exe | WP-002 | 2026-12-09 |

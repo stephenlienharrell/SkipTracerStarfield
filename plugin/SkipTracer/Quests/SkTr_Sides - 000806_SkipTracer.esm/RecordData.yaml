@@ -1,0 +1,15 @@
+FormKey: 000806:SkipTracer.esm
+EditorID: SkTr_Sides
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SkTr:SidesQuest
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Log
+      Object: 000800:SkipTracer.esm
+  Script:
+    Name: ''
+Data:
+  Flags:
+  - StartGameEnabled
+  Unused: 0x000000

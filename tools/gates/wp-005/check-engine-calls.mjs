@@ -57,11 +57,12 @@ if (flag("--network")) {
       const t = l.masked.trim();
       for (const g of ["TryLockGuard", "LockGuard", "Guard"]) if (new RegExp("^" + g + "\\b").test(t)) { used.add(g); if (!rows[g]) problems.push(`${rel(f)}:${l.n} uses ${g} with no row`); break; }
       if (/^(?:[A-Za-z0-9_:\[\]]+\s+)?(Function|Event)\b/i.test(t)) continue;
-      for (const m of l.code.matchAll(/(?:([A-Za-z0-9_:\]\)]+)\s*\.\s*)?([A-Za-z_][A-Za-z0-9_]*)\s*\(/g)) {
+      // masked: string literals emptied, so words inside a log text are never taken for calls
+      for (const m of l.masked.matchAll(/(?:([A-Za-z0-9_:\]\)]+)\s*\.\s*)?([A-Za-z_][A-Za-z0-9_]*)\s*\(/g)) {
         const name = m[2];
         if (/^(If|ElseIf|While|Return|new|as|Not)$/i.test(name)) continue;
         if (ours.has(name.toLowerCase())) continue;
-        const { args } = callArgs(l.code, m.index + m[0].length - 1);
+        const { args } = callArgs(l.masked, m.index + m[0].length - 1);
         const n = args.trim() ? splitTop(args, ",").length : 0;
         used.add(name);
         const r = rows[name];

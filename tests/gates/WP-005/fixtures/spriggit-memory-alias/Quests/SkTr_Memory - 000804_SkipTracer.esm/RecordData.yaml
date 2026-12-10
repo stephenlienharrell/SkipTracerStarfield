@@ -1,0 +1,12 @@
+FormKey: 000804:SkipTracer.esm
+EditorID: SkTr_Memory
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SkTr:MemoryQuest
+Data:
+  Flags:
+  - StartGameEnabled
+Aliases:
+- MutagenObjectType: QuestReferenceAlias
+  ID: 0
+  Name: Stray

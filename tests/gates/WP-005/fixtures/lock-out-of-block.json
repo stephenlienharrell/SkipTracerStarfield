@@ -1,0 +1,119 @@
+{
+ "format": "sktr-records-lock/1",
+ "plugin": "SkipTracer.esp",
+ "ids": {
+  "SkTr_Alerts": {
+   "formId": "000809",
+   "kind": "Quest"
+  },
+  "SkTr_Compat": {
+   "formId": "000802",
+   "kind": "Quest"
+  },
+  "SkTr_Core": {
+   "formId": "000A00",
+   "kind": "Quest"
+  },
+  "SkTr_Debug": {
+   "formId": "00080A",
+   "kind": "Quest"
+  },
+  "SkTr_Device": {
+   "formId": "000808",
+   "kind": "Quest"
+  },
+  "SkTr_Director": {
+   "formId": "000807",
+   "kind": "Quest"
+  },
+  "SkTr_G_Cooldown": {
+   "formId": "00080F",
+   "kind": "Global"
+  },
+  "SkTr_G_DebugMode": {
+   "formId": "00080B",
+   "kind": "Global"
+  },
+  "SkTr_G_Flag_Kidnap": {
+   "formId": "000815",
+   "kind": "Global"
+  },
+  "SkTr_G_Flag_Mantis": {
+   "formId": "000817",
+   "kind": "Global"
+  },
+  "SkTr_G_Flag_OpenSeason": {
+   "formId": "000814",
+   "kind": "Global"
+  },
+  "SkTr_G_Flag_Security": {
+   "formId": "000819",
+   "kind": "Global"
+  },
+  "SkTr_G_Flag_Shadows": {
+   "formId": "000816",
+   "kind": "Global"
+  },
+  "SkTr_G_Flag_Space": {
+   "formId": "000813",
+   "kind": "Global"
+  },
+  "SkTr_G_Flag_Voice": {
+   "formId": "000818",
+   "kind": "Global"
+  },
+  "SkTr_G_Freq": {
+   "formId": "00080E",
+   "kind": "Global"
+  },
+  "SkTr_G_LogLevel": {
+   "formId": "00080C",
+   "kind": "Global"
+  },
+  "SkTr_G_Paused": {
+   "formId": "000811",
+   "kind": "Global"
+  },
+  "SkTr_G_PluginVersion": {
+   "formId": "00080D",
+   "kind": "Global"
+  },
+  "SkTr_G_QuestSafe": {
+   "formId": "000812",
+   "kind": "Global"
+  },
+  "SkTr_G_StartMilestone": {
+   "formId": "000810",
+   "kind": "Global"
+  },
+  "SkTr_Ledger": {
+   "formId": "000803",
+   "kind": "Quest"
+  },
+  "SkTr_MSG_Debug_Loaded": {
+   "formId": "00081A",
+   "kind": "Message"
+  },
+  "SkTr_MSG_VersionMismatch": {
+   "formId": "00081B",
+   "kind": "Message"
+  },
+  "SkTr_Memory": {
+   "formId": "000804",
+   "kind": "Quest"
+  },
+  "SkTr_Roster": {
+   "formId": "000805",
+   "kind": "Quest"
+  },
+  "SkTr_Settings": {
+   "formId": "000801",
+   "kind": "Quest"
+  },
+  "SkTr_Sides": {
+   "formId": "000806",
+   "kind": "Quest"
+  }
+ },
+ "retired": {}
+}

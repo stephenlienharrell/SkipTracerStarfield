@@ -1,0 +1,54 @@
+FormKey: 000801:SkipTracer.esm
+EditorID: SkTr_Settings
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SkTr:Settings
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Log
+      Object: 000800:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_Cooldown
+      Object: 00080F:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_DebugMode
+      Object: 00080B:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_Flag_Kidnap
+      Object: 000815:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_Flag_Mantis
+      Object: 000817:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_Flag_OpenSeason
+      Object: 000814:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_Flag_Security
+      Object: 000819:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_Flag_Shadows
+      Object: 000816:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_Flag_Space
+      Object: 000813:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_Flag_Voice
+      Object: 000818:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_Freq
+      Object: 00080E:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_Paused
+      Object: 000811:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_QuestSafe
+      Object: 000812:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_StartMilestone
+      Object: 000810:SkipTracer.esm
+  Script:
+    Name: ''
+Data:
+  Flags:
+  - StartGameEnabled
+  Unused: 0x000000

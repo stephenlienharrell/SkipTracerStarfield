@@ -1,0 +1,140 @@
+{
+ "dev": [
+  {
+   "exit": 0,
+   "log": "dev-SkTr_AlertsQuest.psc.txt",
+   "pex": "47e533db221fcc18c03d74fe1a940a597b2cd2e9ecab00ec4cce6c11de9309ee",
+   "release": false,
+   "script": "SkTr/AlertsQuest.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_Compat.psc.txt",
+   "pex": "09a191fd7a372c48744080c17b36ed01acba802806b169299d8560bcd96530ec",
+   "release": false,
+   "script": "SkTr/Compat.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_Core_ManagerQuest.psc.txt",
+   "pex": "75f108e5f61b67aa25d5959a8fb1d9a1f27fdc1c4c7a317df607f661944e3bae",
+   "release": false,
+   "script": "SkTr/Core/ManagerQuest.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_CoreQuest.psc.txt",
+   "pex": "933fa3408315cce063e8f82d3fb45db5cba12b2c238a837955579876bf5885ab",
+   "release": false,
+   "script": "SkTr/CoreQuest.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_Debug.psc.txt",
+   "pex": "0d01f5e1ef25eb345f064c4acaa8d63c85e15f3f8472c9f78f51dacf97f66545",
+   "release": false,
+   "script": "SkTr/Debug.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_DeviceQuest.psc.txt",
+   "pex": "5848666336954aac851a613d566c6f6686a5694655d33c9b0b9a860b3f1f652f",
+   "release": false,
+   "script": "SkTr/DeviceQuest.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_DirectorQuest.psc.txt",
+   "pex": "8e935325074c62311b5f4538cee896f0675ce51bf59d94c044534d480a01e84a",
+   "release": false,
+   "script": "SkTr/DirectorQuest.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_LedgerQuest.psc.txt",
+   "pex": "07dac146ceb34fc148bbe9557a33cb1191918fd70080d742391bcb6316073aa0",
+   "release": false,
+   "script": "SkTr/LedgerQuest.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_Log.psc.txt",
+   "pex": "60b54774ad2671337d19f18b0ac11c88c6a29de963930f0d7c2a688d6ea961e6",
+   "release": false,
+   "script": "SkTr/Log.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_MemoryQuest.psc.txt",
+   "pex": "d93e3d260162441aa1f839db4b25146dd7d14fe2c89c6a410934985c194fa610",
+   "release": false,
+   "script": "SkTr/MemoryQuest.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_RosterQuest.psc.txt",
+   "pex": "e4a3fdb75744cf8e95bdac9354cf9e14fe134df08cd14a2ed948fb8dd9b1e93c",
+   "release": false,
+   "script": "SkTr/RosterQuest.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_Settings.psc.txt",
+   "pex": "c71386441426921e262d2da6e58859113d629c18f85add01170063a9ac351e93",
+   "release": false,
+   "script": "SkTr/Settings.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_SidesQuest.psc.txt",
+   "pex": "a99129ad4412a452e8de456d12794b6ea71043e4ad74f4e298cbcfc23b9ba02a",
+   "release": false,
+   "script": "SkTr/SidesQuest.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_Test_Audit.psc.txt",
+   "pex": "1467830b5e0d8d57e5494747dc5d2eba0b9d89727d04fea039615b65260eef0f",
+   "release": false,
+   "script": "SkTr/Test/Audit.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_Test_DebugCmd.psc.txt",
+   "pex": "de2b322bf8ad0b0c4648acd48962f60a05ff6e64f0490c060d8359090aea6aa8",
+   "release": false,
+   "script": "SkTr/Test/DebugCmd.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_Test_SayTable.psc.txt",
+   "pex": "d53e120ecb0106da9446683684559ff5c0788e35a30de10ad66232216c9e8f9f",
+   "release": false,
+   "script": "SkTr/Test/SayTable.psc"
+  },
+  {
+   "exit": 0,
+   "log": "dev-SkTr_Test_Sequences.psc.txt",
+   "pex": "0102e707d3c859fa6c03a1791efd3849f5aa4b78e45f11d2f9ff064f3884c2fc",
+   "release": false,
+   "script": "SkTr/Test/Sequences.psc"
+  }
+ ],
+ "format": "sktr-wp005-compile/1",
+ "harness": {
+  "exit": 0,
+  "log": "harness-SkTr_Harness005.psc.txt",
+  "pex": "55465b537509462321619da0fc5ee015130a2a732693ae28800be4798ff37209",
+  "release": false,
+  "script": "SkTr_Harness005.psc"
+ },
+ "psc_count": 17,
+ "recorded_utc": "2026-12-10T22:22:42Z",
+ "release": {
+  "exit": 0,
+  "log": "release-SkTr_Log.psc.txt",
+  "pex": "a2756709b726073c946f0280b681716372580036d9dc84030d1bf27ffb3d936e",
+  "release": true,
+  "script": "SkTr/Log.psc"
+ }
+}

@@ -1,0 +1,15 @@
+FormKey: 00081B:SkipTracer.esm
+EditorID: SkTr_MSG_VersionMismatch
+Description:
+  TargetLanguage: English
+  Value: 'Skip Tracer has paused itself: its plugin and its scripts come from different versions. Reinstall the mod so both come from the same download, then load this save again.'
+Name:
+  TargetLanguage: English
+  Value: Skip Tracer
+OwnerQuest: 000800:SkipTracer.esm
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: OK

@@ -1,0 +1,15 @@
+FormKey: 000807:SkipTracer.esm
+EditorID: SkTr_Director
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SkTr:DirectorQuest
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Log
+      Object: 000800:SkipTracer.esm
+  Script:
+    Name: ''
+Data:
+  Flags:
+  - StartGameEnabled
+  Unused: 0x000000

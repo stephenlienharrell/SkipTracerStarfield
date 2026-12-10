@@ -1,0 +1,245 @@
+# WP-005 Core shells, logging, settings, DataVersion: the records of MASTER-PLAN sections 2.6, 2.8, 2.9 and 2.10.
+# Source of truth for these records (records as code, MASTER-PLAN section 2.2, PE-8); built by tools/records.
+# FormID block WP-005 = 000800..0009FF (orchestrator, 2026-12-10; tools/records/records.config.json "blocks").
+# Rules kept here (checked by tools/gates/wp-005/check-spec.mjs and check-globals.mjs against scripts/Source/SkTr):
+# - the eleven quests in the section 2.10 init order after SkTr_Core; start game enabled, nothing else: no name, no
+#   quest type, no stages, no objectives, no aliases, so none can show in the journal (hidden, section 2.10);
+#   not Run Once (SkTr_Roster stops and starts; the others are never restarted by design);
+# - one script entry per script the quest carries; every CK-visible property of the script and its parents filled
+#   (WP-006 fills SkTr:Debug's test-helper properties, which are not Mandatory); properties in name order (PE-3);
+# - globals: tuning and flags our scripts never write except through SkTr:Settings; SkTr_G_PluginVersion is Constant
+#   and equals SkTr:CoreQuest.SCRIPT_VERSION (RT-30); every layer flag ships 0 (section 2.9); SkTr_G_DebugMode 0 (TP-35);
+# - messages are Message forms (console-safe UI, D88, D205): the debug notice is a HUD message, the version notice a
+#   message box with one button.
+notes: WP-005 core manager quests, globals and messages
+block: WP-005
+records:
+  - kind: Quest
+    editorId: SkTr_Core
+    flags: [StartGameEnabled]
+    notes: "the one bootstrap: the only quest that acts at game start; DataVersion driver, migration, OnPlayerLoadGame fan-out, shutdown (section 2.10, P-12)"
+    scripts:
+      - name: SkTr:CoreQuest
+        properties:
+          - {name: Alerts, type: object, value: SkTr_Alerts}
+          - {name: Compat, type: object, value: SkTr_Compat}
+          - {name: DebugQuest, type: object, value: SkTr_Debug}
+          - {name: Device, type: object, value: SkTr_Device}
+          - {name: Director, type: object, value: SkTr_Director}
+          - {name: Ledger, type: object, value: SkTr_Ledger}
+          - {name: Log, type: object, value: SkTr_Core}
+          - {name: Memory, type: object, value: SkTr_Memory}
+          - {name: Roster, type: object, value: SkTr_Roster}
+          - {name: Settings, type: object, value: SkTr_Settings}
+          - {name: Sides, type: object, value: SkTr_Sides}
+          - {name: SkTr_G_DebugMode, type: object, value: SkTr_G_DebugMode}
+          - {name: SkTr_G_PluginVersion, type: object, value: SkTr_G_PluginVersion}
+          - {name: SkTr_MSG_Debug_Loaded, type: object, value: SkTr_MSG_Debug_Loaded}
+          - {name: SkTr_MSG_VersionMismatch, type: object, value: SkTr_MSG_VersionMismatch}
+      - name: SkTr:Log
+        properties:
+          - {name: SkTr_G_LogLevel, type: object, value: SkTr_G_LogLevel}
+
+  - kind: Quest
+    editorId: SkTr_Settings
+    flags: [StartGameEnabled]
+    notes: "settings and feature flags (F-04, section 2.9); inert until SkTr_Core calls Init()"
+    scripts:
+      - name: SkTr:Settings
+        properties:
+          - {name: Log, type: object, value: SkTr_Core}
+          - {name: SkTr_G_Cooldown, type: object, value: SkTr_G_Cooldown}
+          - {name: SkTr_G_DebugMode, type: object, value: SkTr_G_DebugMode}
+          - {name: SkTr_G_Flag_Kidnap, type: object, value: SkTr_G_Flag_Kidnap}
+          - {name: SkTr_G_Flag_Mantis, type: object, value: SkTr_G_Flag_Mantis}
+          - {name: SkTr_G_Flag_OpenSeason, type: object, value: SkTr_G_Flag_OpenSeason}
+          - {name: SkTr_G_Flag_Security, type: object, value: SkTr_G_Flag_Security}
+          - {name: SkTr_G_Flag_Shadows, type: object, value: SkTr_G_Flag_Shadows}
+          - {name: SkTr_G_Flag_Space, type: object, value: SkTr_G_Flag_Space}
+          - {name: SkTr_G_Flag_Voice, type: object, value: SkTr_G_Flag_Voice}
+          - {name: SkTr_G_Freq, type: object, value: SkTr_G_Freq}
+          - {name: SkTr_G_Paused, type: object, value: SkTr_G_Paused}
+          - {name: SkTr_G_QuestSafe, type: object, value: SkTr_G_QuestSafe}
+          - {name: SkTr_G_StartMilestone, type: object, value: SkTr_G_StartMilestone}
+
+  - kind: Quest
+    editorId: SkTr_Compat
+    flags: [StartGameEnabled]
+    notes: "optional content detection (F-07, WP-056); M0 shell"
+    scripts:
+      - name: SkTr:Compat
+        properties:
+          - {name: Log, type: object, value: SkTr_Core}
+
+  - kind: Quest
+    editorId: SkTr_Ledger
+    flags: [StartGameEnabled]
+    notes: "bounty ledger and bands (WP-040); M0 shell"
+    scripts:
+      - name: SkTr:LedgerQuest
+        properties:
+          - {name: Log, type: object, value: SkTr_Core}
+
+  - kind: Quest
+    editorId: SkTr_Memory
+    flags: [StartGameEnabled]
+    notes: "hunter memory and DataVersion (P-10): no aliases, ever; never stopped or restarted"
+    scripts:
+      - name: SkTr:MemoryQuest
+        properties:
+          - {name: Log, type: object, value: SkTr_Core}
+
+  - kind: Quest
+    editorId: SkTr_Roster
+    flags: [StartGameEnabled]
+    notes: "named-hunter aliases (WP-045 adds them by script in Migrate on running saves); safe to stop and start; M0 shell"
+    scripts:
+      - name: SkTr:RosterQuest
+        properties:
+          - {name: Log, type: object, value: SkTr_Core}
+
+  - kind: Quest
+    editorId: SkTr_Sides
+    flags: [StartGameEnabled]
+    notes: "side state machine (WP-070); M0 shell"
+    scripts:
+      - name: SkTr:SidesQuest
+        properties:
+          - {name: Log, type: object, value: SkTr_Core}
+
+  - kind: Quest
+    editorId: SkTr_Director
+    flags: [StartGameEnabled]
+    notes: "hunt director (WP-047); M0 shell"
+    scripts:
+      - name: SkTr:DirectorQuest
+        properties:
+          - {name: Log, type: object, value: SkTr_Core}
+
+  - kind: Quest
+    editorId: SkTr_Device
+    flags: [StartGameEnabled]
+    notes: "tracker device and hidden terminal (WP-051); M0 shell"
+    scripts:
+      - name: SkTr:DeviceQuest
+        properties:
+          - {name: Log, type: object, value: SkTr_Core}
+
+  - kind: Quest
+    editorId: SkTr_Alerts
+    flags: [StartGameEnabled]
+    notes: "Message alert queue (WP-051); M0 shell"
+    scripts:
+      - name: SkTr:AlertsQuest
+        properties:
+          - {name: Log, type: object, value: SkTr_Core}
+
+  - kind: Quest
+    editorId: SkTr_Debug
+    flags: [StartGameEnabled]
+    notes: "debug backend, inert unless SkTr_G_DebugMode is 1 (section 2.6); WP-006 fills its test-helper properties"
+    scripts:
+      - name: SkTr:Debug
+        properties:
+          - {name: Core, type: object, value: SkTr_Core}
+          - {name: Director, type: object, value: SkTr_Director}
+          - {name: Ledger, type: object, value: SkTr_Ledger}
+          - {name: Log, type: object, value: SkTr_Core}
+          - {name: Memory, type: object, value: SkTr_Memory}
+          - {name: Roster, type: object, value: SkTr_Roster}
+          - {name: Settings, type: object, value: SkTr_Settings}
+          - {name: Sides, type: object, value: SkTr_Sides}
+          - {name: SkTr_G_DebugMode, type: object, value: SkTr_G_DebugMode}
+
+  - kind: Global
+    editorId: SkTr_G_DebugMode
+    value: 0
+    notes: "1 turns on the debug verbs and the debug Message on load (section 2.6); ships 0 (TP-35); set from the console only"
+
+  - kind: Global
+    editorId: SkTr_G_LogLevel
+    value: 3
+    notes: "SkTr:Log level cache source: 0 off, 1 error, 2 warn, 3 info, 4 trace; our scripts never write it (section 2.6, P-01)"
+
+  - kind: Global
+    editorId: SkTr_G_PluginVersion
+    value: 1
+    constant: true
+    notes: "compared with SkTr:CoreQuest.SCRIPT_VERSION on every load; a mismatch stops the systems with one Message (RT-30); Constant so the plugin, not the save, gives the value"
+
+  - kind: Global
+    editorId: SkTr_G_Freq
+    value: 1.0
+    notes: "hunt frequency multiplier (D54, F-04); docs/tuning.md values are its 1.0 defaults"
+
+  - kind: Global
+    editorId: SkTr_G_Cooldown
+    value: 1.0
+    notes: "cooldown multiplier (D54, F-04)"
+
+  - kind: Global
+    editorId: SkTr_G_StartMilestone
+    value: 0
+    notes: "'not before' milestone index (D54, F-04); 0 = the first milestone of WP-043's list"
+
+  - kind: Global
+    editorId: SkTr_G_Paused
+    value: 0
+    notes: "pause (D54)"
+
+  - kind: Global
+    editorId: SkTr_G_QuestSafe
+    value: 1
+    notes: "quest-safe mode (D54: no hunters during main-quest and faction set pieces); on by default [Proposed; WP-043 confirms]"
+
+  - kind: Global
+    editorId: SkTr_G_Flag_Space
+    value: 0
+    notes: "layer flag 1 (section 2.9); unfinished layers ship off"
+
+  - kind: Global
+    editorId: SkTr_G_Flag_OpenSeason
+    value: 0
+    notes: "layer flag 2 (section 2.9)"
+
+  - kind: Global
+    editorId: SkTr_G_Flag_Kidnap
+    value: 0
+    notes: "layer flag 3 (section 2.9)"
+
+  - kind: Global
+    editorId: SkTr_G_Flag_Shadows
+    value: 0
+    notes: "layer flag 4 (section 2.9)"
+
+  - kind: Global
+    editorId: SkTr_G_Flag_Mantis
+    value: 0
+    notes: "layer flag 5 (section 2.9)"
+
+  - kind: Global
+    editorId: SkTr_G_Flag_Voice
+    value: 0
+    notes: "layer flag 6 (section 2.9)"
+
+  - kind: Global
+    editorId: SkTr_G_Flag_Security
+    value: 0
+    notes: "layer flag 7 (section 2.9)"
+
+  - kind: Message
+    editorId: SkTr_MSG_Debug_Loaded
+    name: Skip Tracer debug
+    text: "Skip Tracer debug mode is on (DataVersion %.0f, scripts %.0f). Set SkTr_G_DebugMode to 0 before a hand-off save."
+    ownerQuest: SkTr_Core
+    displayTime: 6
+    notes: "HUD notice SkTr:CoreQuest shows on every load while SkTr_G_DebugMode is 1 (WP-005 acceptance); not a message box, so a load never waits for a button; the %.0f tokens are gate G-27 (WP-012) [Unverified]"
+
+  - kind: Message
+    editorId: SkTr_MSG_VersionMismatch
+    name: Skip Tracer
+    text: "Skip Tracer has paused itself: its plugin and its scripts come from different versions. Reinstall the mod so both come from the same download, then load this save again."
+    flags: [MessageBox]
+    ownerQuest: SkTr_Core
+    buttons: [OK]
+    notes: "shown once when SkTr_G_PluginVersion differs from SCRIPT_VERSION or the save's DataVersion is newer than the scripts (RT-30); player-facing system text for the orchestrator to confirm"

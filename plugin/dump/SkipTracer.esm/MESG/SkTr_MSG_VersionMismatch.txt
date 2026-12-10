@@ -1,0 +1,9 @@
+@@RECORD SIG=MESG OBJ=00081B FID=0100081B OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_MSG_VersionMismatch
+DESC - Description = Skip Tracer has paused itself: its plugin and its scripts come from different versions. Reinstall the mod so both come from the same download, then load this save again.
+DNAM - Flags\Message Box = 1
+EDID - Editor ID = SkTr_MSG_VersionMismatch
+FULL - Name = Skip Tracer
+INAM - Icon (unused) = NULL - Null Reference [00000000]
+Menu Buttons\Menu Button\ITXT - Button Text = OK
+QNAM - Owner Quest = @REF QUST:SkipTracer.esm:000800 SkTr_Core
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000

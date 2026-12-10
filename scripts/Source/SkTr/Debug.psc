@@ -39,7 +39,7 @@ Float Property CMD_POLL = 0.25 AutoReadOnly
 Int Property CMD_MAX_POLLS = 40 AutoReadOnly
 
 ; TryLockGuard for anything a menu or terminal calls (§2.4 rule d); the guard covers only these flags (rule a).
-Guard VerbGuard
+Guard VerbGuard ProtectsFunctionLogic
 
 Bool bVerbBusy = False
 Int iDumpSeq = 0

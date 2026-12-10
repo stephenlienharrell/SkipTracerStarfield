@@ -41,6 +41,12 @@ begin
   Result := GetElementNativeValues(ElementByIndex(f, 0), 'Record Header\Record Flags');
 end;
 
+{ '1' if the bit is set, else '0'. JvInterpreter's Ord(True) is -1, so no Ord here (bor 2026-12-10). }
+function BitText(flags, bit: cardinal): string;
+begin
+  if (flags and bit) <> 0 then Result := '1' else Result := '0';
+end;
+
 function MasterList(f: IInterface): string;
 var
   i: integer;
@@ -115,8 +121,8 @@ begin
     flags := HeaderFlags(f);
     Report.Add('FILE=' + GetFileName(f) +
       ' MASTERS=' + MasterList(f) +
-      ' MEDIUM=' + IntToStr(Ord((flags and FLAG_MEDIUM) <> 0)) +
-      ' LOCALIZED=' + IntToStr(Ord((flags and FLAG_LOCALIZED) <> 0)) +
+      ' MEDIUM=' + BitText(flags, FLAG_MEDIUM) +
+      ' LOCALIZED=' + BitText(flags, FLAG_LOCALIZED) +
       ' OVERRIDES=' + IntToStr(overrides) +
       ' ITM=' + IntToStr(itm) +
       ' DELETED=' + IntToStr(deleted) +

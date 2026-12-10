@@ -150,13 +150,21 @@
                       "version":  "2021.1.10.7883",
                       "status":  "installed",
                       "note":  "installed 2026-12-09 with the Wwise Launcher; project registration not finished (Agreement page); WP-023 confirms the version"
+                  },
+                  {
+                      "row":  "MO2",
+                      "name":  "MO2 Starfield plugin fix (drvictorvs)",
+                      "path":  "",
+                      "version":  "",
+                      "status":  "skipped (option a)",
+                      "note":  "Stephen chose option (a) on 2026-12-09: plugin fix skipped, plugins.txt restored from the canonical template after every game run (admin\\restore-profile-lists.ps1); MO2 2.5.2 bundled game_starfield.dll in use"
                   }
               ],
     "not_installed":  [
                           {
                               "row":  "MO2",
                               "name":  "drvictorvs Starfield plugin fix",
-                              "reason":  "not downloaded in B1 session 1; MO2 2.5.2 bundled game_starfield.dll is in use"
+                              "reason":  "skipped (option a): Stephen chose option (a) on 2026-12-09; MO2 2.5.2 bundled game_starfield.dll is in use"
                           }
                       ]
 }

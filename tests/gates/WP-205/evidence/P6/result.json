@@ -1,0 +1,22 @@
+{
+    "probe":  "P6",
+    "result":  "PROVEN",
+    "commands":  [
+                     "PapyrusCompiler.exe -?",
+                     "PapyrusCompiler.exe \"SkTr_WP205Harness.psc\" -i=\"E:\\SkipTracerDev\\repo\\tools\\pc\\probe\\harness;E:\\SkipTracerDev\\MO2\\mods\\Vanilla-Script-Sources\\Scripts\\Source\" -o=\"E:\\SkipTracerDev\\scratch\\WP205\\pex\" -f=\"E:\\SkipTracerDev\\MO2\\mods\\Vanilla-Script-Sources\\Scripts\\Source\\Starfield_Papyrus_Flags.flg\"",
+                     "PapyrusCompiler.exe \"SkTr_WP205MQuest.psc\" -i=\"E:\\SkipTracerDev\\repo\\tools\\pc\\probe\\harness;E:\\SkipTracerDev\\MO2\\mods\\Vanilla-Script-Sources\\Scripts\\Source\" -o=\"E:\\SkipTracerDev\\scratch\\WP205\\pex\" -f=\"E:\\SkipTracerDev\\MO2\\mods\\Vanilla-Script-Sources\\Scripts\\Source\\Starfield_Papyrus_Flags.flg\"",
+                     "PapyrusCompiler.exe \"Fragments\\Quests\\QF_SkTr_Proto_WP205M_Quest_00000800.psc\" -i=\"E:\\SkipTracerDev\\repo\\tools\\pc\\probe\\harness;E:\\SkipTracerDev\\MO2\\mods\\Vanilla-Script-Sources\\Scripts\\Source\" -o=\"E:\\SkipTracerDev\\scratch\\WP205\\pex\" -f=\"E:\\SkipTracerDev\\MO2\\mods\\Vanilla-Script-Sources\\Scripts\\Source\\Starfield_Papyrus_Flags.flg\""
+                 ],
+    "evidence":  [
+                     "compiler-help.txt",
+                     "compile-SkTr_WP205Harness.txt",
+                     "SkTr_WP205Harness.pex",
+                     "compile-SkTr_WP205MQuest.txt",
+                     "SkTr_WP205MQuest.pex",
+                     "compile-QF_SkTr_Proto_WP205M_Quest_00000800.txt",
+                     "QF_SkTr_Proto_WP205M_Quest_00000800.pex"
+                 ],
+    "fallback":  "",
+    "notes":  "Compiled 3 script(s) without -release (debug build keeps Debug.Trace; plan section 2.11). Output kept in scratch\\WP205\\pex.",
+    "recorded_utc":  "2026-12-10T16:19:03Z"
+}

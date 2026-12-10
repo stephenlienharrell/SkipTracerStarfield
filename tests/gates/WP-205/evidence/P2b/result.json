@@ -1,0 +1,16 @@
+{
+    "probe":  "P2b",
+    "result":  "PROVEN",
+    "commands":  [
+                     "tools/pc/probe/p2-game.ps1 -Id p2-run2 -BatLines \"load SkTr_G31_devsession\" -LipsMod  (SaveLibrary\\SkTr_G31_devsession.sfs, same bytes as the copy in the SkTr-dev profile saves, made in New Atlantis during the G31 session)",
+                     "same in p2-run3, p2-run4, p2-run5"
+                 ],
+    "evidence":  [
+                     "../P2/runs/p2-run2/SkTr_Probe.user.log",
+                     "../P2/runs/p2-run2/exit.txt",
+                     "../P2/runs/p2-run5/SkTr_Probe.user.log"
+                 ],
+    "fallback":  "",
+    "notes":  "The startup bat \"load SkTr_G31_devsession\" loaded the save with no input: SKTR|P2B|PASS cell=NewAtlantisSpaceport location=CityNewAtlantisLocation, 3D loaded with 0 waits, harness quest (new in that save) ran OnQuestInit and the game quit by itself (EXIT_REASON=SELF) in all four runs. The save needs the plugins it was made with (SkTr_Proto_FH08B.esm was active then, so the run included it); no missing-content prompt was seen.",
+    "recorded_utc":  "2026-12-10T16:49:07Z"
+}

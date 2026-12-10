@@ -1,0 +1,16 @@
+{
+    "probe":  "P9",
+    "result":  "PARTIAL",
+    "commands":  [
+                     "python -I tools/pc/probe/p9_uia_dump.py \u003cprocess\u003e \u003cout\u003e [depth]  (pywinauto backend=uia; no input)",
+                     "ModOrganizer.exe -p SkTr-dev  (main window opened for the dump, closed with WM_CLOSE, exit 0; profile files restored, launches.json p9-*)"
+                 ],
+    "evidence":  [
+                     "uia-creationkit.txt",
+                     "uia-mo2.txt",
+                     "uia-wwise-launcher.txt"
+                 ],
+    "fallback":  "Wwise: WwiseConsole (P7) instead of the Launcher. MO2: files + run -e (P10) first, UIA only if a GUI step is ever needed.",
+    "notes":  "CK: menu bar visible (MenuItem File, Edit, View, Docks, Galaxy...). MO2 main window (re-run 2026-12-10): 21 Buttons with stable Qt object-name automation ids (e.g. ...startGroup.startButton \"Run\"), 5 TabItems (Plugins, Archives, Data, Saves, Downloads), 123 TreeItems (mod and plugin rows), menu bar; dump took 1 s. Wwise Launcher (Electron): still only empty Panes, not re-run (Chromium accessibility is off unless the app is started with --force-renderer-accessibility, and the Launcher was left open from the registration work).",
+    "recorded_utc":  "2026-12-10T16:49:07Z"
+}

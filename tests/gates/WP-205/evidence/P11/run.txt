@@ -1,0 +1,6 @@
+COMMAND=SF1Edit64.exe -sf1 -D:"E:\SkipTracerDev\scratch\WP205\xedit\data\" -P:"E:\SkipTracerDev\scratch\WP205\xedit\plugins.txt" -autoload -nobuildrefs -script:SkTr_WP205Check.pas -autoexit -R:"E:\SkipTracerDev\scratch\WP205\xedit\sf1edit-R.log"
+EXIT=0
+TIMED_OUT=False
+SECONDS=28
+PLUGIN_UNCHANGED=True
+SF1EDIT_VERSION=4.1.5.0

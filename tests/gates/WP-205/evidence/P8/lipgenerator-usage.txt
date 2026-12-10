@@ -1,0 +1,26 @@
+EXIT=0
+LipGenerator wav text actor.facefx actoranalysis.facefx [Language][OutputFileName][AnimationGroupName]
+  wav		Specifies the WAV file to analyze
+  text		Specifies the text spoken.
+  actor.facefx		Specifies the actor facefx file to use.
+  actoranalysis.facefx		Specifies the actor analysis file to use.
+
+Optional args:
+  Language		Specifies the language.  Default is USEnglish
+  OutputFileName		Specifies the output file path.
+  AnimationGroupName		Specifies the animation group.
+Optional args begin with '-' and the value appears after a colon, like
+	-OutputFileName:1.7
+Example:
+  LipGenerator Test.wav test.txt -OutputFileName:foo.ffxanim 
+
+
+Supported languages:
+  USEnglish
+  UKEnglish
+  French
+  German
+  Spanish
+  Italian
+  Korean
+  Japanese

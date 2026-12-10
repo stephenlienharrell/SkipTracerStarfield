@@ -1,0 +1,23 @@
+{
+    "probe":  "P7",
+    "result":  "PROVEN",
+    "commands":  [
+                     "WwiseConsole.exe --help",
+                     "WwiseConsole.exe convert-external-source --help",
+                     "WwiseConsole.exe convert-external-source \"\u003ccopy of CK Tools\\wwise\\Starfield\\Starfield.wproj\u003e\" --source-file \"\u003c1 wav\u003e.wsources\" --output Windows \"\u003cout\u003e\" --platform Windows --no-wwise-dat",
+                     "same with a 250-WAV .wsources"
+                 ],
+    "evidence":  [
+                     "wwise-help.txt",
+                     "convert-1.txt",
+                     "convert-250.txt",
+                     "out-1-listing.txt",
+                     "out-250-listing.txt",
+                     "format-compare.txt",
+                     "registration-state.txt",
+                     "sktr_wp205_001.wem"
+                 ],
+    "fallback":  "",
+    "notes":  "Both runs exited 0 in about 1 s with Wwise unregistered (no license file); 1 and 250 .wem written, no 200-file cap. Output matches the vanilla voice format: RIFF tag 0xFFFF (Vorbis), mono, 44100 Hz. Playback of a converted .wem in game is not part of this probe (FH-8b already proved the file-name rule).",
+    "recorded_utc":  "2026-12-10T16:49:07Z"
+}

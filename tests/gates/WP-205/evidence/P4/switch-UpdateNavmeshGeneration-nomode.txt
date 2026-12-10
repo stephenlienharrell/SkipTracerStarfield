@@ -1,0 +1,1299 @@
+SWITCH=UpdateNavmeshGeneration-nomode
+COMMAND=ModOrganizer.exe -p SkTr-ck run -e "Creation Kit (dev)" -a "-UpdateNavmeshGeneration:SkTr_Proto_WP205M.esm"
+EXIT=TIMEOUT
+TIMED_OUT=True
+SECONDS=907
+
+WINDOWS SEEN (visible, sampled every 5 s):
++   5s pid=48488 class=Qt5QWindow title=CreationKit
++   5s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  10s pid=48488 class=Qt5QWindow title=CreationKit
++  10s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  15s pid=48488 class=Qt5QWindow title=CreationKit
++  15s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  20s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  20s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  20s pid=48488 class=Qt5QWindowIcon title=Cell View
++  20s pid=48488 class=Qt5QWindowIcon title=Warnings
++  20s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  20s pid=48488 class=Qt5QWindowIcon title=CreationKitMainWindow
++  20s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  25s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  25s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  25s pid=48488 class=Qt5QWindowIcon title=Cell View
++  25s pid=48488 class=Qt5QWindowIcon title=Warnings
++  25s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  25s pid=48488 class=Qt5QWindowIcon title=CreationKitMainWindow
++  25s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  30s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  30s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  30s pid=48488 class=Qt5QWindowIcon title=Cell View
++  30s pid=48488 class=Qt5QWindowIcon title=Warnings
++  30s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  30s pid=48488 class=Qt5QWindowIcon title=CreationKitMainWindow
++  30s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  35s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  35s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  35s pid=48488 class=Qt5QWindowIcon title=Cell View
++  35s pid=48488 class=Qt5QWindowIcon title=Warnings
++  35s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  35s pid=48488 class=Qt5QWindowIcon title=CreationKitMainWindow
++  35s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  40s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  40s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  40s pid=48488 class=Qt5QWindowIcon title=Cell View
++  40s pid=48488 class=Qt5QWindowIcon title=Warnings
++  40s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  40s pid=48488 class=Qt5QWindowIcon title=CreationKitMainWindow
++  40s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  45s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  45s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  45s pid=48488 class=Qt5QWindowIcon title=Cell View
++  45s pid=48488 class=Qt5QWindowIcon title=Warnings
++  45s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  45s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++  45s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  50s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  50s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  50s pid=48488 class=Qt5QWindowIcon title=Cell View
++  50s pid=48488 class=Qt5QWindowIcon title=Warnings
++  50s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  50s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++  50s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  55s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  55s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  55s pid=48488 class=Qt5QWindowIcon title=Cell View
++  55s pid=48488 class=Qt5QWindowIcon title=Warnings
++  55s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  55s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++  55s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  60s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  60s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  60s pid=48488 class=Qt5QWindowIcon title=Cell View
++  60s pid=48488 class=Qt5QWindowIcon title=Warnings
++  60s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  60s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++  60s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  65s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  65s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  65s pid=48488 class=Qt5QWindowIcon title=Cell View
++  65s pid=48488 class=Qt5QWindowIcon title=Warnings
++  65s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  65s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++  65s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  70s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  70s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  70s pid=48488 class=Qt5QWindowIcon title=Cell View
++  70s pid=48488 class=Qt5QWindowIcon title=Warnings
++  70s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  70s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++  70s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  75s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  75s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  75s pid=48488 class=Qt5QWindowIcon title=Cell View
++  75s pid=48488 class=Qt5QWindowIcon title=Warnings
++  75s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  75s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++  75s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  80s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  80s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  80s pid=48488 class=Qt5QWindowIcon title=Cell View
++  80s pid=48488 class=Qt5QWindowIcon title=Warnings
++  80s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  80s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++  80s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  85s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  85s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  85s pid=48488 class=Qt5QWindowIcon title=Cell View
++  85s pid=48488 class=Qt5QWindowIcon title=Warnings
++  85s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  85s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++  85s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  90s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  90s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  90s pid=48488 class=Qt5QWindowIcon title=Cell View
++  90s pid=48488 class=Qt5QWindowIcon title=Warnings
++  90s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  90s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++  90s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++  95s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++  95s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++  95s pid=48488 class=Qt5QWindowIcon title=Cell View
++  95s pid=48488 class=Qt5QWindowIcon title=Warnings
++  95s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++  95s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++  95s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 100s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 100s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 100s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 100s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 100s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 100s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 100s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 105s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 105s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 105s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 105s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 105s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 105s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 105s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 111s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 111s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 111s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 111s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 111s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 111s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 111s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 116s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 116s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 116s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 116s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 116s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 116s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 116s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 121s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 121s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 121s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 121s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 121s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 121s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 121s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 126s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 126s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 126s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 126s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 126s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 126s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 126s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 131s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 131s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 131s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 131s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 131s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 131s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 131s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 136s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 136s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 136s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 136s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 136s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 136s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 136s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 141s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 141s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 141s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 141s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 141s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 141s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 141s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 146s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 146s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 146s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 146s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 146s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 146s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 146s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 151s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 151s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 151s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 151s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 151s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 151s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 151s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 156s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 156s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 156s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 156s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 156s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 156s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 156s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 161s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 161s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 161s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 161s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 161s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 161s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 161s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 166s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 166s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 166s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 166s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 166s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 166s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 166s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 171s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 171s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 171s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 171s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 171s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 171s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 171s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 176s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 176s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 176s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 176s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 176s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 176s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 176s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 181s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 181s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 181s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 181s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 181s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 181s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 181s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 186s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 186s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 186s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 186s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 186s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 186s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 186s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 191s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 191s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 191s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 191s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 191s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 191s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 191s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 196s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 196s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 196s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 196s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 196s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 196s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 196s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 201s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 201s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 201s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 201s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 201s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 201s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 201s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 206s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 206s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 206s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 206s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 206s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 206s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 206s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 211s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 211s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 211s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 211s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 211s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 211s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 211s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 216s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 216s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 216s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 216s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 216s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 216s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 216s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 221s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 221s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 221s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 221s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 221s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 221s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 221s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 226s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 226s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 226s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 226s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 226s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 226s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 226s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 231s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 231s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 231s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 231s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 231s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 231s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 231s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 236s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 236s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 236s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 236s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 236s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 236s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 236s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 241s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 241s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 241s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 241s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 241s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 241s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 241s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 246s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 246s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 246s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 246s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 246s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 246s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 246s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 251s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 251s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 251s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 251s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 251s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 251s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 251s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 256s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 256s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 256s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 256s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 256s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 256s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 256s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 261s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 261s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 261s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 261s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 261s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 261s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 261s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 266s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 266s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 266s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 266s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 266s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 266s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 266s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 271s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 271s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 271s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 271s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 271s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 271s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 271s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 276s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 276s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 276s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 276s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 276s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 276s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 276s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 281s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 281s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 281s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 281s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 281s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 281s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 281s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 286s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 286s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 286s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 286s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 286s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 286s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 286s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 291s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 291s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 291s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 291s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 291s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 291s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 291s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 296s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 296s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 296s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 296s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 296s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 296s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 296s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 301s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 301s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 301s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 301s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 301s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 301s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 301s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 306s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 306s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 306s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 306s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 306s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 306s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 306s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 311s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 311s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 311s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 311s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 311s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 311s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 311s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 316s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 316s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 316s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 316s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 316s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 316s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 316s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 321s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 321s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 321s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 321s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 321s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 321s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 321s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 326s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 326s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 326s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 326s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 326s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 326s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 326s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 331s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 331s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 331s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 331s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 331s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 331s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 331s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 336s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 336s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 336s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 336s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 336s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 336s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 336s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 341s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 341s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 341s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 341s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 341s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 341s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 341s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 346s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 346s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 346s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 346s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 346s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 346s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 346s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 351s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 351s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 351s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 351s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 351s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 351s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 351s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 356s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 356s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 356s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 356s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 356s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 356s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 356s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 361s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 361s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 361s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 361s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 361s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 361s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 361s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 366s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 366s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 366s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 366s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 366s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 366s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 366s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 372s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 372s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 372s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 372s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 372s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 372s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 372s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 377s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 377s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 377s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 377s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 377s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 377s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 377s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 382s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 382s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 382s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 382s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 382s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 382s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 382s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 387s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 387s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 387s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 387s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 387s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 387s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 387s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 392s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 392s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 392s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 392s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 392s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 392s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 392s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 397s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 397s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 397s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 397s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 397s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 397s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 397s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 402s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 402s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 402s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 402s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 402s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 402s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 402s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 407s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 407s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 407s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 407s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 407s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 407s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 407s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 412s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 412s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 412s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 412s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 412s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 412s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 412s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 417s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 417s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 417s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 417s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 417s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 417s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 417s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 422s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 422s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 422s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 422s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 422s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 422s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 422s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 427s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 427s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 427s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 427s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 427s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 427s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 427s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 432s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 432s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 432s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 432s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 432s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 432s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 432s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 437s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 437s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 437s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 437s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 437s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 437s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 437s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 442s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 442s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 442s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 442s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 442s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 442s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 442s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 447s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 447s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 447s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 447s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 447s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 447s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 447s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 452s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 452s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 452s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 452s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 452s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 452s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 452s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 457s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 457s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 457s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 457s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 457s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 457s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 457s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 462s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 462s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 462s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 462s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 462s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 462s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 462s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 467s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 467s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 467s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 467s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 467s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 467s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 467s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 472s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 472s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 472s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 472s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 472s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 472s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 472s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 477s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 477s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 477s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 477s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 477s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 477s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 477s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 482s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 482s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 482s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 482s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 482s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 482s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 482s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 487s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 487s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 487s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 487s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 487s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 487s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 487s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 492s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 492s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 492s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 492s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 492s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 492s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 492s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 497s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 497s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 497s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 497s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 497s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 497s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 497s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 502s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 502s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 502s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 502s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 502s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 502s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 502s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 507s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 507s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 507s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 507s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 507s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 507s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 507s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 512s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 512s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 512s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 512s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 512s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 512s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 512s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 517s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 517s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 517s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 517s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 517s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 517s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 517s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 522s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 522s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 522s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 522s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 522s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 522s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 522s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 527s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 527s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 527s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 527s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 527s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 527s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 527s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 532s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 532s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 532s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 532s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 532s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 532s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 532s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 537s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 537s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 537s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 537s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 537s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 537s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 537s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 542s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 542s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 542s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 542s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 542s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 542s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 542s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 547s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 547s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 547s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 547s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 547s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 547s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 547s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 552s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 552s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 552s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 552s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 552s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 552s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 552s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 557s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 557s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 557s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 557s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 557s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 557s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 557s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 562s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 562s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 562s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 562s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 562s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 562s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 562s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 567s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 567s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 567s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 567s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 567s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 567s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 567s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 572s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 572s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 572s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 572s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 572s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 572s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 572s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 577s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 577s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 577s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 577s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 577s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 577s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 577s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 582s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 582s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 582s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 582s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 582s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 582s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 582s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 587s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 587s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 587s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 587s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 587s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 587s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 587s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 592s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 592s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 592s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 592s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 592s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 592s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 592s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 597s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 597s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 597s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 597s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 597s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 597s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 597s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 602s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 602s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 602s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 602s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 602s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 602s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 602s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 607s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 607s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 607s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 607s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 607s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 607s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 607s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 612s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 612s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 612s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 612s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 612s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 612s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 612s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 617s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 617s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 617s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 617s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 617s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 617s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 617s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 622s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 622s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 622s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 622s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 622s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 622s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 622s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 627s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 627s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 627s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 627s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 627s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 627s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 627s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 632s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 632s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 632s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 632s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 632s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 632s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 632s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 637s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 637s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 637s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 637s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 637s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 637s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 637s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 643s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 643s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 643s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 643s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 643s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 643s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 643s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 648s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 648s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 648s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 648s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 648s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 648s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 648s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 653s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 653s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 653s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 653s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 653s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 653s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 653s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 658s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 658s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 658s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 658s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 658s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 658s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 658s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 663s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 663s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 663s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 663s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 663s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 663s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 663s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 668s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 668s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 668s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 668s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 668s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 668s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 668s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 673s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 673s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 673s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 673s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 673s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 673s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 673s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 678s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 678s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 678s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 678s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 678s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 678s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 678s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 683s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 683s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 683s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 683s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 683s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 683s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 683s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 688s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 688s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 688s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 688s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 688s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 688s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 688s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 693s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 693s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 693s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 693s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 693s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 693s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 693s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 698s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 698s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 698s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 698s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 698s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 698s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 698s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 703s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 703s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 703s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 703s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 703s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 703s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 703s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 708s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 708s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 708s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 708s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 708s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 708s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 708s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 713s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 713s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 713s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 713s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 713s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 713s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 713s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 718s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 718s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 718s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 718s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 718s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 718s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 718s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 723s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 723s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 723s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 723s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 723s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 723s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 723s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 728s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 728s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 728s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 728s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 728s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 728s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 728s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 733s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 733s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 733s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 733s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 733s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 733s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 733s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 738s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 738s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 738s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 738s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 738s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 738s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 738s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 743s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 743s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 743s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 743s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 743s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 743s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 743s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 748s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 748s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 748s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 748s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 748s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 748s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 748s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 753s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 753s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 753s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 753s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 753s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 753s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 753s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 758s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 758s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 758s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 758s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 758s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 758s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 758s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 763s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 763s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 763s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 763s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 763s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 763s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 763s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 768s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 768s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 768s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 768s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 768s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 768s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 768s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 773s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 773s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 773s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 773s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 773s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 773s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 773s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 778s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 778s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 778s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 778s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 778s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 778s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 778s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 783s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 783s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 783s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 783s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 783s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 783s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 783s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 788s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 788s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 788s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 788s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 788s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 788s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 788s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 793s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 793s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 793s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 793s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 793s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 793s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 793s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 798s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 798s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 798s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 798s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 798s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 798s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 798s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 803s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 803s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 803s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 803s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 803s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 803s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 803s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 808s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 808s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 808s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 808s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 808s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 808s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 808s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 813s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 813s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 813s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 813s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 813s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 813s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 813s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 818s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 818s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 818s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 818s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 818s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 818s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 818s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 823s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 823s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 823s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 823s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 823s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 823s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 823s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 828s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 828s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 828s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 828s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 828s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 828s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 828s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 833s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 833s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 833s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 833s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 833s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 833s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 833s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 838s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 838s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 838s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 838s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 838s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 838s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 838s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 843s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 843s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 843s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 843s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 843s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 843s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 843s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 848s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 848s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 848s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 848s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 848s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 848s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 848s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 853s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 853s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 853s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 853s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 853s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 853s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 853s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 858s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 858s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 858s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 858s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 858s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 858s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 858s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 863s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 863s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 863s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 863s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 863s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 863s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 863s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 868s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 868s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 868s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 868s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 868s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 868s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 868s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 873s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 873s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 873s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 873s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 873s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 873s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 873s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 878s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 878s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 878s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 878s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 878s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 878s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 878s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 883s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 883s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 883s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 883s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 883s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 883s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 883s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 888s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 888s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 888s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 888s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 888s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 888s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 888s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 893s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 893s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 893s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 893s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 893s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 893s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 893s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 898s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 898s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 898s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 898s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 898s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 898s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 898s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
++ 903s pid=48488 class=Qt5QWindowIcon title=  Cell(None)      Gizmo mode: Absolute  
++ 903s pid=48488 class=Qt5QWindowIcon title=Object Window 0    Quest
++ 903s pid=48488 class=Qt5QWindowIcon title=Cell View
++ 903s pid=48488 class=Qt5QWindowIcon title=Warnings
++ 903s pid=48488 class=Qt5QWindowIcon title=Show/Hide
++ 903s pid=48488 class=Qt5QWindowIcon title=Starfield Creation Kit 64-bit [Branch: Main, Version: 1.16.244.0]
++ 903s pid=24016 class=Qt671QWindowIcon title=ModOrganizer
+
+FILES WRITTEN OR CHANGED (overwrite, Stock Game top, Logs, Data):
+Stock Game\CreationKitPrefs.ini  17547
+Stock Game\EditorStartUpTimes.txt  0
+Stock Game\EditorWarnings.txt  2651
+
+TEXT OF CHANGED LOGS:
+----- E:\SkipTracerDev\Stock Game\EditorStartUpTimes.txt -----
+
+----- E:\SkipTracerDev\Stock Game\EditorWarnings.txt -----
+EditorWarnings.txt log opened (PC-64)
+HAVOK: Unable to to hkCompatFormats.dll from executable directory.  Will not be able to version Havok assets.
+MASTERFILE: Missing AssetDB checkpoint file!
+MEMORY:				Allocating 7080 in Scrap Heap instead of inside BSAutoScrapStack
+EDITOR:				Network request failed. Url=https://assetmgr.bgs.local/config/Genesis Reason=(3) Host assetmgr.bgs.local not found
+SYSTEM:				[SerializeDB] res:894E9202:7A9B9592:0074616D: DirectoryComponent contains unknown ID 160013
+SYSTEM:				[SerializeDB] res:E4B546BA:1D175404:0074616D: DirectoryComponent contains unknown ID 170772
+SYSTEM:				[SerializeDB] res:E4B546BA:841E05BE:0074616D: DirectoryComponent contains unknown ID 170765
+MATERIALS:				[BSMaterial] Loaded compiled DB Materials/MaterialsBeta.cdb built with 1.16.244.0
+MATERIALS:				[BSMaterial] Created 106 new empty objects in 524.9 milliseconds
+EDITOR:				Query operation failed. Name=Opening Database, Reason=Can't connect to MySQL server on 'localhost' (10061) QMYSQL: Unable to connect
+ANIMATION:				Desired tag name "VehicleJostleUp" is missing from action or state table.
+ANIMATION:				Desired tag name "VehicleJostleDown" is missing from action or state table.
+AUDIO:				Unknown Wwise Duration string: Mixed
+AUDIO:				Unknown Wwise Duration string: Mixed
+PARTICLE_ENGINE:				FindOrCreateMaterial: Failed to load Data/Materials/Effects/Liquids/GooLiquidMesh.mat
+ANIMATION:				Flag was added to anim_flags.xtbl but hasn't been added to game
+ANIMATION:				Flag was added to anim_flags.xtbl but hasn't been added to game
+ANIMATION:				Flag was added to anim_flags.xtbl but hasn't been added to game
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Failed to find VFX LOD curve preset for ID: 1
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+RENDERING:				Packing vertex position with coordinate outside given range -- Coordinate: [-512.000000 -512.000000 0.000000]  Range: 512.000000
+DEFAULT:				Version(0d) for CPU Mesh Data\EditorFiles\Primitives\VCPreviewCube01.nif has old version of meshlets. It will reduce performance.
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+

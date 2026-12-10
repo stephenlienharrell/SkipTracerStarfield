@@ -1,0 +1,12 @@
+{
+  "probe": "P2",
+  "result": "PROVEN",
+  "commands": [
+    "ModOrganizer.exe -p SkTr-dev run -e \"Starfield (dev)\""
+  ],
+  "evidence": [
+    "SkTr_Probe.log",
+    "exit.txt"
+  ],
+  "notes": "control"
+}

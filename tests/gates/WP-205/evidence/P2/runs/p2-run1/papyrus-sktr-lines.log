@@ -1,0 +1,148 @@
+[09:46:45] warning: Failed to load script order file - initial load time may be slow
+[09:46:46] error: Unable to bind script TestElectrifiedWaterTriggerScript to  (001E9B90) because their base types do not match
+[09:46:46] error: Unable to bind script JS_TestScript_DeleteThis to  (0020D270) because their base types do not match
+[09:46:48] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000007) because their base types do not match
+[09:46:50] error: Unable to bind script SQ_ENV_OnHit_Burns to SQ_ENV (00248D20) because their base types do not match
+[09:46:50] error: Unable to bind script City_NA_Well01_QuestScript to City_NA_Well01 (0027071C) because their base types do not match
+[09:46:55] error: Unable to bind script OutpostShipbuilderTerminalScript to  (00299418) because their base types do not match
+[09:46:55] error: Unable to bind script dlc001:SFBGS001_ZGField_HazardEffectScript to  (0112A286) because their base types do not match
+[09:46:55] error: Unable to bind script NewScript_MP_Test to  (0103B732) because their base types do not match
+[09:46:55] error: Unable to bind script dlc001:SFBGS001_VaruunWokButtonScript to  (01158076) because their base types do not match
+[09:46:56] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_LvlShip_ShieldAmplifier (0302AD87) because their base types do not match
+[09:46:56] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
+[09:46:57] error: Unable to bind script SFTA03:SFTA03_MantisSpawnScript to  (FD045BDE) because their base types do not match
+[09:46:58] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip01_Template (00255CC6) because their base types do not match
+[09:46:58] error: Unable to bind script LC088_DefensiveBatteryScript to DefensiveBattery_Laser_Template (002251EE) because their base types do not match
+[09:46:58] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
+[09:47:04] error: Unable to bind script SFTA06:SFTA06OpenRefOnActivate to  (FD07712C) because their base types do not match
+[09:47:07] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[09:47:09] error: Unable to bind script BQ01_BarrettSceneBackupScript to alias Barrett on quest COM_Quest_Barrett_Q02 (00002FAE) because their base types do not match
+[09:47:09] warning: Property RewardAmount on script COM_CoraBookRemovalScript attached to alias Cora on quest COM_Companion_SamCoe_CoraCoe_Handler (00187BF1) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property iStageToSet on script RI07_OperatingTableAliasScript attached to alias InternalNeuroampCase on quest RI07 (0018B718) cannot be initialized because the script no longer contains that property
+[09:47:09] error: Unable to bind script MQ305PlayerShipPilotSeatScript to alias PlayerShipPilotSeat on quest MQ305 (0024EF9C) because their base types do not match
+[09:47:09] error: Unable to bind script SQ_GenericCrewAliasScript to alias SpawnedGenericCrew on quest SQ_Crew (002A567D) because their base types do not match
+[09:47:09] error: Property StorageContainer on script dlc001:SFBGS001_Z03_HoarderScript attached to alias Trash on quest SFBGS001_VkaiZ03b (01040788) cannot be bound because  (0103E178) is not the right type
+[09:47:09] warning: Property SFBGS001LC60Int02 on script dlc001:SFBGS001_MQIN_FollowerWaitScript attached to alias Player on quest SFBGS001_MQIN (0110AAD5) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property JemisonOrbit on script SFBGS00D:SSFL_SE_EC07_PlayerAliasScript attached to alias Player on quest SFFL_SE_EC07 (0205CE32) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property iStageToSet on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property myQuest on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[09:47:09] error: Unable to bind script SFTA03:SFTA03_ZeroGDeathScript to alias Mantis on quest sfta03 (FD0421BE) because their base types do not match
+[09:47:09] error: Property CombatTargets on script bescript attached to SFFL_BE_RS03 (02070178) cannot be bound because <nullptr alias> (51) on quest SFFL_BE_RS03 (02070178) is not the right type
+[09:47:09] warning: Property MQ305Delay on script SFBGS00D:SQ_StarbornContainerScript attached to SQ_StarbornContainer (020522D4) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to SarahMorganREF (00005986) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property MajorQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property AllQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property iResetStage on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[09:47:09] error: Property HailingShip on script SEScript attached to SFFL_SE_RS03 (02080D2E) cannot be bound because <nullptr alias> (38) on quest SFFL_SE_RS03 (02080D2E) is not the right type
+[09:47:09] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to AndrejaREF (000059A9) cannot be initialized because the script no longer contains that property
+[09:47:09] error: Property StopFollowConditions on script DefaultFollowerToggleQuestScript attached to FFCydoniaZ05 (000D6927) cannot be bound because  (000E6F6F) is not the right type
+[09:47:09] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to BarrettREF (00005788) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property VendorContainerKeyword01 on script sq_groups_questscript attached to SQ_Groups (001A9565) cannot be initialized because the script no longer contains that property
+[09:47:09] error: Struct variable of property ChangeLocationStages on script defaultquestchangelocationscript attached to SFFL_SE_KT01_MoldBlobs (02063A89) cannot be bound because <nullptr alias> (97) on quest SFFL_SE_KT01_MoldBlobs (02063A89) is not the right type
+[09:47:09] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property PlayerAllyFaction on script SFBGS050:SecretDoorAutoTrigger attached to SecretDoor_AutomaticTrigger (03071FE3) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[09:47:09] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr form> (0112A290) is not the right type
+[09:47:09] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_01 (010D262B) is not the right type
+[09:47:09] warning: Property SFFL_MS01_CrimeDialogue_Vote on script SFBGS00D:SFFL_MS01_QuestScript attached to SFFL_MS01_Quest (0202123F) cannot be initialized because the script no longer contains that property
+[09:47:09] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local (010D2623) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local (010D2623) is not the right type
+[09:47:09] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property CF03 on script CFSD01_QuestScript attached to CFSD01 (001E8E2A) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[09:47:09] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[09:47:09] error: Property SFBGS001MasterQuest_KillAtBlack on script dlc001:sfbgs001masterquestscript attached to SFBGS001MasterQuest (0100081B) cannot be bound because  (01001CD5) is not the right type
+[09:47:09] warning: Property SFBGS001_WwiseEvent_QST_MQ06_VortexGate_Burst on script dlc001:sfbgs001lc06questscript attached to SFBGS001LC06 (0101D3C6) cannot be initialized because the script no longer contains that property
+[09:47:09] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr form> (0112A294) is not the right type
+[09:47:09] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_00 (010D2626) is not the right type
+[09:47:09] error: Property SceneScientistMarker on script SFBGS050:SFTER_MS02QuestScript attached to SFTER_MS02 (03043828) cannot be bound because <nullptr form> (03061715) is not the right type
+[09:47:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[09:47:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[09:47:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[09:47:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[09:47:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[09:47:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[09:47:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[09:47:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[09:47:16] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[09:47:16] error: Cannot call Enable() on a None object, aborting function call
+[09:47:16] warning: Assigning None to a non-object variable named "::temp10"
+[09:47:16] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[09:47:16] error: Cannot call Enable() on a None object, aborting function call
+[09:47:16] warning: Assigning None to a non-object variable named "::temp10"
+[09:47:16] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[09:47:16] error: Cannot call Enable() on a None object, aborting function call
+[09:47:16] warning: Assigning None to a non-object variable named "::temp10"
+[09:47:16] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[09:47:16] error: Cannot call Enable() on a None object, aborting function call
+[09:47:16] warning: Assigning None to a non-object variable named "::temp10"
+[09:47:16] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[09:47:16] error: Cannot call Enable() on a None object, aborting function call
+[09:47:16] warning: Assigning None to a non-object variable named "::temp10"
+[09:47:16] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[09:47:17] error: Property Alias_DealerArrestFurniture on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (14) on quest sfta05 (FD0618A0) is not the right type
+[09:47:17] error: Property MansionTerrormorphDeadScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAF) is not the right type
+[09:47:17] error: Property Alias_UCSupportEnableMarker on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (116) on quest sfta05 (FD0618A0) is not the right type
+[09:47:17] error: Property RikuMansionOfficeScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB1) is not the right type
+[09:47:17] error: Property RikuMansionIntercomIntro on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAD) is not the right type
+[09:47:17] error: Property VillaBasementOpen on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAE) is not the right type
+[09:47:17] error: Property MansionMinigunBoss on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB2) is not the right type
+[09:47:17] error: Property MansionTerrormorphIntroScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB0) is not the right type
+[09:47:17] error: Property FECell on script SFTA04:Fragments:Quests:QF_SFTA04_FD010461 attached to sfta04 (FD050461) cannot be bound because <nullptr form> (FD050051) is not the right type
+[09:47:17] warning: Property Player on script SFBGS050:Fragments:Quests:QF_SFBGS050_CommonWeaponPerk_0205E463 attached to SFBGS050_CommonWeaponPerk_Quest (0305E463) cannot be initialized because the script no longer contains that property
+[09:47:17] warning: Property Alias_ShipHatchDoor on script Fragments:Quests:QF_SE_AC01_EliteCrewEncounte_0005B4B0 attached to SE_AC01 (0005B4B0) cannot be initialized because the script no longer contains that property
+[09:47:17] error: Cannot call Is3DLoaded() on a None object, aborting function call
+[09:47:17] warning: Assigning None to a non-object variable named "::temp1"
+[09:47:17] error: Cannot call GetBaseObject() on a None object, aborting function call
+[09:47:17] SkTr_Probe SKTR|PROBE|START version=1.16.244.0 config="Release Final"
+[09:47:17] error: Cannot call GetSize() on a None object, aborting function call
+[09:47:17] warning: Assigning None to a non-object variable named "::temp21"
+[09:47:17] error: Cannot call Disable() on a None object, aborting function call
+[09:47:17] error: None: is not a valid inventory item.
+[09:47:17] error: None: is not a valid inventory item.
+[09:47:17] error: Cannot call Disable() on a None object, aborting function call
+[09:47:17] error: None: is not a valid inventory item.
+[09:47:17] error: Cannot call Disable() on a None object, aborting function call
+[09:47:17] error: Cannot register for an event from a None object
+[09:47:17] error: "LooksMenu" is not a valid menu name.
+[09:47:18] error: Cannot call Disable() on a None object, aborting function call
+[09:47:18] error: Cannot call Disable() on a None object, aborting function call
+[09:47:18] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[09:47:18] error: Cannot calculate distance between and object and None
+[09:47:18] warning: Assigning None to a non-object variable named "::temp30"
+[09:47:18] error:  (0016E1D6): cannot be moved to a None object's location.
+[09:47:18] error: Cannot calculate distance between and object and None
+[09:47:18] error:  (000D87A3): cannot be moved to a None object's location.
+[09:47:18] error: Cannot calculate distance between and object and None
+[09:47:18] error:  (0015CF3C): cannot be moved to a None object's location.
+[09:47:18] error: Cannot call IsInLocation() on a None object, aborting function call
+[09:47:18] warning: Assigning None to a non-object variable named "::temp84"
+[09:47:18] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[09:47:18] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[09:47:18] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[09:47:18] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[09:47:18] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[09:47:18] error: Cannot calculate distance between and object and None
+[09:47:18] error: Cannot call AllowPCDialogue() on a None object, aborting function call
+[09:47:19] error:  (00064EEA): cannot be moved to a None object's location.
+[09:47:19] error: Cannot calculate distance between and object and None
+[09:47:19] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[09:47:19] error: ShipServices_ClinicRef (0014A7FF): cannot be moved to a None object's location.
+[09:47:19] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[09:47:19] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[09:47:19] error: Cannot calculate distance between and object and None
+[09:47:19] error:  (001433E7): cannot be moved to a None object's location.
+[09:47:20] SkTr_Probe SKTR|PROBE|3D loaded=true waits=0 cell=[Cell <QASmoke (002BE3A9)>] cellid=2876329
+[09:47:20] SkTr_Probe SKTR|P2B|NOTLOADED cell=[Cell <QASmoke (002BE3A9)>] location=None (qasmoke start)
+[09:47:22] SkTr_Probe SKTR|P2C|FAIL global=0.000000 (ExecuteConsole did nothing)
+[09:47:24] SkTr_Probe SKTR|P2D|PASS gamehour 8.019389 -> 10.028201, game time +2.008812 h
+[09:47:24] SkTr_Probe SKTR|P5|FOUND quest=[SkTr_WP205MQuest <SkTr_Proto_WP205M_Quest (FD090800)>] msg=[Message < (FD090803)>] term=[Form < (FD090804)>] info=[Form <topic info FD090802 on quest SkTr_Proto_WP205M_Quest (FD090800)>]
+[09:47:24] SkTr_Probe SKTR|P5|QUEST running=true stage=10
+[09:47:24] SkTr_Probe SKTR|PROBE|PASS holding 25.000000 s for capture, then QuitGame
+[09:47:49] SkTr_Probe SKTR|PROBE|QUIT

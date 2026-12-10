@@ -1,0 +1,32 @@
+{
+    "probe":  "P4",
+    "result":  "PARTIAL",
+    "commands":  [
+                     "tools/pc/probe/strings.ps1 on Stock Game\\CreationKit.exe (full dump gzipped)",
+                     "ModOrganizer.exe -p SkTr-ck run -e \"Creation Kit (dev)\" -a \"-ExportFaceGenData:SkTr_Proto_WP205M.esm \u003cGeometry PC | W32 | (none) | Geometry | NPCEditorJSONData\u003e\"",
+                     "ModOrganizer.exe -p SkTr-ck run -e \"Creation Kit (dev)\" -a \"-CompileFaceFXAnims:SkTr_Proto_WP205M.esm [W32]\"",
+                     "ModOrganizer.exe -p SkTr-ck run -e \"Creation Kit (dev)\" -a \"-UpdateNavmeshGeneration:SkTr_Proto_WP205M.esm [-Mode ints -NoCheckIn]\"  (305 s and 900 s limits)",
+                     "ModOrganizer.exe -p SkTr-ck run -e \"Creation Kit (dev)\" -a \"-FinalizeNavmeshes:SkTr_Proto_WP205M.esm -Mode ints -NoCheckIn\"",
+                     "ModOrganizer.exe -p SkTr-ck run -e \"Creation Kit (dev)\" -a \"-RunValidationSuite:SkTr_Proto_WP205M.esm SkTrNoSuchSuite\""
+                 ],
+    "evidence":  [
+                     "creationkit-strings.txt.gz",
+                     "creationkit-switches.txt",
+                     "switch-ExportFaceGenData.txt",
+                     "switch-ExportFaceGenData-usage.txt",
+                     "switch-ExportFaceGenData-W32.txt",
+                     "switch-ExportFaceGenData-nomode.txt",
+                     "switch-ExportFaceGenData-Geometry.txt",
+                     "switch-ExportFaceGenData-JSON.txt",
+                     "switch-CompileFaceFXAnims.txt",
+                     "switch-CompileFaceFXAnims-W32.txt",
+                     "switch-UpdateNavmeshGeneration.txt",
+                     "switch-UpdateNavmeshGeneration-nomode.txt",
+                     "switch-FinalizeNavmeshes.txt",
+                     "switch-RunValidationSuite.txt",
+                     "switch-DumpValidationSuiteRegistry.txt"
+                 ],
+    "fallback":  "FaceGen: use templated/preset NPCs that need no bake, or one CK GUI bake by Stephen. Lips: CK GUI (P8 failed headless). Navmesh: by hand in the CK GUI in a Stephen block (or UIA, P9).",
+    "notes":  "All switches are in the strings dump and the CK runs them under MO2 with no input. The CK\u0027s own parse error gives the form: -ExportFaceGenData:\u003cESMFilename\u003e \u003cTESNPCExportFaceDataMode\u003e [Platform], mode Geometry or NPCEditorJSONData. Every accepted FaceGen and FaceFX form (Geometry, Geometry PC, NPCEditorJSONData, CompileFaceFXAnims with or without W32) loaded the plugin and exited 0 by itself (28-144 s) but wrote no FaceGen, JSON or .ffxanim file anywhere watched (overwrite, Data, Stock Game top, Logs); the warnings log has FACEGEN lines about vanilla NPCs only. Our test NPC is a plain copy of a vanilla NPC, so the export may have had nothing to do: an NPC with its own face edits is still to try. UpdateNavmeshGeneration (with and without -Mode) and FinalizeNavmeshes never exit (killed at 305 s and at 900 s). Every run shows the CK window and takes focus, so these only run when the PC is free.",
+    "recorded_utc":  "2026-12-10T16:49:07Z"
+}

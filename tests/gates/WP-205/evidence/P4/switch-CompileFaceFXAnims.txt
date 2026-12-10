@@ -1,0 +1,75 @@
+SWITCH=CompileFaceFXAnims
+COMMAND=ModOrganizer.exe -p SkTr-ck run -e "Creation Kit (dev)" -a "-CompileFaceFXAnims:SkTr_Proto_WP205M.esm"
+EXIT=0
+TIMED_OUT=False
+SECONDS=139
+
+WINDOWS SEEN (visible, sampled every 5 s):
++   5s pid=45316 class=Qt5QWindow title=CreationKit
++   5s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  10s pid=45316 class=Qt5QWindow title=CreationKit
++  10s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  15s pid=45316 class=Qt5QWindow title=CreationKit
++  15s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  20s pid=45316 class=Qt5QWindow title=CreationKit
++  20s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  25s pid=45316 class=Qt5QWindow title=CreationKit
++  25s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  30s pid=45316 class=Qt5QWindow title=CreationKit
++  30s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  35s pid=45316 class=Qt5QWindow title=CreationKit
++  35s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  40s pid=45316 class=Qt5QWindow title=CreationKit
++  40s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  45s pid=45316 class=Qt5QWindow title=CreationKit
++  45s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  50s pid=45316 class=Qt5QWindow title=CreationKit
++  50s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  55s pid=45316 class=Qt5QWindow title=CreationKit
++  55s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  60s pid=45316 class=Qt5QWindow title=CreationKit
++  60s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  65s pid=45316 class=Qt5QWindow title=CreationKit
++  65s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  70s pid=45316 class=Qt5QWindow title=CreationKit
++  70s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  75s pid=45316 class=Qt5QWindow title=CreationKit
++  75s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  80s pid=45316 class=Qt5QWindow title=CreationKit
++  80s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  85s pid=45316 class=Qt5QWindow title=CreationKit
++  85s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  90s pid=45316 class=Qt5QWindow title=CreationKit
++  90s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++  95s pid=45316 class=Qt5QWindow title=CreationKit
++  95s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++ 100s pid=45316 class=Qt5QWindow title=CreationKit
++ 100s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++ 105s pid=45316 class=Qt5QWindow title=CreationKit
++ 105s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++ 110s pid=45316 class=Qt5QWindow title=CreationKit
++ 110s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++ 115s pid=45316 class=Qt5QWindow title=CreationKit
++ 115s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++ 120s pid=45316 class=Qt5QWindow title=CreationKit
++ 120s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++ 125s pid=45316 class=Qt5QWindow title=CreationKit
++ 125s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
++ 131s pid=45316 class=Qt5QWindow title=CreationKit
++ 131s pid=18024 class=Qt671QWindowIcon title=ModOrganizer
+
+FILES WRITTEN OR CHANGED (overwrite, Stock Game top, Logs, Data):
+Stock Game\CreationKitPrefs.ini  17547
+Stock Game\EditorDataFilesLoaded.txt  165
+Stock Game\EditorStartUpTimes.txt  0
+Stock Game\EditorWarnings.txt  610966
+Stock Game\QtCreationKitSavedSettings.ini  5215
+
+TEXT OF CHANGED LOGS:
+----- E:\SkipTracerDev\Stock Game\EditorDataFilesLoaded.txt -----
+EditorDataFilesLoaded.txt log opened (PC-64)
+Data File Loaded 000 - (00XXXXXX) - 'Starfield.esm'...
+Data File Loaded 001 - (FD00XXXX) - 'SkTr_Proto_WP205M.esm'...
+
+----- E:\SkipTracerDev\Stock Game\EditorStartUpTimes.txt -----
+

@@ -1,0 +1,67 @@
+FormKey: 000805:SkTr_Proto_WP205M.esm
+IsCompressed: True
+MajorRecordFlagsRaw: 262144
+VersionControl: 2110657
+EditorID: SkTr_Proto_WP205M_Npc
+FormVersion: 581
+Version2: 15
+StarfieldMajorRecordFlags:
+- Compressed
+ObjectBounds:
+  First: -0.30877125, -0.30877125, -4.749464E-07
+  Second: 0.30877125, 0.30877125, 1.792863
+Flags:
+- BleedoutOverride
+Level:
+  MutagenObjectType: NpcLevel
+  Level: 1
+DispositionBase: 35
+UseTemplateActors: Factions
+Voice: 01E43D:Starfield.esm
+DefaultTemplate: 269BD9:Starfield.esm
+TemplateActors:
+  FactionsTemplate: 269BD9:Starfield.esm
+Race: 2BBC09:Starfield.esm
+Properties:
+- ActorValue: 0002C2:Starfield.esm
+- ActorValue: 0002C3:Starfield.esm
+- ActorValue: 0002C4:Starfield.esm
+- ActorValue: 0002C5:Starfield.esm
+- ActorValue: 0002C6:Starfield.esm
+- ActorValue: 0002C7:Starfield.esm
+- ActorValue: 0002C8:Starfield.esm
+- ActorValue: 0002D4:Starfield.esm
+- ActorValue: 0002D5:Starfield.esm
+  Value: 50
+- ActorValue: 0002DA:Starfield.esm
+  Value: 100
+- ActorValue: 0002CC:Starfield.esm
+  Value: 15
+Items:
+- Item:
+    Item: 0EA686:Starfield.esm
+    Count: 1
+Confidence: Average
+EnergyLevel: 50
+Responsibility: NoCrime
+Packages:
+- 0220D9:Starfield.esm
+Keywords:
+- 064E35:Starfield.esm
+Class: 010B2F:Starfield.esm
+Name:
+  TargetLanguage: English
+  Value: SkTr WP-205 Probe NPC
+GearedUpWeapons: 1
+NAM5: 0xFF00
+HeightMin: 0.98
+HeightMax: 1.02
+Weight: {}
+DefaultOutfit: 064EC9:Starfield.esm
+Tints: []
+BodyMorphRegionValues:
+  UpperTorso: 0.21
+SkinToneIndex: 4
+Pronoun: Unspecified
+MajorFlags:
+- 0x40000

@@ -1,0 +1,27 @@
+{
+    "probe":  "P8",
+    "result":  "FAILED",
+    "commands":  [
+                     "LipGenerator.exe \"\u003cwav\u003e\" \"\u003cline.txt\u003e\" \"Tools\\FaceFX\\StarfieldHumanMale.facefx\" \"Tools\\FaceFX\\StarfieldHumanMale.facefx\" -OutputFileName:\"a.ffxanim\"",
+                     "tools/pc/probe/p2-game.ps1 -Id p2-run5 -BatLines \"load SkTr_G31_devsession\" -LipsMod  (loose sound\\voice\\SkTr_Proto_FH08B.esm\\npcmbarrett\\0031bbe8.wem = P7 WwiseConsole output, 0031bbe8.ffxanim = a.ffxanim; harness places Barrett 1 m in front, restrained, says ours / vanilla 0x33B1A9 / ours / vanilla; 8 s PrintWindow burst per line)",
+                     "tools/pc/probe/p8-mouth-sheet.ps1 -Run p2-run5 -Block \u003cn\u003e  (tracked mouth crops)",
+                     "ffxc.exe --platforms=x86 --rebuild --outdir=\u003cout\u003e line.facefx"
+                 ],
+    "evidence":  [
+                     "lipgenerator-runs.txt",
+                     "ffxanim-listing.txt",
+                     "a.ffxanim",
+                     "mouth-run5-say0-OURS.png",
+                     "mouth-run5-say1-VANILLA.png",
+                     "mouth-run5-say2-OURS.png",
+                     "frame-run5-say0-030.png",
+                     "frame-run5-say1-020.png",
+                     "frames-p2-run5/peak-say0.csv",
+                     "frames-p2-run5/peak-say1.csv",
+                     "ffxc-runs.txt",
+                     "../P2/runs/p2-run5/SkTr_Probe.user.log"
+                 ],
+    "fallback":  "CK GUI lip generation in a Stephen block (or by UIA, P9), or ship the line without lips: the generated .wem plays with its subtitle in game (this run), only the mouth stays still.",
+    "notes":  "In game the generated line played (subtitle \"SkTr FH-8b own-plugin voice test line.\" shown, output peak ~1.0 for about 4.5 s against ~0.4 ambient) but Barrett\u0027s mouth kept the same closed smile through both of our lines, while in the same launch the vanilla control line opened his mouth and showed teeth (mouth-run5-say1-VANILLA.png). So a LipGenerator.exe file named .ffxanim does not drive lips. Its bytes equal the a.facefx it also wrote (same sha256), so it is an editor-side FaceFX file, not runtime data; ffxc.exe rejects it as an actor (\"type of object in the archive does not match\"), and only accepts --platforms=x86. Next thing to try (not done): find the ffxc/LipGenerator step that turns it into a runtime .ffxanim. Side findings: Starfield positions are in metres (run 3 placed him 80 m away), and the P7 .wem plays from an own-plugin voice path.",
+    "recorded_utc":  "2026-12-10T16:49:07Z"
+}

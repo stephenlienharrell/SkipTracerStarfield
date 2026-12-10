@@ -1,0 +1,21 @@
+{
+    "probe":  "P5",
+    "result":  "PROVEN",
+    "commands":  [
+                     "dotnet run -c Release --project tools/pc/probe/mutagen  (Mutagen.Bethesda.Starfield writes SkTr_Proto_WP205M.esm, medium master, and reads it back)",
+                     "tools/pc/probe/p5-spriggit.ps1  (Spriggit.CLI 0.41.0 serialize -\u003e deserialize -\u003e serialize)",
+                     "tools/pc/probe/p11-xedit.ps1  (SF1Edit -script SkTr_WP205Check.pas readback)"
+                 ],
+    "evidence":  [
+                     "mutagen-run.txt",
+                     "roundtrip.txt",
+                     "spriggit-log.txt",
+                     "xedit-readback.txt",
+                     "yaml-a",
+                     "yaml-b",
+                     "../P2/runs/p2-run1/SkTr_Probe.user.log"
+                 ],
+    "fallback":  "",
+    "notes":  "Mutagen wrote QUST (VMAD script + property + stage-10 fragment), DIAL, INFO (WEM File 0x0031BBE8), MESG, TMLM terminal, NPC_, CELL and ACHR; its own readback printed MUTAGEN_READBACK_OK. Spriggit round trip: .esm bytes identical (sha256 2413AA34...), YAML trees identical. SF1Edit read all 8 records (only the known 4.1.5s HITME medium-master warning). In game (P2 run 1) the quest ran at stage 10 and the harness found the quest, message, terminal and INFO by FormID. Scenes and voiced playback from a Mutagen INFO are not covered here.",
+    "recorded_utc":  "2026-12-10T16:49:07Z"
+}

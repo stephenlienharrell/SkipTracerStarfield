@@ -1,17 +1,15 @@
-# format: sktr-listing v1
-# root: E:\Wabbajack\My Starfield List
-# recorded_utc: 2026-12-10T01:06:00Z
-# hashes: no
-# max_depth: 1
-# full: profiles
-# host: win32
-D	downloads	-	2026-12-01T01:00:00Z	-
-F	ModOrganizer.exe	8000000	2026-12-01T01:00:00Z	-
-F	ModOrganizer.ini	5000	2026-12-08T22:00:00Z	-
-D	mods	-	2026-12-01T01:00:00Z	-
-D	profiles	-	2026-12-01T01:00:00Z	-
-D	profiles\Odyssey	-	2026-12-01T01:00:00Z	-
-F	profiles\Odyssey\modlist.txt	90000	2026-12-08T22:00:00Z	-
-F	profiles\Odyssey\plugins.txt	9000	2026-12-08T22:00:00Z	-
-D	Stock Game	-	2026-12-01T01:00:00Z	-
-D	tools	-	2026-12-01T01:00:00Z	-
+﻿# Read-only listing of 'E:\Wabbajack\My Starfield List': top level, MO2\ top level, MO2\profiles\ (recursive). Taken 2026-12-10T01:06:00Z. Note: the instance keeps profiles under MO2\profiles\ (no profiles\ at its top level).
+## top level
+\downloads	<DIR>	2026-12-01T01:00:00.0000000Z
+\MO2	<DIR>	2026-12-01T01:00:00.0000000Z
+\Stock Game	<DIR>	2026-12-01T01:00:00.0000000Z
+\tools	<DIR>	2026-12-01T01:00:00.0000000Z
+## MO2 top level
+\MO2\ModOrganizer.exe	8000000	2026-12-01T01:00:00.0000000Z
+\MO2\ModOrganizer.ini	5000	2026-12-08T22:00:00.0000000Z
+\MO2\mods	<DIR>	2026-12-01T01:00:00.0000000Z
+\MO2\profiles	<DIR>	2026-12-01T01:00:00.0000000Z
+## MO2\profiles (recursive)
+\MO2\profiles\Odyssey	<DIR>	2026-12-01T01:00:00.0000000Z
+\MO2\profiles\Odyssey\modlist.txt	90000	2026-12-08T22:00:00.0000000Z
+\MO2\profiles\Odyssey\plugins.txt	9000	2026-12-08T22:00:00.0000000Z

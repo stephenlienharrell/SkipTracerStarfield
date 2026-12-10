@@ -2,7 +2,8 @@
 // versions with the §2.11 targets (runnable on evidence files: the version listing)".
 // Targets are parsed from tests/gates/WP-002/pins-2.11.md (the committed §2.11 snapshot), one rule per row; a row
 // without a rule fails, so a new §2.11 row forces this script to be updated. Evidence: tool-versions.json,
-// pip-freeze.txt, dev-listing.txt. With --live (on bor) every entry that records a sha256 is re-hashed from its path.
+// pip-freeze.txt, dev-listing.txt. The MO2 plugin fix may be recorded as status "skipped (option a)" (contract rev 6).
+// With --live (on bor) every entry that records a sha256 is re-hashed from its path.
 //   node tools/gates/wp-002/check-tool-versions.mjs [--evidence DIR] [--live] [--must-flag CODE]   prints TOOL VERSIONS MATCH 2.11
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -107,7 +108,13 @@ run("TOOL VERSIONS MATCH 2.11", ({ ev, args, flag }) => {
         atLeast(t, firstVer(r.target, "MO2 target"), r.target);
         if (!winInside(t.path, mo2Dir())) flag("E_PATH", `MO2: ${t.path} is not in the dev MO2 folder`);
       }
-      if (/plugin fix/i.test(r.target)) installed(r.tool, one(r.tool, /fix/i), "MO2 Starfield plugin fix");
+      // Contract rev 6 (Stephen option a, 2026-12-09): the drvictorvs plugin fix is skipped (plugins.txt restored from a
+      // template instead). Its row is then recorded with status "skipped (option a)", the same wording G15 reads in
+      // mo2-download.md; any other non-installed status, or no entry at all, still fails.
+      if (/plugin fix/i.test(r.target)) {
+        const fx = one(r.tool, /fix/i);
+        if (!(fx && /^skipped \(option a\)$/i.test(String(fx.status ?? "").trim()))) installed(r.tool, fx, "MO2 Starfield plugin fix");
+      }
     },
     "Node.js": (r) => {
       const t = one(r.tool);

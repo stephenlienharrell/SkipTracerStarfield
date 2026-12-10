@@ -106,3 +106,9 @@ says so and the check becomes a standing step of plan/03 §13 (crash handling) f
 half keeps WP-008 from blocking on a crash too. Matching small edit for a later plan/03 revision: add "record whether
 the computer-use approvals survived" to the §13 crash list. WP-037 (PC test tools and case files) is the other
 candidate, but it runs in the cloud (Runs: C), so it cannot observe an approval on bor.
+
+## G41 (reviewed 2026-12-10 18:55Z, orchestrator): met
+
+- localappdata-session.md: `pipeline_cache: backed up, not restored, not compared (both installs rebuild it)`.
+- localappdata-backup.txt lists Pipeline.cache 79255026 bytes, sha256 3130517a…26c5, the same as localappdata-before.txt: backed up with its hash recorded.
+- localappdata-after.txt and -restored.txt: Pipeline.cache is unchanged in this run; ContentCatalog.txt was rewritten by the game (after e9cc… -> 1972…) and restored to e9cc… (restored = before), which is G39/G40.

@@ -202,6 +202,6 @@ Note (G30): moved to WP-008 under contract rev 8; the gate text is kept in docs/
   EXPECT: CONTROL FLAGGED E_CHANGED
   EVIDENCE: automatic-evidence=v1; definition-sha256=3a36affbcc60f186969b983955811b0002fd39c01a1285b24ae76dc9b50b5891; exit=0; EXPECT=matched; output-sha256=6a650a0a197afc25ce990669a441aebc8db7fdb75ba6c190b7c7c5fbc90c8ac7; output-bytes=188; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G41: acceptance (milestone-zero contract revision five): Pipeline.cache is backed up the same way (in the same E:\SkipTracerBackup\ folder, hash recorded) but not restored and left out of the equality check, because both installs rebuild it; reviewer: the orchestrator reads the localappdata session record (its pipeline_cache line) and the localappdata backup and after listings in the evidence folder
-  EVIDENCE: pending
+- [x] G41: acceptance (milestone-zero contract revision five): Pipeline.cache is backed up the same way (in the same E:\SkipTracerBackup\ folder, hash recorded) but not restored and left out of the equality check, because both installs rebuild it; reviewer: the orchestrator reads the localappdata session record (its pipeline_cache line) and the localappdata backup and after listings in the evidence folder
+  EVIDENCE: manual-review: orchestrator 2026-12-10, docs/parts/WP-002/gate-decisions.md (G41)
 

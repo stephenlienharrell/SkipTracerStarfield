@@ -1,6 +1,6 @@
 # Toolchain pins found on bor (WP-002, B1)
 
-recorded_utc: 2026-12-10T04:38:05Z
+recorded_utc: 2026-12-10T04:44:04Z
 
 | Tool | Target | Pinned | Source and notes |
 |---|---|---|---|
@@ -17,7 +17,7 @@ recorded_utc: 2026-12-10T04:38:05Z
 | OBS portable | 28 or newer (built-in websocket) | 33.0.3 | §1.2 A3 |
 | PresentMon CLI | current release | 2.6.1 | §1.2 A3 |
 | unlazy | commit `16671491f6679ad9378f52604d3bc2415b4120c7` | 16671491f6679ad9378f52604d3bc2415b4120c7 | MIT; vendored by WP-003 |
-| Wwise (added by the final audit, P-47, VO-10) | the version WP-023 confirms (community practice: 2021.1.14.8108 with the CK's own Wwise project) | not installed yet (waiting for Stephen's "register wwise") | Audiokinetic account and launcher (§1.2 N18, N14); conversion settings in `docs/voice-conversion.md` |
+| Wwise (added by the final audit, P-47, VO-10) | the version WP-023 confirms (community practice: 2021.1.14.8108 with the CK's own Wwise project) | 2021.1.10.7883 (WwiseConsole, C:\Audiokinetic); registration not finished | Audiokinetic account and launcher (§1.2 N18, N14); conversion settings in `docs/voice-conversion.md` |
 | FaceFX compiler (P-47) | ships with the pinned CK (`Audio > Run FaceFX Compiler`) | with the CK, 1.16.244.0 | no CK command-line switch was found [Src], so batch lip generation is unproven until WP-023 |
 | `.wem` decoder, Starfield Voice Tool (P-47, TP-10) | vgmstream r2168 and Starfield Voice Tool 0.10.1, as in the 2026-12-08 voice run | vgmstream r2168; Starfield Voice Tool 0.10.1 | already on bor under `E:\SFVoiceWork\tools\` (§1.2 O6) |
 | Audio packages for the splice builder (P-45) | pinned in `tools/voice/requirements.txt` (plain signal processing, no ML) | deferred to WP-114 | §1.2 A3 covers Python packages |

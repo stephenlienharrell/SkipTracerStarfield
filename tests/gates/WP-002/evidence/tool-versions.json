@@ -1,5 +1,5 @@
 {
-    "recorded_utc":  "2026-12-10T04:38:05Z",
+    "recorded_utc":  "2026-12-10T04:44:04Z",
     "tools":  [
                   {
                       "row":  "Starfield (dev copy)",
@@ -142,6 +142,14 @@
                       "version":  "",
                       "status":  "deferred",
                       "owner":  "WP-007"
+                  },
+                  {
+                      "row":  "Wwise (added by the final audit, P-47, VO-10)",
+                      "name":  "WwiseConsole.exe",
+                      "path":  "C:\\Audiokinetic\\Wwise2021.1.10.7883\\Authoring\\x64\\Release\\bin\\WwiseConsole.exe",
+                      "version":  "2021.1.10.7883",
+                      "status":  "installed",
+                      "note":  "installed 2026-12-09 with the Wwise Launcher; project registration not finished (Agreement page); WP-023 confirms the version"
                   }
               ],
     "not_installed":  [
@@ -149,11 +157,6 @@
                               "row":  "MO2",
                               "name":  "drvictorvs Starfield plugin fix",
                               "reason":  "not downloaded in B1 session 1; MO2 2.5.2 bundled game_starfield.dll is in use"
-                          },
-                          {
-                              "row":  "Wwise (added by the final audit, P-47, VO-10)",
-                              "name":  "Wwise",
-                              "reason":  "Stephen\u0027s own \"register wwise\" approval not yet received in this session; Wwise Launcher is on bor"
                           }
                       ]
 }

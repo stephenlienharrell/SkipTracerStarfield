@@ -6,11 +6,12 @@
 // (own records by signature and object ID, so record order does not matter) and line by line (sorted, so line
 // order does not matter), plus the file's masters and header flags. Writes a per-signature table.
 //   --original <dump> --imported <dump> [--file <plugin>] [--header <SkTr_HeaderGate report of the imported plugin>]
-//   [--report <out.md>] [--must-differ]
+//   [--report <out.md>] [--must-differ] [--must-flag-badids]
 // With --header, the imported plugin must also show OUTOFRANGE=0 and HITME=0 (Mutagen issue 756: a medium plugin's
 // own records written in full-master form; MASTER-PLAN s.2.2) or the round-trip fails.
 // Prints ROUNDTRIP MATCH records=<n> signatures=<n>; with --must-differ prints CONTROL FLAGGED only when at least one
-// changed record and one missing record are reported.
+// changed record and one missing record are reported; with --must-flag-badids (needs --header) prints CONTROL FLAGGED
+// BAD FORMIDS only when the header report's OUTOFRANGE or HITME count is reported.
 import { writeFileSync } from "node:fs";
 import { parseArgs, finish, fromRoot, readText } from "./lib.mjs";
 import { parseDump, recordKey, byCodeUnit, parseHeaderReport } from "../../xedit/dump-format.mjs";
@@ -66,7 +67,12 @@ const md = ["| Signature | Records | Identical | Changed | Missing after import 
 for (const l of md) console.log(l);
 for (const d of diffs) console.log("DIFF " + d.kind + ": " + d.text);
 if (flags["--report"]) writeFileSync(fromRoot(flags["--report"]), "# Round-trip compare\n\nOriginal: `" + flags["--original"] + "`\nImported: `" + flags["--imported"] + "`\n\n" + md.join("\n") + "\n\n" + diffs.map((d) => "- " + d.kind + ": " + d.text).join("\n") + "\n");
-if (flags["--must-differ"]) {
+if (flags["--must-flag-badids"]) {
+  // positive control for the Mutagen-756 test (leaf-wp-004.1): passes only when the --header report's bad FormIDs
+  // are reported, whatever the record compare says.
+  if (!diffs.some((d) => d.kind === "header")) failures.push("no bad-FormID finding from the --header report");
+  finish(failures, "CONTROL FLAGGED BAD FORMIDS");
+} else if (flags["--must-differ"]) {
   if (!diffs.some((d) => d.kind === "changed")) failures.push("no changed record reported");
   if (!diffs.some((d) => d.kind === "missing")) failures.push("no missing record reported");
   finish(failures, "CONTROL FLAGGED");

@@ -1,0 +1,124 @@
+# SkTr_Proto_WP004: the WP-004 throwaway round-trip plugin (MASTER-PLAN WP-004, pre-build review H2; section 1.1
+# rule 4). One record of every kind the records generator writes today (tools/records/README.md), each with the
+# fields that carry the most structure (VMAD with every property type, a stage fragment, reference and location
+# aliases, a nested topic and voiced INFO with conditions, faction ranks and relations, a templated NPC, a terminal
+# with a submenu). The record types the generator cannot write yet are gaps in
+# tests/gates/WP-004/proto/record-list.json, never faked here. Test-only text: no story content.
+# Vanilla FormKeys are the ones WP-205 P5 proved (tests/gates/WP-205/evidence/P5): HumanCrowdRace 2BBC09,
+# Crowd_NA_Man_Coffee 06631A, GenericCrowdMale04 01E43D (all Starfield.esm).
+masters: [Starfield.esm, SFBGS003.esm]
+records:
+  - kind: Global
+    editorId: SkTr_Proto_WP004_G_Value
+    value: 0.5
+
+  - kind: Global
+    editorId: SkTr_Proto_WP004_G_Const
+    value: 7
+    constant: true
+
+  - kind: Keyword
+    editorId: SkTr_Proto_WP004_KW_Marker
+    name: WP-004 probe keyword
+
+  - kind: Faction
+    editorId: SkTr_Proto_WP004_Fac_Probe
+    name: WP-004 probe faction
+    flags: [HiddenFromPC, CanBeOwner]
+    relations:
+      - {target: SkTr_Proto_WP004_Fac_Other, reaction: Enemy}
+    ranks:
+      - {number: 0, male: Probe, female: Probe}
+      - {number: 1, male: Probe lead, female: Probe lead}
+
+  - kind: Faction
+    editorId: SkTr_Proto_WP004_Fac_Other
+    flags: [HiddenFromPC]
+
+  - kind: Message
+    editorId: SkTr_Proto_WP004_MSG_Box
+    name: WP-004 probe box
+    text: "Round-trip probe message box."
+    flags: [MessageBox]
+    ownerQuest: SkTr_Proto_WP004_Quest
+    buttons: [OK, Cancel]
+
+  - kind: Message
+    editorId: SkTr_Proto_WP004_MSG_Hud
+    text: Round-trip probe HUD line.
+    displayTime: 3
+
+  - kind: Npc
+    editorId: SkTr_Proto_WP004_Npc
+    name: WP-004 probe actor
+    shortName: Probe
+    race: "2BBC09:Starfield.esm"
+    template: "06631A:Starfield.esm"
+    flags: [Unique]
+    factions: [{faction: SkTr_Proto_WP004_Fac_Probe, rank: 1}]
+    keywords: [SkTr_Proto_WP004_KW_Marker]
+    voice: "01E43D:Starfield.esm"
+
+  - kind: TerminalMenu
+    editorId: SkTr_Proto_WP004_TM_Root
+    name: WP-004 probe terminal
+    bodyTexts: [Round-trip probe body text.]
+    items:
+      - {id: 1, text: Read, action: displayText, displayText: Round-trip probe page.}
+      - {id: 2, text: More, action: submenu, submenu: SkTr_Proto_WP004_TM_Sub}
+      - {id: 3, text: Log off, action: returnToDesktop}
+
+  - kind: TerminalMenu
+    editorId: SkTr_Proto_WP004_TM_Sub
+    name: More
+    showBodyText: Document
+    items:
+      - {id: 1, text: Back, action: returnToPrevious}
+
+  - kind: Terminal
+    editorId: SkTr_Proto_WP004_Terminal
+    name: WP-004 probe terminal
+    menu: SkTr_Proto_WP004_TM_Root
+
+  - kind: Quest
+    editorId: SkTr_Proto_WP004_Quest
+    name: WP-004 probe quest
+    flags: [RunOnce]
+    priority: 40
+    scripts:
+      - name: SkTr:Proto:WP004Quest
+        properties:
+          # Properties in ordinal name order: Spriggit 0.41 writes VMAD properties back sorted by name (bor finding
+          # F3, WP-141 leaf 141.5), which would move the SF1Edit dump's Property[n] indexes; see plan-edits.md PE-3.
+          - {name: SkTr_Count, type: int, value: 2}
+          - {name: SkTr_Flag, type: bool, value: true}
+          - {name: SkTr_Global, type: object, value: SkTr_Proto_WP004_G_Value}
+          - {name: SkTr_Msg, type: object, value: SkTr_Proto_WP004_MSG_Box}
+          - {name: SkTr_Race, type: object, value: "2BBC09:Starfield.esm"}
+          - {name: SkTr_Scale, type: float, value: 0.25}
+          - {name: SkTr_Tag, type: string, value: probe}
+    stages:
+      - {index: 0, log: Started}
+      - {index: 10, log: Fragment stage., fragment: OnStage10()}
+      - {index: 100, completeQuest: true, log: Done.}
+    objectives:
+      - {index: 10, text: Probe objective}
+    aliases:
+      - {id: 0, name: Probe, flags: [Optional], uniqueActor: SkTr_Proto_WP004_Npc}
+      - {id: 1, type: location, name: ProbeLocation, flags: [Optional]}
+    topics:
+      - editorId: SkTr_Proto_WP004_Topic
+        category: Scene
+        subtype: CustomScene
+        subtypeName: CustomScene
+        responses:
+          - editorId: SkTr_Proto_WP004_Info
+            speaker: SkTr_Proto_WP004_Npc
+            lines:
+              - text: Round-trip probe line.
+                wemFile: 0x0031BBE9
+            conditions:
+              - {function: GetStage, quest: SkTr_Proto_WP004_Quest, op: GreaterThanOrEqualTo, value: 10}
+              - {function: GetGlobalValue, global: SkTr_Proto_WP004_G_Const, op: EqualTo, value: 7, or: true}
+              - {function: GetInFaction, faction: SkTr_Proto_WP004_Fac_Probe}
+            setStageOnEnd: 100

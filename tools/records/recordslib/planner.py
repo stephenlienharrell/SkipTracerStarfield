@@ -4,7 +4,8 @@ The plan is the generator's single source of truth: the C# writer turns it into 
 dumper reads a written plugin back into the same shape, and verify.py compares the two.
 
 Spec folder: every *.yaml, *.yml and *.json file under it (recursive, sorted by path). Each file
-holds {"records": [ ... ]}. A record names its kind and EditorID; references to our own records use
+holds {"records": [ ... ]} and may declare {"masters": [ ... ]}: masters the plugin lists even when no record
+refers to them (MASTER-PLAN section 2.3: SkipTracer.esm has exactly Starfield.esm and SFBGS003.esm; WP-004). A record names its kind and EditorID; references to our own records use
 EditorIDs, references to vanilla records use "XXXXXX:Starfield.esm" or "XXXX:SFBGS003.esm"
 (plugin-local ID + plugin name, never a load-order FormID).
 
@@ -61,8 +62,9 @@ def load_config(path=None):
 
 # ---------------------------------------------------------------- spec loading
 
-def load_specs(spec_dir):
-    """Return [(source, record_dict)] from every spec file under spec_dir, sorted by path."""
+def load_specs(spec_dir, declared_masters=None):
+    """Return [(source, record_dict)] from every spec file under spec_dir, sorted by path.
+    declared_masters: a list that receives (source, value) for every top-level "masters" key."""
     root = Path(spec_dir)
     if not root.is_dir():
         raise PlanError([f"E_NO_SPECS: spec folder {spec_dir} not found"])
@@ -91,7 +93,9 @@ def load_specs(spec_dir):
         if not isinstance(doc, dict) or not isinstance(doc.get("records"), list):
             errors.append(f"E_PARSE: {rel}: top level must be a mapping with a 'records' list")
             continue
-        extra = set(doc) - {"records", "notes"}
+        extra = set(doc) - {"records", "notes", "masters"}
+        if "masters" in doc and declared_masters is not None:
+            declared_masters.append((rel, doc["masters"]))
         if extra:
             errors.append(f"E_UNKNOWN_FIELD: {rel}: top-level keys {sorted(extra)}")
         for i, r in enumerate(doc["records"]):
@@ -676,8 +680,24 @@ class Planner:
         return value
 
     # ------------------------------------------------------------ main
-    def plan(self, specs, lock=None, frozen=False):
+    def declared(self, declared_masters):
+        """Masters declared by spec files (top-level "masters"); each must be an allowed master."""
+        out = set()
+        for src, value in declared_masters or ():
+            if not isinstance(value, list) or not all(isinstance(m, str) for m in value):
+                self.err("E_TYPE", src, "masters must be a list of plugin file names")
+                continue
+            for m in value:
+                if m not in self.allowed_masters:
+                    self.err("E_MASTER_NOT_ALLOWED", src, f"masters: {m} is not an allowed master "
+                             f"({', '.join(self.allowed_masters)}; D214, runtime detection for everything else)")
+                else:
+                    out.add(m)
+        return out
+
+    def plan(self, specs, lock=None, frozen=False, declared_masters=None):
         self.fragment_sources = []
+        masters_declared = self.declared(declared_masters)
         self.collect(specs)
         lock, changed = self.assign_ids(lock, frozen)
         builders = {"Global": self.build_global, "Keyword": self.build_keyword, "Faction": self.build_faction,
@@ -701,7 +721,7 @@ class Planner:
             expected = self.schema["fields"]["kinds"][kind]["fields"]
             assert sorted(k for k in rec if k != "kind") == sorted(expected), (kind, sorted(rec), expected)
             out.append(rec)
-        masters_used = set()
+        masters_used = set(masters_declared)
         out = [self.resolve(rec, masters_used) for rec in out]
         self.fragment_sources = [self.resolve(f, masters_used) for f in self.fragment_sources]
         if self.errors:
@@ -728,8 +748,9 @@ def dumps(obj):
 
 
 def make_plan(spec_dir, config, lock_path=None, frozen=False):
-    specs = load_specs(spec_dir)
+    declared = []
+    specs = load_specs(spec_dir, declared)
     lock = load_json(lock_path) if lock_path and Path(lock_path).exists() else None
     if frozen and lock is None:
         raise PlanError([f"E_LOCK_CHANGED: lock: --frozen needs an existing lock file ({lock_path})"])
-    return Planner(config).plan(specs, lock, frozen)
+    return Planner(config).plan(specs, lock, frozen, declared)

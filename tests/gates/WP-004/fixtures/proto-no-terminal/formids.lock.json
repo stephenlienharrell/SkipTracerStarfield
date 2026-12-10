@@ -1,0 +1,59 @@
+{
+ "format": "sktr-records-lock/1",
+ "plugin": "SkTr_Proto_WP004.esp",
+ "ids": {
+  "SkTr_Proto_WP004_Fac_Other": {
+   "formId": "000804",
+   "kind": "Faction"
+  },
+  "SkTr_Proto_WP004_Fac_Probe": {
+   "formId": "000803",
+   "kind": "Faction"
+  },
+  "SkTr_Proto_WP004_G_Const": {
+   "formId": "000801",
+   "kind": "Global"
+  },
+  "SkTr_Proto_WP004_G_Value": {
+   "formId": "000800",
+   "kind": "Global"
+  },
+  "SkTr_Proto_WP004_Info": {
+   "formId": "00080C",
+   "kind": "DialogResponses"
+  },
+  "SkTr_Proto_WP004_KW_Marker": {
+   "formId": "000802",
+   "kind": "Keyword"
+  },
+  "SkTr_Proto_WP004_MSG_Box": {
+   "formId": "000805",
+   "kind": "Message"
+  },
+  "SkTr_Proto_WP004_MSG_Hud": {
+   "formId": "000806",
+   "kind": "Message"
+  },
+  "SkTr_Proto_WP004_Npc": {
+   "formId": "000807",
+   "kind": "Npc"
+  },
+  "SkTr_Proto_WP004_Quest": {
+   "formId": "00080A",
+   "kind": "Quest"
+  },
+  "SkTr_Proto_WP004_TM_Root": {
+   "formId": "000808",
+   "kind": "TerminalMenu"
+  },
+  "SkTr_Proto_WP004_TM_Sub": {
+   "formId": "000809",
+   "kind": "TerminalMenu"
+  },
+  "SkTr_Proto_WP004_Topic": {
+   "formId": "00080B",
+   "kind": "DialogTopic"
+  }
+ },
+ "retired": {}
+}

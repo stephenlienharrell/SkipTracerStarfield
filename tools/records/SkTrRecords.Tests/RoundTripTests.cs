@@ -108,6 +108,21 @@ public class RoundTripTests
     }
 
     [Fact]
+    public void DeclaredMastersAreWrittenWithNoRecords()
+    {
+        // WP-004: the empty SkipTracer.esm lists exactly Starfield.esm and SFBGS003.esm (plugin/records/plugin.yaml
+        // declares them; no record refers to either), in load order.
+        var plan = FixturePlan();
+        plan["records"] = new JsonArray();
+        plan["fragmentSources"] = new JsonArray();
+        plan["masters"] = new JsonArray(JsonValue.Create("Starfield.esm"), JsonValue.Create("SFBGS003.esm"));
+        var path = WritePlan(plan, "SkipTracer.esp");
+        var dump = DumpOf(path, plan);
+        Assert.Equal("[\"Starfield.esm\",\"SFBGS003.esm\"]", dump["masters"]!.ToJsonString());
+        Assert.Empty(dump["records"]!.AsArray());
+    }
+
+    [Fact]
     public void WorkFileHeaderIsPlainEspWithAllowedMasters()
     {
         var plan = FixturePlan();

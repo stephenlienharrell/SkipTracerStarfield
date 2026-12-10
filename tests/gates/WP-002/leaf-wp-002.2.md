@@ -29,10 +29,10 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
   EXPECT: FREE SPACE MEASURED AND ENOUGH
   EVIDENCE: automatic-evidence=v1; definition-sha256=27fcc86bbf430fd1cd9c16a2683717a34d5c682427ef6ef3a7ac22cd87783d54; exit=0; EXPECT=matched; output-sha256=3b223bbf922cf7cfea501b750cf998857a68bc72ca9a826bf8a4a2d239aa08ce; output-bytes=31; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G5: acceptance: the CK launches from the dev copy through MO2 and loads Starfield.esm and SFBGS003.esm
+- [x] G5: acceptance: the CK launches from the dev copy through MO2 and loads Starfield.esm and SFBGS003.esm
   CHECK: node tools/gates/wp-002/check-ck-launch.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: CK LAUNCH OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=9b6ca89acc92b94f67d85eb9b2d9afad0e9aa753e858f8258ba18b587d527bed; exit=0; EXPECT=matched; output-sha256=31f61a2b253ffd1241be066d6f44a2e2c9a7a9ea62a41744cca9567cecfe6d24; output-bytes=13; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [x] G6: acceptance: SF1Edit runs read-only (dev copy Data, load finished, nothing saved, MO2 overwrite empty after)
   CHECK: node tools/gates/wp-002/check-sf1edit-readonly.mjs --evidence tests/gates/WP-002/evidence
@@ -99,10 +99,10 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
   EXPECT: GAME BUILD PINNED
   EVIDENCE: automatic-evidence=v1; definition-sha256=b939dd917f788974563c1393c5794268d4a6750ddf102fad7dbcd3fb6dda6c9b; exit=0; EXPECT=matched; output-sha256=21fdd379eaf9934ca70d52a03a89a6dec55ee3b6a0852decebf3843f52c8d6a2; output-bytes=18; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G19: acceptance (plan/03): the dev setup matches plan/03 §3.1 and §3.3: profiles with lockedorder.txt, local saves and local INIs, and Starfield (dev) points at Starfield.exe
+- [x] G19: acceptance (plan/03): the dev setup matches plan/03 §3.1 and §3.3: profiles with lockedorder.txt, local saves and local INIs, and Starfield (dev) points at Starfield.exe
   CHECK: node tools/gates/wp-002/check-dev-setup.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: DEV SETUP MATCHES 3.1 3.3
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=418625ac0047a52965b64e2f14229e57799fb077192119dde92a04556b49e8ea; exit=0; EXPECT=matched; output-sha256=72bb409658fd6abed5b283497fe8bd91e5d0086baddd99247e3008487a62598b; output-bytes=26; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [x] G20: acceptance (plan/03): no SFSE file (sfse_loader.exe, Data\SFSE\, ASI or DLL plugins) in any dev profile or its mods
   CHECK: node tools/gates/wp-002/check-no-sfse.mjs --evidence tests/gates/WP-002/evidence

@@ -1,27 +1,31 @@
 # format: sktr-listing v1
 # root: E:\SkipTracerDev
-# recorded_utc: 2026-12-10T04:19:10.072Z
+# recorded_utc: 2026-12-10T04:38:00.303Z
 # hashes: no
 # max_depth: all
 # full: -
 # host: win32
-D	admin	-	2026-12-10T04:18:59.730Z	-
+D	admin	-	2026-12-10T04:30:28.165Z	-
 F	admin\audio-peak.ps1	2148	2026-12-09T18:27:16.850Z	-
 F	admin\B1-admin-once.ps1	2627	2026-12-09T15:30:05.828Z	-
 F	admin\ckpe-switch.ps1	945	2026-12-09T16:20:53.947Z	-
-F	admin\convert-wp002-evidence.ps1	12500	2026-12-10T04:18:59.702Z	-
+F	admin\convert-wp002-evidence.ps1	13272	2026-12-10T04:30:28.150Z	-
 F	admin\copy-stock-game.ps1	4029	2026-12-09T16:03:40.877Z	-
 F	admin\focus-window.ps1	534	2026-12-09T16:06:56.148Z	-
 F	admin\restore-profile-lists.ps1	727	2026-12-09T16:09:59.674Z	-
-F	admin\setup-mo2-profiles.ps1	7444	2026-12-09T18:21:48.352Z	-
+F	admin\setup-mo2-profiles.ps1	7571	2026-12-10T04:23:17.997Z	-
 F	admin\sync-wp002-to-repo.ps1	1049	2026-12-09T22:24:15.194Z	-
 F	admin\write-first-hour.ps1	11585	2026-12-10T04:16:40.854Z	-
 F	admin\write-wp002-toolchain.ps1	8986	2026-12-09T22:25:07.851Z	-
-D	backup	-	2026-12-09T16:46:14.643Z	-
+D	backup	-	2026-12-10T04:23:08.459Z	-
 D	backup\ini-experiment-20261209-1046	-	2026-12-09T16:46:14.649Z	-
 F	backup\ini-experiment-20261209-1046\StarfieldCustom.ini	194	2026-12-09T16:44:10.699Z	-
 F	backup\ini-experiment-20261209-1046\StarfieldPrefs.ini	1059	2026-12-09T16:45:57.623Z	-
-F	CHANGELOG-bor.md	9773	2026-12-10T00:33:16.199Z	-
+D	backup\sktr-fresh-ini-20261210-0430Z	-	2026-12-10T04:23:08.463Z	-
+F	backup\sktr-fresh-ini-20261210-0430Z\profiles-SkTr-fresh-StarfieldCustom.ini	245	2026-12-09T18:21:48.428Z	-
+F	backup\sktr-fresh-ini-20261210-0430Z\setup-mo2-profiles.ps1	7444	2026-12-09T18:21:48.352Z	-
+F	backup\sktr-fresh-ini-20261210-0430Z\template-SkTr-fresh-StarfieldCustom.ini	245	2026-12-09T18:21:48.428Z	-
+F	CHANGELOG-bor.md	11697	2026-12-10T04:21:08.329Z	-
 D	crashdumps	-	2026-12-09T16:03:40.872Z	-
 F	crashdumps\Starfield_12-09-16-00.dmp	210486764	2026-12-09T16:00:13.648Z	-
 F	crashdumps\Starfield_12-09-16-01.dmp	209140764	2026-12-09T16:01:06.439Z	-
@@ -41,7 +45,7 @@ D	downloads-tools\presentmon	-	2026-12-09T15:55:32.332Z	-
 F	downloads-tools\presentmon\PresentMon-2.6.1-x64.exe	980320	2026-12-09T15:55:32.410Z	-
 D	downloads-tools\spriggit	-	2026-12-09T15:55:32.128Z	-
 F	downloads-tools\spriggit\SpriggitCLI.zip	62310717	2026-12-09T15:55:34.043Z	-
-D	evidence	-	2026-12-10T04:18:02.263Z	-
+D	evidence	-	2026-12-10T04:31:32.171Z	-
 D	evidence\first-hour	-	2026-12-10T04:16:22.773Z	-
 F	evidence\first-hour\fh02-compile-1.txt	1010	2026-12-09T17:49:31.931Z	-
 F	evidence\first-hour\fh02-harvest-1.txt	228	2026-12-09T17:50:42.347Z	-
@@ -148,19 +152,22 @@ F	evidence\first-hour\src\SkTr_FH06.psc	326	2026-12-09T17:28:39.134Z	-
 F	evidence\first-hour\src\SkTr_FH06b.psc	253	2026-12-09T17:36:44.488Z	-
 F	evidence\first-hour\src\SkTr_FH09.psc	410	2026-12-09T17:28:26.492Z	-
 F	evidence\gate-check-wp002-2.txt	77697	2026-12-10T00:25:38.973Z	-
-F	evidence\gate-check-wp002-3.txt	77540	2026-12-10T04:18:36.379Z	-
-D	evidence\WP-002	-	2026-12-10T04:16:15.070Z	-
-F	evidence\WP-002\admin-installs.md	448	2026-12-10T04:17:53.901Z	-
+F	evidence\gate-check-wp002-3-after-redaction.txt	39022	2026-12-10T04:20:16.602Z	-
+F	evidence\gate-check-wp002-3.txt	39022	2026-12-10T04:19:47.272Z	-
+F	evidence\gate-check-wp002-4.txt	38550	2026-12-10T04:31:40.517Z	-
+D	evidence\WP-002	-	2026-12-10T04:31:24.852Z	-
+F	evidence\WP-002\admin-installs.md	448	2026-12-10T04:31:24.849Z	-
 F	evidence\WP-002\appmanifest_2722710.acf	835	2026-12-05T16:35:02.484Z	-
-F	evidence\WP-002\approval-tests.md	1045	2026-12-10T00:25:10.848Z	-
-F	evidence\WP-002\ck-launch.md	331	2026-12-10T04:17:53.901Z	-
-F	evidence\WP-002\ck-load.log	4272	2026-12-10T04:17:53.901Z	-
-F	evidence\WP-002\ck-paths.md	744	2026-12-10T04:17:53.917Z	-
-F	evidence\WP-002\ck-steam.md	363	2026-12-10T04:17:49.710Z	-
-F	evidence\WP-002\ckpe.md	897	2026-12-10T04:17:53.901Z	-
+F	evidence\WP-002\approval-tests.md	1681	2026-12-10T04:31:07.319Z	-
+F	evidence\WP-002\ck-launch.md	510	2026-12-10T04:31:24.849Z	-
+F	evidence\WP-002\ck-load.log	4272	2026-12-10T04:31:24.857Z	-
+F	evidence\WP-002\ck-paths.md	968	2026-12-10T04:31:24.874Z	-
+F	evidence\WP-002\ck-process.txt	660	2026-12-10T04:24:14.035Z	-
+F	evidence\WP-002\ck-steam.md	363	2026-12-10T04:31:20.380Z	-
+F	evidence\WP-002\ckpe.md	897	2026-12-10T04:31:24.857Z	-
 F	evidence\WP-002\creationkitcustom-ini.txt	309	2026-12-09T16:22:39.668Z	-
 D	evidence\WP-002\dev-config	-	2026-12-09T22:22:12.828Z	-
-F	evidence\WP-002\dev-config\ModOrganizer.ini	3471	2026-12-10T04:15:28.550Z	-
+F	evidence\WP-002\dev-config\ModOrganizer.ini	3470	2026-12-10T04:29:41.698Z	-
 D	evidence\WP-002\dev-config\profiles	-	2026-12-09T22:22:12.847Z	-
 D	evidence\WP-002\dev-config\profiles\SkTr-base	-	2026-12-09T22:22:12.847Z	-
 F	evidence\WP-002\dev-config\profiles\SkTr-base\lockedorder.txt	161	2026-12-09T18:21:48.437Z	-
@@ -169,10 +176,10 @@ F	evidence\WP-002\dev-config\profiles\SkTr-base\plugins.txt	211	2026-12-09T18:21
 F	evidence\WP-002\dev-config\profiles\SkTr-base\settings.ini	84	2026-12-09T18:21:48.439Z	-
 F	evidence\WP-002\dev-config\profiles\SkTr-base\StarfieldCustom.ini	306	2026-12-09T18:21:48.439Z	-
 D	evidence\WP-002\dev-config\profiles\SkTr-ck	-	2026-12-09T22:22:12.847Z	-
-F	evidence\WP-002\dev-config\profiles\SkTr-ck\lockedorder.txt	161	2026-12-09T18:21:48.432Z	-
-F	evidence\WP-002\dev-config\profiles\SkTr-ck\modlist.txt	131	2026-12-09T18:21:48.432Z	-
-F	evidence\WP-002\dev-config\profiles\SkTr-ck\plugins.txt	204	2026-12-09T18:21:48.431Z	-
-F	evidence\WP-002\dev-config\profiles\SkTr-ck\settings.ini	84	2026-12-09T18:21:48.433Z	-
+F	evidence\WP-002\dev-config\profiles\SkTr-ck\lockedorder.txt	107	2026-12-10T04:29:41.698Z	-
+F	evidence\WP-002\dev-config\profiles\SkTr-ck\modlist.txt	304	2026-12-10T04:23:50.273Z	-
+F	evidence\WP-002\dev-config\profiles\SkTr-ck\plugins.txt	185	2026-12-10T04:29:41.668Z	-
+F	evidence\WP-002\dev-config\profiles\SkTr-ck\settings.ini	84	2026-12-10T04:23:50.287Z	-
 F	evidence\WP-002\dev-config\profiles\SkTr-ck\StarfieldCustom.ini	306	2026-12-09T18:21:48.434Z	-
 D	evidence\WP-002\dev-config\profiles\SkTr-dev	-	2026-12-09T22:22:12.838Z	-
 F	evidence\WP-002\dev-config\profiles\SkTr-dev\lockedorder.txt	328	2026-12-10T04:15:28.548Z	-
@@ -185,7 +192,7 @@ F	evidence\WP-002\dev-config\profiles\SkTr-fresh\lockedorder.txt	382	2026-12-09T
 F	evidence\WP-002\dev-config\profiles\SkTr-fresh\modlist.txt	137	2026-12-09T18:21:48.426Z	-
 F	evidence\WP-002\dev-config\profiles\SkTr-fresh\plugins.txt	411	2026-12-09T18:21:48.425Z	-
 F	evidence\WP-002\dev-config\profiles\SkTr-fresh\settings.ini	84	2026-12-09T18:21:48.426Z	-
-F	evidence\WP-002\dev-config\profiles\SkTr-fresh\StarfieldCustom.ini	245	2026-12-09T18:21:48.428Z	-
+F	evidence\WP-002\dev-config\profiles\SkTr-fresh\StarfieldCustom.ini	70	2026-12-10T04:23:08.463Z	-
 D	evidence\WP-002\dev-config\profiles\SkTr-vanilla	-	2026-12-09T22:22:12.838Z	-
 F	evidence\WP-002\dev-config\profiles\SkTr-vanilla\lockedorder.txt	382	2026-12-09T18:21:48.420Z	-
 F	evidence\WP-002\dev-config\profiles\SkTr-vanilla\modlist.txt	137	2026-12-09T18:21:48.420Z	-
@@ -194,18 +201,18 @@ F	evidence\WP-002\dev-config\profiles\SkTr-vanilla\settings.ini	84	2026-12-09T18
 F	evidence\WP-002\dev-config\profiles\SkTr-vanilla\StarfieldCustom.ini	306	2026-12-09T18:21:48.422Z	-
 F	evidence\WP-002\dev-session.md	934	2026-12-10T04:16:15.070Z	-
 D	evidence\WP-002\fh	-	2026-12-09T22:24:07.904Z	-
-F	evidence\WP-002\fh\FH-01.md	277	2026-12-10T04:17:54.380Z	-
-F	evidence\WP-002\fh\FH-02.md	411	2026-12-10T04:17:54.386Z	-
-F	evidence\WP-002\fh\FH-03.md	499	2026-12-10T04:17:54.386Z	-
-F	evidence\WP-002\fh\FH-04.md	1773	2026-12-10T04:17:54.386Z	-
-F	evidence\WP-002\fh\FH-05.md	500	2026-12-10T04:17:54.386Z	-
-F	evidence\WP-002\fh\FH-06.md	173	2026-12-10T04:17:54.386Z	-
-F	evidence\WP-002\fh\FH-07.md	190	2026-12-10T04:17:54.386Z	-
-F	evidence\WP-002\fh\FH-08.md	3830	2026-12-10T04:17:54.386Z	-
-F	evidence\WP-002\fh\FH-09.md	399	2026-12-10T04:17:54.386Z	-
-F	evidence\WP-002\fh\FH-10.md	663	2026-12-10T04:17:54.386Z	-
-F	evidence\WP-002\fh\FH-11.md	577	2026-12-10T04:17:54.386Z	-
-F	evidence\WP-002\fh\FH-12.md	626	2026-12-10T04:17:54.386Z	-
+F	evidence\WP-002\fh\FH-01.md	277	2026-12-10T04:31:25.366Z	-
+F	evidence\WP-002\fh\FH-02.md	411	2026-12-10T04:31:25.366Z	-
+F	evidence\WP-002\fh\FH-03.md	499	2026-12-10T04:31:25.366Z	-
+F	evidence\WP-002\fh\FH-04.md	1773	2026-12-10T04:31:25.366Z	-
+F	evidence\WP-002\fh\FH-05.md	500	2026-12-10T04:31:25.366Z	-
+F	evidence\WP-002\fh\FH-06.md	173	2026-12-10T04:31:25.366Z	-
+F	evidence\WP-002\fh\FH-07.md	190	2026-12-10T04:31:25.374Z	-
+F	evidence\WP-002\fh\FH-08.md	3830	2026-12-10T04:31:25.374Z	-
+F	evidence\WP-002\fh\FH-09.md	399	2026-12-10T04:31:25.374Z	-
+F	evidence\WP-002\fh\FH-10.md	663	2026-12-10T04:31:25.374Z	-
+F	evidence\WP-002\fh\FH-11.md	577	2026-12-10T04:31:25.374Z	-
+F	evidence\WP-002\fh\FH-12.md	626	2026-12-10T04:31:25.374Z	-
 D	evidence\WP-002\fh\raw	-	2026-12-10T04:17:22.537Z	-
 F	evidence\WP-002\fh\raw\fh02-compile-1.txt	1010	2026-12-09T17:49:31.931Z	-
 F	evidence\WP-002\fh\raw\fh02-harvest-1.txt	228	2026-12-09T17:50:42.347Z	-
@@ -286,25 +293,28 @@ F	evidence\WP-002\fh\raw\src\SkTr_FH05Quest.psc	337	2026-12-09T18:04:22.124Z	-
 F	evidence\WP-002\fh\raw\src\SkTr_FH06.psc	326	2026-12-09T17:28:39.134Z	-
 F	evidence\WP-002\fh\raw\src\SkTr_FH06b.psc	253	2026-12-09T17:36:44.488Z	-
 F	evidence\WP-002\fh\raw\src\SkTr_FH09.psc	410	2026-12-09T17:28:26.492Z	-
-F	evidence\WP-002\first-hour.md	2560	2026-12-10T04:17:54.386Z	-
-F	evidence\WP-002\freespace-before.txt	201	2026-12-10T04:19:08.774Z	-
-F	evidence\WP-002\game-build.txt	135	2026-12-10T04:17:49.289Z	-
-F	evidence\WP-002\game-copy.txt	362	2026-12-10T04:19:08.776Z	-
-F	evidence\WP-002\git-lfs.txt	93	2026-12-10T04:17:53.823Z	-
-F	evidence\WP-002\localdumps-reg.txt	5796	2026-12-10T04:17:53.870Z	-
-F	evidence\WP-002\night-settings.md	468	2026-12-10T04:17:53.901Z	-
-F	evidence\WP-002\node-version.txt	294	2026-12-10T04:19:08.771Z	-
-F	evidence\WP-002\overwrite-after-sf1edit.txt	161	2026-12-10T04:17:49.251Z	-
-F	evidence\WP-002\owned-creations-hashes.csv	5428	2026-12-10T04:17:53.410Z	-
-F	evidence\WP-002\owned-creations.md	298	2026-12-10T04:17:49.838Z	-
-F	evidence\WP-002\pip-freeze.txt	140	2026-12-10T04:17:53.760Z	-
-F	evidence\WP-002\powercfg-sleep.txt	541	2026-12-10T04:17:53.839Z	-
+F	evidence\WP-002\first-hour.md	2560	2026-12-10T04:31:25.374Z	-
+F	evidence\WP-002\freespace-before.txt	201	2026-12-10T04:37:59.018Z	-
+F	evidence\WP-002\game-build.txt	135	2026-12-10T04:31:19.910Z	-
+F	evidence\WP-002\game-copy.txt	362	2026-12-10T04:37:59.018Z	-
+F	evidence\WP-002\git-lfs.txt	93	2026-12-10T04:31:24.778Z	-
+F	evidence\WP-002\localdumps-reg.txt	5796	2026-12-10T04:31:24.826Z	-
+F	evidence\WP-002\night-settings.md	468	2026-12-10T04:31:24.849Z	-
+F	evidence\WP-002\node-version.txt	294	2026-12-10T04:37:59.016Z	-
+F	evidence\WP-002\overwrite-after-ck.txt	706	2026-12-10T04:29:30.891Z	-
+F	evidence\WP-002\overwrite-after-sf1edit.txt	161	2026-12-10T04:31:19.862Z	-
+F	evidence\WP-002\owned-creations-hashes.csv	5428	2026-12-10T04:31:24.144Z	-
+F	evidence\WP-002\owned-creations.md	298	2026-12-10T04:31:20.685Z	-
+F	evidence\WP-002\pip-freeze.txt	140	2026-12-10T04:31:24.562Z	-
+F	evidence\WP-002\powercfg-sleep.txt	541	2026-12-10T04:31:24.794Z	-
 F	evidence\WP-002\profile-saves-after.txt	445	2026-12-10T04:16:01.657Z	-
-F	evidence\WP-002\py-launcher.txt	88	2026-12-10T04:17:53.426Z	-
-D	evidence\WP-002\raw	-	2026-12-09T22:22:10.465Z	-
+F	evidence\WP-002\py-launcher.txt	88	2026-12-10T04:31:24.181Z	-
+D	evidence\WP-002\raw	-	2026-12-10T04:32:41.210Z	-
 F	evidence\WP-002\raw\admin-run.txt	1678	2026-12-09T15:56:52.548Z	-
 F	evidence\WP-002\raw\catalog-creations-hashes.csv	15853	2026-12-09T17:12:52.357Z	-
 F	evidence\WP-002\raw\ck-launch.md	1581	2026-12-09T16:15:53.952Z	-
+F	evidence\WP-002\raw\ck-process-2026-12-10T042414Z.txt	660	2026-12-10T04:24:14.035Z	-
+F	evidence\WP-002\raw\ck-process-2026-12-10T043241Z.txt	681	2026-12-10T04:32:41.217Z	-
 F	evidence\WP-002\raw\ckpe.md	2912	2026-12-09T16:22:59.970Z	-
 F	evidence\WP-002\raw\creationkitcustom-ini.txt	309	2026-12-09T16:22:39.668Z	-
 F	evidence\WP-002\raw\dev-listing.txt	6464	2026-12-09T17:03:36.031Z	-
@@ -313,6 +323,7 @@ F	evidence\WP-002\raw\freespace-before.txt	175	2026-12-09T15:22:21.226Z	-
 F	evidence\WP-002\raw\game-build.txt	1249	2026-12-09T15:35:05.940Z	-
 F	evidence\WP-002\raw\night-settings.md	1272	2026-12-09T15:57:08.636Z	-
 F	evidence\WP-002\raw\node-version.txt	218	2026-12-09T16:15:08.028Z	-
+F	evidence\WP-002\raw\overwrite-after-ck-g24.txt	706	2026-12-10T04:29:30.891Z	-
 F	evidence\WP-002\raw\owned-creations-hashes.csv	11688	2026-12-09T15:34:50.499Z	-
 F	evidence\WP-002\raw\real-saves-ini-hashes-after.txt	89247	2026-12-09T17:03:20.006Z	-
 F	evidence\WP-002\raw\real-saves-ini-hashes-before.txt	104346	2026-12-09T15:23:59.833Z	-
@@ -333,21 +344,21 @@ F	evidence\WP-002\raw\wabbajack-listing-before.txt	6348	2026-12-09T15:23:50.757Z
 F	evidence\WP-002\rc-idle.md	440	2026-12-10T00:25:10.848Z	-
 F	evidence\WP-002\real-saves-ini-hashes-after.txt	77785	2026-12-10T04:16:01.615Z	-
 F	evidence\WP-002\real-saves-ini-hashes-before.txt	77785	2026-12-10T03:41:47.455Z	-
-F	evidence\WP-002\sf1edit-run.md	412	2026-12-10T04:17:49.750Z	-
-F	evidence\WP-002\sf1edit-session.log	961500	2026-12-10T03:35:50.803Z	-
-F	evidence\WP-002\sf1edit-source.md	381	2026-12-10T04:17:49.750Z	-
-F	evidence\WP-002\shell.txt	447	2026-12-10T04:19:08.718Z	-
-F	evidence\WP-002\spriggit-version.txt	326	2026-12-10T04:17:49.838Z	-
+F	evidence\WP-002\sf1edit-run.md	412	2026-12-10T04:31:20.447Z	-
+F	evidence\WP-002\sf1edit-session.log	877195	2026-12-10T04:31:20.570Z	-
+F	evidence\WP-002\sf1edit-source.md	381	2026-12-10T04:31:20.447Z	-
+F	evidence\WP-002\shell.txt	447	2026-12-10T04:37:58.963Z	-
+F	evidence\WP-002\spriggit-version.txt	326	2026-12-10T04:31:20.685Z	-
 F	evidence\WP-002\starfield-ccc.txt	125	2026-12-10T04:12:24.943Z	-
-F	evidence\WP-002\starfield-modules.txt	6150	2026-12-10T04:17:53.917Z	-
+F	evidence\WP-002\starfield-modules.txt	6150	2026-12-10T04:31:24.874Z	-
 F	evidence\WP-002\steam-libraryfolders.vdf	1912	2026-12-09T09:02:23.768Z	-
-F	evidence\WP-002\steam-path.txt	177	2026-12-10T04:17:49.282Z	-
-F	evidence\WP-002\steam-root-listing.txt	5344	2026-12-10T04:17:49.171Z	-
-F	evidence\WP-002\tool-versions.json	7544	2026-12-10T04:17:54.202Z	-
-F	evidence\WP-002\toolchain.md	5905	2026-12-10T04:17:54.315Z	-
-F	evidence\WP-002\wabbajack-listing-after.txt	360	2026-12-10T04:17:49.207Z	-
-F	evidence\WP-002\wu-pause.txt	134	2026-12-10T04:17:53.886Z	-
-D	MO2	-	2026-12-10T04:15:28.550Z	-
+F	evidence\WP-002\steam-path.txt	177	2026-12-10T04:31:19.888Z	-
+F	evidence\WP-002\steam-root-listing.txt	5344	2026-12-10T04:31:19.777Z	-
+F	evidence\WP-002\tool-versions.json	7544	2026-12-10T04:31:25.160Z	-
+F	evidence\WP-002\toolchain.md	5905	2026-12-10T04:31:25.285Z	-
+F	evidence\WP-002\wabbajack-listing-after.txt	360	2026-12-10T04:31:19.809Z	-
+F	evidence\WP-002\wu-pause.txt	134	2026-12-10T04:31:24.845Z	-
+D	MO2	-	2026-12-10T04:37:39.886Z	-
 D	MO2\crashDumps	-	2026-12-09T15:58:18.716Z	-
 D	MO2\dlls	-	2024-08-04T08:17:49.312Z	-
 F	MO2\dlls\7z.dll	1641472	2024-08-04T08:12:29.991Z	-
@@ -429,19 +440,19 @@ F	MO2\licenses\transifex-cli.txt	11357	2023-07-14T12:15:46.970Z	-
 F	MO2\licenses\udis86.txt	1337	2020-05-20T15:02:27.274Z	-
 F	MO2\licenses\ValveFileVDF.txt	1120	2023-11-10T12:27:39.642Z	-
 F	MO2\licenses\zlib.txt	1003	2023-07-07T18:07:45.618Z	-
-D	MO2\logs	-	2026-12-10T04:12:24.578Z	-
-F	MO2\logs\mo_interface.log	823	2026-12-10T04:15:28.593Z	-
-F	MO2\logs\usvfs-2026-12-09_22-04-05.log	70756	2026-12-09T22:08:01.536Z	-
-F	MO2\logs\usvfs-2026-12-09_22-08-29.log	70738	2026-12-09T22:14:47.710Z	-
+D	MO2\logs	-	2026-12-10T04:32:17.484Z	-
+F	MO2\logs\mo_interface.log	825	2026-12-10T04:37:40.068Z	-
 F	MO2\logs\usvfs-2026-12-09_22-15-06.log	71373	2026-12-09T22:19:05.675Z	-
 F	MO2\logs\usvfs-2026-12-10_03-41-54.log	71168	2026-12-10T04:07:15.018Z	-
 F	MO2\logs\usvfs-2026-12-10_04-07-43.log	70751	2026-12-10T04:12:03.243Z	-
 F	MO2\logs\usvfs-2026-12-10_04-12-24.log	70760	2026-12-10T04:15:27.969Z	-
+F	MO2\logs\usvfs-2026-12-10_04-23-49.log	99424	2026-12-10T04:29:40.114Z	-
+F	MO2\logs\usvfs-2026-12-10_04-32-17.log	70667	2026-12-10T04:32:30.087Z	-
 D	MO2\loot	-	2024-08-04T08:15:21.542Z	-
 F	MO2\loot\loot.dll	9333248	2024-06-29T21:45:31.994Z	-
 F	MO2\loot\lootcli.exe	636416	2024-08-04T08:15:21.279Z	-
 F	MO2\ModOrganizer.exe	5028352	2024-08-04T08:17:47.703Z	-
-F	MO2\ModOrganizer.ini	3471	2026-12-10T04:15:28.550Z	-
+F	MO2\ModOrganizer.ini	3470	2026-12-10T04:37:39.886Z	-
 D	MO2\mods	-	2026-12-10T03:36:19.095Z	-
 D	MO2\mods\Catalog-Creations-2026-12-09	-	2026-12-09T17:12:52.358Z	-
 F	MO2\mods\Catalog-Creations-2026-12-09\adsammymilliwhale - main.ba2	1941540704	2026-08-12T13:40:44.053Z	-
@@ -643,7 +654,7 @@ F	MO2\mods\Owned-Creations-2026-12-09\sfta06 - voices_es.ba2	28527050	2026-04-14
 F	MO2\mods\Owned-Creations-2026-12-09\sfta06 - voices_fr.ba2	17855465	2026-04-14T23:05:12.706Z	-
 F	MO2\mods\Owned-Creations-2026-12-09\sfta06 - voices_ja.ba2	29382995	2026-04-14T23:05:12.719Z	-
 F	MO2\mods\Owned-Creations-2026-12-09\sfta06.esm	10364237	2026-04-14T23:05:12.723Z	-
-D	MO2\mods\SkipTracer-work	-	2026-12-09T18:08:21.014Z	-
+D	MO2\mods\SkipTracer-work	-	2026-12-10T04:37:50.548Z	-
 F	MO2\mods\SkipTracer-work\meta.ini	97	2026-12-09T18:21:48.450Z	-
 D	MO2\mods\SkipTracer-work\Scripts	-	2026-12-09T18:04:22.859Z	-
 D	MO2\mods\SkipTracer-work\Scripts\Fragments	-	2026-12-09T17:54:47.415Z	-
@@ -5754,7 +5765,7 @@ F	MO2\mods\Vanilla-Script-Sources\Scripts\Source\xxDefaultRefAmbushTrigger.psc	1
 F	MO2\nxmhandler.exe	125952	2024-08-04T08:15:14.473Z	-
 F	MO2\nxmhandler.ini	28	2026-12-09T15:58:30.665Z	-
 F	MO2\nxmhandler.log	0	2026-12-09T15:58:23.089Z	-
-D	MO2\overwrite	-	2026-12-09T18:08:21.014Z	-
+D	MO2\overwrite	-	2026-12-10T04:30:38.592Z	-
 D	MO2\platforms	-	2024-08-04T08:17:48.944Z	-
 F	MO2\platforms\qwindows.dll	911504	2024-05-08T11:10:09.000Z	-
 D	MO2\plugins	-	2026-12-09T15:58:20.127Z	-
@@ -6504,7 +6515,7 @@ F	MO2\profile-templates\SkTr-fresh\modlist.txt	137	2026-12-09T18:21:48.426Z	-
 F	MO2\profile-templates\SkTr-fresh\plugins.txt	411	2026-12-09T18:21:48.425Z	-
 D	MO2\profile-templates\SkTr-fresh\saves	-	2026-12-09T18:21:48.450Z	-
 F	MO2\profile-templates\SkTr-fresh\settings.ini	84	2026-12-09T18:21:48.426Z	-
-F	MO2\profile-templates\SkTr-fresh\StarfieldCustom.ini	245	2026-12-09T18:21:48.428Z	-
+F	MO2\profile-templates\SkTr-fresh\StarfieldCustom.ini	70	2026-12-10T04:23:08.463Z	-
 F	MO2\profile-templates\SkTr-fresh\StarfieldPrefs.ini	1059	2026-12-09T18:21:48.428Z	-
 D	MO2\profiles	-	2026-12-09T15:58:10.372Z	-
 D	MO2\profiles\SkTr-base	-	2026-12-09T17:12:19.076Z	-
@@ -6519,16 +6530,16 @@ F	MO2\profiles\SkTr-base\settings.ini	84	2026-12-09T18:21:48.439Z	-
 F	MO2\profiles\SkTr-base\Starfield.ccc	125	2026-12-09T17:05:23.558Z	-
 F	MO2\profiles\SkTr-base\StarfieldCustom.ini	306	2026-12-09T18:21:48.439Z	-
 F	MO2\profiles\SkTr-base\StarfieldPrefs.ini	1059	2026-12-09T18:21:48.439Z	-
-D	MO2\profiles\SkTr-ck	-	2026-12-09T18:08:41.343Z	-
+D	MO2\profiles\SkTr-ck	-	2026-12-10T04:37:39.872Z	-
 F	MO2\profiles\SkTr-ck\archives.txt	2	2026-12-09T18:21:48.433Z	-
-F	MO2\profiles\SkTr-ck\initweaks.ini	36	2026-12-09T18:08:41.339Z	-
+F	MO2\profiles\SkTr-ck\initweaks.ini	36	2026-12-10T04:37:39.868Z	-
 F	MO2\profiles\SkTr-ck\loadorder.txt	202	2026-12-09T18:21:48.432Z	-
 F	MO2\profiles\SkTr-ck\lockedorder.txt	161	2026-12-09T18:21:48.432Z	-
 F	MO2\profiles\SkTr-ck\modlist.txt	131	2026-12-09T18:21:48.432Z	-
 F	MO2\profiles\SkTr-ck\plugins.txt	204	2026-12-09T18:21:48.431Z	-
 D	MO2\profiles\SkTr-ck\saves	-	2026-12-09T15:58:10.372Z	-
-F	MO2\profiles\SkTr-ck\settings.ini	84	2026-12-09T18:21:48.433Z	-
-F	MO2\profiles\SkTr-ck\Starfield.ccc	125	2026-12-09T18:04:23.595Z	-
+F	MO2\profiles\SkTr-ck\settings.ini	84	2026-12-10T04:32:17.887Z	-
+F	MO2\profiles\SkTr-ck\Starfield.ccc	125	2026-12-10T04:32:17.910Z	-
 F	MO2\profiles\SkTr-ck\StarfieldCustom.ini	306	2026-12-09T18:21:48.434Z	-
 F	MO2\profiles\SkTr-ck\StarfieldPrefs.ini	1059	2026-12-09T18:21:48.434Z	-
 D	MO2\profiles\SkTr-dev	-	2026-12-10T04:15:28.548Z	-
@@ -6558,7 +6569,7 @@ F	MO2\profiles\SkTr-fresh\modlist.txt	137	2026-12-09T18:21:48.426Z	-
 F	MO2\profiles\SkTr-fresh\plugins.txt	411	2026-12-09T18:21:48.425Z	-
 D	MO2\profiles\SkTr-fresh\saves	-	2026-12-09T15:58:10.356Z	-
 F	MO2\profiles\SkTr-fresh\settings.ini	84	2026-12-09T18:21:48.426Z	-
-F	MO2\profiles\SkTr-fresh\StarfieldCustom.ini	245	2026-12-09T18:21:48.428Z	-
+F	MO2\profiles\SkTr-fresh\StarfieldCustom.ini	70	2026-12-10T04:23:08.463Z	-
 F	MO2\profiles\SkTr-fresh\StarfieldPrefs.ini	1059	2026-12-09T18:21:48.428Z	-
 D	MO2\profiles\SkTr-vanilla	-	2026-12-09T17:21:13.649Z	-
 F	MO2\profiles\SkTr-vanilla\archives.txt	2	2026-12-09T18:21:48.420Z	-
@@ -7794,7 +7805,7 @@ F	MO2\usvfs_proxy_x64.exe	1089024	2024-08-04T08:14:35.251Z	-
 F	MO2\usvfs_proxy_x86.exe	890368	2024-08-04T08:13:57.722Z	-
 F	MO2\usvfs_x64.dll	1854976	2024-08-04T08:14:29.507Z	-
 F	MO2\usvfs_x86.dll	1583616	2024-08-04T08:13:51.419Z	-
-D	MO2\webcache	-	2026-12-10T04:15:28.596Z	-
+D	MO2\webcache	-	2026-12-10T04:37:40.072Z	-
 D	MO2\webcache\data8	-	2026-12-09T15:58:18.715Z	-
 D	MO2\webcache\data8\0	-	2026-12-09T15:58:18.713Z	-
 D	MO2\webcache\data8\1	-	2026-12-09T15:58:18.713Z	-
@@ -7812,14 +7823,15 @@ D	MO2\webcache\data8\c	-	2026-12-09T15:58:18.715Z	-
 D	MO2\webcache\data8\d	-	2026-12-09T15:58:18.715Z	-
 D	MO2\webcache\data8\e	-	2026-12-09T15:58:18.715Z	-
 D	MO2\webcache\data8\f	-	2026-12-09T15:58:18.715Z	-
-F	MO2\webcache\nexus_cookies.dat	4	2026-12-10T04:15:28.596Z	-
+F	MO2\webcache\nexus_cookies.dat	4	2026-12-10T04:37:40.072Z	-
 D	repo	-	2026-12-10T00:25:38.730Z	-
-D	repo\.git	-	2026-12-10T04:18:27.812Z	-
-F	repo\.git\COMMIT_EDITMSG	540	2026-12-10T00:31:13.789Z	-
-F	repo\.git\config	373	2026-12-10T00:31:13.744Z	-
+D	repo\.git	-	2026-12-10T04:20:46.992Z	-
+F	repo\.git\AUTO_MERGE	41	2026-12-10T04:20:46.844Z	-
+F	repo\.git\COMMIT_EDITMSG	1352	2026-12-10T04:20:36.300Z	-
+F	repo\.git\config	441	2026-12-10T04:20:46.525Z	-
 F	repo\.git\description	73	2026-12-09T15:56:17.706Z	-
 F	repo\.git\FETCH_HEAD	1712	2026-12-10T03:30:57.025Z	-
-F	repo\.git\HEAD	26	2026-12-09T22:20:10.103Z	-
+F	repo\.git\HEAD	26	2026-12-10T04:20:46.532Z	-
 D	repo\.git\hooks	-	2026-12-09T15:56:17.758Z	-
 F	repo\.git\hooks\applypatch-msg.sample	478	2026-12-09T15:56:17.710Z	-
 F	repo\.git\hooks\commit-msg.sample	1972	2026-12-09T15:56:17.713Z	-
@@ -7835,16 +7847,17 @@ F	repo\.git\hooks\prepare-commit-msg.sample	1492	2026-12-09T15:56:17.748Z	-
 F	repo\.git\hooks\push-to-checkout.sample	2783	2026-12-09T15:56:17.752Z	-
 F	repo\.git\hooks\sendemail-validate.sample	2308	2026-12-09T15:56:17.755Z	-
 F	repo\.git\hooks\update.sample	3650	2026-12-09T15:56:17.759Z	-
-F	repo\.git\index	104630	2026-12-10T04:18:27.812Z	-
+F	repo\.git\index	107915	2026-12-10T04:20:46.991Z	-
 D	repo\.git\info	-	2026-12-10T03:30:57.202Z	-
 F	repo\.git\info\exclude	240	2026-12-09T15:56:17.762Z	-
 F	repo\.git\info\refs	1129	2026-12-10T03:30:57.202Z	-
 D	repo\.git\logs	-	2026-12-09T15:56:18.538Z	-
-F	repo\.git\logs\HEAD	600	2026-12-10T00:31:13.812Z	-
+F	repo\.git\logs\HEAD	1394	2026-12-10T04:20:46.855Z	-
 D	repo\.git\logs\refs	-	2026-12-09T15:56:18.538Z	-
-D	repo\.git\logs\refs\heads	-	2026-12-09T22:20:10.094Z	-
+D	repo\.git\logs\refs\heads	-	2026-12-10T04:20:46.436Z	-
 F	repo\.git\logs\refs\heads\main	208	2026-12-09T15:56:18.538Z	-
-F	repo\.git\logs\refs\heads\wp-002-pc	384	2026-12-10T00:31:13.812Z	-
+F	repo\.git\logs\refs\heads\wp-002-pc	1003	2026-12-10T04:20:46.855Z	-
+F	repo\.git\logs\refs\heads\wp-002-pc-local-c04100d-b3a6f0c	159	2026-12-10T04:20:46.436Z	-
 D	repo\.git\logs\refs\remotes	-	2026-12-09T15:56:18.529Z	-
 D	repo\.git\logs\refs\remotes\origin	-	2026-12-10T03:30:57.025Z	-
 D	repo\.git\logs\refs\remotes\origin\claude	-	2026-12-09T22:20:09.788Z	-
@@ -7859,7 +7872,131 @@ F	repo\.git\logs\refs\remotes\origin\wp-033-dialogue-index	163	2026-12-09T16:15:
 F	repo\.git\logs\refs\remotes\origin\wp-036-rewards-spec	157	2026-12-10T03:30:57.025Z	-
 F	repo\.git\logs\refs\remotes\origin\wp-037-pc-tools	157	2026-12-10T03:30:57.025Z	-
 F	repo\.git\logs\refs\remotes\origin\wp-039-title-check	157	2026-12-10T03:30:57.025Z	-
-D	repo\.git\objects	-	2026-12-10T03:30:57.202Z	-
+D	repo\.git\objects	-	2026-12-10T04:20:46.846Z	-
+D	repo\.git\objects\01	-	2026-12-10T04:20:27.999Z	-
+F	repo\.git\objects\01\ea8ccc88029146c3fdc5a7bcb6e30018949418	421	2026-12-10T04:20:27.999Z	-
+D	repo\.git\objects\04	-	2026-12-10T04:20:27.943Z	-
+F	repo\.git\objects\04\641c69dee7a4ebba27b7d7bf54dae368cb3cad	294	2026-12-10T04:20:27.943Z	-
+D	repo\.git\objects\0c	-	2026-12-10T04:20:27.957Z	-
+F	repo\.git\objects\0c\d9de9bbd252a9d61b7806991bd555dfbdf40eb	438	2026-12-10T04:20:27.957Z	-
+D	repo\.git\objects\1a	-	2026-12-10T04:20:27.969Z	-
+F	repo\.git\objects\1a\44b17cbbff654972eb0ec5d3340f5d9f3ab0bb	154	2026-12-10T04:20:27.968Z	-
+D	repo\.git\objects\1d	-	2026-12-10T04:20:36.262Z	-
+F	repo\.git\objects\1d\59738fa80b30f3f131b8144a947aee6c4abc85	316	2026-12-10T04:20:36.262Z	-
+D	repo\.git\objects\20	-	2026-12-10T04:20:27.984Z	-
+F	repo\.git\objects\20\af71289b345539021a3d3b65f90af91b2c7903	370	2026-12-10T04:20:27.982Z	-
+D	repo\.git\objects\24	-	2026-12-10T04:20:36.277Z	-
+F	repo\.git\objects\24\de7450a930d96a945a9f8729297795e57f28a5	605	2026-12-10T04:20:36.262Z	-
+D	repo\.git\objects\30	-	2026-12-10T04:20:27.979Z	-
+F	repo\.git\objects\30\718621d9284a4a76089dd964b560e477a1a9f5	255	2026-12-10T04:20:27.978Z	-
+D	repo\.git\objects\35	-	2026-12-10T04:20:27.943Z	-
+F	repo\.git\objects\35\53c1fbaad57750671712be1afac5afae091b6a	349	2026-12-10T04:20:27.943Z	-
+D	repo\.git\objects\39	-	2026-12-10T04:20:27.999Z	-
+F	repo\.git\objects\39\3a9b70b6c6674be7a304a0854b6675c8362c9b	2289	2026-12-10T04:20:27.999Z	-
+F	repo\.git\objects\39\e0654868d12f2b86bc5222407f2e7b5b0eaa6f	532579	2026-12-10T04:20:27.941Z	-
+D	repo\.git\objects\3d	-	2026-12-10T04:20:27.999Z	-
+F	repo\.git\objects\3d\b53acea6ea8cf9a3d66b8d2dc61fc4e54fd316	2362	2026-12-10T04:20:27.998Z	-
+D	repo\.git\objects\40	-	2026-12-10T04:20:27.987Z	-
+F	repo\.git\objects\40\52d71b5b8330c40e6925b5f1e693f1e325ccd3	832	2026-12-10T04:20:27.986Z	-
+D	repo\.git\objects\4e	-	2026-12-10T04:20:27.995Z	-
+F	repo\.git\objects\4e\3e9e482b1f9d34469e55072b700d7678d40d5b	123	2026-12-10T04:20:27.994Z	-
+D	repo\.git\objects\5f	-	2026-12-10T04:20:27.974Z	-
+F	repo\.git\objects\5f\edbe5beb50bcaaf1ca32c5764c6a25aaae761a	1533	2026-12-10T04:20:27.973Z	-
+D	repo\.git\objects\64	-	2026-12-10T04:20:28.017Z	-
+F	repo\.git\objects\64\baf58372f0bfc9f0848a9b6035a11691cd84cc	34805	2026-12-10T04:20:28.017Z	-
+D	repo\.git\objects\65	-	2026-12-10T04:20:27.970Z	-
+F	repo\.git\objects\65\234cd539d6ce791b7257e6a27a1d19030a5fbe	2935	2026-12-10T04:20:27.969Z	-
+D	repo\.git\objects\6b	-	2026-12-10T04:20:28.017Z	-
+F	repo\.git\objects\6b\6a0b2f711b7910621985407d05781402a3c9af	34800	2026-12-10T04:20:28.015Z	-
+D	repo\.git\objects\6e	-	2026-12-10T04:20:27.999Z	-
+F	repo\.git\objects\6e\2e2b3085509ec1aecf501d29e66eed31d15dbe	1832	2026-12-10T04:20:27.999Z	-
+D	repo\.git\objects\71	-	2026-12-10T04:20:27.957Z	-
+F	repo\.git\objects\71\995d6f221ff3b82454d989d5a3f8eb17928bd8	413	2026-12-10T04:20:27.957Z	-
+D	repo\.git\objects\73	-	2026-12-10T04:20:27.978Z	-
+F	repo\.git\objects\73\3e4bbfcb9311cc0650c6a72503951aa32d872d	2889	2026-12-10T04:20:27.977Z	-
+D	repo\.git\objects\74	-	2026-12-10T04:20:27.957Z	-
+F	repo\.git\objects\74\0b4cc16192acacd7d644d03b26d3a5be144a6a	402	2026-12-10T04:20:27.957Z	-
+F	repo\.git\objects\74\116629f89ba7d934f4d9566bb6cbf7b38c394b	209	2026-12-10T04:20:27.943Z	-
+D	repo\.git\objects\79	-	2026-12-10T04:20:27.976Z	-
+F	repo\.git\objects\79\fecbe92d4face940ca348164a360e18040ca01	1532	2026-12-10T04:20:46.677Z	-
+D	repo\.git\objects\80	-	2026-12-10T04:20:27.999Z	-
+F	repo\.git\objects\80\e356d5bc3f4a77d58f4b937a7a164e79a9708d	223	2026-12-10T04:20:27.999Z	-
+D	repo\.git\objects\83	-	2026-12-10T04:20:36.290Z	-
+F	repo\.git\objects\83\7b2a8da2d23aff24b76face5dfde814411088b	415	2026-12-10T04:20:46.677Z	-
+D	repo\.git\objects\88	-	2026-12-10T04:20:36.290Z	-
+F	repo\.git\objects\88\71f78b5680e81e6eeaef6bd79cce8204d7e22a	1559	2026-12-10T04:20:46.677Z	-
+D	repo\.git\objects\8a	-	2026-12-10T04:20:28.015Z	-
+F	repo\.git\objects\8a\8781ab0dce6f78254d9d592561cf231dabf37d	303	2026-12-10T04:20:27.999Z	-
+D	repo\.git\objects\8b	-	2026-12-10T04:20:27.999Z	-
+F	repo\.git\objects\8b\a46c89e95c012d1a620cf77c4f5f61fc1391e8	2184	2026-12-10T04:20:27.999Z	-
+D	repo\.git\objects\8e	-	2026-12-10T04:20:36.262Z	-
+F	repo\.git\objects\8e\8bca7588b847cf331b87db2b0f19b0f65bf980	126	2026-12-10T04:20:36.250Z	-
+D	repo\.git\objects\97	-	2026-12-10T04:20:27.943Z	-
+F	repo\.git\objects\97\3fc4a292b95a12233d6ee71951f121818e5eae	363	2026-12-10T04:20:27.943Z	-
+D	repo\.git\objects\9b	-	2026-12-10T04:20:36.293Z	-
+F	repo\.git\objects\9b\8ca46deb0ce1f3eaf017e9e4fa4c8f88654368	363	2026-12-10T04:20:46.677Z	-
+D	repo\.git\objects\9f	-	2026-12-10T04:20:27.899Z	-
+F	repo\.git\objects\9f\1fb5ec9f3183e529bd1cfc04d5c26f5519a1fd	1371	2026-12-10T04:20:27.899Z	-
+D	repo\.git\objects\a0	-	2026-12-10T04:20:27.997Z	-
+F	repo\.git\objects\a0\61b21d7118cc90b5568d527433067e106a5d17	233	2026-12-10T04:20:27.995Z	-
+D	repo\.git\objects\a7	-	2026-12-10T04:20:36.293Z	-
+F	repo\.git\objects\a7\199cb743ed15389e254171c7211c287f433a84	262	2026-12-10T04:20:46.677Z	-
+F	repo\.git\objects\a7\c2fd7b2b957d71860fb821ca5483d039a3a02b	768	2026-12-10T04:20:27.987Z	-
+D	repo\.git\objects\b1	-	2026-12-10T04:20:36.277Z	-
+F	repo\.git\objects\b1\b2efc0903dafa30c6a86e67873a588ec69479a	372	2026-12-10T04:20:46.677Z	-
+D	repo\.git\objects\b3	-	2026-12-10T04:20:36.300Z	-
+F	repo\.git\objects\b3\a6f0ce4c4793808e643d0a703f591c0415c420	953	2026-12-10T04:20:36.300Z	-
+D	repo\.git\objects\b6	-	2026-12-10T04:20:27.999Z	-
+F	repo\.git\objects\b6\6e0db892acb15789e0b115c9af1fb74cd9b27e	121	2026-12-10T04:20:27.999Z	-
+F	repo\.git\objects\b6\9d4934eaf5ef34ba9a43e53fe3ffd3cfd5bb94	1077	2026-12-10T04:20:27.990Z	-
+D	repo\.git\objects\ba	-	2026-12-10T04:20:27.999Z	-
+F	repo\.git\objects\ba\55a921bbaa6610b8d615110ba8f3909cc5b13c	1851	2026-12-10T04:20:27.999Z	-
+D	repo\.git\objects\bc	-	2026-12-10T04:20:27.957Z	-
+F	repo\.git\objects\bc\fddf7a446045fb2fc1c0616c31d4a19a5dddbd	306	2026-12-10T04:20:27.957Z	-
+D	repo\.git\objects\bf	-	2026-12-10T04:20:27.967Z	-
+F	repo\.git\objects\bf\0412da6c83de6e5c79af2bf126bf73e8356ef2	182	2026-12-10T04:20:27.954Z	-
+F	repo\.git\objects\bf\fe8be6e0907bf573137d5e3f4cb0e464634841	201	2026-12-10T04:20:27.966Z	-
+D	repo\.git\objects\c1	-	2026-12-10T04:20:27.992Z	-
+F	repo\.git\objects\c1\6495284a18737db19defa9cd01fb9f7067a8a8	1025	2026-12-10T04:20:27.991Z	-
+D	repo\.git\objects\ca	-	2026-12-10T04:20:27.999Z	-
+F	repo\.git\objects\ca\33027a792b3eb1e0a2c04fddb624c5a3145b8f	953	2026-12-10T04:20:27.999Z	-
+D	repo\.git\objects\cb	-	2026-12-10T04:20:36.293Z	-
+F	repo\.git\objects\cb\42d658fc0c14b9b2a131de890498292f89b10f	309	2026-12-10T04:20:46.677Z	-
+D	repo\.git\objects\d3	-	2026-12-10T04:20:27.986Z	-
+F	repo\.git\objects\d3\3f767867d8beeb06fc434965f991cdd7c0fcdb	1376	2026-12-10T04:20:27.965Z	-
+F	repo\.git\objects\d3\862f426626499c74f188dab3cc38bac6ab9f73	832	2026-12-10T04:20:27.984Z	-
+D	repo\.git\objects\d4	-	2026-12-10T04:20:27.998Z	-
+F	repo\.git\objects\d4\27af45053d00765d693c68311b68429d787fe5	499	2026-12-10T04:20:27.906Z	-
+F	repo\.git\objects\d4\30b2984bec286b846f312b08e4a474e304a2a4	3061	2026-12-10T04:20:27.997Z	-
+F	repo\.git\objects\d4\743c5404ff0a9876ff110c02af4721b2a4b58c	235	2026-12-10T04:20:27.992Z	-
+F	repo\.git\objects\d4\c75e0ed0c30660bd3a14b2978a75e518aba4f4	687	2026-12-10T04:20:27.988Z	-
+D	repo\.git\objects\d7	-	2026-12-10T04:20:46.846Z	-
+F	repo\.git\objects\d7\e9138edb0f3dcb282c55f9a52b503ae12fd6b4	955	2026-12-10T04:20:46.846Z	-
+D	repo\.git\objects\db	-	2026-12-10T04:20:36.277Z	-
+F	repo\.git\objects\db\02a9497c88681e485beb54a90bc9039b672c7f	1500	2026-12-10T04:20:46.677Z	-
+D	repo\.git\objects\dd	-	2026-12-10T04:20:27.906Z	-
+F	repo\.git\objects\dd\788990ea0deade91b6700fca21a9c679d902ae	2877	2026-12-10T04:20:27.906Z	-
+D	repo\.git\objects\df	-	2026-12-10T04:20:27.999Z	-
+F	repo\.git\objects\df\405a93763adf8983188045e0bcf6eb69789a3b	2269	2026-12-10T04:20:27.999Z	-
+D	repo\.git\objects\e8	-	2026-12-10T04:20:27.975Z	-
+F	repo\.git\objects\e8\60253c3db6825c790d9d23fad7787edec1a5e7	2030	2026-12-10T04:20:27.974Z	-
+D	repo\.git\objects\e9	-	2026-12-10T04:20:27.982Z	-
+F	repo\.git\objects\e9\9955d249d5c8254b4c1d3fd93238dbb4525f15	569	2026-12-10T04:20:27.981Z	-
+D	repo\.git\objects\eb	-	2026-12-10T04:20:27.954Z	-
+F	repo\.git\objects\eb\a8f3f777c6182904014001229638fb1c6d642e	167	2026-12-10T04:20:27.943Z	-
+D	repo\.git\objects\ed	-	2026-12-10T04:20:36.277Z	-
+F	repo\.git\objects\ed\1f3254bec1f4ea5d0ddeda11a6132f6019d821	100	2026-12-10T04:20:36.277Z	-
+D	repo\.git\objects\f2	-	2026-12-10T04:20:27.957Z	-
+F	repo\.git\objects\f2\b05c158c548ddb0880fdac867476aac39ccf19	1820	2026-12-10T04:20:27.955Z	-
+D	repo\.git\objects\f3	-	2026-12-10T04:20:27.999Z	-
+F	repo\.git\objects\f3\8a1901f6c1bfe326fdc8e752dec972b073f020	1633	2026-12-10T04:20:27.999Z	-
+D	repo\.git\objects\f7	-	2026-12-10T04:20:27.943Z	-
+F	repo\.git\objects\f7\c6a5af3bc8b63ac237f8ab5bb9a35033f3117d	986	2026-12-10T04:20:27.943Z	-
+D	repo\.git\objects\fb	-	2026-12-10T04:20:36.277Z	-
+F	repo\.git\objects\fb\571b163af9d2204818a6328de05e63b25fca36	101	2026-12-10T04:20:36.277Z	-
+F	repo\.git\objects\fb\a97219f5efa30269e18f51382d588c17f87a53	6975	2026-12-10T04:20:27.980Z	-
+D	repo\.git\objects\ff	-	2026-12-10T04:20:27.906Z	-
+F	repo\.git\objects\ff\6b872d5e3dec06247b832b2b0db7de2614b246	240	2026-12-10T04:20:27.906Z	-
 D	repo\.git\objects\info	-	2026-12-10T03:30:57.202Z	-
 F	repo\.git\objects\info\packs	107	2026-12-10T03:30:57.202Z	-
 D	repo\.git\objects\pack	-	2026-12-10T03:30:57.165Z	-
@@ -7868,13 +8005,14 @@ F	repo\.git\objects\pack\pack-43ea4c841a62b8e4282eb4355b8b9617b0aefb86.idx	24788
 F	repo\.git\objects\pack\pack-43ea4c841a62b8e4282eb4355b8b9617b0aefb86.pack	694260	2026-12-10T00:25:52.570Z	-
 F	repo\.git\objects\pack\pack-43ea4c841a62b8e4282eb4355b8b9617b0aefb86.rev	3440	2026-12-09T22:20:09.723Z	-
 F	repo\.git\objects\pack\pack-902f3b360514bb5afaa5cbc98ce05008056c14e9.idx	10648	2026-12-10T03:30:57.151Z	-
-F	repo\.git\objects\pack\pack-902f3b360514bb5afaa5cbc98ce05008056c14e9.pack	2292272	2026-12-10T03:30:57.151Z	-
+F	repo\.git\objects\pack\pack-902f3b360514bb5afaa5cbc98ce05008056c14e9.pack	2292272	2026-12-10T04:20:46.677Z	-
 F	repo\.git\objects\pack\pack-902f3b360514bb5afaa5cbc98ce05008056c14e9.rev	1420	2026-12-10T03:30:57.151Z	-
 F	repo\.git\packed-refs	288	2026-12-09T15:56:18.523Z	-
 D	repo\.git\refs	-	2026-12-09T15:56:18.523Z	-
-D	repo\.git\refs\heads	-	2026-12-10T00:31:13.812Z	-
+D	repo\.git\refs\heads	-	2026-12-10T04:20:46.855Z	-
 F	repo\.git\refs\heads\main	41	2026-12-09T15:56:18.538Z	-
-F	repo\.git\refs\heads\wp-002-pc	41	2026-12-10T00:31:13.812Z	-
+F	repo\.git\refs\heads\wp-002-pc	41	2026-12-10T04:20:46.855Z	-
+F	repo\.git\refs\heads\wp-002-pc-local-c04100d-b3a6f0c	41	2026-12-10T04:20:46.436Z	-
 D	repo\.git\refs\remotes	-	2026-12-09T15:56:18.523Z	-
 D	repo\.git\refs\remotes\origin	-	2026-12-10T03:30:57.025Z	-
 D	repo\.git\refs\remotes\origin\claude	-	2026-12-09T22:20:09.792Z	-
@@ -7893,7 +8031,7 @@ D	repo\.git\refs\tags	-	2026-12-09T15:56:18.327Z	-
 F	repo\.gitattributes	2485	2026-12-09T15:56:18.552Z	-
 F	repo\.gitignore	840	2026-12-09T15:56:18.552Z	-
 D	repo\.unlazy	-	2026-12-10T00:25:38.746Z	-
-D	repo\.unlazy\locks	-	2026-12-10T04:18:36.379Z	-
+D	repo\.unlazy\locks	-	2026-12-10T04:31:40.517Z	-
 D	repo\.venv	-	2026-12-09T15:56:18.789Z	-
 D	repo\.venv\Include	-	2026-12-09T15:56:18.785Z	-
 D	repo\.venv\Lib	-	2026-12-09T15:56:18.789Z	-
@@ -10829,10 +10967,10 @@ F	repo\docs\gate-results.md	997	2026-12-09T15:56:18.556Z	-
 F	repo\docs\naming.md	5273	2026-12-09T15:56:18.556Z	-
 D	repo\docs\parts	-	2026-12-09T22:24:24.059Z	-
 F	repo\docs\parts\.gitkeep	0	2026-12-09T15:56:18.556Z	-
-D	repo\docs\parts\WP-002	-	2026-12-09T22:24:24.059Z	-
-F	repo\docs\parts\WP-002\ck-paths.md	744	2026-12-10T04:17:53.917Z	-
-F	repo\docs\parts\WP-002\first-hour.md	2560	2026-12-10T04:17:54.386Z	-
-F	repo\docs\parts\WP-002\toolchain.md	5905	2026-12-10T04:17:54.315Z	-
+D	repo\docs\parts\WP-002	-	2026-12-10T04:20:46.684Z	-
+F	repo\docs\parts\WP-002\ck-paths.md	968	2026-12-10T04:31:24.874Z	-
+F	repo\docs\parts\WP-002\first-hour.md	2560	2026-12-10T04:31:25.374Z	-
+F	repo\docs\parts\WP-002\toolchain.md	5905	2026-12-10T04:31:25.285Z	-
 D	repo\docs\parts\WP-003	-	2026-12-09T15:56:18.556Z	-
 F	repo\docs\parts\WP-003\questions.md	3602	2026-12-09T15:56:18.556Z	-
 D	repo\docs\parts\WP-004	-	2026-12-09T22:20:09.876Z	-
@@ -10978,72 +11116,73 @@ F	repo\tests\gates\PREP-B1\fixtures\stability\B-save2.dump.txt	2922	2026-12-09T2
 F	repo\tests\gates\PREP-B1\leaf-prep-b1-tooling.md	18351	2026-12-09T22:20:09.883Z	-
 F	repo\tests\gates\PREP-B1\wp-004-block.md	3350	2026-12-09T22:20:09.883Z	-
 F	repo\tests\gates\PREP-B1\wp-007-block.md	4364	2026-12-09T22:20:09.883Z	-
-D	repo\tests\gates\WP-002	-	2026-12-10T04:18:36.377Z	-
+D	repo\tests\gates\WP-002	-	2026-12-10T04:31:40.511Z	-
 F	repo\tests\gates\WP-002\.gitattributes	349	2026-12-09T22:20:09.883Z	-
 F	repo\tests\gates\WP-002\approvals-snapshot.md	6807	2026-12-09T22:20:09.883Z	-
-D	repo\tests\gates\WP-002\evidence	-	2026-12-10T04:17:54.535Z	-
-F	repo\tests\gates\WP-002\evidence\admin-installs.md	448	2026-12-10T04:17:53.901Z	-
-F	repo\tests\gates\WP-002\evidence\appmanifest_2722710.acf	835	2026-12-05T16:35:02.484Z	-
-F	repo\tests\gates\WP-002\evidence\approval-tests.md	1045	2026-12-10T00:25:10.848Z	-
-F	repo\tests\gates\WP-002\evidence\ck-launch.md	331	2026-12-10T04:17:53.901Z	-
-F	repo\tests\gates\WP-002\evidence\ck-load.log	4272	2026-12-10T04:17:53.901Z	-
-F	repo\tests\gates\WP-002\evidence\ck-paths.md	744	2026-12-10T04:17:53.917Z	-
-F	repo\tests\gates\WP-002\evidence\ck-steam.md	363	2026-12-10T04:17:49.710Z	-
-F	repo\tests\gates\WP-002\evidence\ckpe.md	897	2026-12-10T04:17:53.901Z	-
+D	repo\tests\gates\WP-002\evidence	-	2026-12-10T04:31:25.521Z	-
+F	repo\tests\gates\WP-002\evidence\admin-installs.md	448	2026-12-10T04:31:24.849Z	-
+F	repo\tests\gates\WP-002\evidence\appmanifest_2722710.acf	826	2026-12-10T04:31:25.622Z	-
+F	repo\tests\gates\WP-002\evidence\approval-tests.md	1681	2026-12-10T04:31:07.319Z	-
+F	repo\tests\gates\WP-002\evidence\ck-launch.md	510	2026-12-10T04:31:24.849Z	-
+F	repo\tests\gates\WP-002\evidence\ck-load.log	4272	2026-12-10T04:31:24.857Z	-
+F	repo\tests\gates\WP-002\evidence\ck-paths.md	968	2026-12-10T04:31:24.874Z	-
+F	repo\tests\gates\WP-002\evidence\ck-process.txt	660	2026-12-10T04:24:14.035Z	-
+F	repo\tests\gates\WP-002\evidence\ck-steam.md	363	2026-12-10T04:31:20.380Z	-
+F	repo\tests\gates\WP-002\evidence\ckpe.md	897	2026-12-10T04:31:24.857Z	-
 F	repo\tests\gates\WP-002\evidence\creationkitcustom-ini.txt	309	2026-12-09T16:22:39.668Z	-
-D	repo\tests\gates\WP-002\evidence\dev-config	-	2026-12-10T04:17:54.441Z	-
-F	repo\tests\gates\WP-002\evidence\dev-config\ModOrganizer.ini	3471	2026-12-10T04:15:28.550Z	-
-D	repo\tests\gates\WP-002\evidence\dev-config\profiles	-	2026-12-10T04:17:54.456Z	-
-D	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-base	-	2026-12-10T04:17:54.441Z	-
+D	repo\tests\gates\WP-002\evidence\dev-config	-	2026-12-10T04:31:25.429Z	-
+F	repo\tests\gates\WP-002\evidence\dev-config\ModOrganizer.ini	3469	2026-12-10T04:31:25.777Z	-
+D	repo\tests\gates\WP-002\evidence\dev-config\profiles	-	2026-12-10T04:31:25.448Z	-
+D	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-base	-	2026-12-10T04:31:25.429Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-base\lockedorder.txt	161	2026-12-09T18:21:48.437Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-base\modlist.txt	137	2026-12-09T18:21:48.438Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-base\plugins.txt	211	2026-12-09T18:21:48.436Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-base\settings.ini	84	2026-12-09T18:21:48.439Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-base\StarfieldCustom.ini	306	2026-12-09T18:21:48.439Z	-
-D	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-ck	-	2026-12-10T04:17:54.441Z	-
-F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-ck\lockedorder.txt	161	2026-12-09T18:21:48.432Z	-
-F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-ck\modlist.txt	131	2026-12-09T18:21:48.432Z	-
-F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-ck\plugins.txt	204	2026-12-09T18:21:48.431Z	-
-F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-ck\settings.ini	84	2026-12-09T18:21:48.433Z	-
+D	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-ck	-	2026-12-10T04:31:25.443Z	-
+F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-ck\lockedorder.txt	107	2026-12-10T04:29:41.698Z	-
+F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-ck\modlist.txt	304	2026-12-10T04:23:50.273Z	-
+F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-ck\plugins.txt	185	2026-12-10T04:29:41.668Z	-
+F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-ck\settings.ini	84	2026-12-10T04:23:50.287Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-ck\StarfieldCustom.ini	306	2026-12-09T18:21:48.434Z	-
-D	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-dev	-	2026-12-10T04:17:54.456Z	-
+D	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-dev	-	2026-12-10T04:31:25.448Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-dev\lockedorder.txt	328	2026-12-10T04:15:28.548Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-dev\modlist.txt	275	2026-12-09T18:23:32.506Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-dev\plugins.txt	1719	2026-12-09T18:25:00.310Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-dev\settings.ini	84	2026-12-10T04:12:24.913Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-dev\StarfieldCustom.ini	317	2026-12-09T18:21:48.464Z	-
-D	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-fresh	-	2026-12-10T04:17:54.456Z	-
+D	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-fresh	-	2026-12-10T04:31:25.448Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-fresh\lockedorder.txt	382	2026-12-09T18:21:48.425Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-fresh\modlist.txt	137	2026-12-09T18:21:48.426Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-fresh\plugins.txt	411	2026-12-09T18:21:48.425Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-fresh\settings.ini	84	2026-12-09T18:21:48.426Z	-
-F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-fresh\StarfieldCustom.ini	245	2026-12-09T18:21:48.428Z	-
-D	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-vanilla	-	2026-12-10T04:17:54.456Z	-
+F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-fresh\StarfieldCustom.ini	70	2026-12-10T04:23:08.463Z	-
+D	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-vanilla	-	2026-12-10T04:31:25.448Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-vanilla\lockedorder.txt	382	2026-12-09T18:21:48.420Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-vanilla\modlist.txt	137	2026-12-09T18:21:48.420Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-vanilla\plugins.txt	411	2026-12-09T18:21:48.418Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-vanilla\settings.ini	84	2026-12-09T18:21:48.420Z	-
 F	repo\tests\gates\WP-002\evidence\dev-config\profiles\SkTr-vanilla\StarfieldCustom.ini	306	2026-12-09T18:21:48.422Z	-
-F	repo\tests\gates\WP-002\evidence\dev-listing.txt	4482547	2026-12-10T04:17:49.114Z	-
+F	repo\tests\gates\WP-002\evidence\dev-listing.txt	4493704	2026-12-10T04:31:19.724Z	-
 F	repo\tests\gates\WP-002\evidence\dev-session.md	934	2026-12-10T04:16:15.070Z	-
-D	repo\tests\gates\WP-002\evidence\fh	-	2026-12-10T04:17:54.472Z	-
-F	repo\tests\gates\WP-002\evidence\fh\FH-01.md	277	2026-12-10T04:17:54.380Z	-
-F	repo\tests\gates\WP-002\evidence\fh\FH-02.md	411	2026-12-10T04:17:54.386Z	-
-F	repo\tests\gates\WP-002\evidence\fh\FH-03.md	499	2026-12-10T04:17:54.386Z	-
-F	repo\tests\gates\WP-002\evidence\fh\FH-04.md	1773	2026-12-10T04:17:54.386Z	-
-F	repo\tests\gates\WP-002\evidence\fh\FH-05.md	500	2026-12-10T04:17:54.386Z	-
-F	repo\tests\gates\WP-002\evidence\fh\FH-06.md	173	2026-12-10T04:17:54.386Z	-
-F	repo\tests\gates\WP-002\evidence\fh\FH-07.md	190	2026-12-10T04:17:54.386Z	-
-F	repo\tests\gates\WP-002\evidence\fh\FH-08.md	3830	2026-12-10T04:17:54.386Z	-
-F	repo\tests\gates\WP-002\evidence\fh\FH-09.md	399	2026-12-10T04:17:54.386Z	-
-F	repo\tests\gates\WP-002\evidence\fh\FH-10.md	663	2026-12-10T04:17:54.386Z	-
-F	repo\tests\gates\WP-002\evidence\fh\FH-11.md	577	2026-12-10T04:17:54.386Z	-
-F	repo\tests\gates\WP-002\evidence\fh\FH-12.md	626	2026-12-10T04:17:54.386Z	-
-D	repo\tests\gates\WP-002\evidence\fh\raw	-	2026-12-10T04:17:54.519Z	-
+D	repo\tests\gates\WP-002\evidence\fh	-	2026-12-10T04:31:25.469Z	-
+F	repo\tests\gates\WP-002\evidence\fh\FH-01.md	277	2026-12-10T04:31:25.366Z	-
+F	repo\tests\gates\WP-002\evidence\fh\FH-02.md	411	2026-12-10T04:31:25.366Z	-
+F	repo\tests\gates\WP-002\evidence\fh\FH-03.md	499	2026-12-10T04:31:25.366Z	-
+F	repo\tests\gates\WP-002\evidence\fh\FH-04.md	1773	2026-12-10T04:31:25.366Z	-
+F	repo\tests\gates\WP-002\evidence\fh\FH-05.md	500	2026-12-10T04:31:25.366Z	-
+F	repo\tests\gates\WP-002\evidence\fh\FH-06.md	173	2026-12-10T04:31:25.366Z	-
+F	repo\tests\gates\WP-002\evidence\fh\FH-07.md	190	2026-12-10T04:31:25.374Z	-
+F	repo\tests\gates\WP-002\evidence\fh\FH-08.md	3830	2026-12-10T04:31:25.374Z	-
+F	repo\tests\gates\WP-002\evidence\fh\FH-09.md	399	2026-12-10T04:31:25.374Z	-
+F	repo\tests\gates\WP-002\evidence\fh\FH-10.md	663	2026-12-10T04:31:25.374Z	-
+F	repo\tests\gates\WP-002\evidence\fh\FH-11.md	577	2026-12-10T04:31:25.374Z	-
+F	repo\tests\gates\WP-002\evidence\fh\FH-12.md	626	2026-12-10T04:31:25.374Z	-
+D	repo\tests\gates\WP-002\evidence\fh\raw	-	2026-12-10T04:31:25.521Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh02-compile-1.txt	1010	2026-12-09T17:49:31.931Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh02-harvest-1.txt	228	2026-12-09T17:50:42.347Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh02-harvest-2.txt	541	2026-12-09T17:54:47.487Z	-
-D	repo\tests\gates\WP-002\evidence\fh\raw\fh03-files	-	2026-12-10T04:17:54.519Z	-
+D	repo\tests\gates\WP-002\evidence\fh\raw\fh03-files	-	2026-12-10T04:31:25.505Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh03-files\A-save1.esm	872	2026-12-09T18:01:19.443Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh03-files\A-save2.esm	1107	2026-12-09T18:01:50.107Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh03-files\B-convert1.esm	403	2026-12-09T17:55:12.218Z	-
@@ -11056,16 +11195,16 @@ F	repo\tests\gates\WP-002\evidence\fh\raw\fh03-sf1edit.txt	1194	2026-12-09T18:03
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-roundtrip.esm	637	2026-12-10T03:28:54.241Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-sf1edit-in.txt	3559	2026-12-10T03:29:58.363Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-sf1edit-out.txt	3560	2026-12-10T03:30:14.490Z	-
-F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-spriggit-deserialize-1.txt	3122	2026-12-10T03:28:54.268Z	-
+F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-spriggit-deserialize-1.txt	3117	2026-12-10T04:31:25.876Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-spriggit-deserialize-2.txt	2593	2026-12-10T01:09:28.096Z	-
-F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-spriggit-serialize-1.txt	3837	2026-12-09T22:26:07.424Z	-
-F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-spriggit-serialize-2.txt	3621	2026-12-10T01:09:27.918Z	-
-F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-spriggit-serialize-3.txt	4262	2026-12-10T03:28:36.164Z	-
-D	repo\tests\gates\WP-002\evidence\fh\raw\fh04-yaml	-	2026-12-10T04:17:54.519Z	-
-D	repo\tests\gates\WP-002\evidence\fh\raw\fh04-yaml\Quests	-	2026-12-10T04:17:54.519Z	-
-D	repo\tests\gates\WP-002\evidence\fh\raw\fh04-yaml\Quests\SkTr_Proto_FH02 - 000807_SkTr_Proto_WP002.esm	-	2026-12-10T04:17:54.519Z	-
+F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-spriggit-serialize-1.txt	3835	2026-12-10T04:31:25.885Z	-
+F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-spriggit-serialize-2.txt	3619	2026-12-10T04:31:25.890Z	-
+F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-spriggit-serialize-3.txt	4257	2026-12-10T04:31:25.890Z	-
+D	repo\tests\gates\WP-002\evidence\fh\raw\fh04-yaml	-	2026-12-10T04:31:25.505Z	-
+D	repo\tests\gates\WP-002\evidence\fh\raw\fh04-yaml\Quests	-	2026-12-10T04:31:25.505Z	-
+D	repo\tests\gates\WP-002\evidence\fh\raw\fh04-yaml\Quests\SkTr_Proto_FH02 - 000807_SkTr_Proto_WP002.esm	-	2026-12-10T04:31:25.505Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-yaml\Quests\SkTr_Proto_FH02 - 000807_SkTr_Proto_WP002.esm\RecordData.yaml	546	2026-12-10T03:28:33.553Z	-
-D	repo\tests\gates\WP-002\evidence\fh\raw\fh04-yaml\Quests\SkTr_Proto_FH03B - 000800_SkTr_Proto_WP002.esm	-	2026-12-10T04:17:54.519Z	-
+D	repo\tests\gates\WP-002\evidence\fh\raw\fh04-yaml\Quests\SkTr_Proto_FH03B - 000800_SkTr_Proto_WP002.esm	-	2026-12-10T04:31:25.505Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-yaml\Quests\SkTr_Proto_FH03B - 000800_SkTr_Proto_WP002.esm\RecordData.yaml	517	2026-12-10T03:28:33.548Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-yaml\RecordData.yaml	327	2026-12-10T03:28:33.615Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh04-yaml\spriggit-meta.json	136	2026-12-10T03:28:33.676Z	-
@@ -11085,13 +11224,13 @@ F	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-peak-loose-names.csv	6728	2026-1
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-peak-loose.csv	7706	2026-12-10T04:05:19.409Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-peak-vanilla-control.csv	6362	2026-12-10T04:05:52.346Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-sf1edit.txt	2518	2026-12-10T03:35:50.693Z	-
-D	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml	-	2026-12-10T04:17:54.519Z	-
-D	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\Quests	-	2026-12-10T04:17:54.519Z	-
-D	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\Quests\SkTr_Proto_FH08BQuest - 000800_SkTr_Proto_FH08B.esm	-	2026-12-10T04:17:54.519Z	-
-D	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\Quests\SkTr_Proto_FH08BQuest - 000800_SkTr_Proto_FH08B.esm\DialogTopics	-	2026-12-10T04:17:54.519Z	-
-D	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\Quests\SkTr_Proto_FH08BQuest - 000800_SkTr_Proto_FH08B.esm\DialogTopics\000801_SkTr_Proto_FH08B.esm	-	2026-12-10T04:17:54.519Z	-
+D	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml	-	2026-12-10T04:31:25.517Z	-
+D	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\Quests	-	2026-12-10T04:31:25.517Z	-
+D	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\Quests\SkTr_Proto_FH08BQuest - 000800_SkTr_Proto_FH08B.esm	-	2026-12-10T04:31:25.517Z	-
+D	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\Quests\SkTr_Proto_FH08BQuest - 000800_SkTr_Proto_FH08B.esm\DialogTopics	-	2026-12-10T04:31:25.517Z	-
+D	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\Quests\SkTr_Proto_FH08BQuest - 000800_SkTr_Proto_FH08B.esm\DialogTopics\000801_SkTr_Proto_FH08B.esm	-	2026-12-10T04:31:25.517Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\Quests\SkTr_Proto_FH08BQuest - 000800_SkTr_Proto_FH08B.esm\DialogTopics\000801_SkTr_Proto_FH08B.esm\RecordData.yaml	227	2026-12-10T03:35:30.170Z	-
-D	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\Quests\SkTr_Proto_FH08BQuest - 000800_SkTr_Proto_FH08B.esm\DialogTopics\000801_SkTr_Proto_FH08B.esm\Responses	-	2026-12-10T04:17:54.519Z	-
+D	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\Quests\SkTr_Proto_FH08BQuest - 000800_SkTr_Proto_FH08B.esm\DialogTopics\000801_SkTr_Proto_FH08B.esm\Responses	-	2026-12-10T04:31:25.517Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\Quests\SkTr_Proto_FH08BQuest - 000800_SkTr_Proto_FH08B.esm\DialogTopics\000801_SkTr_Proto_FH08B.esm\Responses\000802_SkTr_Proto_FH08B.esm.yaml	392	2026-12-10T03:35:30.178Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\Quests\SkTr_Proto_FH08BQuest - 000800_SkTr_Proto_FH08B.esm\RecordData.yaml	191	2026-12-10T03:35:30.170Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\RecordData.yaml	305	2026-12-10T03:35:30.170Z	-
@@ -11099,7 +11238,7 @@ F	repo\tests\gates\WP-002\evidence\fh\raw\fh08b-yaml\spriggit-meta.json	131	2026
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh10-idle-start.txt	170	2026-12-09T22:25:44.857Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh10-result.txt	926	2026-12-10T00:20:00.588Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh10-shell.txt	317	2026-12-10T00:19:51.369Z	-
-F	repo\tests\gates\WP-002\evidence\fh\raw\fh11-real-saves-ini-compare.txt	570	2026-12-09T22:19:53.145Z	-
+F	repo\tests\gates\WP-002\evidence\fh\raw\fh11-real-saves-ini-compare.txt	568	2026-12-10T04:31:25.982Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\fh12-compile.txt	292	2026-12-09T22:14:23.248Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\papyrus-fh05.log	109277	2026-12-09T18:19:52.848Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\papyrus-fh08-baseline-noba2.log	77728	2026-12-09T22:14:28.303Z	-
@@ -11111,7 +11250,7 @@ F	repo\tests\gates\WP-002\evidence\fh\raw\papyrus-run1.log	43631	2026-12-09T17:3
 F	repo\tests\gates\WP-002\evidence\fh\raw\papyrus-run2.log	38711	2026-12-09T17:40:48.421Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\sf1edit-lookup.txt	245	2026-12-09T17:42:55.048Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\SkTr_FH08B.psc	564	2026-12-10T03:36:10.616Z	-
-D	repo\tests\gates\WP-002\evidence\fh\raw\src	-	2026-12-10T04:17:54.535Z	-
+D	repo\tests\gates\WP-002\evidence\fh\raw\src	-	2026-12-10T04:31:25.521Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\src\SkTr_FH01Dbg.psc	294	2026-12-09T17:28:26.483Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\src\SkTr_FH01Rel.psc	294	2026-12-09T17:28:26.484Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\src\SkTr_FH01Rel2.psc	303	2026-12-09T17:36:44.484Z	-
@@ -11119,25 +11258,27 @@ F	repo\tests\gates\WP-002\evidence\fh\raw\src\SkTr_FH05Quest.psc	337	2026-12-09T
 F	repo\tests\gates\WP-002\evidence\fh\raw\src\SkTr_FH06.psc	326	2026-12-09T17:28:39.134Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\src\SkTr_FH06b.psc	253	2026-12-09T17:36:44.488Z	-
 F	repo\tests\gates\WP-002\evidence\fh\raw\src\SkTr_FH09.psc	410	2026-12-09T17:28:26.492Z	-
-F	repo\tests\gates\WP-002\evidence\first-hour.md	2560	2026-12-10T04:17:54.386Z	-
-F	repo\tests\gates\WP-002\evidence\freespace-before.txt	201	2026-12-10T04:17:47.821Z	-
-F	repo\tests\gates\WP-002\evidence\game-build.txt	135	2026-12-10T04:17:49.289Z	-
-F	repo\tests\gates\WP-002\evidence\game-copy.txt	362	2026-12-10T04:17:47.821Z	-
-F	repo\tests\gates\WP-002\evidence\git-lfs.txt	93	2026-12-10T04:17:53.823Z	-
-F	repo\tests\gates\WP-002\evidence\localdumps-reg.txt	5796	2026-12-10T04:17:53.870Z	-
-F	repo\tests\gates\WP-002\evidence\night-settings.md	468	2026-12-10T04:17:53.901Z	-
-F	repo\tests\gates\WP-002\evidence\node-version.txt	294	2026-12-10T04:17:47.817Z	-
-F	repo\tests\gates\WP-002\evidence\overwrite-after-sf1edit.txt	161	2026-12-10T04:17:49.251Z	-
-F	repo\tests\gates\WP-002\evidence\owned-creations-hashes.csv	5428	2026-12-10T04:17:53.410Z	-
-F	repo\tests\gates\WP-002\evidence\owned-creations.md	298	2026-12-10T04:17:49.838Z	-
-F	repo\tests\gates\WP-002\evidence\pip-freeze.txt	140	2026-12-10T04:17:53.760Z	-
-F	repo\tests\gates\WP-002\evidence\powercfg-sleep.txt	541	2026-12-10T04:17:53.839Z	-
+F	repo\tests\gates\WP-002\evidence\first-hour.md	2560	2026-12-10T04:31:25.374Z	-
+F	repo\tests\gates\WP-002\evidence\freespace-before.txt	201	2026-12-10T04:31:18.172Z	-
+F	repo\tests\gates\WP-002\evidence\game-build.txt	135	2026-12-10T04:31:19.910Z	-
+F	repo\tests\gates\WP-002\evidence\game-copy.txt	362	2026-12-10T04:31:18.172Z	-
+F	repo\tests\gates\WP-002\evidence\git-lfs.txt	93	2026-12-10T04:31:24.778Z	-
+F	repo\tests\gates\WP-002\evidence\localdumps-reg.txt	5796	2026-12-10T04:31:24.826Z	-
+F	repo\tests\gates\WP-002\evidence\night-settings.md	468	2026-12-10T04:31:24.849Z	-
+F	repo\tests\gates\WP-002\evidence\node-version.txt	294	2026-12-10T04:31:18.170Z	-
+F	repo\tests\gates\WP-002\evidence\overwrite-after-ck.txt	706	2026-12-10T04:29:30.891Z	-
+F	repo\tests\gates\WP-002\evidence\overwrite-after-sf1edit.txt	161	2026-12-10T04:31:19.862Z	-
+F	repo\tests\gates\WP-002\evidence\owned-creations-hashes.csv	5428	2026-12-10T04:31:24.144Z	-
+F	repo\tests\gates\WP-002\evidence\owned-creations.md	298	2026-12-10T04:31:20.685Z	-
+F	repo\tests\gates\WP-002\evidence\pip-freeze.txt	140	2026-12-10T04:31:24.562Z	-
+F	repo\tests\gates\WP-002\evidence\powercfg-sleep.txt	541	2026-12-10T04:31:24.794Z	-
 F	repo\tests\gates\WP-002\evidence\profile-saves-after.txt	445	2026-12-10T04:16:01.657Z	-
-F	repo\tests\gates\WP-002\evidence\py-launcher.txt	88	2026-12-10T04:17:53.426Z	-
-D	repo\tests\gates\WP-002\evidence\raw	-	2026-12-10T04:17:54.556Z	-
+F	repo\tests\gates\WP-002\evidence\py-launcher.txt	87	2026-12-10T04:31:25.730Z	-
+D	repo\tests\gates\WP-002\evidence\raw	-	2026-12-10T04:31:25.553Z	-
 F	repo\tests\gates\WP-002\evidence\raw\admin-run.txt	1678	2026-12-09T15:56:52.548Z	-
 F	repo\tests\gates\WP-002\evidence\raw\catalog-creations-hashes.csv	15853	2026-12-09T17:12:52.357Z	-
 F	repo\tests\gates\WP-002\evidence\raw\ck-launch.md	1581	2026-12-09T16:15:53.952Z	-
+F	repo\tests\gates\WP-002\evidence\raw\ck-process-2026-12-10T042414Z.txt	660	2026-12-10T04:24:14.035Z	-
 F	repo\tests\gates\WP-002\evidence\raw\ckpe.md	2912	2026-12-09T16:22:59.970Z	-
 F	repo\tests\gates\WP-002\evidence\raw\creationkitcustom-ini.txt	309	2026-12-09T16:22:39.668Z	-
 F	repo\tests\gates\WP-002\evidence\raw\dev-listing.txt	6464	2026-12-09T17:03:36.031Z	-
@@ -11146,12 +11287,13 @@ F	repo\tests\gates\WP-002\evidence\raw\freespace-before.txt	175	2026-12-09T15:22
 F	repo\tests\gates\WP-002\evidence\raw\game-build.txt	1249	2026-12-09T15:35:05.940Z	-
 F	repo\tests\gates\WP-002\evidence\raw\night-settings.md	1272	2026-12-09T15:57:08.636Z	-
 F	repo\tests\gates\WP-002\evidence\raw\node-version.txt	218	2026-12-09T16:15:08.028Z	-
+F	repo\tests\gates\WP-002\evidence\raw\overwrite-after-ck-g24.txt	706	2026-12-10T04:29:30.891Z	-
 F	repo\tests\gates\WP-002\evidence\raw\owned-creations-hashes.csv	11688	2026-12-09T15:34:50.499Z	-
-F	repo\tests\gates\WP-002\evidence\raw\real-saves-ini-hashes-after.txt	89247	2026-12-09T17:03:20.006Z	-
-F	repo\tests\gates\WP-002\evidence\raw\real-saves-ini-hashes-before.txt	104346	2026-12-09T15:23:59.833Z	-
+F	repo\tests\gates\WP-002\evidence\raw\real-saves-ini-hashes-after.txt	88783	2026-12-10T04:31:26.087Z	-
+F	repo\tests\gates\WP-002\evidence\raw\real-saves-ini-hashes-before.txt	103881	2026-12-10T04:31:26.095Z	-
 F	repo\tests\gates\WP-002\evidence\raw\sf1edit-loadcheck.txt	731	2026-12-09T17:02:41.544Z	-
 F	repo\tests\gates\WP-002\evidence\raw\sf1edit.txt	911	2026-12-09T17:03:02.379Z	-
-F	repo\tests\gates\WP-002\evidence\raw\shell.txt	651	2026-12-09T15:22:15.777Z	-
+F	repo\tests\gates\WP-002\evidence\raw\shell.txt	649	2026-12-10T04:31:26.106Z	-
 F	repo\tests\gates\WP-002\evidence\raw\starfield-modules-ckpe-off.txt	18159	2026-12-09T16:21:44.103Z	-
 F	repo\tests\gates\WP-002\evidence\raw\starfield-modules-with-ckpe-proxy-present.txt	19127	2026-12-09T16:20:28.764Z	-
 F	repo\tests\gates\WP-002\evidence\raw\steam-path.txt	417	2026-12-09T15:35:02.664Z	-
@@ -11159,27 +11301,27 @@ F	repo\tests\gates\WP-002\evidence\raw\stock-game-copy-log.txt	797	2026-12-09T15
 F	repo\tests\gates\WP-002\evidence\raw\stock-game-selected.txt	84859	2026-12-09T16:03:47.761Z	-
 F	repo\tests\gates\WP-002\evidence\raw\stock-game-skipped.txt	134852	2026-12-09T16:03:47.779Z	-
 F	repo\tests\gates\WP-002\evidence\raw\title-screen.md	2476	2026-12-09T17:21:44.382Z	-
-F	repo\tests\gates\WP-002\evidence\raw\tool-versions.json	4344	2026-12-09T17:04:23.460Z	-
+F	repo\tests\gates\WP-002\evidence\raw\tool-versions.json	4343	2026-12-10T04:31:26.152Z	-
 F	repo\tests\gates\WP-002\evidence\raw\toolchain.md	2577	2026-12-09T17:04:34.685Z	-
 F	repo\tests\gates\WP-002\evidence\raw\wabbajack-listing-after.txt	6205	2026-12-09T17:03:27.701Z	-
 F	repo\tests\gates\WP-002\evidence\raw\wabbajack-listing-before.txt	6348	2026-12-09T15:23:50.757Z	-
 F	repo\tests\gates\WP-002\evidence\rc-idle.md	440	2026-12-10T00:25:10.848Z	-
-F	repo\tests\gates\WP-002\evidence\real-saves-ini-hashes-after.txt	77785	2026-12-10T04:16:01.615Z	-
-F	repo\tests\gates\WP-002\evidence\real-saves-ini-hashes-before.txt	77785	2026-12-10T03:41:47.455Z	-
-F	repo\tests\gates\WP-002\evidence\sf1edit-run.md	412	2026-12-10T04:17:49.750Z	-
-F	repo\tests\gates\WP-002\evidence\sf1edit-session.log	961500	2026-12-10T03:35:50.803Z	-
-F	repo\tests\gates\WP-002\evidence\sf1edit-source.md	381	2026-12-10T04:17:49.750Z	-
-F	repo\tests\gates\WP-002\evidence\shell.txt	447	2026-12-10T04:17:47.757Z	-
-F	repo\tests\gates\WP-002\evidence\spriggit-version.txt	326	2026-12-10T04:17:49.838Z	-
+F	repo\tests\gates\WP-002\evidence\real-saves-ini-hashes-after.txt	77784	2026-12-10T04:31:25.737Z	-
+F	repo\tests\gates\WP-002\evidence\real-saves-ini-hashes-before.txt	77784	2026-12-10T04:31:25.741Z	-
+F	repo\tests\gates\WP-002\evidence\sf1edit-run.md	412	2026-12-10T04:31:20.447Z	-
+F	repo\tests\gates\WP-002\evidence\sf1edit-session.log	877165	2026-12-10T04:31:25.750Z	-
+F	repo\tests\gates\WP-002\evidence\sf1edit-source.md	381	2026-12-10T04:31:20.447Z	-
+F	repo\tests\gates\WP-002\evidence\shell.txt	446	2026-12-10T04:31:25.755Z	-
+F	repo\tests\gates\WP-002\evidence\spriggit-version.txt	326	2026-12-10T04:31:20.685Z	-
 F	repo\tests\gates\WP-002\evidence\starfield-ccc.txt	125	2026-12-10T04:12:24.943Z	-
-F	repo\tests\gates\WP-002\evidence\starfield-modules.txt	6150	2026-12-10T04:17:53.917Z	-
-F	repo\tests\gates\WP-002\evidence\steam-libraryfolders.vdf	1912	2026-12-09T09:02:23.768Z	-
-F	repo\tests\gates\WP-002\evidence\steam-path.txt	177	2026-12-10T04:17:49.282Z	-
-F	repo\tests\gates\WP-002\evidence\steam-root-listing.txt	5344	2026-12-10T04:17:49.171Z	-
-F	repo\tests\gates\WP-002\evidence\tool-versions.json	7544	2026-12-10T04:17:54.202Z	-
-F	repo\tests\gates\WP-002\evidence\toolchain.md	5905	2026-12-10T04:17:54.315Z	-
-F	repo\tests\gates\WP-002\evidence\wabbajack-listing-after.txt	360	2026-12-10T04:17:49.207Z	-
-F	repo\tests\gates\WP-002\evidence\wu-pause.txt	134	2026-12-10T04:17:53.886Z	-
+F	repo\tests\gates\WP-002\evidence\starfield-modules.txt	6150	2026-12-10T04:31:24.874Z	-
+F	repo\tests\gates\WP-002\evidence\steam-libraryfolders.vdf	1879	2026-12-10T04:31:25.762Z	-
+F	repo\tests\gates\WP-002\evidence\steam-path.txt	177	2026-12-10T04:31:19.888Z	-
+F	repo\tests\gates\WP-002\evidence\steam-root-listing.txt	5344	2026-12-10T04:31:19.777Z	-
+F	repo\tests\gates\WP-002\evidence\tool-versions.json	7543	2026-12-10T04:31:25.762Z	-
+F	repo\tests\gates\WP-002\evidence\toolchain.md	5905	2026-12-10T04:31:25.285Z	-
+F	repo\tests\gates\WP-002\evidence\wabbajack-listing-after.txt	360	2026-12-10T04:31:19.809Z	-
+F	repo\tests\gates\WP-002\evidence\wu-pause.txt	134	2026-12-10T04:31:24.845Z	-
 F	repo\tests\gates\WP-002\EVIDENCE-SPEC.md	18681	2026-12-09T22:20:09.883Z	-
 F	repo\tests\gates\WP-002\first-hour-3.7.md	2223	2026-12-09T22:20:09.883Z	-
 D	repo\tests\gates\WP-002\fixtures	-	2026-12-09T22:20:09.913Z	-
@@ -11439,7 +11581,7 @@ F	repo\tests\gates\WP-002\fixtures\portable-bad\lib.mjs	81	2026-12-09T22:20:09.9
 D	repo\tests\gates\WP-002\fixtures\spec-bad	-	2026-12-09T22:20:09.913Z	-
 F	repo\tests\gates\WP-002\fixtures\spec-bad\EVIDENCE-SPEC.md	18461	2026-12-09T22:20:09.913Z	-
 F	repo\tests\gates\WP-002\leaf-wp-002.1.md	53754	2026-12-09T22:20:09.913Z	-
-F	repo\tests\gates\WP-002\leaf-wp-002.2.md	20666	2026-12-10T04:18:36.372Z	-
+F	repo\tests\gates\WP-002\leaf-wp-002.2.md	21288	2026-12-10T04:31:40.511Z	-
 F	repo\tests\gates\WP-002\pins-2.11.md	4362	2026-12-09T22:20:09.913Z	-
 F	repo\tests\gates\WP-002\plan03-3.1-3.3.md	7105	2026-12-09T22:20:09.913Z	-
 F	repo\tests\gates\WP-002\wp-002-block.md	5346	2026-12-09T22:20:09.913Z	-
@@ -11949,9 +12091,10 @@ F	repo\tools\xedit\SkTr_DumpRecords.pas	8966	2026-12-09T22:20:10.094Z	-
 F	repo\tools\xedit\SkTr_HeaderGate.pas	6921	2026-12-09T22:20:10.094Z	-
 F	repo\tools\xedit\split-dump.mjs	5186	2026-12-09T22:20:10.094Z	-
 D	reports	-	2026-12-09T15:22:15.626Z	-
+D	SaveLibrary	-	2026-12-10T04:23:08.473Z	-
 D	scratch	-	2026-12-09T18:49:32.084Z	-
 F	scratch\evidence-listing.txt	3665	2026-12-09T18:49:32.085Z	-
-D	scratch\FH	-	2026-12-10T03:34:24.241Z	-
+D	scratch\FH	-	2026-12-10T04:32:16.974Z	-
 F	scratch\FH\ba2list.py	1452	2026-12-09T17:28:56.986Z	-
 D	scratch\FH\fh03	-	2026-12-09T18:02:59.681Z	-
 F	scratch\FH\fh03\A-save1.esm	872	2026-12-09T18:01:19.443Z	-
@@ -12111,6 +12254,16 @@ F	scratch\FH\fh08b\yaml-seed\Quests\Com_Companion_Barrett - 1C7187_Starfield.esm
 F	scratch\FH\fh08b\yaml-seed\Quests\Com_Companion_Barrett - 1C7187_Starfield.esm\RecordData.yaml	46480	2026-12-10T03:34:49.724Z	-
 F	scratch\FH\fh08b\yaml-seed\RecordData.yaml	246	2026-12-10T03:34:49.787Z	-
 F	scratch\FH\fh08b\yaml-seed\spriggit-meta.json	136	2026-12-10T03:34:49.836Z	-
+D	scratch\FH\g24-harvest-20261210	-	2026-12-10T04:30:38.592Z	-
+D	scratch\FH\g24-harvest-20261210\Scripts	-	2026-12-10T04:28:40.643Z	-
+D	scratch\FH\g24-harvest-20261210\Scripts\Fragments	-	2026-12-10T04:28:24.328Z	-
+D	scratch\FH\g24-harvest-20261210\Scripts\Fragments\Quests	-	2026-12-10T04:28:24.328Z	-
+F	scratch\FH\g24-harvest-20261210\Scripts\Fragments\Quests\QF_SkTr_Proto_G24_01000807.pex	407	2026-12-10T04:28:41.796Z	-
+D	scratch\FH\g24-harvest-20261210\Scripts\Source	-	2026-12-10T04:28:40.643Z	-
+D	scratch\FH\g24-harvest-20261210\Scripts\Source\Fragments	-	2026-12-10T04:28:40.643Z	-
+D	scratch\FH\g24-harvest-20261210\Scripts\Source\Fragments\Quests	-	2026-12-10T04:28:40.643Z	-
+F	scratch\FH\g24-harvest-20261210\Scripts\Source\Fragments\Quests\QF_SkTr_Proto_G24_01000807.psc	413	2026-12-10T04:28:40.643Z	-
+F	scratch\FH\g24-harvest-20261210\SkTr_Proto_G24.esp	390	2026-12-10T04:29:16.421Z	-
 F	scratch\FH\papyrus-run1.log	43631	2026-12-09T17:37:23.241Z	-
 F	scratch\FH\papyrus-run2.log	38711	2026-12-09T17:40:48.421Z	-
 F	scratch\FH\plugdump.py	1547	2026-12-09T17:56:46.661Z	-
@@ -12126,8 +12279,9 @@ F	scratch\FH\src\SkTr_FH08.psc	1212	2026-12-09T18:46:57.013Z	-
 F	scratch\FH\src\SkTr_FH08B.psc	564	2026-12-10T03:36:10.616Z	-
 F	scratch\FH\src\SkTr_FH09.psc	410	2026-12-09T17:28:26.492Z	-
 F	scratch\FH\src\SkTr_FH12.psc	480	2026-12-09T22:14:22.460Z	-
+D	scratch\FH\wp002-esp-parked-20261210	-	2026-12-10T04:37:50.548Z	-
 F	STATE-2026-12-09.md	5925	2026-12-09T18:50:03.929Z	-
-D	Stock Game	-	2026-12-09T18:08:51.885Z	-
+D	Stock Game	-	2026-12-10T04:29:38.177Z	-
 D	Stock Game\Backup	-	2026-12-09T18:01:49.915Z	-
 D	Stock Game\Backup\Particles	-	2026-12-09T16:11:04.235Z	-
 F	Stock Game\Backup\SkTr_Proto_WP002.esm.0.bak	637	2026-12-09T17:56:12.170Z	-
@@ -12160,7 +12314,7 @@ F	Stock Game\CreationKitPlatformExtended_SF_Databases.pak	39766	2026-10-26T06:09
 F	Stock Game\CreationKitPlatformExtended_SF_Dialogs.pak	6765	2026-10-26T06:09:58.000Z	-
 F	Stock Game\CreationKitPlatformExtended_SF_QResources.pak	1759548	2026-10-26T06:09:59.000Z	-
 F	Stock Game\CreationKitPlatformExtendedMessagesBlacklist.txt	179942	2026-10-26T06:09:58.000Z	-
-F	Stock Game\CreationKitPrefs.ini	17550	2026-12-09T18:08:39.848Z	-
+F	Stock Game\CreationKitPrefs.ini	17561	2026-12-10T04:32:36.907Z	-
 D	Stock Game\Creations	-	2026-12-09T16:00:05.540Z	-
 D	Stock Game\D3D12	-	2026-12-09T15:27:12.998Z	-
 F	Stock Game\D3D12\D3D12Core.dll	5492160	2026-01-24T23:08:35.601Z	-
@@ -12908,8 +13062,9 @@ F	Stock Game\Data\video\PowerVision_VoidForm.bk2	27658360	2026-01-24T23:08:35.64
 F	Stock Game\DefaultGlobalGraphicsSettings.json	4271	2026-01-24T23:08:36.293Z	-
 F	Stock Game\DejaInsight.x64.dll	166240	2026-06-11T18:16:32.809Z	-
 F	Stock Game\EditorColors.xml	10571	2026-12-05T16:34:46.617Z	-
-F	Stock Game\EditorDataFilesLoaded.txt	156	2026-12-09T16:13:04.977Z	-
-F	Stock Game\EditorStartUpTimes.txt	0	2026-12-09T18:04:41.115Z	-
+F	Stock Game\EditorDataFilesLoaded.txt	156	2026-12-10T04:25:11.392Z	-
+F	Stock Game\EditorStartUpTimes.txt	0	2026-12-10T04:32:34.652Z	-
+F	Stock Game\EditorWarnings.txt	2672	2026-12-10T04:32:39.472Z	-
 F	Stock Game\flowchartx64.dll	2972608	2026-12-05T16:34:45.105Z	-
 F	Stock Game\GFSDK_Aftermath_Lib.x64.dll	1875808	2026-12-05T16:34:45.105Z	-
 F	Stock Game\High.ini	2702	2026-04-07T18:42:05.985Z	-
@@ -12942,18 +13097,18 @@ F	Stock Game\libmysql.dll	6828384	2026-12-05T16:34:45.106Z	-
 F	Stock Game\libssl-1_1-x64.dll	697184	2026-12-05T16:34:45.106Z	-
 F	Stock Game\libxess.dll	67777552	2026-01-24T23:08:35.601Z	-
 D	Stock Game\Logs	-	2026-12-09T16:18:22.568Z	-
-D	Stock Game\Logs\BNet	-	2026-12-09T18:04:26.618Z	-
-F	Stock Game\Logs\BNet\BNetCK.0.log	9691	2026-12-09T18:08:27.259Z	-
-F	Stock Game\Logs\BNet\BNetCK.1.log	9691	2026-12-09T18:01:11.901Z	-
-F	Stock Game\Logs\BNet\BNetCK.2.log	9691	2026-12-09T17:55:12.595Z	-
-F	Stock Game\Logs\BNet\BNetCK.3.log	10544	2026-12-09T17:49:28.596Z	-
+D	Stock Game\Logs\BNet	-	2026-12-10T04:32:19.226Z	-
+F	Stock Game\Logs\BNet\BNetCK.0.log	7961	2026-12-10T04:36:19.466Z	-
+F	Stock Game\Logs\BNet\BNetCK.1.log	9691	2026-12-10T04:28:15.729Z	-
+F	Stock Game\Logs\BNet\BNetCK.2.log	9691	2026-12-09T18:08:27.259Z	-
+F	Stock Game\Logs\BNet\BNetCK.3.log	9691	2026-12-09T18:01:11.901Z	-
 D	Stock Game\Logs\CKPE	-	2026-12-09T16:18:22.570Z	-
 F	Stock Game\Logs\CKPE\CreationKitPlatformExtended.log	4066	2026-12-09T18:04:25.169Z	-
-D	Stock Game\Logs\Script	-	2026-12-09T18:04:39.048Z	-
-F	Stock Game\Logs\Script\EditorPapyrus.0.log	339	2026-12-09T18:06:04.803Z	-
-F	Stock Game\Logs\Script\EditorPapyrus.1.log	339	2026-12-09T17:58:48.200Z	-
-F	Stock Game\Logs\Script\EditorPapyrus.2.log	339	2026-12-09T17:52:49.500Z	-
-F	Stock Game\Logs\Script\EditorPapyrus.3.log	339	2026-12-09T17:45:29.362Z	-
+D	Stock Game\Logs\Script	-	2026-12-10T04:32:31.778Z	-
+F	Stock Game\Logs\Script\EditorPapyrus.0.log	264	2026-12-10T04:32:31.779Z	-
+F	Stock Game\Logs\Script\EditorPapyrus.1.log	339	2026-12-10T04:25:52.486Z	-
+F	Stock Game\Logs\Script\EditorPapyrus.2.log	339	2026-12-09T18:06:04.803Z	-
+F	Stock Game\Logs\Script\EditorPapyrus.3.log	339	2026-12-09T17:58:48.200Z	-
 F	Stock Game\Low.ini	2742	2026-04-07T18:42:05.985Z	-
 F	Stock Game\Medium.ini	2700	2026-04-07T18:42:05.925Z	-
 F	Stock Game\NOTICEFILE_StarfieldCK.txt	193690	2026-12-05T16:34:46.824Z	-
@@ -12985,7 +13140,7 @@ F	Stock Game\Qt5Sql.dll	212600	2026-12-05T16:34:46.730Z	-
 F	Stock Game\Qt5Svg.dll	338552	2026-12-05T16:34:45.107Z	-
 F	Stock Game\Qt5Widgets.dll	5539448	2026-12-05T16:34:45.107Z	-
 F	Stock Game\QtAdvancedDocking.dll	641376	2026-12-05T16:34:45.107Z	-
-F	Stock Game\QtCreationKitSavedSettings.ini	5215	2026-12-09T18:08:38.592Z	-
+F	Stock Game\QtCreationKitSavedSettings.ini	5215	2026-12-10T04:29:38.175Z	-
 F	Stock Game\sktr_fh01.txt	69	2026-12-09T17:28:47.683Z	-
 F	Stock Game\sktr_fh01b.txt	70	2026-12-09T17:36:45.585Z	-
 F	Stock Game\sktr_fh09.txt	46	2026-12-09T17:28:47.682Z	-

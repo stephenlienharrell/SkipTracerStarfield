@@ -1,0 +1,15 @@
+{
+    "probe":  "P3",
+    "result":  "PROVEN",
+    "commands":  [
+                     "tools/pc/probe/capture-window.ps1 -ProcessId \u003cStarfield pid\u003e -Out capture-N.png  (PrintWindow PW_RENDERFULLCONTENT; no focus, no input), called twice by p2-game.ps1 during the harness hold"
+                 ],
+    "evidence":  [
+                     "../P2/runs/p2-run1/capture-1.png",
+                     "../P2/runs/p2-run1/capture-2.png",
+                     "../P2/runs/p2-run1/exit.txt"
+                 ],
+    "fallback":  "",
+    "notes":  "Both 868x517 captures show the QASmoke cell (not black, about 98% lit pixels); I looked at capture-1.png and it is the real game frame. Windowed mode only (the probe set bFull Screen=0, bBorderless=0); full screen capture untested.",
+    "recorded_utc":  "2026-12-10T16:49:07Z"
+}

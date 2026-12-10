@@ -1,0 +1,82 @@
+﻿=== ffxc --platforms=x64 --rebuild --verbose --outdir=E:\SkipTracerDev\scratch\WP205\lips\ffxc\out-x64 E:\SkipTracerDev\scratch\WP205\lips\ffxc\line.facefx
+EXIT=-1
+FaceFX (r) Runtime data compiler version 1.3.0 for x64 (fxsdk 2017)
+Copyright (c) 2012-2017 OC3 Entertainment, Inc. All rights reserved.
+
+error: x64 is not a supported platform
+
+usage: ffxc [ option... ] filename...
+
+options:
+
+ -h           --help          flag     display help and exit                            
+              --version       flag     display version information and exit             
+              --nologo        flag     suppress the printed banner                      
+              --idmap         flag     create an id-to-string mapping file              
+              --amap          value    create an animation-to-audio mapping file        
+              --guid          flag     create a GUID file                               
+ -q           --quiet         flag     suppress output                                  
+ -w           --nowarnings    flag     suppress all warnings                            
+ -s           --strict        flag     enable strict warnings                           
+ -v           --verbose       flag     enable additional output                         
+ -t           --time          flag     show build times in output                       
+ -l           --logfile       value    direct all output to a log file                  
+ -o           --outdir        value    change the output directory                      
+ -p           --platforms     value    select the destination platform(s)               
+              --preview       value    create a preview build of the specified animation
+ -r           --rebuild       flag     force a full rebuild                             
+ -Wno-name                    flag     suppess warning named name                       
+
+examples:
+
+ ffxc --platforms=x86 actor.facefx
+ ffxc -p=x86,ps4 --rebuild actor.facefx
+ ffxc -p=xboxone -rtw actor.facefx
+
+=== ffxc --platforms=x86 --rebuild --outdir=E:\SkipTracerDev\scratch\WP205\lips\ffxc\out-x86 E:\SkipTracerDev\scratch\WP205\lips\ffxc\line.facefx
+EXIT=0
+FaceFX (r) Runtime data compiler version 1.3.0 for x64 (fxsdk 2017)
+Copyright (c) 2012-2017 OC3 Entertainment, Inc. All rights reserved.
+
+
+------ Build failed: Actor: E:\SkipTracerDev\scratch\WP205\lips\ffxc\line.facefx ------
+========== Build: 0 succeeded, 1 failed, 0 up-to-date, 0 warnings, 0 bytes written ==========
+
+error: cannot read input file "E:\SkipTracerDev\scratch\WP205\lips\ffxc\line.facefx" : The type of object in the archive does not match the type of object being loaded
+
+=== ffxc --rebuild --outdir=E:\SkipTracerDev\scratch\WP205\lips\ffxc\out-def E:\SkipTracerDev\scratch\WP205\lips\ffxc\line.facefx
+EXIT=-1
+FaceFX (r) Runtime data compiler version 1.3.0 for x64 (fxsdk 2017)
+Copyright (c) 2012-2017 OC3 Entertainment, Inc. All rights reserved.
+
+error: --platforms was not specified
+
+usage: ffxc [ option... ] filename...
+
+options:
+
+ -h           --help          flag     display help and exit                            
+              --version       flag     display version information and exit             
+              --nologo        flag     suppress the printed banner                      
+              --idmap         flag     create an id-to-string mapping file              
+              --amap          value    create an animation-to-audio mapping file        
+              --guid          flag     create a GUID file                               
+ -q           --quiet         flag     suppress output                                  
+ -w           --nowarnings    flag     suppress all warnings                            
+ -s           --strict        flag     enable strict warnings                           
+ -v           --verbose       flag     enable additional output                         
+ -t           --time          flag     show build times in output                       
+ -l           --logfile       value    direct all output to a log file                  
+ -o           --outdir        value    change the output directory                      
+ -p           --platforms     value    select the destination platform(s)               
+              --preview       value    create a preview build of the specified animation
+ -r           --rebuild       flag     force a full rebuild                             
+ -Wno-name                    flag     suppess warning named name                       
+
+examples:
+
+ ffxc --platforms=x86 actor.facefx
+ ffxc -p=x86,ps4 --rebuild actor.facefx
+ ffxc -p=xboxone -rtw actor.facefx
+
+

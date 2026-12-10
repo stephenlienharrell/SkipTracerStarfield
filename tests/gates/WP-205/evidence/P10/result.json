@@ -1,0 +1,16 @@
+{
+    "probe":  "P10",
+    "result":  "PROVEN",
+    "commands":  [
+                     "tools/pc/probe/p10-mo2.ps1  (zip -\u003e Expand-Archive into mods\\SkTr-WP205-Packed, modlist/plugins edited with MO2 closed, ModOrganizer.exe -p SkTr-dev run \"\u003cSF1Edit64.exe\u003e\" -a \"-sf1 ... -script:SkTr_WP205Load.pas -autoexit\", order compare)",
+                     "ModOrganizer.exe -p SkTr-dev run -e \"Starfield (dev)\"  (P2 runs 1-5)"
+                 ],
+    "evidence":  [
+                     "packed-install.txt",
+                     "sf1edit-R.log",
+                     "../P2/runs/p2-run1/exit.txt"
+                 ],
+    "fallback":  "",
+    "notes":  "SF1Edit started under MO2\u0027s virtual Data, loaded the packed mod\u0027s plugin and exited by itself (exit 0, 33 s). Raw lists differ by engine rule: core masters (Starfield, ShatteredSpace, SFBGS003/004/006/007/008/00D/047/050, BlueprintShips-Starfield) load first whether listed or not, and BlueprintShips-* plugins load last. With that rule: relative order of the other plugins equal (sfta01..06, SkTr_Proto_WP205), blueprint order equal, nothing missing, and plugins.txt == MO2 loadorder.txt: LOADORDER_EQUAL. Load-order lesson: our plugin cannot load before the core masters or after the BlueprintShips files, whatever plugins.txt says.",
+    "recorded_utc":  "2026-12-10T16:49:07Z"
+}

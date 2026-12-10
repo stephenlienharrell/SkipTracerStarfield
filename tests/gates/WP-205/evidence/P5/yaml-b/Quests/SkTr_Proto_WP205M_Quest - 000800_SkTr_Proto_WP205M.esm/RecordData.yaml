@@ -1,0 +1,24 @@
+FormKey: 000800:SkTr_Proto_WP205M.esm
+EditorID: SkTr_Proto_WP205M_Quest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SkTr_WP205MQuest
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_Msg
+      Object: 000803:SkTr_Proto_WP205M.esm
+  Script:
+    Name: Fragments:Quests:QF_SkTr_Proto_WP205M_Quest_00000800
+  Fragments:
+  - Stage: 10
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_Proto_WP205M_Quest_00000800
+    FragmentName: Fragment_Stage_0010_Item_00
+Data:
+  Flags:
+  - StartGameEnabled
+  - StartsEnabled
+  - RunOnce
+  Unused: 0x000000
+Stages:
+- Index: 10

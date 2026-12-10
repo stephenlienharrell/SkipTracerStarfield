@@ -1,0 +1,16 @@
+lips_mod=SkTr_Proto_FH08B.esm 550 ca2d3b2a60cdd662 ; sound\voice\SkTr_Proto_FH08B.esm\npcmbarrett\0031bbe8.ffxanim 25375 b6e464649ac5fc3d ; sound\voice\SkTr_Proto_FH08B.esm\npcmbarrett\0031bbe8.wem 36348 ed17ca868519760a
+bat=load SkTr_G31_devsession
+command=ModOrganizer.exe -p SkTr-dev run -e "Starfield (dev)"
+game_started_s=1
+p8_say0_seen_s=59
+p8_say1_seen_s=74
+p8_say2_seen_s=88
+p8_say3_seen_s=102
+pass_seen_s=116
+exit_reason=SELF
+exit_code=0
+exit_s=143
+captures=capture-1.png: 1302x776 printwindow=True nonblack~0.961 ; capture-2.png: 1302x776 printwindow=True nonblack~0.959
+windows=pid=33452 class=Starfield title=Starfield
+exit_reason_line=EXIT_REASON=SELF
+EXIT_REASON=SELF

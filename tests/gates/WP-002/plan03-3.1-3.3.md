@@ -44,7 +44,7 @@ E:\SkipTracerDev\
   bPauseOnAltTab=0
   sStartingConsoleCommand=
   ```
-  `sStartingConsoleCommand` is set per run: `coc SkTr_TestCell` for test-cell runs, `bat sktr_boot` for runs that start from a batch file (§8.2), empty for save-based runs and always empty for Stephen's sessions.
+  `sStartingConsoleCommand` is set per run: `coc SkTr_TestCell` for test-cell runs, `bat sktr_boot` for runs that start from a batch file (§8.2), empty for save-based runs and always empty for Stephen's sessions. It is also the way an unattended run starts with no computer use (FH-10, §11): the dev title screen ignores computer-use input (FH-5), and `sStartingConsoleCommand=bat sktr_<ID>` reaches the test state by itself; WP-008 verifies what such a batch file can do (`coc`, `load`, then starting a `dbg seq`).
   `SkTr-fresh` gets a `StarfieldCustom.ini` holding only the three `[Papyrus]` lines above, so the packed-clean install runs as close to a player's setup as logging allows (audit P-08, TP-04).
 - Loose files: WP-002 records whether loose files load without `[Archive] bInvalidateOlderFiles=1` and `sResourceDataDirsFinal=`. If those lines are needed, they go in `SkTr-ck` only; test profiles never carry them (audit TP-04).
 - In-game settings for every Claude session: dialogue and general subtitles on (subtitles are how a silent or placeholder line is seen; audit VO-20). For voice lines (`sktr_audio.py level`): music 0, effects 0, voice 100 (audit TP-27).

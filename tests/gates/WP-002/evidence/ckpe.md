@@ -1,0 +1,12 @@
+recorded_utc: 2026-12-10T04:38:05Z
+version: 0.6 build 360 (runtime 0.6 build 267; release asset ckpe-sf-master-a2abacd8.zip)
+path: E:\SkipTracerDev\Stock Game\CKPE.dll
+files: CKPE.Common.dll, CKPE.dll, ckpe.log, CKPE.PluginAPI.dll, CKPE.Starfield.dll, ckpe_loader.exe, CreationKitPlatformExtended.toml, CreationKitPlatformExtendedMessagesBlacklist.txt, CreationKitPlatformExtended_SF_Databases.pak, CreationKitPlatformExtended_SF_Dialogs.pak, CreationKitPlatformExtended_SF_QResources.pak
+note: the winhttp.dll proxy is copied into the root only for CK sessions by admin\ckpe-switch.ps1 (off now); Stephen approved the admin script by UAC
+patches: AllowSaveESM, AllowMasterESP, SkipTopicInfoValidation, Threads, GenerateCrashdumps
+allowsaveesm: on
+ini_location: E:\SkipTracerDev\Stock Game\CreationKitCustom.ini
+ckpe_settings: E:\SkipTracerDev\Stock Game\CreationKitPlatformExtended.toml
+facegen_key: no key found
+facegen_searched: E:\SkipTracerDev\Stock Game\CreationKit.ini; E:\SkipTracerDev\Stock Game\CreationKitCustom.ini; E:\SkipTracerDev\Stock Game\CreationKitPrefs.ini; E:\SkipTracerDev\Stock Game\Tools\IconGenerator\CreationKitCustom_InventoryIcons.ini; E:\SkipTracerDev\Stock Game\Tools\IconGenerator\CreationKitCustom_ShipbuilderIcons.ini; E:\SkipTracerDev\Stock Game\Tools\IconGenerator\CreationKitCustom_WorkshopIcons.ini; E:\SkipTracerDev\Stock Game\Tools\IconGenerator\CreationKitPrefs_InventoryIcons.ini; E:\SkipTracerDev\Stock Game\Tools\IconGenerator\CreationKitPrefs_ShipbuilderIcons.ini; E:\SkipTracerDev\Stock Game\Tools\IconGenerator\CreationKitPrefs_WorkshopIcons.ini; E:\SteamLibrary\steamapps\common\Starfield\CreationKit.ini; E:\SteamLibrary\steamapps\common\Starfield\Tools\IconGenerator\CreationKitCustom_InventoryIcons.ini; E:\SteamLibrary\steamapps\common\Starfield\Tools\IconGenerator\CreationKitCustom_ShipbuilderIcons.ini; E:\SteamLibrary\steamapps\common\Starfield\Tools\IconGenerator\CreationKitCustom_WorkshopIcons.ini; E:\SteamLibrary\steamapps\common\Starfield\Tools\IconGenerator\CreationKitPrefs_InventoryIcons.ini; E:\SteamLibrary\steamapps\common\Starfield\Tools\IconGenerator\CreationKitPrefs_ShipbuilderIcons.ini; E:\SteamLibrary\steamapps\common\Starfield\Tools\IconGenerator\CreationKitPrefs_WorkshopIcons.ini
+facegen_search: case-insensitive "facegen" in every CreationKit*.ini under the dev copy, the MO2 folder, the real Starfield install and My Games\Starfield (2026-12-10T04:56Z); 0 hits; CreationKitPlatformExtended.toml also has none

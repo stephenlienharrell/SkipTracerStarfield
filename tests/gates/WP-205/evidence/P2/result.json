@@ -1,0 +1,15 @@
+{
+    "probe":  "P2",
+    "result":  "PROVEN",
+    "commands":  [
+                     "tools/pc/probe/p2-game.ps1 -Id p2-run1 -BatLines \"coc qasmoke\" -WithMutagenPlugin  (profile SkTr-dev: StarfieldCustom.ini sStartingConsoleCommand=bat sktr_probe, windowed 1280x720; then ModOrganizer.exe -p SkTr-dev run -e \"Starfield (dev)\"; harness quest SkTr_WP205Harness writes SKTR| lines with Debug.TraceUser and calls Debug.QuitGame)"
+                 ],
+    "evidence":  [
+                     "runs/p2-run1/SkTr_Probe.user.log",
+                     "runs/p2-run1/exit.txt",
+                     "runs/p2-run1/papyrus-sktr-lines.log"
+                 ],
+    "fallback":  "",
+    "notes":  "Game started 3 s after the MO2 command, harness PASS line at 54 s, game quit by itself at 80 s (EXIT_REASON=SELF, exit code 0). No input sent. Retail 1.16.244.0 \"Release Final\". INIs, lists and ContentCatalog.txt hash the same after (restore/launches.json p2-run1).",
+    "recorded_utc":  "2026-12-10T16:49:07Z"
+}

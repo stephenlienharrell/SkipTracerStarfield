@@ -1,0 +1,7 @@
+PLAN OK records=1 masters=- lockChanged=true Quest=1
+WRITE OK E:\SkipTracerDev\scratch\WP141\h5\harness\SkipTracer.esp records=1 bytes=370
+DUMP OK E:\SkipTracerDev\scratch\WP141\h5\harness\dump.json records=1
+VERIFY OK records=1
+CONVERT OK {"in": "SkipTracer.esp", "out": "SkipTracer.esm", "bytes": 370, "flagsBefore": "0x0", "flagsAfter": "0x401", "masters": [], "changedOffsets": [8, 9], "sha256In": "2f77e540db8ace2ca1f9b1918051ba8b22f9a6c994fcbe2937620e507ac488ff", "sha256Out": "3c48ebbe5af6f0ff45d420214d963a516c4914f5188e9e5c3681489d315ffde5"}
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": [], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 3, "nextObjectId": 2049}, "headerBytes": 97}
+BUILD OK E:\SkipTracerDev\scratch\WP141\h5\harness\SkipTracer.esm

@@ -1,0 +1,116 @@
+﻿
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\ArmouryCrate.exe
+    DumpFolder    REG_EXPAND_SZ    %ProgramData%\ASUS\Armoury Crate Diagnosis
+    DumpCount    REG_DWORD    0x1
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\ArmouryCrate.Service.exe
+    DumpFolder    REG_EXPAND_SZ    %ProgramData%\ASUS\Armoury Crate Diagnosis
+    DumpCount    REG_DWORD    0x1
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\ArmouryCrate.UserSessionHelper.exe
+    DumpFolder    REG_EXPAND_SZ    %ProgramData%\ASUS\Armoury Crate Diagnosis
+    DumpCount    REG_DWORD    0x1
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\AsusCcSystemAnalysis.exe
+    DumpCount    REG_DWORD    0x3
+    DumpFolder    REG_SZ    %PROGRAMDATA%\ASUS\Commercial System Control Interface\log\dump
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\AsusSystemAnalysis.exe
+    DumpCount    REG_DWORD    0x1
+    DumpType    REG_DWORD    0x1
+    DumpFolder    REG_EXPAND_SZ    %PROGRAMDATA%\ASUS\ASUS System Control Interface\log\dump\AsusSystemAnalysis
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\AsusUpdateHubSvc.exe
+    DumpCount    REG_DWORD    0x3
+    DumpFolder    REG_SZ    %PROGRAMDATA%\ASUS\Commercial System Control Interface\log\dump
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\cceventapp.exe
+    DumpCount    REG_DWORD    0x3
+    DumpFolder    REG_SZ    %PROGRAMDATA%\ASUS\Commercial System Control Interface\log\dump
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\ccservice.exe
+    DumpCount    REG_DWORD    0x3
+    DumpFolder    REG_SZ    %PROGRAMDATA%\ASUS\Commercial System Control Interface\log\dump
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\CreationKit.exe
+    DumpFolder    REG_EXPAND_SZ    E:\SkipTracerDev\crashdumps
+    DumpType    REG_DWORD    0x1
+    DumpCount    REG_DWORD    0xa
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\EADesktop.exe
+    DumpFolder    REG_EXPAND_SZ    %LOCALAPPDATA%\CrashDumps
+    DumpCount    REG_DWORD    0xa
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\EALauncher.exe
+    DumpFolder    REG_EXPAND_SZ    %LOCALAPPDATA%\CrashDumps
+    DumpCount    REG_DWORD    0xa
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\ErrorReporter.exe
+    DumpFolder    REG_EXPAND_SZ    %LOCALAPPDATA%\CrashDumps
+    DumpCount    REG_DWORD    0xa
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\LightingService.exe
+    DumpFolder    REG_EXPAND_SZ    %ProgramData%\ASUS\Armoury Crate Diagnosis
+    DumpCount    REG_DWORD    0x1
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\nvcontainer.exe
+    DumpFolder    REG_EXPAND_SZ    %PROGRAMDATA%\NVIDIA Corporation\CrashDumps
+    DumpCount    REG_DWORD    0xf
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\nvdlisrwrapper.exe
+    DumpFolder    REG_EXPAND_SZ    %PROGRAMDATA%\NVIDIA Corporation\CrashDumps
+    DumpCount    REG_DWORD    0xf
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\NVIDIA App Permission.exe
+    DumpFolder    REG_EXPAND_SZ    %PROGRAMDATA%\NVIDIA Corporation\CrashDumps
+    DumpCount    REG_DWORD    0xf
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\NVIDIA App.exe
+    DumpFolder    REG_EXPAND_SZ    %PROGRAMDATA%\NVIDIA Corporation\CrashDumps
+    DumpCount    REG_DWORD    0xf
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\NVIDIA Overlay.exe
+    DumpFolder    REG_EXPAND_SZ    %PROGRAMDATA%\NVIDIA Corporation\CrashDumps
+    DumpCount    REG_DWORD    0xf
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\NvOAWrapperCache.exe
+    DumpFolder    REG_EXPAND_SZ    %PROGRAMDATA%\NVIDIA Corporation\CrashDumps
+    DumpCount    REG_DWORD    0xf
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\nvsphelper64.exe
+    DumpFolder    REG_EXPAND_SZ    %PROGRAMDATA%\NVIDIA Corporation\CrashDumps
+    DumpCount    REG_DWORD    0xf
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\OAWrapper.exe
+    DumpFolder    REG_EXPAND_SZ    %PROGRAMDATA%\NVIDIA Corporation\CrashDumps
+    DumpCount    REG_DWORD    0xf
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\ROGLiveService.exe
+    DumpFolder    REG_EXPAND_SZ    %ProgramData%\ASUS\Armoury Crate Diagnosis
+    DumpCount    REG_DWORD    0x1
+    DumpType    REG_DWORD    0x1
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\Starfield.exe
+    DumpFolder    REG_EXPAND_SZ    E:\SkipTracerDev\crashdumps
+    DumpType    REG_DWORD    0x1
+    DumpCount    REG_DWORD    0xa
+

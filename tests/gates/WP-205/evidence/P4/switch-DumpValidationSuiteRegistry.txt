@@ -1,0 +1,68 @@
+SWITCH=DumpValidationSuiteRegistry
+COMMAND=ModOrganizer.exe -p SkTr-ck run -e "Creation Kit (dev)" -a "-DumpValidationSuiteRegistry"
+EXIT=0
+TIMED_OUT=False
+SECONDS=43
+
+WINDOWS SEEN (visible, sampled every 5 s):
++   5s pid=17220 class=Qt5QWindow title=CreationKit
++   5s pid=48396 class=Qt671QWindowIcon title=ModOrganizer
++  10s pid=17220 class=Qt5QWindow title=CreationKit
++  10s pid=48396 class=Qt671QWindowIcon title=ModOrganizer
++  15s pid=17220 class=Qt5QWindow title=CreationKit
++  15s pid=48396 class=Qt671QWindowIcon title=ModOrganizer
++  20s pid=17220 class=Qt5QWindow title=CreationKit
++  20s pid=48396 class=Qt671QWindowIcon title=ModOrganizer
++  25s pid=17220 class=Qt5QWindow title=CreationKit
++  25s pid=48396 class=Qt671QWindowIcon title=ModOrganizer
++  30s pid=17220 class=Qt5QWindow title=CreationKit
++  30s pid=48396 class=Qt671QWindowIcon title=ModOrganizer
++  35s pid=17220 class=Qt5QWindow title=CreationKit
++  35s pid=48396 class=Qt671QWindowIcon title=ModOrganizer
+
+FILES WRITTEN OR CHANGED (overwrite, Stock Game top, Logs, Data):
+Stock Game\CreationKitPrefs.ini  17547
+Stock Game\EditorStartUpTimes.txt  0
+Stock Game\EditorWarnings.txt  2476
+Stock Game\QtCreationKitSavedSettings.ini  5215
+
+TEXT OF CHANGED LOGS:
+----- E:\SkipTracerDev\Stock Game\EditorStartUpTimes.txt -----
+
+----- E:\SkipTracerDev\Stock Game\EditorWarnings.txt -----
+EditorWarnings.txt log opened (PC-64)
+HAVOK: Unable to to hkCompatFormats.dll from executable directory.  Will not be able to version Havok assets.
+MASTERFILE: Missing AssetDB checkpoint file!
+MEMORY:				Allocating 7080 in Scrap Heap instead of inside BSAutoScrapStack
+EDITOR:				Network request failed. Url=https://assetmgr.bgs.local/config/Genesis Reason=(3) Host assetmgr.bgs.local not found
+EDITOR:				Query operation failed. Name=Opening Database, Reason=Can't connect to MySQL server on 'localhost' (10061) QMYSQL: Unable to connect
+PERFORMANCE:				Accessing the DB while the materials are loading stalls the caller thread
+ANIMATION:				Desired tag name "VehicleJostleUp" is missing from action or state table.
+ANIMATION:				Desired tag name "VehicleJostleDown" is missing from action or state table.
+ANIMATION:				Flag was added to anim_flags.xtbl but hasn't been added to game
+ANIMATION:				Flag was added to anim_flags.xtbl but hasn't been added to game
+ANIMATION:				Flag was added to anim_flags.xtbl but hasn't been added to game
+SYSTEM:				[SerializeDB] res:894E9202:7A9B9592:0074616D: DirectoryComponent contains unknown ID 160013
+SYSTEM:				[SerializeDB] res:E4B546BA:1D175404:0074616D: DirectoryComponent contains unknown ID 170772
+SYSTEM:				[SerializeDB] res:E4B546BA:841E05BE:0074616D: DirectoryComponent contains unknown ID 170765
+MATERIALS:				[BSMaterial] Loaded compiled DB Materials/MaterialsBeta.cdb built with 1.16.244.0
+MATERIALS:				[BSMaterial] Created 106 new empty objects in 879.6 milliseconds
+AUDIO:				Unknown Wwise Duration string: Mixed
+AUDIO:				Unknown Wwise Duration string: Mixed
+PARTICLE_ENGINE:				FindOrCreateMaterial: Failed to load Data/Materials/Landscape/Ice/Asteroids/IceAsteroid_Base01_Destroy.mat
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Failed to find VFX LOD curve preset for ID: 1
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+

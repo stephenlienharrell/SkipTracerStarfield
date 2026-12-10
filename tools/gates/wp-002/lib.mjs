@@ -251,6 +251,12 @@ export function snapshotText(name) {
   return readTextFile(path.join(GATE_DIR, name));
 }
 
+// First-hour rows the row check leaves out, parsed from the WP-002 block (m0 contract rev 5: "FH-8b is outside the
+// row check above"): such a row may be in the table or not, and is not checked.
+export function firstHourExempt() {
+  return [...snapshotText("wp-002-block.md").matchAll(/(FH-\d+b?) is outside the row check/g)].map((m) => m[1]);
+}
+
 // The §2.11 pin table from tests/gates/WP-002/pins-2.11.md: [{tool, target, pinned, notes}]
 export function pinRows() {
   const t = parseTables(snapshotText("pins-2.11.md")).find((x) => /^tool$/i.test(x.header[0]) && /target/i.test(x.header[1]));

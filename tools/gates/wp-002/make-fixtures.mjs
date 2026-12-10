@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { FIXTURE_DIR, REPO_ROOT, parseTables, pinRows, readTextFile, sha256Text, snapshotText } from "./lib.mjs";
+import { FIXTURE_DIR, REPO_ROOT, firstHourExempt, parseTables, pinRows, readTextFile, sha256Text, snapshotText } from "./lib.mjs";
 
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const crlf = (s) => s.replace(/\r?\n/g, "\r\n");
@@ -92,7 +92,7 @@ function toolVersions() {
       pv("SF1Edit", { name: "SF1Edit", path: `${DEV}\\Tools\\SF1Edit\\SF1Edit64.exe`, version: VERSIONS.sf1edit, sha256: SF1EDIT_SHA }),
       pv("Spriggit CLI", { name: "Spriggit CLI", path: `${DEV}\\Tools\\Spriggit\\Spriggit.CLI.exe`, version: VERSIONS.spriggit }),
       pv("MO2", { name: "MO2", path: `${DEV}\\MO2\\ModOrganizer.exe`, version: "2.5.2.0" }),
-      pv("MO2", { name: "MO2 Starfield plugin fix (drvictorvs)", path: `${DEV}\\MO2\\plugins\\game_starfield.dll`, version: VERSIONS.fix }),
+      { row: "MO2", name: "MO2 Starfield plugin fix (drvictorvs)", status: "skipped (option a)", note: "Stephen option a, 2026-12-09: plugins.txt restored from a template instead" },
       pv("Node.js", { name: "Node.js", path: "C:\\Users\\bor\\AppData\\Local\\Programs\\node\\node.exe", version: VERSIONS.node }),
       pv("Python", { name: "Python", path: "C:\\Users\\bor\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", version: "3.12.8", launcher: "py -3", venv: `${DEV}\\repo\\.venv\\` }),
       pv("git (no git-lfs, §1.2 O3)", { name: "git", path: `${DEV}\\Tools\\PortableGit\\cmd\\git.exe`, version: "2.47.1.windows.1", lfs: "absent" }),
@@ -118,7 +118,7 @@ function pipFreeze() {
 function toolchainPart(tv) {
   const rows = pinRows().map((r) => {
     const ts = tv.tools.filter((t) => t.row === r.tool);
-    const cell = ts.map((t) => (t.status === "deferred" ? `deferred to ${t.owner}` : `${t.name} ${t.commit ?? t.version}${t.sha256 ? ` (SHA-256 ${t.sha256})` : ""}`)).join("; ");
+    const cell = ts.map((t) => (t.status === "deferred" ? `deferred to ${t.owner}` : t.version === undefined ? `${t.name} ${t.status}` : `${t.name} ${t.commit ?? t.version}${t.sha256 ? ` (SHA-256 ${t.sha256})` : ""}`)).join("; ");
     return `| ${r.tool.replace(/\|/g, "\\|")} | ${r.target.replace(/\|/g, "\\|")} | ${cell} | ${r.notes.replace(/\|/g, "\\|")} |`;
   });
   const skel = parseTables(readTextFile(path.join(REPO_ROOT, "docs", "toolchain.md"))).find((t) => /^item$/i.test(t.header[0]));
@@ -154,14 +154,19 @@ function toolchainPart(tv) {
   ].join("\n");
 }
 
-function firstHour(swap = null, overrides = {}) {
+// The rows bor's table holds: every §3.7 row but the rev 5 exempt ones (FH-8b); FH-4 recorded as blocked, which
+// rev 5 allows. drop: ids left out (the bad-first-hour-fh8-missing control).
+function firstHour(swap = null, overrides = {}, drop = []) {
   const spec = parseTables(snapshotText("first-hour-3.7.md")).find((t) => t.header[0] === "#");
-  const rows = spec.rows.map((r, i) => {
+  const exempt = firstHourExempt();
+  const rows = spec.rows.filter((r) => !exempt.includes(r[0])).map((r, i) => {
     const n = String(i + 1).padStart(2, "0");
     return { id: r[0], test: r[1], settles: r[2], result: `recorded (fixture result ${r[0]})`, evidence: `fh/FH-${n}.md`, contra: "no" };
   });
   if (swap) { const [a, b] = swap; const sa = rows[a].settles; rows[a].settles = rows[b].settles; rows[b].settles = sa; }
+  Object.assign(rows.find((r) => r.id === "FH-4"), { result: "blocked: no .NET SDK (§1.2 N24), §2.2 default mode" });
   for (const [id, o] of Object.entries(overrides)) Object.assign(rows.find((r) => r.id === id), o);
+  for (const id of drop) rows.splice(rows.findIndex((r) => r.id === id), 1);
   const esc = (s) => s.replace(/\|/g, "\\|");
   return ["# First hour on bor (fixture)", "recorded_utc: " + T("12:00"), "", "| FH | Test | Settles | Result | Evidence | Contradicts plan |", "|---|---|---|---|---|---|",
     ...rows.map((r) => `| ${r.id} | ${esc(r.test)} | ${esc(r.settles)} | ${r.result} | ${r.evidence} | ${r.contra} |`), ""].join("\n");
@@ -243,7 +248,7 @@ function good() {
   put("git-lfs.txt", "git: 'lfs' is not a git command. See 'git --help'.\n");
   put("appmanifest_2722710.acf", `"AppState"\n{\n\t"appid"\t\t"2722710"\n\t"name"\t\t"Starfield Creation Kit"\n\t"StateFlags"\t\t"4"\n\t"LastUpdated"\t\t"${Date.parse(T("01:20")) / 1000}"\n\t"buildid"\t\t"21234567"\n}\n`);
   put("ck-steam.md", `recorded_utc: ${T("01:22")}\nsteam_ck_path: D:\\SteamLibrary\\steamapps\\common\\Starfield\\CreationKit.exe\nsteam_ck_sha256: ${CK_SHA}\ndev_ck_sha256: ${CK_SHA}\n`);
-  put("mo2-download.md", `recorded_utc: ${T("01:12")}\nmo2_url: https://github.com/ModOrganizer2/modorganizer/releases/tag/v2.5.2\nmo2_archive: ${DEV}\\MO2\\downloads\\Mod.Organizer-2.5.2.7z\nmo2_archive_sha256: ${sha("mo2 archive")}\nmo2_downloaded_utc: ${T("01:10")}\nfix_url: https://github.com/drvictorvs/modorganizer-game_starfield/releases/tag/v1.2.0\nfix_archive: ${DEV}\\MO2\\downloads\\starfield-plugin-fix-1.2.0.zip\nfix_archive_sha256: ${sha("fix archive")}\nfix_downloaded_utc: ${T("01:11")}\n`);
+  put("mo2-download.md", `recorded_utc: ${T("01:12")}\nmo2_url: https://github.com/ModOrganizer2/modorganizer/releases/tag/v2.5.2\nmo2_archive: ${DEV}\\MO2\\downloads\\Mod.Organizer-2.5.2.7z\nmo2_archive_sha256: ${sha("mo2 archive")}\nmo2_downloaded_utc: ${T("01:10")}\nplugin_fix: skipped (option a)\n`);
   put("steam-path.txt", `recorded_utc: ${T("01:15")}\nsteam_root: C:\\Program Files (x86)\\Steam\nstarfield_library: D:\\SteamLibrary\nstarfield_install: D:\\SteamLibrary\\steamapps\\common\\Starfield\n`);
   put("steam-libraryfolders.vdf", `"libraryfolders"\n{\n\t"0"\n\t{\n\t\t"path"\t\t"C:\\\\Program Files (x86)\\\\Steam"\n\t\t"apps"\n\t\t{\n\t\t\t"228980"\t\t"123"\n\t\t}\n\t}\n\t"1"\n\t{\n\t\t"path"\t\t"D:\\\\SteamLibrary"\n\t\t"apps"\n\t\t{\n\t\t\t"1716740"\t\t"139000000000"\n\t\t\t"2722710"\t\t"9000000000"\n\t\t}\n\t}\n}\n`);
   put("game-build.txt", `recorded_utc: ${T("04:31")}\nstarfield_exe: ${SG}\\Starfield.exe\nfile_version: ${VERSIONS.game}\nmilestone: M0\n`);
@@ -257,7 +262,7 @@ function good() {
     if (pf.custom) put(`dev-config/profiles/${p}/StarfieldCustom.ini`, pf.custom);
   }
   put("starfield-ccc.txt", crlf("Starfield.esm\nConstellation.esm\nOldMars.esm\nBlueprintShips-Starfield.esm\nSFBGS007.esm\nSFBGS008.esm\nSFBGS006.esm\nSFBGS003.esm\nSFBGS004.esm\n"));
-  put("wabbajack-listing-before.txt", wabbajackListing(T("01:06")));
+  put("wabbajack-listing-before.txt", utf8bom(wabbajackOldListing(T("01:06"))));
   put("wabbajack-listing-after.txt", wabbajackListing(T("09:00")));
   put("ck-paths.md", `# Where the CK's output lands under MO2 (fixture)\nrecorded_utc: ${T("05:05")}\nplugin: ${DEV}\\MO2\\overwrite\\SkTr_Proto_WP002.esm\npex: ${DEV}\\MO2\\overwrite\\Scripts\\Fragments\\Quests\\QF_SkTr_Proto_Q_01000800.pex\nfragment_psc: ${DEV}\\MO2\\overwrite\\Scripts\\Source\\Fragments\\Quests\\QF_SkTr_Proto_Q_01000800.psc\nfacegen: ${DEV}\\MO2\\overwrite\\Meshes\\Actors\\Character\\FaceGenData\nfacegen_basis: configured\nvoice: ${DEV}\\MO2\\overwrite\\Sound\\Voice\nvoice_basis: configured\nck_start_via_mo2: yes\nck_start_basis: the CK started from "Creation Kit (dev)", loaded both masters and wrote into overwrite (fixture)\n`);
   put("overwrite-after-ck.txt", listing(`${DEV}\\MO2\\overwrite`, [F("SkTr_Proto_WP002.esm", 2400, T("04:58")), D("Scripts"), D("Scripts\\Fragments"), D("Scripts\\Fragments\\Quests"), F("Scripts\\Fragments\\Quests\\QF_SkTr_Proto_Q_01000800.pex", 900, T("04:59")), D("Scripts\\Source"), D("Scripts\\Source\\Fragments"), D("Scripts\\Source\\Fragments\\Quests"), F("Scripts\\Source\\Fragments\\Quests\\QF_SkTr_Proto_Q_01000800.psc", 600, T("04:59"))], T("05:00")));
@@ -278,22 +283,57 @@ function good() {
   put("admin-installs.md", `# Installs that need admin (fixture)\nrecorded_utc: ${T("01:02")}\nadmin_needed: listed\n\n| Item | Needs admin because | Done by | Done (UTC) |\n|---|---|---|---|\n| LocalDumps registry keys | HKLM write | Stephen | ${T("01:30")} |\n`);
   put("approval-tests.md", `# Computer-use approval tests (fixture)\nrecorded_utc: ${T("10:00")}\n\n## T1 relaunch\nresult: approvals survived the Starfield and MO2 relaunch\n`);
   put("first-hour.md", firstHour());
+  for (const [n, v] of Object.entries(localAppData())) put(n, v);
   for (let i = 1; i <= 12; i++) put(`fh/FH-${String(i).padStart(2, "0")}.md`, `fixture evidence for FH-${i}\n`);
   put("toolchain.md", toolchainPart(tv));
   return f;
 }
 
+// The Wabbajack instance keeps its profiles under MO2\profiles\ (as on bor). "after" is list-tree.mjs output
+// (--max-depth 2 --full MO2\profiles); "before" is in the older PowerShell format bor recorded on 2026-12-09.
+const WJ = "E:\\Wabbajack\\My Starfield List";
+function wabbajackRows() {
+  return [D("downloads", T("01:00", 1)), D("MO2", T("01:00", 1)), F("MO2\\ModOrganizer.exe", 8000000, T("01:00", 1)), F("MO2\\ModOrganizer.ini", 5000, T("22:00", 8)), D("MO2\\mods", T("01:00", 1)), D("MO2\\profiles", T("01:00", 1)),
+    D("MO2\\profiles\\Odyssey", T("01:00", 1)), F("MO2\\profiles\\Odyssey\\modlist.txt", 90000, T("22:00", 8)), F("MO2\\profiles\\Odyssey\\plugins.txt", 9000, T("22:00", 8)), D("Stock Game", T("01:00", 1)), D("tools", T("01:00", 1))];
+}
 function wabbajackListing(at) {
-  const R = "E:\\Wabbajack\\My Starfield List";
-  const rows = [D("downloads", T("01:00", 1)), F("ModOrganizer.exe", 8000000, T("01:00", 1), sha("mo2 exe")), F("ModOrganizer.ini", 5000, T("22:00", 8), sha("mo2 ini")), D("mods", T("01:00", 1)), D("profiles", T("01:00", 1)),
-    D("profiles\\Odyssey", T("01:00", 1)), F("profiles\\Odyssey\\modlist.txt", 90000, T("22:00", 8), sha("odyssey modlist")), F("profiles\\Odyssey\\plugins.txt", 9000, T("22:00", 8), sha("odyssey plugins")), D("Stock Game", T("01:00", 1)), D("tools", T("01:00", 1))];
-  return listing(R, rows.map((r) => [...r.slice(0, 4), "-"]), at, { hashes: "no", maxDepth: 1, full: "profiles" });
+  return listing(WJ, wabbajackRows(), at, { hashes: "no", maxDepth: 2, full: "MO2\\profiles" });
+}
+function wabbajackOldListing(at) {
+  const ticks = (t) => t.replace(/:00Z$/, ":00.0000000Z");
+  const row = (r) => `\\${r[1]}\t${r[0] === "D" ? "<DIR>" : r[2]}\t${ticks(r[3])}`;
+  const rows = wabbajackRows();
+  const depth = (r) => r[1].split("\\").length;
+  return [`# Read-only listing of '${WJ}': top level, MO2\\ top level, MO2\\profiles\\ (recursive). Taken ${at}. Note: the instance keeps profiles under MO2\\profiles\\ (no profiles\\ at its top level).`,
+    "## top level", ...rows.filter((r) => depth(r) === 1).map(row),
+    "## MO2 top level", ...rows.filter((r) => depth(r) === 2 && r[1].startsWith("MO2\\")).map(row),
+    "## MO2\\profiles (recursive)", ...rows.filter((r) => r[1].startsWith("MO2\\profiles\\")).map(row)].join("\r\n") + "\r\n";
 }
 
 function realSaves(at) {
   const R = "C:\\Users\\bor\\Documents\\My Games\\Starfield";
   return listing(R, [D("Data", T("20:00", 8)), D("Saves", T("21:00", 8)), F("Saves\\Save12_ABCDEF01_0_4E6577.sfs", 41000000, T("21:00", 8), sha("save12")), F("Saves\\Save13_ABCDEF01_0_4E6577.sfs", 41500000, T("21:05", 8), sha("save13")),
     F("StarfieldCustom.ini", 200, T("20:00", 1), sha("custom ini")), F("StarfieldPrefs.ini", 9000, T("21:05", 8), sha("prefs ini"))], at, { hashes: "yes", maxDepth: 1, full: "Saves" });
+}
+
+// One dev session with the rev 5 ContentCatalog.txt backup and restore (plan/03 §6.1 step 11, §6.4 step 8). The
+// session rewrites the catalog's Timestamp line (as a save load does) and the restore puts the before copy back.
+const LAD = "C:\\Users\\bor\\AppData\\Local\\Starfield";
+const CC_BACKUP = "E:\\SkipTracerBackup\\localappdata-2026-12-10-0510Z";
+function ladListing(root, at, cc, pc = sha("pipeline cache v1")) {
+  const rows = [F("ContentCatalog.txt", 5200, T("05:00"), cc)];
+  if (pc) rows.push(F("Pipeline.cache", 94523928, T("04:24"), pc));
+  return listing(root, rows, at, { hashes: "yes", maxDepth: 1 });
+}
+function localAppData(o = {}) {
+  const cc0 = sha("content catalog"), cc1 = sha("content catalog, timestamp rewritten");
+  return {
+    "localappdata-before.txt": ladListing(LAD, T("05:10"), cc0),
+    "localappdata-backup.txt": o.backup ?? ladListing(CC_BACKUP, o.backupAt ?? T("05:11"), cc0),
+    "localappdata-session.md": `recorded_utc: ${T("06:12")}\nprofile: SkTr-dev\nbackup_dir: ${CC_BACKUP}\nstarted_utc: ${T("05:20")}\nfinished_utc: ${T("06:00")}\nrestored_utc: ${T("06:10")}\npipeline_cache: backed up, not restored, not compared (both installs rebuild it)\nwhat: one dev session from the startup bat, one save load, harness quit (fixture)\n`,
+    "localappdata-after.txt": ladListing(LAD, T("06:05"), cc1, sha("pipeline cache v2")),
+    "localappdata-restored.txt": ladListing(LAD, T("06:11"), o.restored ?? cc0, sha("pipeline cache v2")),
+  };
 }
 
 function localDumps(exes) {
@@ -314,6 +354,8 @@ function bad(g) {
     "bad-shell-python3": { script: "check-shell", code: "E_PYTHON", files: { "shell.txt": txt("shell.txt").replace("python_launcher: py -3", "python_launcher: python3") } },
     "bad-node-old": { script: "check-node", code: "E_VERSION", files: { "node-version.txt": txt("node-version.txt").replace(VERSIONS.node, "v14.21.3") } },
     "bad-tool-below-target": { script: "check-tool-versions", code: "E_TARGET", files: { "tool-versions.json": tvWith((j) => { j.tools[0].version = "1.15.222.0"; j.tools[1].version = "1.15.222.0"; j.tools[16].version = "1.15.222.0"; j.tools[4].for_ck = "1.15.222"; }) } },
+    "bad-tool-mo2-fix-missing": { script: "check-tool-versions", code: "E_MISSING_TOOL", files: { "tool-versions.json": tvWith((j) => { j.tools = j.tools.filter((t) => !/plugin fix/i.test(t.name)); }) } },
+    "bad-tool-mo2-fix-status": { script: "check-tool-versions", code: "E_STATUS", files: { "tool-versions.json": tvWith((j) => { j.tools.find((t) => /plugin fix/i.test(t.name)).status = "skipped"; }) } },
     "bad-tool-missing": { script: "check-tool-versions", code: "E_MISSING_TOOL", files: { "tool-versions.json": tvWith((j) => { j.tools = j.tools.filter((t) => t.name !== "PresentMon CLI"); }) } },
     "bad-tool-pip-missing": { script: "check-tool-versions", code: "E_TARGET", files: { "pip-freeze.txt": utf16(u16("pip-freeze.txt").replace(/\r\n/g, "\n").replace(/^numpy==.*\n/m, "")) } },
     "bad-freespace-after-copy": { script: "check-freespace", code: "E_ORDER", files: { "freespace-before.txt": kvSet("freespace-before.txt", "recorded_utc", T("01:30")) } },
@@ -334,6 +376,8 @@ function bad(g) {
     "bad-install-lfs-present": { script: "check-install-paths", code: "E_GIT_LFS", files: { "git-lfs.txt": "git-lfs/3.6.0 (GitHub; windows amd64; go 1.23.1)\n" } },
     "bad-ck-updated-after-copy": { script: "check-ck-before-copy", code: "E_ORDER", files: { "appmanifest_2722710.acf": txt("appmanifest_2722710.acf").replace(/"LastUpdated"\t\t"\d+"/, `"LastUpdated"\t\t"${Date.parse(T("02:00")) / 1000}"`) } },
     "bad-mo2-not-fresh": { script: "check-mo2-fresh", code: "E_NOT_FRESH", files: { "mo2-download.md": kvSet("mo2-download.md", "mo2_downloaded_utc", T("12:00", 2)) } },
+    "bad-mo2-fix-unrecorded": { script: "check-mo2-fresh", code: "E_FIX", files: { "mo2-download.md": txt("mo2-download.md").replace(/^plugin_fix: .*\n/m, "") } },
+    "bad-mo2-fix-not-fresh": { script: "check-mo2-fresh", code: "E_NOT_FRESH", files: { "mo2-download.md": txt("mo2-download.md").replace(/^plugin_fix: .*\n/m, `fix_url: https://github.com/drvictorvs/modorganizer-game_starfield/releases/tag/v1.2.0\nfix_archive: ${DEV}\\MO2\\downloads\\starfield-plugin-fix-1.2.0.zip\nfix_archive_sha256: ${sha("fix archive")}\nfix_downloaded_utc: ${T("12:00", 2)}\n`) } },
     "bad-mo2-wrong-source": { script: "check-mo2-fresh", code: "E_URL", files: { "mo2-download.md": kvSet("mo2-download.md", "mo2_url", "https://www.nexusmods.com/site/mods/874?tab=files") } },
     "bad-steam-wrong-library": { script: "check-steam-path", code: "E_LIBRARY", files: { "steam-path.txt": txt("steam-path.txt").replace("starfield_library: D:\\SteamLibrary", "starfield_library: C:\\Program Files (x86)\\Steam") } },
     "bad-game-build-mismatch": { script: "check-game-build", code: "E_MISMATCH", files: { "game-build.txt": kvSet("game-build.txt", "file_version", "1.16.250.0") } },
@@ -343,10 +387,12 @@ function bad(g) {
     "bad-dev-fresh-extra-ini": { script: "check-dev-setup", code: "E_INI", files: { "dev-config/profiles/SkTr-fresh/StarfieldCustom.ini": crlf("[Papyrus]\nbEnableLogging=1\nbEnableTrace=1\nbLoadDebugInformation=1\n[Archive]\nbInvalidateOlderFiles=1\n") } },
     "bad-sfse-loader": { script: "check-no-sfse", code: "E_SFSE_LOADER", files: { "dev-listing.txt": devAdd(F("Stock Game\\sfse_loader.exe", 200000)) } },
     "bad-sfse-dll-in-mod": { script: "check-no-sfse", code: "E_DLL_PLUGIN", files: { "dev-listing.txt": devAdd(D("MO2\\mods\\Some Mod"), D("MO2\\mods\\Some Mod\\SFSE"), D("MO2\\mods\\Some Mod\\SFSE\\Plugins"), F("MO2\\mods\\Some Mod\\SFSE\\Plugins\\plugin.dll", 90000)) } },
-    "bad-wabbajack-changed": { script: "check-wabbajack-unchanged", code: "E_CHANGED", files: { "wabbajack-listing-after.txt": wabbajackListing(T("09:00")).replace(`profiles\\Odyssey\\plugins.txt\t9000\t${T("22:00", 8)}`, `profiles\\Odyssey\\plugins.txt\t9040\t${T("02:10")}`) } },
+    "bad-wabbajack-changed": { script: "check-wabbajack-unchanged", code: "E_CHANGED", files: { "wabbajack-listing-after.txt": wabbajackListing(T("09:00")).replace(`MO2\\profiles\\Odyssey\\plugins.txt\t9000\t${T("22:00", 8)}`, `MO2\\profiles\\Odyssey\\plugins.txt\t9040\t${T("02:10")}`) } },
+    "bad-wabbajack-no-profiles": { script: "check-wabbajack-unchanged", code: "E_FORMAT", files: { "wabbajack-listing-after.txt": listing(WJ, wabbajackRows().filter((r) => !r[1].includes("\\")), T("09:00"), { hashes: "no", maxDepth: 1, full: "profiles" }) } },
     "bad-ck-paths-not-landed": { script: "check-ck-paths", code: "E_NOT_LANDED", files: { "overwrite-after-ck.txt": listing(`${DEV}\\MO2\\overwrite`, [D("Scripts")], T("05:00")) } },
     "bad-ck-profile-extra-plugin": { script: "check-ck-paths", code: "E_CK_PLUGINS", files: { "dev-config/profiles/SkTr-ck/plugins.txt": crlf("*SFBGS003.esm\n*ShatteredSpace.esm\n") } },
     "bad-ck-ini-no-multimaster": { script: "check-ck-ini-ckpe", code: "E_INI", files: { "creationkitcustom-ini.txt": crlf(CK_INI.replace("bAllowMultipleMasterLoads=1\n", "")) } },
+    "bad-ck-ini-no-facegen": { script: "check-ck-ini-ckpe", code: "E_INI", files: { "creationkitcustom-ini.txt": crlf(CK_INI.replace("\n[CreationKit_FaceGen]\nbExportFaceGenOnSave=1\n", "")) } },
     "bad-ck-ini-not-in-toolchain": { script: "check-ck-ini-ckpe", code: "E_TOOLCHAIN", files: { "toolchain.md": txt("toolchain.md").replace(/```ini[\s\S]*?```/, "(ini text not copied)") } },
     "bad-ckpe-in-game": { script: "check-ckpe-not-in-game", code: "E_CKPE_LOADED", files: { "starfield-modules.txt": utf16(u16("starfield-modules.txt").replace(/\r\n/g, "\n") + `${SG}\\winhttp.dll\n`) } },
     "bad-real-ini-changed": { script: "check-real-saves", code: "E_CHANGED", files: { "real-saves-ini-hashes-after.txt": realSaves(T("06:05")).replace(sha("prefs ini"), sha("prefs ini written by the dev game")) } },
@@ -360,6 +406,10 @@ function bad(g) {
     "bad-first-hour-no-evidence": { script: "check-first-hour", code: "E_EVIDENCE_MISSING", files: { "fh/FH-05.md": null } },
     "bad-first-hour-plan03-order": { script: "check-first-hour", code: "E_WRONG_TEST", files: { "first-hour.md": firstHour([9, 11]) } },
     "bad-first-hour-pending": { script: "check-first-hour", code: "E_NO_RESULT", files: { "first-hour.md": firstHour(null, { "FH-8": { result: "pending" } }) } },
+    "bad-first-hour-fh8-missing": { script: "check-first-hour", code: "E_ROW", files: { "first-hour.md": firstHour(null, {}, ["FH-8"]) } },
+    "bad-cc-restore-differs": { script: "check-contentcatalog", code: "E_CHANGED", files: { "localappdata-restored.txt": localAppData({ restored: sha("content catalog, timestamp rewritten") })["localappdata-restored.txt"] } },
+    "bad-cc-backup-late": { script: "check-contentcatalog", code: "E_ORDER", files: { "localappdata-backup.txt": localAppData({ backupAt: T("05:30") })["localappdata-backup.txt"] } },
+    "bad-cc-backup-no-pipeline": { script: "check-contentcatalog", code: "E_BACKUP", files: { "localappdata-backup.txt": ladListing(CC_BACKUP, T("05:11"), sha("content catalog"), null) } },
     "bad-toolchain-empty-pin": { script: "check-toolchain-part", code: "E_EMPTY", files: { "toolchain.md": txt("toolchain.md").replace(/^(\| OBS portable \| [^|]+\| )[^|]+(\|)/m, "$1 $2") } },
   };
 }

@@ -1,0 +1,70 @@
+SWITCH=ExportFaceGenData-usage
+COMMAND=ModOrganizer.exe -p SkTr-ck run -e "Creation Kit (dev)" -a "-ExportFaceGenData:SkTr_Proto_WP205M.esm SkTrNoSuchMode"
+EXIT=
+TIMED_OUT=False
+SECONDS=43
+
+WINDOWS SEEN (visible, sampled every 5 s):
++   5s pid=38860 class=Qt5QWindow title=CreationKit
++   5s pid=27720 class=Qt671QWindowIcon title=ModOrganizer
++  10s pid=38860 class=Qt5QWindow title=CreationKit
++  10s pid=27720 class=Qt671QWindowIcon title=ModOrganizer
++  15s pid=38860 class=Qt5QWindow title=CreationKit
++  15s pid=27720 class=Qt671QWindowIcon title=ModOrganizer
++  20s pid=38860 class=Qt5QWindow title=CreationKit
++  20s pid=27720 class=Qt671QWindowIcon title=ModOrganizer
++  25s pid=38860 class=Qt5QWindow title=CreationKit
++  25s pid=27720 class=Qt671QWindowIcon title=ModOrganizer
++  30s pid=38860 class=Qt5QWindow title=CreationKit
++  30s pid=27720 class=Qt671QWindowIcon title=ModOrganizer
++  35s pid=38860 class=Qt5QWindow title=CreationKit
++  35s pid=27720 class=Qt671QWindowIcon title=ModOrganizer
+
+FILES WRITTEN OR CHANGED (overwrite, Stock Game top, Logs, Data):
+Stock Game\CreationKitPrefs.ini  17547
+Stock Game\EditorStartUpTimes.txt  0
+Stock Game\EditorWarnings.txt  2595
+Stock Game\QtCreationKitSavedSettings.ini  5215
+
+TEXT OF CHANGED LOGS:
+----- E:\SkipTracerDev\Stock Game\EditorStartUpTimes.txt -----
+
+----- E:\SkipTracerDev\Stock Game\EditorWarnings.txt -----
+EditorWarnings.txt log opened (PC-64)
+HAVOK: Unable to to hkCompatFormats.dll from executable directory.  Will not be able to version Havok assets.
+MASTERFILE: Missing AssetDB checkpoint file!
+MEMORY:				Allocating 7080 in Scrap Heap instead of inside BSAutoScrapStack
+PERFORMANCE:				Accessing the DB while the materials are loading stalls the caller thread
+ANIMATION:				Desired tag name "VehicleJostleUp" is missing from action or state table.
+ANIMATION:				Desired tag name "VehicleJostleDown" is missing from action or state table.
+ANIMATION:				Flag was added to anim_flags.xtbl but hasn't been added to game
+ANIMATION:				Flag was added to anim_flags.xtbl but hasn't been added to game
+ANIMATION:				Flag was added to anim_flags.xtbl but hasn't been added to game
+SYSTEM:				[SerializeDB] res:894E9202:7A9B9592:0074616D: DirectoryComponent contains unknown ID 160013
+SYSTEM:				[SerializeDB] res:E4B546BA:1D175404:0074616D: DirectoryComponent contains unknown ID 170772
+SYSTEM:				[SerializeDB] res:E4B546BA:841E05BE:0074616D: DirectoryComponent contains unknown ID 170765
+MATERIALS:				[BSMaterial] Loaded compiled DB Materials/MaterialsBeta.cdb built with 1.16.244.0
+MATERIALS:				[BSMaterial] Created 106 new empty objects in 741.2 milliseconds
+AUDIO:				Unknown Wwise Duration string: Mixed
+AUDIO:				Unknown Wwise Duration string: Mixed
+DEFAULT:				Could not parse <TESNPCExportFaceDataMode> ("SkTrNoSuchMode") properly in ExportFaceGenData.
+DEFAULT:				Could not parse command line properly.  Should be -ExportFaceGenData:<ESMFilename> <TESNPCExportFaceDataMode> [Platform]
+DEFAULT:				  where <TESNPCExportFaceDataMode> can be one of (Geometry, NPCEditorJSONData)
+DEFAULT:				  and [Platform] is optional and can be one of (PC, Scarlett, PS5)
+PARTICLE_ENGINE:				FindOrCreateMaterial: Failed to load Data/Materials/Effects/Liquids/GooLiquidMesh.mat
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Failed to find VFX LOD curve preset for ID: 1
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+PARTICLE_ENGINE:				Validate multiple output
+

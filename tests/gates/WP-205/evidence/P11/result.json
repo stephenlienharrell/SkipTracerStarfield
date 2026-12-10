@@ -1,0 +1,15 @@
+{
+    "probe":  "P11",
+    "result":  "PROVEN",
+    "commands":  [
+                     "SF1Edit64.exe -sf1 -D:\"\u003cmini data\u003e\\\" -P:\"\u003cplugins.txt\u003e\" -autoload -nobuildrefs -script:SkTr_WP205Check.pas -autoexit -R:\"\u003clog\u003e\"  (via tools/pc/probe/p11-xedit.ps1, Invoke-Timed 600 s, taskkill /T on timeout)"
+                 ],
+    "evidence":  [
+                     "run.txt",
+                     "sf1edit-R.log",
+                     "wp205-check.txt"
+                 ],
+    "fallback":  "",
+    "notes":  "SF1Edit 4.1.5 (s) exited 0 by itself in 28 s, no window needed input, -R: log written, plugin bytes unchanged (read-only script). 8 records read back; each carries the known 4.1.5s medium-master \"HITME\" warning (also seen in FH-3/FH-4 on CK- and Spriggit-made files), no other check errors. 4.1.5t not installed (out of scope); worth trying in WP-141 to see if the HITME warning goes away.",
+    "recorded_utc":  "2026-12-10T15:26:58Z"
+}

@@ -1,0 +1,31 @@
+EXIT=0
+FaceFX (r) Runtime data compiler version 1.3.0 for x64 (fxsdk 2017)
+Copyright (c) 2012-2017 OC3 Entertainment, Inc. All rights reserved.
+
+usage: ffxc [ option... ] filename...
+
+options:
+
+ -h           --help          flag     display help and exit                            
+              --version       flag     display version information and exit             
+              --nologo        flag     suppress the printed banner                      
+              --idmap         flag     create an id-to-string mapping file              
+              --amap          value    create an animation-to-audio mapping file        
+              --guid          flag     create a GUID file                               
+ -q           --quiet         flag     suppress output                                  
+ -w           --nowarnings    flag     suppress all warnings                            
+ -s           --strict        flag     enable strict warnings                           
+ -v           --verbose       flag     enable additional output                         
+ -t           --time          flag     show build times in output                       
+ -l           --logfile       value    direct all output to a log file                  
+ -o           --outdir        value    change the output directory                      
+ -p           --platforms     value    select the destination platform(s)               
+              --preview       value    create a preview build of the specified animation
+ -r           --rebuild       flag     force a full rebuild                             
+ -Wno-name                    flag     suppess warning named name                       
+
+examples:
+
+ ffxc --platforms=x86 actor.facefx
+ ffxc -p=x86,ps4 --rebuild actor.facefx
+ ffxc -p=xboxone -rtw actor.facefx

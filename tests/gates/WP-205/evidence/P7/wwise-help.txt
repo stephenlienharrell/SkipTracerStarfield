@@ -1,0 +1,93 @@
+
+Wwise | v2021.1.10 | Build no.7883 | (C) 2006-2022. Audiokinetic Inc. All rights reserved.
+
+Usage:
+   WwiseConsole operation --help
+
+Operations:
+   convert-external-source
+   create-new-project
+   generate-soundbank
+   migrate
+   move-media-ids-to-single-file
+   move-media-ids-to-work-units
+   tab-delimited-import
+   update-media-ids-in-single-file
+   waapi-server
+
+
+----- convert-external-source --help -----
+
+Wwise | v2021.1.10 | Build no.7883 | (C) 2006-2022. Audiokinetic Inc. All rights reserved.
+
+Usage:
+   WwiseConsole convert-external-source project [OPTIONS...]
+
+Description:
+   External Sources conversion. Converts the external sources files for the specified 
+   project. Optionally, additional WSOURCES can be specified. External Sources are a 
+   special type of source that you can put in a Sound object in Wwise. It indicates that 
+   the real sound data will be provided at run time. While External Source conversion is 
+   also triggered by SoundBank generation, this operation can be used to process sources 
+   not contained in the Wwise Project. Please refer to Wwise SDK help page "Integrating 
+   External Sources". 
+
+Arguments:
+
+   project
+
+     The path to the project file (.wproj). 
+
+Options:
+
+   --no-wwise-dat
+
+     Disables writing to hidden 'wwise.dat' files when converting audio files. This is 
+     useful when calling from a build tool that already handles file dependencies, as it 
+     allows multiple instances of Wwise to convert to the same directory simultaneously, 
+     without conflicting. Note that this option does not prevent the reading of existing 
+     hidden 'wwise.dat' files. 
+
+   --output PLATFORM PATH
+   --output PLATFORM1 PATH1 --output PLATFORM2 PATH2 ...
+   --output PATH
+
+     Allows you to follow this option with a platform and an output path to override the 
+     output path of this platform. Repeat this option for other platforms. If only a 
+     folder is specified, sources for all platforms is generated in that folder. 
+
+   --platform PLATFORM
+   --platform PLATFORM1 PLATFORM2 ...
+   --platform PLATFORM1 --platform PLATFORM2 ...
+
+     Specifies for which platform(s) the source(s) are converted using the project 
+     settings. This option must be followed by the platform identifiers. 
+
+   --quiet
+
+     Disables all non-error console text output. 
+
+   --source-by-platform PLATFORM FILE
+   --source-by-platform PLATFORM1 FILE1 --source-by-platform PLATFORM2 FILE2 ...
+
+     Specifies the WSOURCES file(s) to use by platform. When specified for a specific 
+     platform, it overrides the WSOURCES files from the project settings for this 
+     platform. For platforms for which this is not specified, the project settings are 
+     used. Specify the platform first, then the WSOURCES file(s) to use for this platform. 
+     Repeat the operation for each platform and WSOURCES file. 
+
+   --source-file FILE
+   --source-file FILE1 FILE2 ...
+
+     Specifies the WSOURCES file(s) to use. Those WSOURCES files are used for all 
+     platforms. 
+
+   --verbose
+
+     Enables extra console text output. 
+
+Example:
+   Converts external sources of MyProject.wproj for all platforms using the current 
+   project settings. 
+   WwiseConsole convert-external-source "C:\MyProject\MyProject.wproj" 
+

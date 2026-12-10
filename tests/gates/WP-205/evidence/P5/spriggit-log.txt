@@ -1,0 +1,85 @@
+=== serialize-1 EXIT=0
+Spriggit.CLI.exe serialize -i "E:\SkipTracerDev\scratch\WP205\spriggit\in\SkTr_Proto_WP205M.esm" -o "E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a" -g Starfield -p Spriggit.Yaml.Starfield -v 0.41.0 -d "E:\SkipTracerDev\Stock Game\Data"
+Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+serialize -i E:\SkipTracerDev\scratch\WP205\spriggit\in\SkTr_Proto_WP205M.esm -o E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a -g Starfield -p Spriggit.Yaml.Starfield -v 0.41.0 -d E:\SkipTracerDev\Stock Game\Data
+[09:25:33.486 INF] Command to serialize
+[09:25:33.499 INF] Throwing on unknown records: True
+[09:25:33.592 INF] Getting entry point for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+[09:25:33.597 INF] Getting first identity for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+[09:25:33.601 INF] Cached first identity for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }: Spriggit.Yaml.Starfield.0.41.0
+[09:25:33.604 INF] Constructing entry point for Spriggit.Yaml.Starfield.0.41.0
+[09:25:33.897 INF] Cached entry point for Spriggit.Yaml.Starfield.0.41.0
+[09:25:33.898 INF] Starting to serialize from SkTr_Proto_WP205M.esm => E:\SkipTracerDev\scratch\WP205\spriggit\in\SkTr_Proto_WP205M.esm to E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a with SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+[09:25:33.900 INF] Running DotNet Entry point serialize with Args: serialize -i "E:\SkipTracerDev\scratch\WP205\spriggit\in\SkTr_Proto_WP205M.esm" -o "E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a" -g Starfield -p Spriggit.Yaml.Starfield -v 0.41 -d "E:\SkipTracerDev\Stock Game\Data"
+[09:25:34.381 INF] Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+[09:25:34.381 INF] serialize -i E:\SkipTracerDev\scratch\WP205\spriggit\in\SkTr_Proto_WP205M.esm -o E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a -g Starfield -p Spriggit.Yaml.Starfield -v 0.41 -d E:\SkipTracerDev\Stock Game\Data
+[09:25:34.796 INF] [09:25:34 INF] Throwing on unknown records: True
+[09:25:34.797 INF] [09:25:34 INF] Starting serialization from E:\SkipTracerDev\scratch\WP205\spriggit\in\SkTr_Proto_WP205M.esm to E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a
+[09:25:39.235 INF] [09:25:39 INF] Finished serializing
+[09:25:39.330 INF] Running basic correctness sanity checks:
+[09:25:39.330 INF]   Path: SkTr_Proto_WP205M.esm => E:\SkipTracerDev\scratch\WP205\spriggit\in\SkTr_Proto_WP205M.esm
+[09:25:39.330 INF]   Package: Spriggit.Yaml.Starfield.0.41.0
+[09:25:39.330 INF]   Release: Starfield
+[09:25:39.331 INF]   Data Folder: E:\SkipTracerDev\Stock Game\Data
+[09:25:39.331 INF]   Spriggit Folder: E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a
+[09:25:39.336 INF] Running DotNet Tool entry point deserialize with Args: deserialize -i "E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a" -o "%USERPROFILE%\AppData\Local\Temp\zeajnpne.3u4\SkTr_Proto_WP205M.esm" -p Spriggit.Yaml.Starfield -v 0.41 -d "E:\SkipTracerDev\Stock Game\Data"
+[09:25:39.419 INF] Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+[09:25:39.419 INF] deserialize -i E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a -o %USERPROFILE%\AppData\Local\Temp\zeajnpne.3u4\SkTr_Proto_WP205M.esm -p Spriggit.Yaml.Starfield -v 0.41 -d E:\SkipTracerDev\Stock Game\Data
+[09:25:39.499 INF] [09:25:39 INF] Starting deserialization from E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a to %USERPROFILE%\AppData\Local\Temp\zeajnpne.3u4\SkTr_Proto_WP205M.esm
+[09:25:42.554 INF] [09:25:42 INF] Finished deserializing
+[09:25:44.424 INF] Finished serializing from SkTr_Proto_WP205M.esm => E:\SkipTracerDev\scratch\WP205\spriggit\in\SkTr_Proto_WP205M.esm to E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a with SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+
+=== deserialize-1 EXIT=0
+Spriggit.CLI.exe deserialize -i "E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a" -o "E:\SkipTracerDev\scratch\WP205\spriggit\rt\SkTr_Proto_WP205M.esm" -p Spriggit.Yaml.Starfield -v 0.41.0 -d "E:\SkipTracerDev\Stock Game\Data"
+Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+deserialize -i E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a -o E:\SkipTracerDev\scratch\WP205\spriggit\rt\SkTr_Proto_WP205M.esm -p Spriggit.Yaml.Starfield -v 0.41.0 -d E:\SkipTracerDev\Stock Game\Data
+[09:25:44.619 INF] Command to deserialize
+[09:25:44.693 INF] Getting meta to use for Spriggit.Yaml.Starfield.0.41.0 at path E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a
+[09:25:44.751 INF] Getting entry point for SpriggitModKeyMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield, ModKey = SkTr_Proto_WP205M.esm }
+[09:25:44.755 INF] Getting first identity for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+[09:25:44.759 INF] Cached first identity for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }: Spriggit.Yaml.Starfield.0.41.0
+[09:25:44.762 INF] Constructing entry point for Spriggit.Yaml.Starfield.0.41.0
+[09:25:44.992 INF] Cached entry point for Spriggit.Yaml.Starfield.0.41.0
+[09:25:44.998 INF] Not backing up, as target mod did not exist: SkTr_Proto_WP205M.esm => E:\SkipTracerDev\scratch\WP205\spriggit\rt\SkTr_Proto_WP205M.esm
+[09:25:44.999 INF] Starting to deserialize from E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a to temp output SkTr_Proto_WP205M.esm => %USERPROFILE%\AppData\Local\Temp\Spriggit\Translations\oyxuo0vu.dv3\SkTr_Proto_WP205M.esm with SpriggitModKeyMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield, ModKey = SkTr_Proto_WP205M.esm }
+[09:25:45.000 INF] Running DotNet Tool entry point deserialize with Args: deserialize -i "E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a" -o "%USERPROFILE%\AppData\Local\Temp\Spriggit\Translations\oyxuo0vu.dv3\SkTr_Proto_WP205M.esm" -p Spriggit.Yaml.Starfield -v 0.41 -d "E:\SkipTracerDev\Stock Game\Data"
+[09:25:45.076 INF] Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+[09:25:45.076 INF] deserialize -i E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a -o %USERPROFILE%\AppData\Local\Temp\Spriggit\Translations\oyxuo0vu.dv3\SkTr_Proto_WP205M.esm -p Spriggit.Yaml.Starfield -v 0.41 -d E:\SkipTracerDev\Stock Game\Data
+[09:25:45.154 INF] [09:25:45 INF] Starting deserialization from E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a to %USERPROFILE%\AppData\Local\Temp\Spriggit\Translations\oyxuo0vu.dv3\SkTr_Proto_WP205M.esm
+[09:25:46.982 INF] [09:25:46 INF] Finished deserializing
+[09:25:47.008 INF] Finished deserializing with E:\SkipTracerDev\scratch\WP205\spriggit\yaml-a to temp output SkTr_Proto_WP205M.esm => %USERPROFILE%\AppData\Local\Temp\Spriggit\Translations\oyxuo0vu.dv3\SkTr_Proto_WP205M.esm with SpriggitModKeyMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield, ModKey = SkTr_Proto_WP205M.esm }
+[09:25:47.008 INF] Creating output directory E:\SkipTracerDev\scratch\WP205\spriggit\rt
+[09:25:47.008 INF] Moving file to final output E:\SkipTracerDev\scratch\WP205\spriggit\rt\SkTr_Proto_WP205M.esm
+[09:25:47.019 INF] Moved file to final output E:\SkipTracerDev\scratch\WP205\spriggit\rt\SkTr_Proto_WP205M.esm
+
+=== serialize-2 EXIT=0
+Spriggit.CLI.exe serialize -i "E:\SkipTracerDev\scratch\WP205\spriggit\rt\SkTr_Proto_WP205M.esm" -o "E:\SkipTracerDev\scratch\WP205\spriggit\yaml-b" -g Starfield -p Spriggit.Yaml.Starfield -v 0.41.0 -d "E:\SkipTracerDev\Stock Game\Data"
+Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+serialize -i E:\SkipTracerDev\scratch\WP205\spriggit\rt\SkTr_Proto_WP205M.esm -o E:\SkipTracerDev\scratch\WP205\spriggit\yaml-b -g Starfield -p Spriggit.Yaml.Starfield -v 0.41.0 -d E:\SkipTracerDev\Stock Game\Data
+[09:25:47.171 INF] Command to serialize
+[09:25:47.181 INF] Throwing on unknown records: True
+[09:25:47.249 INF] Getting entry point for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+[09:25:47.253 INF] Getting first identity for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+[09:25:47.256 INF] Cached first identity for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }: Spriggit.Yaml.Starfield.0.41.0
+[09:25:47.260 INF] Constructing entry point for Spriggit.Yaml.Starfield.0.41.0
+[09:25:47.490 INF] Cached entry point for Spriggit.Yaml.Starfield.0.41.0
+[09:25:47.491 INF] Starting to serialize from SkTr_Proto_WP205M.esm => E:\SkipTracerDev\scratch\WP205\spriggit\rt\SkTr_Proto_WP205M.esm to E:\SkipTracerDev\scratch\WP205\spriggit\yaml-b with SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+[09:25:47.493 INF] Running DotNet Entry point serialize with Args: serialize -i "E:\SkipTracerDev\scratch\WP205\spriggit\rt\SkTr_Proto_WP205M.esm" -o "E:\SkipTracerDev\scratch\WP205\spriggit\yaml-b" -g Starfield -p Spriggit.Yaml.Starfield -v 0.41 -d "E:\SkipTracerDev\Stock Game\Data"
+[09:25:47.570 INF] Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+[09:25:47.571 INF] serialize -i E:\SkipTracerDev\scratch\WP205\spriggit\rt\SkTr_Proto_WP205M.esm -o E:\SkipTracerDev\scratch\WP205\spriggit\yaml-b -g Starfield -p Spriggit.Yaml.Starfield -v 0.41 -d E:\SkipTracerDev\Stock Game\Data
+[09:25:47.654 INF] [09:25:47 INF] Throwing on unknown records: True
+[09:25:47.656 INF] [09:25:47 INF] Starting serialization from E:\SkipTracerDev\scratch\WP205\spriggit\rt\SkTr_Proto_WP205M.esm to E:\SkipTracerDev\scratch\WP205\spriggit\yaml-b
+[09:25:49.367 INF] [09:25:49 INF] Finished serializing
+[09:25:49.436 INF] Running basic correctness sanity checks:
+[09:25:49.436 INF]   Path: SkTr_Proto_WP205M.esm => E:\SkipTracerDev\scratch\WP205\spriggit\rt\SkTr_Proto_WP205M.esm
+[09:25:49.436 INF]   Package: Spriggit.Yaml.Starfield.0.41.0
+[09:25:49.436 INF]   Release: Starfield
+[09:25:49.437 INF]   Data Folder: E:\SkipTracerDev\Stock Game\Data
+[09:25:49.437 INF]   Spriggit Folder: E:\SkipTracerDev\scratch\WP205\spriggit\yaml-b
+[09:25:49.440 INF] Running DotNet Tool entry point deserialize with Args: deserialize -i "E:\SkipTracerDev\scratch\WP205\spriggit\yaml-b" -o "%USERPROFILE%\AppData\Local\Temp\mr31lcni.0zv\SkTr_Proto_WP205M.esm" -p Spriggit.Yaml.Starfield -v 0.41 -d "E:\SkipTracerDev\Stock Game\Data"
+[09:25:49.523 INF] Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+[09:25:49.523 INF] deserialize -i E:\SkipTracerDev\scratch\WP205\spriggit\yaml-b -o %USERPROFILE%\AppData\Local\Temp\mr31lcni.0zv\SkTr_Proto_WP205M.esm -p Spriggit.Yaml.Starfield -v 0.41 -d E:\SkipTracerDev\Stock Game\Data
+[09:25:49.609 INF] [09:25:49 INF] Starting deserialization from E:\SkipTracerDev\scratch\WP205\spriggit\yaml-b to %USERPROFILE%\AppData\Local\Temp\mr31lcni.0zv\SkTr_Proto_WP205M.esm
+[09:25:51.488 INF] [09:25:51 INF] Finished deserializing
+[09:25:53.971 INF] Finished serializing from SkTr_Proto_WP205M.esm => E:\SkipTracerDev\scratch\WP205\spriggit\rt\SkTr_Proto_WP205M.esm to E:\SkipTracerDev\scratch\WP205\spriggit\yaml-b with SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+

@@ -1,0 +1,13 @@
+{
+    "probe":  "P1",
+    "result":  "PROVEN",
+    "commands":  [
+                     "(Get-Process -Id $PID).SessionId; (Get-Process explorer).SessionId; user32!OpenInputDesktop(0,false,DESKTOP_SWITCHDESKTOP); query session"
+                 ],
+    "evidence":  [
+                     "session.txt"
+                 ],
+    "fallback":  "",
+    "notes":  "Shell session 3, Explorer session 3, console session 3, input desktop OPEN.",
+    "recorded_utc":  "2026-12-10T15:16:17Z"
+}

@@ -1,0 +1,69 @@
+ZIP E:\SkipTracerDev\scratch\WP205\packed\SkTr-WP205-Packed.zip 3728 bytes
+EXPANDED:
+  SkTr_Proto_WP205.esm  341
+  Scripts\SkTr_WP205Harness.pex  6818
+COMMAND=ModOrganizer.exe -p SkTr-dev run "E:\SkipTracerDev\Tools\SF1Edit\SF1Edit64.exe" -a "-sf1 -D:\"E:\SkipTracerDev\Stock Game\Data\\\" -P:\"E:\SkipTracerDev\MO2\profiles\SkTr-dev\plugins.txt\" -autoload -nobuildrefs -script:SkTr_WP205Load.pas -autoexit -R:\"E:\SkipTracerDev\scratch\WP205\p10-sf1edit-R.log\""
+SF1EDIT_EXIT=0 seconds=33
+
+WANTED (plugins.txt, active, in order):
+  Starfield.esm
+  SFBGS004.esm
+  SFBGS00D.esm
+  SFBGS047.esm
+  ShatteredSpace.esm
+  SFBGS050.esm
+  BlueprintShips-SFBGS050.esm
+  sfta01.esm
+  sfta02.esm
+  sfta03.esm
+  sfta04.esm
+  sfta05.esm
+  sfta06.esm
+  blueprintships-sfta03.esm
+  blueprintships-sfta06.esm
+  SkTr_Proto_WP205.esm
+SF1EDIT LOADED (under MO2 VFS):
+  Starfield.esm
+  ShatteredSpace.esm
+  SFBGS003.esm
+  SFBGS004.esm
+  SFBGS006.esm
+  SFBGS007.esm
+  SFBGS008.esm
+  SFBGS00D.esm
+  SFBGS047.esm
+  SFBGS050.esm
+  sfta01.esm
+  sfta02.esm
+  sfta03.esm
+  sfta04.esm
+  sfta05.esm
+  sfta06.esm
+  SkTr_Proto_WP205.esm
+  BlueprintShips-Starfield.esm
+  BlueprintShips-SFBGS050.esm
+  blueprintships-sfta03.esm
+  blueprintships-sfta06.esm
+MO2 loadorder.txt (active entries):
+  Starfield.esm
+  SFBGS004.esm
+  SFBGS00D.esm
+  SFBGS047.esm
+  ShatteredSpace.esm
+  SFBGS050.esm
+  BlueprintShips-SFBGS050.esm
+  sfta01.esm
+  sfta02.esm
+  sfta03.esm
+  sfta04.esm
+  sfta05.esm
+  sfta06.esm
+  blueprintships-sfta03.esm
+  blueprintships-sfta06.esm
+  SkTr_Proto_WP205.esm
+PLUGINS_EQ_SF1EDIT_RAW=False (expected False: core masters first, BlueprintShips last)
+PLUGINS_EQ_MO2_LOADORDER=True
+RELATIVE_ORDER_EQUAL=True (sfta01.esm, sfta02.esm, sfta03.esm, sfta04.esm, sfta05.esm, sfta06.esm, SkTr_Proto_WP205.esm)
+BLUEPRINT_ORDER_EQUAL=True
+WANTED_MISSING=0
+LOADORDER_EQUAL

@@ -1,0 +1,8 @@
+PLAN OK records=18 masters=Starfield.esm lockChanged=true DialogResponses=2 DialogTopic=2 Faction=2 Global=2 Keyword=2 Message=2 Npc=2 Quest=1 Terminal=1 TerminalMenu=2
+WRITE OK E:\SkipTracerDev\scratch\WP141\h2\records\SkipTracer.esp records=18 bytes=4066
+DUMP OK E:\SkipTracerDev\scratch\WP141\h2\records\dump.json records=18
+VERIFY OK records=18
+CONVERT OK {"in": "SkipTracer.esp", "out": "SkipTracer.esm", "bytes": 4066, "flagsBefore": "0x0", "flagsAfter": "0x401", "masters": ["Starfield.esm"], "changedOffsets": [8, 9], "sha256In": "f0d057e6d45688651becf416d86211ab2a9b049fa7daa9d7ab1d8856458b4edc", "sha256Out": "235d62f932ab483b0289aa864cc189e2824922f74d4d554d9fa9351a2ca14c99"}
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 29, "nextObjectId": 2066}, "headerBytes": 117}
+FRAGMENTS OK files=1
+BUILD OK E:\SkipTracerDev\scratch\WP141\h2\records\SkipTracer.esm

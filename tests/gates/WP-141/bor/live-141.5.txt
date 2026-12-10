@@ -1,0 +1,31 @@
+WP-141 leaf 141.2 -> leaf 141.5: the live runs on bor of the text-only tools (handoff, not a gate)
+=====================================================================================================
+The cloud leaf 141.2 tested every tool on fixtures and fakes. These are the first live runs; leaf 141.5 writes its
+own ledger and records each result under tests/gates/WP-141/evidence/. Run from E:\SkipTracerDev\repo in Windows
+PowerShell 5.1 with MO2, the game and the CK closed. Every Python call goes through the repo venv.
+
+1. Fixture suite on bor (Windows paths, CRLF, tasklist, PS 5.1 wrappers):
+     .venv\Scripts\python.exe -m unittest discover -s tools\pc\tests -t tools\pc\tests
+     powershell -NoProfile -ExecutionPolicy Bypass -File tests\gates\WP-037\bor\run-ps1-fixtures.ps1
+       (checks 6-8 run sktr_game.ps1, sktr_mo2.ps1 and sktr_wwise.ps1 against the fakes)
+
+2. UIA packages, then confirm the pins of tools\pc\requirements-uia.txt with pip freeze:
+     .venv\Scripts\python.exe -m pip install -r tools\pc\requirements-uia.txt
+     .venv\Scripts\python.exe -m pip freeze
+     .venv\Scripts\python.exe tools\pc\sktr_uia.py dump ModOrganizer E:\SkipTracerDev\scratch\WP141\uia-mo2.txt
+       (MO2 opened by hand for this step only; then find --auto-id ...startGroup.startButton must give MATCHES=1)
+
+3. Harness: copy tools\pc\harness\*.psc to a dev scratch source folder, compile with the CK's PapyrusCompiler
+   (as P2 did), pack them into the dev-only SkTr-Harness mod with the dev-only plugin SkTr_Harness.esm from the
+   leaf 141.3 generator. Never into scripts\Source.
+
+4. One smoke session end to end (plan/03 6.2 by text):
+     powershell -NoProfile -ExecutionPolicy Bypass -File tools\pc\sktr_game.ps1 -Id SMOKE -BatLine "load <save>" -Mod SkTr-Harness -Plugin SkTr_Harness.esm
+   Expect exit 0, EXIT_REASON=SELF, SKTR|DONE|SMOKE, the localappdata-* records under the session folder of
+   E:\SkipTracerBackup\, then: node tools\gates\wp-002\check-contentcatalog.mjs --evidence <records folder>
+
+5. sktr_mo2.ps1 -Action order on SkTr-dev, compared with the order SF1Edit loads (P10 method); sktr_wwise.ps1
+   -Action convert on three WAVs (P7 method); sktr_shot.py --window Starfield.exe during step 4's hold.
+
+6. Release listing: after a real tools\build.ps1 run, list the package with list-tree.mjs and run
+     node tools\gates\wp-141\check-harness.mjs --listing <listing>

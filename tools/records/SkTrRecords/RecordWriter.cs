@@ -1,0 +1,398 @@
+// Plan (tools/records/sktr_records.py plan) -> StarfieldMod with every planned record at its locked FormID.
+// The plan is already validated by the Python planner; this side only maps fields onto Mutagen 0.54.4 types.
+// Field names here must match tools/records/schema/fields.json (tools/gates/wp-141/records/check-parity.mjs).
+using System.Text.Json.Nodes;
+using Mutagen.Bethesda;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Starfield;
+using Mutagen.Bethesda.Strings;
+using Noggog;
+
+namespace SkTrRecords;
+
+public static class RecordWriter
+{
+    const StarfieldRelease Release = StarfieldRelease.Starfield;
+
+    /// <summary>Build the mod. copySource resolves a vanilla NPC for copyFrom (null when no game data is given).</summary>
+    public static StarfieldMod Build(JsonObject plan, Func<FormKey, INpcGetter?>? copySource = null)
+    {
+        var modKey = ModKey.FromFileName(Plan.Str(plan, "plugin")!);
+        var mod = new StarfieldMod(modKey, Release);
+        mod.ModHeader.Author = Plan.Str(plan, "author") ?? "";
+        uint maxId = 0x7FF;
+
+        var quests = new Dictionary<string, Quest>();
+        var topics = new Dictionary<string, DialogTopic>();
+        var records = Plan.Arr(plan, "records");
+        // Pass 1: every record except topics and INFOs, so nesting can find its parent.
+        foreach (var node in records)
+        {
+            var r = node!.AsObject();
+            var kind = Plan.Str(r, "kind")!;
+            var fk = Plan.Key(r, "formId", modKey);
+            maxId = Math.Max(maxId, fk.ID);
+            var edid = Plan.Str(r, "editorId");
+            switch (kind)
+            {
+                case "Global": mod.Globals.Add(WriteGlobal(r, fk, edid)); break;
+                case "Keyword": mod.Keywords.Add(WriteKeyword(r, fk, edid)); break;
+                case "Faction": mod.Factions.Add(WriteFaction(r, fk, edid)); break;
+                case "Message": mod.Messages.Add(WriteMessage(r, fk, edid)); break;
+                case "Quest":
+                    var q = WriteQuest(r, fk, edid);
+                    quests[fk.ToString()] = q;
+                    mod.Quests.Add(q);
+                    break;
+                case "Npc": WriteNpc(mod, r, fk, edid, copySource); break; // adds itself (DuplicateInAsNewRecord adds a copy)
+                case "TerminalMenu": mod.TerminalMenus.Add(WriteTerminalMenu(r, fk, edid)); break;
+                case "Terminal": mod.Terminals.Add(WriteTerminal(r, fk, edid)); break;
+                case "DialogTopic":
+                case "DialogResponses":
+                    break;
+                default: throw new InvalidDataException($"E_KIND: unknown record kind {kind} ({edid})");
+            }
+        }
+        // Pass 2: topics into their quests, INFOs into their topics (Mutagen nests them in the quest group).
+        foreach (var node in records)
+        {
+            var r = node!.AsObject();
+            if (Plan.Str(r, "kind") != "DialogTopic") continue;
+            var fk = Plan.Key(r, "formId", modKey);
+            var t = WriteTopic(r, fk, Plan.Str(r, "editorId"));
+            var owner = Plan.Str(r, "quest")!;
+            if (!quests.TryGetValue(owner, out var q)) throw new InvalidDataException($"E_UNRESOLVED: topic {t.EditorID} quest {owner}");
+            q.DialogTopics.Add(t);
+            topics[fk.ToString()] = t;
+        }
+        foreach (var node in records)
+        {
+            var r = node!.AsObject();
+            if (Plan.Str(r, "kind") != "DialogResponses") continue;
+            var fk = Plan.Key(r, "formId", modKey);
+            var info = WriteInfo(r, fk, Plan.Str(r, "editorId"));
+            var owner = Plan.Str(r, "topic")!;
+            if (!topics.TryGetValue(owner, out var t)) throw new InvalidDataException($"E_UNRESOLVED: INFO {info.EditorID} topic {owner}");
+            t.Responses.Add(info);
+        }
+        mod.ModHeader.Stats.NextFormID = maxId + 1;
+        return mod;
+    }
+
+    static Global WriteGlobal(JsonObject r, FormKey fk, string? edid)
+    {
+        var g = new Global(fk, Release) { EditorID = edid, Data = (float)Plan.Num(r, "value") };
+        if (Plan.Bool(r, "constant")) g.MajorFlags |= Global.MajorFlag.Constant;
+        return g;
+    }
+
+    static Keyword WriteKeyword(JsonObject r, FormKey fk, string? edid)
+    {
+        var k = new Keyword(fk, Release) { EditorID = edid, Notes = Plan.Str(r, "notes") };
+        k.Type = Plan.Enum<Keyword.TypeEnum>(r, "keywordType");
+        var name = Plan.Str(r, "name");
+        if (name != null) k.Name = name;
+        return k;
+    }
+
+    static Faction WriteFaction(JsonObject r, FormKey fk, string? edid)
+    {
+        var f = new Faction(fk, Release) { EditorID = edid, Flags = Plan.Flags<Faction.FactionFlag>(r, "flags") };
+        var name = Plan.Str(r, "name");
+        if (name != null) f.Name = name;
+        foreach (var n in Plan.Arr(r, "relations"))
+        {
+            var o = n!.AsObject();
+            var rel = new Relation { Reaction = Plan.Enum<CombatReaction>(o, "reaction"), Modifier = (int)Plan.Int(o, "modifier") };
+            rel.Target.SetTo(Plan.Key(o, "target"));
+            f.Relations.Add(rel);
+        }
+        foreach (var n in Plan.Arr(r, "ranks"))
+        {
+            var o = n!.AsObject();
+            var male = Plan.Str(o, "male");
+            var female = Plan.Str(o, "female");
+            var rank = new Rank { Number = (uint)Plan.Int(o, "number") };
+            if (male != null || female != null)
+                rank.Title = new GenderedItem<TranslatedString?>(male, female);
+            f.Ranks.Add(rank);
+        }
+        return f;
+    }
+
+    static Message WriteMessage(JsonObject r, FormKey fk, string? edid)
+    {
+        var m = new Message(fk, Release)
+        {
+            EditorID = edid,
+            Description = Plan.Str(r, "text") ?? "",
+            Flags = Plan.Flags<Message.Flag>(r, "flags"),
+        };
+        var name = Plan.Str(r, "name");
+        if (name != null) m.Name = name;
+        if (Plan.HasValue(r, "displayTime")) m.DisplayTime = (uint)Plan.Int(r, "displayTime");
+        var owner = Plan.KeyOrNull(r, "ownerQuest");
+        if (owner != null) m.OwnerQuest.SetTo(owner.Value);
+        foreach (var b in Plan.Arr(r, "buttons")) m.MenuButtons.Add(new MessageButton { Text = b!.GetValue<string>() });
+        return m;
+    }
+
+    public static ScriptEntry WriteScript(JsonObject s)
+    {
+        var entry = new ScriptEntry { Name = Plan.Str(s, "name")! };
+        foreach (var pn in Plan.Arr(s, "properties"))
+        {
+            var p = pn!.AsObject();
+            var name = Plan.Str(p, "name")!;
+            ScriptProperty prop = Plan.Str(p, "type") switch
+            {
+                "object" => new ScriptObjectProperty { Object = new FormLink<IStarfieldMajorRecordGetter>(Plan.Key(p, "value")) },
+                "int" => new ScriptIntProperty { Data = (int)Plan.Int(p, "value") },
+                "float" => new ScriptFloatProperty { Data = (float)Plan.Num(p, "value") },
+                "bool" => new ScriptBoolProperty { Data = Plan.Bool(p, "value") },
+                "string" => new ScriptStringProperty { Data = Plan.Str(p, "value") ?? "" },
+                var t => throw new InvalidDataException($"E_ENUM: script property type {t}"),
+            };
+            prop.Name = name;
+            entry.Properties.Add(prop);
+        }
+        return entry;
+    }
+
+    static Quest WriteQuest(JsonObject r, FormKey fk, string? edid)
+    {
+        var q = new Quest(fk, Release) { EditorID = edid };
+        var name = Plan.Str(r, "name");
+        if (name != null) q.Name = name;
+        q.Data = new QuestData
+        {
+            Flags = Plan.Flags<Quest.Flag>(r, "flags"),
+            Priority = (byte)Plan.Int(r, "priority"),
+            Type = Plan.Enum<Quest.TypeEnum>(r, "questType"),
+        };
+        var scripts = Plan.Arr(r, "scripts");
+        var fragments = Plan.Arr(r, "fragments");
+        if (scripts.Count > 0 || fragments.Count > 0)
+        {
+            var vmad = new QuestAdapter();
+            foreach (var s in scripts) vmad.Scripts.Add(WriteScript(s!.AsObject()));
+            var fragScript = Plan.Str(r, "fragmentScript");
+            if (fragments.Count > 0)
+            {
+                vmad.Script = new ScriptEntry { Name = fragScript! };
+                foreach (var fn in fragments)
+                {
+                    var f = fn!.AsObject();
+                    // Same field values as the WP-205 P5 probe, which the game ran (stage 10).
+                    vmad.Fragments.Add(new QuestScriptFragment
+                    {
+                        Stage = (ushort)Plan.Int(f, "stage"),
+                        StageIndex = (int)Plan.Int(f, "stageIndex"),
+                        Unknown2 = 1,
+                        ScriptName = fragScript!,
+                        FragmentName = Plan.Str(f, "function")!,
+                    });
+                }
+            }
+            q.VirtualMachineAdapter = vmad;
+        }
+        foreach (var sn in Plan.Arr(r, "stages"))
+        {
+            var s = sn!.AsObject();
+            var stage = new QuestStage { Index = (ushort)Plan.Int(s, "index"), Flags = Plan.Flags<QuestStage.Flag>(s, "flags") };
+            foreach (var ln in Plan.Arr(s, "logEntries"))
+            {
+                var l = ln!.AsObject();
+                var entry = new QuestLogEntry { Flags = Plan.Flags<QuestLogEntry.Flag>(l, "flags"), Note = Plan.Str(l, "note") };
+                var text = Plan.Str(l, "entry");
+                if (text != null) entry.Entry = text;
+                stage.LogEntries.Add(entry);
+            }
+            q.Stages.Add(stage);
+        }
+        foreach (var on in Plan.Arr(r, "objectives"))
+        {
+            var o = on!.AsObject();
+            q.Objectives.Add(new QuestObjective
+            {
+                Index = (ushort)Plan.Int(o, "index"),
+                Flags = Plan.Flags<QuestObjective.Flag>(o, "flags"),
+                DisplayText = Plan.Str(o, "text"),
+            });
+        }
+        var aliases = Plan.Arr(r, "aliases");
+        if (aliases.Count > 0)
+        {
+            q.Aliases = new ExtendedList<AQuestAlias>();
+            foreach (var an in aliases)
+            {
+                var a = an!.AsObject();
+                var flags = Plan.Flags<AQuestAlias.Flag>(a, "flags");
+                if (Plan.Str(a, "type") == "location")
+                {
+                    var la = new QuestLocationAlias { ID = (uint)Plan.Int(a, "id"), Name = Plan.Str(a, "name")!, Flags = flags };
+                    var loc = Plan.KeyOrNull(a, "specificLocation");
+                    if (loc != null) la.SpecificLocation.SetTo(loc.Value);
+                    q.Aliases.Add(la);
+                }
+                else
+                {
+                    var ra = new QuestReferenceAlias { ID = (uint)Plan.Int(a, "id"), Name = Plan.Str(a, "name")!, Flags = flags };
+                    var ua = Plan.KeyOrNull(a, "uniqueActor");
+                    if (ua != null) ra.UniqueActor.SetTo(ua.Value);
+                    var fr = Plan.KeyOrNull(a, "forcedReference");
+                    if (fr != null) ra.ForcedReference.SetTo(fr.Value);
+                    q.Aliases.Add(ra);
+                }
+            }
+        }
+        return q;
+    }
+
+    static DialogTopic WriteTopic(JsonObject r, FormKey fk, string? edid)
+    {
+        var t = new DialogTopic(fk, Release)
+        {
+            EditorID = edid,
+            Priority = (float)Plan.Num(r, "priority"),
+            Category = Plan.Enum<DialogTopic.CategoryEnum>(r, "category"),
+            Subtype = Plan.Enum<DialogTopic.SubtypeEnum>(r, "subtype"),
+            SubtypeName = Plan.Enum<DialogTopic.SubtypeNameEnum>(r, "subtypeName"),
+            TopicFlags = Plan.Flags<DialogTopic.TopicFlag>(r, "flags"),
+        };
+        var name = Plan.Str(r, "name");
+        if (name != null) t.Name = name;
+        t.Quest.SetTo(Plan.Key(r, "quest"));
+        return t;
+    }
+
+    static DialogResponses WriteInfo(JsonObject r, FormKey fk, string? edid)
+    {
+        var info = new DialogResponses(fk, Release) { EditorID = edid };
+        var prompt = Plan.Str(r, "prompt");
+        if (prompt != null) info.Prompt = prompt;
+        var speaker = Plan.KeyOrNull(r, "speaker");
+        if (speaker != null) info.Speaker.SetTo(speaker.Value);
+        foreach (var ln in Plan.Arr(r, "responses"))
+        {
+            var l = ln!.AsObject();
+            var resp = new DialogResponse
+            {
+                WEMFile = (uint)Plan.Int(l, "wemFile"),
+                ResponseText = Plan.Str(l, "text") ?? "",
+                ScriptNotes = Plan.Str(l, "scriptNotes") ?? "",
+            };
+            var emotion = Plan.KeyOrNull(l, "emotion");
+            if (emotion != null) resp.Emotion.SetTo(emotion.Value);
+            info.Responses.Add(resp);
+        }
+        foreach (var cn in Plan.Arr(r, "conditions")) info.Conditions.Add(Conditions.Write(cn!.AsObject()));
+        if (r["setParentQuestStage"] is JsonObject sp)
+            info.SetParentQuestStage = new DialogSetParentQuestStage { OnBegin = (short)Plan.Int(sp, "onBegin"), OnEnd = (short)Plan.Int(sp, "onEnd") };
+        return info;
+    }
+
+    static Npc WriteNpc(StarfieldMod mod, JsonObject r, FormKey fk, string? edid, Func<FormKey, INpcGetter?>? copySource)
+    {
+        Npc npc;
+        var copyFrom = Plan.KeyOrNull(r, "copyFrom");
+        if (copyFrom != null)
+        {
+            var src = copySource?.Invoke(copyFrom.Value)
+                ?? throw new InvalidDataException($"E_NO_DATA: {edid} copies {copyFrom}; give --data <game Data folder> (bor) to copy a vanilla NPC");
+            npc = mod.Npcs.DuplicateInAsNewRecord(src, edid, fk);
+        }
+        else
+        {
+            npc = new Npc(fk, Release) { EditorID = edid };
+            mod.Npcs.Add(npc);
+        }
+        // For a copied NPC a null plan field keeps the source's value (planner rule).
+        var name = Plan.Str(r, "name");
+        if (name != null) npc.Name = name;
+        var shortName = Plan.Str(r, "shortName");
+        if (shortName != null) npc.ShortName = shortName;
+        var race = Plan.KeyOrNull(r, "race");
+        if (race != null) npc.Race.SetTo(race.Value);
+        var template = Plan.KeyOrNull(r, "template");
+        if (template != null)
+        {
+            npc.DefaultTemplate.SetTo(template.Value);
+            npc.UseTemplateActors = Plan.Flags<Npc.TemplateActorType>(r, "useTemplateActors");
+        }
+        if (r["flags"] is JsonArray) npc.Flags = Plan.Flags<Npc.Flag>(r, "flags");
+        if (r["factions"] is JsonArray facs)
+        {
+            npc.Factions.Clear();
+            foreach (var fn in facs)
+            {
+                var f = fn!.AsObject();
+                var rp = new RankPlacement { Rank = (sbyte)Plan.Int(f, "rank") };
+                rp.Faction.SetTo(Plan.Key(f, "faction"));
+                npc.Factions.Add(rp);
+            }
+        }
+        if (r["keywords"] is JsonArray kws)
+        {
+            npc.Keywords = kws.Count == 0 ? null : new ExtendedList<IFormLinkGetter<IKeywordGetter>>();
+            foreach (var k in kws) npc.Keywords!.Add(new FormLink<IKeywordGetter>(FormKey.Factory(k!.GetValue<string>())));
+        }
+        var voice = Plan.KeyOrNull(r, "voice");
+        if (voice != null) npc.Voice.SetTo(voice.Value);
+        return npc;
+    }
+
+    static TerminalMenu WriteTerminalMenu(JsonObject r, FormKey fk, string? edid)
+    {
+        var tm = new TerminalMenu(fk, Release)
+        {
+            EditorID = edid,
+            Style = Plan.Enum<TerminalMenu.StyleOption>(r, "style"),
+            ShowBodyText = Plan.Enum<TerminalMenu.ShowBodyTextOption>(r, "showBodyText"),
+            MenuButtonStyle = Plan.Flags<TerminalMenu.MenuButtonStyleOption>(r, "buttonStyle"),
+        };
+        var name = Plan.Str(r, "name");
+        if (name != null) tm.Name = name;
+        // Mutagen 0.54.4 leaves BodyTexts and MenuItems null on a new TerminalMenu (bor, leaf 141.5): create on first use
+        foreach (var b in Plan.Arr(r, "bodyTexts")) (tm.BodyTexts ??= new ExtendedList<TerminalMenuBodyText>()).Add(new TerminalMenuBodyText { Text = b!.GetValue<string>() });
+        foreach (var itn in Plan.Arr(r, "items"))
+        {
+            var it = itn!.AsObject();
+            ATerminalMenuItemTarget target;
+            switch (Plan.Str(it, "action"))
+            {
+                case "displayText": target = new TerminalMenuItemDisplayText { DisplayText = Plan.Str(it, "displayText") }; break;
+                case "submenu":
+                    var sm = new TerminalMenuItemSubmenu();
+                    sm.Submenu.SetTo(Plan.Key(it, "submenu"));
+                    target = sm;
+                    break;
+                case "returnToPrevious": target = new TerminalMenuItemReturnToPrevious(); break;
+                case "returnToDesktop": target = new TerminalMenuItemReturnToDesktop(); break;
+                case "forceRedraw": target = new TerminalMenuItemForceRedraw(); break;
+                case var a: throw new InvalidDataException($"E_ENUM: terminal item action {a}");
+            }
+            var item = new TerminalMenuItem
+            {
+                ID = (ushort)Plan.Int(it, "id"),
+                Text = Plan.Str(it, "text") ?? "",
+                Flags = Plan.Flags<TerminalMenuItem.Flag>(it, "flags"),
+                Target = target,
+            };
+            var shortText = Plan.Str(it, "shortText");
+            if (shortText != null) item.ShortText = shortText;
+            (tm.MenuItems ??= new ExtendedList<TerminalMenuItem>()).Add(item);
+        }
+        return tm;
+    }
+
+    static Terminal WriteTerminal(JsonObject r, FormKey fk, string? edid)
+    {
+        var t = new Terminal(fk, Release) { EditorID = edid };
+        var name = Plan.Str(r, "name");
+        if (name != null) t.Name = name;
+        t.Menu.SetTo(Plan.Key(r, "menu"));
+        return t;
+    }
+}

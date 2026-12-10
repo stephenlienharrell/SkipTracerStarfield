@@ -1,0 +1,12 @@
+{
+  "probe": "P7",
+  "result": "FAILED",
+  "commands": [
+    "WwiseConsole.exe --help"
+  ],
+  "evidence": [
+    "help.txt"
+  ],
+  "fallback": "",
+  "notes": "control"
+}

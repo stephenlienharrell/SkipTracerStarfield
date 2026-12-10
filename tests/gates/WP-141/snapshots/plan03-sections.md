@@ -1,0 +1,39 @@
+# Snapshot: plan/03 procedure sections (WP-141 leaf 141.1; regenerate with check-snapshots.mjs --write)
+
+- P03-1 | What Claude does and does not do on bor
+- P03-2 | Safety rules (hard; read before every session)
+- P03-3.1 | Layout (approved by Stephen 2026-12-09, §15.1; MASTER-PLAN §1.2 A1; profiles `SkTr-ck` and `SkTr-base` and the mod `SkipTracer-work` added inside the approved folder by the final engine audit)
+- P03-3.2 | Game files (Stephen chose option A, a separate copy, 2026-12-09)
+- P03-3.3 | Profile settings
+- P03-3.4 | Setup steps (Claude, in one sitting after the setup permission prompt; WP-002, then WP-008)
+- P03-3.5 | Up-front permission list for the one-time setup (one prompt)
+- P03-3.6 | First hour on bor: the first PC session (audit §6)
+- P03-4.1 | Scripts in the repo (`tools\pc\`, written in the cloud, run on bor)
+- P03-4.2 | Case files
+- P03-4.3 | Recording (approved 2026-12-09)
+- P03-4.4 | Measurement (approved 2026-12-09)
+- P03-5.1 | Order (apps can only be requested while running)
+- P03-5.2 | What the one request contains
+- P03-5.3 | Keys the game needs
+- P03-6.1 | Preflight (Remote Control, before any app is requested)
+- P03-6.2 | Smoke test (every session, ~10 minutes)
+- P03-6.3 | Running a case
+- P03-6.4 | Teardown
+- P03-6.5 | After every Creation Kit session (audit P-02, P-03, P-04, P-06; TP-02, TP-03, TP-06, TP-07)
+- P03-6.6 | Packed-clean install (`E<n>-F00`, first line of every epoch's pass; audit P-08, TP-04)
+- P03-7.1 | Storage
+- P03-7.2 | Restoring
+- P03-7.3 | How each save is made
+- P03-8.1 | Our debug entry points (`dbg`; gap G-P)
+- P03-8.2 | Batch files **[Unverified-SF: `bat` in Starfield]**
+- P03-8.3 | Vanilla commands
+- P03-8.4 | Verify before use
+- P03-8.5 | When console use invalidates a test
+- P03-9.1 | What works by computer use
+- P03-9.2 | Low confidence (named in the line; goes to Stephen if not settled)
+- P03-9.3 | Standard travel loop
+- P03-10 | Stephen's sessions (what Claude prepares)
+- P03-11 | The 2-hour approval expiry and long runs
+- P03-12 | Logs
+- P03-13 | Crash and hang handling
+- P03-14 | Evidence and hand-off

@@ -1,0 +1,11 @@
+bat=coc qasmoke
+command=ModOrganizer.exe -p SkTr-dev run -e "Starfield (dev)"
+game_started_s=3
+pass_seen_s=54
+exit_reason=SELF
+exit_code=0
+exit_s=80
+captures=capture-1.png: 868x517 printwindow=True nonblack~0.983 ; capture-2.png: 868x517 printwindow=True nonblack~0.983
+windows=pid=46536 class=Starfield title=Starfield
+exit_reason_line=EXIT_REASON=SELF
+EXIT_REASON=SELF

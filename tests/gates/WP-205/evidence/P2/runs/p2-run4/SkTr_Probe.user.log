@@ -1,0 +1,16 @@
+[10:15:43] SkTr_Probe log opened (PC-64)
+[10:15:43] SKTR|PROBE|START version=1.16.244.0 config="Release Final"
+[10:15:46] SKTR|PROBE|3D loaded=true waits=0 cell=[Cell <NewAtlantisSpaceport (000125B6)>] cellid=75190
+[10:15:46] SKTR|P2B|PASS cell=[Cell <NewAtlantisSpaceport (000125B6)>] location=[Location <CityNewAtlantisLocation (0001295A)>] (not qasmoke; a save was loaded)
+[10:15:47] SKTR|P2C|FAIL global=0.000000 (ExecuteConsole did nothing)
+[10:15:49] SKTR|P2D|PASS gamehour 13.761806 -> 15.770551, game time +2.008744 h
+[10:15:49] SKTR|P5|ABSENT SkTr_Proto_WP205M.esm not loaded
+[10:15:55] SKTR|P8|PLACE playerAngZ=45.000000 dx=1.767761 dy=1.767822 dist=2.500035 actorAngZ=224.999985
+[10:15:55] SKTR|P8|SAY n=0 kind=OURS actor=[companionactorscript < (FF01C38D)>] topic=[Topic <SkTr_Proto_FH08BTopic (FD080801)>] rt=57.757004
+[10:16:09] SKTR|P8|SAY n=1 kind=VANILLA actor=[companionactorscript < (FF01C38D)>] topic=[Topic < (0033B1A9)>] rt=72.090004
+[10:16:24] SKTR|P8|SAY n=2 kind=OURS actor=[companionactorscript < (FF01C38D)>] topic=[Topic <SkTr_Proto_FH08BTopic (FD080801)>] rt=86.423004
+[10:16:38] SKTR|P8|SAY n=3 kind=VANILLA actor=[companionactorscript < (FF01C38D)>] topic=[Topic < (0033B1A9)>] rt=100.724007
+[10:16:52] SKTR|P8|DONE
+[10:16:52] SKTR|PROBE|PASS holding 25.000000 s for capture, then QuitGame
+[10:17:18] SKTR|PROBE|QUIT
+[10:17:18] Log closed

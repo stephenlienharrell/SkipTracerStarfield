@@ -1,0 +1,2 @@
+RUN C:\Audiokinetic\Wwise2021.1.10.7883\Authoring\x64\Release\bin\WwiseConsole.exe convert-external-source E:\SkipTracerDev\scratch\WP205\wwise\Starfield\Starfield.wproj --source-file E:\SkipTracerDev\scratch\WP141\wwise3\out\sources.wsources --output Windows E:\SkipTracerDev\scratch\WP141\wwise3\out\wem --platform Windows --no-wwise-dat
+WWISE OK converted=3 format=0xFFFF/1 ch/44100 Hz

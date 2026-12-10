@@ -1,0 +1,12 @@
+[09:47:17] SkTr_Probe log opened (PC-64)
+[09:47:17] SKTR|PROBE|START version=1.16.244.0 config="Release Final"
+[09:47:17] SKTR|P5|MQUEST init property SkTr_Msg=[Message < (FD090803)>]
+[09:47:20] SKTR|PROBE|3D loaded=true waits=0 cell=[Cell <QASmoke (002BE3A9)>] cellid=2876329
+[09:47:20] SKTR|P2B|NOTLOADED cell=[Cell <QASmoke (002BE3A9)>] location=None (qasmoke start)
+[09:47:22] SKTR|P2C|FAIL global=0.000000 (ExecuteConsole did nothing)
+[09:47:24] SKTR|P2D|PASS gamehour 8.019389 -> 10.028201, game time +2.008812 h
+[09:47:24] SKTR|P5|FOUND quest=[SkTr_WP205MQuest <SkTr_Proto_WP205M_Quest (FD090800)>] msg=[Message < (FD090803)>] term=[Form < (FD090804)>] info=[Form <topic info FD090802 on quest SkTr_Proto_WP205M_Quest (FD090800)>]
+[09:47:24] SKTR|P5|QUEST running=true stage=10
+[09:47:24] SKTR|PROBE|PASS holding 25.000000 s for capture, then QuitGame
+[09:47:49] SKTR|PROBE|QUIT
+[09:47:49] Log closed

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Skip Tracer records-as-code writer (WP-141 leaf 141.3). Versions are pinned exactly:
+       Mutagen.Bethesda.Starfield 0.54.4 is the version WP-205 P5 proved on bor (tools/pc/probe/mutagen). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SkTrRecords</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mutagen.Bethesda.Starfield" Version="[0.54.4]" />
+  </ItemGroup>
+
+</Project>

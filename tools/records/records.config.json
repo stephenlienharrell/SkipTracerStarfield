@@ -1,0 +1,25 @@
+{
+ "format": "sktr-records-config/1",
+ "plugin": "SkipTracer.esp",
+ "esm": "SkipTracer.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "plugin/records",
+ "lockFile": "plugin/records/formids.lock.json",
+ "outDir": "tools/records/out",
+ "allowedMasters": {"Starfield.esm": "Full", "SFBGS003.esm": "Medium"},
+ "firstFormId": "000800",
+ "lastFormId": "00FFFF",
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {
+  "version": "0.41.0",
+  "package": "Spriggit.Yaml.Starfield",
+  "exportDir": "plugin/SkipTracer"
+ },
+ "bor": {
+  "note": "Defaults for Stephen's PC (MASTER-PLAN section 2.11 layout). Override any of them with the matching command-line option or SKTR_* environment variable.",
+  "gameData": "E:\\SkipTracerDev\\Stock Game\\Data",
+  "dotnetRoot": "E:\\SkipTracerDev\\Tools\\dotnet",
+  "spriggitCli": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe"
+ }
+}

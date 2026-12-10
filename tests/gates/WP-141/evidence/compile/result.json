@@ -1,0 +1,38 @@
+{
+    "format":  "sktr-141.5-compile/1",
+    "recorded_utc":  "2026-12-10T17:40:55Z",
+    "compiler":  "Stock Game\\Tools\\Papyrus Compiler\\PapyrusCompiler.exe",
+    "flags":  "Starfield_Papyrus_Flags.flg (Vanilla-Script-Sources)",
+    "release":  false,
+    "result":  "PASS",
+    "scripts":  [
+                    {
+                        "script":  "SkTr_HarnessCase.psc",
+                        "exit":  0,
+                        "pex":  "88233c1b2aa4bd91a11505922d6e8d0d322df0a61c2f5c971673dcd3e19da698",
+                        "log":  "compile-SkTr_HarnessCase.txt",
+                        "pass":  true
+                    },
+                    {
+                        "script":  "SkTr_HarnessSmoke.psc",
+                        "exit":  0,
+                        "pex":  "60ab7d109c031463393b1f1fa136b194038d8dcbc729cedf8f85f12ac3516ca9",
+                        "log":  "compile-SkTr_HarnessSmoke.txt",
+                        "pass":  true
+                    },
+                    {
+                        "script":  "SkTr/Example/ExampleQuest.psc",
+                        "exit":  0,
+                        "pex":  "37e54f467bc69224ea571c1d17e08feb3a363aa958303b4e55871a5ca5994752",
+                        "log":  "compile-ExampleQuest.txt",
+                        "pass":  true
+                    },
+                    {
+                        "script":  "Fragments/Quests/QF_SkTr_Example_Quest_0000080D.psc",
+                        "exit":  0,
+                        "pex":  "a42a714397ade16de129cb2e184e7e7965eb47c43bae66d7d0fec82e766abfea",
+                        "log":  "compile-QF_SkTr_Example_Quest_0000080D.txt",
+                        "pass":  true
+                    }
+                ]
+}

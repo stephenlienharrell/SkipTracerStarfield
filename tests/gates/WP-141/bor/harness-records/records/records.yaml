@@ -1,0 +1,16 @@
+# Dev-only record spec for the harness plugin SkTr_HarnessRecords.esm (WP-141 leaf 141.5, records-generator.md H5/H7/H8
+# on bor). Built with tools/records like smoke.yaml (output SkipTracer.esm, renamed). Never shipped.
+records:
+  - kind: Quest
+    editorId: SkTr_Harness_RecordsQuest
+    name: SkTr harness records (dev only)
+    flags: [StartGameEnabled, RunOnce]
+    priority: 50
+    scripts:
+      - name: SkTr_HarnessRecords
+        properties:
+          - {name: CaseId, type: string, value: RECORDS}
+          - {name: LogName, type: string, value: SkTr_Harness}
+          - {name: HoldSeconds, type: float, value: 3.0}
+    stages:
+      - {index: 0, log: Started}

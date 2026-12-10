@@ -1,0 +1,5 @@
+records:
+  - kind: Quest
+    editorId: SkTr_Fx_Quest
+    scripts: [{name: SkTr:Fx:Quest}]
+    stages: [{index: 10, fragment: "A(); B()"}]

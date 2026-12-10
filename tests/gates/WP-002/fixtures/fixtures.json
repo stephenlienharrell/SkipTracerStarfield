@@ -27,6 +27,20 @@
       "tool-versions.json"
     ]
   },
+  "bad-tool-mo2-fix-missing": {
+    "script": "tools/gates/wp-002/check-tool-versions.mjs",
+    "code": "E_MISSING_TOOL",
+    "changes": [
+      "tool-versions.json"
+    ]
+  },
+  "bad-tool-mo2-fix-status": {
+    "script": "tools/gates/wp-002/check-tool-versions.mjs",
+    "code": "E_STATUS",
+    "changes": [
+      "tool-versions.json"
+    ]
+  },
   "bad-tool-missing": {
     "script": "tools/gates/wp-002/check-tool-versions.mjs",
     "code": "E_MISSING_TOOL",
@@ -154,6 +168,20 @@
       "mo2-download.md"
     ]
   },
+  "bad-mo2-fix-unrecorded": {
+    "script": "tools/gates/wp-002/check-mo2-fresh.mjs",
+    "code": "E_FIX",
+    "changes": [
+      "mo2-download.md"
+    ]
+  },
+  "bad-mo2-fix-not-fresh": {
+    "script": "tools/gates/wp-002/check-mo2-fresh.mjs",
+    "code": "E_NOT_FRESH",
+    "changes": [
+      "mo2-download.md"
+    ]
+  },
   "bad-mo2-wrong-source": {
     "script": "tools/gates/wp-002/check-mo2-fresh.mjs",
     "code": "E_URL",
@@ -224,6 +252,13 @@
       "wabbajack-listing-after.txt"
     ]
   },
+  "bad-wabbajack-no-profiles": {
+    "script": "tools/gates/wp-002/check-wabbajack-unchanged.mjs",
+    "code": "E_FORMAT",
+    "changes": [
+      "wabbajack-listing-after.txt"
+    ]
+  },
   "bad-ck-paths-not-landed": {
     "script": "tools/gates/wp-002/check-ck-paths.mjs",
     "code": "E_NOT_LANDED",
@@ -239,6 +274,13 @@
     ]
   },
   "bad-ck-ini-no-multimaster": {
+    "script": "tools/gates/wp-002/check-ck-ini-ckpe.mjs",
+    "code": "E_INI",
+    "changes": [
+      "creationkitcustom-ini.txt"
+    ]
+  },
+  "bad-ck-ini-no-facegen": {
     "script": "tools/gates/wp-002/check-ck-ini-ckpe.mjs",
     "code": "E_INI",
     "changes": [
@@ -334,6 +376,34 @@
     "code": "E_NO_RESULT",
     "changes": [
       "first-hour.md"
+    ]
+  },
+  "bad-first-hour-fh8-missing": {
+    "script": "tools/gates/wp-002/check-first-hour.mjs",
+    "code": "E_ROW",
+    "changes": [
+      "first-hour.md"
+    ]
+  },
+  "bad-cc-restore-differs": {
+    "script": "tools/gates/wp-002/check-contentcatalog.mjs",
+    "code": "E_CHANGED",
+    "changes": [
+      "localappdata-restored.txt"
+    ]
+  },
+  "bad-cc-backup-late": {
+    "script": "tools/gates/wp-002/check-contentcatalog.mjs",
+    "code": "E_ORDER",
+    "changes": [
+      "localappdata-backup.txt"
+    ]
+  },
+  "bad-cc-backup-no-pipeline": {
+    "script": "tools/gates/wp-002/check-contentcatalog.mjs",
+    "code": "E_BACKUP",
+    "changes": [
+      "localappdata-backup.txt"
     ]
   },
   "bad-toolchain-empty-pin": {

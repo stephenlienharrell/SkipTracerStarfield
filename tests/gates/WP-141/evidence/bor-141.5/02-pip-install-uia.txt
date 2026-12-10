@@ -1,0 +1,14 @@
+Requirement already satisfied: pywinauto==0.6.9 in e:\skiptracerdev\repo\.venv\lib\site-packages (from -r tools\pc\requirements-uia.txt (line 6)) (0.6.9)
+Requirement already satisfied: six==1.17.0 in e:\skiptracerdev\repo\.venv\lib\site-packages (from -r tools\pc\requirements-uia.txt (line 7)) (1.17.0)
+Requirement already satisfied: comtypes==1.5.0 in e:\skiptracerdev\repo\.venv\lib\site-packages (from -r tools\pc\requirements-uia.txt (line 8)) (1.5.0)
+Requirement already satisfied: pywin32==312 in e:\skiptracerdev\repo\.venv\lib\site-packages (from -r tools\pc\requirements-uia.txt (line 9)) (312)
+Requirement already satisfied: psutil==7.2.2 in e:\skiptracerdev\repo\.venv\lib\site-packages (from -r tools\pc\requirements-uia.txt (line 10)) (7.2.2)
+.venv\Scripts\python.exe : 
+At line:1 char:371
++ ... ts-uia.txt; .venv\Scripts\python.exe -m pip install -r tools\pc\requi ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: E:\SkipTracerDev\repo\.venv\Scripts\python.exe -m pip install --upgrade pip

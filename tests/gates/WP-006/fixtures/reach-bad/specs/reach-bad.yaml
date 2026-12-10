@@ -1,0 +1,29 @@
+# WP-006 positive control for tools/gates/wp-006/check-reach.mjs: a debug menu reachable from another terminal and menu,
+# the debug terminal placed in the holding cell, and a dialogue topic on the debug fallback quest.
+block: WP-006
+records:
+  - kind: TerminalMenu
+    editorId: SkTr_TMLM_Debug
+    items:
+      - {id: 1, text: "Dump state"}
+  - kind: TerminalMenu
+    editorId: SkTr_TMLM_Shop
+    items:
+      - {id: 100, text: "More", action: submenu, submenu: SkTr_TMLM_Debug}
+  - kind: Terminal
+    editorId: SkTr_TERM_Debug
+    menu: SkTr_TMLM_Debug
+  - kind: Terminal
+    editorId: SkTr_TERM_Shop
+    menu: SkTr_TMLM_Debug
+  - kind: Cell
+    editorId: SkTr_HoldingCell
+    refs:
+      - {editorId: SkTr_HoldingCell_Term, base: SkTr_TERM_Debug, persistent: true}
+  - kind: Quest
+    editorId: SkTr_DebugCmd
+    topics:
+      - editorId: SkTr_DebugCmd_Topic
+        responses:
+          - editorId: SkTr_DebugCmd_Info
+            lines: ["Fixture."]

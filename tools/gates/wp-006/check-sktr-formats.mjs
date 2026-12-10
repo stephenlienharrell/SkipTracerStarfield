@@ -1,4 +1,4 @@
-// leaf-prep-b1.1 G6: every SKTR| format SkTr:Log writes, rendered with sample values into a fixture Papyrus log, is read
+// leaf-wp-006.1 (from leaf-prep-b1.1 G6): every SKTR| format SkTr:Log writes, rendered with sample values into a fixture Papyrus log, is read
 // by tools/pc/sktr_log.py as intended. G7 (--malformed-control): one malformed SKTR|STATE line (a key=value entry
 // without "=") makes sktr_log.py refuse the dump (state and diff-state exit 3), as WP-006's dump clause wants.
 //
@@ -37,6 +37,8 @@ const SAMPLES = [
   ["RefsLine", ["SkTr_Roster", "FF000A3C"]],
   ["RefsEnd", [1]],
   ["NoDebugQuest", ["dump"]],
+  ["TermItem", [13]],
+  ["TimePassed", [2, 3.5, 3.583333]],
 ];
 const DUMP_WRITERS = ["StateBegin", "StateLine", "StateEnd"];
 

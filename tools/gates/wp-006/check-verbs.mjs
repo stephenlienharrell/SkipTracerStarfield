@@ -1,11 +1,16 @@
-// leaf-prep-b1.1 G13: every dbg verb of plan/03 §8.1 (snapshot) and of the WP-006 block has a dispatch branch in
-// SkTr:Debug and a row in docs/parts/WP-006/console-cheatsheet.md; the sheet's verbs equal the dispatch's verbs; every
-// fallback code in SkTr:Debug.RunCode runs the verb the sheet's Codes table names, at stage code * 10; the SkTr_DebugCmd
-// fragment draft has one stage per code; each terminal fragment calls a code the sheet lists.
+// leaf-wp-006.1 (from leaf-prep-b1.1 G13): every dbg verb of plan/03 §8.1 (snapshot) and of the WP-006 block has a
+// dispatch branch in SkTr:Debug and a row in docs/parts/WP-006/console-cheatsheet.md; the sheet's verbs equal the
+// dispatch's verbs; every code in SkTr:Debug.RunCode submits the verb the sheet's Codes table names, at stage code * 10;
+// the generated SkTr_DebugCmd fragment (scripts/Source/Fragments/Quests/QF_SkTr_DebugCmd_*.psc) has one stage per code;
+// the planned debug terminal menus (plugin/records, through the generator's planner) carry every code exactly once as
+// an item ID, every other item ID is 100 or more (page and back items, which SkTr:Debug ignores), and every page of
+// SkTr_TMLM_Debug is reached from it.
 // Usage: node check-verbs.mjs <plan03-8.1-snapshot.md> <wp-006-block.md>
 import path from "node:path";
 import { positional, finish, readText, readLines, fromRoot, blocks, SRC_SKTR, REPO_ROOT } from "../wp-005/lib.mjs";
 import { cells } from "../wp-005/records-lib.mjs";
+import { makePlan, refEdid } from "../wp-005/plan-lib.mjs";
+import { readdirSync } from "node:fs";
 
 const [snapFile, blockFile] = positional();
 const snap = readText(path.resolve(REPO_ROOT, snapFile || "tests/gates/WP-006/plan03-8.1-snapshot.md"));
@@ -50,7 +55,7 @@ for (const v of sheetVerbs.keys()) if (!dispatchVerbs.has(v)) problems.push(`che
 // RunCode: code -> verb
 const runCode = body("RunCode");
 const codeVerb = new Map();
-for (const m of runCode.matchAll(/aiCode == (\d+)\s*\n\s*(?:If [^\n]*\n\s*)?RunVerb\("([a-z_-]+)"/g)) codeVerb.set(Number(m[1]), m[2]);
+for (const m of runCode.matchAll(/aiCode == (\d+)\s*\n\s*(?:If [^\n]*\n\s*)?Submit\("([a-z_-]+)"/g)) codeVerb.set(Number(m[1]), m[2]);
 for (const [code, verb] of codeVerb) {
   const row = codes.get(code);
   if (!row) { problems.push(`code ${code} (${verb}) is not in the cheat sheet's Codes table`); continue; }
@@ -61,12 +66,35 @@ for (const [code, verb] of codeVerb) {
 }
 for (const code of codes.keys()) if (!codeVerb.has(code)) problems.push(`sheet code ${code} is not handled by SkTr:Debug.RunCode`);
 
-const qf = readText(fromRoot("docs", "parts", "WP-006", "fragment-drafts", "Fragments", "Quests", "QF_SkTr_DebugCmd_FORMID.psc"));
+const qdir = fromRoot("scripts", "Source", "Fragments", "Quests");
+const qfFiles = readdirSync(qdir).filter((f) => /^QF_SkTr_DebugCmd_[0-9A-F]{8}\.psc$/i.test(f));
+if (qfFiles.length !== 1) problems.push(`want one SkTr_DebugCmd fragment file in scripts/Source/Fragments/Quests, found ${qfFiles.length}`);
+const qf = qfFiles.length ? readText(path.join(qdir, qfFiles[0])) : "";
 const stages = [...qf.matchAll(/kmyQuest\.RunStage\((\d+)\)/g)].map((m) => Number(m[1]));
 const want = [...codeVerb.keys()].map((c) => c * 10).sort((a, b) => a - b);
 if (stages.join(",") !== want.join(",")) problems.push(`SkTr_DebugCmd fragment stages ${stages.join(",")} differ from the codes x 10 ${want.join(",")}`);
-const term = readText(fromRoot("docs", "parts", "WP-006", "fragment-drafts", "Fragments", "Terminals", "TERM_SkTr_TMLM_Debug_FORMID.psc"));
-for (const m of term.matchAll(/RunTerminalItem\((\d+)\)/g)) if (!codes.has(Number(m[1]))) problems.push(`terminal fragment calls code ${m[1]}, not in the Codes table`);
+for (const m of qf.matchAll(/Function Fragment_Stage_(\d{4})_Item_00\(\)[\s\S]*?kmyQuest\.RunStage\((\d+)\)/g))
+  if (Number(m[1]) !== Number(m[2])) problems.push(`fragment of stage ${Number(m[1])} runs RunStage(${m[2]})`);
 
-console.log(`plan verbs=${planVerbs.size} (${[...planVerbs].join(" ")}) dispatch=${dispatchVerbs.size} sheet=${sheetVerbs.size} codes=${codeVerb.size}`);
+// terminal menus from the plan
+let plan;
+try { ({ plan } = makePlan()); } catch (e) { problems.push(e.message); plan = { records: [] }; }
+const menus = plan.records.filter((r) => r.kind === "TerminalMenu" && /^SkTr_TMLM_Debug/.test(r.editorId));
+const root = menus.find((m) => m.editorId === "SkTr_TMLM_Debug");
+if (!root) problems.push("no SkTr_TMLM_Debug in the plan");
+const pages = new Set(root ? root.items.filter((i) => i.action === "submenu").map((i) => refEdid(plan, i.submenu)) : []);
+const termCodes = [];
+for (const m of menus) {
+  if (m !== root && !pages.has(m.editorId)) problems.push(`${m.editorId} is not a page of SkTr_TMLM_Debug`);
+  for (const it of m.items) {
+    if (it.id >= 100) continue;
+    if (it.action !== "displayText") problems.push(`${m.editorId} item ${it.id} is a ${it.action} item with a code ID (nav items use 100 and up)`);
+    termCodes.push(it.id);
+  }
+}
+const sortedTerm = [...termCodes].sort((a, b) => a - b);
+const wantCodes = [...codeVerb.keys()].sort((a, b) => a - b);
+if (sortedTerm.join(",") !== wantCodes.join(",")) problems.push(`terminal item codes ${sortedTerm.join(",")} != RunCode codes ${wantCodes.join(",")} (each exactly once)`);
+
+console.log(`plan verbs=${planVerbs.size} (${[...planVerbs].join(" ")}) dispatch=${dispatchVerbs.size} sheet=${sheetVerbs.size} codes=${codeVerb.size} stages=${stages.length} terminal=${termCodes.length} pages=${pages.size}`);
 finish(problems, "VERBS COVERED");

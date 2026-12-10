@@ -1,12 +1,13 @@
 # WP-006 part for tests/console-cheatsheet.md: Skip Tracer debug verbs
 
-Draft by the cloud prep (branch `prep-b1-papyrus`, 2026-12-09) for the orchestrator to merge into `tests/console-cheatsheet.md` once WP-006's node is verified. Source of truth for the verbs: plan/03 §8.1 (snapshot `tests/gates/WP-006/plan03-8.1-snapshot.md`) and the WP-006 block; the code is `scripts/Source/SkTr/Debug.psc` (dispatch), `Log.psc` (line formats) and `Test/*.psc`. Gate `tools/gates/wp-006/check-verbs.mjs` keeps this sheet and the code in step.
+Part for the orchestrator to merge into `tests/console-cheatsheet.md` once WP-006's node is verified (first drafted by the cloud prep, branch `prep-b1-papyrus`; brought up to date by the WP-006 builder, 2026-12-10). Source of truth for the verbs: plan/03 §8.1 (snapshot `tests/gates/WP-006/plan03-8.1-snapshot.md`) and the WP-006 block; the code is `scripts/Source/SkTr/Debug.psc` (dispatch), `Log.psc` (line formats) and `Test/*.psc`. Gate `tools/gates/wp-006/check-verbs.mjs` keeps this sheet and the code in step.
 
 ## How to call
 
 - **Console (`dbg`)**: `cgf "SkTr:Debug.Run" "<verb>" "<arg1>" "<arg2>" "<arg3>"`; trailing arguments may be left out [Unverified-SF: `cgf`; WP-008 proves it, with string arguments and left-out trailing ones]. Every argument is a string; numbers are written as digits.
-- **Terminal**: `SkTr_TERM_Debug` in `SkTr_TestCell`; items take their numbers from `SkTr_G_DbgArg1..3` (`set SkTr_G_DbgArg1 to 3`).
-- **Fallback** (if `cgf` fails): `set SkTr_G_DbgArg1 to <n>` (and 2, 3), then `setstage SkTr_DebugCmd <code * 10>`; wait for `SKTR|CMD|ready` before the next command. `mark` has no code: in fallback mode use `sktr_log.py mark` only (plan/03 §8.1).
+- **Not latent (FH-9)**: `SkTr:Debug.Run` only queues the verb on the `SkTr_Debug` quest and returns; the verb runs about 0.1 s later in that quest's timer event, after the console closes (the game pauses scripts while it is open). Several `cgf` lines in one `bat` run in order. Wait for the verb's log line, never a fixed time.
+- **Terminal**: `SkTr_TERM_Debug` in `SkTr_TestCell` (`coc SkTr_TestCell`, then the terminal is about 4 m ahead of the start marker). Four pages: State, Ledger, Director, Tests. Each item's ID is its code below; running it logs `SKTR|TERM|item=<code>` and then the verb's own line. Items take their numbers from `SkTr_G_DbgArg1..3` (`set SkTr_G_DbgArg1 to 3`).
+- **Fallback** (if `cgf` fails): `set SkTr_G_DbgArg1 to <n>` (and 2, 3), then `setstage SkTr_DebugCmd <code * 10>`; each run logs `SKTR|CMD|run|stage=<n>` and `SKTR|CMD|ready`; wait for `SKTR|CMD|ready` before the next command. The quest allows repeated stages, so the same stage can be set twice in a row. `mark` has no code: in fallback mode use `sktr_log.py mark` only (plan/03 §8.1).
 - **Always**: every verb refuses and logs `SKTR|DBG|refused|verb=<verb>` (one line, no change) unless `SkTr_G_DebugMode` is 1. Logging must be on (`SkTr_G_LogLevel` at least 1, default 3). The log is buffered: wait for the verb's line, never a fixed time (plan/03 §12).
 - **Not built yet**: a verb whose system is not in the build logs `SKTR|DBG|<verb>|stub|owner=<quest>`; it changes nothing.
 
@@ -41,10 +42,13 @@ Draft by the cloud prep (branch `prep-b1-papyrus`, 2026-12-09) for the orchestra
 | audit-clear | - | 24 | SkTr:Test:Audit | `SKTR\|DBG\|audit-clear\|<result>` |
 | hb | `<0\|1>` | 25 | SkTr:Debug | `SKTR\|DBG\|hb\|<result>` |
 | loglevel | - (re-reads SkTr_G_LogLevel) | 26 | SkTr:Log | `SKTR\|DBG\|loglevel\|<result>` |
+| wait | `<hours>` (1..720) | 27 | SkTr:Debug (`Game.PassTime` from the timer event; kept only if WP-008 shows it passes game time, FH-12) | `SKTR\|WAIT\|hours=<n> game_days_before=<d> game_days_after=<d>` |
 
 `<result>` is `ok`, `ok|<detail>`, `stub|owner=<quest>`, `bad_args|<detail>`, `busy`, `unknown|<detail>` or `failed|<detail>`. `seq` also writes `SKTR|SEQ|<name>|step=<n>` per step. `hb 1` then writes `SKTR|HB|late_ms=<n>` every second. `dump` writes `SKTR|STATE|BEGIN|id=<n>` and one `SKTR|STATE|<key>=<value>` per key before its END line (keys: `tests/gates/WP-006/dump-key-groups.json` groups). `dump-refs` writes `SKTR|REFS|BEGIN` and `SKTR|REFS|<quest>|<hex>` per held ref before its END line.
 
-## Codes (terminal items and `setstage SkTr_DebugCmd <code * 10>`)
+## Codes (terminal item IDs and `setstage SkTr_DebugCmd <code * 10>`)
+
+Terminal pages: State 1, 2, 3, 4, 25, 26; Ledger 5, 6, 7, 8, 9, 10, 11, 18; Director 12, 13, 14, 15, 16, 17, 21, 22; Tests 19, 20, 23, 24, 27.
 
 | Code | Stage | Runs |
 |---|---|---|
@@ -74,6 +78,7 @@ Draft by the cloud prep (branch `prep-b1-papyrus`, 2026-12-09) for the orchestra
 | 24 | 240 | audit-clear |
 | 25 | 250 | hb `<Arg1>` |
 | 26 | 260 | loglevel |
+| 27 | 270 | wait `<Arg1>` hours |
 
 ## Before a hand-off save
 

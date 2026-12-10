@@ -1,5 +1,19 @@
 # WP-006 CK build sheet: test cell, holding cell, debug terminal, console fallback
 
+> **Superseded (WP-006, 2026-12-10).** Records are code now (MASTER-PLAN section 2.2, PE-8): the source of truth for
+> these records is `plugin/records/wp006-debug.yaml` (globals, keyword, terminal menus, `SkTr_DebugCmd`) and
+> `plugin/records/wp006-cells.json` (terminal, audit probe, both cells and their refs), the latter rendered by
+> `tools/gates/wp-006/render-cells.mjs` from `tools/gates/wp-006/cells/cells-template.json` and the vanilla bases that
+> bor's read-only SF1Edit lookup picks. `SkTr:Debug`'s properties are on `SkTr_Debug` in `plugin/records/core.yaml`.
+> FormIDs come from the WP-006 block 000A00-000AFF (`plugin/records/formids.lock.json`); the checks are
+> `tools/gates/wp-006/check-spec006.mjs`, `check-cells.mjs`, `check-reach.mjs` and `check-verbs.mjs`. The only CK step
+> left is the navmesh of the two cells (`docs/parts/WP-006/bor-run.md` X3); the generator carries it into the build.
+> Where this sheet and the specs differ, the specs win, for example: the debug helpers (`SkTr:Test:*`) sit on
+> `SkTr_DebugCmd`, not `SkTr_Debug`; the audit probe is an NPC templated on a vanilla crowd NPC, not an activator;
+> the terminal has four pages with 27 items (codes 1-27; 27 is the new `wait` verb); `SkTr_DebugCmd` uses the quest flag
+> `AllowRepeatedStages`; `SkTr:Debug.Run` queues the verb and runs it from a timer (FH-9); the test cell has no
+> landing-pad stand-in (WP-015 decides if one is any use). This sheet stays as the prep record of leaf-prep-b1.1.
+
 Draft by the cloud prep for PC batch B1 (branch `prep-b1-papyrus`, 2026-12-09). The WP-006 PC-CK leaf builds these records after WP-005's (docs/parts/WP-005/records.md), then compiles. Sources: MASTER-PLAN §2.6, §2.7; F-02, F-06; plan/03 §8.1 (snapshot in `tests/gates/WP-006/plan03-8.1-snapshot.md`); WP-006 block (copied in `tests/gates/WP-006/wp-006-block.md`); docs/dialogue-records.md §4 (`SkTr_G_DebugSay`). Same reading rules and marks as the WP-005 sheet. No ref is placed in a vanilla cell (D26): both cells are ours and have no door to the game world.
 
 ## 0. Order

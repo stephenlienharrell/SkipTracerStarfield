@@ -19,7 +19,8 @@ const failures = [];
 const evidence = readText(fromRoot("tests", "gates", "WP-005", "fixtures", "own-index", "esm-check-core-ccfded8.txt"));
 const recs = [...evidence.matchAll(/override of SFBGS003\.esm record (\w{4}) ([0-9A-F]{8})/g)].map((m) => ({ sig: m[1], id: parseInt(m[2], 16) }));
 const lock = JSON.parse(readText(fromRoot("plugin", "records", "formids.lock.json"))).ids;
-const lockIds = Object.values(lock).map((v) => parseInt(v.formId, 16)).sort((a, b) => a - b);
+// WP-006 edit (2026-12-10): only the WP-005 block (000800-0009FF) was in that build; later blocks add their own IDs.
+const lockIds = Object.values(lock).map((v) => parseInt(v.formId, 16)).filter((x) => x >= 0x800 && x <= 0x9ff).sort((a, b) => a - b);
 const seen = recs.map((r) => r.id & 0xffffff).sort((a, b) => a - b);
 if (!recs.length) failures.push("no record lines in the frozen bor evidence esm-check-core-ccfded8.txt");
 if (recs.some((r) => r.id >>> 24 !== 1)) failures.push("a record of the bor build is not under index 01");

@@ -1,0 +1,232 @@
+{
+ "notes": "WP-006 positive control for tools/gates/wp-006/check-spec006.mjs: the probe NPC takes Keywords from its template.",
+ "block": "WP-006",
+ "records": [
+  {
+   "kind": "Terminal",
+   "editorId": "SkTr_TERM_Debug",
+   "name": "Debug Terminal",
+   "menu": "SkTr_TMLM_Debug",
+   "notes": "WP-006 debug terminal base: placed once, in SkTr_TestCell only (section 2.6). copyFrom: a vanilla terminal for its model (render-cells.mjs pick)."
+  },
+  {
+   "kind": "Npc",
+   "editorId": "SkTr_Debug_AuditProbe",
+   "race": "00003B:Starfield.esm",
+   "template": "00003B:Starfield.esm",
+   "useTemplateActors": [
+    "AiData",
+    "AiPackages",
+    "AttackData",
+    "BaseData",
+    "DefPackList",
+    "Factions",
+    "Inventory",
+    "Keywords",
+    "ModelOrAnimation",
+    "SpellList",
+    "Stats",
+    "Traits"
+   ],
+   "keywords": [
+    "SkTr_KW_Spawned"
+   ],
+   "notes": "WP-006 dbg audit positive control (P-29, TP-18): placed only by 'dbg audit-control', carries SkTr_KW_Spawned itself (Keywords not taken from the template)."
+  },
+  {
+   "kind": "Cell",
+   "editorId": "SkTr_TestCell",
+   "name": "Skip Tracer Test Cell",
+   "navmesh": true,
+   "refs": [
+    {
+     "editorId": "SkTr_TestCell_Floor01",
+     "base": "00003B:Starfield.esm",
+     "position": [
+      -8,
+      -8,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": 8
+    },
+    {
+     "editorId": "SkTr_TestCell_Floor02",
+     "base": "00003B:Starfield.esm",
+     "position": [
+      -8,
+      8,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": 8
+    },
+    {
+     "editorId": "SkTr_TestCell_Floor03",
+     "base": "00003B:Starfield.esm",
+     "position": [
+      8,
+      -8,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": 8
+    },
+    {
+     "editorId": "SkTr_TestCell_Floor04",
+     "base": "00003B:Starfield.esm",
+     "position": [
+      8,
+      8,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": 8
+    },
+    {
+     "editorId": "SkTr_TestCell_COC",
+     "base": "00003B:Starfield.esm",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "persistent": true
+    },
+    {
+     "editorId": "SkTr_TestCell_DebugTerminalRef",
+     "base": "SkTr_TERM_Debug",
+     "position": [
+      0,
+      4,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      180
+     ],
+     "persistent": true
+    },
+    {
+     "editorId": "SkTr_TestCell_Spawn01",
+     "base": "00003B:Starfield.esm",
+     "position": [
+      -9,
+      -9,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      45
+     ],
+     "persistent": true
+    },
+    {
+     "editorId": "SkTr_TestCell_Spawn02",
+     "base": "00003B:Starfield.esm",
+     "position": [
+      9,
+      -9,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      315
+     ],
+     "persistent": true
+    },
+    {
+     "editorId": "SkTr_TestCell_Spawn03",
+     "base": "00003B:Starfield.esm",
+     "position": [
+      -9,
+      9,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      135
+     ],
+     "persistent": true
+    },
+    {
+     "editorId": "SkTr_TestCell_Spawn04",
+     "base": "00003B:Starfield.esm",
+     "position": [
+      9,
+      9,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      225
+     ],
+     "persistent": true
+    }
+   ]
+  },
+  {
+   "kind": "Cell",
+   "editorId": "SkTr_HoldingCell",
+   "navmesh": true,
+   "refs": [
+    {
+     "editorId": "SkTr_HoldingCell_Floor01",
+     "base": "00003B:Starfield.esm",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "scale": 6
+    },
+    {
+     "editorId": "SkTr_HoldingCell_COC",
+     "base": "00003B:Starfield.esm",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "persistent": true
+    }
+   ]
+  }
+ ]
+}

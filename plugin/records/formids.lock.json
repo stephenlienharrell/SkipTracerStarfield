@@ -18,6 +18,14 @@
    "formId": "00080A",
    "kind": "Quest"
   },
+  "SkTr_DebugCmd": {
+   "formId": "000A1A",
+   "kind": "Quest"
+  },
+  "SkTr_Debug_AuditProbe": {
+   "formId": "000A01",
+   "kind": "Npc"
+  },
   "SkTr_Device": {
    "formId": "000808",
    "kind": "Quest"
@@ -30,8 +38,24 @@
    "formId": "00080F",
    "kind": "Global"
   },
+  "SkTr_G_DbgArg1": {
+   "formId": "000A10",
+   "kind": "Global"
+  },
+  "SkTr_G_DbgArg2": {
+   "formId": "000A11",
+   "kind": "Global"
+  },
+  "SkTr_G_DbgArg3": {
+   "formId": "000A12",
+   "kind": "Global"
+  },
   "SkTr_G_DebugMode": {
    "formId": "00080B",
+   "kind": "Global"
+  },
+  "SkTr_G_DebugSay": {
+   "formId": "000A13",
    "kind": "Global"
   },
   "SkTr_G_Flag_Kidnap": {
@@ -86,6 +110,22 @@
    "formId": "000810",
    "kind": "Global"
   },
+  "SkTr_HoldingCell": {
+   "formId": "000A0D",
+   "kind": "Cell"
+  },
+  "SkTr_HoldingCell_COC": {
+   "formId": "000A0F",
+   "kind": "PlacedObject"
+  },
+  "SkTr_HoldingCell_Floor01": {
+   "formId": "000A0E",
+   "kind": "PlacedObject"
+  },
+  "SkTr_KW_Spawned": {
+   "formId": "000A14",
+   "kind": "Keyword"
+  },
   "SkTr_Ledger": {
    "formId": "000803",
    "kind": "Quest"
@@ -113,6 +153,74 @@
   "SkTr_Sides": {
    "formId": "000806",
    "kind": "Quest"
+  },
+  "SkTr_TERM_Debug": {
+   "formId": "000A00",
+   "kind": "Terminal"
+  },
+  "SkTr_TMLM_Debug": {
+   "formId": "000A15",
+   "kind": "TerminalMenu"
+  },
+  "SkTr_TMLM_DebugDirector": {
+   "formId": "000A18",
+   "kind": "TerminalMenu"
+  },
+  "SkTr_TMLM_DebugLedger": {
+   "formId": "000A17",
+   "kind": "TerminalMenu"
+  },
+  "SkTr_TMLM_DebugState": {
+   "formId": "000A16",
+   "kind": "TerminalMenu"
+  },
+  "SkTr_TMLM_DebugTests": {
+   "formId": "000A19",
+   "kind": "TerminalMenu"
+  },
+  "SkTr_TestCell": {
+   "formId": "000A02",
+   "kind": "Cell"
+  },
+  "SkTr_TestCell_COC": {
+   "formId": "000A07",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_DebugTerminalRef": {
+   "formId": "000A08",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_Floor01": {
+   "formId": "000A03",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_Floor02": {
+   "formId": "000A04",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_Floor03": {
+   "formId": "000A05",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_Floor04": {
+   "formId": "000A06",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_Spawn01": {
+   "formId": "000A09",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_Spawn02": {
+   "formId": "000A0A",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_Spawn03": {
+   "formId": "000A0B",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_Spawn04": {
+   "formId": "000A0C",
+   "kind": "PlacedObject"
   }
  },
  "retired": {}

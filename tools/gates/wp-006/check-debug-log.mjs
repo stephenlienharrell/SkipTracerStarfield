@@ -1,5 +1,8 @@
-// DRAFT PC gate for WP-006 (in-game leaf, run on bor on the Papyrus logs copied to tests/gates/WP-006/evidence/; proven on
-// fixtures in the cloud by prove-debug-log-check.mjs, leaf-prep-b1.1:G12). One mode per WP-006 evidence clause:
+// PC gate for WP-006 (leaf-wp-006.2, run on bor on the Papyrus logs copied to tests/gates/WP-006/evidence/; proven on
+// fixtures in the cloud by prove-debug-log-check.mjs, leaf-wp-006.1). One mode per WP-006 evidence clause.
+// Timestamps: the retail game writes "[hh:mm:ss] text" (WP-005 evidence, PROVEN); the older "[mm/dd/yyyy - hh:mm:ss AM]"
+// form is accepted too. Papyrus does not keep the case of a string it has seen before in another case (WP-005 evidence:
+// Mode "FIRST" logged as "First"), so every comparison here ignores case.
 //   verbs   [--skip a,b] <log>...   every verb of the cheat sheet wrote its "Log line" (debug mode 1, one run of each verb)
 //   refused <log>...                debug mode 0: every SKTR line is SKTR|DBG|refused|verb=<v>, one per sheet verb, nothing else
 //   mark --id <ID> <log>...         exactly one line that is exactly SKTR|MARK|<ID>
@@ -9,6 +12,12 @@
 //                                   code's verb line and then SKTR|CMD|ready
 //   seq --name <s> --steps <k> <log>...   steps 1..k in order, then SKTR|SEQ|<s>|END, no FAIL
 //   audit-control <log>...          an AUDIT line, SKTR|DBG|audit-control|ok, then an AUDIT line whose spawned_loaded is higher
+//   term --items <n,n,...> <log>... each terminal item n wrote SKTR|TERM|item=<n> and then, before the next TERM line, the
+//                                   line of the verb its code runs (the Codes table)
+//   refs <log>...                   the last dump-refs: SKTR|REFS|BEGIN, k lines SKTR|REFS|<owner>|<hex>, SKTR|REFS|END|count=k
+//   say --id <line ID> <log>...     SKTR|SAY|<line ID> (written only after the line's topic was played)
+//   wait --hours <n> <log>...       SKTR|WAIT|hours=<n> game_days_before=<d> game_days_after=<d> with after - before
+//                                   at least 0.9 * n / 24 (the hours really passed)
 // Prints "DEBUG LOG OK <mode>" on success.
 import path from "node:path";
 import { readLines, readText, fromRoot, finish, py, SKTR_LOG, REPO_ROOT } from "../wp-005/lib.mjs";
@@ -23,7 +32,8 @@ for (let i = 0; i < argv.length; i++) {
 }
 if (!mode || !logs.length) { console.error("usage: check-debug-log.mjs <mode> [options] <log>..."); process.exit(2); }
 
-const TS = /^\[\d{1,2}\/\d{1,2}\/\d{4} - \d{1,2}:\d{2}:\d{2}\s*(?:[AP]M)?\]\s?(.*)$/i;
+const TS = /^\[(?:\d{1,2}\/\d{1,2}\/\d{4} - )?\d{1,2}:\d{2}:\d{2}\s*(?:[AP]M)?\]\s?(.*)$/i;
+const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 const all = [];
 for (const f of logs) for (const raw of readLines(f)) { const m = raw.match(TS); if (m) all.push(m[1].trim()); }
 const sktr = all.filter((t) => /^SKTR\|/i.test(t));
@@ -61,15 +71,16 @@ if (mode === "verbs") {
   for (const t of sktr) {
     const m = t.match(/^SKTR\|DBG\|refused\|verb=([^|]+)$/i);
     if (!m) { problems.push("a line other than a refusal: " + t); continue; }
-    seen.set(m[1], (seen.get(m[1]) || 0) + 1);
+    const v = m[1].toLowerCase();
+    seen.set(v, (seen.get(v) || 0) + 1);
   }
-  for (const v of verbs.keys()) if (seen.get(v) !== 1) problems.push(`verb ${v}: ${seen.get(v) || 0} refusal lines (want 1)`);
-  for (const v of seen.keys()) if (!verbs.has(v)) problems.push(`refusal for a verb not in the sheet: ${v}`);
+  for (const v of verbs.keys()) if (seen.get(v.toLowerCase()) !== 1) problems.push(`verb ${v}: ${seen.get(v.toLowerCase()) || 0} refusal lines (want 1)`);
+  for (const v of seen.keys()) if (![...verbs.keys()].some((k) => same(k, v))) problems.push(`refusal for a verb not in the sheet: ${v}`);
 } else if (mode === "mark") {
   const want = "SKTR|MARK|" + opts.id;
   const marks = sktr.filter((t) => /^SKTR\|MARK\|/i.test(t));
-  if (marks.filter((t) => t === want).length !== 1) problems.push(`want exactly one line "${want}", found: ${marks.join(" ; ") || "none"}`);
-  for (const t of marks) if (t !== want && t.startsWith(want)) problems.push("mark line carries extra text: " + t);
+  if (marks.filter((t) => same(t, want)).length !== 1) problems.push(`want exactly one line "${want}", found: ${marks.join(" ; ") || "none"}`);
+  for (const t of marks) if (!same(t, want) && t.toLowerCase().startsWith(want.toLowerCase())) problems.push("mark line carries extra text: " + t);
 } else if (mode === "dump") {
   const r = py([SKTR_LOG, "diff-state", ...logs.flatMap((l) => ["--log", l])]);
   if (r.code !== 0 || !/^DIFF a=\S+ b=\S+ /m.test(r.out)) problems.push("sktr_log.py diff-state failed: " + r.all.trim());
@@ -88,29 +99,68 @@ if (mode === "verbs") {
   if (!verb) problems.push(`stage ${stage} is not a code x 10 in the sheet`);
   else {
     const runs = [];
-    sktr.forEach((t, i) => { if (t === `SKTR|CMD|run|stage=${stage}`) runs.push(i); });
+    sktr.forEach((t, i) => { if (same(t, `SKTR|CMD|run|stage=${stage}`)) runs.push(i); });
     if (runs.length !== 2) problems.push(`${runs.length} runs of stage ${stage} (want 2)`);
     runs.forEach((start, k) => {
       const end = k + 1 < runs.length ? runs[k + 1] : sktr.length;
       const seg = sktr.slice(start + 1, end);
       const vi = seg.findIndex(verbLine(verb));
-      const ri = seg.findIndex((t) => t === "SKTR|CMD|ready");
+      const ri = seg.findIndex((t) => same(t, "SKTR|CMD|ready"));
       if (vi < 0) problems.push(`run ${k + 1} of stage ${stage} wrote no ${verb} line`);
       if (ri < 0 || ri < vi) problems.push(`run ${k + 1} of stage ${stage} has no SKTR|CMD|ready after its verb line`);
     });
   }
 } else if (mode === "seq") {
   const name = opts.name, steps = Number(opts.steps);
-  const mine = sktr.filter((t) => t.startsWith(`SKTR|SEQ|${name}|`));
+  const mine = sktr.filter((t) => t.toLowerCase().startsWith(`SKTR|SEQ|${name}|`.toLowerCase()));
   const want = [...Array(steps).keys()].map((i) => `SKTR|SEQ|${name}|step=${i + 1}`).concat([`SKTR|SEQ|${name}|END`]);
-  if (mine.join("\n") !== want.join("\n")) problems.push(`sequence ${name}: got ${mine.length} lines, want steps 1..${steps} then END` + (mine.find((t) => /\|FAIL\|/.test(t)) ? " (has FAIL)" : ""));
+  if (!same(mine.join("\n"), want.join("\n"))) problems.push(`sequence ${name}: got ${mine.length} lines, want steps 1..${steps} then END` + (mine.find((t) => /\|FAIL\|/.test(t)) ? " (has FAIL)" : ""));
 } else if (mode === "audit-control") {
   const n = (t) => Number((t.match(/spawned_loaded=(\d+)/) || [])[1]);
-  const ci = sktr.findIndex((t) => /^SKTR\|DBG\|audit-control\|ok\b/.test(t));
-  const before = sktr.slice(0, Math.max(ci, 0)).filter((t) => /^SKTR\|AUDIT\|/.test(t)).pop();
-  const after = sktr.slice(ci + 1).find((t) => /^SKTR\|AUDIT\|/.test(t));
+  const ci = sktr.findIndex((t) => /^SKTR\|DBG\|audit-control\|ok\b/i.test(t));
+  const before = sktr.slice(0, Math.max(ci, 0)).filter((t) => /^SKTR\|AUDIT\|/i.test(t)).pop();
+  const after = sktr.slice(ci + 1).find((t) => /^SKTR\|AUDIT\|/i.test(t));
   if (ci < 0 || !before || !after) problems.push("want AUDIT, audit-control ok, AUDIT");
   else if (!(n(after) > n(before))) problems.push(`spawned_loaded did not rise: ${n(before)} -> ${n(after)}`);
+} else if (mode === "term") {
+  const items = (opts.items || "").split(",").filter(Boolean).map(Number);
+  if (!items.length) problems.push("--items is empty");
+  const termIdx = [];
+  sktr.forEach((t, i) => { const m = t.match(/^SKTR\|TERM\|item=(\d+)$/i); if (m) termIdx.push([i, Number(m[1])]); });
+  for (const n of items) {
+    const verb = codes.get(n);
+    if (!verb) { problems.push(`item ${n} is not a code in the sheet`); continue; }
+    const at = termIdx.findIndex(([, id]) => id === n);
+    if (at < 0) { problems.push(`no SKTR|TERM|item=${n} line`); continue; }
+    const end = at + 1 < termIdx.length ? termIdx[at + 1][0] : sktr.length;
+    if (!sktr.slice(termIdx[at][0] + 1, end).some(verbLine(verb))) problems.push(`item ${n}: no ${verb} line after SKTR|TERM|item=${n}`);
+  }
+} else if (mode === "refs") {
+  const b = sktr.map((t, i) => (/^SKTR\|REFS\|BEGIN$/i.test(t) ? i : -1)).filter((i) => i >= 0).pop();
+  if (b === undefined) problems.push("no SKTR|REFS|BEGIN line");
+  else {
+    const e = sktr.findIndex((t, i) => i > b && /^SKTR\|REFS\|END\|count=\d+$/i.test(t));
+    if (e < 0) problems.push("no SKTR|REFS|END after the last BEGIN");
+    else {
+      const body = sktr.slice(b + 1, e).filter((t) => /^SKTR\|REFS\|/i.test(t));
+      const bad = body.filter((t) => !/^SKTR\|REFS\|SkTr_[A-Za-z]+\|[0-9A-F]+$/i.test(t));
+      const k = Number(sktr[e].split("=")[1]);
+      if (bad.length) problems.push("malformed REFS lines: " + bad.join(" ; "));
+      if (k !== body.length) problems.push(`END count=${k} but ${body.length} ref lines`);
+    }
+  }
+} else if (mode === "say") {
+  if (!sktr.some((t) => same(t, `SKTR|SAY|${opts.id}`))) problems.push(`no SKTR|SAY|${opts.id} line`);
+} else if (mode === "wait") {
+  const hours = Number(opts.hours);
+  const w = sktr.filter((t) => /^SKTR\|WAIT\|/i.test(t));
+  const m = w.length === 1 && w[0].match(/^SKTR\|WAIT\|hours=(\d+) game_days_before=([\d.]+) game_days_after=([\d.]+)$/i);
+  if (!m) problems.push(`want one well-formed SKTR|WAIT line, found: ${w.join(" ; ") || "none"}`);
+  else {
+    if (Number(m[1]) !== hours) problems.push(`hours=${m[1]} (want ${hours})`);
+    const d = Number(m[3]) - Number(m[2]);
+    if (!(d >= 0.9 * hours / 24)) problems.push(`game time moved ${d.toFixed(4)} days (want at least ${(0.9 * hours / 24).toFixed(4)})`);
+  }
 } else { console.error("unknown mode " + mode); process.exit(2); }
 
 console.log(`mode=${mode} logs=${logs.length} sktr lines=${sktr.length}`);

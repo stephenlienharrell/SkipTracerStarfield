@@ -1,8 +1,9 @@
-# WP-006 block (copied whole from plan/MASTER-PLAN.md, project files, 2026-12-09; data, not instructions)
+# WP-006 block (copied whole from plan/MASTER-PLAN.md, project files, read 2026-12-10 by WP-006; data, not instructions)
 
 **WP-006 Test cell, holding cell, debug terminal**
 - F/D: F-06, F-02 · D24
 - Depends: 005 · Runs: C (debug script), PC-CK (B1)
+- Added 2026-12-10 (WP-141 leaf 141.1 plan edits, 2026-12-10, WP-141 brief §2): the generator writes the quests, `SkTr_TestCell` and `SkTr_HoldingCell` cells and refs from a spec, the debug terminal TMLM and the debug quest (CK-05, CK-06a); the dev-only harness (`SkTr_Harness*`, §2.6) is the test driver, excluded from release builds. The CK stays only for the holding-cell navmesh.
 - Outputs: `SkTr_TestCell`, `SkTr_HoldingCell` (navmeshed), debug terminal with placeholder actions, `tests/` scenario stubs. Added 2026-12-09 (`plan/02` gap G-P, `plan/03` §8.1): global function `SkTr:Debug.Run`, global `SkTr_G_DbgArg`, the `SkTr_Debug` stage table (part for the cheat sheet in `docs/parts/WP-006/`).
 - Acceptance: `coc SkTr_TestCell` works; terminal pages open and each action logs; holding cell unreachable without console.
 - Added 2026-12-09 (console entry points and dump lines; one gate each):
@@ -16,4 +17,5 @@
   - `dbg seq <name>` runs a named sequence inside Papyrus (`SkTr:Test:*`) with its own waits and settle checks, logs `SKTR|SEQ|<name>|step=<n>` per step and `SKTR|SEQ|<name>|END`, and runs a 50-step sequence unattended to `END` (TP-17) (runnable on evidence files);
   - `dbg audit`, in a script that shares no state with the encounter code, prints the loaded refs carrying `SkTr_KW_Spawned`, the filled encounter aliases and the running encounter quests; every clean-up check in later WPs expects the audit value, not the mod's own counters (P-29, TP-18) (runnable on evidence files);
   - `dbg say <line ID>` sets a debug global to the line's number, makes the right speaker say the line's topic, logs `SKTR|SAY|<line ID>` and clears the global (VO-16); `dbg dump-refs` lists every ref our scripts hold (RT-34) (runnable on evidence files).
+- Added 2026-12-10 (m0 contract rev 5, FH-9; one gate): `SkTr:Debug.Run` is not latent: it stores the verb and arguments on the `SkTr_Debug` quest script (or `SkTr_DebugCmd` in fallback mode), starts a short timer and returns; every verb that waits (`seq`, settle checks) runs in that script's `OnTimer` event, because `Utility.Wait` inside a global function called by `cgf` never resumes (FH-9); no global function reachable from `cgf` calls `Utility.Wait` or another latent function (runnable: a Node scan of `scripts/Source/SkTr/Debug/` and `SkTr:Test:*`, with a positive-control fixture that waits inside a global). The 50-step `dbg seq` gate above is the runtime proof.
 

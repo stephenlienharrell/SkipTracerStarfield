@@ -1,12 +1,15 @@
 Scriptname SkTr:Debug extends SkTr:Core:ManagerQuest
 {SkTr_Debug: the debug backend (F-02; MASTER-PLAN §2.6; plan/03 §8.1; WP-006). Game start, inert unless debug mode.
-Entry points, all through one code path, RunVerb():
+Entry points, all through one code path (Submit -> queue -> OnTimer -> RunVerb -> Dispatch):
 - console:   cgf "SkTr:Debug.Run" "<verb>" "<arg1>" "<arg2>" "<arg3>"   (global function Run)
-- terminal:  the SkTr_TMLM_Debug fragments call RunTerminalItem(<code>) (one call each); arguments come from SkTr_G_DbgArg1..3
+- terminal:  SkTr_TERM_Debug in SkTr_TestCell; this script registers for the placed terminal's OnTerminalMenuItemRun
+             (remote event) and maps the item ID (= the code of the cheat sheet) to a verb; arguments from SkTr_G_DbgArg1..3
 - fallback:  set SkTr_G_DbgArg1 to <n> ... then setstage SkTr_DebugCmd <code * 10> (SkTr:Test:DebugCmd calls RunCode)
+FH-9 (plan/03 §8.1): Run is not latent. It stores the verb on this quest (Submit), starts a short timer and returns; the
+verb runs in OnTimer, where waits and latent calls work. Run never waits and never starts a quest.
 Every verb refuses, changes nothing and logs one SKTR|DBG|refused line unless SkTr_G_DebugMode is 1 (P-01, TP-35).
 Verbs whose system is not built yet log SKTR|DBG|<verb>|stub|owner=<quest>; the owning WP fills its DebugCommand().
-Only this script, the SkTr:Test helpers and the two debug fragment sets may refer to SkTr:Debug or SkTr_DebugCmd (lint).}
+Only this script, the SkTr:Test helpers and the SkTr_DebugCmd fragments may call SkTr:Debug's verbs (lint, WP-006 gate).}
 
 SkTr:CoreQuest Property Core Auto Const Mandatory
 SkTr:Settings Property Settings Auto Const Mandatory
@@ -17,8 +20,8 @@ SkTr:SidesQuest Property Sides Auto Const Mandatory
 SkTr:DirectorQuest Property Director Auto Const Mandatory
 GlobalVariable Property SkTr_G_DebugMode Auto Const Mandatory
 
-; Filled in the WP-006 CK session (the WP-005 session creates SkTr_Debug with the fills above), so not Mandatory: until
-; then each verb that needs one of these logs SKTR|DBG|<verb>|failed|not_built instead of erroring.
+; Filled by the WP-006 records (plugin/records/wp006-debug.yaml). Not Mandatory: a build without them logs
+; SKTR|DBG|<verb>|failed|not_built for the verbs that need one instead of erroring.
 SkTr:Test:Audit Property Audit Auto Const
 SkTr:Test:Sequences Property Sequences Auto Const
 SkTr:Test:SayTable Property SayTable Auto Const
@@ -26,20 +29,28 @@ GlobalVariable Property SkTr_G_DbgArg1 Auto Const
 GlobalVariable Property SkTr_G_DbgArg2 Auto Const
 GlobalVariable Property SkTr_G_DbgArg3 Auto Const
 Quest Property SkTr_DebugCmd Auto Const
-Form Property SkTr_ProbeMarker Auto Const
+; The debug terminal placed in SkTr_TestCell (persistent ref); its OnTerminalMenuItemRun reaches this script remotely.
+ObjectReference Property SkTr_TestCell_DebugTerminalRef Auto Const
 ; SkTr_Test_* quests; empty in M0, each test quest's WP adds itself (count goes to test_quests_running in the dump).
 Quest[] Property TestQuests Auto Const
 
 Int Property TIMER_SEQ = 11 AutoReadOnly
 Int Property TIMER_HB = 12 AutoReadOnly
 Int Property TIMER_CMD = 13 AutoReadOnly
+Int Property TIMER_RUN = 14 AutoReadOnly
 Int Property SEQ_MAX_RETRIES = 20 AutoReadOnly
+Int Property QUEUE_MAX = 16 AutoReadOnly
+Int Property TERM_FIRST_NAV_ID = 100 AutoReadOnly
 Float Property HB_INTERVAL = 1.0 AutoReadOnly
 Float Property CMD_POLL = 0.25 AutoReadOnly
+Float Property RUN_DELAY = 0.1 AutoReadOnly
 Int Property CMD_MAX_POLLS = 40 AutoReadOnly
+Int Property PROBE_MARKER_ID = 0x0000003B AutoReadOnly
+{XMarker in Starfield.esm: vanilla ObjectReference.psc gets it the same way (Game.GetFormFromFile(0x0000003B, "Starfield.esm"))}
 
-; TryLockGuard for anything a menu or terminal calls (§2.4 rule d); the guard covers only these flags (rule a).
+; TryLockGuard for anything a menu or terminal calls (§2.4 rule d); the guards cover only these flags and arrays (rule a).
 Guard VerbGuard ProtectsFunctionLogic
+Guard QueueGuard ProtectsFunctionLogic
 
 Bool bVerbBusy = False
 Int iDumpSeq = 0
@@ -51,30 +62,101 @@ Bool bHeartbeat = False
 Float fHbDue = 0.0
 Int iCmdPolls = 0
 Bool bCmdStopping = False
+String[] qVerb
+String[] qArg1
+String[] qArg2
+String[] qArg3
+Int iQueued = 0
 
 ; ---------------------------------------------------------------- console entry (cgf)
 
 ; cgf "SkTr:Debug.Run" "<verb>" "<arg1>" "<arg2>" "<arg3>"   [Unverified-SF: cgf; WP-008 proves it on SkTrProto:Echo.Run]
 ; A global function has no properties, so this one finds the SkTr_Debug quest by its local ID. This is the only lookup of
 ; one of our own forms by ID in the mod (an exception to F-01's rule, confined to the debug path; see
-; docs/parts/WP-006/records.md "Open points").
+; docs/parts/WP-006/records.md "Open points"). FH-9: no wait and no latent call here or in Submit; the verb runs later
+; in OnTimer (tools/gates/wp-006/check-fh9.mjs).
 Function Run(String asVerb, String asArg1 = "", String asArg2 = "", String asArg3 = "") Global
 	SkTr:Debug dq = Game.GetFormFromFile(DebugQuestLocalID(), "SkipTracer.esm") as SkTr:Debug
 	If dq == None
 		SkTr:Log.NoDebugQuest(asVerb)
 		Return
 	EndIf
-	dq.RunVerb(asVerb, asArg1, asArg2, asArg3)
+	dq.Submit(asVerb, asArg1, asArg2, asArg3)
 EndFunction
 
 ; The local FormID of SkTr_Debug (medium master local ID, E-12): records as code give it for good in
-; plugin/records/formids.lock.json (WP-005 block 000800-0009FF); tools/gates/wp-005/check-records.mjs keeps this literal
+; plugin/records/formids.lock.json (WP-005 block 000800-0009FF); tools/gates/wp-005/check-spec.mjs keeps this literal
 ; equal to the lock. 0x0000 would never be a valid local ID (an unfilled build logs ...|failed|no_debug_quest).
 Int Function DebugQuestLocalID() Global
 	Return 0x080A
 EndFunction
 
 ; ---------------------------------------------------------------- the one code path
+
+; Every entry point (cgf, terminal, fallback) hands its verb here. Refuses at once while debug mode is off (one line, no
+; change); else queues the verb and starts TIMER_RUN. Not latent: it only reads a global, writes the queue and starts a timer.
+Function Submit(String asVerb, String asArg1 = "", String asArg2 = "", String asArg3 = "")
+	If SkTr_G_DebugMode.GetValueInt() != 1
+		Log.DbgRefused(asVerb)
+		Return
+	EndIf
+	Bool queued = False
+	LockGuard QueueGuard
+		If qVerb == None
+			qVerb = new String[QUEUE_MAX]
+			qArg1 = new String[QUEUE_MAX]
+			qArg2 = new String[QUEUE_MAX]
+			qArg3 = new String[QUEUE_MAX]
+		EndIf
+		If iQueued < QUEUE_MAX
+			qVerb[iQueued] = asVerb
+			qArg1[iQueued] = asArg1
+			qArg2[iQueued] = asArg2
+			qArg3[iQueued] = asArg3
+			iQueued += 1
+			queued = True
+		EndIf
+	EndLockGuard
+	If !queued
+		Log.DbgResult(asVerb, "busy", "")
+		Return
+	EndIf
+	StartTimer(RUN_DELAY, TIMER_RUN)
+EndFunction
+
+; OnTimer(TIMER_RUN): runs every queued verb in the order it came (two bat lines in one frame both run, FH-9).
+Function DrainQueue()
+	Bool more = True
+	String verb = ""
+	String a1 = ""
+	String a2 = ""
+	String a3 = ""
+	Int i = 0
+	While more
+		LockGuard QueueGuard
+			If iQueued > 0
+				verb = qVerb[0]
+				a1 = qArg1[0]
+				a2 = qArg2[0]
+				a3 = qArg3[0]
+				i = 1
+				While i < iQueued
+					qVerb[i - 1] = qVerb[i]
+					qArg1[i - 1] = qArg1[i]
+					qArg2[i - 1] = qArg2[i]
+					qArg3[i - 1] = qArg3[i]
+					i += 1
+				EndWhile
+				iQueued -= 1
+			Else
+				more = False
+			EndIf
+		EndLockGuard
+		If more
+			RunVerb(verb, a1, a2, a3)
+		EndIf
+	EndWhile
+EndFunction
 
 Function RunVerb(String asVerb, String asArg1 = "", String asArg2 = "", String asArg3 = "")
 	If SkTr_G_DebugMode.GetValueInt() != 1
@@ -116,8 +198,11 @@ Function Dispatch(String asVerb, String asArg1, String asArg2, String asArg3)
 	ElseIf asVerb == "audit"
 		DoAudit()
 	ElseIf asVerb == "audit-control"
-		Audit.PlaceControl()
-		Log.DbgResult(asVerb, "ok", "placed=1")
+		If Audit.PlaceControl()
+			Log.DbgResult(asVerb, "ok", "placed=1")
+		Else
+			Log.DbgResult(asVerb, "failed", "place")
+		EndIf
 	ElseIf asVerb == "audit-clear"
 		Int cleared = Audit.ClearControls()
 		If Log.MachineOn()
@@ -133,6 +218,8 @@ Function Dispatch(String asVerb, String asArg1, String asArg2, String asArg3)
 		DoSay(asArg1)
 	ElseIf asVerb == "hb"
 		DoHeartbeat(asArg1)
+	ElseIf asVerb == "wait"
+		DoWait(asArg1)
 	ElseIf asVerb == "loglevel"
 		Log.Refresh()
 		If Log.MachineOn()
@@ -169,7 +256,24 @@ EndFunction
 
 ; ---------------------------------------------------------------- terminal and fallback entries
 
-; The debug terminal's items (one-call fragments) use the same numbers as the SkTr_DebugCmd stages divided by 10.
+; The debug terminal (SkTr_TERM_Debug, placed once in SkTr_TestCell). Its menu items carry the code numbers of the cheat
+; sheet as item IDs (1..27, the same numbers as the SkTr_DebugCmd stages divided by 10); page and back items use IDs from
+; TERM_FIRST_NAV_ID up and run nothing. Vanilla: ObjectReference.psc declares Event OnTerminalMenuItemRun(int
+; auiMenuItemID, TerminalMenu akTerminalBase, ObjectReference akTerminalRef) (ShipTerminalScript handles it on the ref).
+Function RegisterTerminal()
+	If SkTr_TestCell_DebugTerminalRef != None
+		RegisterForRemoteEvent(SkTr_TestCell_DebugTerminalRef, "OnTerminalMenuItemRun")
+	EndIf
+EndFunction
+
+Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, Int auiMenuItemID, TerminalMenu akTerminalBase, ObjectReference akTerminalRef)
+	If auiMenuItemID <= 0 || auiMenuItemID >= TERM_FIRST_NAV_ID
+		Return
+	EndIf
+	Log.TermItem(auiMenuItemID)
+	RunTerminalItem(auiMenuItemID)
+EndEvent
+
 Function RunTerminalItem(Int aiCode)
 	RunCode(aiCode, ArgValue(SkTr_G_DbgArg1), ArgValue(SkTr_G_DbgArg2), ArgValue(SkTr_G_DbgArg3))
 EndFunction
@@ -181,68 +285,70 @@ Int Function ArgValue(GlobalVariable akArg)
 	Return akArg.GetValueInt()
 EndFunction
 
-; Number table (docs/parts/WP-006/console-cheatsheet.md "Codes"): code -> verb and string arguments, then RunVerb.
+; Number table (docs/parts/WP-006/console-cheatsheet.md "Codes"): code -> verb and string arguments, then Submit.
 Function RunCode(Int aiCode, Int aiArg1, Int aiArg2, Int aiArg3)
 	String a1 = "" + aiArg1
 	String a2 = "" + aiArg2
 	If aiCode == 1
-		RunVerb("dump")
+		Submit("dump")
 	ElseIf aiCode == 2
-		RunVerb("audit")
+		Submit("audit")
 	ElseIf aiCode == 3
-		RunVerb("dump-refs")
+		Submit("dump-refs")
 	ElseIf aiCode == 4
-		RunVerb("probe")
+		Submit("probe")
 	ElseIf aiCode == 5
-		RunVerb("band", a1)
+		Submit("band", a1)
 	ElseIf aiCode == 6
-		RunVerb("price", "fleet", a1)
+		Submit("price", "fleet", a1)
 	ElseIf aiCode == 7
-		RunVerb("price", "tracker", a1)
+		Submit("price", "tracker", a1)
 	ElseIf aiCode == 8
-		RunVerb("crime", "uc", a1)
+		Submit("crime", "uc", a1)
 	ElseIf aiCode == 9
-		RunVerb("side", SideName(aiArg1))
+		Submit("side", SideName(aiArg1))
 	ElseIf aiCode == 10
-		RunVerb("flag", a1, a2)
+		Submit("flag", a1, a2)
 	ElseIf aiCode == 11
-		RunVerb("leader", a1)
+		Submit("leader", a1)
 	ElseIf aiCode == 12
-		RunVerb("spawn", a1)
+		Submit("spawn", a1)
 	ElseIf aiCode == 13
-		RunVerb("force", "strike")
+		Submit("force", "strike")
 	ElseIf aiCode == 14
-		RunVerb("force", "capture")
+		Submit("force", "capture")
 	ElseIf aiCode == 15
-		RunVerb("openseason")
+		Submit("openseason")
 	ElseIf aiCode == 16
-		RunVerb("tell", a1)
+		Submit("tell", a1)
 	ElseIf aiCode == 17
-		RunVerb("stage", a1, a2)
+		Submit("stage", a1, a2)
 	ElseIf aiCode == 18
-		RunVerb("contracts_done", a1)
+		Submit("contracts_done", a1)
 	ElseIf aiCode == 19
-		RunVerb("say", a1)
+		Submit("say", a1)
 	ElseIf aiCode == 20
 		If Sequences == None
-			RunVerb("seq", "")
+			Submit("seq", "")
 		Else
-			RunVerb("seq", Sequences.NameFor(aiArg1))
+			Submit("seq", Sequences.NameFor(aiArg1))
 		EndIf
 	ElseIf aiCode == 21
-		RunVerb("verify-mirrors")
+		Submit("verify-mirrors")
 	ElseIf aiCode == 22
-		RunVerb("phase", a1)
+		Submit("phase", a1)
 	ElseIf aiCode == 23
-		RunVerb("audit-control")
+		Submit("audit-control")
 	ElseIf aiCode == 24
-		RunVerb("audit-clear")
+		Submit("audit-clear")
 	ElseIf aiCode == 25
-		RunVerb("hb", a1)
+		Submit("hb", a1)
 	ElseIf aiCode == 26
-		RunVerb("loglevel")
+		Submit("loglevel")
+	ElseIf aiCode == 27
+		Submit("wait", a1)
 	Else
-		RunVerb("code-" + aiCode)
+		Submit("code-" + aiCode)
 	EndIf
 EndFunction
 
@@ -344,11 +450,12 @@ EndFunction
 
 ; Places one marker at the player, logs its FormID and deletes it (TP-19: the change over a run stands in for a FormID count).
 Function DoProbe()
-	If SkTr_ProbeMarker == None
-		Log.DbgResult("probe", "failed", "not_built")
+	Form markerBase = Game.GetFormFromFile(PROBE_MARKER_ID, "Starfield.esm")
+	If markerBase == None
+		Log.DbgResult("probe", "failed", "no_marker_base")
 		Return
 	EndIf
-	ObjectReference marker = Game.GetPlayer().PlaceAtMe(SkTr_ProbeMarker, 1, False, True, True)
+	ObjectReference marker = Game.GetPlayer().PlaceAtMe(markerBase, 1, False, True, True)
 	If marker == None
 		Log.DbgResult("probe", "failed", "place")
 		Return
@@ -357,6 +464,19 @@ Function DoProbe()
 	marker.Delete()
 	marker = None
 	Log.Probe(hex)
+EndFunction
+
+; "dbg wait <hours>" (plan/03 §8.1, FH-12): Game.PassTime from this quest's timer event, never from the cgf global.
+Function DoWait(String asHours)
+	Int hours = asHours as Int
+	If hours <= 0 || hours > 720
+		Log.DbgResult("wait", "bad_args", "want=<hours 1..720>")
+		Return
+	EndIf
+	Float before = Utility.GetCurrentGameTime()
+	Game.PassTime(hours)
+	Float after = Utility.GetCurrentGameTime()
+	Log.TimePassed(hours, before, after)
 EndFunction
 
 Function DoSay(String asLine)
@@ -470,7 +590,9 @@ EndFunction
 ; ---------------------------------------------------------------- timers
 
 Event OnTimer(Int aiTimerID)
-	If aiTimerID == TIMER_SEQ
+	If aiTimerID == TIMER_RUN
+		DrainQueue()
+	ElseIf aiTimerID == TIMER_SEQ
 		SeqTick()
 	ElseIf aiTimerID == TIMER_HB
 		HeartbeatTick()
@@ -498,16 +620,26 @@ EndFunction
 
 ; ---------------------------------------------------------------- manager hooks
 
-; Inert: nothing to set up; every verb checks debug mode when called.
+; Inert apart from the terminal registration: every verb checks debug mode when called.
 Bool Function SetupSystem()
+	RegisterTerminal()
 	Return True
 EndFunction
 
+; A registration is kept in the save; registering again on load covers a save made before the terminal existed.
+Function OnGameLoad()
+	RegisterTerminal()
+EndFunction
+
 Function ShutdownSystem()
+	If SkTr_TestCell_DebugTerminalRef != None
+		UnregisterForRemoteEvent(SkTr_TestCell_DebugTerminalRef, "OnTerminalMenuItemRun")
+	EndIf
 	sSeqName = ""
 	bHeartbeat = False
 	CancelTimer(TIMER_SEQ)
 	CancelTimer(TIMER_HB)
+	CancelTimer(TIMER_RUN)
 EndFunction
 
 ; Debug's own dump entries, plus placeholders for key groups whose systems are not built in M0 (owner WP in brackets):

@@ -1,0 +1,32 @@
+{
+ "format": "sktr-wp006-picks/1",
+ "provisional": true,
+ "note": "PROVISIONAL picks, so the cloud can plan the whole spec set: every slot is the vanilla XMarker (Starfield.esm 00003B, cited by vanilla ObjectReference.psc:1582) the terminal is a plain new TERM with no model, and the probe NPC race and template are placeholders. bor replaces this file with 'render-cells.mjs pick --lookup <SkTr_Lookup006.txt>' before the build (docs/parts/WP-006/bor-run.md); the bor gate requires provisional false and the lookup report's sha256.",
+ "lookupSha256": null,
+ "marker": {
+  "coc": "00003B:Starfield.esm",
+  "spawn": "00003B:Starfield.esm"
+ },
+ "floor": {
+  "formKey": "00003B:Starfield.esm",
+  "editorId": "XMarker",
+  "box": [
+   -1,
+   -1,
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ "terminal": null,
+ "lighting": null,
+ "race": {
+  "formKey": "00003B:Starfield.esm",
+  "editorId": "XMarker"
+ },
+ "npc": {
+  "formKey": "00003B:Starfield.esm",
+  "editorId": "XMarker"
+ }
+}

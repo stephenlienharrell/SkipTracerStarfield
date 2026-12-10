@@ -1,0 +1,144 @@
+{
+  "format": "sktr-wp006-cells-template/1",
+  "note": "WP-006 cells as a template: tools/gates/wp-006/render-cells.mjs fills the @pick slots (markers, floor tile, terminal model, lighting, and the race and template of the dbg audit probe NPC) from picks.json (made on bor from the read-only SF1Edit lookup tests/gates/WP-006/bor/SkTr_Lookup006.pas) and writes plugin/records/wp006-cells.json. Units are the game's position units (metres, WP-205 P8 side finding); a floor tile's size is its OBND box. The set of refs and their EditorIDs never depends on the picks, so their FormIDs stay put when a pick changes. No door, teleport, map marker or location anywhere: both cells are reached only by coc (D26, WP-006 acceptance). The holding cell holds no debug record.",
+  "cells": [
+    {
+      "editorId": "SkTr_TestCell",
+      "name": "Skip Tracer Test Cell",
+      "lighting": "@lighting",
+      "navmesh": true,
+      "floor": {
+        "editorIdPrefix": "SkTr_TestCell_Floor",
+        "grid": 2,
+        "minSide": 24,
+        "targetSide": 32
+      },
+      "refs": [
+        {
+          "editorId": "SkTr_TestCell_COC",
+          "base": "@marker.coc",
+          "at": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "persistent": true
+        },
+        {
+          "editorId": "SkTr_TestCell_DebugTerminalRef",
+          "base": "SkTr_TERM_Debug",
+          "at": [
+            0,
+            4
+          ],
+          "rotation": [
+            0,
+            0,
+            180
+          ],
+          "persistent": true
+        },
+        {
+          "editorId": "SkTr_TestCell_Spawn01",
+          "base": "@marker.spawn",
+          "at": [
+            -9,
+            -9
+          ],
+          "rotation": [
+            0,
+            0,
+            45
+          ],
+          "persistent": true
+        },
+        {
+          "editorId": "SkTr_TestCell_Spawn02",
+          "base": "@marker.spawn",
+          "at": [
+            9,
+            -9
+          ],
+          "rotation": [
+            0,
+            0,
+            315
+          ],
+          "persistent": true
+        },
+        {
+          "editorId": "SkTr_TestCell_Spawn03",
+          "base": "@marker.spawn",
+          "at": [
+            -9,
+            9
+          ],
+          "rotation": [
+            0,
+            0,
+            135
+          ],
+          "persistent": true
+        },
+        {
+          "editorId": "SkTr_TestCell_Spawn04",
+          "base": "@marker.spawn",
+          "at": [
+            9,
+            9
+          ],
+          "rotation": [
+            0,
+            0,
+            225
+          ],
+          "persistent": true
+        }
+      ]
+    },
+    {
+      "editorId": "SkTr_HoldingCell",
+      "name": null,
+      "lighting": "@lighting",
+      "navmesh": true,
+      "floor": {
+        "editorIdPrefix": "SkTr_HoldingCell_Floor",
+        "grid": 1,
+        "minSide": 8,
+        "targetSide": 12
+      },
+      "refs": [
+        {
+          "editorId": "SkTr_HoldingCell_COC",
+          "base": "@marker.coc",
+          "at": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "persistent": true
+        }
+      ]
+    }
+  ],
+  "terminal": {
+    "editorId": "SkTr_TERM_Debug",
+    "copyFrom": "@terminal"
+  },
+  "probe": {
+    "editorId": "SkTr_Debug_AuditProbe",
+    "race": "@race",
+    "template": "@npc",
+    "keywords": [
+      "SkTr_KW_Spawned"
+    ]
+  }
+}

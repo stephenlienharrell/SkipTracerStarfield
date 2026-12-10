@@ -228,6 +228,20 @@ Function RefsEnd(Int aiCount)
 	EndIf
 EndFunction
 
+; SKTR|TERM|item=<id>; the debug terminal's item <id> (its code) was run (WP-006 acceptance: each action logs).
+Function TermItem(Int aiItemID)
+	If iLevel >= LVL_ERROR
+		Debug.Trace("SKTR|TERM|item=" + aiItemID)
+	EndIf
+EndFunction
+
+; SKTR|WAIT|hours=<n> game_days_before=<d> game_days_after=<d> ("dbg wait", plan/03 §8.1, FH-12)
+Function TimePassed(Int aiHours, Float afDaysBefore, Float afDaysAfter)
+	If iLevel >= LVL_ERROR
+		Debug.Trace("SKTR|WAIT|hours=" + aiHours + " game_days_before=" + afDaysBefore + " game_days_after=" + afDaysAfter)
+	EndIf
+EndFunction
+
 ; ---------------------------------------------------------------- global (no instance available)
 
 ; Used only by SkTr:Debug.Run when it cannot find the SkTr_Debug quest, so a console call never fails silently.

@@ -1,6 +1,6 @@
 Scriptname SkTr:Test:SayTable extends Quest
 {"dbg say <line ID>" lookup (plan/03 §8.1; final audit VO-16; docs/dialogue-records.md §4 DebugSayOr). Attached to
-SkTr_Debug beside SkTr:Debug. Every voiced INFO carries "GetGlobalValue SkTr_G_DebugSay == <debug_say_id>" ORed with its
+SkTr_DebugCmd; SkTr:Debug reaches it through its SayTable property. Every voiced INFO carries "GetGlobalValue SkTr_G_DebugSay == <debug_say_id>" ORed with its
 other conditions; Play() sets the global, makes the line's speaker say the line's topic, and resets the global.
 M0: the table is empty (no voiced line exists yet), so every ID is unknown and SKTR|SAY is never written for a line that
 did not play. WP-088 and WP-125 generate the table from docs/dialogue-index.csv (columns line_key, debug_say_id, topic,

@@ -114,17 +114,21 @@ class Blocks(unittest.TestCase):
         spec(self.specs, "core.yaml", [glob("SkTr_A")], 5)
         self.assertEqual(self.codes()[0], ["E_PARSE"])
 
-    def test_the_real_plugin_specs_use_only_the_wp005_block(self):
+    def test_the_real_plugin_specs_use_only_their_blocks(self):
+        # WP-006 edit (2026-12-10): WP-006 added its block; every real record sits in one of the allocated blocks.
         cfg = planner.load_config()
         self.assertEqual(cfg["blocks"]["WP-005"]["first"], "000800")
         self.assertEqual(cfg["blocks"]["WP-005"]["last"], "0009FF")
+        self.assertEqual(cfg["blocks"]["WP-006"]["first"], "000A00")
+        self.assertEqual(cfg["blocks"]["WP-006"]["last"], "000AFF")
+        ranges = [(int(b["first"], 16), int(b["last"], 16)) for b in cfg["blocks"].values()]
         lock = planner.load_json(planner.REPO_ROOT / cfg["lockFile"])
         plan, _, changed = planner.make_plan(planner.REPO_ROOT / cfg["specDir"], cfg, planner.REPO_ROOT / cfg["lockFile"], True)
         self.assertFalse(changed)
         for r in plan["records"]:
-            self.assertTrue(0x800 <= int(r["formId"], 16) <= 0x9FF, r["editorId"])
+            fid = int(r["formId"], 16)
+            self.assertTrue(any(lo <= fid <= hi for lo, hi in ranges), r["editorId"])
         self.assertEqual(set(lock["ids"]), {r["editorId"] for r in plan["records"]})
-
 
 if __name__ == "__main__":
     unittest.main()

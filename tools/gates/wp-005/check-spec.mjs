@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // leaf-wp-005.1: the WP-005 record specs (plugin/records, planned by the generator's own planner) against the Papyrus
 // scripts (scripts/Source/SkTr) and MASTER-PLAN section 2.10 (snapshot). Findings (code: where: message):
-//  E_QUEST_SET     the plan's SkTr_ quests are not exactly the eleven of the section 2.10 table
+//  E_QUEST_SET     the plan lacks one of the eleven quests of the section 2.10 table, or another SkTr_ quest is start game
+//                  enabled (WP-006 edit, 2026-12-10: SkTr_DebugCmd is ours but not a core quest; only the eleven are
+//                  checked for shape and scripts below)
 //  E_QUEST_SHAPE   a core quest is not "start game enabled and nothing else": flags other than [StartGameEnabled], a
 //                  name, a quest type, stages, objectives, aliases or fragments (hidden: nothing can show in the journal)
 //  E_SCRIPTS       a quest does not carry exactly its scripts: SkTr_<X> carries SkTr:<X>Quest or SkTr:<X> (section 2.4
@@ -10,7 +12,9 @@
 //  E_MISSING_FILL  a Mandatory property of an attached script (or its parents) has no value
 //  E_UNKNOWN_PROP  a value names a property the script does not declare (or that is AutoReadOnly or Hidden)
 //  E_FILL_TYPE     a value does not fit the property type: GlobalVariable -> a Global, Message -> a Message,
-//                  Quest -> a Quest, SkTr:<Script> -> a Quest record that carries that script (or a child of it)
+//                  Quest -> a Quest, SkTr:<Script> -> a Quest record that carries that script (or a child of it);
+//                  WP-006 edit: ObjectReference -> a placed ref, ActorBase -> an Npc, Keyword -> a Keyword,
+//                  TerminalMenu -> a TerminalMenu; Bool/Int/Float/String -> a value of that type
 //  E_ARRAY_FILL    an array property is filled (the generator writes no list properties; WP-006 fills them in the CK)
 //  E_ORDER         a script's properties are not in name order (Spriggit 0.41 writes them sorted, PE-3)
 //  E_MESSAGE       SkTr_MSG_Debug_Loaded is not a HUD notice owned by SkTr_Core (a load must never wait on a button),
@@ -38,9 +42,12 @@ const { table } = plan210();
 const scripts = scriptTable();
 
 // ---- the quest set and shape
-const quests = plan.records.filter((r) => r.kind === "Quest" && /^SkTr_/.test(r.editorId));
+const allQuests = plan.records.filter((r) => r.kind === "Quest" && /^SkTr_/.test(r.editorId));
+const quests = allQuests.filter((r) => table.includes(r.editorId));
 const qn = quests.map((q) => q.editorId).sort();
-if (qn.join(",") !== [...table].sort().join(",")) flag("E_QUEST_SET", "plan", `quests ${qn.join(" ")}; section 2.10 lists ${table.join(" ")}`);
+if (qn.join(",") !== [...table].sort().join(",")) flag("E_QUEST_SET", "plan", `core quests ${qn.join(" ")}; section 2.10 lists ${table.join(" ")}`);
+for (const q of allQuests) if (!table.includes(q.editorId) && q.flags.includes("StartGameEnabled"))
+  flag("E_QUEST_SET", q.editorId, "is start game enabled but not one of the section 2.10 quests");
 for (const q of quests) {
   const w = q.editorId;
   if (JSON.stringify(q.flags) !== JSON.stringify(["StartGameEnabled"])) flag("E_QUEST_SHAPE", w, `flags ${JSON.stringify(q.flags)} (want exactly [StartGameEnabled])`);
@@ -78,6 +85,8 @@ for (const q of quests) {
       if (!decl) { flag("E_UNKNOWN_PROP", where, `${p.name} is not a fillable property of ${sc.name}`); continue; }
       if (decl.type.endsWith("[]")) { flag("E_ARRAY_FILL", where, `${p.name} is an array`); continue; }
       const t = decl.type.toLowerCase();
+      const plain = { bool: "bool", int: "int", float: "float", string: "string" }[t];
+      if (plain) { if (p.type !== plain) flag("E_FILL_TYPE", where, `${p.name} (${decl.type}) given a ${p.type}`); continue; }
       if (p.type !== "object") { flag("E_FILL_TYPE", where, `${p.name} (${decl.type}) given a ${p.type}`); continue; }
       const target = refEdid(plan, p.value);
       const rec = target && recs[target];
@@ -87,6 +96,10 @@ for (const q of quests) {
       else if (t === "message") ok = rec.kind === "Message";
       else if (t === "quest") ok = rec.kind === "Quest";
       else if (t === "form") ok = true;
+      else if (t === "objectreference") ok = rec.kind === "PlacedObject";
+      else if (t === "actorbase") ok = rec.kind === "Npc";
+      else if (t === "keyword") ok = rec.kind === "Keyword";
+      else if (t === "terminalmenu") ok = rec.kind === "TerminalMenu";
       else if (t.startsWith("sktr:")) ok = rec.kind === "Quest" && rec.scripts.some((x) => isA(scripts, x.name, decl.type));
       else ok = false;
       if (!ok) flag("E_FILL_TYPE", where, `${p.name} (${decl.type}) points at ${rec.editorId} (${rec.kind}${rec.scripts ? " with " + rec.scripts.map((x) => x.name).join(", ") : ""})`);

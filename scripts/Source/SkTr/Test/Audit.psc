@@ -1,7 +1,8 @@
 Scriptname SkTr:Test:Audit extends Quest
-{"dbg audit" (plan/03 §8.1; F-02; final audit P-29, TP-18). Attached to SkTr_Debug beside SkTr:Debug. It shares no state
+{"dbg audit" (plan/03 §8.1; F-02; final audit P-29, TP-18). It shares no state
 with the encounter code: it counts what the engine reports, never the mod's own counters, so a ref the mod has lost track
-of still shows. Clean-up checks in later WPs expect this value.
+of still shows. Clean-up checks in later WPs expect this value. Attached to SkTr_DebugCmd (records: plugin/records/wp006-debug.yaml);
+SkTr:Debug reaches it through its Audit property.
 - spawned_loaded: loaded references carrying SkTr_KW_Spawned around the player [Unverified: that FindAllReferencesWithKeyword
   matches a keyword on the base object; WP-006's positive control (audit-control) settles it].
 - aliases_filled: filled aliases of the encounter quests (EncounterAliases, filled by WP-048 and WP-049).
@@ -9,7 +10,8 @@ of still shows. Clean-up checks in later WPs expect this value.
 Holds no reference beyond one function call.}
 
 Keyword Property SkTr_KW_Spawned Auto Const Mandatory
-Activator Property SkTr_Debug_AuditProbe Auto Const Mandatory
+ActorBase Property SkTr_Debug_AuditProbe Auto Const Mandatory
+{a templated NPC (records as code; no Activator kind in the generator) that carries SkTr_KW_Spawned itself}
 Quest[] Property EncounterQuests Auto Const
 ReferenceAlias[] Property EncounterAliases Auto Const
 
@@ -55,9 +57,11 @@ Int Function CountEncRunning()
 	Return n
 EndFunction
 
-; Positive control (WP-006): one probe placed outside every bookkeeping list; "dbg audit" must then report it.
-Function PlaceControl()
-	Game.GetPlayer().PlaceAtMe(SkTr_Debug_AuditProbe, 1, False, False, True)
+; Positive control (WP-006): one probe actor placed outside every bookkeeping list; "dbg audit" must then report it.
+; Not persistent, delete when able (E-10); "dbg audit-clear" deletes it at once.
+Bool Function PlaceControl()
+	ObjectReference probe = Game.GetPlayer().PlaceAtMe(SkTr_Debug_AuditProbe, 1, False, False, True)
+	Return probe != None
 EndFunction
 
 ; Deletes every loaded audit probe; returns how many.

@@ -57,7 +57,9 @@ has one of everything. Unknown fields are errors, so a typo never silently drops
 | `DialogResponses` | in a topic's `responses` (one INFO each): `editorId`*, `lines`* [text, or {`text`*, `wemFile`, `emotion`, `scriptNotes`}], `prompt`, `speaker`, `conditions`, `setStageOnBegin`, `setStageOnEnd` |
 | `Npc` | `name`, `shortName`, `flags`, `factions` [{`faction`*, `rank`}], `keywords`, `voice`, and either `template`* + `race`* (+ `useTemplateActors`, default all) or `copyFrom`* (needs game data; null fields keep the source's values) |
 | `TerminalMenu` | `name`, `style`, `showBodyText`, `buttonStyle`, `bodyTexts`, `items` [{`id`, `text`*, `shortText`, `flags`, `action` displayText/submenu/returnToPrevious/returnToDesktop/forceRedraw, `displayText`, `submenu`}] |
-| `Terminal` | `name`, `menu`* |
+| `Terminal` | `name`, `menu`*, `copyFrom` (a vanilla terminal `XXXXXX:Starfield.esm`: keeps its model, sounds and keywords; needs game data) |
+| `Cell` | one of our own interior cells (WP-006): `name`, `lightingTemplate`, `navmesh` (true: the build carries a CK navmesh, see FormIDs), `refs` [PlacedObject] |
+| `PlacedObject` | only in a cell's `refs`: `editorId`*, `base`* (a vanilla base by FormKey or our Terminal), `position` [x, y, z], `rotation` [degrees], `scale` (0.01-10), `persistent`, `initiallyDisabled` |
 
 Enum and flag names are Mutagen's (`schema/enums.json`, extracted from Mutagen 0.54.4 by
 `schema/extract_enums.py`). Flags are lists of single-bit names. Conditions (INFO only): `function` one of
@@ -71,11 +73,20 @@ free ID; one that leaves the specs moves to `retired` and its ID is never given 
 back it gets its old ID. A FormID never changes kind. `plan --frozen` (use it in release builds) fails instead
 of changing the lock. Commit the lock with the specs: saves, voice files and FaceGen are keyed on FormIDs.
 
+Navmesh (WP-006): the CK generates a cell's navmesh in a GUI step. `next-free --block WP-NNN` prints the block's
+next free ID; `build --next-formid <hex>` writes it into the work file header so the records the CK adds get IDs
+inside the block. After the CK saved a copy of the work `.esp`, `build --navmesh-from <that copy> --navmesh-block
+WP-NNN` carries the NAVM records of the planned cells (`navmesh: true`) into the new build (the writer prints one
+`NAVMESH <cell> count=<n> ids=...` line per cell) and records their IDs in the lock under `reserved`, so no record
+ever takes them; `--frozen` then needs them already reserved. Only NAVM records of our own cells are carried,
+nothing else the CK wrote.
+
 ## Rules the validator enforces
 
 `SkTr_` prefix; never the banned word of AGENTS.md (D131); records are always new (no `formKey`/`override`, D26);
-masters only Starfield.esm and SFBGS003.esm (D214) with local IDs in range for each master's style; no cells or
-placed references (D26; the holding cell and its actors stay a CK step); fragments hold one call (B3); message
+masters only Starfield.esm and SFBGS003.esm (D214) with local IDs in range for each master's style; placed
+references only inside our own interior Cell specs, never at the top level, in an exterior or in a vanilla cell, and
+no doors, teleports, map markers or locations on them (D26); fragments hold one call (B3); message
 boxes for player text with buttons (console-safe UI); unknown fields, kinds and enum names are errors.
 
 ## Not supported (rejected with E_UNSUPPORTED)
@@ -96,11 +107,12 @@ boxes for player text with buttons (console-safe UI); unknown fields, kinds and 
 | `leveled-npcs` | Leveled NPC lists (LVLN) | later leaf; the CK meanwhile |
 | `faction-crime-vendor` | Faction crime values, vendor data, prisons | later leaf; the CK meanwhile |
 | `message-button-conditions` | Conditions on message buttons | later leaf; the CK meanwhile |
-| `navmesh` | Navmesh generation and finalize | CK GUI in a Stephen block (WP-205 P4: the switches never exit) |
+| `navmesh` | Navmesh generation and finalize | CK GUI in a PC-free block (WP-205 P4: the switches never exit); the build then carries it (`--navmesh-from`, WP-006) |
 | `facegen` | Face morphs, FaceGen, head parts | CK bake (WP-205 P4) or a templated NPC that needs no bake |
 | `lip-files` | Lip files for INFO lines | CK GUI FaceFX compiler (WP-205 P8 failed) or ship without lips |
 
-Also outside the generator: cells and placed references (rejected with E_PLACED_REF), list and struct script
+Also outside the generator: exterior cells, worldspaces, placed NPCs and placed references outside our own interior
+cells (rejected with E_PLACED_REF), list and struct script
 properties, ship records, and anything else not in the table of kinds. A voiced INFO is written (WEM File number)
 but its playback from our own voice folder is still to be shown in game (leaf 141.5, WP-023).
 

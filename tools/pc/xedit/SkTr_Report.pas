@@ -62,13 +62,18 @@ end;
 function SigCountText(sigs: TStringList): string;
 var
   i, run: integer;
+  last: boolean;
 begin
   Result := '';
   sigs.Sort;
   run := 0;
   for i := 0 to sigs.Count - 1 do begin
     run := run + 1;
-    if (i = sigs.Count - 1) or (sigs[i + 1] <> sigs[i]) then begin
+    { JvInterpreter evaluates both sides of "or" (no short circuit), so sigs[i + 1] is read only when i is not the
+      last index (bor 2026-12-10, same fix as SkTr_HeaderGate.pas). }
+    last := i = sigs.Count - 1;
+    if not last then last := sigs[i + 1] <> sigs[i];
+    if last then begin
       if Result <> '' then Result := Result + ';';
       Result := Result + sigs[i] + ':' + IntToStr(run);
       run := 0;

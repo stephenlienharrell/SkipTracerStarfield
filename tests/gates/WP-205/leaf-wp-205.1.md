@@ -2,7 +2,7 @@
 
 OWNS: docs/parts/WP-205/**, tests/gates/WP-205/**, tools/gates/wp-205/**, tools/pc/probe/**, tests/gates/WP-002/evidence/contentcatalog-*.txt, tests/gates/WP-002/evidence/pipeline-cache.md
 
-Scope: every WP-205 acceptance clause (MASTER-PLAN v1.5 WP-205 block): one gate per probe P1-P11 with P2b-P2d, the results table with fallbacks, INI/ContentCatalog restore and empty overwrite around every dev launch, the research evidence column, no computer use, handbook lessons. Evidence lives in tests/gates/WP-205/evidence/<probe>/ (result.json + raw files). A probe that would need the screen is recorded FAILED or NEEDS-EYES with its fallback, never worked around. Run on bor from E:\SkipTracerDev\repo in a fresh cmd shell: set "PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;%PATH%"&& node tools/unlazy/scripts/gate-check.mjs --root . --cwd E:\SkipTracerDev\repo --timeout 1800 --reverify --approve tests/gates/WP-205/leaf-wp-205.1.md . G18 reads the WP-205 session transcripts on bor (C:\Users\USER\.claude\projects\E--SFVoiceWork\), and G6 (capture PNGs), G7 (gzipped CK strings dump), G9 (.pex) and G22/G23 (fixture PNGs) read binaries that the repo does not track (D220; their sha256 are in tests/gates/WP-205/evidence/untracked-binaries.sha256), so those gates re-verify only on bor.
+Scope: every WP-205 acceptance clause (MASTER-PLAN v1.5 WP-205 block): one gate per probe P1-P11 with P2b-P2d, the results table with fallbacks, INI/ContentCatalog restore and empty overwrite around every dev launch, the research evidence column, no computer use, handbook lessons. Evidence lives in tests/gates/WP-205/evidence/<probe>/ (result.json + raw files). A probe that would need the screen is recorded FAILED or NEEDS-EYES with its fallback, never worked around. Run on bor from E:\SkipTracerDev\repo in a fresh cmd shell: set "PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;%PATH%"&& node tools/unlazy/scripts/gate-check.mjs --root . --cwd E:\SkipTracerDev\repo --timeout 1800 --reverify --approve tests/gates/WP-205/leaf-wp-205.1.md . G18 reads the WP-205 session transcripts on bor (C:\Users\USER\.claude\projects\E--SFVoiceWork\), and G6 (capture PNGs), G7 (gzipped CK strings dump), G9 (.pex) and G22/G23 (fixture PNGs) read binaries that the repo does not track (D220; their sha256 are in tests/gates/WP-205/evidence/untracked-binaries.sha256), so those gates re-verify only on bor. G16 was rewritten on 2026-12-10 to the m0 contract rev 5 rule (backed up before, restored after, restored hash equal to the pre-session hash), with controls G31-G33; G16 and G31-G33 read only committed files, so the orchestrator ran them in the cloud (node tools/unlazy/scripts/gate-check.mjs --root . --cwd . --approve tests/gates/WP-205/leaf-wp-205.1.md, which runs only unmet gates); the next bor re-verify replaces that evidence. G18 was stale at c16494d (its CHECK was redacted to USER after it ran on bor, so its definition digest no longer matched); its second transcript path now uses %USERPROFILE% like the first, and it re-runs on bor only (docs/parts/WP-002/pc-followup-2.md).
 
 - [x] G0: this ledger has zero lint findings in strict mode
   CHECK: node tools/unlazy/scripts/gate-lint.mjs --strict tests/gates/WP-205/leaf-wp-205.1.md
@@ -84,20 +84,20 @@ Scope: every WP-205 acceptance clause (MASTER-PLAN v1.5 WP-205 block): one gate 
   EXPECT: RESULTS TABLE OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=b0d183c461bdd3ed5d02e6476c22755814f8a1ff88ed0cfcb667b1fded3caf07; exit=0; EXPECT=matched; output-sha256=ab335c110bc13bc38b855dba71a2308bb78a397966511d5b5ea440c261cff9cc; output-bytes=29; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G16: acceptance: around every dev launch the dev profile INIs, the real My Games INIs and ContentCatalog.txt hash the same before and after, and MO2 overwrite is empty after
+- [x] G16: acceptance (rule of m0 contract rev 5, plan/03 §2 rule 11): around every dev launch the dev profile INIs and lists and the real My Games INIs hash the same before and after, MO2 overwrite is empty after, and ContentCatalog.txt is either unchanged or, when a launch rewrote it, restored from the E:\SkipTracerBackup\ copy taken before its session with the restored hash equal to the pre-session hash (backed up before, restored after, equal hash; not "never changed")
   CHECK: node tools/gates/wp-205/check-restore.mjs --evidence tests/gates/WP-205/evidence/restore
-  EXPECT: RESTORED AND OVERWRITE EMPTY
-  EVIDENCE: pending
+  EXPECT: CATALOG RESTORED TO PRE-SESSION HASH, OTHER FILES UNCHANGED, OVERWRITE EMPTY
+  EVIDENCE: automatic-evidence=v1; definition-sha256=c91e9c218ea4ae6330a7bc305a7791a51ee023d010c03c562da4eb25caa6ed63; exit=0; EXPECT=matched; output-sha256=85db4f4cd9aa0f5fed8f61dbd9220c499fa06147c8ae4cc20b6c1464bc5cad19; output-bytes=136; shell=/bin/sh; cwd=/tmp/w2; path=ed81c5e140f9/16 entries
 
 - [x] G17: acceptance: the bor copy of the research file carries a bor result on every row a probe covers and on every section-4 check, equal to the probe result
   CHECK: node tools/gates/wp-205/check-research.mjs --doc docs/parts/WP-205/text-only-alternatives.bor.md --evidence tests/gates/WP-205/evidence
   EXPECT: RESEARCH EVIDENCE UPDATED
   EVIDENCE: automatic-evidence=v1; definition-sha256=909f9916972bf55a85997d0bcc50f3a07100b96978e63eef3c3b1279288a87c6; exit=0; EXPECT=matched; output-sha256=01072caedec8eb365dacbd46da57934de8ed4c9b3bbcd952bc41c79bbd75b2a0; output-bytes=46; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [x] G18: acceptance: no computer-use tool call was made in this WP (both WP-205 session transcripts on bor: the first run and the windowless resume)
-  CHECK: node tools/gates/wp-205/check-no-cu.mjs --transcript %USERPROFILE%/.claude/projects/E--SFVoiceWork/55e6524e-4167-459d-a85c-6610ffde4402.jsonl --transcript C:/Users/USER/.claude/projects/E--SFVoiceWork/7aa4ab9d-5aec-45ee-87b9-8f4e539fa24a.jsonl
+- [ ] G18: acceptance: no computer-use tool call was made in this WP (both WP-205 session transcripts on bor: the first run and the windowless resume)
+  CHECK: node tools/gates/wp-205/check-no-cu.mjs --transcript %USERPROFILE%/.claude/projects/E--SFVoiceWork/55e6524e-4167-459d-a85c-6610ffde4402.jsonl --transcript %USERPROFILE%/.claude/projects/E--SFVoiceWork/7aa4ab9d-5aec-45ee-87b9-8f4e539fa24a.jsonl
   EXPECT: NO COMPUTER USE IN WP
-  EVIDENCE: automatic-evidence=v1; definition-sha256=5aa6d7cfd1168d861e945f19b4502753bd5c0862aa58e980fd181701323cde6a; exit=0; EXPECT=matched; output-sha256=b0d356eb5cc08a56ec409055c96c83ce5a4268935ff232dac16d6842d2710ba0; output-bytes=44; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
+  EVIDENCE: pending
 
 - [x] G19: acceptance: the general lessons of the WP are written for the handbook, at least one per probe group
   CHECK: node tools/gates/wp-205/check-lessons.mjs --doc docs/parts/WP-205/handbook-lessons.md
@@ -129,7 +129,7 @@ Scope: every WP-205 acceptance clause (MASTER-PLAN v1.5 WP-205 block): one gate 
   EXPECT: CONTROL FLAGGED E_CLAIM
   EVIDENCE: automatic-evidence=v1; definition-sha256=a42a3413ebf4cda5161e5f4d4654c380091469dbd3310d7399b8577dee62bf2a; exit=0; EXPECT=matched; output-sha256=55a754d304f39f6d1ae8e7ccb6b3454668c11d887912e38051226d1b3c9145d3; output-bytes=24; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [x] G25: positive control: check-restore flags a changed ContentCatalog hash
+- [x] G25: positive control: check-restore flags a ContentCatalog hash that changed and was never restored
   CHECK: node tools/gates/wp-205/check-restore.mjs --evidence tests/gates/WP-205/fixtures/bad-restore --must-flag E_CHANGED
   EXPECT: CONTROL FLAGGED E_CHANGED
   EVIDENCE: automatic-evidence=v1; definition-sha256=69e78b38b7109dd6dc677e5da7851a53f57769d57b33c78a7de51200235e604b; exit=0; EXPECT=matched; output-sha256=f921f3e7ed4119da5b31e201ab7d2ac0b681451e780444bd41dfc4ea514c97bf; output-bytes=26; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
@@ -159,3 +159,17 @@ Scope: every WP-205 acceptance clause (MASTER-PLAN v1.5 WP-205 block): one gate 
   EXPECT: CONTROL FLAGGED E_NO_LESSON
   EVIDENCE: automatic-evidence=v1; definition-sha256=55e9a6a61dc9895c4786129d199c4dc1c1b88f14cc34e3f142192e49c5823603; exit=0; EXPECT=matched; output-sha256=1ca5010d779fdb47e35147d7d38356d256289b2d5ed682b35b5d3737191a334e; output-bytes=28; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
+- [x] G31: positive control (rev 5 rule): check-restore flags a session whose restored ContentCatalog hash differs from the pre-session hash
+  CHECK: node tools/gates/wp-205/check-restore.mjs --evidence tests/gates/WP-205/fixtures/bad-restore-hash --must-flag E_RESTORE_HASH
+  EXPECT: CONTROL FLAGGED E_RESTORE_HASH
+  EVIDENCE: automatic-evidence=v1; definition-sha256=3cd986366ba4d2300bf49ed64d4fc847fee2106833460ab07c2db96fd4694d1b; exit=0; EXPECT=matched; output-sha256=a21b2849a11f98b9790a2acc81433dfcd42c30a63448838ddd00eddefd4b51b6; output-bytes=31; shell=/bin/sh; cwd=/tmp/w2; path=ed81c5e140f9/16 entries
+
+- [x] G32: positive control (rev 5 rule): check-restore still flags a changed profile INI when the catalog was restored correctly (only ContentCatalog.txt may change)
+  CHECK: node tools/gates/wp-205/check-restore.mjs --evidence tests/gates/WP-205/fixtures/bad-restore-ini --must-flag E_CHANGED
+  EXPECT: CONTROL FLAGGED E_CHANGED
+  EVIDENCE: automatic-evidence=v1; definition-sha256=313bf3c577c22bdfa55d0fd39abfda03c73a8328cf4d48abab6e36eb756a7600; exit=0; EXPECT=matched; output-sha256=f921f3e7ed4119da5b31e201ab7d2ac0b681451e780444bd41dfc4ea514c97bf; output-bytes=26; shell=/bin/sh; cwd=/tmp/w2; path=ed81c5e140f9/16 entries
+
+- [x] G33: positive control (rev 5 rule): check-restore flags a restore record that does not name the E:\SkipTracerBackup\ copy
+  CHECK: node tools/gates/wp-205/check-restore.mjs --evidence tests/gates/WP-205/fixtures/bad-restore-no-backup --must-flag E_NO_BACKUP
+  EXPECT: CONTROL FLAGGED E_NO_BACKUP
+  EVIDENCE: automatic-evidence=v1; definition-sha256=7aee0f9887c08573cbc1ea7e4ff60e59b61cbf2f0afd2ea66c1d6ee965d7969a; exit=0; EXPECT=matched; output-sha256=1f82c53d72c3621d10234a9a4f3373369f730c046955f46c0aa75c0a83093cf0; output-bytes=28; shell=/bin/sh; cwd=/tmp/w2; path=ed81c5e140f9/16 entries

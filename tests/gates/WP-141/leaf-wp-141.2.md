@@ -14,15 +14,15 @@ Scope: the text-only tools of docs/parts/WP-141/brief.md §4 leaf 141.2, built f
   EXPECT: WP-141 TOOL TESTS OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=d74ad5b2239038949924a1b93f46bf393e1f0e9fd6ccd477a0b2d513b143e353; exit=0; EXPECT=matched; output-sha256=7f781f3a9ef870d8588063f279f8a1bb3fce0cd82946d71c1a6a1b35d2a419e7; output-bytes=129; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G2: sktr_game end to end on a fake MO2 + fake game: the bat lands in the game root, the profile INIs and lists are edited for the run and restored byte-identical, the harness DONE line is seen, EXIT_REASON=SELF, the logs are collected, ContentCatalog.txt (rewritten by the fake game) is backed up to the session folder under the backup root before launch and restored from that copy with the pre-session hash, and the localappdata-* records are in the sktr-listing v1 format of WP-002
+- [x] G2: sktr_game end to end on a fake MO2 + fake game: the bat lands in the game root, the profile INIs and lists are edited for the run and restored byte-identical, the harness DONE line is seen, EXIT_REASON=SELF, the logs are collected, ContentCatalog.txt (rewritten by the fake game) is backed up to the session folder under the backup root before launch and restored from that copy with the pre-session hash, and the localappdata-* records are in the sktr-listing v1 format of WP-002
   CHECK: node tools/gates/wp-141/check-game-session.mjs --scenario self-quit
   EXPECT: GAME SESSION self-quit OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=2dbad0ddd8a1e1dface4e2d618ad1ce9d939a4c9649c3afcc07ca6a3a09f6acf; exit=0; EXPECT=matched; output-sha256=54acb28849ce3dedda7f1210fc120e7d542a47beadb333bdd95632222030c51b; output-bytes=119; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G3: sktr_game when the game hangs: it is killed at the timeout, EXIT_REASON=KILLED_AT_TIMEOUT, the run exits nonzero, and the INIs, lists, bat and ContentCatalog.txt are still restored
+- [x] G3: sktr_game when the game hangs: it is killed at the timeout, EXIT_REASON=KILLED_AT_TIMEOUT, the run exits nonzero, and the INIs, lists, bat and ContentCatalog.txt are still restored
   CHECK: node tools/gates/wp-141/check-game-session.mjs --scenario hang
   EXPECT: GAME SESSION hang OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=1725ae4c12137a09dcb9bf3512d23e0f5254dd155c39dc9543481951597edecd; exit=0; EXPECT=matched; output-sha256=83ec8a0f6f12625a037557bbd19f43660b954d777c4157594a0b33090944d291; output-bytes=122; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [x] G4: sktr_game refuses to start while MO2, the game or the CK runs, and then writes nothing (no backup, no bat, no INI change)
   CHECK: node tools/gates/wp-141/check-game-session.mjs --scenario busy

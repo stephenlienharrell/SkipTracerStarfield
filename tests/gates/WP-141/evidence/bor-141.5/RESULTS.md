@@ -44,6 +44,19 @@ SF1Edit, OBS). The leaf-wp-141.5 ledger itself is not written yet (orchestrator)
   `Failed: 0, Passed: 8, ...`, so the summary was null and G10 flagged E_TESTS even with all tests green. The runner
   now reads both formats.
 
+- **F6 `tools/gates/wp-141/check-game-session.mjs`** (leaf-wp-141.2 G2/G3 failed on bor with E_NO_BACKUP):
+  sktr_game.py redacts %USERPROFILE% to `C:\Users\USER` in the session record, and on bor the fake layout's temp
+  folder is under %USERPROFILE%, so the record's backup_dir never matched the unredacted backup root. The check
+  now redacts the root the same way before comparing (the tool and its records are unchanged).
+
+## Ledgers re-verified on bor (gate-check --reverify --approve, fresh cmd shell, one call each)
+
+| Ledger | Result | Output |
+|---|---|---|
+| leaf-wp-141.1 | 19 met, 1 unmet: G4 (its CHECK reads `/mnt/project-files`, the cloud project mount; not on bor) | gate-check-wp141-1.txt |
+| leaf-wp-141.2 | ALL MET 19/19 (after F6) | gate-check-wp141-2.txt |
+| leaf-wp-141.3 | ALL MET 22/22 (G10 met by the dotnet run, after F4/F5) | gate-check-wp141-3.txt |
+
 ## Finding F3 (for the orchestrator): Spriggit 0.41.0 normalises order
 
 Round trip of the generator's SkipTracer.esm (4066 bytes): the YAML trees A and B are identical, the rebuilt file

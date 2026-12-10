@@ -1,0 +1,21 @@
+{
+  "format": "sktr-records-fields/1",
+  "note": "The canonical plan fields per record kind. The Python planner emits exactly these keys; the C# writer reads each one and the C# dumper writes each one back (tools/gates/wp-141/records/check-parity.mjs). verify=false fields are planner-only and not compared with the readback dump.",
+  "kinds": {
+    "Global": {"group": "Globals", "fields": ["editorId", "formId", "value", "constant"]},
+    "Keyword": {"group": "Keywords", "fields": ["editorId", "formId", "name", "keywordType", "notes"]},
+    "Faction": {"group": "Factions", "fields": ["editorId", "formId", "name", "flags", "relations", "ranks"]},
+    "Message": {"group": "Messages", "fields": ["editorId", "formId", "name", "text", "flags", "ownerQuest", "displayTime", "buttons"]},
+    "Quest": {"group": "Quests", "fields": ["editorId", "formId", "name", "flags", "priority", "questType", "scripts", "fragmentScript", "fragments", "stages", "objectives", "aliases"]},
+    "DialogTopic": {"group": "Quests (nested in the owning quest)", "fields": ["editorId", "formId", "quest", "name", "priority", "category", "subtype", "subtypeName", "flags"]},
+    "DialogResponses": {"group": "Quests (nested in the owning topic)", "fields": ["editorId", "formId", "topic", "prompt", "speaker", "responses", "conditions", "setParentQuestStage"]},
+    "Npc": {"group": "Npcs", "fields": ["editorId", "formId", "name", "shortName", "race", "template", "useTemplateActors", "copyFrom", "flags", "factions", "keywords", "voice"], "verifyFalse": ["copyFrom"]},
+    "TerminalMenu": {"group": "TerminalMenus", "fields": ["editorId", "formId", "name", "style", "showBodyText", "buttonStyle", "bodyTexts", "items"]},
+    "Terminal": {"group": "Terminals", "fields": ["editorId", "formId", "name", "menu"]}
+  },
+  "subKinds": {
+    "QuestReferenceAlias": {"parent": "Quest", "list": "aliases", "kind": "reference"},
+    "QuestLocationAlias": {"parent": "Quest", "list": "aliases", "kind": "location"}
+  },
+  "conditionFunctions": ["GetStage", "GetStageDone", "GetGlobalValue", "GetIsID", "GetQuestRunning", "GetInFaction"]
+}

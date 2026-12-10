@@ -1,0 +1,735 @@
+"""Record specs (YAML/JSON) -> a validated, deterministic plan for the C# Mutagen writer.
+
+The plan is the generator's single source of truth: the C# writer turns it into records, the C#
+dumper reads a written plugin back into the same shape, and verify.py compares the two.
+
+Spec folder: every *.yaml, *.yml and *.json file under it (recursive, sorted by path). Each file
+holds {"records": [ ... ]}. A record names its kind and EditorID; references to our own records use
+EditorIDs, references to vanilla records use "XXXXXX:Starfield.esm" or "XXXX:SFBGS003.esm"
+(plugin-local ID + plugin name, never a load-order FormID).
+
+FormIDs come from the lock file (EditorID -> local FormID). New EditorIDs get the next free ID; an
+EditorID that leaves the specs is moved to "retired" and its ID is never given to another record.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+SCHEMA_DIR = Path(__file__).resolve().parent.parent / "schema"
+PLAN_FORMAT = "sktr-records-plan/1"
+LOCK_FORMAT = "sktr-records-lock/1"
+
+# Assembled at run time so the word never appears in the repo (AGENTS.md, D131).
+_BANNED = ("ne" + "mesis",)
+
+KNOWN_KINDS = ("Global", "Keyword", "Faction", "Message", "Quest", "Npc", "TerminalMenu", "Terminal")
+NESTED_KINDS = ("DialogTopic", "DialogResponses")
+PLACED_KINDS = ("Cell", "PlacedNpc", "PlacedObject", "Worldspace", "PlacedRef")
+
+FORMKEY_RE = re.compile(r"^([0-9A-Fa-f]{1,8}):([^:/\\]+\.(?:esm|esp|esl))$")
+EDID_RE = re.compile(r"^SkTr_[A-Za-z0-9_]+$")
+SCRIPT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(:[A-Za-z_][A-Za-z0-9_]*)*$")
+
+
+class PlanError(Exception):
+    def __init__(self, errors):
+        self.errors = sorted(set(errors))
+        super().__init__("\n".join(self.errors))
+
+    def codes(self):
+        return sorted({e.split(":", 1)[0] for e in self.errors})
+
+
+def load_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8-sig"))
+
+
+def load_schema():
+    return {
+        "fields": load_json(SCHEMA_DIR / "fields.json"),
+        "enums": load_json(SCHEMA_DIR / "enums.json")["enums"],
+        "unsupported": load_json(SCHEMA_DIR / "unsupported.json")["items"],
+    }
+
+
+def load_config(path=None):
+    p = Path(path) if path else Path(__file__).resolve().parent.parent / "records.config.json"
+    return load_json(p)
+
+
+# ---------------------------------------------------------------- spec loading
+
+def load_specs(spec_dir):
+    """Return [(source, record_dict)] from every spec file under spec_dir, sorted by path."""
+    root = Path(spec_dir)
+    if not root.is_dir():
+        raise PlanError([f"E_NO_SPECS: spec folder {spec_dir} not found"])
+    files = sorted(
+        (p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in (".yaml", ".yml", ".json")),
+        key=lambda p: p.relative_to(root).as_posix(),
+    )
+    out, errors = [], []
+    for f in files:
+        rel = f.relative_to(root).as_posix()
+        if f.name.endswith(".lock.json"):
+            continue
+        text = f.read_text(encoding="utf-8-sig")
+        try:
+            if f.suffix.lower() == ".json":
+                doc = json.loads(text)
+            else:
+                import yaml  # PyYAML, pinned in tools/records/requirements.txt
+
+                doc = yaml.safe_load(text)
+        except Exception as e:  # noqa: BLE001 - report any parse failure as a spec error
+            errors.append(f"E_PARSE: {rel}: {e}")
+            continue
+        if doc is None:
+            continue
+        if not isinstance(doc, dict) or not isinstance(doc.get("records"), list):
+            errors.append(f"E_PARSE: {rel}: top level must be a mapping with a 'records' list")
+            continue
+        extra = set(doc) - {"records", "notes"}
+        if extra:
+            errors.append(f"E_UNKNOWN_FIELD: {rel}: top-level keys {sorted(extra)}")
+        for i, r in enumerate(doc["records"]):
+            if not isinstance(r, dict):
+                errors.append(f"E_PARSE: {rel}#{i}: record must be a mapping")
+                continue
+            out.append((f"{rel}#{i}", r))
+    if errors:
+        raise PlanError(errors)
+    return out
+
+
+# ---------------------------------------------------------------- planner
+
+class Planner:
+    def __init__(self, config, schema=None):
+        self.cfg = config
+        self.schema = schema or load_schema()
+        self.enums = self.schema["enums"]
+        self.plugin = config["plugin"]
+        self.allowed_masters = config["allowedMasters"]  # name -> Full|Medium|Small
+        self.errors = []
+        self.records = []  # flattened (kind, src, spec, parent_edid)
+        self.by_edid = {}
+
+    # -- error helpers
+    def err(self, code, where, msg):
+        self.errors.append(f"{code}: {where}: {msg}")
+
+    # -- generic checks
+    def check_keys(self, where, kind, spec, allowed, unsupported_keys=()):
+        for k in spec:
+            if k in unsupported_keys:
+                self.err("E_UNSUPPORTED", where, f"{kind}.{k} is not supported by the generator (see tools/records/README.md)")
+            elif k not in allowed:
+                self.err("E_UNKNOWN_FIELD", where, f"{kind} has no field '{k}'")
+
+    def text(self, where, value, field, required=False):
+        if value is None:
+            if required:
+                self.err("E_REQUIRED", where, f"{field} is required")
+            return None
+        if not isinstance(value, str):
+            self.err("E_TYPE", where, f"{field} must be a string")
+            return None
+        low = value.lower()
+        for w in _BANNED:
+            if w in low:
+                self.err("E_BANNED_WORD", where, f"{field} contains a banned word (AGENTS.md, D131)")
+        return value
+
+    def integer(self, where, value, field, default=None, lo=None, hi=None):
+        if value is None:
+            return default
+        if isinstance(value, bool) or not isinstance(value, int):
+            self.err("E_TYPE", where, f"{field} must be an integer")
+            return default
+        if (lo is not None and value < lo) or (hi is not None and value > hi):
+            self.err("E_RANGE", where, f"{field}={value} outside {lo}..{hi}")
+        return value
+
+    def number(self, where, value, field, default=0.0):
+        if value is None:
+            return default
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            self.err("E_TYPE", where, f"{field} must be a number")
+            return default
+        return float(value)
+
+    def boolean(self, where, value, field, default=False):
+        if value is None:
+            return default
+        if not isinstance(value, bool):
+            self.err("E_TYPE", where, f"{field} must be true or false")
+            return default
+        return value
+
+    def enum(self, where, value, enum_name, field, default=None):
+        if value is None:
+            return default
+        members = self.enums[enum_name]["members"]
+        if not isinstance(value, str) or value not in members:
+            self.err("E_ENUM", where, f"{field}: '{value}' is not a {enum_name} name (Mutagen {self.cfg['mutagen']})")
+            return default
+        return value
+
+    def flags(self, where, value, enum_name, field):
+        if value is None:
+            return []
+        if not isinstance(value, list):
+            self.err("E_TYPE", where, f"{field} must be a list of {enum_name} names")
+            return []
+        members = self.enums[enum_name]["members"]
+        out = []
+        for v in value:
+            if not isinstance(v, str) or v not in members:
+                self.err("E_ENUM", where, f"{field}: '{v}' is not a {enum_name} name")
+                continue
+            val = members[v]
+            if val is None or val == 0 or (val & (val - 1)) != 0:
+                self.err("E_ENUM", where, f"{field}: '{v}' is not a single-bit flag (value {val})")
+                continue
+            out.append(v)
+        return sorted(set(out))
+
+    def edid(self, where, value):
+        v = self.text(where, value, "editorId", required=True)
+        if v is None:
+            return None
+        if not EDID_RE.match(v):
+            self.err("E_PREFIX", where, f"editorId '{v}' must start with SkTr_ and use letters, digits and _")
+        return v
+
+    def script_name(self, where, value, field):
+        v = self.text(where, value, field, required=True)
+        if v is not None and not SCRIPT_RE.match(v):
+            self.err("E_SCRIPT_NAME", where, f"{field} '{v}' is not a Papyrus script name")
+        if v is not None and not (v.startswith("SkTr") or v.startswith("Fragments:")):
+            self.err("E_PREFIX", where, f"{field} '{v}' must use the SkTr prefix or namespace")
+        return v
+
+    # -- references: resolved after FormIDs are assigned (second pass)
+    def ref(self, where, value, field, kinds=None, nullable=True):
+        """Return a deferred reference marker; resolved in resolve_refs()."""
+        if value is None:
+            if not nullable:
+                self.err("E_REQUIRED", where, f"{field} is required")
+            return None
+        if not isinstance(value, str):
+            self.err("E_TYPE", where, f"{field} must be an EditorID or 'XXXXXX:Plugin.esm'")
+            return None
+        return {"$ref": value, "where": where, "field": field, "kinds": kinds}
+
+    # ------------------------------------------------------------ flatten specs
+    def add(self, kind, where, spec, parent=None):
+        self.records.append({"kind": kind, "where": where, "spec": spec, "parent": parent})
+
+    def collect(self, specs):
+        unsupported_kinds = {p["kind"] for item in self.schema["unsupported"] for p in item["probe"]
+                             if p.get("kind") not in KNOWN_KINDS}
+        for where, spec in specs:
+            kind = spec.get("kind")
+            if kind in PLACED_KINDS:
+                self.err("E_PLACED_REF", where, f"{kind}: the generator writes no cells or placed references "
+                         "(D26: no refs in vanilla cells; the holding cell stays a CK step)")
+                continue
+            if kind in NESTED_KINDS:
+                self.err("E_NESTING", where, f"{kind} records go inside their quest spec (topics/responses)")
+                continue
+            if kind not in KNOWN_KINDS:
+                if kind in unsupported_kinds:
+                    self.err("E_UNSUPPORTED", where, f"kind {kind} is not supported by the generator (see README)")
+                else:
+                    self.err("E_KIND", where, f"unknown kind '{kind}'")
+                continue
+            for k in ("formId", "formKey", "override", "overrides"):
+                if k in spec:
+                    self.err("E_OVERRIDE", where, f"'{k}' is not allowed: records are always new (D26, no vanilla overrides); "
+                             "FormIDs come from the lock file")
+            self.add(kind, where, spec)
+            if kind == "Quest":
+                for ti, t in enumerate(spec.get("topics") or []):
+                    tw = f"{where}.topics[{ti}]"
+                    if not isinstance(t, dict):
+                        self.err("E_TYPE", tw, "topic must be a mapping")
+                        continue
+                    self.add("DialogTopic", tw, t, parent=spec.get("editorId"))
+                    for ri, r in enumerate(t.get("responses") or []):
+                        rw = f"{tw}.responses[{ri}]"
+                        if not isinstance(r, dict):
+                            self.err("E_TYPE", rw, "response must be a mapping")
+                            continue
+                        self.add("DialogResponses", rw, r, parent=t.get("editorId"))
+
+    # ------------------------------------------------------------ FormIDs
+    def assign_ids(self, lock, frozen):
+        first = int(self.cfg["firstFormId"], 16)
+        last = int(self.cfg["lastFormId"], 16)
+        lock = json.loads(json.dumps(lock)) if lock else {"format": LOCK_FORMAT, "plugin": self.plugin, "ids": {}, "retired": {}}
+        if lock.get("format") != LOCK_FORMAT:
+            self.err("E_LOCK", "lock", f"lock format must be {LOCK_FORMAT}")
+        if lock.get("plugin") != self.plugin:
+            self.err("E_LOCK", "lock", f"lock is for {lock.get('plugin')}, config plugin is {self.plugin}")
+        ids, retired = lock.setdefault("ids", {}), lock.setdefault("retired", {})
+        used = {}
+        for table in (ids, retired):
+            for e, v in table.items():
+                fid = int(v["formId"], 16)
+                if fid in used:
+                    self.err("E_LOCK", "lock", f"FormID {v['formId']} held by both {used[fid]} and {e}")
+                used[fid] = e
+        seen = {}
+        for r in self.records:
+            e = r["spec"].get("editorId")
+            if not isinstance(e, str):
+                continue
+            if e in seen:
+                self.err("E_DUPLICATE", r["where"], f"editorId {e} also defined at {seen[e]}")
+                continue
+            seen[e] = r["where"]
+        before = json.dumps(lock, sort_keys=True)
+        # revive retired EditorIDs, retire missing ones
+        for e in sorted(seen):
+            if e in retired and e not in ids:
+                ids[e] = retired.pop(e)
+        for e in sorted(set(ids) - set(seen)):
+            retired[e] = ids.pop(e)
+        nxt = max([first - 1] + list(used)) + 1
+        for r in self.records:
+            e = r["spec"].get("editorId")
+            if not isinstance(e, str) or seen.get(e) != r["where"]:
+                continue
+            if e in ids:
+                if ids[e]["kind"] != r["kind"]:
+                    self.err("E_KIND_CHANGED", r["where"], f"{e} was a {ids[e]['kind']} in the lock; a FormID never changes kind "
+                             "(retire the old EditorID and use a new one)")
+            else:
+                if nxt > last:
+                    self.err("E_RANGE", r["where"], f"no FormID left in {self.cfg['firstFormId']}..{self.cfg['lastFormId']} (medium master)")
+                    continue
+                ids[e] = {"formId": f"{nxt:06X}", "kind": r["kind"]}
+                nxt += 1
+            fid = int(ids[e]["formId"], 16)
+            if not first <= fid <= last:
+                self.err("E_RANGE", r["where"], f"locked FormID {ids[e]['formId']} outside the medium-master range")
+            r["formId"] = ids[e]["formId"]
+            self.by_edid[e] = r
+        lock["ids"] = dict(sorted(ids.items()))
+        lock["retired"] = dict(sorted(retired.items()))
+        changed = json.dumps(lock, sort_keys=True) != before
+        if frozen and changed:
+            self.err("E_LOCK_CHANGED", "lock", "the specs need new or retired FormIDs but --frozen was given")
+        return lock, changed
+
+    # ------------------------------------------------------------ per-kind builders
+    def build_global(self, w, s):
+        self.check_keys(w, "Global", s, {"kind", "editorId", "value", "constant", "notes"})
+        return {"value": self.number(w, s.get("value"), "value"), "constant": self.boolean(w, s.get("constant"), "constant")}
+
+    def build_keyword(self, w, s):
+        self.check_keys(w, "Keyword", s, {"kind", "editorId", "name", "keywordType", "notes"})
+        return {"name": self.text(w, s.get("name"), "name"),
+                "keywordType": self.enum(w, s.get("keywordType"), "Keyword.TypeEnum", "keywordType", "None"),
+                "notes": self.text(w, s.get("notes"), "notes")}
+
+    def build_faction(self, w, s):
+        self.check_keys(w, "Faction", s, {"kind", "editorId", "name", "flags", "relations", "ranks", "notes"},
+                        unsupported_keys={"vendor", "crimeValues", "prisons", "vendorList", "merchantContainer"})
+        rel = []
+        for i, r in enumerate(s.get("relations") or []):
+            rw = f"{w}.relations[{i}]"
+            self.check_keys(rw, "Relation", r, {"target", "reaction", "modifier"})
+            rel.append({"target": self.ref(rw, r.get("target"), "target", ("Faction",), nullable=False),
+                        "reaction": self.enum(rw, r.get("reaction"), "CombatReaction", "reaction", "Neutral"),
+                        "modifier": self.integer(rw, r.get("modifier"), "modifier", 0)})
+        ranks = []
+        for i, r in enumerate(s.get("ranks") or []):
+            rw = f"{w}.ranks[{i}]"
+            self.check_keys(rw, "Rank", r, {"number", "male", "female"})
+            ranks.append({"number": self.integer(rw, r.get("number"), "number", i, 0),
+                          "male": self.text(rw, r.get("male"), "male"), "female": self.text(rw, r.get("female"), "female")})
+        return {"name": self.text(w, s.get("name"), "name"),
+                "flags": self.flags(w, s.get("flags"), "Faction.FactionFlag", "flags"),
+                "relations": rel, "ranks": ranks}
+
+    def build_message(self, w, s):
+        self.check_keys(w, "Message", s, {"kind", "editorId", "name", "text", "flags", "ownerQuest", "displayTime", "buttons", "notes"})
+        buttons = []
+        for i, b in enumerate(s.get("buttons") or []):
+            bw = f"{w}.buttons[{i}]"
+            if isinstance(b, dict):
+                self.check_keys(bw, "MessageButton", b, {"text"}, unsupported_keys={"conditions"})
+                b = b.get("text")
+            buttons.append(self.text(bw, b, "button", required=True))
+        flags = self.flags(w, s.get("flags"), "Message.Flag", "flags")
+        if buttons and "MessageBox" not in flags:
+            self.err("E_MESSAGE", w, "a message with buttons needs the MessageBox flag (console-safe player text)")
+        return {"name": self.text(w, s.get("name"), "name"),
+                "text": self.text(w, s.get("text"), "text", required=True),
+                "flags": flags,
+                "ownerQuest": self.ref(w, s.get("ownerQuest"), "ownerQuest", ("Quest",)),
+                "displayTime": self.integer(w, s.get("displayTime"), "displayTime", None, 0),
+                "buttons": buttons}
+
+    def build_scripts(self, w, scripts):
+        out = []
+        for i, sc in enumerate(scripts or []):
+            sw = f"{w}.scripts[{i}]"
+            if not isinstance(sc, dict):
+                self.err("E_TYPE", sw, "script must be a mapping")
+                continue
+            self.check_keys(sw, "Script", sc, {"name", "properties"})
+            props = []
+            for j, p in enumerate(sc.get("properties") or []):
+                pw = f"{sw}.properties[{j}]"
+                self.check_keys(pw, "ScriptProperty", p, {"name", "type", "value"})
+                t = p.get("type")
+                v = p.get("value")
+                if t == "object":
+                    v = self.ref(pw, v, "value", None, nullable=False)
+                elif t == "int":
+                    v = self.integer(pw, v, "value", 0, -2**31, 2**31 - 1)
+                elif t == "float":
+                    v = self.number(pw, v, "value")
+                elif t == "bool":
+                    v = self.boolean(pw, v, "value")
+                elif t == "string":
+                    v = self.text(pw, v, "value", required=True)
+                else:
+                    self.err("E_ENUM" if t is not None else "E_REQUIRED", pw,
+                             f"property type '{t}' must be object, int, float, bool or string (lists and structs are not supported yet)")
+                props.append({"name": self.text(pw, p.get("name"), "name", required=True), "type": t, "value": v})
+            names = [p["name"] for p in props]
+            if len(names) != len(set(names)):
+                self.err("E_DUPLICATE", sw, "duplicate property names")
+            out.append({"name": self.script_name(sw, sc.get("name"), "name"), "properties": props})
+        return out
+
+    def build_quest(self, w, s, form_id):
+        self.check_keys(w, "Quest", s, {"kind", "editorId", "name", "flags", "priority", "questType", "scripts", "fragmentCastTo",
+                                         "stages", "objectives", "aliases", "topics", "notes"},
+                        unsupported_keys={"scenes", "branches", "storyManager", "dialogConditions"})
+        edid = s.get("editorId")
+        stages, fragments, frag_src = [], [], []
+        for i, st in enumerate(s.get("stages") or []):
+            sw = f"{w}.stages[{i}]"
+            self.check_keys(sw, "QuestStage", st, {"index", "flags", "log", "note", "completeQuest", "failQuest", "fragment"})
+            idx = self.integer(sw, st.get("index"), "index", 0, 0, 65535)
+            lflags = []
+            if self.boolean(sw, st.get("completeQuest"), "completeQuest"):
+                lflags.append("CompleteQuest")
+            if self.boolean(sw, st.get("failQuest"), "failQuest"):
+                lflags.append("FailQuest")
+            stages.append({"index": idx, "flags": self.flags(sw, st.get("flags"), "QuestStage.Flag", "flags"),
+                           "logEntries": [{"flags": sorted(lflags), "entry": self.text(sw, st.get("log"), "log"),
+                                           "note": self.text(sw, st.get("note"), "note")}]})
+            call = st.get("fragment")
+            if call is not None:
+                call = self.text(sw, call, "fragment")
+                if call is not None and ("\n" in call or ";" in call or not re.match(r"^[A-Za-z_][A-Za-z0-9_.]*\(.*\)$", call.strip())):
+                    self.err("E_FRAGMENT", sw, "a fragment holds one call, e.g. 'OnStage10()' (MASTER-PLAN B3)")
+                fn = f"Fragment_Stage_{idx:04d}_Item_00"
+                fragments.append({"stage": idx, "stageIndex": 0, "function": fn})
+                frag_src.append({"function": fn, "call": (call or "").strip()})
+        idxs = [st["index"] for st in stages]
+        if len(idxs) != len(set(idxs)):
+            self.err("E_DUPLICATE", w, "duplicate stage index")
+        stages.sort(key=lambda x: x["index"])
+        fragments.sort(key=lambda x: x["stage"])
+        objectives = []
+        for i, o in enumerate(s.get("objectives") or []):
+            ow = f"{w}.objectives[{i}]"
+            self.check_keys(ow, "QuestObjective", o, {"index", "flags", "text"}, unsupported_keys={"targets"})
+            objectives.append({"index": self.integer(ow, o.get("index"), "index", 0, 0, 65535),
+                               "flags": self.flags(ow, o.get("flags"), "QuestObjective.Flag", "flags"),
+                               "text": self.text(ow, o.get("text"), "text", required=True)})
+        aliases = []
+        for i, a in enumerate(s.get("aliases") or []):
+            aw = f"{w}.aliases[{i}]"
+            if not isinstance(a, dict):
+                self.err("E_TYPE", aw, "alias must be a mapping")
+                continue
+            self.check_keys(aw, "Alias", a, {"id", "name", "type", "flags", "uniqueActor", "forcedReference", "specificLocation"},
+                            unsupported_keys={"scripts", "conditions", "packages", "createReference", "external", "findMatchingRef", "items"})
+            t = a.get("type", "reference")
+            if t not in ("reference", "location"):
+                self.err("E_UNSUPPORTED", aw, f"alias type '{t}' is not supported (reference or location only)")
+                continue
+            al = {"type": t, "id": self.integer(aw, a.get("id"), "id", None, 0, 2**31 - 1),
+                  "name": self.text(aw, a.get("name"), "name", required=True),
+                  "flags": self.flags(aw, a.get("flags"), "AQuestAlias.Flag", "flags"),
+                  "uniqueActor": None, "forcedReference": None, "specificLocation": None}
+            if al["id"] is None:
+                self.err("E_REQUIRED", aw, "alias id is required (scripts and saves bind to it)")
+            if t == "reference":
+                if a.get("specificLocation") is not None:
+                    self.err("E_UNKNOWN_FIELD", aw, "specificLocation belongs to location aliases")
+                al["uniqueActor"] = self.ref(aw, a.get("uniqueActor"), "uniqueActor", ("Npc",))
+                fr = a.get("forcedReference")
+                if fr is not None and not (isinstance(fr, str) and FORMKEY_RE.match(fr)):
+                    self.err("E_PLACED_REF", aw, "forcedReference may only name a vanilla placed reference by FormKey (we place no refs)")
+                al["forcedReference"] = self.ref(aw, fr, "forcedReference")
+            else:
+                for k in ("uniqueActor", "forcedReference"):
+                    if a.get(k) is not None:
+                        self.err("E_UNKNOWN_FIELD", aw, f"{k} belongs to reference aliases")
+                al["specificLocation"] = self.ref(aw, a.get("specificLocation"), "specificLocation")
+            aliases.append(al)
+        ids_ = [a["id"] for a in aliases]
+        if len(ids_) != len(set(ids_)):
+            self.err("E_DUPLICATE", w, "duplicate alias id")
+        scripts = self.build_scripts(w, s.get("scripts"))
+        frag_script = None
+        if fragments:
+            frag_script = f"Fragments:Quests:QF_{edid}_{int(form_id, 16):08X}"
+            cast = s.get("fragmentCastTo") or (scripts[0]["name"] if scripts else None)
+            if not cast:
+                self.err("E_FRAGMENT", w, "stage fragments call the quest script: add a script or fragmentCastTo")
+            self.fragment_sources.append({"quest": edid, "script": frag_script, "castTo": cast, "fragments": frag_src})
+        return {"name": self.text(w, s.get("name"), "name"),
+                "flags": self.flags(w, s.get("flags"), "Quest.Flag", "flags"),
+                "priority": self.integer(w, s.get("priority"), "priority", 0, 0, 255),
+                "questType": self.enum(w, s.get("questType"), "Quest.TypeEnum", "questType", "None"),
+                "scripts": scripts, "fragmentScript": frag_script, "fragments": fragments,
+                "stages": stages, "objectives": sorted(objectives, key=lambda o: o["index"]), "aliases": aliases}
+
+    def build_topic(self, w, s, parent):
+        self.check_keys(w, "DialogTopic", s, {"editorId", "name", "priority", "category", "subtype", "subtypeName", "flags",
+                                              "responses", "notes"}, unsupported_keys={"branch", "keyword", "scenes"})
+        return {"quest": self.ref(w, parent, "quest", ("Quest",), nullable=False),
+                "name": self.text(w, s.get("name"), "name"),
+                "priority": self.number(w, s.get("priority"), "priority", 50.0),
+                "category": self.enum(w, s.get("category"), "DialogTopic.CategoryEnum", "category", "Misc"),
+                "subtype": self.enum(w, s.get("subtype"), "DialogTopic.SubtypeEnum", "subtype", "Custom"),
+                "subtypeName": self.enum(w, s.get("subtypeName"), "DialogTopic.SubtypeNameEnum", "subtypeName", "Custom"),
+                "flags": self.flags(w, s.get("flags"), "DialogTopic.TopicFlag", "flags")}
+
+    def build_conditions(self, w, conds):
+        allowed = self.schema["fields"]["conditionFunctions"]
+        out = []
+        for i, c in enumerate(conds or []):
+            cw = f"{w}.conditions[{i}]"
+            self.check_keys(cw, "Condition", c, {"function", "runOn", "op", "value", "or", "quest", "stage", "global", "ref", "faction"})
+            fn = c.get("function")
+            if fn not in allowed:
+                self.err("E_UNSUPPORTED", cw, f"condition function '{fn}' is not supported (supported: {', '.join(allowed)})")
+                continue
+            p1_field = {"GetStage": "quest", "GetStageDone": "quest", "GetQuestRunning": "quest", "GetGlobalValue": "global",
+                        "GetIsID": "ref", "GetInFaction": "faction"}[fn]
+            p1_kinds = {"quest": ("Quest",), "global": ("Global",), "ref": None, "faction": ("Faction",)}[p1_field]
+            for k in ("quest", "stage", "global", "ref", "faction"):
+                if k in c and k != p1_field and not (fn == "GetStageDone" and k == "stage"):
+                    self.err("E_UNKNOWN_FIELD", cw, f"{fn} takes no '{k}'")
+            p2 = None
+            if fn == "GetStageDone":
+                p2 = self.integer(cw, c.get("stage"), "stage", None, 0, 65535)
+                if p2 is None:
+                    self.err("E_REQUIRED", cw, "GetStageDone needs stage")
+            out.append({"function": fn, "runOn": self.enum(cw, c.get("runOn"), "Condition.RunOnType", "runOn", "Subject"),
+                        "op": self.enum(cw, c.get("op"), "CompareOperator", "op", "EqualTo"),
+                        "value": self.number(cw, c.get("value"), "value", 1.0 if fn != "GetStage" else 0.0),
+                        "or": self.boolean(cw, c.get("or"), "or"),
+                        "param1": self.ref(cw, c.get(p1_field), p1_field, p1_kinds, nullable=False), "param2": p2})
+        return out
+
+    def build_info(self, w, s, parent):
+        self.check_keys(w, "DialogResponses", s, {"editorId", "prompt", "speaker", "lines", "conditions", "setStageOnBegin",
+                                                  "setStageOnEnd", "notes"},
+                        unsupported_keys={"fragments", "scripts", "startScene", "sharedInfo", "speechChallenge"})
+        lines = []
+        for i, l in enumerate(s.get("lines") or []):
+            lw = f"{w}.lines[{i}]"
+            if isinstance(l, str):
+                l = {"text": l}
+            self.check_keys(lw, "ResponseLine", l, {"text", "wemFile", "emotion", "scriptNotes"},
+                            unsupported_keys={"lipFile", "animation", "headTracking"})
+            lines.append({"text": self.text(lw, l.get("text"), "text", required=True),
+                          "wemFile": self.integer(lw, l.get("wemFile"), "wemFile", 0, 0, 2**32 - 1),
+                          "emotion": self.ref(lw, l.get("emotion"), "emotion", ("Keyword",)),
+                          "scriptNotes": self.text(lw, l.get("scriptNotes"), "scriptNotes") or ""})
+        if not lines:
+            self.err("E_REQUIRED", w, "an INFO needs at least one line")
+        on_b = self.integer(w, s.get("setStageOnBegin"), "setStageOnBegin", -1, -1, 32767)
+        on_e = self.integer(w, s.get("setStageOnEnd"), "setStageOnEnd", -1, -1, 32767)
+        return {"topic": self.ref(w, parent, "topic", ("DialogTopic",), nullable=False),
+                "prompt": self.text(w, s.get("prompt"), "prompt"),
+                "speaker": self.ref(w, s.get("speaker"), "speaker", ("Npc",)),
+                "responses": lines, "conditions": self.build_conditions(w, s.get("conditions")),
+                "setParentQuestStage": None if on_b == -1 and on_e == -1 else {"onBegin": on_b, "onEnd": on_e}}
+
+    def build_npc(self, w, s):
+        self.check_keys(w, "Npc", s, {"kind", "editorId", "name", "shortName", "race", "template", "useTemplateActors", "copyFrom",
+                                       "flags", "factions", "keywords", "voice", "notes"},
+                        unsupported_keys={"faceMorphs", "headParts", "faceGen", "tints", "packages", "inventory", "scripts",
+                                          "morphs", "bodyMorphs"})
+        tpl, copy = s.get("template"), s.get("copyFrom")
+        if (tpl is None) == (copy is None):
+            self.err("E_NPC_MODE", w, "give exactly one of template (no game data needed) or copyFrom (needs --data on bor)")
+        if tpl is not None and s.get("race") is None:
+            self.err("E_REQUIRED", w, "a templated NPC needs race")
+        uta = s.get("useTemplateActors")
+        if tpl is not None and uta is None:
+            uta = list(self.enums["Npc.TemplateActorType"]["members"])
+        facs = []
+        for i, f in enumerate(s.get("factions") or []):
+            fw = f"{w}.factions[{i}]"
+            self.check_keys(fw, "RankPlacement", f, {"faction", "rank"})
+            facs.append({"faction": self.ref(fw, f.get("faction"), "faction", ("Faction",), nullable=False),
+                         "rank": self.integer(fw, f.get("rank"), "rank", 0, -128, 127)})
+        kws = [self.ref(f"{w}.keywords[{i}]", k, "keyword", ("Keyword",), nullable=False) for i, k in enumerate(s.get("keywords") or [])]
+        rec = {"name": self.text(w, s.get("name"), "name"),
+               "shortName": self.text(w, s.get("shortName"), "shortName"),
+               "race": self.ref(w, s.get("race"), "race"),
+               "template": self.ref(w, tpl, "template", ("Npc",)),
+               "useTemplateActors": self.flags(w, uta, "Npc.TemplateActorType", "useTemplateActors") if tpl is not None else [],
+               "copyFrom": self.ref(w, copy, "copyFrom", ("Npc",)),
+               "flags": self.flags(w, s.get("flags"), "Npc.Flag", "flags"),
+               "factions": facs, "keywords": kws,
+               "voice": self.ref(w, s.get("voice"), "voice")}
+        if copy is not None:
+            # copyFrom keeps the source NPC's data for every field the spec leaves out (null = keep);
+            # the writer and the diff check both skip null fields of a copied NPC.
+            if s.get("useTemplateActors") is not None:
+                self.err("E_NPC_MODE", w, "useTemplateActors goes with template, not copyFrom")
+            for k, src in (("flags", "flags"), ("factions", "factions"), ("keywords", "keywords")):
+                if s.get(src) is None:
+                    rec[k] = None
+            rec["useTemplateActors"] = None
+        return rec
+
+    def build_terminal_menu(self, w, s):
+        self.check_keys(w, "TerminalMenu", s, {"kind", "editorId", "name", "style", "showBodyText", "buttonStyle", "bodyTexts",
+                                                "items", "notes"}, unsupported_keys={"scripts", "fragments"})
+        items = []
+        for i, it in enumerate(s.get("items") or []):
+            iw = f"{w}.items[{i}]"
+            self.check_keys(iw, "TerminalMenuItem", it, {"id", "text", "shortText", "flags", "action", "displayText", "submenu"},
+                            unsupported_keys={"conditions", "lock", "dataslate"})
+            action = it.get("action", "displayText")
+            if action not in ("displayText", "submenu", "returnToPrevious", "returnToDesktop", "forceRedraw"):
+                self.err("E_ENUM", iw, f"action '{action}' must be displayText, submenu, returnToPrevious, returnToDesktop or forceRedraw")
+            if action != "displayText" and it.get("displayText") is not None:
+                self.err("E_UNKNOWN_FIELD", iw, "displayText belongs to displayText items")
+            if action != "submenu" and it.get("submenu") is not None:
+                self.err("E_UNKNOWN_FIELD", iw, "submenu belongs to submenu items")
+            items.append({"id": self.integer(iw, it.get("id"), "id", i + 1, 0, 65535),
+                          "text": self.text(iw, it.get("text"), "text", required=True),
+                          "shortText": self.text(iw, it.get("shortText"), "shortText"),
+                          "flags": self.flags(iw, it.get("flags"), "TerminalMenuItem.Flag", "flags"),
+                          "action": action,
+                          "displayText": self.text(iw, it.get("displayText"), "displayText") if action == "displayText" else None,
+                          "submenu": self.ref(iw, it.get("submenu"), "submenu", ("TerminalMenu",), nullable=action != "submenu")})
+        ids_ = [x["id"] for x in items]
+        if len(ids_) != len(set(ids_)):
+            self.err("E_DUPLICATE", w, "duplicate terminal menu item id")
+        bodies = [self.text(f"{w}.bodyTexts[{i}]", b, "bodyText", required=True) for i, b in enumerate(s.get("bodyTexts") or [])]
+        return {"name": self.text(w, s.get("name"), "name"),
+                "style": self.enum(w, s.get("style"), "TerminalMenu.StyleOption", "style", "Windows"),
+                "showBodyText": self.enum(w, s.get("showBodyText"), "TerminalMenu.ShowBodyTextOption", "showBodyText", "Folder"),
+                "buttonStyle": self.flags(w, s.get("buttonStyle"), "TerminalMenu.MenuButtonStyleOption", "buttonStyle"),
+                "bodyTexts": bodies, "items": items}
+
+    def build_terminal(self, w, s):
+        self.check_keys(w, "Terminal", s, {"kind", "editorId", "name", "menu", "notes"},
+                        unsupported_keys={"scripts", "fragments", "model", "keywords"})
+        return {"name": self.text(w, s.get("name"), "name"), "menu": self.ref(w, s.get("menu"), "menu", ("TerminalMenu",), nullable=False)}
+
+    # ------------------------------------------------------------ references
+    def resolve(self, value, masters_used):
+        if isinstance(value, dict) and "$ref" in value:
+            raw, where, field, kinds = value["$ref"], value["where"], value["field"], value["kinds"]
+            m = FORMKEY_RE.match(raw)
+            if m:
+                local, plug = int(m.group(1), 16), m.group(2)
+                if plug in (self.plugin, self.cfg["esm"]):
+                    self.err("E_SELF_FORMKEY", where, f"{field}: refer to our own records by EditorID, not FormKey")
+                    return None
+                if plug not in self.allowed_masters:
+                    self.err("E_MASTER_NOT_ALLOWED", where, f"{field}: {plug} is not an allowed master "
+                             f"({', '.join(self.allowed_masters)}; D214, runtime detection for everything else)")
+                    return None
+                style = self.allowed_masters[plug]
+                limit = {"Full": 0xFFFFFF, "Medium": 0xFFFF, "Small": 0xFFF}[style]
+                if local > limit:
+                    self.err("E_FORMKEY_RANGE", where, f"{field}: {raw}: {plug} is a {style.lower()} master, local IDs go to {limit:X}")
+                    return None
+                masters_used.add(plug)
+                return f"{local:06X}:{plug}"
+            r = self.by_edid.get(raw)
+            if r is None:
+                self.err("E_UNRESOLVED", where, f"{field}: no record with EditorID '{raw}' in the specs "
+                         "(vanilla records are named 'XXXXXX:Starfield.esm')")
+                return None
+            if kinds and r["kind"] not in kinds:
+                self.err("E_REF_KIND", where, f"{field}: {raw} is a {r['kind']}, expected {' or '.join(kinds)}")
+                return None
+            return f"{r['formId']}:{self.plugin}"
+        if isinstance(value, dict):
+            return {k: self.resolve(v, masters_used) for k, v in value.items()}
+        if isinstance(value, list):
+            return [self.resolve(v, masters_used) for v in value]
+        return value
+
+    # ------------------------------------------------------------ main
+    def plan(self, specs, lock=None, frozen=False):
+        self.fragment_sources = []
+        self.collect(specs)
+        lock, changed = self.assign_ids(lock, frozen)
+        builders = {"Global": self.build_global, "Keyword": self.build_keyword, "Faction": self.build_faction,
+                    "Message": self.build_message, "Npc": self.build_npc, "TerminalMenu": self.build_terminal_menu,
+                    "Terminal": self.build_terminal}
+        out = []
+        for r in self.records:
+            w, s, kind = r["where"], r["spec"], r["kind"]
+            edid = self.edid(w, s.get("editorId"))
+            if edid is None or "formId" not in r:
+                continue
+            if kind == "Quest":
+                body = self.build_quest(w, s, r["formId"])
+            elif kind == "DialogTopic":
+                body = self.build_topic(w, s, r["parent"])
+            elif kind == "DialogResponses":
+                body = self.build_info(w, s, r["parent"])
+            else:
+                body = builders[kind](w, s)
+            rec = {"kind": kind, "editorId": edid, "formId": r["formId"], **body}
+            expected = self.schema["fields"]["kinds"][kind]["fields"]
+            assert sorted(k for k in rec if k != "kind") == sorted(expected), (kind, sorted(rec), expected)
+            out.append(rec)
+        masters_used = set()
+        out = [self.resolve(rec, masters_used) for rec in out]
+        self.fragment_sources = [self.resolve(f, masters_used) for f in self.fragment_sources]
+        if self.errors:
+            raise PlanError(self.errors)
+        order = list(self.allowed_masters)
+        out.sort(key=lambda r: r["formId"])
+        plan = {
+            "format": PLAN_FORMAT,
+            "plugin": self.plugin,
+            "esm": self.cfg["esm"],
+            "author": self.cfg.get("author", ""),
+            "mutagen": self.cfg["mutagen"],
+            "masters": [m for m in order if m in masters_used],
+            "masterStyles": {m: self.allowed_masters[m] for m in order},
+            "records": out,
+            "fragmentSources": sorted(self.fragment_sources, key=lambda f: f["script"]),
+        }
+        return plan, lock, changed
+
+
+def dumps(obj):
+    """Canonical JSON text (stable bytes, LF, trailing newline)."""
+    return json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=False) + "\n"
+
+
+def make_plan(spec_dir, config, lock_path=None, frozen=False):
+    specs = load_specs(spec_dir)
+    lock = load_json(lock_path) if lock_path and Path(lock_path).exists() else None
+    if frozen and lock is None:
+        raise PlanError([f"E_LOCK_CHANGED: lock: --frozen needs an existing lock file ({lock_path})"])
+    return Planner(config).plan(specs, lock, frozen)

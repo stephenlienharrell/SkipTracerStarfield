@@ -1,0 +1,5 @@
+# Build outputs of the records generator (WP-141 leaf 141.3); binaries are never tracked (.gitignore at the root)
+bin/
+obj/
+out/
+TestResults/

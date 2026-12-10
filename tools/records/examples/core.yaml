@@ -1,0 +1,48 @@
+# Example record specs for the generator's tests and gates (not shipped: SkTr_Example_* never goes into
+# plugin/records/). One file per area; each file holds a "records" list. See tools/records/README.md.
+records:
+  - kind: Global
+    editorId: SkTr_Example_G_DataVersion
+    value: 1
+    constant: true
+    notes: plugin data version, compared with a script constant on load (save rules, RT-30)
+
+  - kind: Global
+    editorId: SkTr_Example_G_Tuning
+    value: 0.25
+
+  - kind: Keyword
+    editorId: SkTr_Example_KW_Hunter
+    notes: marks generator-written example actors
+
+  - kind: Keyword
+    editorId: SkTr_Example_KW_Emotion
+    keywordType: None
+    name: Example emotion keyword
+
+  - kind: Faction
+    editorId: SkTr_Example_HunterFaction
+    name: Example Hunters
+    flags: [HiddenFromPC, CanBeOwner]
+    relations:
+      - {target: SkTr_Example_PlayerEnemyFaction, reaction: Enemy}
+    ranks:
+      - {number: 0, male: Hunter, female: Hunter}
+      - {number: 1, male: Lead Hunter, female: Lead Hunter}
+
+  - kind: Faction
+    editorId: SkTr_Example_PlayerEnemyFaction
+    flags: [HiddenFromPC]
+
+  - kind: Message
+    editorId: SkTr_Example_Msg_Notice
+    name: Example notice
+    text: "A console-safe message box: the player reads it and presses OK."
+    flags: [MessageBox]
+    ownerQuest: SkTr_Example_Quest
+    buttons: [OK, Not now]
+
+  - kind: Message
+    editorId: SkTr_Example_Msg_Hud
+    text: A short HUD line written by the generator.
+    displayTime: 4

@@ -1,10 +1,20 @@
 import os
+import struct
 import sys
 import unittest
 from pathlib import Path
 
 from _helpers import HERE, tmpdir
 from recordslib import esp, spriggit
+
+def rec(sig, fid, body):
+    return sig + struct.pack("<IIIIHH", len(body), 0, fid, 0, 0, 0) + body
+
+
+def group(label, recs):
+    body = b"".join(recs)
+    return b"GRUP" + struct.pack("<I", 24 + len(body)) + label + struct.pack("<IIHH", 0, 0, 0, 0) + body
+
 
 FAKE = [sys.executable, str(HERE / "fake_spriggit.py")]
 
@@ -13,7 +23,8 @@ class Spriggit(unittest.TestCase):
     def setUp(self):
         self.d = tmpdir()
         self.plugin = self.d / "SkipTracer.esm"
-        self.plugin.write_bytes(esp.synth_plugin(masters=["Starfield.esm"], flags=0x401, records=b"GRUP" + b"\1" * 40))
+        self.plugin.write_bytes(esp.synth_plugin(masters=["Starfield.esm"], flags=0x401, records=group(b"KYWD", [rec(b"KYWD", 0x01000801, b"EDID\4\0Bbb\0"),
+                                                                   rec(b"KYWD", 0x01000800, b"EDID\4\0Aaa\0")])))
         os.environ.pop("FAKE_SPRIGGIT_MODE", None)
 
     def tearDown(self):
@@ -25,6 +36,7 @@ class Spriggit(unittest.TestCase):
     def test_good(self):
         rep = self.run_()
         self.assertEqual(rep["files"], 2)
+        self.assertTrue(rep["byteIdentical"])
         self.assertTrue((self.d / "work" / "spriggit-log.txt").is_file())
 
     def test_drift(self):
@@ -34,10 +46,23 @@ class Spriggit(unittest.TestCase):
         self.assertEqual(cm.exception.code, "E_ROUNDTRIP_DIFF")
 
     def test_corrupt(self):
+        # a changed byte inside a record keeps the record list, so the YAML compare catches it
         os.environ["FAKE_SPRIGGIT_MODE"] = "corrupt"
         with self.assertRaises(spriggit.SpriggitError) as cm:
             self.run_()
+        self.assertEqual(cm.exception.code, "E_ROUNDTRIP_DIFF")
+
+    def test_truncate(self):
+        os.environ["FAKE_SPRIGGIT_MODE"] = "truncate"
+        with self.assertRaises(spriggit.SpriggitError) as cm:
+            self.run_()
         self.assertEqual(cm.exception.code, "E_ROUNDTRIP_BYTES")
+
+    def test_reorder_passes(self):
+        # bor finding F3: Spriggit 0.41 returns records in EditorID order; same records, not same bytes
+        os.environ["FAKE_SPRIGGIT_MODE"] = "reorder"
+        rep = self.run_()
+        self.assertFalse(rep["byteIdentical"])
 
     def test_exit_code(self):
         os.environ["FAKE_SPRIGGIT_MODE"] = "fail"

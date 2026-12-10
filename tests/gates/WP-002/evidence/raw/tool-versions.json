@@ -1,0 +1,100 @@
+﻿[
+    {
+        "name":  "Starfield (dev copy)",
+        "target":  "1.16.244 or newer current build",
+        "version":  "1.16.244.0",
+        "path":  "E:\\SkipTracerDev\\Stock Game\\Starfield.exe",
+        "sha256":  "7E9ADB1414A8E1B325E5E1F097B9B17B78DEB7EEBEDA37A333351A43A60F9D28"
+    },
+    {
+        "name":  "Creation Kit",
+        "target":  "matches game",
+        "version":  "1.16.244.0",
+        "path":  "E:\\SkipTracerDev\\Stock Game\\CreationKit.exe",
+        "sha256":  "ED54E4906BC13B0FBC43EC7624FEC4AF2389A9A1E12B2789D73C5617F5A14020"
+    },
+    {
+        "name":  "Papyrus compiler",
+        "target":  "shipped with CK",
+        "version":  "4.7.0.5",
+        "path":  "E:\\SkipTracerDev\\Stock Game\\Tools\\Papyrus Compiler\\PapyrusCompiler.exe",
+        "sha256":  "A1B7FAEEF399EE76B49B81D0D05BA3CC47A7FA7EC47EA355430C7EA24F660A97"
+    },
+    {
+        "name":  "Archive2",
+        "target":  "shipped with CK",
+        "version":  "1.2.0.1",
+        "path":  "E:\\SkipTracerDev\\Stock Game\\Tools\\Archive2\\Archive2.exe",
+        "sha256":  "763F39AA38D036848F4B3BA10D1FAC5457431FB46B3900AF4C6F1A05EB937025"
+    },
+    {
+        "name":  "CKPE",
+        "target":  "latest release for pinned CK",
+        "version":  "release a2abacd8 (2026-10-26); log: Runtime 0.6.267, Common 0.6.1183, Game 0.6.360; loads only via winhttp.dll proxy (ckpe-switch.ps1)",
+        "path":  "E:\\SkipTracerDev\\Stock Game\\CKPE.dll",
+        "sha256":  "96787B8867D388191FBE0994FFC97ED3E98DC11B49F4B2400DA264617A179086"
+    },
+    {
+        "name":  "SF1Edit",
+        "target":  "4.1.5s (file version 4.1.5.0)",
+        "version":  "4.1.5.0 (title bar: 4.1.5s)",
+        "path":  "E:\\SkipTracerDev\\Tools\\SF1Edit\\SF1Edit64.exe",
+        "sha256":  "146D0265D561A92C96C7C65F57EA7CD8F169F4B86004D015C8B7321B04D507AF"
+    },
+    {
+        "name":  "Spriggit CLI",
+        "target":  "newest release (0.41.x)",
+        "version":  "0.41.0+5a68e919",
+        "path":  "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe",
+        "sha256":  "E7667C537FD24DF9982D15C8A225F5604D2167018B85674BE88DD75A9B7880EB"
+    },
+    {
+        "name":  "MO2",
+        "target":  "2.5.2 portable + drvictorvs fix",
+        "version":  "2.5.2 (no drvictorvs fix: Stephen chose option a)",
+        "path":  "E:\\SkipTracerDev\\MO2\\ModOrganizer.exe",
+        "sha256":  "442B354A8F34754DA0048654C44D27F51628FEBA54CE46C3187CF58D6C43E622"
+    },
+    {
+        "name":  "Node.js",
+        "target":  "22 LTS (\u003e=16)",
+        "version":  "v22.24.0",
+        "path":  "E:\\SkipTracerDev\\Tools\\node\\node.exe",
+        "sha256":  "F691BE7921D1E32D13307F3ED4EF16958D2EA36B69586C5A51043CBD220CA825"
+    },
+    {
+        "name":  "Python",
+        "target":  "3.12+ with py launcher",
+        "version":  "Python 3.12.10",
+        "path":  "py -3 (C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Launcher\\py.exe); venv E:\\SkipTracerDev\\repo\\.venv\\Scripts\\python.exe",
+        "sha256":  null
+    },
+    {
+        "name":  "git (no git-lfs)",
+        "target":  "current release",
+        "version":  "git version 2.56.1.windows.2",
+        "path":  "E:\\SkipTracerDev\\Tools\\PortableGit\\cmd\\git.exe",
+        "sha256":  "EB67DCD0F977339831558D5CBD0E8896C3B3B78EEF50F707DF403830E2C6E696"
+    },
+    {
+        "name":  "OBS portable",
+        "target":  "28 or newer",
+        "version":  "33.0.3",
+        "path":  "E:\\SkipTracerDev\\Tools\\OBS\\bin\\64bit\\obs64.exe",
+        "sha256":  "800924D5A9300FF6F0DE227CD870BBAC86790AF5E93899D6740928E2013A359B"
+    },
+    {
+        "name":  "PresentMon CLI",
+        "target":  "current release",
+        "version":  "2.6.1",
+        "path":  "E:\\SkipTracerDev\\Tools\\PresentMon\\PresentMon-2.6.1-x64.exe",
+        "sha256":  "809C339627136CB618B1C702A330045614D90BED42A9A4C74F0D817D8142845A"
+    },
+    {
+        "name":  "Wwise",
+        "target":  "CK project version 2021.1.10.7883 (community 2021.1.14.8108)",
+        "version":  "2021.1.10.7883 installed (license registration not yet done)",
+        "path":  "C:\\Audiokinetic\\Wwise2021.1.10.7883\\Authoring\\x64\\Release\\bin\\Wwise.exe",
+        "sha256":  "DC13D56C160455A8E5D03CFDE89C54511DBD19813648EA67BE72C25F57D8C564"
+    }
+]

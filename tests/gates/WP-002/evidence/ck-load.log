@@ -1,0 +1,102 @@
+### Create time: Wednesday 09 Dec 2026 12:04:23 PM Central Standard Time
+
+CKPE Runtime:
+	0.6 build 267
+
+OS:
+	Microsoft Windows 11
+	10.0 build 26100
+
+Processor:
+	GenuineIntel
+	Intel(R) Core(TM) i7-14700F
+
+	MHz: 2100
+	Threads: 128
+	Logical cores: 128
+	Physical cores: 64
+	Hyper-threads technology: true
+	Supports the SSE 4.1: true
+	Supports the AVX 2: true
+
+Game:
+	Starfield
+
+Load game library: "CKPE.Starfield.dll"
+	Name: Starfield
+	Author: Perchik71
+	Version: 1680000 (0.6.360.0)
+	Launch: Starfield [v1.16.244.0]
+
+Module base: 140000000
+DIALOG: Open archive "CreationKitPlatformExtended_SF_Dialogs.pak"
+DIALOG: The dialog has been added: "122.json"
+DIALOG: The dialog has been added: "141.json"
+DIALOG: The dialog has been added: "162.json"
+DIALOG: The dialog has been added: "175.json"
+DIALOG: The dialog has been added: "416.json"
+DIALOG: The dialog has been added: "447.json"
+DIALOG: The dialog has been added: "465.json"
+DIALOG: The dialog has been added: "468.json"
+[ERROR] IDDatabase::Load file "E:\SkipTracerDev\Stock Game\CKPEBins\version-1-16-244-0.bin" no found
+[ERROR] Address Library requested but failed to load, see log above.
+[ERROR] Can't launch CKPE Installer
+Set high priority has been set for process
+Set high priority has been set for main thread
+ProcessMask: 0xFFFFFFF
+SystemMask: 0xFFFFFFF
+CKPE_ThreadMain 41724
+Messages Blacklist: 1203
+Number of messages whose hash has already been added: 49
+[SF] Open external resource file "CreationKitPlatformExtended_SF_QResources.pak"
+[SF] Register patches...
+[SF] Install patches...
+[SF]	Total patches: 36
+[SF]	The "About Window" patch has been initialized
+[SF]	The "Allow Multiple Window And Master" patch has been initialized
+[SF]	The "Console" patch has been initialized
+[SF]	The "Allow Save ESM and Master ESP" patch has been initialized
+[SF]	The "BSArchiveManager Modded" patch has been initialized
+[SF]	The "Crash Dump" patch has been initialized
+[SF]	The "Cell View Window" patch has been initialized
+[SF]	The "Data Window" patch has been initialized
+[SF]	The "UI Deffer" patch has been initialized
+[SF]	The "Disable Assertion" patch can't be installed, it is disabled by the option
+[SF]	The "Fixed quote to cmdline" patch has been initialized
+[SF]	The "FlowChartX Library" patch has been initialized
+[SF]	The "Layers Window" patch has been initialized
+[SF]	The "BSResource Loose Files" patch has been initialized
+[SF]	The "Load Materials QSplash" patch has been initialized
+[SF]	The "TESForm" patch has been initialized
+[SF]	The "Main Window" patch has been initialized
+		Physical Memory (Total: 31.8 Gb, Available: 19.1 Gb)
+		Memory (Total: 79.8 Gb, Available: 59.1 Gb)
+[SF]	The "Memory Manager" patch has been initialized
+[SF]	The "UI Dark Theme Additional" patch can't be installed, it is disabled by the option
+[SF]	The "Object Window" patch has been initialized
+[SF]	The "Optimization load" patch has been initialized
+[SF]	The "Papyrus Editor Limit" patch has been initialized
+[SF]	The "Progress Window" patch has been initialized
+[SF]	The "TES Remove Check Driver" patch has been initialized
+[SF]	The "Spam Message" patch has been initialized
+[SF]	The "Remove Thread Dpi" patch has been initialized
+[SF]	The "Remove Useless Messages" patch has been initialized
+[SF]	The "Rename Creation Kit App" patch has been initialized
+[SF]	The "Replace Image QSplashWnd" patch has been initialized
+[SF]	The "RTDynamicCast Crash" patch has been initialized
+[SF]	The "Run app without net" patch has been initialized
+[SF]	The "Skip Topic Info Validation" patch has been initialized
+[SF]	The "TESDataHandler" patch has been initialized
+[SF]	The "Pointer Handle Manager" patch has been initialized
+[SF]	The "Unicode" patch can't be installed, it is disabled by the option
+[SF]	The "Version Control Merge Workaround" patch can't be installed, it is disabled by the option
+Scanning plugin directory: "E:\SkipTracerDev\Stock Game\CKPEPlugins\"
+[ERROR] FindFirstFileW returned failed: "E:\SkipTracerDev\Stock Game\CKPEPlugins\" 
+	The system cannot find the path specified.
+[SF] Important optimization patch...
+
+--- Stock Game\EditorDataFilesLoaded.txt ---
+EditorDataFilesLoaded.txt log opened (PC-64)
+Data File Loaded 000 - (00XXXXXX) - 'Starfield.esm'...
+Data File Loaded 001 - (FD00XXXX) - 'SFBGS003.esm'...
+

@@ -1,0 +1,6 @@
+﻿FH-10 idle result, 2026-12-09T18:20:00.5663188-06:00
+- Last computer-use action: 2026-12-09 16:25 CT (idle start in fh10-idle-start.txt).
+- 18:19:51 CT (114 idle min): shell screenshot (PowerShell CopyFromScreen) worked: fh10-shell.txt; image on bor only.
+- 18:20 CT: list_granted_applications returned no apps, and a computer-use screenshot failed: "Access to the apps the user approved earlier in this session expired after a while without computer use. Call request_access again."
+- So computer-use approvals expire after long idle (somewhere between 9 and 114 min; the exact limit was not measured), and a shell screenshot does not keep them alive. The Claude app also restarted around 17:38 CT, but the error names idle expiry as the cause.
+- Plan impact: night runs must make a computer-use call (for example a screenshot) more often than the expiry, or expect to re-request access, which needs a person to approve.

@@ -1,0 +1,11 @@
+﻿source=E:\Wabbajack\My Starfield List\tools\xEdit\SF1Edit64.exe
+source_sha256=146D0265D561A92C96C7C65F57EA7CD8F169F4B86004D015C8B7321B04D507AF
+copy=E:\SkipTracerDev\Tools\SF1Edit\SF1Edit64.exe
+copy_sha256=146D0265D561A92C96C7C65F57EA7CD8F169F4B86004D015C8B7321B04D507AF
+equal=True
+FileVersion=4.1.5.0
+copied 2026-12-09T09:35:12.2922193-06:00 (Stephen N11: copy this one file read-only)
+
+## Read-only load test (2026-12-09 11:02 CT)
+MO2 entry "SF1Edit loadcheck (dev)", profile SkTr-dev: SF1Edit64.exe -D:<Stock Game\Data> -P:<SkTr-dev\plugins.txt> -autoload -nobuildrefs -script:SkTr_LoadCheck.pas -autoexit.
+Result: exited by itself after about 40 s; 20 plugins plus the Starfield.exe pseudo-file loaded (list and record counts in sf1edit-loadcheck.txt). No plugin was saved. MO2 overwrite was empty afterwards (the empty Materials folder left by an earlier CK run was removed first). [Runtime-evidenced]

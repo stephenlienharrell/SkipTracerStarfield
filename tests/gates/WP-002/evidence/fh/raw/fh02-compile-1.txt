@@ -1,0 +1,12 @@
+﻿FH-2 first compile, 2026-12-09 11:49 CT (CK via MO2, SkTr-ck, CKPE on), Vanilla-Script-Sources mod NOT yet enabled in SkTr-ck:
+Papyrus Compiler Version 4.7.0.5 for Starfield
+Cannot use import folder "E:\SkipTracerDev\Stock Game\Data\Scripts\Source\" - Could not find a part of the path 'E:\SkipTracerDev\Stock Game\Data\Scripts\Source'.
+Compiling "Fragments:Quests:QF_SkTr_Proto_FH02_01000807"...
+No output generated for Fragments:Quests:QF_SkTr_Proto_FH02_01000807, compilation failed.
+
+Second attempt (fragment text emptied, OK pressed), 11:49 CT:
+Compiling "Fragments:Quests:QF_SkTr_Proto_FH02_01000807"...
+<unknown>(0,0): Unable to find flags file: Starfield_Papyrus_Flags.flg
+E:\SkipTracerDev\Stock Game\Data\Scripts\Source\Fragments\Quests\QF_SkTr_Proto_FH02_01000807.psc(2,0): Unknown user flag hidden
+No output generated ... compilation failed.
+=> the CK writes the fragment source to Data\Scripts\Source\Fragments\Quests\ (through MO2: overwrite) and needs the flags file in Data\Scripts\Source.

@@ -1,0 +1,17 @@
+SF1Edit FH03 dump 12/9/2026 12:03:38 PM
+file 0	Starfield.esm	loadorder=00	header flags=10000001
+file 1	Starfield.exe	loadorder=00	header flags=1
+file 2	ShatteredSpace.esm	loadorder=01	header flags=10000001
+file 3	SFBGS003.esm	loadorder=02	header flags=10000001001
+file 4	SFBGS004.esm	loadorder=03	header flags=100000011
+file 5	SFBGS006.esm	loadorder=04	header flags=10000001001
+file 6	SFBGS007.esm	loadorder=05	header flags=100000011
+file 7	SFBGS008.esm	loadorder=06	header flags=100000011
+file 8	SFBGS00D.esm	loadorder=07	header flags=10000001
+file 9	SFBGS047.esm	loadorder=08	header flags=100000011
+file 10	SkTr_Proto_WP002.esm	loadorder=09	header flags=10000000001
+  QUST	fileFormID=FD004429	loadOrderFormID=FD004429	owner=SkTr_Proto_WP002.esm	isMaster=-1	SkTr_Proto_FH03A1
+  QUST	fileFormID=FD004431	loadOrderFormID=FD004431	owner=SkTr_Proto_WP002.esm	isMaster=-1	SkTr_Proto_FH03A2
+  QUST	fileFormID=FD010800	loadOrderFormID=FD020800	owner=SkTr_Proto_WP002.esm	isMaster=-1	SkTr_Proto_FH03B
+  QUST	fileFormID=FD010807	loadOrderFormID=FD020807	owner=SkTr_Proto_WP002.esm	isMaster=-1	SkTr_Proto_FH02
+file 11	BlueprintShips-Starfield.esm	loadorder=0A	header flags=100000010001

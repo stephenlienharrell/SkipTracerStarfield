@@ -9,120 +9,120 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
   EXPECT: LINT OK
   EVIDENCE: pending
 
-- [ ] G1: acceptance: the first step records the Remote Control shell and the Python launcher as the ones every PC gate runs from, before any other gate runs (shell.txt is earlier than every other evidence time)
+- [x] G1: acceptance: the first step records the Remote Control shell and the Python launcher as the ones every PC gate runs from, before any other gate runs (shell.txt is earlier than every other evidence time)
   CHECK: node tools/gates/wp-002/check-shell.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: SHELL RECORDED FIRST
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=1d515d2747443677c75b67d0bd7a5bd86704e720fe9465436621b96738822428; exit=0; EXPECT=matched; output-sha256=a06c6a84f04d78a22aba1d5a6d419cb2fbaefc23452eefc95af018c5d5d59726; output-bytes=21; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G2: acceptance: Node 16 or newer is on PATH in that shell, and the Node running this gate is the recorded one
+- [x] G2: acceptance: Node 16 or newer is on PATH in that shell, and the Node running this gate is the recorded one
   CHECK: node tools/gates/wp-002/check-node.mjs --evidence tests/gates/WP-002/evidence --live
   EXPECT: NODE ON PATH OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=32639a208dac822b53cd6fddf6bdf2c4a04f3ee44f12f8fd51effe029665ab5a; exit=0; EXPECT=matched; output-sha256=4d138eac0239e9cc87c8a87200c8015f620005b5cf4b06eae791e516e31cbeb0; output-bytes=16; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
 - [ ] G3: acceptance: every tool in §2.11 is installed at a recorded version that meets its §2.11 target (version listing tool-versions.json, targets parsed from pins-2.11.md; SF1Edit re-hashed live)
   CHECK: node tools/gates/wp-002/check-tool-versions.mjs --evidence tests/gates/WP-002/evidence --live
   EXPECT: TOOL VERSIONS MATCH 2.11
   EVIDENCE: pending
 
-- [ ] G4: acceptance: free space on E: was measured before the game copy and was enough for the copy
+- [x] G4: acceptance: free space on E: was measured before the game copy and was enough for the copy
   CHECK: node tools/gates/wp-002/check-freespace.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: FREE SPACE MEASURED AND ENOUGH
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=27fcc86bbf430fd1cd9c16a2683717a34d5c682427ef6ef3a7ac22cd87783d54; exit=0; EXPECT=matched; output-sha256=3b223bbf922cf7cfea501b750cf998857a68bc72ca9a826bf8a4a2d239aa08ce; output-bytes=31; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
 - [ ] G5: acceptance: the CK launches from the dev copy through MO2 and loads Starfield.esm and SFBGS003.esm
   CHECK: node tools/gates/wp-002/check-ck-launch.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: CK LAUNCH OK
   EVIDENCE: pending
 
-- [ ] G6: acceptance: SF1Edit runs read-only (dev copy Data, load finished, nothing saved, MO2 overwrite empty after)
+- [x] G6: acceptance: SF1Edit runs read-only (dev copy Data, load finished, nothing saved, MO2 overwrite empty after)
   CHECK: node tools/gates/wp-002/check-sf1edit-readonly.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: SF1EDIT READ-ONLY OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ecc748051a1fe164bf5ae9f8ade770cd1756e53df9342bb7ec4ba3aa63df626c; exit=0; EXPECT=matched; output-sha256=99acf9170d6f9a841791a7d3d65f747f0c4862bba93c6dfbae27a4d352292075; output-bytes=21; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G7: check-sf1edit-readonly still flags fixtures/bad-sf1edit-overwrite on bor (positive control for the absence check above)
+- [x] G7: check-sf1edit-readonly still flags fixtures/bad-sf1edit-overwrite on bor (positive control for the absence check above)
   CHECK: node tools/gates/wp-002/check-sf1edit-readonly.mjs --evidence tests/gates/WP-002/fixtures/bad-sf1edit-overwrite --must-flag E_OVERWRITE
   EXPECT: CONTROL FLAGGED E_OVERWRITE
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=db0e8f9ce481e05a0285ed9c06fed75a9cae24892700e8a6166446e4dd259912; exit=0; EXPECT=matched; output-sha256=932a7fd153962abac3d56e42ac85a13bd108ddb0522e02bf28c0ed60395e891b; output-bytes=122; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G8: acceptance: the Spriggit CLI prints its version
+- [x] G8: acceptance: the Spriggit CLI prints its version
   CHECK: node tools/gates/wp-002/check-spriggit.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: SPRIGGIT PRINTS VERSION
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=96f4df76fd24d8e519ff25d18a82b65cd070eef10e25f099e5a85eab7066969f; exit=0; EXPECT=matched; output-sha256=a07e32ebf0aa373418590060a9849ba76135c927792dcf1481b85878846736d2; output-bytes=24; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G9: acceptance: the owned Creations snapshot exists and its hash list matches the files (every file re-hashed live from the mod folder)
+- [x] G9: acceptance: the owned Creations snapshot exists and its hash list matches the files (every file re-hashed live from the mod folder)
   CHECK: node tools/gates/wp-002/check-owned-snapshot.mjs --evidence tests/gates/WP-002/evidence --live
   EXPECT: OWNED SNAPSHOT MATCHES
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=edb2b9e4002099be547d81e8b85a9ae27f61a38f95a9eab6c3c21328528a1e52; exit=0; EXPECT=matched; output-sha256=af46f1655a9963e5bc95d622b8a4d2130bb648437e79a72999c687558fe17aef; output-bytes=23; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G10: acceptance (§1.2 O11): whether the Remote Control session survives a two-hour idle is recorded
+- [x] G10: acceptance (§1.2 O11): whether the Remote Control session survives a two-hour idle is recorded
   CHECK: node tools/gates/wp-002/check-rc-idle.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: RC IDLE RECORDED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=cca79868b9d0e51bc0e834e12c475d11d4fc9a9499f2e68b694c372379351c42; exit=0; EXPECT=matched; output-sha256=bf2ae6e8325a3d3e8c1f9b7fdadebca398c22df74b42f2aa50141ebcd232bf81; output-bytes=17; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G11: acceptance (§1.2 N8): AgentCreationKit is absent
+- [x] G11: acceptance (§1.2 N8): AgentCreationKit is absent
   CHECK: node tools/gates/wp-002/check-no-ack.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: NO AGENTCREATIONKIT
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=c5f3687eee7328393903b258349a12ac91b511e341534eda7f793b0c28dd3e7e; exit=0; EXPECT=matched; output-sha256=54d43542ad8f99f5b2170e10a3a7edeadadbf77a1fd5c1c896b4c77de6b5c7c2; output-bytes=20; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G12: check-no-ack still flags fixtures/bad-ack-present on bor (positive control for the absence check above)
+- [x] G12: check-no-ack still flags fixtures/bad-ack-present on bor (positive control for the absence check above)
   CHECK: node tools/gates/wp-002/check-no-ack.mjs --evidence tests/gates/WP-002/fixtures/bad-ack-present --must-flag E_ACK_PRESENT
   EXPECT: CONTROL FLAGGED E_ACK_PRESENT
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=92d948a3ceaf8e8a75de9d91928be810935875499169140753de13de416db7f3; exit=0; EXPECT=matched; output-sha256=18bfa00433c3be74fc391b6afddb26764d827da6a1989fb08c2810f25baea1f9; output-bytes=157; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G13: acceptance (D220, N7, O4): Python with the py launcher, git without git-lfs, the Spriggit CLI and CKPE are installed under the recorded paths
+- [x] G13: acceptance (D220, N7, O4): Python with the py launcher, git without git-lfs, the Spriggit CLI and CKPE are installed under the recorded paths
   CHECK: node tools/gates/wp-002/check-install-paths.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: INSTALL PATHS OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=199da18c9b2b5a766bc8997ff8f034fb2bf3d8808d80bd092acf3fb3ab594811; exit=0; EXPECT=matched; output-sha256=4c1a885e1ed30a815abe4205cc6d64be1d80704d1d5cb6de3a78c49f4ceb8b76; output-bytes=17; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G14: acceptance (D220, O4): the CK was installed or updated in the Steam folder before the game copy
+- [x] G14: acceptance (D220, O4): the CK was installed or updated in the Steam folder before the game copy
   CHECK: node tools/gates/wp-002/check-ck-before-copy.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: CK UPDATED BEFORE COPY
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=b43831a1194329d9f787ec887a99c88b4ea63800324648851d9a9eb7e1473c5c; exit=0; EXPECT=matched; output-sha256=9ba6b8ba8f0bf80c662f09ebe3185b063d902a99754b0f7f8c46233b2500c1ae; output-bytes=23; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
 - [ ] G15: acceptance (D220, O7): MO2 and the plugin fix came from a fresh download
   CHECK: node tools/gates/wp-002/check-mo2-fresh.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: MO2 FRESH DOWNLOAD
   EVIDENCE: pending
 
-- [ ] G16: acceptance (D220, O6): the Steam install path is recorded
+- [x] G16: acceptance (D220, O6): the Steam install path is recorded
   CHECK: node tools/gates/wp-002/check-steam-path.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: STEAM PATH RECORDED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=6b715d06f32ea40ab07d248ed3a110efea9fca601fbbe743747393a346c29036; exit=0; EXPECT=matched; output-sha256=5a41f066ce6d5de1c0a6d793d4099f1b2a524d2db7848066f5deabe76b1cfd13; output-bytes=20; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G17: acceptance (D220, N10): about the free space §1.2 N10 assumes on E: is confirmed by the measurement
+- [x] G17: acceptance (D220, N10): about the free space §1.2 N10 assumes on E: is confirmed by the measurement
   CHECK: node tools/gates/wp-002/check-freespace-n10.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: N10 FREE SPACE CONFIRMED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=05520d49552e2bdd8ab9e018068101b2354f8fd1085adb99d0402f80704bf649; exit=0; EXPECT=matched; output-sha256=08870bde1cade30674b4ce104402991fbdc8462ee36dce741f50468e5e1d471a; output-bytes=74; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G18: acceptance (D220, N9): the game build is recorded as the milestone pin
+- [x] G18: acceptance (D220, N9): the game build is recorded as the milestone pin
   CHECK: node tools/gates/wp-002/check-game-build.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: GAME BUILD PINNED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=b939dd917f788974563c1393c5794268d4a6750ddf102fad7dbcd3fb6dda6c9b; exit=0; EXPECT=matched; output-sha256=21fdd379eaf9934ca70d52a03a89a6dec55ee3b6a0852decebf3843f52c8d6a2; output-bytes=18; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
 - [ ] G19: acceptance (plan/03): the dev setup matches plan/03 §3.1 and §3.3: profiles with lockedorder.txt, local saves and local INIs, and Starfield (dev) points at Starfield.exe
   CHECK: node tools/gates/wp-002/check-dev-setup.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: DEV SETUP MATCHES 3.1 3.3
   EVIDENCE: pending
 
-- [ ] G20: acceptance (plan/03): no SFSE file (sfse_loader.exe, Data\SFSE\, ASI or DLL plugins) in any dev profile or its mods
+- [x] G20: acceptance (plan/03): no SFSE file (sfse_loader.exe, Data\SFSE\, ASI or DLL plugins) in any dev profile or its mods
   CHECK: node tools/gates/wp-002/check-no-sfse.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: NO SFSE IN DEV
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=23bd59058ae5dd141d861220274f4eec067ecde2ee8710ba2ebff410f2096985; exit=0; EXPECT=matched; output-sha256=f3c46033ee62c30d994c7cdd90f245c1e809c7604f227ac878ea636f55a11bec; output-bytes=15; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G21: check-no-sfse still flags fixtures/bad-sfse-loader on bor (positive control for the absence check above)
+- [x] G21: check-no-sfse still flags fixtures/bad-sfse-loader on bor (positive control for the absence check above)
   CHECK: node tools/gates/wp-002/check-no-sfse.mjs --evidence tests/gates/WP-002/fixtures/bad-sfse-loader --must-flag E_SFSE_LOADER
   EXPECT: CONTROL FLAGGED E_SFSE_LOADER
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=74cbfaf39415c42d11e17a8d263641824544662c98a466f1a6e80732c6fab963; exit=0; EXPECT=matched; output-sha256=5e5abcc82b836744b1b78e2a7d835ed0aaaae99bc487ab390ceffd5d435e1236; output-bytes=73; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
 - [ ] G22: acceptance (plan/03): nothing written under the Wabbajack instance (before and after listings of its top level and profiles equal)
   CHECK: node tools/gates/wp-002/check-wabbajack-unchanged.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: WABBAJACK UNCHANGED
   EVIDENCE: pending
 
-- [ ] G23: check-wabbajack-unchanged still flags fixtures/bad-wabbajack-changed on bor (positive control for the absence check above)
+- [x] G23: check-wabbajack-unchanged still flags fixtures/bad-wabbajack-changed on bor (positive control for the absence check above)
   CHECK: node tools/gates/wp-002/check-wabbajack-unchanged.mjs --evidence tests/gates/WP-002/fixtures/bad-wabbajack-changed --must-flag E_CHANGED
   EXPECT: CONTROL FLAGGED E_CHANGED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=43007eb0f4fb8dd52ac992901d3469ceb1666140b441b43244bb4b0c4eaa9979; exit=0; EXPECT=matched; output-sha256=f28da2524d6599008b8f1db0d3bcb4dc3c83cca74ea709d353f2fc7ae951c311; output-bytes=92; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
 - [ ] G24: acceptance (P-02, B2): the CK under MO2: SkTr-ck and SkipTracer-work exist, the CK saved a throwaway plugin with a quest-stage fragment and compiled a script, where each file landed is recorded in docs/parts/WP-002/ck-paths.md, and whether to start the CK from MO2 is settled
   CHECK: node tools/gates/wp-002/check-ck-paths.mjs --evidence tests/gates/WP-002/evidence --doc docs/parts/WP-002/ck-paths.md
@@ -139,10 +139,10 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
   EXPECT: NO CKPE MODULE IN GAME
   EVIDENCE: pending
 
-- [ ] G27: check-ckpe-not-in-game still flags fixtures/bad-ckpe-in-game on bor (positive control for the absence check above)
+- [x] G27: check-ckpe-not-in-game still flags fixtures/bad-ckpe-in-game on bor (positive control for the absence check above)
   CHECK: node tools/gates/wp-002/check-ckpe-not-in-game.mjs --evidence tests/gates/WP-002/fixtures/bad-ckpe-in-game --must-flag E_CKPE_LOADED
   EXPECT: CONTROL FLAGGED E_CKPE_LOADED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=71b35536c32e3a3d668e9fa7928513ed53db9f4f19e50de7727866b80c6befa1; exit=0; EXPECT=matched; output-sha256=1720847186a250d400387d759fca7e1e3564184ddd9f1b08baa2eb6e0488131c; output-bytes=107; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
 - [ ] G28: acceptance (final audit, computer-use test): approvals survive Starfield and MO2 exiting and relaunching, or the record says they do not; reviewer: the orchestrator reads approval-tests.md in the evidence folder, section relaunch (what was done, UTC times, result, bor screenshot paths)
   EVIDENCE: pending
@@ -158,37 +158,37 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
   EXPECT: REAL SAVES AND INIS UNCHANGED
   EVIDENCE: pending
 
-- [ ] G32: check-real-saves still flags fixtures/bad-real-ini-changed on bor (positive control for the absence check above)
+- [x] G32: check-real-saves still flags fixtures/bad-real-ini-changed on bor (positive control for the absence check above)
   CHECK: node tools/gates/wp-002/check-real-saves.mjs --evidence tests/gates/WP-002/fixtures/bad-real-ini-changed --must-flag E_CHANGED
   EXPECT: CONTROL FLAGGED E_CHANGED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=4c2e1e9d0dd296d2e59e1fd338374b35e344949501d7a2fd0fae45524c668b36; exit=0; EXPECT=matched; output-sha256=d7847521d549d93981e3ba18d75406746077d33ad4be970fa9769901f98a489e; output-bytes=88; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G33: acceptance (N11): SF1Edit is the one file Stephen named, its SHA-256 recorded
+- [x] G33: acceptance (N11): SF1Edit is the one file Stephen named, its SHA-256 recorded
   CHECK: node tools/gates/wp-002/check-sf1edit-source.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: SF1EDIT IS THE NAMED FILE
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=4cf78fb7ca47142cb4c484f288107a16f4aa498f424dc9981fa966996b014903; exit=0; EXPECT=matched; output-sha256=7329c23fdfd213c56dd5bea91b39e3098b257215927d4c3436c48313835ec0b8; output-bytes=26; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G34: acceptance (N13): SFBGS050.esm (Terran Armada) is present in the dev copy and listed in the owned snapshot
+- [x] G34: acceptance (N13): SFBGS050.esm (Terran Armada) is present in the dev copy and listed in the owned snapshot
   CHECK: node tools/gates/wp-002/check-terran-armada.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: TERRAN ARMADA PRESENT
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ae4f7c6d9b4cd5e0bac4a700cab2c9ea5724cfe26a38966cd78080ed1053fab1; exit=0; EXPECT=matched; output-sha256=5a5b357e32151d88d443f393279655f83de71cac7f6403a60fc38621c612e9e8; output-bytes=22; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G35: acceptance (N15): the night-run settings are recorded as set
+- [x] G35: acceptance (N15): the night-run settings are recorded as set
   CHECK: node tools/gates/wp-002/check-night-settings.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: NIGHT SETTINGS SET
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=6c656b93ed10064578f2b5c313f977f6e4e0cdc63055eb40f99af86ca2d6f2ea; exit=0; EXPECT=matched; output-sha256=7b14774fb899752889c21357befd05f45a3d25b992e7e0839d4a2988a3d929de; output-bytes=19; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G36: acceptance (N14): the list of installs that would need admin is empty or done by Stephen
+- [x] G36: acceptance (N14): the list of installs that would need admin is empty or done by Stephen
   CHECK: node tools/gates/wp-002/check-admin-installs.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: ADMIN LIST EMPTY OR DONE
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=fa0df1685f9780acec46a61d5218f15ee3c985f41bac769fa7f3ef66f627a67f; exit=0; EXPECT=matched; output-sha256=fe36ff0401cfc6b512664ce17da79353251a199f087f186740145984c3b31b92; output-bytes=25; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G37: acceptance (final audit §6): every first-hour test of §3.7 B1 step 0 has a recorded result and an existing evidence path in docs/parts/WP-002/first-hour.md
+- [x] G37: acceptance (final audit §6): every first-hour test of §3.7 B1 step 0 has a recorded result and an existing evidence path in docs/parts/WP-002/first-hour.md
   CHECK: node tools/gates/wp-002/check-first-hour.mjs --evidence tests/gates/WP-002/evidence --table docs/parts/WP-002/first-hour.md
   EXPECT: FIRST HOUR TABLE COMPLETE
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=5d400235b2c2c1306e09afb308c8ee744ae227381cd6bca4ae8049770065991d; exit=0; EXPECT=matched; output-sha256=49c6cdafedb142841359e21a9941fc79c63f77da86cf5dcef1ee415387582cad; output-bytes=26; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries
 
-- [ ] G38: Outputs and §2.11: docs/parts/WP-002/toolchain.md fills every §2.11 Pinned cell with the recorded versions and every recorded-shell item, and its PATH digest is the PATH this gate runs under (the recorded shell)
+- [x] G38: Outputs and §2.11: docs/parts/WP-002/toolchain.md fills every §2.11 Pinned cell with the recorded versions and every recorded-shell item, and its PATH digest is the PATH this gate runs under (the recorded shell)
   CHECK: node tools/gates/wp-002/check-toolchain-part.mjs --evidence tests/gates/WP-002/evidence --part docs/parts/WP-002/toolchain.md --current-path
   EXPECT: TOOLCHAIN PART FILLED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=832f11fc03475732faa9d4c4b1f153d84ff09a2d2a0d2d85d69136c203b0e22a; exit=0; EXPECT=matched; output-sha256=e01369a76fcb30a2d3ccbb2389e5ff966a059c4881d1a6b0eb2ccd3d47433947; output-bytes=22; shell=C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe; cwd=E:\SkipTracerDev\repo; path=9960af0f349e/17 entries

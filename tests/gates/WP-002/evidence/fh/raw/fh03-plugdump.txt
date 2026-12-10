@@ -1,0 +1,22 @@
+﻿== E:\SkipTracerDev\scratch\FH\fh03\B-convert1.esm
+   header flags=0x00000401 [ESM, MEDIUM] masters=['Starfield.esm', 'sfbgs003.esm'] records=2 nextObjectID=0x1000800
+   QUST 01000807 SkTr_Proto_FH02
+== E:\SkipTracerDev\scratch\FH\fh03\B-work-after-save2.esp
+   header flags=0x00000000 [] masters=['Starfield.esm', 'sfbgs003.esm'] records=3 nextObjectID=0x1000800
+   QUST 01000800 SkTr_Proto_FH03B
+   QUST 01000807 SkTr_Proto_FH02
+== E:\SkipTracerDev\scratch\FH\fh03\B-convert2.esm
+   header flags=0x00000401 [ESM, MEDIUM] masters=['Starfield.esm', 'sfbgs003.esm'] records=3 nextObjectID=0x1000800
+   QUST 01000800 SkTr_Proto_FH03B
+   QUST 01000807 SkTr_Proto_FH02
+== E:\SkipTracerDev\scratch\FH\fh03\A-save1.esm
+   header flags=0x00000401 [ESM, MEDIUM] masters=['Starfield.esm', 'sfbgs003.esm'] records=4 nextObjectID=0x4431
+   QUST FD004429 SkTr_Proto_FH03A1
+   QUST FD010800 SkTr_Proto_FH03B
+   QUST FD010807 SkTr_Proto_FH02
+== E:\SkipTracerDev\scratch\FH\fh03\A-save2.esm
+   header flags=0x00000401 [ESM, MEDIUM] masters=['Starfield.esm', 'sfbgs003.esm'] records=5 nextObjectID=0x4432
+   QUST FD004429 SkTr_Proto_FH03A1
+   QUST FD004431 SkTr_Proto_FH03A2
+   QUST FD010800 SkTr_Proto_FH03B
+   QUST FD010807 SkTr_Proto_FH02

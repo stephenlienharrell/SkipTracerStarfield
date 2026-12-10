@@ -1,0 +1,36 @@
+﻿Spriggit version 0.41.0+Branch.main.Sha.5a68e919767f04ab06f2aa1a496eabd2da7dec37.5a68e919767f04ab06f2aa1a496eabd2da7dec37
+serialize -i E:\SkipTracerDev\scratch\FH\fh04\in\SkTr_Proto_WP002.esm -o E:\SkipTracerDev\scratch\FH\fh04\yaml -g Starfield -p Spriggit.Yaml.Starfield -v 0.41.0 -d E:\SkipTracerDev\Stock Game\Data -c
+[16:26:07.251 INF] Command to serialize
+[16:26:07.260 INF] Throwing on unknown records: True
+[16:26:07.330 INF] Getting entry point for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+[16:26:07.333 INF] Getting first identity for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+[16:26:07.336 INF] Cached first identity for SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }: Spriggit.Yaml.Starfield.0.41.0
+[16:26:07.338 INF] Constructing entry point for Spriggit.Yaml.Starfield.0.41.0
+[16:26:07.379 INF] Running DotNet Entry point install.  Clearing old path C:\Users\USER\AppData\Local\Temp\Spriggit\Translations\Spriggit.Yaml.Starfield\0.41.0
+[16:26:07.379 INF] Running DotNet Entry point install with Args: tool install Spriggit.Yaml.Starfield --version 0.41.0 --tool-path "C:\Users\USER\AppData\Local\Temp\Spriggit\Translations\Spriggit.Yaml.Starfield\0.41.0"
+[16:26:07.394 ERR] The command could not be loaded, possibly because:
+[16:26:07.394 ERR]   * You intended to execute a .NET application:
+[16:26:07.394 ERR]       The application 'tool' does not exist.
+[16:26:07.394 ERR]   * You intended to execute a .NET SDK command:
+[16:26:07.394 ERR]       No .NET SDKs were found.
+[16:26:07.394 ERR] 
+[16:26:07.394 ERR] Download a .NET SDK:
+[16:26:07.394 ERR] https://aka.ms/dotnet/download
+[16:26:07.394 ERR] 
+[16:26:07.394 ERR] Learn about SDK resolution:
+[16:26:07.394 ERR] https://aka.ms/dotnet/sdk-not-found
+[16:26:07.394 ERR] Error running dotnet tool install for Spriggit.Yaml.Starfield.0.41.0
+[16:26:07.395 WRN] Cached NULL entry point for Spriggit.Yaml.Starfield.0.41.0
+Error:
+System.NotSupportedException: Could not locate entry point for: SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+   at Spriggit.Engine.Services.Singletons.SpriggitEngine.Serialize(ModPath bethesdaPluginPath, DirectoryPath outputFolder, Nullable`1 dataPath, Boolean postSerializeChecks, Boolean throwOnUnknown, IEngineEntryPoint entryPt, SpriggitMeta meta, Nullable`1 cancel) in D:\a\Spriggit\Spriggit\Spriggit.Engine\Services\Singletons\SpriggetEngine.cs:line 58
+   at Spriggit.CLI.Lib.EngineRunner.Run(SerializeCommand serializeCommand, IEngineEntryPoint entryPoint) in D:\a\Spriggit\Spriggit\Spriggit.CLI.Lib\EngineRunner.cs:line 67
+   at Program.<>c.<<<Main>$>b__0_1>d.MoveNext() in D:\a\Spriggit\Spriggit\Spriggit.CLI\Program.cs:line 30
+--- End of stack trace from previous location ---
+   at Program.<Main>$(String[] args) in D:\a\Spriggit\Spriggit\Spriggit.CLI\Program.cs:line 20
+Could not locate entry point for: SpriggitMeta { Source = Spriggit.Yaml.Starfield.0.41.0, Release = Starfield }
+   at Spriggit.Engine.Services.Singletons.SpriggitEngine.Serialize(ModPath bethesdaPluginPath, DirectoryPath outputFolder, Nullable`1 dataPath, Boolean postSerializeChecks, Boolean throwOnUnknown, IEngineEntryPoint entryPt, SpriggitMeta meta, Nullable`1 cancel) in D:\a\Spriggit\Spriggit\Spriggit.Engine\Services\Singletons\SpriggetEngine.cs:line 58
+   at Spriggit.CLI.Lib.EngineRunner.Run(SerializeCommand serializeCommand, IEngineEntryPoint entryPoint) in D:\a\Spriggit\Spriggit\Spriggit.CLI.Lib\EngineRunner.cs:line 67
+   at Program.<>c.<<<Main>$>b__0_1>d.MoveNext() in D:\a\Spriggit\Spriggit\Spriggit.CLI\Program.cs:line 30
+--- End of stack trace from previous location ---
+   at Program.<Main>$(String[] args) in D:\a\Spriggit\Spriggit\Spriggit.CLI\Program.cs:line 20

@@ -87,7 +87,9 @@ var
 begin
   overrides := 0; itm := 0; deleted := 0; hitme := 0; errors := 0; outOfRange := 0;
   slot := '';
-  ownIdx := MasterCount(f);
+  ownIdx := MasterCount(f); { the HITME bound only; own records carry the number of FULL masters (01 with
+                              Starfield.esm + medium SFBGS003.esm; proven bor 2026-12-10, tools/build/esm.mjs);
+                              OVERRIDES comes from IsMaster }
   counts := TStringList.Create;
   try
     for i := 0 to RecordCount(f) - 1 do begin

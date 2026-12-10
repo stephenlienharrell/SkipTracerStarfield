@@ -10,6 +10,8 @@
   "Starfield.esm": "Full",
   "SFBGS003.esm": "Medium"
  },
+ "mastersExact": true,
+ "mastersExactNote": "PE-6 (WP-007): sktr_records.py header and convert require the masters to be exactly allowedMasters, in order, not a subset.",
  "firstFormId": "000800",
  "lastFormId": "00FFFF",
  "blocksNote": "FormID blocks per work package (MASTER-PLAN section 1.1 rule 4, section 2.2, PE-1): allocated by the orchestrator at dispatch, never reused or moved. Each spec file under specDir names its block with a top-level 'block' key; new EditorIDs take the next free ID inside it.",

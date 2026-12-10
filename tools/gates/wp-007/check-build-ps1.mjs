@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// leaf-prep-b1-tooling:G17 (WP-007 draft). Static checks of tools/build.ps1 (pwsh is not in the cloud container; the
-// WP-007 PC leaf runs the script itself on bor with Windows PowerShell 5.1):
+// leaf-wp-007.1:G1 (was leaf-prep-b1-tooling:G17). Static checks of tools/build.ps1 (the cloud also runs it under
+// PowerShell 7 with fakes, run-build-fake.mjs; bor runs it with Windows PowerShell 5.1, leaf-wp-007.2):
 //  - ASCII only, CRLF throughout, and .gitattributes keeps it CRLF;
 //  - no syntax or cmdlet parameter newer than PowerShell 5.1;
 //  - the refusal: [switch]$Release and [switch]$Final stop the build with exit 3 before anything runs, positional
@@ -8,10 +8,12 @@
 //    and outside those refusal lines the words release and final appear nowhere in the code (so no compile
 //    argument can carry them);
 //  - one compiler call, Invoke-Native $Compiler $compileArgs, with $compileArgs built from -f= -i= -o= only;
-//  - the plugin name is the frozen SkipTracer.esm and the archive names are "<stem> - <archive>.ba2"; with the
-//    example config's archives that gives SkipTracer - Main.ba2 and SkipTracer - Textures.ba2;
-//  - the build runs verify-inputs, esm-check, the SF1Edit report gate, the lint on scripts, staging and package,
-//    the script closure and the manifest, and every Node script it names exists;
+//  - the plugin name is the frozen SkipTracer.esm and the archive names are "<stem> - <archive>.ba2"; with
+//    packaging/archive2-manifest.json that gives SkipTracer - Main.ba2 and SkipTracer - Textures.ba2;
+//  - every section 2.5 step runs, in this order: the generator (sktr_records.py), verify-inputs, the compile, the
+//    Node header check, the SF1Edit report gate, the report-line check, the lint of scripts, the script closure,
+//    the debug records gate, the staging lint, the asset closures, Archive2, the archive read-back, the package lint, the
+//    manifest, the zip; and every script it names exists;
 //  - the zip is made only inside if ($Tag), with --refuse-existing, after a check that the tag's zip does not exist;
 //  - no other release venue and no upload step: no Xbox, Bethesda.net, Creations, upload, web request, FTP or SCP.
 // Built-in positive controls run first: each mutation of the real file must be flagged by its rule.
@@ -75,19 +77,29 @@ export function scan(raw, configJson) {
   if (!/foreach \(\$a in \$compileArgs\) \{ if \(\$a -match \$RefusedFlag\)/.test(code)) out.push("the final compile arguments are not tested against release/final");
   // names
   if (!/\$Plugin = 'SkipTracer\.esm'/.test(code) || !/\$PluginStem = 'SkipTracer'/.test(code)) out.push("plugin name is not the frozen SkipTracer.esm / SkipTracer");
-  if (!/\(\$PluginStem \+ ' - ' \+ \$prop\.Name \+ '\.ba2'\)/.test(code)) out.push("archive name is not built as <stem> - <archive>.ba2");
+  if (!/\(\$PluginStem \+ ' - ' \+ \$an \+ '\.ba2'\)/.test(code)) out.push("archive name is not built as <stem> - <archive>.ba2");
   if (configJson) {
     const names = Object.keys(configJson.archives || {}).map((n) => "SkipTracer - " + n + ".ba2");
-    for (const want of ["SkipTracer - Main.ba2", "SkipTracer - Textures.ba2"]) if (!names.includes(want)) out.push("the config's archives do not give " + want);
+    for (const want of ["SkipTracer - Main.ba2", "SkipTracer - Textures.ba2"]) if (!names.includes(want)) out.push("packaging/archive2-manifest.json does not give " + want);
   }
+  if (!/J \$Src 'packaging\/archive2-manifest\.json'/.test(code)) out.push("the archive layout is not read from the built tree's packaging/archive2-manifest.json");
   // steps
-  const steps = [["verify-inputs", /tools\\build\\verify-inputs\.mjs/], ["esm-check", /tools\\build\\esm-check\.mjs/], ["SF1Edit report gate", /sktr_xedit\.ps1'\), 'SkTr_Report\.pas'[^\n]*'-Gate'/],
-    ["lint scripts", /console-safe\.mjs'\), '--scripts'/], ["lint staging", /console-safe\.mjs'\), '--stage'/], ["lint package", /console-safe\.mjs'\), '--package'/],
-    ["closure", /tools\\build\\closure\.mjs/], ["manifest", /tools\\build\\manifest\.mjs/], ["zip", /tools\\build\\zip\.mjs/]];
-  for (const [n, re] of steps) if (!re.test(code)) out.push("build does not run " + n);
-  for (const m of code.matchAll(/'(tools\\[\w\\.-]+\.(mjs|ps1))'/g)) if (!existsSync(path.join(REPO_ROOT, ...m[1].split("\\")))) out.push("names a missing script " + m[1]);
+  const steps = [["generator", /\$Python @\(\$Records, 'build', '--frozen'/], ["verify-inputs", /'tools\/build\/verify-inputs\.mjs'/], ["compile", /Invoke-Native \$Compiler \$compileArgs/],
+    ["esm-check", /'tools\/build\/esm-check\.mjs'/], ["SF1Edit report gate", /'tools\/pc\/sktr_xedit\.ps1'\), 'SkTr_Report\.pas'[^\n]*'-Gate'/],
+    ["report-line check", /'tools\/build\/report-line\.mjs'/], ["lint scripts", /console-safe\.mjs'\), '--scripts'/], ["script closure", /'tools\/build\/closure\.mjs'\), '--dump'/],
+    ["debug records gate", /'tools\/build\/debug-gate\.mjs'/], ["lint staging", /console-safe\.mjs'\), '--stage'/], ["asset closures", /'tools\/build\/closure\.mjs'\), '--assets'/],
+    ["Archive2", /Invoke-Step \('Archive2 ' \+ \$an\) \$Archive2 \$packArgs/], ["archive read-back", /'tools\/build\/ba2-verify\.mjs'/], ["lint package", /console-safe\.mjs'\), '--package'/],
+    ["manifest", /'tools\/build\/manifest\.mjs'/], ["zip", /'tools\/build\/zip\.mjs'/]];
+  let last = -1, lastName = "";
+  for (const [n, re] of steps) {
+    const m = re.exec(code);
+    if (!m) { out.push("build does not run " + n); continue; }
+    if (m.index < last) out.push("build runs " + n + " before " + lastName + " (section 2.5 order)");
+    last = m.index; lastName = n;
+  }
+  for (const m of code.matchAll(/'(tools[\\/][\w\\/.-]+\.(mjs|ps1|py))'/g)) if (!existsSync(path.join(REPO_ROOT, ...m[1].split(/[\\/]/)))) out.push("names a missing script " + m[1]);
   // zip only from a tag, once
-  const zipAt = code.indexOf("tools\\build\\zip.mjs");
+  const zipAt = code.indexOf("tools/build/zip.mjs");
   const tagIf = code.lastIndexOf("if ($Tag) {", zipAt);
   if (zipAt < 0 || tagIf < 0 || code.slice(tagIf, zipAt).includes("} else {")) out.push("the zip is not made inside if ($Tag)");
   if (!/zip\.mjs'\)[^\n]*'--refuse-existing'/.test(code)) out.push("the zip step does not pass --refuse-existing");
@@ -101,7 +113,7 @@ export function scan(raw, configJson) {
 const { pos } = parseArgs();
 const file = fromRoot(pos[0] || "tools/build.ps1");
 const raw = readFileSync(file);
-const cfg = JSON.parse(readFileSync(fromRoot("tools/build.config.example.json"), "utf8"));
+const cfg = JSON.parse(readFileSync(fromRoot("packaging/archive2-manifest.json"), "utf8"));
 const failures = [];
 const base = raw.toString("latin1");
 const controls = [
@@ -109,12 +121,15 @@ const controls = [
   ["do not stop the build with exit 3", base.replace("if ($Release -or $Final) { Stop-Build", "if ($false) { Stop-Build")],
   ["not CRLF", base.replace(/\r\n/g, "\n")],
   ["null-coalescing", base.replace("$Repo = Split-Path", "$x = $null ?? 1\r\n$Repo = Split-Path")],
-  ["found Xbox", base.replace("('-compression=' + $prop.Value.compression)", "'-compression=XBox'")],
+  ["found Xbox", base.replace("('-compression=' + $spec.compression)", "'-compression=XBox'")],
+  ["build does not run debug records gate", base.replace("'tools/build/debug-gate.mjs'", "'tools/build/closure.mjs'")],
+  ["before", base.replace("$null = Invoke-Step 'console-safety lint (scripts)'", "$null = Invoke-Step 'x' $Node @((J $Src 'tools/build/zip.mjs'))\r\n    $null = Invoke-Step 'console-safety lint (scripts)'")],
+  ["build does not run archive read-back", base.replace("'tools/build/ba2-verify.mjs'", "'tools/build/manifest.mjs'")],
   ["found web request", base.replace("exit 0\r\n", "Invoke-RestMethod -Uri $u -InFile $ZipPath\r\nexit 0\r\n")],
   ["frozen SkipTracer.esm", base.replace("$PluginStem = 'SkipTracer'", "$PluginStem = 'SkipTracerV1'")],
   ["--refuse-existing", base.replace(", '--refuse-existing')", ")")],
   ["Join-Path with three paths", base.replace("$Repo = Split-Path", "$y = Join-Path $a $b $c\r\n$Repo = Split-Path")],
-  ["non-ASCII", base.replace("Windows PowerShell 5.1.", "Windows PowerShell 5.1 \u00a7.")],
+  ["non-ASCII", base.replace("Windows PowerShell 5.1 (", "Windows PowerShell 5.1 \u00a7 (")],
 ];
 if (scan(Buffer.from(base, "latin1"), cfg).length === 0) {
   for (const [want, text] of controls) {

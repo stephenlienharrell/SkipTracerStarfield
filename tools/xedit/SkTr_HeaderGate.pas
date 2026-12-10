@@ -23,7 +23,9 @@
   then REF lines for SFBGS003.esm (a known medium master) with its FLAGS and FLAGNAMES, so the medium bit can be
   cross-checked on bor, and SKTR_HEADERGATE_END files=<n>.
   OUTOFRANGE: an own record whose object ID is above $FFFF (a medium plugin has 4-hex-digit local IDs).
-  HITME: a record whose master index is above MasterCount (an invalid FormID).
+  HITME: a record whose top byte is above MasterCount (an invalid FormID). MasterCount is only that upper bound:
+  own records carry the number of FULL masters as their index (01 with Starfield.esm and the medium
+  SFBGS003.esm; proven on bor 2026-12-10, tools/build/esm.mjs), and OWN and OVERRIDES come from IsMaster.
   Counting matches tools/pc/xedit/SkTr_Report.pas (WP-037), so the two reports can be compared line by line.
 
   xEdit scripting API relied on (docs/parts/WP-004/xedit-api.md): FileCount, FileByIndex, GetFileName,
@@ -106,7 +108,7 @@ var
 begin
   own := 0; overrides := 0; hitme := 0; outOfRange := 0;
   minObj := $FFFFFF; maxObj := 0;
-  ownIdx := MasterCount(f);
+  ownIdx := MasterCount(f); { the HITME bound only; the own index is the number of FULL masters (header comment) }
   sigs := TStringList.Create;
   details := TStringList.Create;
   try

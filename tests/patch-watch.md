@@ -1,6 +1,6 @@
 # Patch-watch list v0
 
-What to re-run when Bethesda patches the game or the Creation Kit, before any new PC work on the new build (MASTER-PLAN §2.11 "Game-update freeze policy", "Re-pin"; WP-007, pre-build review M8; final audit VO-26). v0 is drafted by leaf-prep-b1-tooling for WP-007; WP-140 makes the final version. The orchestrator re-pins only between milestones (§1.2 N9, D220), never inside a milestone or a batch.
+What to re-run when Bethesda patches the game or the Creation Kit, before any new PC work on the new build (MASTER-PLAN §2.11 "Game-update freeze policy", "Re-pin"; WP-007, pre-build review M8; final audit VO-26). v0 is drafted by leaf-prep-b1-tooling and finished by WP-007 (leaf-wp-007.1: PW-VO26 runnable with the SF1Edit INFO export and `tools/build/voice-integrity.mjs`); WP-140 makes the final version. The orchestrator re-pins only between milestones (§1.2 N9, D220), never inside a milestone or a batch.
 
 ## Order on a re-pin
 
@@ -24,7 +24,7 @@ Each row: what it guards, its CHECK (run from the repo root on bor), the WP that
 | PW-G04 | G-04: the copied legendary ship (GBFM) still spawns with `PlaceShipAtMe` | `node tools/gates/wp-007/patch-watch-run.mjs PW-G04` | WP-015 | WP-015 Done |
 | PW-G18 | G-18: cruise-mode exit is still scriptable (interdiction) | `node tools/gates/wp-007/patch-watch-run.mjs PW-G18` | WP-019 | WP-019 Done |
 | PW-G24 | G-24: the vanilla bounty-scanner tag still shows on our actors | `node tools/gates/wp-007/patch-watch-run.mjs PW-G24` | WP-018 | WP-018 Done |
-| PW-VO26 | voice reference integrity (VO-26): every WHOLE and PLAYER row of `docs/dialogue-index.csv` still exists in the pinned masters with one response, the same text hash and a voice file for its voice type | `node tools/gates/wp-007/patch-watch-run.mjs PW-VO26` | WP-033 (index) with the WP-114 read-only SF1Edit export | WP-114's export lands |
+| PW-VO26 | voice reference integrity (VO-26): every WHOLE and PLAYER row of `docs/dialogue-index.csv` still exists in the pinned masters with one response, the same text hash and a voice file for its voice type | `powershell -NoProfile -ExecutionPolicy Bypass -File tools\pc\sktr_xedit.ps1 tools\xedit\SkTr_InfoExport.pas -ProfileName SkTr-ck -Short -Out E:\SkipTracerDev\evidence\xedit\SkTr_InfoExport.txt`, then `node tools/build/ba2-list.mjs --voices-in "E:\SkipTracerDev\Stock Game\Data" --out E:\SkipTracerDev\evidence\xedit\voices.txt --prefix sound/voice/`, then `node tools/build/voice-integrity.mjs --export E:\SkipTracerDev\evidence\xedit\SkTr_InfoExport.txt --voices E:\SkipTracerDev\evidence\xedit\voices.txt --baseline tests/gates/WP-007/evidence/vo26-baseline.json` (docs/parts/WP-007/bor-run.md) | WP-007 (check and SF1Edit export), WP-033 (index) | WP-007 Done (first baseline from leaf-wp-007.2) |
 
 ## Gates most likely to break, and why
 

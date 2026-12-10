@@ -1,5 +1,7 @@
 # WP-007 draft hand-off: build and packaging pipeline v0 (leaf-prep-b1-tooling, cloud, 2026-12-09)
 
+Status 2026-12-10: adopted and finished by leaf-wp-007.1; the files table below is the draft's, see `docs/parts/WP-007/bor-run.md` and `plan-edits.md` for what changed (archive layout in `packaging/`, generator ESM, debug records gate, read-back, VO-26).
+
 Cloud drafts for WP-007, ready for the WP-007 leaves to adopt. Proven here on generated fixtures only (ledger `tests/gates/PREP-B1/leaf-prep-b1-tooling.md`); nothing here has run PowerShell, the Papyrus compiler, Archive2 or SF1Edit.
 
 ## Files
@@ -39,16 +41,12 @@ Cloud drafts for WP-007, ready for the WP-007 leaves to adopt. Proven here on ge
 8. `SetLinkedRef`'s third parameter is the promote flag (`abPromoteParentRefr`), and Starfield Papyrus closes `TryLockGuard` with `EndTryLockGuard` or `EndLockGuard` (the lint accepts both).
 9. PowerShell `exit` inside `try` runs the `finally` that removes the tag worktree; `build.ps1` also runs `git worktree prune` at start in case it did not.
 
-## What the bor session runs to finish WP-007 (PC leaf, batch B1, after WP-005)
+## What the bor session runs to finish WP-007
 
-1. `copy tools\build.config.example.json E:\SkipTracerDev\build.config.json`, fill every path from `docs/toolchain.md`, then `node tools/gates/wp-007/check-build-config.mjs E:\SkipTracerDev\build.config.json tools/build.ps1` (must print BUILD CONFIG OK).
-2. Assumption checks 4 and 5 above (read-only on vanilla files).
-3. Refusal: `powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -release` and `... -final` and `... /release` must each exit 3 with nothing built.
-4. Dev build from a clean checkout: `powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1` must end with `BUILD OK dev-<sha>`; keep `logs\` as evidence (compile log, archive2-commands.txt, SkTr_Report.txt).
-5. Failing build on purpose: a throwaway override record in a copy of the plugin (SkTr_Proto_WP007.esm in its own MO2 mod, never committed) must stop the build at the ESM check and the SF1Edit gate.
-6. Tag build: tag `m0-build-1` (orchestrator), `tools\build.ps1 -Tag m0-build-1` writes the zip once; a second run must exit 9.
-7. Install the zip through MO2 into `SkTr-fresh` (plan/03 §6.6) and load: no missing-master or archive warning, log clean.
-8. The lint on the real `scripts/Source/` after WP-005: `node tools/lint/console-safe.mjs --scripts scripts/Source` must print LINT OK.
-9. Run the WP-007 ledger gates on bor with `--reverify` in the recorded shell.
-
-Not drafted here (left to the WP-007 leaves): FaceGen closure (needs the list of non-template NPCs from the dump), the release gate for debug records (§2.6, TP-35), the BlueprintShips companion rows (only if WP-015 needs it; the package rules already take a per-plugin master list), and the "zip installed through MO2 loads" gate.
+Superseded by leaf-wp-007.1 (2026-12-10): the bor run is `docs/parts/WP-007/bor-run.md` with the ledger
+`tests/gates/WP-007/leaf-wp-007.2.md`. The items left to the WP-007 leaves above are done in the cloud: the FaceGen and
+voice closures (`tools/build/closure.mjs --assets`, rules in `packaging/archive2-manifest.json`), the debug records
+gate (`tools/build/debug-gate.mjs`), the companion rows (per-file master lists in the package lint and the header
+check, `tools/gates/wp-007/check-companion.mjs`) and the packed-clean install (`tests/gates/WP-007/bor/wp007_fresh.py`,
+`tools/gates/wp-007/check-fresh.mjs`). Assumption 4 is checked on bor by B2 (`check-bor-evidence.mjs vanilla-ba2`);
+assumptions 1-3 by B4 and B9; assumption 5 by B4 (the reference medium master) and B6.

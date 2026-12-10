@@ -48,7 +48,7 @@ Windowless (no game window, PC can be in use): session P (compile, records build
    $VAN  = "E:\SkipTracerDev\MO2\mods\Vanilla-Script-Sources\Scripts\Source"
    $FLG  = "$VAN\Starfield_Papyrus_Flags.flg"
    $SRC  = "E:\SkipTracerDev\repo\tests\gates\WP-008\bor\papyrus"
-   $FH   = "E:\SkipTracerDev\scratch\FH\src"
+   $FH   = "E:\SkipTracerDev\repo\tests\gates\WP-008\bor\fh"   # versioned copy of scratch\FH\src\SkTr_FH12.psc (bor-m0b, same SHA-256)
    $MOD  = "E:\SkipTracerDev\MO2\mods\SkTr-Proto-WP008"
    $WORK = "E:\SkipTracerDev\scratch\WP008"
    New-Item -ItemType Directory -Force "$MOD\Scripts", "$WORK\bats", "$WORK\pex-log" | Out-Null

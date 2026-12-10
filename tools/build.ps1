@@ -287,9 +287,11 @@ try {
             }
         }
         $XReport = J $Logs 'SkTr_Report.txt'
-        $null = Invoke-Step 'SF1Edit report and header gate' $PsExe @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
-            (J $Src 'tools/pc/sktr_xedit.ps1'), 'SkTr_Report.pas', '-ProfileName', $XEditProfile, '-Short', '-Gate',
-            '-Out', $XReport) 6
+        # The config's venv Python runs the worktree's sktr_xedit.py: sktr_xedit.ps1 looks for .venv inside the
+        # checkout it sits in, and a tag build's worktree has none (bor 2026-12-10, build-tag.txt exit 2).
+        $null = Invoke-Step 'SF1Edit report and header gate' $Python @((J $Src 'tools/pc/sktr_xedit.py'), 'run',
+            'SkTr_Report.pas', '--profile', $XEditProfile, '--timeout', '900', '--launch', 'mo2', '--short', '--gate',
+            '--out', $XReport) 6
         $lineArgs = @((J $Src 'tools/build/report-line.mjs'), $XReport)
         foreach ($pn in $PluginNames) { $lineArgs += @('--file', $pn, '--masters', (@($Pack.plugins.$pn) -join ',')) }
         $null = Invoke-Step 'SF1Edit report line (section 2.5)' $Node $lineArgs 6

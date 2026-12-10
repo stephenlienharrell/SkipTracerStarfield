@@ -8,7 +8,7 @@ GlobalVariable Property SkTr_G_DebugMode Auto Const Mandatory
 
 Float fLastStepTime = 0.0
 
-Int Function Length(String asName)
+Int Function StepCount(String asName)
 	If asName == "selftest50"
 		Return 50
 	EndIf

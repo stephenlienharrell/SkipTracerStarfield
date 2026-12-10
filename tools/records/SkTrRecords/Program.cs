@@ -121,8 +121,10 @@ public static class Io
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outPath))!);
         var choice = mod.BeginWrite.ToPath(outPath).WithLoadOrder(LoadOrder(plan));
         var masters = PlanMasters(plan);
-        if (data != null) choice.WithDataFolder(data).WithExtraIncludedMasters(masters).Write();
-        else choice.WithKnownMasters(KnownMasters(plan)).WithExtraIncludedMasters(masters).Write();
+        // NoNextFormIDProcessing: Mutagen's default recomputes the header NextFormID from the records on write, which
+        // dropped --next-formid (bor F11). RecordWriter.Build already sets it to max+1.
+        if (data != null) choice.WithDataFolder(data).WithExtraIncludedMasters(masters).NoNextFormIDProcessing().Write();
+        else choice.WithKnownMasters(KnownMasters(plan)).WithExtraIncludedMasters(masters).NoNextFormIDProcessing().Write();
     }
 
     public static IStarfieldModDisposableGetter Read(string path, JsonObject plan, string? data)

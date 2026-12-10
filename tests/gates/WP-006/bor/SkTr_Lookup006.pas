@@ -11,8 +11,9 @@
   Records without OBND print 0 for the box. Last line:
     LOOKUP006 END marker=<n> floor=<n> terminal=<n> lighting=<n> race=<n> npc=<n>
   tools/gates/wp-006/render-cells.mjs pick reads it and applies the pick rules.
-  [Inferred, to be confirmed by this run: GroupBySignature and the 'OBND\X1' element paths follow the xEdit 4.1.5s
-  Starfield definitions; a different path leaves the box at 0 and the floor pick then fails (E_PICK), never guesses.]
+  [Confirmed on bor 2026-12-10 (tests/gates/WP-006/evidence/obnd-probe.txt): SF1Edit names the bounds
+  'OBND - Object Bounds\Min\X|Y|Z' and '\Max\X|Y|Z', floats in metres; the first guess 'OBND\X1' read 0 everywhere
+  and the floor pick failed (E_PICK). A different path still leaves the box at 0 and the pick fails, never guesses.]
 }
 unit SkTr_Lookup006;
 
@@ -29,8 +30,8 @@ end;
 function Line(slot: string; e: IInterface): string;
 begin
   Result := 'REC|' + slot + '|' + Signature(e) + '|' + IntToHex(FormID(e) and $FFFFFF, 6) + '|' + EditorID(e) + '|' +
-    Num(e, 'OBND\X1') + '|' + Num(e, 'OBND\Y1') + '|' + Num(e, 'OBND\Z1') + '|' +
-    Num(e, 'OBND\X2') + '|' + Num(e, 'OBND\Y2') + '|' + Num(e, 'OBND\Z2');
+    Num(e, 'OBND\Min\X') + '|' + Num(e, 'OBND\Min\Y') + '|' + Num(e, 'OBND\Min\Z') + '|' +
+    Num(e, 'OBND\Max\X') + '|' + Num(e, 'OBND\Max\Y') + '|' + Num(e, 'OBND\Max\Z');
 end;
 
 function Scan(f: IInterface; sig: string): integer;

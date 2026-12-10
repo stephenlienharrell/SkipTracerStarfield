@@ -1,0 +1,69 @@
+REC TaiyoStoreFloor_01
+TaiyoStoreFloor_01 [STAT:00001850] [STAT] path=STAT val=00001850
+  Record Header [] path=STAT \ Record Header val=
+    Signature [] path=STAT \ Record Header \ Signature val=STAT
+    Data Size [] path=STAT \ Record Header \ Data Size val=182
+    Record Flags [] path=STAT \ Record Header \ Record Flags val=0000000000000000000000000000000000000000000000000000000000000000
+    FormID [] path=STAT \ Record Header \ FormID val=TaiyoStoreFloor_01 [STAT:00001850]
+    Version Control Info 1 [] path=STAT \ Record Header \ Version Control Info 1 val=C1 34 20 00
+    Form Version [] path=STAT \ Record Header \ Form Version val=581
+    Version Control Info 2 [] path=STAT \ Record Header \ Version Control Info 2 val=01 00
+  EDID - Editor ID [EDID] path=STAT \ EDID - Editor ID val=TaiyoStoreFloor_01
+  OBND - Object Bounds [OBND] path=STAT \ OBND - Object Bounds val=
+    Min [] path=STAT \ OBND - Object Bounds \ Min val=
+      X [] path=STAT \ OBND - Object Bounds \ Min \ X val=-2.000000
+      Y [] path=STAT \ OBND - Object Bounds \ Min \ Y val=-2.000000
+      Z [] path=STAT \ OBND - Object Bounds \ Min \ Z val=-0.005737
+    Max [] path=STAT \ OBND - Object Bounds \ Max val=
+      X [] path=STAT \ OBND - Object Bounds \ Max \ X val=2.000000
+      Y [] path=STAT \ OBND - Object Bounds \ Max \ Y val=2.000000
+      Z [] path=STAT \ OBND - Object Bounds \ Max \ Z val=0.000000
+  ODTY - Dirtiness Scale [ODTY] path=STAT \ ODTY - Dirtiness Scale val=0.000000
+  Base Form Components [] path=STAT \ Base Form Components val=
+    Component [BFCB] path=STAT \ Base Form Components \ Component val=
+      BFCB - Component Type [BFCB] path=STAT \ Base Form Components \ Component \ BFCB - Component Type val=BGSKeywordForm_Component
+      BFCE - End Marker [BFCE] path=STAT \ Base Form Components \ Component \ BFCE - End Marker val=
+  Model [MODL] path=STAT \ Model val=
+    MODL - Model FileName [MODL] path=STAT \ Model \ MODL - Model FileName val=SetDressing\Signage\Brands\TaiyoStoreFloor_01.nif
+    FLLD - Light Layer [FLLD] path=STAT \ Model \ FLLD - Light Layer val=1
+      Default Light Layer [] path=STAT \ Model \ FLLD - Light Layer \ Default Light Layer val=1
+  DNAM - Direction Material [DNAM] path=STAT \ DNAM - Direction Material val=
+    Max Angle (30-120) [] path=STAT \ DNAM - Direction Material \ Max Angle (30-120) val=1.000000
+    Unknown [] path=STAT \ DNAM - Direction Material \ Unknown val=1.000000
+    Leaf Amplitude [] path=STAT \ DNAM - Direction Material \ Leaf Amplitude val=
+    Leaf Frequency [] path=STAT \ DNAM - Direction Material \ Leaf Frequency val=
+REC StnIntFloorPanel01
+StnIntFloorPanel01 [STAT:00018126] [STAT] path=STAT val=00018126
+  Record Header [] path=STAT \ Record Header val=
+    Signature [] path=STAT \ Record Header \ Signature val=STAT
+    Data Size [] path=STAT \ Record Header \ Data Size val=184
+    Record Flags [] path=STAT \ Record Header \ Record Flags val=0000000000000000000000000000000000000000000000000000000000000000
+    FormID [] path=STAT \ Record Header \ FormID val=StnIntFloorPanel01 [STAT:00018126]
+    Version Control Info 1 [] path=STAT \ Record Header \ Version Control Info 1 val=C1 34 20 00
+    Form Version [] path=STAT \ Record Header \ Form Version val=581
+    Version Control Info 2 [] path=STAT \ Record Header \ Version Control Info 2 val=0D 00
+  EDID - Editor ID [EDID] path=STAT \ EDID - Editor ID val=StnIntFloorPanel01
+  OBND - Object Bounds [OBND] path=STAT \ OBND - Object Bounds val=
+    Min [] path=STAT \ OBND - Object Bounds \ Min val=
+      X [] path=STAT \ OBND - Object Bounds \ Min \ X val=-1.687500
+      Y [] path=STAT \ OBND - Object Bounds \ Min \ Y val=-1.199219
+      Z [] path=STAT \ OBND - Object Bounds \ Min \ Z val=0.000000
+    Max [] path=STAT \ OBND - Object Bounds \ Max val=
+      X [] path=STAT \ OBND - Object Bounds \ Max \ X val=1.687500
+      Y [] path=STAT \ OBND - Object Bounds \ Max \ Y val=1.199219
+      Z [] path=STAT \ OBND - Object Bounds \ Max \ Z val=0.000000
+  ODTY - Dirtiness Scale [ODTY] path=STAT \ ODTY - Dirtiness Scale val=0.000000
+  Base Form Components [] path=STAT \ Base Form Components val=
+    Component [BFCB] path=STAT \ Base Form Components \ Component val=
+      BFCB - Component Type [BFCB] path=STAT \ Base Form Components \ Component \ BFCB - Component Type val=BGSKeywordForm_Component
+      BFCE - End Marker [BFCE] path=STAT \ Base Form Components \ Component \ BFCE - End Marker val=
+  Model [MODL] path=STAT \ Model val=
+    MODL - Model FileName [MODL] path=STAT \ Model \ MODL - Model FileName val=Architecture\SpaceStationKit\StnIntFloorPanel01.nif
+    FLLD - Light Layer [FLLD] path=STAT \ Model \ FLLD - Light Layer val=1
+      Default Light Layer [] path=STAT \ Model \ FLLD - Light Layer \ Default Light Layer val=1
+  DNAM - Direction Material [DNAM] path=STAT \ DNAM - Direction Material val=
+    Max Angle (30-120) [] path=STAT \ DNAM - Direction Material \ Max Angle (30-120) val=1.000000
+    Unknown [] path=STAT \ DNAM - Direction Material \ Unknown val=1.000000
+    Leaf Amplitude [] path=STAT \ DNAM - Direction Material \ Leaf Amplitude val=
+    Leaf Frequency [] path=STAT \ DNAM - Direction Material \ Leaf Frequency val=
+OBNDPROBE END

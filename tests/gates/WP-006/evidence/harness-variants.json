@@ -1,0 +1,41 @@
+{
+ "format": "sktr-wp006-variants/1",
+ "recorded_utc": "2026-12-10T23:37:36Z",
+ "variants": [
+  {
+   "cell": "SkTr_TestCell",
+   "exit": 0,
+   "mode": "CELL",
+   "session": "cell",
+   "sha256": "715aa1ca3cba3dfe133e9a26adc17331c357d61c64ec169bd1f2d9ca443bf41f"
+  },
+  {
+   "cell": "SkTr_HoldingCell",
+   "exit": 0,
+   "mode": "CELL",
+   "session": "holding",
+   "sha256": "aea57a2db5520d9a87b8f0b975bd48e62df8e0d671e60d302d73d5a498a07011"
+  },
+  {
+   "cell": "SkTr_TestCell",
+   "exit": 0,
+   "mode": "REFUSE",
+   "session": "refuse",
+   "sha256": "47ded880442438e3aa00e2bdcb85f6785c11befc5f4dae20d997aba11f7ecec1"
+  },
+  {
+   "cell": "SkTr_TestCell",
+   "exit": 0,
+   "mode": "VERBS",
+   "session": "verbs",
+   "sha256": "52fe13cbe4499288b92886e8b22b3e7d11332f4ef58187e8277188c07cbe5c5f"
+  },
+  {
+   "cell": "SkTr_TestCell",
+   "exit": 0,
+   "mode": "HOLD",
+   "session": "hold",
+   "sha256": "7983dffb57b0b21c689a2b226f355bc7ddcdfb0c8790366d0b5b31a2e5e86e41"
+  }
+ ]
+}

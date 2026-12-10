@@ -1,32 +1,38 @@
 {
  "format": "sktr-wp006-picks/1",
- "provisional": true,
- "note": "PROVISIONAL picks, so the cloud can plan the whole spec set: every slot is the vanilla XMarker (Starfield.esm 00003B, cited by vanilla ObjectReference.psc:1582) the terminal is a plain new TERM with no model, and the probe NPC race and template are placeholders. bor replaces this file with 'render-cells.mjs pick --lookup <SkTr_Lookup006.txt>' before the build (docs/parts/WP-006/bor-run.md); the bor gate requires provisional false and the lookup report's sha256.",
- "lookupSha256": null,
+ "provisional": false,
+ "note": "Made by tools/gates/wp-006/render-cells.mjs pick from the SF1Edit lookup report (read-only); do not edit by hand.",
+ "lookupSha256": "2908dbd347cbed3e9b2442c9cc09eb014f93bcee9fb8c026fa830213584fcd6b",
  "marker": {
-  "coc": "00003B:Starfield.esm",
-  "spawn": "00003B:Starfield.esm"
+  "coc": "000032:Starfield.esm",
+  "spawn": "000034:Starfield.esm"
  },
  "floor": {
-  "formKey": "00003B:Starfield.esm",
-  "editorId": "XMarker",
+  "formKey": "042591:Starfield.esm",
+  "editorId": "AK_Hard_Floor_1x16_01",
   "box": [
-   -1,
-   -1,
-   0,
-   1,
-   1,
+   -8,
+   -8,
+   -0.5,
+   8,
+   8,
    0
   ]
  },
- "terminal": null,
- "lighting": null,
+ "terminal": {
+  "formKey": "19F266:Starfield.esm",
+  "editorId": "TerminalSittingActivatorA01_Desk"
+ },
+ "lighting": {
+  "formKey": "0300E2:Starfield.esm",
+  "editorId": "DefaultLightingTemplate"
+ },
  "race": {
-  "formKey": "00003B:Starfield.esm",
-  "editorId": "XMarker"
+  "formKey": "00347D:Starfield.esm",
+  "editorId": "HumanRace"
  },
  "npc": {
-  "formKey": "00003B:Starfield.esm",
-  "editorId": "XMarker"
+  "formKey": "06631A:Starfield.esm",
+  "editorId": "Crowd_NA_Man_Coffee"
  }
 }

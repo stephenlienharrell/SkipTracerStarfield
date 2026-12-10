@@ -24,10 +24,10 @@ Scope: docs/parts/WP-141/gui-step-map.md maps (A) every row of the GUI-step inve
   EXPECT: MAP PART wp OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=81800657941e60fcf3a472eeaf87f101946c5d1fc3797f2656c2573bd6293afc; exit=0; EXPECT=matched; output-sha256=f79f6e00c9c3b3b810dcf9f4de179ed78c0635d7be37edc3bdd2c98e60da8781; output-bytes=98; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G4: the three snapshots the map is checked against equal what they were cut from on the project mount today (inventory file byte-equal; plan/03 procedure headings and the M0/M1 PC register rows re-extracted and equal)
+- [x] G4: the three snapshots the map is checked against equal what they were cut from on the project mount today (inventory file byte-equal; plan/03 procedure headings and the M0/M1 PC register rows re-extracted and equal)
   CHECK: node tools/gates/wp-141/check-snapshots.mjs --project-root /mnt/project-files
   EXPECT: SNAPSHOTS MATCH SOURCES
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=3d7e77c73848a25d64213dbc3376c915dcf51935390ef72cc4b42aacf633a164; exit=0; EXPECT=matched; output-sha256=f32824a0021e64511e7f3939df9830e1e53375579dbf1a4a78e5ca051bbf23b2; output-bytes=172; shell=/bin/sh; cwd=/home/user/skiptracerstarfield; path=2364d8ce06d8/16 entries
 
 - [x] G5: the "still on screen" list names every row (any part) routed screen or mixed, each with an owner (Stephen or a computer-use block) and its reason, and names no row that is routed text or UIA
   CHECK: node tools/gates/wp-141/check-map.mjs --map docs/parts/WP-141/gui-step-map.md --part screen-list

@@ -12,7 +12,11 @@
     3. sktr_xedit.ps1 with a failing header report and -Gate: exit 8.
     4. sktr_ck_harvest.ps1 on the clean harvest fixture: exit 0, overwrite empty, manifest written.
     5. sktr_ck_harvest.ps1 with one unknown file: exit 5, nothing moved.
-  Prints PS1 FIXTURES OK when all five hold; otherwise lists what failed and exits 1.
+  Added by WP-141 leaf 141.2 (the wrappers it added; fakes in tools\pc\tests\fakes141, never the real game):
+    6. sktr_game.ps1 with the fake MO2 + game: exit 0, EXIT_REASON=SELF, no bat left in the game root.
+    7. sktr_mo2.ps1 -Action enable on a fake profile: exit 0, "+<mod>" under the modlist header.
+    8. sktr_wwise.ps1 -Action convert with the fake WwiseConsole: exit 0, one .wem per WAV.
+  Prints PS1 FIXTURES OK when all eight hold; otherwise lists what failed and exits 1.
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File tests\gates\WP-037\bor\run-ps1-fixtures.ps1
 #>
@@ -134,6 +138,75 @@ try {
     Check ($code -eq 5) ("5. unknown path: exit " + $code + ", want 5")
     Check ((Get-FileCount (Join-Path $d 'overwrite')) -eq $before) '5. files were moved out of overwrite'
     Check ((Get-FileCount (Join-Path $d 'repo')) -eq 0) '5. the repo was written'
+} finally { Remove-Item -LiteralPath $d -Recurse -Force }
+
+# 6-8 (WP-141 leaf 141.2): the wrappers sktr_game.ps1, sktr_mo2.ps1 and sktr_wwise.ps1 on the fakes of
+# tools\pc\tests\fakes141 (a temp layout from layout.py; the SKTR_* variables point every path into it).
+$gamePs1 = Join-Path $repo 'tools\pc\sktr_game.ps1'
+$mo2Ps1 = Join-Path $repo 'tools\pc\sktr_mo2.ps1'
+$wwisePs1 = Join-Path $repo 'tools\pc\sktr_wwise.ps1'
+$py = Join-Path $repo '.venv\Scripts\python.exe'
+$fakes = Join-Path $repo 'tools\pc\tests\fakes141'
+
+function New-FakeLayout([string]$D) {
+    $json = & $py (Join-Path $fakes 'layout.py') $D
+    $L = $json | ConvertFrom-Json
+    foreach ($p in $L.env.PSObject.Properties) { Set-Item -Path ('Env:\' + $p.Name) -Value ([string]$p.Value) }
+    return $L
+}
+
+function Clear-FakeEnv($L) {
+    foreach ($p in $L.env.PSObject.Properties) { Remove-Item -Path ('Env:\' + $p.Name) -ErrorAction SilentlyContinue }
+}
+
+function Write-TestWav([string]$Path) {
+    $data = New-Object byte[] 8820
+    $ms = New-Object System.IO.MemoryStream
+    $w = New-Object System.IO.BinaryWriter($ms)
+    $w.Write([System.Text.Encoding]::ASCII.GetBytes('RIFF')); $w.Write([int](36 + $data.Length))
+    $w.Write([System.Text.Encoding]::ASCII.GetBytes('WAVEfmt ')); $w.Write([int]16)
+    $w.Write([int16]1); $w.Write([int16]1); $w.Write([int]44100); $w.Write([int]88200); $w.Write([int16]2); $w.Write([int16]16)
+    $w.Write([System.Text.Encoding]::ASCII.GetBytes('data')); $w.Write([int]$data.Length); $w.Write($data)
+    $w.Flush()
+    [System.IO.File]::WriteAllBytes($Path, $ms.ToArray())
+    $w.Dispose()
+}
+
+# 6. sktr_game.ps1: the fake game writes DONE and quits
+$d = New-TempDir
+$L = New-FakeLayout $d
+try {
+    & $gamePs1 -Id PS1-T6 -BatLine 'coc qasmoke' -Out $L.paths.out -- --mo2 $L.paths.mo2 --poll 0.2 --mo2-grace 1 --timeout 60
+    $code = $LASTEXITCODE
+    Check ($code -eq 0) ("6. sktr_game.ps1 self quit: exit " + $code + ", want 0")
+    $exitFile = Join-Path $L.paths.out 'exit.txt'
+    Check ((Test-Path -LiteralPath $exitFile) -and ((Get-Content -LiteralPath $exitFile -Raw) -match 'EXIT_REASON=SELF')) '6. no EXIT_REASON=SELF in exit.txt'
+    Check ((Get-FileCount $L.paths.game_root) -eq 0) '6. the bat was left in the game root'
+} finally { Clear-FakeEnv $L; Remove-Item -LiteralPath $d -Recurse -Force }
+
+# 7. sktr_mo2.ps1: enable a mod with MO2 closed
+$d = New-TempDir
+$L = New-FakeLayout $d
+try {
+    & $mo2Ps1 -Action enable -Target SkTr-Harness
+    $code = $LASTEXITCODE
+    Check ($code -eq 0) ("7. sktr_mo2.ps1 enable: exit " + $code + ", want 0")
+    $ml = @(Get-Content -LiteralPath (Join-Path $L.paths.profile 'modlist.txt'))
+    Check ($ml[1] -eq '+SkTr-Harness') ('7. modlist line 2 is "' + $ml[1] + '", want +SkTr-Harness')
+} finally { Clear-FakeEnv $L; Remove-Item -LiteralPath $d -Recurse -Force }
+
+# 8. sktr_wwise.ps1: two WAVs through the fake WwiseConsole
+$d = New-TempDir
+try {
+    $wav = Join-Path $d 'wav'
+    New-Item -ItemType Directory -Path $wav | Out-Null
+    Write-TestWav (Join-Path $wav 'line_001.wav'); Write-TestWav (Join-Path $wav 'line_002.wav')
+    New-Item -ItemType Directory -Path (Join-Path $d 'proj') | Out-Null
+    Write-Fixture (Join-Path $d 'proj\Starfield.wproj') '<WwiseDocument/>'
+    & $wwisePs1 -Action convert -WavDir $wav -Out (Join-Path $d 'out') -Project (Join-Path $d 'proj\Starfield.wproj') -WwiseConsole (Join-Path $fakes 'fake_wwiseconsole.py')
+    $code = $LASTEXITCODE
+    Check ($code -eq 0) ("8. sktr_wwise.ps1 convert: exit " + $code + ", want 0")
+    Check ((Get-FileCount (Join-Path $d 'out\wem')) -eq 2) '8. not one .wem per WAV'
 } finally { Remove-Item -LiteralPath $d -Recurse -Force }
 
 if ($failures.Count -gt 0) {

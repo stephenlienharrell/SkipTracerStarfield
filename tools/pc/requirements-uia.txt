@@ -1,0 +1,10 @@
+# Pinned packages for tools\pc\sktr_uia.py only (WP-141 leaf 141.2; WP-205 P9). Windows only, kept apart from
+# requirements.txt so the cloud and the other tools never need them. Install on bor into the repo venv:
+#   E:\SkipTracerDev\repo\.venv\Scripts\python.exe -m pip install -r E:\SkipTracerDev\repo\tools\pc\requirements-uia.txt
+# Versions: the current PyPI releases with win_amd64 / py3 wheels for CPython 3.12 (resolved 2026-12-10); P9 on bor
+# did not record its pywinauto version, so leaf 141.5 confirms these with pip freeze after the install.
+pywinauto==0.6.9
+six==1.17.0
+comtypes==1.5.0
+pywin32==312
+psutil==7.2.2

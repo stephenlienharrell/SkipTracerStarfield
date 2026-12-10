@@ -391,8 +391,8 @@ Function DoSeq(String asName)
 		Log.DbgResult("seq", "failed", "not_built")
 		Return
 	EndIf
-	Int length = Sequences.Length(asName)
-	If length <= 0
+	Int iLen = Sequences.StepCount(asName)
+	If iLen <= 0
 		If Log.MachineOn()
 			Log.DbgResult("seq", "unknown", "name=" + asName)
 		EndIf
@@ -400,7 +400,7 @@ Function DoSeq(String asName)
 	EndIf
 	Sequences.Begin(asName)
 	sSeqName = asName
-	iSeqLen = length
+	iSeqLen = iLen
 	iSeqStep = 0
 	iSeqRetries = 0
 	StartTimer(Sequences.Delay(asName, 1), TIMER_SEQ)

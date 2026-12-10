@@ -26,6 +26,52 @@ SF1Edit, OBS). The leaf-wp-141.5 ledger itself is not written yet (orchestrator)
 | H5, H7, H8 (in game) | QUEUED (game) | - |
 | H6: PapyrusCompiler on the emitted fragment | PASS: QF_SkTr_Example_Quest_0000080D exit 0 with a stub SkTr:Example:ExampleQuest (OnStage10, OnDone) | ../compile/result.json |
 
+## Window session 2026-12-10 18:09-18:40Z (Stephen's "PC free", 18:09Z)
+
+Branch `bor-141-5` fast-forwarded to `66edc63` (cloud fix F3: the Spriggit pass rule compares records, not bytes).
+Every program I opened was closed at the end; each game session backed up and restored ContentCatalog.txt.
+
+| Item | Result | Evidence (this folder) |
+|---|---|---|
+| tools/records Python tests at 66edc63 | PASS, 94 tests OK | R2-records-tests-66edc63.txt |
+| H4 re-run (rule of 66edc63) | **PASS**: `SPRIGGIT OK` files=20, exportDiff null, byteIdentical false (as F3 expected) | H4-spriggit-result-2.txt, H4-spriggit-log-2.txt |
+| live 1a re-run (after F7) | PASS, 117 tests OK (5 harvest tests fail while MO2 runs: their busy guard, not a defect) | 01-unittest-pc-2.txt |
+| live 2: `sktr_uia.py dump ModOrganizer` | **PASS**: 219 elements in 1.2 s, MO2 opened by `ModOrganizer.exe -p SkTr-dev`, closed after; `find --auto-id MainWindow.centralWidget.categoriesSplitter.splitter.layoutWidget_2.startGroup.startButton` MATCHES=1 (the id in live-141.5.txt's short form; MO2 2.5.2 nests it under categoriesSplitter) | 02-uia-mo2.txt, 02-uia-find-*.txt |
+| live 4: smoke session `sktr_game.ps1 -Id SMOKE -BatLine "load SkTr_G31_devsession" -Mod SkTr-Harness -Plugin SkTr_Harness.esm` | **PASS**: exit 0, EXIT_REASON=SELF, DONE pass=2 fail=0 (formid/core/testcell/dt NOTRUN: no core quests yet), restore_ok, overwrite EMPTY; `check-contentcatalog.mjs` on the session records: CONTENTCATALOG BACKED UP AND RESTORED. Papyrus writes the case id as `Smoke` (string table case folding), not `SMOKE` | 04-SMOKE/ |
+| live 5: `sktr_shot.py --window Starfield.exe` during the hold | **PASS**: PrintWindow 1302x776, nonblack 0.931 (second smoke run; the first missed the hold because my watcher could not read the open log, fixed) | 04-SMOKE/capture.sha256 |
+| live 5: MO2 order vs SF1Edit order | **PASS**: LOADORDER_EQUAL, the same 20 plugins in the same order (SF1Edit 4.1.5 via `ModOrganizer.exe -p SkTr-dev run <SF1Edit64.exe>`, P10 script; SkTr-dev lists restored after) | 05-order-*.txt |
+| H3: SF1Edit readback | **PASS**: exit 0 in 16 s, plugin unchanged, header 0x401, master Starfield.esm, all 18 planned records with EditorID and FormID (FD000800-FD000811); the 18 Check() lines are all the known 4.1.5 medium-master HITME warning | H3-run.txt, H3-readback.txt, H3-sf1edit-R.log; script tests/gates/WP-141/bor/xedit/SkTr_H3Check.pas |
+| H5: FormID lookup in game | **PASS**: 18/18 `SKTR|Records|<id>|PASS` (kinds checked by cast where Papyrus has the type); quest running at stage 0, SetStage(10) ran the generated fragment, which called the stub's OnStage10: all 7 VMAD properties arrived (msg, tuning, count=3, scale=1.5, debug=false, tag=example, race=HumanCrowdRace) and the global went 0.25 -> 42 | 04-RECORDS/SkTr_Harness.user.log, H5-compile.txt, H5-harness-build.txt |
+| H7: templated NPC | **PASS**: PlaceActorAtMe FD080800, 3D loaded, base = the record, race HumanCrowdRace, in SkTr_Example_HunterFaction at rank 1; the capture shows "EXAMPLE HUNTER" with a crowd look | 04-RECORDS/SkTr_Harness.user.log, 04-RECORDS/capture.sha256 |
+| H8: voiced INFO | **PARTIAL**: Say(SkTr_Example_Topic_Line) on the NPC: subtitle "Example Hunter: An example line, voiced from our own voice folder by WEM File number." in the capture; the line ended ~6 s later (setStageOnEnd -> stage 100, OnDone logged), matching the 6.009 s WEM at sound\voice\SkipTracer.esm\genericcrowdmale04\0031bbe8.wem. **Not met: audio peak.** `sktr_audio.py level` read -240 dBFS for baseline and line alike (no game sound at all, ambient included), likely because the windowed game had no focus [Inferred, not tested]. | 04-RECORDS/h8-level.txt |
+
+Dev-only material on bor (not committed): MO2 mod `SkTr-WP141-Records` (example SkipTracer.esm from H2, SkTr_HarnessRecords.esm,
+the 4 .pex, the WEM), captures under `E:\SkipTracerDev\scratch\WP141\live\`. First tries kept beside them:
+`RECORDS-try1-commaplugin` (my wrapper passed both plugins as one string: harness never started, killed at the 600 s timeout,
+catalog restored) and `RECORDS-try2` (audio meter started from the wrong folder).
+
+- **F7 `tools/pc/sktr_game.py`**: the harness log folder came from `%USERPROFILE%\Documents`, but bor's Documents is
+  redirected to OneDrive, so `sktr_game.py` would never see DONE. `mygames()` now asks the shell for the Documents folder
+  (SHGetFolderPathW CSIDL_PERSONAL), falling back to the old path; SKTR_MYGAMES still wins.
+- **F8 `docs/parts/WP-002/pc-followup-2.md`**: its `$now` wrote whole seconds, while list-tree.mjs writes ms, so
+  `check-contentcatalog.mjs` gave E_ORDER on a correct run (backup listing 18:12:50.403Z > started 18:12:50Z). `$now`
+  now writes ms; run 2 passed. Run 1's files are kept on bor in `scratch\WP141\wp002-cc1-run1\`.
+- **F9 `tools/gates/wp-141/records/check-spriggit.mjs`**: after 66edc63, leaf-wp-141.3 G8/G8c failed on bor
+  (`E_ROUNDTRIP_BYTES ... unreadable: bad GRUP size at 24`): the check's fixture plugin was TES4 + "GRUP" + 60 filler bytes,
+  which the new record parser rejects. The fixture is now one well-formed KYWD group of two records, as
+  `tests/test_spriggit.py` builds it; EXPECT lines unchanged. Then G8 `RECORDS SPRIGGIT STEP OK`, G8c `CONTROL FLAGGED
+  E_ROUNDTRIP_DIFF`. Output before the fix: `E:\SkipTracerDev\scratch\WP141\gate-leaf-wp-141.3-before-F9.txt` (bor only).
+
+Ledgers re-verified after this session (gate-check --reverify --approve, one fresh cmd shell per ledger):
+
+| Ledger | Result | Output |
+|---|---|---|
+| leaf-wp-002.2 | 40 met, G41 open (manual: the orchestrator reviews the Pipeline.cache record), as pc-followup-2.md expects | E:\SkipTracerDev\evidence\gate-check-wp002-6.txt (bor) |
+| leaf-wp-205.1 | ALL MET 34/34 (G18 read both transcripts) | E:\SkipTracerDev\evidence\gate-check-wp205-4.txt (bor) |
+| leaf-wp-141.1 | 19 met, G4 open (reads /mnt/project-files, cloud only), as before | gate-check-wp141-1-2.txt |
+| leaf-wp-141.2 | ALL MET 19/19 | gate-check-wp141-2-2.txt |
+| leaf-wp-141.3 | ALL MET 22/22 after F9 (G8, G8c failed before it) | gate-check-wp141-3-2.txt |
+
 ## Fixes made on bor (in this branch)
 
 - **F1 `tests/gates/WP-037/bor/run-ps1-fixtures.ps1`** (first run ever on bor): `Invoke-Xedit` / `Invoke-Harvest`

@@ -39,7 +39,7 @@ if (Get-Process Starfield, ModOrganizer, CreationKit -ErrorAction SilentlyContin
 $EV  = 'E:\SkipTracerDev\evidence\WP-002'
 $REV = 'E:\SkipTracerDev\repo\tests\gates\WP-002\evidence'
 $LAD = Join-Path $env:LOCALAPPDATA 'Starfield'
-$now = { (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ') }
+$now = { (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ') }   # ms: the listings carry ms, so whole seconds fail E_ORDER (bor run 1)
 $BK  = 'E:\SkipTracerBackup\localappdata-' + (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd-HHmm') + 'Z'
 function Save-Redacted([string]$f) {   # public repo: no Windows user folder name
   $t = [IO.File]::ReadAllText($f).Replace($env:USERPROFILE, 'C:\Users\USER')

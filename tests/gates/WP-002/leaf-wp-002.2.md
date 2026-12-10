@@ -7,7 +7,7 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
 - [x] G0: this ledger has zero lint errors (manual-gate warnings expected)
   CHECK: node tools/unlazy/scripts/gate-lint.mjs tests/gates/WP-002/leaf-wp-002.2.md
   EXPECT: LINT OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=ed58f240e64ee134140be67a6ea692566a993f56cf81a019cb71170fdc01fc0a; exit=0; EXPECT=matched; output-sha256=b1c9c40be7735028385d7cbc9869f21daba4627b248b19ac43eab428aac98b51; output-bytes=784; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ed58f240e64ee134140be67a6ea692566a993f56cf81a019cb71170fdc01fc0a; exit=0; EXPECT=matched; output-sha256=6a4feaa8af8834669dc2ee8071e6c826f027f724a2522b1a295ff0dee54ff58b; output-bytes=784; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [x] G1: acceptance: the first step records the Remote Control shell and the Python launcher as the ones every PC gate runs from, before any other gate runs (shell.txt is earlier than every other evidence time)
   CHECK: node tools/gates/wp-002/check-shell.mjs --evidence tests/gates/WP-002/evidence
@@ -192,15 +192,15 @@ Note (G30): moved to WP-008 under contract rev 8; the gate text is kept in docs/
   EXPECT: TOOLCHAIN PART FILLED
   EVIDENCE: automatic-evidence=v1; definition-sha256=832f11fc03475732faa9d4c4b1f153d84ff09a2d2a0d2d85d69136c203b0e22a; exit=0; EXPECT=matched; output-sha256=e01369a76fcb30a2d3ccbb2389e5ff966a059c4881d1a6b0eb2ccd3d47433947; output-bytes=22; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G39: acceptance (m0 contract rev 5, FH-11, plan/03 §2 rule 11): the hash listings of the dev session also cover %LOCALAPPDATA%\Starfield\ContentCatalog.txt: it was copied to a folder under E:\SkipTracerBackup\ before the dev session and restored after it, and its hash after the restore equals its hash before the session
+- [x] G39: acceptance (m0 contract rev 5, FH-11, plan/03 §2 rule 11): the hash listings of the dev session also cover %LOCALAPPDATA%\Starfield\ContentCatalog.txt: it was copied to a folder under E:\SkipTracerBackup\ before the dev session and restored after it, and its hash after the restore equals its hash before the session
   CHECK: node tools/gates/wp-002/check-contentcatalog.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: CONTENTCATALOG BACKED UP AND RESTORED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=7b75201237a09b55e6cee56b7ae9c868d6d89b7bae602d3142fca83bd4bf35ba; exit=0; EXPECT=matched; output-sha256=3e5af51e8455c9e15fa64a5496ddc3efae8c64d8e37971ce1a140af946b084a9; output-bytes=89; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G40: check-contentcatalog still flags fixtures/bad-cc-restore-differs on bor (positive control: a restored hash that differs from the pre-session hash)
+- [x] G40: check-contentcatalog still flags fixtures/bad-cc-restore-differs on bor (positive control: a restored hash that differs from the pre-session hash)
   CHECK: node tools/gates/wp-002/check-contentcatalog.mjs --evidence tests/gates/WP-002/fixtures/bad-cc-restore-differs --must-flag E_CHANGED
   EXPECT: CONTROL FLAGGED E_CHANGED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=3a36affbcc60f186969b983955811b0002fd39c01a1285b24ae76dc9b50b5891; exit=0; EXPECT=matched; output-sha256=6a650a0a197afc25ce990669a441aebc8db7fdb75ba6c190b7c7c5fbc90c8ac7; output-bytes=188; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [ ] G41: acceptance (milestone-zero contract revision five): Pipeline.cache is backed up the same way (in the same E:\SkipTracerBackup\ folder, hash recorded) but not restored and left out of the equality check, because both installs rebuild it; reviewer: the orchestrator reads the localappdata session record (its pipeline_cache line) and the localappdata backup and after listings in the evidence folder
   EVIDENCE: pending

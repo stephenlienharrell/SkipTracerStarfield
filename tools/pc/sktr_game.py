@@ -70,10 +70,24 @@ def localappdata() -> Path:
     return Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData" / "Local"))) / "Starfield"
 
 
+def documents() -> Path:
+    """The shell's Documents folder: on bor it is redirected to OneDrive (%USERPROFILE%\\OneDrive\\Documents), where
+    the game writes My Games; %USERPROFILE%\\Documents does not exist there (WP-141 leaf 141.5, bor finding F7)."""
+    if is_windows():
+        try:
+            import ctypes
+            buf = ctypes.create_unicode_buffer(260)
+            if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, buf) == 0 and buf.value:  # CSIDL_PERSONAL
+                return Path(buf.value)
+        except (OSError, AttributeError):
+            pass
+    return Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Documents"
+
+
 def mygames() -> Path:
     if os.environ.get("SKTR_MYGAMES"):
         return Path(os.environ["SKTR_MYGAMES"])
-    return Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Documents" / "My Games" / "Starfield"
+    return documents() / "My Games" / "Starfield"
 
 
 def backup_root() -> Path:

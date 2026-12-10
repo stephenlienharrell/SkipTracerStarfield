@@ -12,7 +12,12 @@ const d = tmp();
 const esm = path.join(d, "SkipTracer.esm");
 // a small TES4-headed file; the fake stores bytes as hex YAML like Spriggit stores records as YAML
 const head = Buffer.alloc(24); head.write("TES4", 0, "latin1"); head.writeUInt32LE(0, 4); head.writeUInt32LE(0x401, 8);
-fs.writeFileSync(esm, Buffer.concat([head, Buffer.from("GRUP"), Buffer.alloc(60, 3)]));
+// one well-formed KYWD group of two records, as tests/test_spriggit.py builds it: the 66edc63 rule parses the groups
+// (bor finding F9: the old 60 filler bytes gave "bad GRUP size at 24")
+const rec = (fid, body) => { const h = Buffer.alloc(24); h.write("KYWD", 0, "latin1"); h.writeUInt32LE(body.length, 4); h.writeUInt32LE(fid, 12); return Buffer.concat([h, body]); };
+const recs = Buffer.concat([rec(0x01000801, Buffer.from("EDID\x04\x00Bbb\x00", "latin1")), rec(0x01000800, Buffer.from("EDID\x04\x00Aaa\x00", "latin1"))]);
+const grup = Buffer.alloc(24); grup.write("GRUP", 0, "latin1"); grup.writeUInt32LE(24 + recs.length, 4); grup.write("KYWD", 8, "latin1");
+fs.writeFileSync(esm, Buffer.concat([head, grup, recs]));
 const fake = [...python(), path.join(RECORDS, "tests", "fake_spriggit.py")].join("|");
 const committed = path.join(d, "committed");
 const step = (...extra) => runPy([path.join(RECORDS, "sktr_records.py"), "spriggit", "--plugin", esm, "--work", path.join(d, "w"),

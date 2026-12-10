@@ -22,7 +22,7 @@ Scope: turn the WP-205 P5 probe (Mutagen.Bethesda.Starfield 0.54.4 wrote QUST/VM
 - [x] G2: the Python planner, validator, convert, verify, fragment and Spriggit-step unit tests all pass with no skips and no failures (count measured from the test run)
   CHECK: node tools/gates/wp-141/records/run-py-tests.mjs --dir tools/records/tests --min 30
   EXPECT: RECORDS PY TESTS OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=4bfd98ce92885402bc7a8d5e174ad56f31cf1e9e4e04e8a72fe3913945ab0c89; exit=0; EXPECT=matched; output-sha256=cdfca74a6239bc0d73d7751199b5456b45b151c6257863c81431f462d003479b; output-bytes=27; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=4bfd98ce92885402bc7a8d5e174ad56f31cf1e9e4e04e8a72fe3913945ab0c89; exit=0; EXPECT=matched; output-sha256=d6c3c4af689ee2073df45ad8340077ed9f80104abb7061f1aab6a43e85390161; output-bytes=27; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [x] G3: the plan built from the example specs holds at least one record of every brief record kind (Quest, QuestReferenceAlias, QuestLocationAlias, Global, Message, Keyword, Faction, Npc, Terminal, TerminalMenu, DialogTopic, DialogResponses), and the C# writer, the C# dumper and the README each handle every kind
   CHECK: node tools/gates/wp-141/records/check-coverage.mjs --specs tools/records/examples --root tools/records

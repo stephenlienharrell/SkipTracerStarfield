@@ -43,6 +43,19 @@ public static class RecordDumper
         foreach (var n in mod.Npcs) Add(DumpNpc(n), n);
         foreach (var tm in mod.TerminalMenus) Add(DumpTerminalMenu(tm), tm);
         foreach (var t in mod.Terminals) Add(DumpTerminal(t), t);
+        // WP-006: our interior cells, their placed references (persistent and temporary) and the navmeshes they carry.
+        foreach (var b in mod.Cells.Records)
+            foreach (var sb in b.SubBlocks)
+                foreach (var c in sb.Cells)
+                {
+                    var navIds = new List<string>();
+                    foreach (var nm in Reflect.GetEnumerable(c, "NavigationMeshes"))
+                        if (nm is IMajorRecordGetter n) { known.Add(n.FormKey); navIds.Add(Id(n)); }
+                    Add(DumpCell(c, navIds), c);
+                    var placed = Reflect.GetEnumerable(c, "Persistent").Concat(c.Temporary.Cast<object?>());
+                    foreach (var pl in placed)
+                        if (pl is IPlacedObjectGetter po) Add(DumpPlaced(po, c), po);
+                }
         // Anything else in the file is reported by kind so the diff check flags it (E_RECORD_EXTRA).
         foreach (var r in mod.EnumerateMajorRecords())
             if (!known.Contains(r.FormKey)) records.Add(Head(r.GetType().Name.Replace("BinaryOverlay", ""), r));
@@ -282,6 +295,34 @@ public static class RecordDumper
         var o = Head("Terminal", t);
         o["name"] = Text(t.Name);
         o["menu"] = Link(t.Menu);
+        o["copyFrom"] = null; // planner-only (fields.json verifyFalse)
+        return o;
+    }
+
+    static JsonObject DumpCell(ICellGetter c, List<string> navIds)
+    {
+        var o = Head("Cell", c);
+        o["name"] = Text(c.Name);
+        o["lightingTemplate"] = Reflect.LinkText(c, "LightingTemplate");
+        o["navmesh"] = navIds.Count > 0;     // planner-only in the diff (verifyFalse); read by check-cells.mjs
+        o["navmeshCount"] = navIds.Count;
+        o["navmeshIds"] = new JsonArray(navIds.Select(i => (JsonNode)JsonValue.Create(i)!).ToArray());
+        o["interior"] = (Convert.ToInt64((object?)c.Flags ?? 0) & (long)Cell.Flag.IsInteriorCell) != 0;
+        return o;
+    }
+
+    static JsonObject DumpPlaced(IPlacedObjectGetter p, ICellGetter cell)
+    {
+        var o = Head("PlacedObject", p);
+        o["cell"] = cell.FormKey.ToString();
+        o["base"] = Link(p.Base);
+        o["position"] = new JsonArray(p.Position.X, p.Position.Y, p.Position.Z);
+        o["rotation"] = new JsonArray(CellWriter.Deg(p.Rotation.X), CellWriter.Deg(p.Rotation.Y), CellWriter.Deg(p.Rotation.Z));
+        o["scale"] = Reflect.GetValue(p, "Scale", optional: true) is float s ? s : 1f;
+        var flags = new List<string>();
+        if ((p.MajorRecordFlagsRaw & CellWriter.FlagInitiallyDisabled) != 0) flags.Add("InitiallyDisabled");
+        if ((p.MajorRecordFlagsRaw & CellWriter.FlagPersistent) != 0) flags.Add("Persistent");
+        o["flags"] = new JsonArray(flags.Select(f => (JsonNode)JsonValue.Create(f)!).ToArray());
         return o;
     }
 }

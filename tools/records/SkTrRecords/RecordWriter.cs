@@ -15,8 +15,10 @@ public static class RecordWriter
 {
     const StarfieldRelease Release = StarfieldRelease.Starfield;
 
-    /// <summary>Build the mod. copySource resolves a vanilla NPC for copyFrom (null when no game data is given).</summary>
-    public static StarfieldMod Build(JsonObject plan, Func<FormKey, INpcGetter?>? copySource = null)
+    /// <summary>Build the mod. copySource resolves a vanilla NPC for copyFrom, terminalSource a vanilla terminal base
+    /// (both null when no game data is given).</summary>
+    public static StarfieldMod Build(JsonObject plan, Func<FormKey, INpcGetter?>? copySource = null,
+        Func<FormKey, ITerminalGetter?>? terminalSource = null)
     {
         var modKey = ModKey.FromFileName(Plan.Str(plan, "plugin")!);
         var mod = new StarfieldMod(modKey, Release);
@@ -25,6 +27,7 @@ public static class RecordWriter
 
         var quests = new Dictionary<string, Quest>();
         var topics = new Dictionary<string, DialogTopic>();
+        var cells = new Dictionary<string, Cell>();
         var records = Plan.Arr(plan, "records");
         // Pass 1: every record except topics and INFOs, so nesting can find its parent.
         foreach (var node in records)
@@ -47,9 +50,15 @@ public static class RecordWriter
                     break;
                 case "Npc": WriteNpc(mod, r, fk, edid, copySource); break; // adds itself (DuplicateInAsNewRecord adds a copy)
                 case "TerminalMenu": mod.TerminalMenus.Add(WriteTerminalMenu(r, fk, edid)); break;
-                case "Terminal": mod.Terminals.Add(WriteTerminal(r, fk, edid)); break;
+                case "Terminal": WriteTerminal(mod, r, fk, edid, terminalSource); break; // adds itself (a copy is added by DuplicateInAsNewRecord)
+                case "Cell":
+                    var cell = WriteCell(r, fk, edid);
+                    cells[fk.ToString()] = cell;
+                    CellWriter.AddCell(mod, cell);
+                    break;
                 case "DialogTopic":
                 case "DialogResponses":
+                case "PlacedObject":
                     break;
                 default: throw new InvalidDataException($"E_KIND: unknown record kind {kind} ({edid})");
             }
@@ -75,6 +84,17 @@ public static class RecordWriter
             var owner = Plan.Str(r, "topic")!;
             if (!topics.TryGetValue(owner, out var t)) throw new InvalidDataException($"E_UNRESOLVED: INFO {info.EditorID} topic {owner}");
             t.Responses.Add(info);
+        }
+        // Pass 3: placed references into their cells (ours only; the planner refuses refs anywhere else, D26).
+        foreach (var node in records)
+        {
+            var r = node!.AsObject();
+            if (Plan.Str(r, "kind") != "PlacedObject") continue;
+            var fk = Plan.Key(r, "formId", modKey);
+            var p = WritePlaced(r, fk, Plan.Str(r, "editorId"));
+            var owner = Plan.Str(r, "cell")!;
+            if (!cells.TryGetValue(owner, out var c)) throw new InvalidDataException($"E_UNRESOLVED: ref {p.EditorID} cell {owner}");
+            CellWriter.Place(c, p);
         }
         mod.ModHeader.Stats.NextFormID = maxId + 1;
         return mod;
@@ -387,12 +407,70 @@ public static class RecordWriter
         return tm;
     }
 
-    static Terminal WriteTerminal(JsonObject r, FormKey fk, string? edid)
+    static Terminal WriteTerminal(StarfieldMod mod, JsonObject r, FormKey fk, string? edid, Func<FormKey, ITerminalGetter?>? source)
     {
-        var t = new Terminal(fk, Release) { EditorID = edid };
+        Terminal t;
+        var copyFrom = Plan.KeyOrNull(r, "copyFrom");
+        if (copyFrom != null)
+        {
+            // WP-006: a vanilla terminal base gives the model, sounds and keywords; its own scripts are dropped.
+            var src = source?.Invoke(copyFrom.Value)
+                ?? throw new InvalidDataException($"E_NO_DATA: {edid} copies {copyFrom}; give --data <game Data folder> (bor) to copy a vanilla terminal");
+            t = mod.Terminals.DuplicateInAsNewRecord(src, edid, fk);
+            CellWriter.DropScripts(t);
+        }
+        else
+        {
+            t = new Terminal(fk, Release) { EditorID = edid };
+            mod.Terminals.Add(t);
+        }
         var name = Plan.Str(r, "name");
         if (name != null) t.Name = name;
         t.Menu.SetTo(Plan.Key(r, "menu"));
         return t;
+    }
+
+    // ------------------------------------------------------------ cells and placed references (WP-006)
+
+    /// <summary>"navmesh" (planner-only) is honoured by CellWriter.ImportNavmeshes after Build, from a CK-saved copy.</summary>
+    public static bool WantsNavmesh(JsonObject r) => Plan.Bool(r, "navmesh");
+
+    static Cell WriteCell(JsonObject r, FormKey fk, string? edid)
+    {
+        var c = new Cell(fk, Release) { EditorID = edid, Flags = Cell.Flag.IsInteriorCell };
+        var name = Plan.Str(r, "name");
+        if (name != null) c.Name = name;
+        var lt = Plan.KeyOrNull(r, "lightingTemplate");
+        if (lt != null) Reflect.SetLink(c, "LightingTemplate", lt.Value);
+        return c;
+    }
+
+    static PlacedObject WritePlaced(JsonObject r, FormKey fk, string? edid)
+    {
+        var p = new PlacedObject(fk, Release) { EditorID = edid };
+        p.Base.SetTo(Plan.Key(r, "base"));
+        var pos = Vec(r, "position");
+        var rot = Vec(r, "rotation"); // degrees in the plan, radians in the record
+        p.Position = new P3Float(pos[0], pos[1], pos[2]);
+        p.Rotation = new P3Float(CellWriter.Rad(rot[0]), CellWriter.Rad(rot[1]), CellWriter.Rad(rot[2]));
+        var scale = Plan.HasValue(r, "scale") ? (float)Plan.Num(r, "scale") : 1f;
+        if (Math.Abs(scale - 1f) > 1e-6) Reflect.SetValue(p, "Scale", scale);
+        foreach (var f in Plan.Arr(r, "flags"))
+        {
+            switch (f!.GetValue<string>())
+            {
+                case "Persistent": p.MajorRecordFlagsRaw |= CellWriter.FlagPersistent; break;
+                case "InitiallyDisabled": p.MajorRecordFlagsRaw |= CellWriter.FlagInitiallyDisabled; break;
+                case var x: throw new InvalidDataException($"E_ENUM: placed reference flag {x}");
+            }
+        }
+        return p;
+    }
+
+    static float[] Vec(JsonObject r, string k)
+    {
+        var a = Plan.Arr(r, k);
+        if (a.Count != 3) throw new InvalidDataException($"E_REQUIRED: {k} needs three numbers");
+        return a.Select(v => (float)v!.GetValue<double>()).ToArray();
     }
 }

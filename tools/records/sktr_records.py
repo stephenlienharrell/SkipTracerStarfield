@@ -11,6 +11,10 @@ Commands (paths default to tools/records/records.config.json, relative to the re
   header     print and check a plugin header (masters only Starfield.esm / SFBGS003.esm)
   spriggit   Spriggit serialize/deserialize/serialize round trip and diff against a committed tree
   build      plan -> write -> dump -> verify -> convert -> header [-> fragments] [-> spriggit]
+             --navmesh-from <CK-saved copy of the work .esp> --navmesh-block WP-NNN: carry the planned cells' navmeshes
+             (WP-006) and reserve their FormIDs in the lock ("reserved"; --frozen then needs them already reserved)
+  next-free  --block WP-NNN: the next FormID of a block that the lock does not hold (for write --next-formid before a
+             CK session, so the records the CK adds start inside the block)
 Exit 0 on success; errors print one line per finding as CODE: where: message and exit 1.
 """
 from __future__ import annotations
@@ -84,6 +88,7 @@ def run_cs(cfg, args, data=None):
     sys.stderr.write(r.stderr)
     if r.returncode != 0:
         fail([f"E_WRITER: {' '.join(args[:1])} exited {r.returncode}"], r.returncode)
+    return r.stdout
 
 
 def data_dir(a, cfg):
@@ -93,8 +98,57 @@ def data_dir(a, cfg):
     return d if Path(d).is_dir() else None
 
 
+def block_range(cfg, name):
+    b = (cfg.get("blocks") or {}).get(name)
+    if not b:
+        fail([f"E_BLOCK: config: no block {name}"])
+    return b["first"], b["last"]
+
+
 def cmd_write(a, cfg):
-    run_cs(cfg, ["write", "--plan", str(repo_path(a.plan)), "--out", str(repo_path(a.out))], data_dir(a, cfg))
+    args = ["write", "--plan", str(repo_path(a.plan)), "--out", str(repo_path(a.out))]
+    if getattr(a, "navmesh_from", None):
+        lo, hi = block_range(cfg, a.navmesh_block)
+        args += ["--navmesh-from", str(repo_path(a.navmesh_from)), "--navmesh-range", f"{lo}-{hi}"]
+    if getattr(a, "next_formid", None):
+        args += ["--next-formid", a.next_formid]
+    return run_cs(cfg, args, data_dir(a, cfg))
+
+
+def navmesh_ids(out_text):
+    """{FormID: cell} from the writer's NAVMESH lines."""
+    ids = {}
+    for line in out_text.splitlines():
+        if line.startswith("NAVMESH "):
+            parts = dict(x.split("=", 1) for x in line.split()[2:] if "=" in x)
+            for i in parts.get("ids", "").split(","):
+                if i:
+                    ids[i] = "NavigationMesh of " + line.split()[1]
+    return ids
+
+
+def reserve_navmeshes(cfg, lock_path, ids, frozen):
+    lock = planner.load_json(lock_path)
+    reserved = dict(lock.get("reserved") or {})
+    new = {k: v for k, v in ids.items() if reserved.get(k) != v}
+    if not new:
+        return
+    if frozen:
+        fail([f"E_LOCK_CHANGED: lock: navmesh {k} ({v}) is not reserved in the lock; run the build once without --frozen" for k, v in sorted(new.items())])
+    reserved.update(new)
+    lock["reserved"] = dict(sorted(reserved.items()))
+    lock_path.write_text(planner.dumps(lock), encoding="utf-8", newline="\n")
+    print(f"LOCK RESERVED navmesh ids={','.join(sorted(new))}")
+
+
+def cmd_next_free(a, cfg):
+    lock_path = repo_path(a.lock or cfg["lockFile"])
+    lock = planner.load_json(lock_path) if lock_path.exists() else {}
+    try:
+        nxt, lo, hi = planner.Planner(cfg).next_free(lock, a.block)
+    except planner.PlanError as e:
+        fail(e.errors)
+    print(f"NEXT FREE block={a.block} range={lo:06X}-{hi:06X} next={nxt:06X}")
 
 
 def cmd_dump(a, cfg):
@@ -159,7 +213,13 @@ def cmd_build(a, cfg):
     ns = argparse.Namespace(specs=a.specs, lock=a.lock, out=str(out / "plan.json"), frozen=a.frozen, no_lock_write=False)
     cmd_plan(ns, cfg)
     esp_path, esm_path = out / cfg["plugin"], out / cfg["esm"]
-    cmd_write(argparse.Namespace(plan=str(out / "plan.json"), out=str(esp_path), data=a.data), cfg)
+    if a.navmesh_from and not a.navmesh_block:
+        fail(["E_REQUIRED: --navmesh-from needs --navmesh-block WP-NNN (the cells' FormID block)"], 2)
+    written = cmd_write(argparse.Namespace(plan=str(out / "plan.json"), out=str(esp_path), data=a.data,
+                                           navmesh_from=a.navmesh_from, navmesh_block=a.navmesh_block,
+                                           next_formid=a.next_formid), cfg) or ""
+    if a.navmesh_from:
+        reserve_navmeshes(cfg, repo_path(a.lock or cfg["lockFile"]), navmesh_ids(written), a.frozen)
     cmd_dump(argparse.Namespace(plugin=str(esp_path), out=str(out / "dump.json"), plan=str(out / "plan.json"), data=a.data), cfg)
     cmd_verify(argparse.Namespace(plan=str(out / "plan.json"), dump=str(out / "dump.json")), cfg)
     cmd_convert(argparse.Namespace(input=str(esp_path), out=str(esm_path)), cfg)
@@ -183,6 +243,9 @@ def main(argv=None):
     p.add_argument("--plan", required=True), p.add_argument("--out", required=True)
     p = sub.add_parser("write")
     p.add_argument("--plan", required=True), p.add_argument("--out", required=True), p.add_argument("--data")
+    p.add_argument("--navmesh-from"), p.add_argument("--navmesh-block"), p.add_argument("--next-formid")
+    p = sub.add_parser("next-free")
+    p.add_argument("--block", required=True), p.add_argument("--lock")
     p = sub.add_parser("dump")
     p.add_argument("--plugin", required=True), p.add_argument("--out", required=True), p.add_argument("--plan", required=True)
     p.add_argument("--data")
@@ -202,10 +265,14 @@ def main(argv=None):
     p.add_argument("--fragments", help="write stage-fragment .psc files under this folder (e.g. scripts/Source)")
     p.add_argument("--spriggit", action="store_true"), p.add_argument("--spriggit-cli")
     p.add_argument("--spriggit-compare"), p.add_argument("--spriggit-update", action="store_true")
+    p.add_argument("--navmesh-from", help="CK-saved copy of the work .esp whose cell navmeshes the build carries (WP-006)")
+    p.add_argument("--navmesh-block", help="the FormID block the carried navmeshes must lie in, e.g. WP-006")
+    p.add_argument("--next-formid", help="header NextObjectID of the work .esp (hex), for a CK session")
     a = ap.parse_args(argv)
     cfg = planner.load_config(a.config)
     {"plan": cmd_plan, "fragments": cmd_fragments, "write": cmd_write, "dump": cmd_dump, "verify": cmd_verify,
-     "convert": cmd_convert, "header": cmd_header, "spriggit": cmd_spriggit, "build": cmd_build}[a.cmd](a, cfg)
+     "convert": cmd_convert, "header": cmd_header, "spriggit": cmd_spriggit, "build": cmd_build,
+     "next-free": cmd_next_free}[a.cmd](a, cfg)
 
 
 if __name__ == "__main__":

@@ -33,9 +33,13 @@ LOCK_FORMAT = "sktr-records-lock/1"
 # Assembled at run time so the word never appears in the repo (AGENTS.md, D131).
 _BANNED = ("ne" + "mesis",)
 
-KNOWN_KINDS = ("Global", "Keyword", "Faction", "Message", "Quest", "Npc", "TerminalMenu", "Terminal")
+KNOWN_KINDS = ("Global", "Keyword", "Faction", "Message", "Quest", "Npc", "TerminalMenu", "Terminal", "Cell")
 NESTED_KINDS = ("DialogTopic", "DialogResponses")
-PLACED_KINDS = ("Cell", "PlacedNpc", "PlacedObject", "Worldspace", "PlacedRef")
+# Placed references exist only inside one of our own interior Cell specs ("refs"; WP-006, D26: never in a vanilla
+# cell). A placed reference at the top level, an exterior cell or a worldspace is rejected.
+PLACED_KINDS = ("PlacedNpc", "PlacedObject", "Worldspace", "PlacedRef", "ExteriorCell")
+# Highest number of refs one of our cells may hold (a test or holding cell, not a level).
+MAX_CELL_REFS = 512
 
 FORMKEY_RE = re.compile(r"^([0-9A-Fa-f]{1,8}):([^:/\\]+\.(?:esm|esp|esl))$")
 EDID_RE = re.compile(r"^SkTr_[A-Za-z0-9_]+$")
@@ -254,8 +258,8 @@ class Planner:
         for where, spec in specs:
             kind = spec.get("kind")
             if kind in PLACED_KINDS:
-                self.err("E_PLACED_REF", where, f"{kind}: the generator writes no cells or placed references "
-                         "(D26: no refs in vanilla cells; the holding cell stays a CK step)")
+                self.err("E_PLACED_REF", where, f"{kind}: placed references are written only inside one of our own "
+                         "interior Cell specs (refs), never at the top level, in an exterior or in a vanilla cell (D26)")
                 continue
             if kind in NESTED_KINDS:
                 self.err("E_NESTING", where, f"{kind} records go inside their quest spec (topics/responses)")
@@ -284,6 +288,19 @@ class Planner:
                             self.err("E_TYPE", rw, "response must be a mapping")
                             continue
                         self.add("DialogResponses", rw, r, parent=t.get("editorId"))
+            if kind == "Cell":
+                refs = spec.get("refs") or []
+                if not isinstance(refs, list):
+                    self.err("E_TYPE", f"{where}.refs", "refs must be a list")
+                    refs = []
+                if len(refs) > MAX_CELL_REFS:
+                    self.err("E_RANGE", f"{where}.refs", f"{len(refs)} refs; one cell holds at most {MAX_CELL_REFS}")
+                for ri, r in enumerate(refs):
+                    rw = f"{where}.refs[{ri}]"
+                    if not isinstance(r, dict):
+                        self.err("E_TYPE", rw, "ref must be a mapping")
+                        continue
+                    self.add("PlacedObject", rw, r, parent=spec.get("editorId"))
 
     # ------------------------------------------------------------ FormIDs
     def assign_ids(self, lock, frozen):
@@ -295,7 +312,12 @@ class Planner:
         if lock.get("plugin") != self.plugin:
             self.err("E_LOCK", "lock", f"lock is for {lock.get('plugin')}, config plugin is {self.plugin}")
         ids, retired = lock.setdefault("ids", {}), lock.setdefault("retired", {})
+        # "reserved": FormIDs the generator does not plan but the plugin holds (the navmeshes a CK session made inside
+        # a block, WP-006); they are never handed to a record.
+        reserved = lock.get("reserved") or {}
         used = {}
+        for e, v in reserved.items():
+            used[int(e, 16)] = f"reserved {v}"
         for table in (ids, retired):
             for e, v in table.items():
                 fid = int(v["formId"], 16)
@@ -367,6 +389,24 @@ class Planner:
         if frozen and changed:
             self.err("E_LOCK_CHANGED", "lock", "the specs need new or retired FormIDs but --frozen was given")
         return lock, changed
+
+    def next_free(self, lock, block_name):
+        """The next FormID of a block not held by the lock (ids, retired or reserved): the header NextObjectID for a CK
+        session, so the records the CK adds (navmeshes) start inside the block (WP-006)."""
+        first, last = int(self.cfg["firstFormId"], 16), int(self.cfg["lastFormId"], 16)
+        blocks = self.parse_blocks(first, last)
+        if block_name not in blocks:
+            raise PlanError([f"E_BLOCK: config: block '{block_name}' is not in the config's blocks"])
+        lo, hi = blocks[block_name]
+        taken = set()
+        for table in ("ids", "retired"):
+            taken |= {int(v["formId"], 16) for v in (lock or {}).get(table, {}).values()}
+        taken |= {int(k, 16) for k in (lock or {}).get("reserved", {})}
+        inside = [f for f in taken if lo <= f <= hi]
+        nxt = (max(inside) + 1) if inside else lo
+        if nxt > hi:
+            raise PlanError([f"E_RANGE: block {block_name} ({lo:06X}..{hi:06X}) is full"])
+        return nxt, lo, hi
 
     def parse_blocks(self, first, last):
         """{name: (first, last)} from the config's "blocks" map; ranges inside the medium-master range, no overlaps."""
@@ -699,9 +739,58 @@ class Planner:
                 "bodyTexts": bodies, "items": items}
 
     def build_terminal(self, w, s):
-        self.check_keys(w, "Terminal", s, {"kind", "editorId", "name", "menu", "notes"},
+        # copyFrom: duplicate a vanilla terminal base (model, sounds, keywords) and set our menu and name; the copy's
+        # own scripts are dropped (needs --data on bor, like a copied NPC). Our own model paths are not supported.
+        self.check_keys(w, "Terminal", s, {"kind", "editorId", "name", "menu", "copyFrom", "notes"},
                         unsupported_keys={"scripts", "fragments", "model", "keywords"})
-        return {"name": self.text(w, s.get("name"), "name"), "menu": self.ref(w, s.get("menu"), "menu", ("TerminalMenu",), nullable=False)}
+        copy = s.get("copyFrom")
+        if copy is not None and not (isinstance(copy, str) and FORMKEY_RE.match(copy)):
+            self.err("E_TYPE", w, "copyFrom names a vanilla terminal by FormKey ('XXXXXX:Starfield.esm')")
+        return {"name": self.text(w, s.get("name"), "name"), "menu": self.ref(w, s.get("menu"), "menu", ("TerminalMenu",), nullable=False),
+                "copyFrom": self.ref(w, copy, "copyFrom", ("Terminal",))}
+
+    def build_cell(self, w, s):
+        """One of our own interior cells (WP-006; D26: we never place refs in a vanilla cell). Its refs are flattened
+        into PlacedObject records with their own locked FormIDs. navmesh: true asks the build to carry the cell's
+        navmesh from a CK-saved copy of the work plugin (sktr_records.py build --navmesh-from); the plan cannot know
+        its content, so the field is planner-only (fields.json verifyFalse); the dump reports navmesh (any carried) and
+        navmeshCount, which tools/gates/wp-006/check-cells.mjs reads."""
+        self.check_keys(w, "Cell", s, {"kind", "editorId", "name", "lightingTemplate", "navmesh", "refs", "notes"},
+                        unsupported_keys={"worldspace", "grid", "exterior", "water", "location", "encounterZone",
+                                          "acousticSpace", "music", "regions", "ownership", "landscape"})
+        return {"name": self.text(w, s.get("name"), "name"),
+                "lightingTemplate": self.ref(w, s.get("lightingTemplate"), "lightingTemplate"),
+                "navmesh": self.boolean(w, s.get("navmesh"), "navmesh")}
+
+    def vec3(self, w, value, field, default):
+        if value is None:
+            return list(default)
+        if not (isinstance(value, list) and len(value) == 3 and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in value)):
+            self.err("E_TYPE", w, f"{field} must be a list of three numbers [x, y, z]")
+            return list(default)
+        return [float(v) for v in value]
+
+    def build_placed(self, w, s, parent):
+        self.check_keys(w, "PlacedObject", s, {"editorId", "base", "position", "rotation", "scale", "persistent",
+                                                "initiallyDisabled", "notes"},
+                        unsupported_keys={"linkedRefs", "teleport", "door", "mapMarker", "lock", "ownership",
+                                          "enableParent", "scripts", "keywords", "count", "packIn"})
+        rot = self.vec3(w, s.get("rotation"), "rotation", (0.0, 0.0, 0.0))
+        for v in rot:
+            if not -360.0 <= v <= 360.0:
+                self.err("E_RANGE", w, f"rotation {v} is outside -360..360 degrees")
+        scale = self.number(w, s.get("scale"), "scale", 1.0)
+        if not 0.01 <= scale <= 10.0:
+            self.err("E_RANGE", w, f"scale {scale} outside 0.01..10")
+        flags = []
+        if self.boolean(w, s.get("persistent"), "persistent"):
+            flags.append("Persistent")
+        if self.boolean(w, s.get("initiallyDisabled"), "initiallyDisabled"):
+            flags.append("InitiallyDisabled")
+        return {"cell": self.ref(w, parent, "cell", ("Cell",), nullable=False),
+                "base": self.ref(w, s.get("base"), "base", ("Terminal",), nullable=False),
+                "position": self.vec3(w, s.get("position"), "position", (0.0, 0.0, 0.0)),
+                "rotation": rot, "scale": scale, "flags": sorted(flags)}
 
     # ------------------------------------------------------------ references
     def resolve(self, value, masters_used):
@@ -764,7 +853,7 @@ class Planner:
         lock, changed = self.assign_ids(lock, frozen)
         builders = {"Global": self.build_global, "Keyword": self.build_keyword, "Faction": self.build_faction,
                     "Message": self.build_message, "Npc": self.build_npc, "TerminalMenu": self.build_terminal_menu,
-                    "Terminal": self.build_terminal}
+                    "Terminal": self.build_terminal, "Cell": self.build_cell}
         out = []
         for r in self.records:
             w, s, kind = r["where"], r["spec"], r["kind"]
@@ -777,6 +866,8 @@ class Planner:
                 body = self.build_topic(w, s, r["parent"])
             elif kind == "DialogResponses":
                 body = self.build_info(w, s, r["parent"])
+            elif kind == "PlacedObject":
+                body = self.build_placed(w, s, r["parent"])
             else:
                 body = builders[kind](w, s)
             rec = {"kind": kind, "editorId": edid, "formId": r["formId"], **body}

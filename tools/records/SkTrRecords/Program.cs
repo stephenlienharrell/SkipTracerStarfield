@@ -1,5 +1,7 @@
 // SkTrRecords: the C# half of the Skip Tracer records generator (WP-141 leaf 141.3).
 //   write --plan plan.json --out SkipTracer.esp [--data <game Data>]   plan -> mode-B work file
+//         [--navmesh-from <CK-saved copy of the work file> --navmesh-range <lo>-<hi>]   carry the cells' navmeshes (WP-006)
+//         [--next-formid <hex>]   header NextObjectID for a CK session (new CK records then start inside our block)
 //   dump  --plugin X.esp --out dump.json --plan plan.json [--data <game Data>]   plugin -> plan-shaped JSON
 // Without --data the master styles come from the plan's masterStyles (Starfield.esm Full, SFBGS003.esm Medium),
 // so no game files are needed; copyFrom NPCs need --data. Normally run through tools/records/sktr_records.py.
@@ -27,7 +29,18 @@ public static class Program
                     {
                         var plan = Plan.Load(Opt("--plan") ?? throw new ArgumentException("--plan"));
                         var outPath = Opt("--out") ?? throw new ArgumentException("--out");
-                        var mod = RecordWriter.Build(plan, data == null ? null : CopySource(data, plan));
+                        var mod = RecordWriter.Build(plan, data == null ? null : CopySource(data, plan),
+                            data == null ? null : TerminalSource(data));
+                        var navFrom = Opt("--navmesh-from");
+                        if (navFrom != null)
+                        {
+                            var range = (Opt("--navmesh-range") ?? throw new ArgumentException("--navmesh-range <lo>-<hi> (hex)")).Split('-');
+                            var carried = CellWriter.ImportNavmeshes(mod, plan, navFrom, Convert.ToUInt32(range[0], 16), Convert.ToUInt32(range[1], 16));
+                            foreach (var (cell, ids) in carried)
+                                Console.WriteLine($"NAVMESH {cell} count={ids.Count} ids={string.Join(",", ids.Select(i => i.ToString("X6")))}");
+                        }
+                        var next = Opt("--next-formid");
+                        if (next != null) mod.ModHeader.Stats.NextFormID = Convert.ToUInt32(next, 16);
                         Io.Write(mod, plan, outPath, data);
                         Console.WriteLine($"WRITE OK {outPath} records={mod.EnumerateMajorRecords().Count()} bytes={new FileInfo(outPath).Length}");
                         return 0;
@@ -60,23 +73,29 @@ public static class Program
         return 2;
     }
 
-    /// <summary>Vanilla NPC lookup for copyFrom: opens each allowed master from the game's Data folder once.</summary>
-    static Func<FormKey, INpcGetter?> CopySource(string data, JsonObject plan)
+    static readonly Dictionary<ModKey, IStarfieldModDisposableGetter> Open = new();
+
+    /// <summary>Opens an allowed master from the game's Data folder once (null when the file is not there).</summary>
+    static IStarfieldModDisposableGetter? Master(string data, ModKey key)
     {
-        var open = new Dictionary<ModKey, IStarfieldModDisposableGetter>();
-        return fk =>
+        if (!Open.TryGetValue(key, out var m))
         {
-            if (!open.TryGetValue(fk.ModKey, out var m))
-            {
-                var path = Path.Combine(data, fk.ModKey.FileName.String);
-                if (!File.Exists(path)) return null;
-                m = StarfieldMod.Create(StarfieldRelease.Starfield).FromPath(path)
-                    .WithLoadOrderFromHeaderMasters().WithDataFolder(data).Construct();
-                open[fk.ModKey] = m;
-            }
-            return m.Npcs.FirstOrDefault(n => n.FormKey == fk);
-        };
+            var path = Path.Combine(data, key.FileName.String);
+            if (!File.Exists(path)) return null;
+            m = StarfieldMod.Create(StarfieldRelease.Starfield).FromPath(path)
+                .WithLoadOrderFromHeaderMasters().WithDataFolder(data).Construct();
+            Open[key] = m;
+        }
+        return m;
     }
+
+    /// <summary>Vanilla NPC lookup for copyFrom.</summary>
+    static Func<FormKey, INpcGetter?> CopySource(string data, JsonObject plan) =>
+        fk => Master(data, fk.ModKey)?.Npcs.FirstOrDefault(n => n.FormKey == fk);
+
+    /// <summary>Vanilla terminal base lookup for a Terminal's copyFrom (WP-006).</summary>
+    static Func<FormKey, ITerminalGetter?> TerminalSource(string data) =>
+        fk => Master(data, fk.ModKey)?.Terminals.FirstOrDefault(t => t.FormKey == fk);
 }
 
 public static class Io

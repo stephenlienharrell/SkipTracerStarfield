@@ -2,10 +2,10 @@
 
 OWNS: docs/parts/WP-002/**, tests/gates/WP-002/evidence/**, tests/gates/WP-002/leaf-wp-002.2.md
 
-Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 session writes to E:\SkipTracerDev\evidence\WP-002\ and copies to tests/gates/WP-002/evidence/ (file names and formats: tests/gates/WP-002/EVIDENCE-SPEC.md), plus docs/parts/WP-002/toolchain.md, ck-paths.md and first-hour.md. Notes: the WP-002 block is snapshotted whole in tests/gates/WP-002/wp-002-block.md; scripts and fixtures come from leaf-wp-002.1 (cloud), which must be VERIFIED first. Run on bor from the repo checkout E:\SkipTracerDev\repo\ in the shell recorded in shell.txt (pass --shell <gate_check_shell> unless it is default): node tools/unlazy/scripts/gate-check.mjs --root . --cwd . --timeout 1800 --reverify --approve .unlazy/m0/gates/leaf-wp-002.2.md . A re-verify from another shell or PATH fails G38 and is not evidence. The three computer-use approval tests are manual (the orchestrator reads approval-tests.md); every other clause is runnable.
+Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 session writes to E:\SkipTracerDev\evidence\WP-002\ and copies to tests/gates/WP-002/evidence/ (file names and formats: tests/gates/WP-002/EVIDENCE-SPEC.md), plus docs/parts/WP-002/toolchain.md, ck-paths.md and first-hour.md. Notes: the WP-002 block is snapshotted whole in tests/gates/WP-002/wp-002-block.md; scripts and fixtures come from leaf-wp-002.1 (cloud), which must be VERIFIED first. Run on bor from the repo checkout E:\SkipTracerDev\repo\ in the shell recorded in shell.txt (pass --shell <gate_check_shell> unless it is default): node tools/unlazy/scripts/gate-check.mjs --root . --cwd . --timeout 1800 --reverify --approve tests/gates/WP-002/leaf-wp-002.2.md . A re-verify from another shell or PATH fails G38 and is not evidence. The three computer-use approval tests are manual (the orchestrator reads approval-tests.md); every other clause is runnable.
 
 - [ ] G0: this ledger has zero lint errors (manual-gate warnings expected)
-  CHECK: node tools/unlazy/scripts/gate-lint.mjs .unlazy/m0/gates/leaf-wp-002.2.md
+  CHECK: node tools/unlazy/scripts/gate-lint.mjs tests/gates/WP-002/leaf-wp-002.2.md
   EXPECT: LINT OK
   EVIDENCE: pending
 
@@ -19,7 +19,7 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
   EXPECT: NODE ON PATH OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=32639a208dac822b53cd6fddf6bdf2c4a04f3ee44f12f8fd51effe029665ab5a; exit=0; EXPECT=matched; output-sha256=4d138eac0239e9cc87c8a87200c8015f620005b5cf4b06eae791e516e31cbeb0; output-bytes=16; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G3: acceptance: every tool in §2.11 is installed at a recorded version that meets its §2.11 target (version listing tool-versions.json, targets parsed from pins-2.11.md; SF1Edit re-hashed live)
+- [ ] G3: acceptance (contract rev 7): every tool in §2.11 is installed at a recorded version that meets its §2.11 target (version listing tool-versions.json, targets parsed from pins-2.11.md; SF1Edit re-hashed live); the drvictorvs MO2 Starfield plugin fix is skipped (Stephen option a, 2026-12-09), recorded as its row's object with status "skipped (option a)", the same wording as G15
   CHECK: node tools/gates/wp-002/check-tool-versions.mjs --evidence tests/gates/WP-002/evidence --live
   EXPECT: TOOL VERSIONS MATCH 2.11
   EVIDENCE: pending
@@ -79,7 +79,7 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
   EXPECT: CK UPDATED BEFORE COPY
   EVIDENCE: automatic-evidence=v1; definition-sha256=b43831a1194329d9f787ec887a99c88b4ea63800324648851d9a9eb7e1473c5c; exit=0; EXPECT=matched; output-sha256=9ba6b8ba8f0bf80c662f09ebe3185b063d902a99754b0f7f8c46233b2500c1ae; output-bytes=23; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G15: acceptance (D220, O7): MO2 and the plugin fix came from a fresh download
+- [ ] G15: acceptance (D220, O7; contract rev 6): MO2 came from a fresh download; the drvictorvs plugin fix is skipped (Stephen option a, 2026-12-09: plugins.txt restored from a template instead), recorded in mo2-download.md as plugin_fix: skipped (option a); a fix download, if one is recorded instead, must be fresh too
   CHECK: node tools/gates/wp-002/check-mo2-fresh.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: MO2 FRESH DOWNLOAD
   EVIDENCE: pending
@@ -114,7 +114,7 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
   EXPECT: CONTROL FLAGGED E_SFSE_LOADER
   EVIDENCE: automatic-evidence=v1; definition-sha256=74cbfaf39415c42d11e17a8d263641824544662c98a466f1a6e80732c6fab963; exit=0; EXPECT=matched; output-sha256=5e5abcc82b836744b1b78e2a7d835ed0aaaae99bc487ab390ceffd5d435e1236; output-bytes=73; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G22: acceptance (plan/03): nothing written under the Wabbajack instance (before and after listings of its top level and profiles equal)
+- [ ] G22: acceptance (plan/03; contract rev 6): nothing written under the Wabbajack instance (before and after listings of its top level and profiles folder, MO2\profiles\ on bor, equal in names, types, sizes and times; the older 2026-12-09 listing format is normalised to the same fields)
   CHECK: node tools/gates/wp-002/check-wabbajack-unchanged.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: WABBAJACK UNCHANGED
   EVIDENCE: pending
@@ -129,7 +129,7 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
   EXPECT: CK PATHS RECORDED
   EVIDENCE: pending
 
-- [ ] G25: acceptance (P-02): CreationKitCustom.ini as plan/03 §3.3 gives it and CKPE are installed and recorded
+- [ ] G25: acceptance (P-02; contract rev 7): CreationKitCustom.ini as plan/03 §3.3 gives it and CKPE are installed and recorded; §3.3 names no keys and no path format, so the Papyrus folders may use / or \, and FaceGen export is either a FaceGen key in the ini or, when no CK ini on bor has one, the ckpe.md finding facegen_ini_key: none (searched: ...) naming the dev copy's CreationKit.ini (docs/parts/WP-002/gate-decisions.md)
   CHECK: node tools/gates/wp-002/check-ck-ini-ckpe.mjs --evidence tests/gates/WP-002/evidence --toolchain docs/parts/WP-002/toolchain.md
   EXPECT: CK INI AND CKPE RECORDED
   EVIDENCE: pending

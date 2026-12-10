@@ -1,12 +1,894 @@
 # format: sktr-listing v1
 # root: E:\Wabbajack\My Starfield List
-# recorded_utc: 2026-12-10T04:38:00.405Z
+# recorded_utc: 2026-12-10T14:28:24.514Z
 # hashes: no
-# max_depth: 1
-# full: profiles
+# max_depth: 2
+# full: MO2\profiles
 # host: win32
 D	_project	-	2026-12-06T22:36:45.573Z	-
+D	_project\__pycache__	-	2026-12-05T01:16:51.551Z	-
+D	_project\_excluded	-	2026-12-04T21:30:22.494Z	-
+F	_project\aiss-fetch.csv	65	2026-12-05T01:13:38.778Z	-
+D	_project\aiss-research	-	2026-12-05T01:13:51.196Z	-
+F	_project\apply_batch2.py	3562	2026-12-06T18:53:41.839Z	-
+F	_project\apply_kzpatch.py	1115	2026-12-06T20:10:09.494Z	-
+F	_project\arclist.py	449	2026-12-06T17:36:49.640Z	-
+D	_project\backups	-	2026-12-06T22:09:28.189Z	-
+F	_project\batch1_map.tsv	1886	2026-12-06T18:52:54.490Z	-
+F	_project\bstep.py	720	2026-12-04T23:34:17.576Z	-
+F	_project\build-changes.csv	6787	2026-12-05T16:43:30.406Z	-
+F	_project\ck-copied.txt	78608	2026-12-05T16:38:13.775Z	-
+F	_project\ck-files.txt	81314	2026-12-05T16:36:40.883Z	-
+D	_project\conflicts	-	2026-12-06T22:05:08.040Z	-
+F	_project\ContentCatalog.txt	20904	2026-11-06T12:18:12.233Z	-
+F	_project\copy_cache.log	13961	2026-12-04T19:43:53.911Z	-
+F	_project\copy_cache.py	984	2026-12-04T19:44:05.621Z	-
+F	_project\copy_ck.py	1041	2026-12-05T16:36:49.438Z	-
+D	_project\crashlogs	-	2026-12-05T01:17:48.880Z	-
+F	_project\creation-sync.json	1512	2026-12-04T21:28:58.545Z	-
+F	_project\creations-inventory.csv	6741	2026-12-04T19:10:42.225Z	-
+F	_project\creations-titles.csv	4908	2026-12-04T19:15:46.412Z	-
+F	_project\dl_info_cache.json	47254	2026-12-06T22:36:47.871Z	-
+F	_project\download-queue.csv	430	2026-12-04T19:25:32.975Z	-
+F	_project\gfx-fetch.csv	82	2026-12-04T20:15:05.144Z	-
+D	_project\gfx-test	-	2026-12-05T01:17:48.912Z	-
+F	_project\gql.py	835	2026-12-06T17:19:37.817Z	-
+F	_project\install_mo2.py	6518	2026-12-04T19:47:33.383Z	-
+F	_project\install_mod.py	1792	2026-12-06T17:37:26.712Z	-
+F	_project\masters_of.py	1180	2026-12-06T21:49:05.452Z	-
+F	_project\missing-archives.csv	1353	2026-12-04T19:30:37.705Z	-
+D	_project\MO2 Starfield plugin fix	-	2026-12-04T21:14:00.552Z	-
+F	_project\mo2-plan.json	73332	2026-12-04T20:54:41.433Z	-
+F	_project\mo2_bisect.py	2330	2026-12-05T00:44:33.197Z	-
+F	_project\mo2fix-fetch.csv	107	2026-12-04T21:13:59.506Z	-
+F	_project\ModOrganizer.ini.before-cccfix	9453	2026-12-05T03:08:56.837Z	-
+F	_project\ModOrganizer.ini.before-xedit	8901	2026-12-05T02:25:43.213Z	-
+F	_project\ModOrganizer.ini.before-xedit-paths	9436	2026-12-05T14:58:01.657Z	-
+F	_project\nexus_api_key.txt	92	2026-12-04T19:15:19.045Z	-
+F	_project\nexus_dl.py	1703	2026-12-04T19:25:32.983Z	-
+F	_project\nexus_dlr.py	2658	2026-12-06T17:29:02.451Z	-
+F	_project\none.json	3	2026-12-04T23:47:16.208Z	-
+F	_project\odyssey-description.txt	333	2026-12-05T02:56:44.880Z	-
+F	_project\odyssey-fetch.csv	132	2026-12-04T19:32:48.483Z	-
+F	_project\order-edges.json	472	2026-12-04T19:50:20.879Z	-
+F	_project\patches-fetch.csv	441	2026-12-04T19:33:50.407Z	-
+F	_project\phase1-fetch.csv	1748	2026-12-04T19:30:43.397Z	-
+F	_project\phase1-fetch.log	2127	2026-12-04T19:31:42.971Z	-
+F	_project\plugins.txt.mo2-written	7118	2026-12-04T21:06:23.124Z	-
+F	_project\q-batch1.csv	363	2026-12-06T17:29:02.451Z	-
+F	_project\q-luma.csv	37	2026-12-06T20:52:10.597Z	-
+F	_project\q-sky.csv	39	2026-12-06T22:36:45.575Z	-
+F	_project\q-staruihud.csv	26	2026-12-06T16:41:45.987Z	-
+F	_project\q-stfi.csv	159	2026-12-06T17:33:45.215Z	-
+F	_project\ReShade.ini.before-fix1	848	2026-12-04T20:59:10.616Z	-
+F	_project\root-files.json	1128	2026-12-04T19:49:51.104Z	-
+D	_project\root-gfx	-	2026-12-04T20:26:58.547Z	-
+F	_project\run_batch.py	883	2026-12-06T17:37:26.718Z	-
+F	_project\safecopy.py	554	2026-12-04T23:52:11.881Z	-
+F	_project\stage-map.json	42396	2026-12-04T19:46:10.579Z	-
+F	_project\StarfieldEngineFixes.ini.orig	33038	2026-12-04T23:47:16.156Z	-
+D	_project\state	-	2026-12-04T19:49:51.104Z	-
+F	_project\stfi_done.json	709	2026-12-06T18:52:10.096Z	-
+F	_project\stfi_step.py	940	2026-12-06T17:52:01.536Z	-
+F	_project\stockgame.py	1802	2026-12-04T19:57:00.194Z	-
+F	_project\stream_extract.py	1184	2026-12-06T17:47:41.147Z	-
+F	_project\svf-select.json	376	2026-12-05T01:18:13.315Z	-
+F	_project\update-check.csv	29206	2026-12-04T19:24:25.014Z	-
+F	_project\vortex-manifest.csv	26851	2026-12-04T19:08:19.134Z	-
+F	_project\vortex-plugins.txt	6112	2026-12-04T19:08:19.138Z	-
+F	_project\vortex_ldb_reader.py	2348	2026-12-04T19:08:19.146Z	-
 D	downloads	-	2026-12-06T22:36:49.485Z	-
+F	downloads\1.1 ver-13027-1-1-1737478360.zip	11893	2026-12-04T19:41:58.084Z	-
+F	downloads\1.1 ver-13027-1-1-1737478360.zip.meta	120	2026-12-04T19:41:58.084Z	-
+F	downloads\1.11-13179-1-11-1739343345.zip	28779	2026-12-04T19:41:58.069Z	-
+F	downloads\1.11-13179-1-11-1739343345.zip.meta	126	2026-12-04T19:41:58.069Z	-
+F	downloads\125 Percent - 1.25x Speed-1576-1-0-1694341136.zip	7670	2026-12-04T19:43:20.591Z	-
+F	downloads\125 Percent - 1.25x Speed-1576-1-0-1694341136.zip.meta	134	2026-12-04T19:43:20.591Z	-
+F	downloads\AddOn - SPE x TerranArmada-12330-1-1-0-1780151721.zip	3434476	2026-12-04T19:41:51.773Z	-
+F	downloads\AddOn - SPE x TerranArmada-12330-1-1-0-1780151721.zip.meta	115	2026-12-04T19:41:51.780Z	-
+F	downloads\Akila City Rises-14607-1-1-8-1775658318.zip	19754113	2026-12-06T17:39:48.212Z	-
+F	downloads\All Cockpits Have Nav Consoles-7960-2-0-1-1718319598.zip	2939	2026-12-04T19:41:51.789Z	-
+F	downloads\All Cockpits Have Nav Consoles-7960-2-0-1-1718319598.zip.meta	118	2026-12-04T19:41:51.789Z	-
+F	downloads\All Females-6864-2-01-1718641918.7z	37393	2026-12-04T19:41:51.885Z	-
+F	downloads\All Females-6864-2-01-1718641918.7z.meta	148	2026-12-04T19:41:51.888Z	-
+F	downloads\All in one - v22 (1.16.244.0) SFSE Address Library 3256 22 2026-06-13T10-55Z mN0iaXX3W.zip	27424645	2026-12-04T19:30:46.262Z	-
+F	downloads\All in one - v22 (1.16.244.0) SFSE Address Library 3256 22 2026-06-13T10-55Z mN0iaXX3W.zip.meta	135	2026-12-04T19:30:46.269Z	-
+F	downloads\ALT - Astral Lounge - Neon's wildest night-14506-1-0-1754901162.zip	42360	2026-12-04T19:41:51.901Z	-
+F	downloads\ALT - Astral Lounge - Neon's wildest night-14506-1-0-1754901162.zip.meta	123	2026-12-04T19:41:51.901Z	-
+F	downloads\Alternate Paradiso Solution-9675-1-03-1718773117.zip	1894692	2026-12-04T19:41:51.839Z	-
+F	downloads\Alternate Paradiso Solution-9675-1-03-1718773117.zip.meta	114	2026-12-04T19:41:51.856Z	-
+F	downloads\Andreja Dialogue Enhanced-13523-1-0-0-1744658385.zip	6715	2026-12-04T19:41:51.856Z	-
+F	downloads\Andreja Dialogue Enhanced-13523-1-0-0-1744658385.zip.meta	114	2026-12-04T19:41:51.869Z	-
+F	downloads\ATIL-2519-1-0-1695158998.zip	62774	2026-12-04T19:41:51.921Z	-
+F	downloads\ATIL-2519-1-0-1695158998.zip.meta	125	2026-12-04T19:41:51.921Z	-
+F	downloads\Baka Achievement Enabler-658-7-0-0-1775656347.7z	1678832	2026-12-04T19:41:51.964Z	-
+F	downloads\Baka Achievement Enabler-658-7-0-0-1775656347.7z.meta	111	2026-12-04T19:41:51.964Z	-
+F	downloads\Balanced Ballistics 8541 2 2026-08-06T06-55Z zBaYm0TQS.7z	7813	2026-12-04T19:30:47.045Z	-
+F	downloads\Balanced Ballistics 8541 2 2026-08-06T06-55Z zBaYm0TQS.7z.meta	103	2026-12-04T19:30:47.054Z	-
+F	downloads\Balanced Ballistics TA-8541-1-2-1776351886.7z	7311	2026-12-04T19:33:51.917Z	-
+F	downloads\Balanced Ballistics TA-8541-1-2-1776351886.7z.meta	108	2026-12-04T19:33:51.922Z	-
+F	downloads\BARDS_OutpostRecruitmentBeacon-100.zip-9557-1-0-0-1741961077.zip	69856	2026-12-06T17:29:31.315Z	-
+F	downloads\BARDS_OutpostRecruitmentBeacon-100.zip-9557-1-0-0-1741961077.zip.meta	127	2026-12-06T17:29:31.322Z	-
+F	downloads\Bedlam-10717-2-1-0-1773514380.zip	24291	2026-12-04T19:41:51.984Z	-
+F	downloads\Bedlam-10717-2-1-0-1773514380.zip.meta	125	2026-12-04T19:41:51.984Z	-
+F	downloads\Better Blocking-4734-1-2-1777419339.rar	293	2026-12-04T19:41:51.995Z	-
+F	downloads\Better Blocking-4734-1-2-1777419339.rar.meta	101	2026-12-04T19:41:51.995Z	-
+F	downloads\Better Boarding Encounters (BBE)-13964-1-0-5-1749220406.zip	15341	2026-12-04T19:41:52.016Z	-
+F	downloads\Better Boarding Encounters (BBE)-13964-1-0-5-1749220406.zip.meta	121	2026-12-04T19:41:52.016Z	-
+F	downloads\Better NPCs-5622-1-4-1-1717664767.zip	1917	2026-12-04T19:41:52.028Z	-
+F	downloads\Better NPCs-5622-1-4-1-1717664767.zip.meta	99	2026-12-04T19:41:52.028Z	-
+F	downloads\Better Ship Part Snaps-5698-1-1-0-1775915440.7z	9755	2026-12-06T17:31:09.202Z	-
+F	downloads\Better Ship Part Snaps-5698-1-1-0-1775915440.7z.meta	111	2026-12-06T17:31:09.207Z	-
+F	downloads\Better Spaceship Interaction Distance-12641-1-2-0-1775072791.zip	522305	2026-12-04T19:41:52.060Z	-
+F	downloads\Better Spaceship Interaction Distance-12641-1-2-0-1775072791.zip.meta	126	2026-12-04T19:41:52.060Z	-
+F	downloads\Better Sprint Costs - 25 percent cost reduction-3381-1-0-0-1695224836.zip	540	2026-12-04T19:41:52.078Z	-
+F	downloads\Better Sprint Costs - 25 percent cost reduction-3381-1-0-0-1695224836.zip.meta	134	2026-12-04T19:41:52.078Z	-
+F	downloads\BMXOutpost-13570-1-262-1769236493.zip	3246065	2026-12-06T17:29:29.662Z	-
+F	downloads\BMXOutpost-13570-1-262-1769236493.zip.meta	100	2026-12-06T17:29:29.672Z	-
+F	downloads\BMXStarborn-13424-1-131-1744723435.zip	214439	2026-12-06T17:29:30.499Z	-
+F	downloads\BMXStarborn-13424-1-131-1744723435.zip.meta	101	2026-12-06T17:29:30.504Z	-
+F	downloads\BMXWWCoolersDrinkDLC-13503-1-2-1747709932.zip	90802694	2026-12-04T23:55:17.394Z	-
+F	downloads\BMXWWCoolersDrinkDLC-13503-1-2-1747709932.zip.meta	131	2026-12-04T19:43:43.374Z	-
+F	downloads\Books of Starfield-13867-1-2-1-1764474481.zip	1568257	2026-12-04T19:41:52.123Z	-
+F	downloads\Books of Starfield-13867-1-2-1-1764474481.zip.meta	107	2026-12-04T19:41:52.123Z	-
+F	downloads\Capital Planet Desktop Globes-10134-1-2-1-1726780904.zip	3242	2026-12-04T19:41:52.139Z	-
+F	downloads\Capital Planet Desktop Globes-10134-1-2-1-1726780904.zip.meta	118	2026-12-04T19:41:52.139Z	-
+F	downloads\Captain's Choice-12065-0-75-1739482138.7z	22371	2026-12-04T19:41:52.156Z	-
+F	downloads\Captain's Choice-12065-0-75-1739482138.7z.meta	104	2026-12-04T19:41:52.156Z	-
+F	downloads\Cassiopeia Papyrus Extender 10896 12.3 2026-11-29T10-55Z i2dzCn30c.zip	666007	2026-12-04T19:41:52.186Z	-
+F	downloads\Cassiopeia Papyrus Extender 10896 12.3 2026-11-29T10-55Z i2dzCn30c.zip.meta	115	2026-12-04T19:41:52.190Z	-
+F	downloads\Clean Reflex Sight Lenses-3855-1-6-1729976222.zip	17252	2026-12-04T19:41:52.203Z	-
+F	downloads\Clean Reflex Sight Lenses-3855-1-6-1729976222.zip.meta	117	2026-12-04T19:41:52.203Z	-
+F	downloads\ClickLight-6040-1-0-1698427751.7z	352	2026-12-04T19:41:52.245Z	-
+F	downloads\ClickLight-6040-1-0-1698427751.7z.meta	148	2026-12-04T19:41:52.251Z	-
+F	downloads\Cockpit Screens All-8674-1-1-1709472770.zip	2501043	2026-12-04T19:41:57.334Z	-
+F	downloads\Cockpit Screens All-8674-1-1-1709472770.zip.meta	134	2026-12-04T19:41:57.341Z	-
+F	downloads\Compact Crew Menu-3014-2-0-0-1775756235.zip	193497	2026-12-04T19:41:52.269Z	-
+F	downloads\Compact Crew Menu-3014-2-0-0-1775756235.zip.meta	105	2026-12-04T19:41:52.274Z	-
+F	downloads\Compact Mission UI-682-3-0-1775604296.zip	1433333	2026-12-04T19:41:52.306Z	-
+F	downloads\Compact Mission UI-682-3-0-1775604296.zip.meta	105	2026-12-04T19:41:52.306Z	-
+F	downloads\Complete Weather Overhaul - Shattered Space-14644-1-2-2-1776776904.zip	4937	2026-12-04T19:41:52.339Z	-
+F	downloads\Complete Weather Overhaul - Shattered Space-14644-1-2-2-1776776904.zip.meta	132	2026-12-04T19:41:52.356Z	-
+F	downloads\Complete Weather Overhaul - Timescale 0.6x 14644 1.2.3 2026-10-20T08-58Z gn9b52Eqj.zip	152311	2026-12-04T19:41:52.329Z	-
+F	downloads\Complete Weather Overhaul - Timescale 0.6x 14644 1.2.3 2026-10-20T08-58Z gn9b52Eqj.zip.meta	114	2026-12-04T19:41:52.337Z	-
+F	downloads\Configurable Level Limit-12661-1-1-0-1733373807.zip	2096	2026-12-04T19:41:52.364Z	-
+F	downloads\Configurable Level Limit-12661-1-1-0-1733373807.zip.meta	113	2026-12-04T19:41:52.369Z	-
+F	downloads\Configurable Limited Fast Travel-13290-1-0-0-1740258560.zip	3267	2026-12-04T19:41:52.369Z	-
+F	downloads\Configurable Limited Fast Travel-13290-1-0-0-1740258560.zip.meta	121	2026-12-04T19:41:52.386Z	-
+F	downloads\Configurable Timescale-12601-1-0-1733527618.zip	3891	2026-12-04T19:41:52.386Z	-
+F	downloads\Configurable Timescale-12601-1-0-1733527618.zip.meta	109	2026-12-04T19:41:52.404Z	-
+F	downloads\Console Command Runner 7318 1.11.0 2026-10-14T14-13Z qd5Tg9G0C.zip	4021692	2026-12-04T19:41:52.480Z	-
+F	downloads\Console Command Runner 7318 1.11.0 2026-10-14T14-13Z qd5Tg9G0C.zip.meta	119	2026-12-04T19:41:52.480Z	-
+F	downloads\Crimson Fleet Ending-13233-1-3-1775937660.7z	11242485	2026-12-04T19:41:52.703Z	-
+F	downloads\Crimson Fleet Ending-13233-1-3-1775937660.7z.meta	107	2026-12-04T19:41:52.720Z	-
+F	downloads\crosire reshade-shaders slim fd0022170615ce0d8162d219bff07232fa6dd84f.zip	58091	2026-12-04T21:02:21.775Z	-
+F	downloads\crosire reshade-shaders slim fd0022170615ce0d8162d219bff07232fa6dd84f.zip.meta	117	2026-12-04T21:02:21.784Z	-
+F	downloads\crowdEyes-2718-0-7-1695212868.zip	3281362	2026-12-04T19:41:52.800Z	-
+F	downloads\crowdEyes-2718-0-7-1695212868.zip.meta	132	2026-12-04T19:41:52.800Z	-
+F	downloads\Customizable Player Spacesuit Nameplate-9376-2-1-2-1775717245.zip	7203364	2026-12-04T19:41:52.943Z	-
+F	downloads\Customizable Player Spacesuit Nameplate-9376-2-1-2-1775717245.zip.meta	127	2026-12-04T19:41:52.959Z	-
+F	downloads\Cydonia Rear Entrance-13821-1-1-2-1754768576.zip	9006033	2026-12-04T19:41:53.134Z	-
+F	downloads\Cydonia Rear Entrance-13821-1-1-2-1754768576.zip.meta	110	2026-12-04T19:41:53.139Z	-
+F	downloads\Dangerous Ebbside-11736-1-3-1775581785.7z	2020244	2026-12-04T19:43:39.304Z	-
+F	downloads\Dangerous Ebbside-11736-1-3-1775581785.7z.meta	150	2026-12-04T19:43:39.304Z	-
+F	downloads\Dark Universe - Crossfire-8994-2-1-0-1717514112.zip	2093218	2026-12-04T19:41:53.181Z	-
+F	downloads\Dark Universe - Crossfire-8994-2-1-0-1717514112.zip.meta	113	2026-12-04T19:41:53.198Z	-
+F	downloads\Dark Universe Overtime-13175-1-1-3-1755701012.zip	1623806	2026-12-04T19:41:53.246Z	-
+F	downloads\Dark Universe Overtime-13175-1-1-3-1755701012.zip.meta	111	2026-12-04T19:41:53.252Z	-
+F	downloads\Dark Universe Takeover-11045-2-1-0-1776761370.zip	99124435	2026-12-04T19:41:55.039Z	-
+F	downloads\Dark Universe Takeover-11045-2-1-0-1776761370.zip.meta	111	2026-12-04T19:41:55.055Z	-
+F	downloads\Davefield Loot Container UI-16411-1-3-1-1778252903.zip	449635	2026-12-04T19:41:55.071Z	-
+F	downloads\Davefield Loot Container UI-16411-1-3-1-1778252903.zip.meta	116	2026-12-04T19:41:55.071Z	-
+F	downloads\Dazra Uncut 2.1-15897-2-1-1770065532.7z	34131527	2026-12-04T19:41:55.702Z	-
+F	downloads\Dazra Uncut 2.1-15897-2-1-1770065532.7z.meta	102	2026-12-04T19:41:55.718Z	-
+F	downloads\Dazra Vacant House Furnished-11817-1-1-1728173504.zip	747237	2026-12-04T19:41:55.750Z	-
+F	downloads\Dazra Vacant House Furnished-11817-1-1-1728173504.zip.meta	115	2026-12-04T19:41:55.755Z	-
+F	downloads\Dead Body Collision-5541-1-0-1697731551.7z	522	2026-12-04T19:41:55.766Z	-
+F	downloads\Dead Body Collision-5541-1-0-1697731551.7z.meta	105	2026-12-04T19:41:55.766Z	-
+F	downloads\Deadly Effective-11834-1-35-1776806341.7z	26057	2026-12-04T19:41:55.782Z	-
+F	downloads\Deadly Effective-11834-1-35-1776806341.7z.meta	104	2026-12-04T19:41:55.782Z	-
+F	downloads\Disable XP Soundeffect-4271-1-1696006999.zip	1512	2026-12-04T19:44:05.772Z	-
+F	downloads\Disable XP Soundeffect-4271-1-1696006999.zip.meta	106	2026-12-04T19:44:05.772Z	-
+F	downloads\Dream Home Overhaul - Main-10294-2-10-1743012176.zip	3197029	2026-12-04T19:41:55.894Z	-
+F	downloads\Dream Home Overhaul - Main-10294-2-10-1743012176.zip.meta	114	2026-12-04T19:41:55.894Z	-
+F	downloads\Dynamic Inventory Models 8875 7.0 2026-06-13T20-57Z zBaYm00JL.zip	134171	2026-12-04T19:30:47.987Z	-
+F	downloads\Dynamic Inventory Models 8875 7.0 2026-06-13T20-57Z zBaYm00JL.zip.meta	110	2026-12-04T19:30:47.993Z	-
+F	downloads\Dynamic Medical Bill-13861-2-0-1-1747235992.zip	5674	2026-12-04T19:41:55.909Z	-
+F	downloads\Dynamic Medical Bill-13861-2-0-1-1747235992.zip.meta	109	2026-12-04T19:41:55.909Z	-
+F	downloads\Dynamic Repair Bill-13862-2-0-1747191767.zip	6254	2026-12-04T19:41:55.925Z	-
+F	downloads\Dynamic Repair Bill-13862-2-0-1747191767.zip.meta	106	2026-12-04T19:41:55.925Z	-
+F	downloads\Easy Digipick-451-1-4-1777419475.rar	483	2026-12-04T19:41:55.947Z	-
+F	downloads\Easy Digipick-451-1-4-1777419475.rar.meta	98	2026-12-04T19:41:55.955Z	-
+F	downloads\Echoes of Cydonia-12853-1-2-1-1779296642.zip	762754	2026-12-04T19:41:55.973Z	-
+F	downloads\Echoes of Cydonia-12853-1-2-1-1779296642.zip.meta	106	2026-12-04T19:41:55.973Z	-
+F	downloads\Enemies Boarding My Ship-13999-V1-61-1780577036.rar	9994	2026-12-04T19:41:56.007Z	-
+F	downloads\Enemies Boarding My Ship-13999-V1-61-1780577036.rar.meta	113	2026-12-04T19:41:56.024Z	-
+F	downloads\Engine-Power-Mod-SFSE 1511 2.4 2026-06-13T23-03Z p8zQjmmNd.7z	36884	2026-12-04T19:30:49.003Z	-
+F	downloads\Engine-Power-Mod-SFSE 1511 2.4 2026-06-13T23-03Z p8zQjmmNd.7z.meta	107	2026-12-04T19:30:49.013Z	-
+F	downloads\Enhanced Blood Textures Starfield-326-0-2-1700517611.7z	38951099	2026-12-04T19:41:56.755Z	-
+F	downloads\Enhanced Blood Textures Starfield-326-0-2-1700517611.7z.meta	135	2026-12-04T19:41:56.770Z	-
+F	downloads\Enhanced Lights and FX-54-0-1-1-1725640453.7z	3726143	2026-12-04T19:41:56.835Z	-
+F	downloads\Enhanced Lights and FX-54-0-1-1-1725640453.7z.meta	108	2026-12-04T19:41:56.855Z	-
+F	downloads\EON-12931-1-2-1736956416.7z	205160	2026-12-04T19:41:55.991Z	-
+F	downloads\EON-12931-1-2-1736956416.7z.meta	113	2026-12-04T19:41:56.007Z	-
+F	downloads\Eridani IV-10142-1-3-1734110189.zip	16789	2026-12-04T19:41:56.867Z	-
+F	downloads\Eridani IV-10142-1-3-1734110189.zip.meta	97	2026-12-04T19:41:56.867Z	-
+F	downloads\EXE V0.7-340-0-7-1697120543.zip	54252867	2026-12-06T17:29:25.464Z	-
+F	downloads\EXE V0.7-340-0-7-1697120543.zip.meta	94	2026-12-06T17:29:25.471Z	-
+F	downloads\Expanded Dossier-11665-1-0-0-1727009017.zip	14717736	2026-12-04T19:41:57.138Z	-
+F	downloads\Expanded Dossier-11665-1-0-0-1727009017.zip.meta	105	2026-12-04T19:41:57.154Z	-
+F	downloads\Explorer's Chronomark-6969-2-1-0-1724355876.zip	779	2026-12-04T19:41:57.163Z	-
+F	downloads\Explorer's Chronomark-6969-2-1-0-1724355876.zip.meta	109	2026-12-04T19:41:57.170Z	-
+F	downloads\Eyewitness Startup Fix 7190 1.0.3 2026-06-21T09-19Z 8XBgLNNUe.7z	13447	2026-12-04T19:30:49.723Z	-
+F	downloads\Eyewitness Startup Fix 7190 1.0.3 2026-06-21T09-19Z 8XBgLNNUe.7z.meta	110	2026-12-04T19:30:49.726Z	-
+F	downloads\Faction Requisition Kiosks-9012-2-0-0-1727676540.zip	926478	2026-12-04T19:41:57.201Z	-
+F	downloads\Faction Requisition Kiosks-9012-2-0-0-1727676540.zip.meta	114	2026-12-04T19:41:57.201Z	-
+F	downloads\Faster Favorites Menu-1581-2-0-1747939349.zip	246559	2026-12-04T19:41:57.229Z	-
+F	downloads\Faster Favorites Menu-1581-2-0-1747939349.zip.meta	107	2026-12-04T19:41:57.236Z	-
+F	downloads\Gagarin - New Dawn-14694-1-0-1756502343.zip	2803640	2026-12-04T19:41:57.398Z	-
+F	downloads\Gagarin - New Dawn-14694-1-0-1756502343.zip.meta	105	2026-12-04T19:41:57.398Z	-
+F	downloads\Galactic Mesh Fixes 13258 0.16 2026-12-01T14-14Z KeusfoizR.7z	10375427	2026-12-04T19:41:57.605Z	-
+F	downloads\Galactic Mesh Fixes 13258 0.16 2026-12-01T14-14Z KeusfoizR.7z.meta	107	2026-12-04T19:41:57.605Z	-
+F	downloads\game_starfield.dll 18859 1 2026-11-18T15-54Z 9KlL2rSOe.zip	356545	2026-12-04T21:14:00.516Z	-
+F	downloads\game_starfield.dll 18859 1 2026-11-18T15-54Z 9KlL2rSOe.zip.meta	103	2026-12-04T21:14:00.521Z	-
+F	downloads\Gameplay Tweaks and Fixes-241-2-00-1719246541.rar	771	2026-12-04T19:41:57.621Z	-
+F	downloads\Gameplay Tweaks and Fixes-241-2-00-1719246541.rar.meta	111	2026-12-04T19:41:57.621Z	-
+F	downloads\Graf's Habs - Nova Galactic 1x1s 12511 3.5 2026-10-19T22-03Z ZTp3Rjf1i.7z	10836155	2026-12-04T19:41:57.829Z	-
+F	downloads\Graf's Habs - Nova Galactic 1x1s 12511 3.5 2026-10-19T22-03Z ZTp3Rjf1i.7z.meta	119	2026-12-04T19:41:57.845Z	-
+F	downloads\Grav Jump Reanimated-14528-1-0-1755054222.7z	10306	2026-12-04T19:41:57.855Z	-
+F	downloads\Grav Jump Reanimated-14528-1-0-1755054222.7z.meta	107	2026-12-04T19:41:57.862Z	-
+F	downloads\Heart of Cydonia-14351-1-1-6-1765739982.zip	9699046	2026-12-04T19:41:58.037Z	-
+F	downloads\Heart of Cydonia-14351-1-1-6-1765739982.zip.meta	105	2026-12-04T19:41:58.055Z	-
+F	downloads\Hjalmere's Aquariums-10877-2-0-0-1777737334.zip	1186638	2026-12-04T19:41:57.271Z	-
+F	downloads\Hjalmere's Aquariums-10877-2-0-0-1777737334.zip.meta	117	2026-12-04T19:41:57.271Z	-
+F	downloads\HtH - Hunting the Hunters (BSA version)-16026-v1-03-1776878086.zip	62238	2026-12-04T19:41:58.100Z	-
+F	downloads\HtH - Hunting the Hunters (BSA version)-16026-v1-03-1776878086.zip.meta	128	2026-12-04T19:41:58.100Z	-
+F	downloads\Immersive Digipick-451-1-4-1777419465.rar	536	2026-12-04T19:41:58.116Z	-
+F	downloads\Immersive Digipick-451-1-4-1777419465.rar.meta	103	2026-12-04T19:41:58.116Z	-
+F	downloads\Immersive Driving - SFSE 11253 8.0 2026-06-13T20-54Z 6MfXKuuwW.zip	147998	2026-12-04T19:30:51.456Z	-
+F	downloads\Immersive Driving - SFSE 11253 8.0 2026-06-13T20-54Z 6MfXKuuwW.zip.meta	111	2026-12-04T19:30:51.463Z	-
+F	downloads\Immersive Enemy Names-10164-1-2-1777419125.rar	237013	2026-12-04T19:41:58.143Z	-
+F	downloads\Immersive Enemy Names-10164-1-2-1777419125.rar.meta	108	2026-12-04T19:41:58.148Z	-
+F	downloads\Immersive Planet Density-2686-1-4-1777419357.rar	446	2026-12-04T19:41:58.155Z	-
+F	downloads\Immersive Planet Density-2686-1-4-1777419357.rar.meta	110	2026-12-04T19:41:58.164Z	-
+F	downloads\Immersive Ship Greetings-14231-1-0-1750946254.7z	60479476	2026-12-04T19:41:59.256Z	-
+F	downloads\Immersive Ship Greetings-14231-1-0-1750946254.7z.meta	111	2026-12-04T19:41:59.272Z	-
+F	downloads\Immersive Speech-450-1-5-1777419426.rar	278	2026-12-04T19:41:59.275Z	-
+F	downloads\Immersive Speech-450-1-5-1777419426.rar.meta	101	2026-12-04T19:41:59.288Z	-
+F	downloads\Immersive Star Colours-14274-1-1-0-1777431679.zip	7645870	2026-12-04T19:41:59.431Z	-
+F	downloads\Immersive Star Colours-14274-1-1-0-1777431679.zip.meta	111	2026-12-04T19:41:59.447Z	-
+F	downloads\Improved Combat AI-1392-1-4-1777419381.rar	757	2026-12-04T19:41:59.463Z	-
+F	downloads\Improved Combat AI-1392-1-4-1777419381.rar.meta	104	2026-12-04T19:41:59.463Z	-
+F	downloads\Improved Enemy Ship AI-11404-1-2-1725892845.7z	2443	2026-12-04T19:41:59.480Z	-
+F	downloads\Improved Enemy Ship AI-11404-1-2-1725892845.7z.meta	109	2026-12-04T19:41:59.480Z	-
+F	downloads\Improved Follower Behavior-9510-1-1-2-1722728476.zip	3800	2026-12-04T19:41:59.495Z	-
+F	downloads\Improved Follower Behavior-9510-1-1-2-1722728476.zip.meta	114	2026-12-04T19:41:59.495Z	-
+F	downloads\Improved NAT Lettering (2K)-4296-1-3-1696555329.rar	416467	2026-12-04T19:41:59.511Z	-
+F	downloads\Improved NAT Lettering (2K)-4296-1-3-1696555329.rar.meta	113	2026-12-04T19:41:59.527Z	-
+F	downloads\Improved Scanner Highlights (CCR)-4736-1-00-1696531178.rar	669	2026-12-04T19:41:59.527Z	-
+F	downloads\Improved Scanner Highlights (CCR)-4736-1-00-1696531178.rar.meta	120	2026-12-04T19:41:59.543Z	-
+F	downloads\Improved Water Splash Effects-4235-1-0-1695960453.7z	2985882	2026-12-04T19:41:59.606Z	-
+F	downloads\Improved Water Splash Effects-4235-1-0-1695960453.7z.meta	115	2026-12-04T19:41:59.606Z	-
+F	downloads\Improved_Transit_signs_v1.1-2712-1-1-1695191820.rar	13451700	2026-12-04T19:41:59.861Z	-
+F	downloads\Improved_Transit_signs_v1.1-2712-1-1-1695191820.rar.meta	112	2026-12-04T19:41:59.861Z	-
+F	downloads\ImprovedShipPathing-14490-2-1776529491.zip	814	2026-12-04T19:41:59.889Z	-
+F	downloads\ImprovedShipPathing-14490-2-1776529491.zip.meta	104	2026-12-04T19:41:59.894Z	-
+F	downloads\Infinite Universes-9545-1-0-1717892908.zip	496	2026-12-04T19:41:59.902Z	-
+F	downloads\Infinite Universes-9545-1-0-1717892908.zip.meta	104	2026-12-04T19:41:59.910Z	-
+F	downloads\IRIS - Photorealistic Eyes Overhaul-924-2-1-1-1770601882.7z	29968218	2026-12-04T19:42:00.463Z	-
+F	downloads\IRIS - Photorealistic Eyes Overhaul-924-2-1-1-1770601882.7z.meta	122	2026-12-04T19:42:00.479Z	-
+F	downloads\JemisonClearWater-9670-1-0-1718224012.zip	2268	2026-12-04T19:42:00.479Z	-
+F	downloads\JemisonClearWater-9670-1-0-1718224012.zip.meta	103	2026-12-04T19:42:00.495Z	-
+F	downloads\Jetpack Overhaul-569-1-05-1694446917.rar	1041	2026-12-04T19:42:00.511Z	-
+F	downloads\Jetpack Overhaul-569-1-05-1694446917.rar.meta	101	2026-12-04T19:42:00.511Z	-
+F	downloads\KZ Tachyonic Core Arsenal 13032 1.4 2026-07-07T13-15Z Siqx4gHmF.7z	1194366682	2026-12-06T17:33:41.396Z	-
+F	downloads\KZ Tachyonic Core Arsenal 13032 1.4 2026-07-07T13-15Z Siqx4gHmF.7z.meta	113	2026-12-06T17:33:41.396Z	-
+F	downloads\Landing Bay Cargo Access-11972-1-1-0-1749929925.zip	2768	2026-12-04T19:42:00.527Z	-
+F	downloads\Landing Bay Cargo Access-11972-1-1-0-1749929925.zip.meta	113	2026-12-04T19:42:00.533Z	-
+F	downloads\Lazarus Awakened v2.0-12505-2-00-1732237547.zip	18952011	2026-12-04T19:42:00.889Z	-
+F	downloads\Lazarus Awakened v2.0-12505-2-00-1732237547.zip.meta	124	2026-12-04T19:42:00.893Z	-
+F	downloads\Leyr Shattered Space Headparts-11803-v1-0-1727833790.7z	6419	2026-12-04T19:43:20.340Z	-
+F	downloads\Leyr Shattered Space Headparts-11803-v1-0-1727833790.7z.meta	113	2026-12-04T19:43:20.352Z	-
+F	downloads\Lilium ReShade_HDR_shaders 2026.09.10.7z	185269	2026-12-04T20:14:59.563Z	-
+F	downloads\Lilium ReShade_HDR_shaders 2026.09.10.7z.meta	121	2026-12-04T20:14:59.569Z	-
+F	downloads\Linked Companion Spacesuit-2632-1-4-1701681556.zip	2764	2026-12-04T19:42:00.909Z	-
+F	downloads\Linked Companion Spacesuit-2632-1-4-1701681556.zip.meta	112	2026-12-04T19:42:00.909Z	-
+F	downloads\Livelier Lodge Indoor Garden-12863-1-0-0-1735618436.zip	24985	2026-12-04T19:42:00.927Z	-
+F	downloads\Livelier Lodge Indoor Garden-12863-1-0-0-1735618436.zip.meta	117	2026-12-04T19:42:00.927Z	-
+F	downloads\Locational Damage Overhaul - Increased Headshot-5626-1-1-1777419270.rar	2991	2026-12-04T19:42:00.941Z	-
+F	downloads\Locational Damage Overhaul - Increased Headshot-5626-1-1-1777419270.rar.meta	133	2026-12-04T19:42:00.941Z	-
+F	downloads\Londinion Revamped-12223-3-0-0-1731173505.rar	11890820	2026-12-04T19:42:01.165Z	-
+F	downloads\Londinion Revamped-12223-3-0-0-1731173505.rar.meta	107	2026-12-04T19:42:01.181Z	-
+F	downloads\Loot Overhaul (CCR)-5181-1-00-1697057350.rar	1135	2026-12-04T19:42:01.181Z	-
+F	downloads\Loot Overhaul (CCR)-5181-1-00-1697057350.rar.meta	106	2026-12-04T19:42:01.201Z	-
+F	downloads\Luma Beta - SFSE 4821 ebe4a52 2026-07-31T16-59Z NhJ2vW0kM.zip	655308	2026-12-06T20:52:11.790Z	-
+F	downloads\Luma Beta - SFSE 4821 ebe4a52 2026-07-31T16-59Z NhJ2vW0kM.zip.meta	107	2026-12-06T20:52:11.793Z	-
+F	downloads\Main Menu Replacer - Main File (Looped)-578-1-2-1693931733.rar	233286024	2026-12-04T19:42:05.467Z	-
+F	downloads\Main Menu Replacer - Main File (Looped)-578-1-2-1693931733.rar.meta	118	2026-12-04T19:42:05.479Z	-
+F	downloads\Mantle Of The Mantis - Free Lanes Update-14611-2-1776444691.zip	59145	2026-12-04T19:42:05.495Z	-
+F	downloads\Mantle Of The Mantis - Free Lanes Update-14611-2-1776444691.zip.meta	105	2026-12-04T19:42:05.495Z	-
+F	downloads\MASTmast FOMOD Installer-10012-v0-2-1719014367.zip	30111676	2026-12-04T19:42:06.103Z	-
+F	downloads\MASTmast FOMOD Installer-10012-v0-2-1719014367.zip.meta	112	2026-12-04T19:42:06.105Z	-
+F	downloads\Matilija Aerospace V9.53 9293 9.53 2026-11-15T11-41Z yxZI1R6LO.rar	70992151	2026-12-06T17:31:08.449Z	-
+F	downloads\Matilija Aerospace V9.53 9293 9.53 2026-11-15T11-41Z yxZI1R6LO.rar.meta	112	2026-12-06T17:31:08.449Z	-
+F	downloads\Mercury Penthouse Furnished-10121-1-01-1719241213.zip	5808977	2026-12-04T19:42:06.252Z	-
+F	downloads\Mercury Penthouse Furnished-10121-1-01-1719241213.zip.meta	115	2026-12-04T19:42:06.263Z	-
+F	downloads\Mirrored Starfield Fixed-10616-1-0-0-1721351100.zip	11212641	2026-12-04T19:42:06.498Z	-
+F	downloads\Mirrored Starfield Fixed-10616-1-0-0-1721351100.zip.meta	113	2026-12-04T19:42:06.503Z	-
+F	downloads\Mising Nasa Logo Fix-16400-1-1775766733.7z	1497	2026-12-04T19:42:06.525Z	-
+F	downloads\Mising Nasa Logo Fix-16400-1-1775766733.7z.meta	105	2026-12-04T19:42:06.525Z	-
+F	downloads\More Custom Landing Sites-297-1-0-1693606916.zip	1530	2026-12-04T19:42:06.543Z	-
+F	downloads\More Custom Landing Sites-297-1-0-1693606916.zip.meta	108	2026-12-04T19:42:06.551Z	-
+F	downloads\More Hair Colors-8786-1-0-2-1750173450.zip	48022876	2026-12-04T19:42:07.466Z	-
+F	downloads\More Hair Colors-8786-1-0-2-1750173450.zip.meta	104	2026-12-04T19:42:07.476Z	-
+F	downloads\More Outpost Crew-7405-1-0-1701564158.zip	991	2026-12-06T17:29:32.874Z	-
+F	downloads\More Outpost Crew-7405-1-0-1701564158.zip.meta	104	2026-12-06T17:29:32.881Z	-
+F	downloads\More Piercings-8559-1-0-2-1750172712.zip	8396816	2026-12-04T19:42:07.636Z	-
+F	downloads\More Piercings-8559-1-0-2-1750172712.zip.meta	102	2026-12-04T19:42:07.646Z	-
+F	downloads\More Subtle Scanner Sounds (2.0.0)-885-2-0-0-1694834759.7z	1276497	2026-12-04T19:42:07.686Z	-
+F	downloads\More Subtle Scanner Sounds (2.0.0)-885-2-0-0-1694834759.7z.meta	120	2026-12-04T19:42:07.696Z	-
+F	downloads\More Tattoo Colors-8865-1-0-2-1749811250.zip	955	2026-12-04T19:42:07.714Z	-
+F	downloads\More Tattoo Colors-8865-1-0-2-1749811250.zip.meta	106	2026-12-04T19:42:07.720Z	-
+F	downloads\More Traits-8012-2-1718493345.7z	5163	2026-12-04T19:42:07.726Z	-
+F	downloads\More Traits-8012-2-1718493345.7z.meta	95	2026-12-04T19:42:07.740Z	-
+F	downloads\NA - A Living Capital 18748 beta-v2.0 2026-11-15T20-54Z sVh6UPzIT.zip	61727986	2026-12-06T17:29:07.847Z	-
+F	downloads\NA - A Living Capital 18748 beta-v2.0 2026-11-15T20-54Z sVh6UPzIT.zip.meta	115	2026-12-06T17:29:07.847Z	-
+F	downloads\Neon Entertainer's Outfit-7012-1-3-1716305915.rar	45579946	2026-12-04T19:42:08.621Z	-
+F	downloads\Neon Entertainer's Outfit-7012-1-3-1716305915.rar.meta	111	2026-12-04T19:42:08.638Z	-
+F	downloads\Neon Sleepcrate Furnished-11944-1-0-1728399977.zip	1574464	2026-12-04T19:42:08.686Z	-
+F	downloads\Neon Sleepcrate Furnished-11944-1-0-1728399977.zip.meta	112	2026-12-04T19:42:08.686Z	-
+F	downloads\New Atlantis Hotel Viewport 14411 1.3 2026-09-19T15-07Z DY4cSq3aJ.7z	7501538	2026-12-04T19:42:08.845Z	-
+F	downloads\New Atlantis Hotel Viewport 14411 1.3 2026-09-19T15-07Z DY4cSq3aJ.7z.meta	114	2026-12-04T19:42:08.845Z	-
+F	downloads\New Homestead - New Dawn-16325-1-0-1775324001.zip	3506461	2026-12-04T19:42:08.925Z	-
+F	downloads\New Homestead - New Dawn-16325-1-0-1775324001.zip.meta	111	2026-12-04T19:42:08.925Z	-
+F	downloads\New Homestead House - A Player Home-10519-1-1-1721480174.zip	3768547	2026-12-04T19:42:09.021Z	-
+F	downloads\New Homestead House - A Player Home-10519-1-1-1721480174.zip.meta	122	2026-12-04T19:42:09.021Z	-
+F	downloads\New Landmark Quests-5824-1-35-1698113071.rar	6160	2026-12-04T19:42:09.043Z	-
+F	downloads\New Landmark Quests-5824-1-35-1698113071.rar.meta	106	2026-12-04T19:42:09.043Z	-
+F	downloads\Nightlife VS Corpo Life-14906-1-0-1758029949.zip	487097	2026-12-04T19:42:09.072Z	-
+F	downloads\Nightlife VS Corpo Life-14906-1-0-1758029949.zip.meta	110	2026-12-04T19:42:09.076Z	-
+F	downloads\No Vehicle Mouse Steering - SFSE 11135 6.0 2026-10-03T05-15Z F5ipYCSB2.zip	80991	2026-12-04T19:42:09.085Z	-
+F	downloads\No Vehicle Mouse Steering - SFSE 11135 6.0 2026-10-03T05-15Z F5ipYCSB2.zip.meta	119	2026-12-04T19:42:09.085Z	-
+F	downloads\No Vehicle Weapon Aim Oxygen Penalty - SFSE 11136 4.0 2026-06-13T20-58Z cjtExTTak.zip	66070	2026-12-04T19:30:52.270Z	-
+F	downloads\No Vehicle Weapon Aim Oxygen Penalty - SFSE 11136 4.0 2026-06-13T20-58Z cjtExTTak.zip.meta	130	2026-12-04T19:30:52.276Z	-
+F	downloads\Northern Lights-11836-1-01-1728197967.zip	506380	2026-12-04T19:42:09.116Z	-
+F	downloads\Northern Lights-11836-1-01-1728197967.zip.meta	103	2026-12-04T19:42:09.117Z	-
+F	downloads\Novafield Reshade 18357 1.0 2026-10-02T00-02Z 8XBgLNzKH.zip	397	2026-12-04T20:15:06.431Z	-
+F	downloads\Novafield Reshade 18357 1.0 2026-10-02T00-02Z 8XBgLNzKH.zip.meta	104	2026-12-04T20:15:06.437Z	-
+F	downloads\NPC Routines and Store Schedules Dazra-12140-2-0-1752169005.zip	869218	2026-12-04T19:42:09.148Z	-
+F	downloads\NPC Routines and Store Schedules Dazra-12140-2-0-1752169005.zip.meta	127	2026-12-04T19:42:09.148Z	-
+F	downloads\NPC Routines Expanded - Robot Vendors 12140 2.3.1 2026-11-02T22-57Z i2dzCn3UT.7z	26345853	2026-12-04T19:42:09.655Z	-
+F	downloads\NPC Routines Expanded - Robot Vendors 12140 2.3.1 2026-11-02T22-57Z i2dzCn3UT.7z.meta	126	2026-12-04T19:42:09.655Z	-
+F	downloads\NPC Routines Expanded - Robot Vendors Patch-13233-1-3-1775937803.7z	566941	2026-12-04T19:33:52.997Z	-
+F	downloads\NPC Routines Expanded - Robot Vendors Patch-13233-1-3-1775937803.7z.meta	130	2026-12-04T19:33:53.001Z	-
+F	downloads\NPC Sync Walk Speed (.esm)-9566-1-2-1775907229.zip	431	2026-12-04T19:42:09.676Z	-
+F	downloads\NPC Sync Walk Speed (.esm)-9566-1-2-1775907229.zip.meta	112	2026-12-04T19:42:09.687Z	-
+F	downloads\NPCs Take Environmental Damage-4334-1-2-1701681656.zip	350	2026-12-04T19:42:09.687Z	-
+F	downloads\NPCs Take Environmental Damage-4334-1-2-1701681656.zip.meta	116	2026-12-04T19:42:09.703Z	-
+F	downloads\Obstacle Collision - Easy-12940-1-0-1736446002.zip	389	2026-12-04T19:41:55.798Z	-
+F	downloads\Obstacle Collision - Easy-12940-1-0-1736446002.zip.meta	180	2026-12-04T19:41:55.810Z	-
+F	downloads\Odyssey - Patches 1363 R57 2026-09-03T01-06Z KeusfollQ.rar	4258914	2026-12-04T19:32:49.710Z	-
+F	downloads\Odyssey - Patches 1363 R57 2026-09-03T01-06Z KeusfollQ.rar.meta	103	2026-12-04T19:32:49.713Z	-
+F	downloads\Odyssey - Restored Crafting XP-1363-R42-1721139921.rar	354	2026-12-04T19:42:09.711Z	-
+F	downloads\Odyssey - Restored Crafting XP-1363-R42-1721139921.rar.meta	116	2026-12-04T19:42:09.719Z	-
+F	downloads\OSF Settings 1.1.2 18326 1.1.2 2026-10-13T21-53Z eZwVkc2gG.zip	732124	2026-12-04T19:31:41.387Z	-
+F	downloads\OSF Settings 1.1.2 18326 1.1.2 2026-10-13T21-53Z eZwVkc2gG.zip.meta	107	2026-12-04T19:31:41.393Z	-
+F	downloads\OSF UI V2.0.0 17711 2.0.0 2026-10-02T17-35Z V3GMAEhRz.zip	10900878	2026-12-04T19:31:40.511Z	-
+F	downloads\OSF UI V2.0.0 17711 2.0.0 2026-10-02T17-35Z V3GMAEhRz.zip.meta	102	2026-12-04T19:31:40.527Z	-
+F	downloads\Paradiso Cabin - A Player Home-9881-2-0-1721413354.zip	4724130	2026-12-04T19:42:09.815Z	-
+F	downloads\Paradiso Cabin - A Player Home-9881-2-0-1721413354.zip.meta	116	2026-12-04T19:42:09.831Z	-
+F	downloads\Paradiso Evolved-14026-1-1-2-1780454655.zip	14341587	2026-12-04T19:42:10.103Z	-
+F	downloads\Paradiso Evolved-14026-1-1-2-1780454655.zip.meta	105	2026-12-04T19:42:10.103Z	-
+F	downloads\Parked Vehicles - Trackers Alliance 1 2 13838 1.2 2026-06-30T17-06Z 2frBl77zy.zip	3106325	2026-12-04T19:33:54.087Z	-
+F	downloads\Parked Vehicles - Trackers Alliance 1 2 13838 1.2 2026-06-30T17-06Z 2frBl77zy.zip.meta	126	2026-12-04T19:33:54.094Z	-
+F	downloads\Parked Vehicles 1 2 13838 1.2 2026-06-30T16-59Z vPWlJVVCq.zip	71078101	2026-12-04T19:30:58.061Z	-
+F	downloads\Parked Vehicles 1 2 13838 1.2 2026-06-30T16-59Z vPWlJVVCq.zip.meta	106	2026-12-04T19:30:58.068Z	-
+F	downloads\Permanent POIs - Darkness Beckons - Loose Files-14188-1-02-1753617913.zip	62505608	2026-12-04T19:42:11.320Z	-
+F	downloads\Permanent POIs - Darkness Beckons - Loose Files-14188-1-02-1753617913.zip.meta	135	2026-12-04T19:42:11.320Z	-
+F	downloads\Permanent POIs - Evil Beyond - Loose Files-14059-1-02-1758170969.zip	51709630	2026-12-04T19:43:17.978Z	-
+F	downloads\Permanent POIs - Evil Beyond - Loose Files-14059-1-02-1758170969.zip.meta	130	2026-12-04T19:43:17.993Z	-
+F	downloads\Permanent POIs - Rogue Science - Loose Files-14278-1-05-1761029064.zip	23478953	2026-12-04T19:43:18.448Z	-
+F	downloads\Permanent POIs - Rogue Science - Loose Files-14278-1-05-1761029064.zip.meta	132	2026-12-04T19:43:18.464Z	-
+F	downloads\Permanent POIs-13899-1-02-1750146166.zip	295846	2026-12-04T19:42:10.118Z	-
+F	downloads\Permanent POIs-13899-1-02-1750146166.zip.meta	102	2026-12-04T19:42:10.134Z	-
+F	downloads\Placeable Cargo Holds-14910-1-2-1758331943.zip	375882	2026-12-04T19:43:18.480Z	-
+F	downloads\Placeable Cargo Holds-14910-1-2-1758331943.zip.meta	108	2026-12-04T19:43:18.480Z	-
+F	downloads\POI - Abandoned UC Radar Station-14146-1-0-1749978833.zip	675179	2026-12-04T19:43:18.520Z	-
+F	downloads\POI - Abandoned UC Radar Station-14146-1-0-1749978833.zip.meta	119	2026-12-04T19:43:18.527Z	-
+F	downloads\poi_variations_shuffle 10825 1.03 2026-08-04T00-15Z AHEeGDP15.zip	233491841	2026-12-04T19:31:15.076Z	-
+F	downloads\poi_variations_shuffle 10825 1.03 2026-08-04T00-15Z AHEeGDP15.zip.meta	110	2026-12-04T19:31:15.084Z	-
+F	downloads\POR - PLAGUE'S OPTICS REIMAGINED (FOMOD AIO) 2.5-3519-2-5-1767919349.zip	8652009	2026-12-04T19:43:18.687Z	-
+F	downloads\POR - PLAGUE'S OPTICS REIMAGINED (FOMOD AIO) 2.5-3519-2-5-1767919349.zip.meta	118	2026-12-04T19:43:18.703Z	-
+F	downloads\Quest Path Arrow - No Spinning Square-1794-1-0-1694439840.zip	8906	2026-12-04T19:43:18.719Z	-
+F	downloads\Quest Path Arrow - No Spinning Square-1794-1-0-1694439840.zip.meta	122	2026-12-04T19:43:18.719Z	-
+F	downloads\Rabbit's Real Lights INI TWEAKS-11050-1-1-1758906547.zip	910	2026-12-06T17:29:21.035Z	-
+F	downloads\Rabbit's Real Lights INI TWEAKS-11050-1-1-1758906547.zip.meta	119	2026-12-06T17:29:21.037Z	-
+F	downloads\Rabbit's Real Lights New Babylon-16616-1-1-1776890516.zip	3292937	2026-12-06T17:29:20.232Z	-
+F	downloads\Rabbit's Real Lights New Babylon-16616-1-1-1776890516.zip.meta	120	2026-12-06T17:29:20.240Z	-
+F	downloads\Rabbits Real Lights Anchor Point 1.0.1-17185-1-0-2-1779739143.zip	32794	2026-12-06T17:29:19.286Z	-
+F	downloads\Rabbits Real Lights Anchor Point 1.0.1-17185-1-0-2-1779739143.zip.meta	128	2026-12-06T17:29:19.291Z	-
+F	downloads\Ramming - Medium-12940-1-0-1736446327.zip	428	2026-12-04T19:41:55.814Z	-
+F	downloads\Ramming - Medium-12940-1-0-1736446327.zip.meta	171	2026-12-04T19:41:55.814Z	-
+F	downloads\Reactor-Count-Mod-SFSE 1169 2.4 2026-06-13T23-03Z vPWlJVV3A.7z	36843	2026-12-04T19:31:15.918Z	-
+F	downloads\Reactor-Count-Mod-SFSE 1169 2.4 2026-06-13T23-03Z vPWlJVV3A.7z.meta	108	2026-12-04T19:31:15.923Z	-
+F	downloads\Real Frozen Mountains-14879-2-0-0-1779808323.zip	3321	2026-12-04T19:43:18.734Z	-
+F	downloads\Real Frozen Mountains-14879-2-0-0-1779808323.zip.meta	110	2026-12-04T19:43:18.739Z	-
+F	downloads\Real Sandy Deserts-14963-1-0-0-1758909883.zip	1122	2026-12-04T19:43:18.750Z	-
+F	downloads\Real Sandy Deserts-14963-1-0-0-1758909883.zip.meta	107	2026-12-04T19:43:18.750Z	-
+F	downloads\Realistic Recoil-5770-1-11-1777419208.rar	2980	2026-12-04T19:43:18.766Z	-
+F	downloads\Realistic Recoil-5770-1-11-1777419208.rar.meta	103	2026-12-04T19:43:18.766Z	-
+F	downloads\Realistic Venus Atmosphere-11424-1-4-1725741418.zip	59005	2026-12-04T19:43:18.789Z	-
+F	downloads\Realistic Venus Atmosphere-11424-1-4-1725741418.zip.meta	113	2026-12-04T19:43:18.794Z	-
+F	downloads\Red Mile Blackjack Table-14641-1-3-1-1756642025.zip	498718	2026-12-04T19:43:18.814Z	-
+F	downloads\Red Mile Blackjack Table-14641-1-3-1-1756642025.zip.meta	113	2026-12-04T19:43:18.814Z	-
+F	downloads\Reduced NPC Greetings-1809-1-2-1695342584.zip	783	2026-12-04T19:43:18.830Z	-
+F	downloads\Reduced NPC Greetings-1809-1-2-1695342584.zip.meta	107	2026-12-04T19:43:18.839Z	-
+F	downloads\renodx-starfield nightly-20261204.addon64	3301888	2026-12-04T20:14:59.081Z	-
+F	downloads\renodx-starfield nightly-20261204.addon64.meta	118	2026-12-04T20:14:59.090Z	-
+F	downloads\ReShade_Setup_6.8.0_Addon.exe	4318424	2026-12-04T20:54:31.218Z	-
+F	downloads\ReShade_Setup_6.8.0_Addon.exe.meta	79	2026-12-04T20:54:31.229Z	-
+F	downloads\Respect My Authority - Ryujin-14165-1-0-1750157865.zip	5059	2026-12-04T19:43:18.846Z	-
+F	downloads\Respect My Authority - Ryujin-14165-1-0-1750157865.zip.meta	116	2026-12-04T19:43:18.846Z	-
+F	downloads\Retextured Ship Systems Screens-8741-1-0-1709916551.zip	3076708	2026-12-04T23:55:17.885Z	-
+F	downloads\Retextured Ship Systems Screens-8741-1-0-1709916551.zip.meta	117	2026-12-04T19:43:18.929Z	-
+F	downloads\ROVER-HAUL-14008-1-5-1776448931.7z	53288	2026-12-04T19:43:18.942Z	-
+F	downloads\ROVER-HAUL-14008-1-5-1776448931.7z.meta	100	2026-12-04T19:43:18.958Z	-
+F	downloads\Royal Starborn NPCs-7505-2-9-1776611454.zip	29222	2026-12-04T19:43:18.958Z	-
+F	downloads\Royal Starborn NPCs-7505-2-9-1776611454.zip.meta	105	2026-12-04T19:43:18.974Z	-
+F	downloads\Royal Terror - Terrormorphs Redone-7167-2-71-1723391528.zip	589922	2026-12-04T19:43:18.990Z	-
+F	downloads\Royal Terror - Terrormorphs Redone-7167-2-71-1723391528.zip.meta	121	2026-12-04T19:43:19.006Z	-
+F	downloads\RRL OBJECTS - Rabbit's Real Lights Landing Pads-11541-1-0-1726255260.zip	4570	2026-12-06T17:29:18.528Z	-
+F	downloads\RRL OBJECTS - Rabbit's Real Lights Landing Pads-11541-1-0-1726255260.zip.meta	135	2026-12-06T17:29:18.532Z	-
+F	downloads\RRLAC - Rabbit's Real Lights Akila City-10973-1-2-1777409587.zip	6657195	2026-12-06T17:29:10.963Z	-
+F	downloads\RRLAC - Rabbit's Real Lights Akila City-10973-1-2-1777409587.zip.meta	127	2026-12-06T17:29:10.969Z	-
+F	downloads\RRLC - Rabbit's Real Lights Cydonia-11224-1-0-1-1724880324.zip	3146644	2026-12-06T17:29:11.905Z	-
+F	downloads\RRLC - Rabbit's Real Lights Cydonia-11224-1-0-1-1724880324.zip.meta	125	2026-12-06T17:29:11.905Z	-
+F	downloads\RRLD- Rabbit's Real Lights Dazra-11933-0-1-1728313535.zip	5391824	2026-12-06T17:29:17.768Z	-
+F	downloads\RRLD- Rabbit's Real Lights Dazra-11933-0-1-1728313535.zip.meta	120	2026-12-06T17:29:17.775Z	-
+F	downloads\RRLG - Rabbit's Real Lights Gagarin-11076-1-0-1-1725198289.zip	1807699	2026-12-06T17:29:12.859Z	-
+F	downloads\RRLG - Rabbit's Real Lights Gagarin-11076-1-0-1-1725198289.zip.meta	125	2026-12-06T17:29:12.866Z	-
+F	downloads\RRLHT - Rabbit's Real Lights HopeTown-11381-1-0-1725305146.zip	3161015	2026-12-06T17:29:15.972Z	-
+F	downloads\RRLHT - Rabbit's Real Lights HopeTown-11381-1-0-1725305146.zip.meta	125	2026-12-06T17:29:15.980Z	-
+F	downloads\RRLNA - Rabbit's Real Lights New Atlantis-10874-1-4-1777317863.zip	16089333	2026-12-06T17:29:09.685Z	-
+F	downloads\RRLNA - Rabbit's Real Lights New Atlantis-10874-1-4-1777317863.zip.meta	129	2026-12-06T17:29:09.692Z	-
+F	downloads\RRLNH - Rabbit's Real Lights New Homestead-11590-1-0-1726606689.zip	2967313	2026-12-06T17:29:13.930Z	-
+F	downloads\RRLNH - Rabbit's Real Lights New Homestead-11590-1-0-1726606689.zip.meta	130	2026-12-06T17:29:13.941Z	-
+F	downloads\RRLP - Rabbit's Real Lights Paradiso-11701-1-0-1727219234.zip	3165957	2026-12-06T17:29:14.938Z	-
+F	downloads\RRLP - Rabbit's Real Lights Paradiso-11701-1-0-1727219234.zip.meta	124	2026-12-06T17:29:14.943Z	-
+F	downloads\RUDY HQ Milky Way 8K HDR-6373-1-0-1699064652.zip	25302434	2026-12-06T17:29:28.688Z	-
+F	downloads\RUDY HQ Milky Way 8K HDR-6373-1-0-1699064652.zip.meta	111	2026-12-06T17:29:28.695Z	-
+F	downloads\Rug Seam Fix-13287-1-0-1740243500.7z	9263	2026-12-04T19:43:19.022Z	-
+F	downloads\Rug Seam Fix-13287-1-0-1740243500.7z.meta	99	2026-12-04T19:43:19.022Z	-
+F	downloads\Sarah Morgan Dialogue Enhanced-12381-1-1-0-1736745871.zip	7235	2026-12-04T19:43:19.039Z	-
+F	downloads\Sarah Morgan Dialogue Enhanced-12381-1-1-0-1736745871.zip.meta	119	2026-12-04T19:43:19.039Z	-
+F	downloads\SavrenX Crisp Flora 2.1-3592-2-1-1695645771.7z	901950083	2026-12-06T17:32:16.407Z	-
+F	downloads\SavrenX Crisp Flora 2.1-3592-2-1-1695645771.7z.meta	110	2026-12-06T17:32:16.417Z	-
+F	downloads\Scared of Shootings - NPCs react to shootings-5711-0-2-2-1776533523.7z	1350	2026-12-04T19:43:19.054Z	-
+F	downloads\Scared of Shootings - NPCs react to shootings-5711-0-2-2-1776533523.7z.meta	133	2026-12-04T19:43:19.054Z	-
+F	downloads\Seamless Grav Jump 2.2 - Gravity Well Version-9666-2-2-1720664105.zip	49809777	2026-12-04T19:43:19.991Z	-
+F	downloads\Seamless Grav Jump 2.2 - Gravity Well Version-9666-2-2-1720664105.zip.meta	131	2026-12-04T19:43:19.998Z	-
+F	downloads\Seamless Wormhole Grav Jump - Fade In And Out-14553-1-1-1755398041.zip	10919896	2026-12-04T19:43:20.225Z	-
+F	downloads\Seamless Wormhole Grav Jump - Fade In And Out-14553-1-1-1755398041.zip.meta	132	2026-12-04T19:43:20.231Z	-
+F	downloads\Security Checkpoints Dialog Fixes-5724-0-1-2-1776533394.7z	2415	2026-12-04T19:43:20.245Z	-
+F	downloads\Security Checkpoints Dialog Fixes-5724-0-1-2-1776533394.7z.meta	121	2026-12-04T19:43:20.255Z	-
+F	downloads\Seeking out Stores-6079-0-1-5-1-1776865288.7z	11446	2026-12-04T19:43:20.262Z	-
+F	downloads\Seeking out Stores-6079-0-1-5-1-1776865288.7z.meta	108	2026-12-04T19:43:20.272Z	-
+F	downloads\SFSE 106 0.2.21 2026-06-11T15-06Z F5ipYCCxI.7z	380962	2026-12-04T19:31:16.860Z	-
+F	downloads\SFSE 106 0.2.21 2026-06-11T15-06Z F5ipYCCxI.7z.meta	92	2026-12-04T19:31:16.865Z	-
+F	downloads\SGS LUT - Strength 75-595-1-2-1694057909.zip	2448957	2026-12-04T19:43:20.320Z	-
+F	downloads\SGS LUT - Strength 75-595-1-2-1694057909.zip.meta	160	2026-12-04T19:43:20.320Z	-
+F	downloads\Shadowstar's Milky Way - Astral-17048-1-1778568233.zip	12629675	2026-12-06T22:36:47.582Z	-
+F	downloads\Shadowstar's Milky Way - Astral-17048-1-1778568233.zip.meta	117	2026-12-06T22:36:47.591Z	-
+F	downloads\Shadowstar's Milky Way - Mystic Prism 17048 1 2026-05-12T11-11Z AHEeGDDXf.zip	17935586	2026-12-06T22:36:49.481Z	-
+F	downloads\Shadowstar's Milky Way - Mystic Prism 17048 1 2026-05-12T11-11Z AHEeGDDXf.zip.meta	123	2026-12-06T22:36:49.487Z	-
+F	downloads\Shattered Space - Better Rewards and Consequence-11950-1-111-1729542266.zip	88628	2026-12-06T17:29:33.627Z	-
+F	downloads\Shattered Space - Better Rewards and Consequence-11950-1-111-1729542266.zip.meta	138	2026-12-06T17:29:33.634Z	-
+F	downloads\Shield-Count-Mod-SFSE 1475 2.4 2026-06-13T23-03Z xzTDtbb0s.7z	36890	2026-12-04T19:31:17.646Z	-
+F	downloads\Shield-Count-Mod-SFSE 1475 2.4 2026-06-13T23-03Z xzTDtbb0s.7z.meta	107	2026-12-04T19:31:17.646Z	-
+F	downloads\Ship Builder Categories-7310-1-21-0-1775874374.1.7z	28043	2026-12-04T19:43:20.352Z	-
+F	downloads\Ship Builder Categories-7310-1-21-0-1775874374.1.7z.meta	118	2026-12-04T19:43:20.368Z	-
+F	downloads\Ship Builder Tolerance Tweaks-388-1-0-1693666223.zip	715	2026-12-04T19:43:20.384Z	-
+F	downloads\Ship Builder Tolerance Tweaks-388-1-0-1693666223.zip.meta	112	2026-12-04T19:43:20.384Z	-
+F	downloads\Ship Builder Tweaks-415-1-0-1693676021.zip	725	2026-12-04T19:43:20.402Z	-
+F	downloads\Ship Builder Tweaks-415-1-0-1693676021.zip.meta	102	2026-12-04T19:43:20.403Z	-
+F	downloads\Ship Command Certification Challenge Fix-6185-0-1-1698748682.7z	15785	2026-12-04T19:43:20.416Z	-
+F	downloads\Ship Command Certification Challenge Fix-6185-0-1-1698748682.7z.meta	126	2026-12-04T19:43:20.423Z	-
+F	downloads\Ship HUD Tweaks-5518-2-2-1-1775785970.zip	796424	2026-12-04T19:43:20.448Z	-
+F	downloads\Ship HUD Tweaks-5518-2-2-1-1775785970.zip.meta	103	2026-12-04T19:43:20.448Z	-
+F	downloads\Ship Vendor Framework 10057 1.12.2 2026-11-16T04-30Z kRcAwxlt4.7z	217034	2026-12-04T19:43:20.465Z	-
+F	downloads\Ship Vendor Framework 10057 1.12.2 2026-11-16T04-30Z kRcAwxlt4.7z.meta	117	2026-12-04T19:43:20.480Z	-
+F	downloads\Show Date When Waking Up-9288-2-0-4-1743561300.zip	3964	2026-12-04T19:43:20.480Z	-
+F	downloads\Show Date When Waking Up-9288-2-0-4-1743561300.zip.meta	112	2026-12-04T19:43:20.496Z	-
+F	downloads\Show Me Those Chunks-7922-2-0-0-1715643537.zip	53119	2026-12-04T19:43:20.496Z	-
+F	downloads\Show Me Those Chunks-7922-2-0-0-1715643537.zip.meta	108	2026-12-04T19:43:20.512Z	-
+F	downloads\Show XP on Loading Screens-5616-2-0-1747940774.zip	50590	2026-12-04T19:43:20.528Z	-
+F	downloads\Show XP on Loading Screens-5616-2-0-1747940774.zip.meta	112	2026-12-04T19:43:20.530Z	-
+F	downloads\Silent Headshots and Crits UI FX-4414-1-1696167352.rar	1959	2026-12-04T19:43:20.543Z	-
+F	downloads\Silent Headshots and Crits UI FX-4414-1-1696167352.rar.meta	116	2026-12-04T19:43:20.543Z	-
+F	downloads\Simple Immersive Music Players-11729-1-0-1-1727412286.zip	72871	2026-12-04T19:43:20.559Z	-
+F	downloads\Simple Immersive Music Players-11729-1-0-1-1727412286.zip.meta	119	2026-12-04T19:43:20.559Z	-
+F	downloads\Simple Temple Overhaul - Main File-5039-2-0-1699161187.rar	3807	2026-12-04T19:43:20.575Z	-
+F	downloads\Simple Temple Overhaul - Main File-5039-2-0-1699161187.rar.meta	120	2026-12-04T19:43:20.575Z	-
+F	downloads\Sit to Add Ship to Fleet-6493-0-2-5-1776532555.7z	1743	2026-12-06T17:31:10.233Z	-
+F	downloads\Sit to Add Ship to Fleet-6493-0-2-5-1776532555.7z.meta	113	2026-12-06T17:31:10.237Z	-
+F	downloads\SKKFastStartNewGame_017-5971-017-1776275863.zip	345797	2026-12-04T19:43:20.623Z	-
+F	downloads\SKKFastStartNewGame_017-5971-017-1776275863.zip.meta	109	2026-12-04T19:43:20.627Z	-
+F	downloads\SKKOutpostAttacks_005-6671-005-1718923448.zip	24887	2026-12-06T17:29:32.034Z	-
+F	downloads\SKKOutpostAttacks_005-6671-005-1718923448.zip.meta	108	2026-12-06T17:29:32.042Z	-
+F	downloads\Sky Suite Furnished and Expanded-9796-1-4-1780335514.7z	718028	2026-12-04T19:43:20.642Z	-
+F	downloads\Sky Suite Furnished and Expanded-9796-1-4-1780335514.7z.meta	118	2026-12-04T19:43:20.655Z	-
+F	downloads\SomeAlternateAkilaSigns-2469-1-2-1694751594.zip	488083	2026-12-04T19:43:20.671Z	-
+F	downloads\SomeAlternateAkilaSigns-2469-1-2-1694751594.zip.meta	108	2026-12-04T19:43:20.687Z	-
+F	downloads\Spacefaring Economy 12022 2.3 2026-08-12T17-42Z LsN5BvmTP.7z	312462	2026-12-04T19:31:18.556Z	-
+F	downloads\Spacefaring Economy 12022 2.3 2026-08-12T17-42Z LsN5BvmTP.7z.meta	106	2026-12-04T19:31:18.566Z	-
+F	downloads\Sprint Stuttering Fix-884-1-0-6-1750021820.zip	4097128	2026-12-04T19:43:20.767Z	-
+F	downloads\Sprint Stuttering Fix-884-1-0-6-1750021820.zip.meta	108	2026-12-04T19:43:20.783Z	-
+F	downloads\SPT-1.1-10474-1-10-1768942652.zip	1749958	2026-12-04T19:43:20.815Z	-
+F	downloads\SPT-1.1-10474-1-10-1768942652.zip.meta	95	2026-12-04T19:43:20.831Z	-
+F	downloads\SSaW - Settled Systems at War 18382 1.2 2026-11-21T16-48Z Siqx4gVR4.zip	1831014	2026-12-04T19:31:38.138Z	-
+F	downloads\SSaW - Settled Systems at War 18382 1.2 2026-11-21T16-48Z Siqx4gVR4.zip.meta	116	2026-12-04T19:31:38.145Z	-
+F	downloads\SSaW - War Room 18382 1.2 2026-11-21T16-48Z ZTp3RjfE8.zip	414914	2026-12-04T19:31:39.044Z	-
+F	downloads\SSaW - War Room 18382 1.2 2026-11-21T16-48Z ZTp3RjfE8.zip.meta	102	2026-12-04T19:31:39.050Z	-
+F	downloads\SSI-1_10 (SFSE-1_16_236)-5562-1-10-1777865104.zip	333136	2026-12-06T20:52:12.629Z	-
+F	downloads\SSI-1_10 (SFSE-1_16_236)-5562-1-10-1777865104.zip.meta	112	2026-12-06T20:52:12.635Z	-
+F	downloads\Stairs - Neon-10857-1-00-1723048345.zip	1288738	2026-12-04T19:43:20.863Z	-
+F	downloads\Stairs - Neon-10857-1-00-1723048345.zip.meta	101	2026-12-04T19:43:20.863Z	-
+F	downloads\Starborn's Bounty - Standard-4978-1-0-3-1696969161.7z	2012	2026-12-04T19:43:20.895Z	-
+F	downloads\Starborn's Bounty - Standard-4978-1-0-3-1696969161.7z.meta	116	2026-12-04T19:43:20.895Z	-
+F	downloads\Starfarer's Hairstyles - Replacer-8421-1-0-6-1717623706.zip	25654214	2026-12-04T19:43:21.375Z	-
+F	downloads\Starfarer's Hairstyles - Replacer-8421-1-0-6-1717623706.zip.meta	121	2026-12-04T19:43:21.385Z	-
+F	downloads\Starfarer's Makeup-6587-1-0-7-1749814102.zip	851908	2026-12-04T19:43:21.416Z	-
+F	downloads\Starfarer's Makeup-6587-1-0-7-1749814102.zip.meta	106	2026-12-04T19:43:21.416Z	-
+F	downloads\Starfield Disciples Overhaul-14412-1-01-1754261834.zip	202827879	2026-12-04T19:43:25.151Z	-
+F	downloads\Starfield Disciples Overhaul-14412-1-01-1754261834.zip.meta	116	2026-12-04T19:43:25.151Z	-
+F	downloads\Starfield Engine Fixes - Game version 1.16.244 10457 21.8 2026-11-29T12-02Z UAPKhImoH.zip	710426	2026-12-04T19:43:25.182Z	-
+F	downloads\Starfield Engine Fixes - Game version 1.16.244 10457 21.8 2026-11-29T12-02Z UAPKhImoH.zip.meta	117	2026-12-04T19:43:25.182Z	-
+F	downloads\Starfield Hair and Beards-8364-2-2-1753764496.zip	698475181	2026-12-04T19:44:19.073Z	-
+F	downloads\Starfield Hair and Beards-8364-2-2-1753764496.zip.meta	111	2026-12-04T19:43:38.054Z	-
+F	downloads\Starfield HD Reworked Project-3486-1-0-fix-1695469550.7z	609728764	2026-12-04T19:44:30.353Z	-
+F	downloads\Starfield HD Reworked Project-3486-1-0-fix-1695469550.7z.meta	123	2026-12-04T19:43:38.626Z	-
+F	downloads\Starfield NPC LEDs (Less Glow)-8356-1-0-1707441716.rar	381675	2026-12-04T19:43:38.743Z	-
+F	downloads\Starfield NPC LEDs (Less Glow)-8356-1-0-1707441716.rar.meta	116	2026-12-04T19:43:38.751Z	-
+F	downloads\starfield NPC LEDs-8356-1-5-1730622392.zip	4487838	2026-12-04T19:43:38.719Z	-
+F	downloads\starfield NPC LEDs-8356-1-5-1730622392.zip.meta	104	2026-12-04T19:43:38.719Z	-
+F	downloads\StarUI Configurator-5467-1-1-1697717225.rar	2664309	2026-12-04T19:43:38.799Z	-
+F	downloads\StarUI Configurator-5467-1-1-1697717225.rar.meta	105	2026-12-04T19:43:38.815Z	-
+F	downloads\StarUI HUD 3444 1.4 2026-09-05T23-17Z NhJ2vW0Tx.7z	1616081	2026-12-06T16:41:47.102Z	-
+F	downloads\StarUI HUD 3444 1.4 2026-09-05T23-17Z NhJ2vW0Tx.7z.meta	96	2026-12-06T16:41:47.110Z	-
+F	downloads\StarUI Inventory 773 2.5.2 2026-09-08T15-36Z oc1PyZM3t.7z	2361251	2026-12-04T19:31:19.630Z	-
+F	downloads\StarUI Inventory 773 2.5.2 2026-09-08T15-36Z oc1PyZM3t.7z.meta	103	2026-12-04T19:31:19.636Z	-
+F	downloads\StarUI Outpost 5766 1.4 2026-09-06T00-06Z LsN5BvmxU.7z	2393711	2026-12-04T19:31:20.631Z	-
+F	downloads\StarUI Outpost 5766 1.4 2026-09-06T00-06Z LsN5BvmxU.7z.meta	100	2026-12-04T19:31:20.637Z	-
+F	downloads\StarUI Ship Builder 6402 1.4 2026-09-12T01-40Z Siqx4gHnm.7z	2061473	2026-12-04T19:31:21.550Z	-
+F	downloads\StarUI Ship Builder 6402 1.4 2026-09-12T01-40Z Siqx4gHnm.7z.meta	105	2026-12-04T19:31:21.563Z	-
+F	downloads\StarUI Workbench 4966 1.3.1 2026-09-10T00-52Z qd5Tg9FpV.7z	2872741	2026-12-04T19:31:22.604Z	-
+F	downloads\StarUI Workbench 4966 1.3.1 2026-09-10T00-52Z qd5Tg9FpV.7z.meta	104	2026-12-04T19:31:22.613Z	-
+F	downloads\Starware Search Engine - SFSE 13643 7.0 2026-06-13T23-48Z eZwVkccji.zip	164455	2026-12-06T17:31:11.897Z	-
+F	downloads\Starware Search Engine - SFSE 13643 7.0 2026-06-13T23-48Z eZwVkccji.zip.meta	117	2026-12-06T17:31:11.903Z	-
+F	downloads\Stealth option for No Sudden Moves-4556-0-1-1-1696671692.7z	7729	2026-12-04T19:43:38.831Z	-
+F	downloads\Stealth option for No Sudden Moves-4556-0-1-1-1696671692.7z.meta	122	2026-12-04T19:43:38.831Z	-
+F	downloads\Stealth Overhaul-819-1-7-1777419408.rar	324	2026-12-04T19:43:38.847Z	-
+F	downloads\Stealth Overhaul-819-1-7-1777419408.rar.meta	101	2026-12-04T19:43:38.847Z	-
+F	downloads\Stellar Glass-2894-1-0-0-1694917217.zip	2325176	2026-12-04T19:43:38.895Z	-
+F	downloads\Stellar Glass-2894-1-0-0-1694917217.zip.meta	100	2026-12-04T19:43:38.911Z	-
+F	downloads\Stellar Water-1615-1-0-0-1694293535.zip	1776316	2026-12-04T19:43:38.959Z	-
+F	downloads\Stellar Water-1615-1-0-0-1694293535.zip.meta	100	2026-12-04T19:43:38.959Z	-
+F	downloads\STFI HD Architecture - Textures01-16332-1-0-1775937243.rar	5228145911	2026-12-06T17:43:28.815Z	-
+F	downloads\STFI HD Architecture - Textures01-16332-1-0-1775937243.rar.meta	121	2026-12-06T17:43:28.824Z	-
+F	downloads\STFI HD Architecture - Textures02-16332-1-0-1775939195.rar	4057392867	2026-12-06T17:47:57.922Z	-
+F	downloads\STFI HD Architecture - Textures02-16332-1-0-1775939195.rar.meta	121	2026-12-06T17:47:57.928Z	-
+F	downloads\STFI HD Common - Textures01-16332-1-0-1775941181.rar	5237763022	2026-12-06T17:57:34.738Z	-
+F	downloads\STFI HD Common - Textures01-16332-1-0-1775941181.rar.meta	115	2026-12-06T17:57:34.749Z	-
+F	downloads\STFI HD Common - Textures02-16332-1-0-1775941727.rar	1526021214	2026-12-06T17:59:11.644Z	-
+F	downloads\STFI HD Common - Textures02-16332-1-0-1775941727.rar.meta	115	2026-12-06T17:59:11.648Z	-
+F	downloads\STFI HD Decals - Textures-16332-1-0-1775995907.rar	1912670662	2026-12-06T18:43:51.246Z	-
+F	downloads\STFI HD Decals - Textures-16332-1-0-1775995907.rar.meta	113	2026-12-06T18:43:51.253Z	-
+F	downloads\STFI HD SetDressing - Textures01-16332-1-0-1775943610.rar	5239467172	2026-12-06T18:06:47.516Z	-
+F	downloads\STFI HD SetDressing - Textures01-16332-1-0-1775943610.rar.meta	120	2026-12-06T18:06:47.526Z	-
+F	downloads\STFI HD SetDressing - Textures02-16332-1-0-1775945535.rar	5224312260	2026-12-06T18:13:53.512Z	-
+F	downloads\STFI HD SetDressing - Textures02-16332-1-0-1775945535.rar.meta	120	2026-12-06T18:13:53.518Z	-
+F	downloads\STFI HD SetDressing - Textures03-16332-1-0-1775947574.rar	5240749564	2026-12-06T18:20:53.387Z	-
+F	downloads\STFI HD SetDressing - Textures03-16332-1-0-1775947574.rar.meta	120	2026-12-06T18:20:53.400Z	-
+F	downloads\STFI HD SetDressing - Textures04-16332-1-0-1775950063.rar	5242257859	2026-12-06T18:27:47.191Z	-
+F	downloads\STFI HD SetDressing - Textures04-16332-1-0-1775950063.rar.meta	120	2026-12-06T18:27:47.201Z	-
+F	downloads\STFI HD SetDressing - Textures05-16332-1-0-1775952697.rar	5237092335	2026-12-06T18:34:49.557Z	-
+F	downloads\STFI HD SetDressing - Textures05-16332-1-0-1775952697.rar.meta	120	2026-12-06T18:34:49.567Z	-
+F	downloads\STFI HD SetDressing - Textures06-16332-1-0-1775994593.rar	5188558656	2026-12-06T18:41:50.346Z	-
+F	downloads\STFI HD SetDressing - Textures06-16332-1-0-1775994593.rar.meta	120	2026-12-06T18:41:50.352Z	-
+F	downloads\STFI HD Ships - Textures-16332-1-0-1776261059.rar	4658444115	2026-12-06T18:50:50.273Z	-
+F	downloads\STFI HD Ships - Textures-16332-1-0-1776261059.rar.meta	112	2026-12-06T18:50:50.285Z	-
+F	downloads\Stroud Premium Edition 12330 2.7.0 2026-08-21T12-47Z xzTDtbZ8h.zip	38365427	2026-12-04T19:31:26.218Z	-
+F	downloads\Stroud Premium Edition 12330 2.7.0 2026-08-21T12-47Z xzTDtbZ8h.zip.meta	111	2026-12-04T19:31:26.222Z	-
+F	downloads\Stroud-Eklund Acculander Thruster Fix-4630-0-1-1-1696671923.7z	2223	2026-12-04T19:43:38.976Z	-
+F	downloads\Stroud-Eklund Acculander Thruster Fix-4630-0-1-1-1696671923.7z.meta	138	2026-12-04T19:43:38.976Z	-
+F	downloads\Subtle Moles and Freckles-6416-1-0-5-1750173031.zip	3873128	2026-12-04T19:43:39.072Z	-
+F	downloads\Subtle Moles and Freckles-6416-1-0-5-1750173031.zip.meta	113	2026-12-04T19:43:39.072Z	-
+F	downloads\Suit Up-12102-2-2-1776917901.7z	10664	2026-12-04T19:43:39.092Z	-
+F	downloads\Suit Up-12102-2-2-1776917901.7z.meta	97	2026-12-04T19:43:39.092Z	-
+F	downloads\Take Your Time - Shattered Space-10419-1-0-1-1751831441.zip	51455	2026-12-04T19:43:39.135Z	-
+F	downloads\Take Your Time - Shattered Space-10419-1-0-1-1751831441.zip.meta	121	2026-12-04T19:43:39.140Z	-
+F	downloads\Take Your Time-10419-1-5-0-1776304117.zip	104687	2026-12-04T19:43:39.103Z	-
+F	downloads\Take Your Time-10419-1-5-0-1776304117.zip.meta	103	2026-12-04T19:43:39.118Z	-
+F	downloads\Tattoo Recycle Expanded-8454-1-0-1-1749891318.zip	3205080	2026-12-04T19:43:39.198Z	-
+F	downloads\Tattoo Recycle Expanded-8454-1-0-1-1749891318.zip.meta	111	2026-12-04T19:43:39.215Z	-
+F	downloads\Terran Armada Delayed by Player Level-16373-1-1-1775682373.7z	1226	2026-12-04T19:43:39.228Z	-
+F	downloads\Terran Armada Delayed by Player Level-16373-1-1-1775682373.7z.meta	124	2026-12-04T19:43:39.236Z	-
+F	downloads\The Core Furnished and Expanded-9857-1-2-1718639883.zip	59117	2026-12-04T19:43:39.249Z	-
+F	downloads\The Core Furnished and Expanded-9857-1-2-1718639883.zip.meta	117	2026-12-04T19:43:39.255Z	-
+F	downloads\THE TERMINUS 1.63-17126-1-63-1780137479.zip	16193317	2026-12-04T19:43:39.609Z	-
+F	downloads\THE TERMINUS 1.63-17126-1-63-1780137479.zip.meta	105	2026-12-04T19:43:39.627Z	-
+F	downloads\The Volii Hotel - Room 42-10449-1-1-1720571969.zip	280158	2026-12-04T19:43:39.644Z	-
+F	downloads\The Volii Hotel - Room 42-10449-1-1-1720571969.zip.meta	112	2026-12-04T19:43:39.644Z	-
+F	downloads\The Well Apartment Furnished-9992-1-13-1755457319.7z	145608	2026-12-04T19:43:39.660Z	-
+F	downloads\The Well Apartment Furnished-9992-1-13-1755457319.7z.meta	115	2026-12-04T19:43:39.672Z	-
+F	downloads\Trait Starter Homes-13929-1-1-0-1748169001.zip	4950008	2026-12-04T19:43:39.768Z	-
+F	downloads\Trait Starter Homes-13929-1-1-0-1748169001.zip.meta	108	2026-12-04T19:43:39.768Z	-
+F	downloads\Treasurehunt V2.5-13072-2-5-1738875016.zip	210749933	2026-12-04T23:55:20.891Z	-
+F	downloads\Treasurehunt V2.5-13072-2-5-1738875016.zip.meta	104	2026-12-04T19:43:41.622Z	-
+F	downloads\Trees Rescaled-11731-V1-0-1727454869.rar	36322	2026-12-06T17:29:26.195Z	-
+F	downloads\Trees Rescaled-11731-V1-0-1727454869.rar.meta	103	2026-12-06T17:29:26.202Z	-
+F	downloads\TureAim 2.0.0-656-2-0-0-1694483476.7z	662	2026-12-04T19:43:41.640Z	-
+F	downloads\TureAim 2.0.0-656-2-0-0-1694483476.7z.meta	99	2026-12-04T19:43:41.640Z	-
+F	downloads\TWL - Replace Circle Cursor - 60 fps-1297-1-0-1694179642.zip	36040	2026-12-04T19:43:41.655Z	-
+F	downloads\TWL - Replace Circle Cursor - 60 fps-1297-1-0-1694179642.zip.meta	121	2026-12-04T19:43:41.655Z	-
+F	downloads\Undelayed Launching - Latest Version-238-1-1-3-1724716550.zip	2470395	2026-12-04T19:43:41.719Z	-
+F	downloads\Undelayed Launching - Latest Version-238-1-1-3-1724716550.zip.meta	123	2026-12-04T19:43:41.719Z	-
+F	downloads\UniqueJuicePacks-1194-1-0-1694085681.rar	1329847	2026-12-04T19:43:41.762Z	-
+F	downloads\UniqueJuicePacks-1194-1-0-1694085681.rar.meta	101	2026-12-04T19:43:41.767Z	-
+F	downloads\Unofficial Shattered Space Patch-143-1-0-4-1775688543.7z	2261437	2026-12-04T19:43:41.823Z	-
+F	downloads\Unofficial Shattered Space Patch-143-1-0-4-1775688543.7z.meta	119	2026-12-04T19:43:41.831Z	-
+F	downloads\Unofficial Starfield Patch 143 1.1.0 2026-06-12T22-42Z LsN5BvvDS.7z	8766388	2026-12-04T19:31:27.723Z	-
+F	downloads\Unofficial Starfield Patch 143 1.1.0 2026-06-12T22-42Z LsN5BvvDS.7z.meta	113	2026-12-04T19:31:27.731Z	-
+F	downloads\Upscaling Fix 2-3930-1-0-1695662865.zip	25981717	2026-12-04T19:43:42.304Z	-
+F	downloads\Upscaling Fix 2-3930-1-0-1695662865.zip.meta	101	2026-12-04T19:43:42.320Z	-
+F	downloads\Vanilla window frames-8054-1-0-1704750305.zip	39992	2026-12-04T19:41:52.223Z	-
+F	downloads\Vanilla window frames-8054-1-0-1704750305.zip.meta	132	2026-12-04T19:41:52.227Z	-
+F	downloads\Vasco Recognizes More Player Names-7093-2-3-0-1724370389.zip	923304	2026-12-04T19:43:42.352Z	-
+F	downloads\Vasco Recognizes More Player Names-7093-2-3-0-1724370389.zip.meta	122	2026-12-04T19:43:42.352Z	-
+F	downloads\Vendor Overhaul-5179-2-00-1719260549.rar	865	2026-12-04T19:43:42.368Z	-
+F	downloads\Vendor Overhaul-5179-2-00-1719260549.rar.meta	102	2026-12-04T19:43:42.384Z	-
+F	downloads\Vibrant Volcanic Biomes-14931-1-1-0-1780802527.zip	4820	2026-12-04T19:43:42.384Z	-
+F	downloads\Vibrant Volcanic Biomes-14931-1-1-0-1780802527.zip.meta	111	2026-12-04T19:43:42.400Z	-
+F	downloads\Viewport x SPE Patch-14411-1-2-1772366112.7z	4578214	2026-12-04T19:33:55.479Z	-
+F	downloads\Viewport x SPE Patch-14411-1-2-1772366112.7z.meta	107	2026-12-04T19:33:55.482Z	-
+F	downloads\Vigilance Visual Overhaul v0.2-11717-0-2-1727651989.zip	152838	2026-12-04T19:43:42.416Z	-
+F	downloads\Vigilance Visual Overhaul v0.2-11717-0-2-1727651989.zip.meta	117	2026-12-04T19:43:42.425Z	-
+F	downloads\Visible Companion Affinity v1.5 7028 1.5 2026-11-10T09-45Z cjtExT7eo.rar	202579	2026-12-06T17:31:11.059Z	-
+F	downloads\Visible Companion Affinity v1.5 7028 1.5 2026-11-10T09-45Z cjtExT7eo.rar.meta	118	2026-12-06T17:31:11.065Z	-
+F	downloads\Visible Skill Descriptions patch-10474-1-1721326756.7z	1662625	2026-12-04T19:33:56.429Z	-
+F	downloads\Visible Skill Descriptions patch-10474-1-1721326756.7z.meta	117	2026-12-04T19:33:56.441Z	-
+F	downloads\VSD - Visible Skill Descriptions - 60 FPS-750-1-2b-1693964710.zip	1678218	2026-12-04T19:43:42.464Z	-
+F	downloads\VSD - Visible Skill Descriptions - 60 FPS-750-1-2b-1693964710.zip.meta	126	2026-12-04T19:43:42.464Z	-
+F	downloads\Weapon Sound Fixes-10776-1-2-1727573037.7z	17659	2026-12-04T19:43:42.480Z	-
+F	downloads\Weapon Sound Fixes-10776-1-2-1727573037.7z.meta	105	2026-12-04T19:43:42.480Z	-
+F	downloads\Weapon-Power-Mod-SFSE 1510 2.4 2026-06-13T23-03Z AHEeGDDYa.7z	36889	2026-12-04T19:31:28.517Z	-
+F	downloads\Weapon-Power-Mod-SFSE 1510 2.4 2026-06-13T23-03Z AHEeGDDYa.7z.meta	107	2026-12-04T19:31:28.520Z	-
+F	downloads\Weapons of Fate - Latest Version-162-1-1-1-1698334709.zip	5191506	2026-12-04T19:43:42.592Z	-
+F	downloads\Weapons of Fate - Latest Version-162-1-1-1-1698334709.zip.meta	137	2026-12-04T19:43:42.592Z	-
+F	downloads\Winds Of Akila-12696-1-6-5-1759436185.zip	6216515	2026-12-04T19:44:31.385Z	-
+F	downloads\Winds Of Akila-12696-1-6-5-1759436185.zip.meta	103	2026-12-04T19:43:42.626Z	-
+F	downloads\WOC - Heart of Cydonia-12966-1-3-1752357400.zip	3778523	2026-12-04T19:44:31.478Z	-
+F	downloads\WOC - Heart of Cydonia-12966-1-3-1752357400.zip.meta	109	2026-12-04T19:43:42.639Z	-
+F	downloads\WOG-12994-1-0-1737042746.7z	2191147	2026-12-04T23:55:22.018Z	-
+F	downloads\WOG-12994-1-0-1737042746.7z.meta	109	2026-12-04T19:43:42.655Z	-
+F	downloads\X-2357's Crew Titles 17825 5 2026-09-15T21-33Z gn9b52YFy.zip	81965	2026-12-04T19:31:42.960Z	-
+F	downloads\X-2357's Crew Titles 17825 5 2026-09-15T21-33Z gn9b52YFy.zip.meta	105	2026-12-04T19:31:42.966Z	-
+F	downloads\X-2357's Settled Systems Stock Exchange 18251 7 2026-12-04T05-08Z avXC0sRX3.zip	237222	2026-12-04T19:31:42.240Z	-
+F	downloads\X-2357's Settled Systems Stock Exchange 18251 7 2026-12-04T05-08Z avXC0sRX3.zip.meta	124	2026-12-04T19:31:42.246Z	-
+F	downloads\X2357's Faction Weapon Skins - Constellation-14546-1-0-1755248628.7z	279260945	2026-12-04T23:55:26.037Z	-
+F	downloads\X2357's Faction Weapon Skins - Constellation-14546-1-0-1755248628.7z.meta	131	2026-12-04T19:43:47.384Z	-
+F	downloads\X2357's Faction Weapon Skins - Crimson Fleet-14542-1-0-1755247008.7z	233530155	2026-12-04T23:55:30.811Z	-
+F	downloads\X2357's Faction Weapon Skins - Crimson Fleet-14542-1-0-1755247008.7z.meta	131	2026-12-04T19:43:48.134Z	-
+F	downloads\X2357's Faction Weapon Skins - Freestar Collective-14543-1-0-1755247330.7z	256033622	2026-12-04T23:55:35.634Z	-
+F	downloads\X2357's Faction Weapon Skins - Freestar Collective-14543-1-0-1755247330.7z.meta	137	2026-12-04T19:43:48.988Z	-
+F	downloads\X2357's Faction Weapon Skins - House Va'Ruun-14545-1-0-1755248176.7z	259646955	2026-12-04T23:55:40.463Z	-
+F	downloads\X2357's Faction Weapon Skins - House Va'Ruun-14545-1-0-1755248176.7z.meta	131	2026-12-04T19:43:49.851Z	-
+F	downloads\X2357's Faction Weapon Skins - Ryujin Industries-14547-1-0-1755249187.7z	261127300	2026-12-04T23:55:45.349Z	-
+F	downloads\X2357's Faction Weapon Skins - Ryujin Industries-14547-1-0-1755249187.7z.meta	135	2026-12-04T19:43:50.199Z	-
+F	downloads\X2357's Faction Weapon Skins - United Colonies-14544-1-0-1755247816.7z	311032340	2026-12-04T23:55:50.602Z	-
+F	downloads\X2357's Faction Weapon Skins - United Colonies-14544-1-0-1755247816.7z.meta	133	2026-12-04T19:43:51.576Z	-
+F	downloads\X2357's Prime Armor Skins - Cowboy Hats-13955-1-0-1748317951.7z	79115782	2026-12-04T23:55:53.242Z	-
+F	downloads\X2357's Prime Armor Skins - Cowboy Hats-13955-1-0-1748317951.7z.meta	126	2026-12-04T19:43:52.385Z	-
+F	downloads\X2357's Prime Armor Skins - Freestar Apparel-14153-1-0-1750040291.7z	63819467	2026-12-04T23:55:54.538Z	-
+F	downloads\X2357's Prime Armor Skins - Freestar Apparel-14153-1-0-1750040291.7z.meta	131	2026-12-04T19:43:52.722Z	-
+F	downloads\X2357's Prime Armor Skins - Mark 1 Constellation-13738-1-1-1748798730.7z	321060845	2026-12-04T23:55:59.289Z	-
+F	downloads\X2357's Prime Armor Skins - Mark 1 Constellation-13738-1-1-1748798730.7z.meta	135	2026-12-04T19:43:53.102Z	-
+F	downloads\X2357's Prime Armor Skins - Unique Outfits 12942 1.3 2026-10-08T22-26Z 4Cgtq5Qdm.zip	1325423270	2026-12-04T23:56:44.821Z	-
+F	downloads\X2357's Prime Armor Skins - Unique Outfits 12942 1.3 2026-10-08T22-26Z 4Cgtq5Qdm.zip.meta	129	2026-12-04T19:43:53.911Z	-
+F	downloads\Zal_MantisLair-1.9 13783 1.9 2026-09-08T11-56Z 56289liNz.7z	109959566	2026-12-04T19:31:37.075Z	-
+F	downloads\Zal_MantisLair-1.9 13783 1.9 2026-09-08T11-56Z 56289liNz.7z.meta	105	2026-12-04T19:31:37.087Z	-
+F	downloads\ZenteonFX 9fe75bdbaddc84ea5aab5d58fee83a2b9659f771.zip	7162192	2026-12-04T20:15:05.119Z	-
+F	downloads\ZenteonFX 9fe75bdbaddc84ea5aab5d58fee83a2b9659f771.zip.meta	111	2026-12-04T20:15:05.135Z	-
+F	downloads\ZYP Icy Moon - Porrima IV-d 14915 1.1.0 2026-07-04T06-48Z DY4cSqqii.zip	23658	2026-12-04T19:30:50.460Z	-
+F	downloads\ZYP Icy Moon - Porrima IV-d 14915 1.1.0 2026-07-04T06-48Z DY4cSqqii.zip.meta	116	2026-12-04T19:30:50.465Z	-
 D	MO2	-	2026-12-07T03:40:25.887Z	-
+D	MO2\crashDumps	-	2026-12-04T20:56:25.500Z	-
+D	MO2\dlls	-	2026-12-04T19:42:52.180Z	-
+F	MO2\dump_running_process.bat	49	2026-12-04T19:42:33.752Z	-
+D	MO2\explorer++	-	2026-12-04T19:42:52.470Z	-
+F	MO2\helper.exe	29184	2026-12-04T19:42:52.611Z	-
+F	MO2\libcrypto-3-x64.dll	6379008	2026-12-04T19:42:52.820Z	-
+F	MO2\libssl-3-x64.dll	1246720	2026-12-04T19:42:52.867Z	-
+D	MO2\licenses	-	2026-12-04T19:42:33.864Z	-
+D	MO2\logs	-	2026-12-06T22:46:09.650Z	-
+D	MO2\loot	-	2026-12-04T19:42:53.152Z	-
+F	MO2\ModOrganizer.exe	5028352	2026-12-04T19:42:53.368Z	-
+F	MO2\ModOrganizer.ini	10790	2026-12-07T03:40:25.886Z	-
+D	MO2\mods	-	2026-12-06T22:37:01.750Z	-
+F	MO2\nxmhandler.exe	125952	2026-12-04T19:42:53.375Z	-
+F	MO2\nxmhandler.ini	28	2026-12-04T20:57:26.621Z	-
+F	MO2\nxmhandler.log	0	2026-12-04T20:56:31.570Z	-
+D	MO2\overwrite	-	2026-12-06T22:05:08.030Z	-
+D	MO2\platforms	-	2026-12-04T19:42:53.377Z	-
+D	MO2\plugins	-	2026-12-04T20:56:27.097Z	-
+D	MO2\profiles	-	2026-12-05T01:17:48.832Z	-
+D	MO2\profiles\Odyssey	-	2026-12-07T03:40:25.881Z	-
+F	MO2\profiles\Odyssey\archives.txt	10005	2026-12-07T01:02:41.727Z	-
+F	MO2\profiles\Odyssey\initweaks.ini	36	2026-12-07T03:40:25.875Z	-
+F	MO2\profiles\Odyssey\loadorder.txt	8183	2026-12-06T22:46:10.840Z	-
+F	MO2\profiles\Odyssey\loadorder.txt.before-reorder	7278	2026-12-05T03:39:23.967Z	-
+F	MO2\profiles\Odyssey\lockedorder.txt	9200	2026-12-07T03:40:25.881Z	-
+F	MO2\profiles\Odyssey\modlist.txt	12538	2026-12-07T02:16:31.098Z	-
+F	MO2\profiles\Odyssey\plugins.sf1viewsettings	185	2026-12-06T19:19:35.729Z	-
+F	MO2\profiles\Odyssey\plugins.txt	7970	2026-12-07T02:18:18.450Z	-
+F	MO2\profiles\Odyssey\plugins.txt.before-reorder	7451	2026-12-05T03:39:23.950Z	-
+D	MO2\profiles\Odyssey\saves	-	2026-12-07T03:39:19.526Z	-
+F	MO2\profiles\Odyssey\saves\Autosave1_C9EA49FBM52796C6E6169_112125_20261207033425_188_26_4.sfs	13576752	2026-12-07T03:34:26.624Z	-
+F	MO2\profiles\Odyssey\saves\Autosave2_C9EA49FBM52796C6E6169_112119_20261207032848_188_26_4.sfs	13152304	2026-12-07T03:28:49.047Z	-
+F	MO2\profiles\Odyssey\saves\Autosave3_C9EA49FBM52796C6E6169_112122_20261207033138_188_26_4.sfs	13201248	2026-12-07T03:31:39.377Z	-
+F	MO2\profiles\Odyssey\saves\Exitsave0_C9EA49FBM52796C6E6169_112130_20261207033919_188_26_4.sfs	13503664	2026-12-07T03:39:19.525Z	-
+F	MO2\profiles\Odyssey\saves\Save330_C9EA49FBM5665726F6E61_111806_20261106123137_188_25_4.sfs	20396976	2026-12-05T01:16:52.263Z	-
+F	MO2\profiles\Odyssey\saves\Save331_C9EA49FBM5665726F6E61_111813_20261205213049_188_25_4.sfs	20014784	2026-12-05T21:30:49.730Z	-
+F	MO2\profiles\Odyssey\saves\Save332_C9EA49FBM58796368616E_111837_20261205215835_188_26_4.sfs	11388384	2026-12-05T21:58:35.974Z	-
+F	MO2\profiles\Odyssey\saves\Save333_C9EA49FBM5665726F6E61_111814_20261206222145_188_25_4.sfs	19989056	2026-12-06T22:21:46.081Z	-
+F	MO2\profiles\Odyssey\saves\Save334_C9EA49FBM52796C6E6169_111817_20261206223027_188_26_4.sfs	9084512	2026-12-06T22:30:27.427Z	-
+F	MO2\profiles\Odyssey\saves\Save335_C9EA49FBM52796C6E6169_111829_20261206224404_188_26_4.sfs	9332240	2026-12-06T22:44:04.638Z	-
+F	MO2\profiles\Odyssey\saves\Save336_C9EA49FBM52796C6E6169_111935_20261206235629_188_26_4.sfs	11705776	2026-12-06T23:56:30.360Z	-
+F	MO2\profiles\Odyssey\saves\Save337_C9EA49FBM52796C6E6169_112039_20261207010042_188_26_4.sfs	12943040	2026-12-07T01:00:43.267Z	-
+F	MO2\profiles\Odyssey\saves\Save338_C9EA49FBM52796C6E6169_112130_20261207033914_188_26_4.sfs	13503152	2026-12-07T03:39:15.321Z	-
+F	MO2\profiles\Odyssey\settings.ini	84	2026-12-06T22:46:10.210Z	-
+F	MO2\profiles\Odyssey\Starfield.ccc	125	2026-12-07T03:40:20.834Z	-
+F	MO2\profiles\Odyssey\StarfieldCustom.ini	1212	2026-12-07T02:16:03.427Z	-
+F	MO2\profiles\Odyssey\StarfieldPrefs.ini	1111	2026-12-07T03:39:43.470Z	-
+D	MO2\profiles\Test - auto-load QASmoke	-	2026-12-07T02:16:03.459Z	-
+F	MO2\profiles\Test - auto-load QASmoke\archives.txt	10049	2026-12-06T22:09:34.481Z	-
+F	MO2\profiles\Test - auto-load QASmoke\initweaks.ini	36	2026-12-06T21:36:50.426Z	-
+F	MO2\profiles\Test - auto-load QASmoke\loadorder.txt	8183	2026-12-06T22:09:28.273Z	-
+F	MO2\profiles\Test - auto-load QASmoke\loadorder.txt.before-reorder	7278	2026-12-05T03:00:26.188Z	-
+F	MO2\profiles\Test - auto-load QASmoke\lockedorder.txt	9200	2026-12-06T22:09:28.345Z	-
+F	MO2\profiles\Test - auto-load QASmoke\modlist.txt	12578	2026-12-06T22:46:04.748Z	-
+F	MO2\profiles\Test - auto-load QASmoke\plugins.txt	8384	2026-12-06T22:09:28.261Z	-
+F	MO2\profiles\Test - auto-load QASmoke\plugins.txt.before-reorder	7451	2026-12-05T03:00:26.156Z	-
+D	MO2\profiles\Test - auto-load QASmoke\saves	-	2026-12-04T21:09:24.668Z	-
+F	MO2\profiles\Test - auto-load QASmoke\settings.ini	84	2026-12-06T20:53:10.566Z	-
+F	MO2\profiles\Test - auto-load QASmoke\Starfield.ccc	125	2026-12-06T21:39:53.459Z	-
+F	MO2\profiles\Test - auto-load QASmoke\StarfieldCustom.ini	1254	2026-12-07T02:16:03.455Z	-
+F	MO2\profiles\Test - auto-load QASmoke\StarfieldPrefs.ini	1111	2026-12-06T21:39:50.392Z	-
+D	MO2\qml	-	2026-12-04T19:42:33.133Z	-
+F	MO2\QtWebEngineProcess.exe	685712	2026-12-04T19:42:54.242Z	-
+D	MO2\resources	-	2026-12-04T19:42:37.590Z	-
+D	MO2\styles	-	2026-12-04T19:42:54.245Z	-
+D	MO2\stylesheets	-	2026-12-04T19:42:40.779Z	-
+D	MO2\translations	-	2026-12-04T19:42:43.638Z	-
+D	MO2\tutorials	-	2026-12-04T19:42:43.718Z	-
+F	MO2\uibase.dll	1074688	2026-12-04T19:42:54.288Z	-
+F	MO2\usvfs_proxy_x64.exe	1089024	2026-12-04T19:42:54.328Z	-
+F	MO2\usvfs_proxy_x86.exe	890368	2026-12-04T19:42:54.368Z	-
+F	MO2\usvfs_x64.dll	1854976	2026-12-04T19:42:54.420Z	-
+F	MO2\usvfs_x86.dll	1583616	2026-12-04T19:42:54.479Z	-
+D	MO2\webcache	-	2026-12-07T03:40:26.117Z	-
 D	Stock Game	-	2026-12-06T21:46:04.509Z	-
+D	Stock Game\Backup	-	2026-12-05T16:42:43.986Z	-
+F	Stock Game\bink2w64.dll	421792	2026-12-04T19:54:24.839Z	-
+F	Stock Game\builderReset.txt	765	2026-12-04T20:50:10.525Z	-
+F	Stock Game\builderTweak.txt	763	2026-12-04T20:50:10.533Z	-
+F	Stock Game\clang_rt.asan_dynamic-x86_64.dll	655920	2026-12-04T19:54:24.890Z	-
+D	Stock Game\Config	-	2026-12-05T16:36:49.470Z	-
+F	Stock Game\CreationKit.exe	239885664	2026-12-05T16:36:52.931Z	-
+F	Stock Game\CreationKit.ini	2451	2026-12-05T16:36:54.225Z	-
+F	Stock Game\CreationKitCustom.ini	126	2026-12-05T16:39:19.761Z	-
+F	Stock Game\CreationKitPrefs.ini	14066	2026-12-05T16:43:21.236Z	-
+D	Stock Game\Creations	-	2026-12-06T20:09:04.271Z	-
+D	Stock Game\D3D12	-	2026-12-04T19:54:35.338Z	-
+D	Stock Game\Data	-	2026-12-08T15:41:01.618Z	-
+F	Stock Game\DefaultGlobalGraphicsSettings.json	4271	2026-12-04T19:54:22.191Z	-
+F	Stock Game\DejaInsight.x64.dll	166240	2026-12-04T19:54:22.230Z	-
+F	Stock Game\dxgi.dll	5592064	2026-12-04T20:54:41.353Z	-
+F	Stock Game\EditorColors.xml	10571	2026-12-05T16:37:10.005Z	-
+F	Stock Game\EditorStartUpTimes.txt	0	2026-12-05T16:42:44.002Z	-
+F	Stock Game\EditorWarnings.txt	3016	2026-12-05T16:42:43.894Z	-
+F	Stock Game\flowchartx64.dll	2972608	2026-12-05T16:37:10.066Z	-
+F	Stock Game\fov103.txt	271	2026-12-04T20:50:10.544Z	-
+F	Stock Game\fov105.txt	269	2026-12-04T20:50:10.550Z	-
+F	Stock Game\fov110.txt	269	2026-12-04T20:50:10.558Z	-
+F	Stock Game\fov120.txt	269	2026-12-04T20:50:10.571Z	-
+F	Stock Game\fov90.txt	265	2026-12-04T20:50:10.579Z	-
+F	Stock Game\fovCS.txt	299	2026-12-04T20:50:10.588Z	-
+F	Stock Game\GFSDK_Aftermath_Lib.x64.dll	1875808	2026-12-05T16:37:10.265Z	-
+F	Stock Game\High.ini	2702	2026-12-04T19:54:22.240Z	-
+F	Stock Game\JetpackOverhaul.txt	859	2026-12-04T20:50:10.296Z	-
+F	Stock Game\JetpackVanilla.txt	1033	2026-12-04T20:50:10.307Z	-
+D	Stock Game\LandscapeBrushes	-	2026-12-05T16:37:10.425Z	-
+D	Stock Game\lex	-	2026-12-05T16:37:10.588Z	-
+F	Stock Game\libcrypto-1_1-x64.dll	3433312	2026-12-05T16:37:10.677Z	-
+F	Stock Game\libeay32.dll	2292576	2026-12-05T16:37:10.763Z	-
+F	Stock Game\libHttpClient.GDK.dll	245288	2026-12-04T19:54:24.919Z	-
+F	Stock Game\libmysql.dll	6828384	2026-12-05T16:37:10.951Z	-
+F	Stock Game\libssl-1_1-x64.dll	697184	2026-12-05T16:37:11.032Z	-
+F	Stock Game\libxess.dll	67777552	2026-12-04T19:54:26.225Z	-
+D	Stock Game\Logs	-	2026-12-05T16:42:27.268Z	-
+F	Stock Game\Low.ini	2742	2026-12-04T19:54:22.250Z	-
+F	Stock Game\lz11.txt	65	2026-12-04T20:50:10.316Z	-
+F	Stock Game\lz13.txt	65	2026-12-04T20:50:10.324Z	-
+F	Stock Game\lz15.txt	65	2026-12-04T20:50:10.333Z	-
+F	Stock Game\lz20.txt	65	2026-12-04T20:50:10.342Z	-
+F	Stock Game\lz3.txt	64	2026-12-04T20:50:10.352Z	-
+F	Stock Game\lz30.txt	65	2026-12-04T20:50:10.365Z	-
+F	Stock Game\lz5.txt	64	2026-12-04T20:50:10.374Z	-
+F	Stock Game\lz50.txt	65	2026-12-04T20:50:10.386Z	-
+F	Stock Game\lz7.txt	64	2026-12-04T20:50:10.397Z	-
+F	Stock Game\lz9.txt	64	2026-12-04T20:50:10.407Z	-
+F	Stock Game\Medium.ini	2700	2026-12-04T19:54:22.262Z	-
+F	Stock Game\NOTICEFILE_StarfieldCK.txt	193690	2026-12-05T16:37:11.068Z	-
+F	Stock Game\NRD.dll	15539680	2026-12-04T19:54:22.603Z	-
+F	Stock Game\NvLowLatencyVk.dll	57816	2026-12-04T19:54:22.636Z	-
+F	Stock Game\nvngx_dlss.dll	58956912	2026-12-06T21:07:59.520Z	-
+F	Stock Game\nvngx_dlssg.dll	12582456	2026-12-04T19:54:27.750Z	-
+D	Stock Game\OPAL	-	2026-12-05T16:37:11.239Z	-
+D	Stock Game\platforms	-	2026-12-05T16:37:11.384Z	-
+F	Stock Game\Qt5Core.dll	6138720	2026-12-05T16:37:11.526Z	-
+F	Stock Game\Qt5Gui.dll	6494840	2026-12-05T16:37:11.702Z	-
+F	Stock Game\Qt5Network.dll	1314424	2026-12-05T16:37:11.911Z	-
+F	Stock Game\Qt5OpenGL.dll	328824	2026-12-05T16:37:11.961Z	-
+F	Stock Game\Qt5Sql.dll	212600	2026-12-05T16:37:11.993Z	-
+F	Stock Game\Qt5Svg.dll	338552	2026-12-05T16:37:12.022Z	-
+F	Stock Game\Qt5Widgets.dll	5539448	2026-12-05T16:37:12.150Z	-
+F	Stock Game\QtAdvancedDocking.dll	641376	2026-12-05T16:37:12.273Z	-
+F	Stock Game\QtCreationKitSavedSettings.ini	5237	2026-12-05T16:43:19.978Z	-
+D	Stock Game\reshade-presets	-	2026-12-06T22:40:16.037Z	-
+D	Stock Game\reshade-shaders	-	2026-12-04T20:50:11.638Z	-
+F	Stock Game\ReShade.ini	2082	2026-12-06T21:46:04.506Z	-
+F	Stock Game\ReShade.log	2219238	2026-12-07T03:26:44.563Z	-
+F	Stock Game\ReShade.log1	229958	2026-12-05T16:42:42.689Z	-
+F	Stock Game\sfse_1_16_244.dll	116216	2026-12-04T20:50:10.449Z	-
+F	Stock Game\sfse_loader.exe	68600	2026-12-04T20:50:10.459Z	-
+F	Stock Game\sfse_readme.txt	3561	2026-12-04T20:50:10.474Z	-
+F	Stock Game\sfse_whatsnew.txt	2962	2026-12-04T20:50:10.486Z	-
+F	Stock Game\sl.common.dll	615384	2026-12-04T19:54:27.792Z	-
+F	Stock Game\sl.dlss.dll	204256	2026-12-04T19:54:27.825Z	-
+F	Stock Game\sl.dlss_g.dll	365024	2026-12-04T19:54:27.859Z	-
+F	Stock Game\sl.interposer.dll	510936	2026-12-04T19:54:27.901Z	-
+F	Stock Game\sl.nis.dll	926176	2026-12-04T19:54:27.942Z	-
+F	Stock Game\sl.nrd.dll	218080	2026-12-04T19:54:27.975Z	-
+F	Stock Game\sl.reflex.dll	144864	2026-12-04T19:54:28.000Z	-
+D	Stock Game\Snippets	-	2026-12-05T16:37:12.471Z	-
+D	Stock Game\sqldrivers	-	2026-12-05T16:37:12.741Z	-
+F	Stock Game\ssce5564.dll	336848	2026-12-04T19:54:28.039Z	-
+F	Stock Game\ssleay32.dll	397152	2026-12-05T16:37:12.779Z	-
+F	Stock Game\Starfield.exe	102476200	2026-12-04T19:54:24.663Z	-
+F	Stock Game\Starfield.ini	1931	2026-12-04T19:54:24.678Z	-
+F	Stock Game\Starfield_de.ini	156	2026-12-04T19:54:24.686Z	-
+F	Stock Game\Starfield_es.ini	156	2026-12-04T19:54:24.698Z	-
+F	Stock Game\Starfield_fr.ini	156	2026-12-04T19:54:24.711Z	-
+F	Stock Game\Starfield_it.ini	25	2026-12-04T19:54:24.720Z	-
+F	Stock Game\Starfield_ja.ini	156	2026-12-04T19:54:24.728Z	-
+F	Stock Game\Starfield_pl.ini	25	2026-12-04T19:54:24.740Z	-
+F	Stock Game\Starfield_ptbr.ini	27	2026-12-04T19:54:24.749Z	-
+F	Stock Game\Starfield_zhhans.ini	29	2026-12-04T19:54:24.758Z	-
+F	Stock Game\steam_api64.dll	298384	2026-12-04T19:54:28.075Z	-
+D	Stock Game\styles	-	2026-12-05T16:37:12.844Z	-
+F	Stock Game\toleranceBig.txt	136	2026-12-04T20:50:10.496Z	-
+F	Stock Game\toleranceHuge.txt	137	2026-12-04T20:50:10.504Z	-
+F	Stock Game\toleranceReset.txt	152	2026-12-04T20:50:10.514Z	-
+D	Stock Game\Tools	-	2026-12-05T16:37:53.551Z	-
+F	Stock Game\TrueAim.txt	574	2026-12-04T20:50:10.598Z	-
+F	Stock Game\Ultra.ini	2744	2026-12-04T19:54:24.767Z	-
+F	Stock Game\VeryLow.ini	2940	2026-12-04T19:54:24.776Z	-
+F	Stock Game\WinPixEventRuntime.dll	58368	2026-12-05T16:38:13.753Z	-
+F	Stock Game\XCurl.dll	198208	2026-12-04T19:54:24.805Z	-
 D	tools	-	2026-12-05T16:52:56.372Z	-
+D	tools\ack-runs	-	2026-12-05T16:59:00.818Z	-
+D	tools\AgentCreationKit	-	2026-12-05T16:49:29.647Z	-
+D	tools\xEdit	-	2026-12-06T17:28:42.380Z	-
+F	tools\xEdit 4.1.5s.7z	24359223	2026-12-05T03:46:27.165Z	-
+D	tools\xEdit-dl	-	2026-12-05T20:34:11.406Z	-

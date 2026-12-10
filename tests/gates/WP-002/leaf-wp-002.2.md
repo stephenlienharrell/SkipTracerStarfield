@@ -4,10 +4,10 @@ OWNS: docs/parts/WP-002/**, tests/gates/WP-002/evidence/**, tests/gates/WP-002/l
 
 Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 session writes to E:\SkipTracerDev\evidence\WP-002\ and copies to tests/gates/WP-002/evidence/ (file names and formats: tests/gates/WP-002/EVIDENCE-SPEC.md), plus docs/parts/WP-002/toolchain.md, ck-paths.md and first-hour.md. Notes: the WP-002 block is snapshotted whole in tests/gates/WP-002/wp-002-block.md; scripts and fixtures come from leaf-wp-002.1 (cloud), which must be VERIFIED first. Run on bor from the repo checkout E:\SkipTracerDev\repo\ in the shell recorded in shell.txt (pass --shell <gate_check_shell> unless it is default): node tools/unlazy/scripts/gate-check.mjs --root . --cwd . --timeout 1800 --reverify --approve tests/gates/WP-002/leaf-wp-002.2.md . A re-verify from another shell or PATH fails G38 and is not evidence. The three computer-use approval tests are manual (the orchestrator reads approval-tests.md); every other clause is runnable.
 
-- [ ] G0: this ledger has zero lint errors (manual-gate warnings expected)
+- [x] G0: this ledger has zero lint errors (manual-gate warnings expected)
   CHECK: node tools/unlazy/scripts/gate-lint.mjs tests/gates/WP-002/leaf-wp-002.2.md
   EXPECT: LINT OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ed58f240e64ee134140be67a6ea692566a993f56cf81a019cb71170fdc01fc0a; exit=0; EXPECT=matched; output-sha256=b1c9c40be7735028385d7cbc9869f21daba4627b248b19ac43eab428aac98b51; output-bytes=784; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [x] G1: acceptance: the first step records the Remote Control shell and the Python launcher as the ones every PC gate runs from, before any other gate runs (shell.txt is earlier than every other evidence time)
   CHECK: node tools/gates/wp-002/check-shell.mjs --evidence tests/gates/WP-002/evidence
@@ -19,10 +19,10 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
   EXPECT: NODE ON PATH OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=32639a208dac822b53cd6fddf6bdf2c4a04f3ee44f12f8fd51effe029665ab5a; exit=0; EXPECT=matched; output-sha256=4d138eac0239e9cc87c8a87200c8015f620005b5cf4b06eae791e516e31cbeb0; output-bytes=16; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G3: acceptance (contract rev 7): every tool in §2.11 is installed at a recorded version that meets its §2.11 target (version listing tool-versions.json, targets parsed from pins-2.11.md; SF1Edit re-hashed live); the drvictorvs MO2 Starfield plugin fix is skipped (Stephen option a, 2026-12-09), recorded as its row's object with status "skipped (option a)", the same wording as G15
+- [x] G3: acceptance (contract rev 7): every tool in §2.11 is installed at a recorded version that meets its §2.11 target (version listing tool-versions.json, targets parsed from pins-2.11.md; SF1Edit re-hashed live); the drvictorvs MO2 Starfield plugin fix is skipped (Stephen option a, 2026-12-09), recorded as its row's object with status "skipped (option a)", the same wording as G15
   CHECK: node tools/gates/wp-002/check-tool-versions.mjs --evidence tests/gates/WP-002/evidence --live
   EXPECT: TOOL VERSIONS MATCH 2.11
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=64a40853af5cd2d47213209cca47bcda4c1409aa3179096907e978a72b6041cd; exit=0; EXPECT=matched; output-sha256=08d401602320b7315472e7411748cf6d7a35fd253ec78cb58e79216fb625d237; output-bytes=25; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [x] G4: acceptance: free space on E: was measured before the game copy and was enough for the copy
   CHECK: node tools/gates/wp-002/check-freespace.mjs --evidence tests/gates/WP-002/evidence
@@ -79,10 +79,10 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
   EXPECT: CK UPDATED BEFORE COPY
   EVIDENCE: automatic-evidence=v1; definition-sha256=b43831a1194329d9f787ec887a99c88b4ea63800324648851d9a9eb7e1473c5c; exit=0; EXPECT=matched; output-sha256=9ba6b8ba8f0bf80c662f09ebe3185b063d902a99754b0f7f8c46233b2500c1ae; output-bytes=23; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G15: acceptance (D220, O7; contract rev 6): MO2 came from a fresh download; the drvictorvs plugin fix is skipped (Stephen option a, 2026-12-09: plugins.txt restored from a template instead), recorded in mo2-download.md as plugin_fix: skipped (option a); a fix download, if one is recorded instead, must be fresh too
+- [x] G15: acceptance (D220, O7; contract rev 6): MO2 came from a fresh download; the drvictorvs plugin fix is skipped (Stephen option a, 2026-12-09: plugins.txt restored from a template instead), recorded in mo2-download.md as plugin_fix: skipped (option a); a fix download, if one is recorded instead, must be fresh too
   CHECK: node tools/gates/wp-002/check-mo2-fresh.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: MO2 FRESH DOWNLOAD
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=afa2cf549cdcaf874507cf08fd763a453229343e203c24cad85a51f485bd3506; exit=0; EXPECT=matched; output-sha256=2b7342e558083efc52164ccb7ace019a0dd11fa12f6b19564c0d4e7e27b97489; output-bytes=19; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [x] G16: acceptance (D220, O6): the Steam install path is recorded
   CHECK: node tools/gates/wp-002/check-steam-path.mjs --evidence tests/gates/WP-002/evidence
@@ -114,25 +114,25 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
   EXPECT: CONTROL FLAGGED E_SFSE_LOADER
   EVIDENCE: automatic-evidence=v1; definition-sha256=74cbfaf39415c42d11e17a8d263641824544662c98a466f1a6e80732c6fab963; exit=0; EXPECT=matched; output-sha256=5e5abcc82b836744b1b78e2a7d835ed0aaaae99bc487ab390ceffd5d435e1236; output-bytes=73; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G22: acceptance (plan/03; contract rev 6): nothing written under the Wabbajack instance (before and after listings of its top level and profiles folder, MO2\profiles\ on bor, equal in names, types, sizes and times; the older 2026-12-09 listing format is normalised to the same fields)
+- [x] G22: acceptance (plan/03; contract rev 6): nothing written under the Wabbajack instance (before and after listings of its top level and profiles folder, MO2\profiles\ on bor, equal in names, types, sizes and times; the older 2026-12-09 listing format is normalised to the same fields)
   CHECK: node tools/gates/wp-002/check-wabbajack-unchanged.mjs --evidence tests/gates/WP-002/evidence
   EXPECT: WABBAJACK UNCHANGED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=074b09d94cf7de4aea0cd6c43654031f1a72658519c458ecc4086657bce9ea2d; exit=0; EXPECT=matched; output-sha256=15f6e8e5a577061c406267ad4628db14043e6d03df15fd331cd81b63f7ae01e9; output-bytes=20; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [x] G23: check-wabbajack-unchanged still flags fixtures/bad-wabbajack-changed on bor (positive control for the absence check above)
   CHECK: node tools/gates/wp-002/check-wabbajack-unchanged.mjs --evidence tests/gates/WP-002/fixtures/bad-wabbajack-changed --must-flag E_CHANGED
   EXPECT: CONTROL FLAGGED E_CHANGED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=43007eb0f4fb8dd52ac992901d3469ceb1666140b441b43244bb4b0c4eaa9979; exit=0; EXPECT=matched; output-sha256=f28da2524d6599008b8f1db0d3bcb4dc3c83cca74ea709d353f2fc7ae951c311; output-bytes=92; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=43007eb0f4fb8dd52ac992901d3469ceb1666140b441b43244bb4b0c4eaa9979; exit=0; EXPECT=matched; output-sha256=bf0546fcdf7af50e2e232c34e69f8a9e9befde6e3e24f625ce0e78c0af49de0d; output-bytes=93; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G24: acceptance (P-02, B2): the CK under MO2: SkTr-ck and SkipTracer-work exist, the CK saved a throwaway plugin with a quest-stage fragment and compiled a script, where each file landed is recorded in docs/parts/WP-002/ck-paths.md, and whether to start the CK from MO2 is settled
+- [x] G24: acceptance (P-02, B2): the CK under MO2: SkTr-ck and SkipTracer-work exist, the CK saved a throwaway plugin with a quest-stage fragment and compiled a script, where each file landed is recorded in docs/parts/WP-002/ck-paths.md, and whether to start the CK from MO2 is settled
   CHECK: node tools/gates/wp-002/check-ck-paths.mjs --evidence tests/gates/WP-002/evidence --doc docs/parts/WP-002/ck-paths.md
   EXPECT: CK PATHS RECORDED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=42f1ab5249c26022353ad44e4be4a03693eb14279febf34d94b89a8a9c00290c; exit=0; EXPECT=matched; output-sha256=060783fa85dc335bbcab6c69a76326d0f25d18c35a4b2e5643cb2487bcbafa29; output-bytes=18; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G25: acceptance (P-02; contract rev 7): CreationKitCustom.ini as plan/03 §3.3 gives it and CKPE are installed and recorded; §3.3 names no keys and no path format, so the Papyrus folders may use / or \, and FaceGen export is either a FaceGen key in the ini or, when no CK ini on bor has one, the ckpe.md finding facegen_ini_key: none (searched: ...) naming the dev copy's CreationKit.ini (docs/parts/WP-002/gate-decisions.md)
+- [x] G25: acceptance (P-02; contract rev 7): CreationKitCustom.ini as plan/03 §3.3 gives it and CKPE are installed and recorded; §3.3 names no keys and no path format, so the Papyrus folders may use / or \, and FaceGen export is either a FaceGen key in the ini or, when no CK ini on bor has one, the ckpe.md finding facegen_ini_key: none (searched: ...) naming the dev copy's CreationKit.ini (docs/parts/WP-002/gate-decisions.md)
   CHECK: node tools/gates/wp-002/check-ck-ini-ckpe.mjs --evidence tests/gates/WP-002/evidence --toolchain docs/parts/WP-002/toolchain.md
   EXPECT: CK INI AND CKPE RECORDED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=df193d7f87ee48e96867e7ef5ade84dfc3c6115f94a2ba2940f3a846aade48cd; exit=0; EXPECT=matched; output-sha256=362443c3f7c6c7f9ca95b96832057e9d10498a3381a043cfbefda70d5ff93450; output-bytes=25; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [x] G26: plan/03 §3.3 WP-002 gate: with CKPE installed, Starfield.exe started from the dev copy loads no CKPE module
   CHECK: node tools/gates/wp-002/check-ckpe-not-in-game.mjs --evidence tests/gates/WP-002/evidence

@@ -2,7 +2,7 @@
 
 OWNS: docs/parts/WP-002/**, tests/gates/WP-002/evidence/**, tests/gates/WP-002/leaf-wp-002.2.md
 
-Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 session writes to E:\SkipTracerDev\evidence\WP-002\ and copies to tests/gates/WP-002/evidence/ (file names and formats: tests/gates/WP-002/EVIDENCE-SPEC.md), plus docs/parts/WP-002/toolchain.md, ck-paths.md and first-hour.md. Notes: the WP-002 block is snapshotted whole in tests/gates/WP-002/wp-002-block.md; scripts and fixtures come from leaf-wp-002.1 (cloud), which must be VERIFIED first. Run on bor from the repo checkout E:\SkipTracerDev\repo\ in the shell recorded in shell.txt (pass --shell <gate_check_shell> unless it is default): node tools/unlazy/scripts/gate-check.mjs --root . --cwd . --timeout 1800 --reverify --approve tests/gates/WP-002/leaf-wp-002.2.md . A re-verify from another shell or PATH fails G38 and is not evidence. The three computer-use approval tests are manual (the orchestrator reads approval-tests.md); every other clause is runnable.
+Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 session writes to E:\SkipTracerDev\evidence\WP-002\ and copies to tests/gates/WP-002/evidence/ (file names and formats: tests/gates/WP-002/EVIDENCE-SPEC.md), plus docs/parts/WP-002/toolchain.md, ck-paths.md and first-hour.md. Notes: the WP-002 block is snapshotted whole in tests/gates/WP-002/wp-002-block.md; scripts and fixtures come from leaf-wp-002.1 (cloud), which must be VERIFIED first. Run on bor from the repo checkout E:\SkipTracerDev\repo\ in the shell recorded in shell.txt (pass --shell <gate_check_shell> unless it is default): node tools/unlazy/scripts/gate-check.mjs --root . --cwd . --timeout 1800 --reverify --approve tests/gates/WP-002/leaf-wp-002.2.md . A re-verify from another shell or PATH fails G38 and is not evidence. The computer-use approval tests G28 and G29 are manual (the orchestrator reads approval-tests.md; the crash test, formerly G30, moved to WP-008); every other clause is runnable.
 
 - [x] G0: this ledger has zero lint errors (manual-gate warnings expected)
   CHECK: node tools/unlazy/scripts/gate-lint.mjs tests/gates/WP-002/leaf-wp-002.2.md
@@ -144,14 +144,13 @@ Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 
   EXPECT: CONTROL FLAGGED E_CKPE_LOADED
   EVIDENCE: automatic-evidence=v1; definition-sha256=71b35536c32e3a3d668e9fa7928513ed53db9f4f19e50de7727866b80c6befa1; exit=0; EXPECT=matched; output-sha256=1720847186a250d400387d759fca7e1e3564184ddd9f1b08baa2eb6e0488131c; output-bytes=107; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] G28: acceptance (final audit, computer-use test): approvals survive Starfield and MO2 exiting and relaunching, or the record says they do not; reviewer: the orchestrator reads approval-tests.md in the evidence folder, section relaunch (what was done, UTC times, result, bor screenshot paths)
-  EVIDENCE: pending
+- [x] G28: acceptance (final audit, computer-use test): approvals survive Starfield and MO2 exiting and relaunching, or the record says they do not; reviewer: the orchestrator reads approval-tests.md in the evidence folder, section relaunch (what was done, UTC times, result, bor screenshot paths)
+  EVIDENCE: manual-review: orchestrator 2026-12-10, docs/parts/WP-002/gate-decisions.md
 
-- [ ] G29: acceptance (final audit, computer-use test): whether a shell screenshot or only a computer-use action resets the approval idle clock is recorded; reviewer: the orchestrator reads approval-tests.md, section idle clock
-  EVIDENCE: pending
+- [x] G29: acceptance (final audit, computer-use test): whether a shell screenshot or only a computer-use action resets the approval idle clock is recorded; reviewer: the orchestrator reads approval-tests.md, section idle clock
+  EVIDENCE: manual-review: orchestrator 2026-12-10, docs/parts/WP-002/gate-decisions.md
 
-- [ ] G30: acceptance (final audit, computer-use test): approvals after a game crash are recorded at the first real crash, not forced; reviewer: the orchestrator reads approval-tests.md, section crash
-  EVIDENCE: pending
+Note (G30): moved to WP-008 under contract rev 8; the gate text is kept in docs/parts/WP-008/carried-gates.md. A crash approval test cannot be forced, so it is recorded at the first real crash in a later PC package.
 
 - [x] G31: acceptance (P-55, N17): Stephen's real Saves folder and INIs hash equal before and after one full dev session, and the session's save landed in the profile (saves are profile-local)
   CHECK: node tools/gates/wp-002/check-real-saves.mjs --evidence tests/gates/WP-002/evidence

@@ -243,7 +243,7 @@ function good() {
   put("git-lfs.txt", "git: 'lfs' is not a git command. See 'git --help'.\n");
   put("appmanifest_2722710.acf", `"AppState"\n{\n\t"appid"\t\t"2722710"\n\t"name"\t\t"Starfield Creation Kit"\n\t"StateFlags"\t\t"4"\n\t"LastUpdated"\t\t"${Date.parse(T("01:20")) / 1000}"\n\t"buildid"\t\t"21234567"\n}\n`);
   put("ck-steam.md", `recorded_utc: ${T("01:22")}\nsteam_ck_path: D:\\SteamLibrary\\steamapps\\common\\Starfield\\CreationKit.exe\nsteam_ck_sha256: ${CK_SHA}\ndev_ck_sha256: ${CK_SHA}\n`);
-  put("mo2-download.md", `recorded_utc: ${T("01:12")}\nmo2_url: https://github.com/ModOrganizer2/modorganizer/releases/tag/v2.5.2\nmo2_archive: ${DEV}\\MO2\\downloads\\Mod.Organizer-2.5.2.7z\nmo2_archive_sha256: ${sha("mo2 archive")}\nmo2_downloaded_utc: ${T("01:10")}\nfix_url: https://github.com/drvictorvs/modorganizer-game_starfield/releases/tag/v1.2.0\nfix_archive: ${DEV}\\MO2\\downloads\\starfield-plugin-fix-1.2.0.zip\nfix_archive_sha256: ${sha("fix archive")}\nfix_downloaded_utc: ${T("01:11")}\n`);
+  put("mo2-download.md", `recorded_utc: ${T("01:12")}\nmo2_url: https://github.com/ModOrganizer2/modorganizer/releases/tag/v2.5.2\nmo2_archive: ${DEV}\\MO2\\downloads\\Mod.Organizer-2.5.2.7z\nmo2_archive_sha256: ${sha("mo2 archive")}\nmo2_downloaded_utc: ${T("01:10")}\nplugin_fix: skipped (option a)\n`);
   put("steam-path.txt", `recorded_utc: ${T("01:15")}\nsteam_root: C:\\Program Files (x86)\\Steam\nstarfield_library: D:\\SteamLibrary\nstarfield_install: D:\\SteamLibrary\\steamapps\\common\\Starfield\n`);
   put("steam-libraryfolders.vdf", `"libraryfolders"\n{\n\t"0"\n\t{\n\t\t"path"\t\t"C:\\\\Program Files (x86)\\\\Steam"\n\t\t"apps"\n\t\t{\n\t\t\t"228980"\t\t"123"\n\t\t}\n\t}\n\t"1"\n\t{\n\t\t"path"\t\t"D:\\\\SteamLibrary"\n\t\t"apps"\n\t\t{\n\t\t\t"1716740"\t\t"139000000000"\n\t\t\t"2722710"\t\t"9000000000"\n\t\t}\n\t}\n}\n`);
   put("game-build.txt", `recorded_utc: ${T("04:31")}\nstarfield_exe: ${SG}\\Starfield.exe\nfile_version: ${VERSIONS.game}\nmilestone: M0\n`);
@@ -257,7 +257,7 @@ function good() {
     if (pf.custom) put(`dev-config/profiles/${p}/StarfieldCustom.ini`, pf.custom);
   }
   put("starfield-ccc.txt", crlf("Starfield.esm\nConstellation.esm\nOldMars.esm\nBlueprintShips-Starfield.esm\nSFBGS007.esm\nSFBGS008.esm\nSFBGS006.esm\nSFBGS003.esm\nSFBGS004.esm\n"));
-  put("wabbajack-listing-before.txt", wabbajackListing(T("01:06")));
+  put("wabbajack-listing-before.txt", utf8bom(wabbajackOldListing(T("01:06"))));
   put("wabbajack-listing-after.txt", wabbajackListing(T("09:00")));
   put("ck-paths.md", `# Where the CK's output lands under MO2 (fixture)\nrecorded_utc: ${T("05:05")}\nplugin: ${DEV}\\MO2\\overwrite\\SkTr_Proto_WP002.esm\npex: ${DEV}\\MO2\\overwrite\\Scripts\\Fragments\\Quests\\QF_SkTr_Proto_Q_01000800.pex\nfragment_psc: ${DEV}\\MO2\\overwrite\\Scripts\\Source\\Fragments\\Quests\\QF_SkTr_Proto_Q_01000800.psc\nfacegen: ${DEV}\\MO2\\overwrite\\Meshes\\Actors\\Character\\FaceGenData\nfacegen_basis: configured\nvoice: ${DEV}\\MO2\\overwrite\\Sound\\Voice\nvoice_basis: configured\nck_start_via_mo2: yes\nck_start_basis: the CK started from "Creation Kit (dev)", loaded both masters and wrote into overwrite (fixture)\n`);
   put("overwrite-after-ck.txt", listing(`${DEV}\\MO2\\overwrite`, [F("SkTr_Proto_WP002.esm", 2400, T("04:58")), D("Scripts"), D("Scripts\\Fragments"), D("Scripts\\Fragments\\Quests"), F("Scripts\\Fragments\\Quests\\QF_SkTr_Proto_Q_01000800.pex", 900, T("04:59")), D("Scripts\\Source"), D("Scripts\\Source\\Fragments"), D("Scripts\\Source\\Fragments\\Quests"), F("Scripts\\Source\\Fragments\\Quests\\QF_SkTr_Proto_Q_01000800.psc", 600, T("04:59"))], T("05:00")));
@@ -283,11 +283,25 @@ function good() {
   return f;
 }
 
+// The Wabbajack instance keeps its profiles under MO2\profiles\ (as on bor). "after" is list-tree.mjs output
+// (--max-depth 2 --full MO2\profiles); "before" is in the older PowerShell format bor recorded on 2026-12-09.
+const WJ = "E:\\Wabbajack\\My Starfield List";
+function wabbajackRows() {
+  return [D("downloads", T("01:00", 1)), D("MO2", T("01:00", 1)), F("MO2\\ModOrganizer.exe", 8000000, T("01:00", 1)), F("MO2\\ModOrganizer.ini", 5000, T("22:00", 8)), D("MO2\\mods", T("01:00", 1)), D("MO2\\profiles", T("01:00", 1)),
+    D("MO2\\profiles\\Odyssey", T("01:00", 1)), F("MO2\\profiles\\Odyssey\\modlist.txt", 90000, T("22:00", 8)), F("MO2\\profiles\\Odyssey\\plugins.txt", 9000, T("22:00", 8)), D("Stock Game", T("01:00", 1)), D("tools", T("01:00", 1))];
+}
 function wabbajackListing(at) {
-  const R = "E:\\Wabbajack\\My Starfield List";
-  const rows = [D("downloads", T("01:00", 1)), F("ModOrganizer.exe", 8000000, T("01:00", 1), sha("mo2 exe")), F("ModOrganizer.ini", 5000, T("22:00", 8), sha("mo2 ini")), D("mods", T("01:00", 1)), D("profiles", T("01:00", 1)),
-    D("profiles\\Odyssey", T("01:00", 1)), F("profiles\\Odyssey\\modlist.txt", 90000, T("22:00", 8), sha("odyssey modlist")), F("profiles\\Odyssey\\plugins.txt", 9000, T("22:00", 8), sha("odyssey plugins")), D("Stock Game", T("01:00", 1)), D("tools", T("01:00", 1))];
-  return listing(R, rows.map((r) => [...r.slice(0, 4), "-"]), at, { hashes: "no", maxDepth: 1, full: "profiles" });
+  return listing(WJ, wabbajackRows(), at, { hashes: "no", maxDepth: 2, full: "MO2\\profiles" });
+}
+function wabbajackOldListing(at) {
+  const ticks = (t) => t.replace(/:00Z$/, ":00.0000000Z");
+  const row = (r) => `\\${r[1]}\t${r[0] === "D" ? "<DIR>" : r[2]}\t${ticks(r[3])}`;
+  const rows = wabbajackRows();
+  const depth = (r) => r[1].split("\\").length;
+  return [`# Read-only listing of '${WJ}': top level, MO2\\ top level, MO2\\profiles\\ (recursive). Taken ${at}. Note: the instance keeps profiles under MO2\\profiles\\ (no profiles\\ at its top level).`,
+    "## top level", ...rows.filter((r) => depth(r) === 1).map(row),
+    "## MO2 top level", ...rows.filter((r) => depth(r) === 2 && r[1].startsWith("MO2\\")).map(row),
+    "## MO2\\profiles (recursive)", ...rows.filter((r) => r[1].startsWith("MO2\\profiles\\")).map(row)].join("\r\n") + "\r\n";
 }
 
 function realSaves(at) {
@@ -334,6 +348,8 @@ function bad(g) {
     "bad-install-lfs-present": { script: "check-install-paths", code: "E_GIT_LFS", files: { "git-lfs.txt": "git-lfs/3.6.0 (GitHub; windows amd64; go 1.23.1)\n" } },
     "bad-ck-updated-after-copy": { script: "check-ck-before-copy", code: "E_ORDER", files: { "appmanifest_2722710.acf": txt("appmanifest_2722710.acf").replace(/"LastUpdated"\t\t"\d+"/, `"LastUpdated"\t\t"${Date.parse(T("02:00")) / 1000}"`) } },
     "bad-mo2-not-fresh": { script: "check-mo2-fresh", code: "E_NOT_FRESH", files: { "mo2-download.md": kvSet("mo2-download.md", "mo2_downloaded_utc", T("12:00", 2)) } },
+    "bad-mo2-fix-unrecorded": { script: "check-mo2-fresh", code: "E_FIX", files: { "mo2-download.md": txt("mo2-download.md").replace(/^plugin_fix: .*\n/m, "") } },
+    "bad-mo2-fix-not-fresh": { script: "check-mo2-fresh", code: "E_NOT_FRESH", files: { "mo2-download.md": txt("mo2-download.md").replace(/^plugin_fix: .*\n/m, `fix_url: https://github.com/drvictorvs/modorganizer-game_starfield/releases/tag/v1.2.0\nfix_archive: ${DEV}\\MO2\\downloads\\starfield-plugin-fix-1.2.0.zip\nfix_archive_sha256: ${sha("fix archive")}\nfix_downloaded_utc: ${T("12:00", 2)}\n`) } },
     "bad-mo2-wrong-source": { script: "check-mo2-fresh", code: "E_URL", files: { "mo2-download.md": kvSet("mo2-download.md", "mo2_url", "https://www.nexusmods.com/site/mods/874?tab=files") } },
     "bad-steam-wrong-library": { script: "check-steam-path", code: "E_LIBRARY", files: { "steam-path.txt": txt("steam-path.txt").replace("starfield_library: D:\\SteamLibrary", "starfield_library: C:\\Program Files (x86)\\Steam") } },
     "bad-game-build-mismatch": { script: "check-game-build", code: "E_MISMATCH", files: { "game-build.txt": kvSet("game-build.txt", "file_version", "1.16.250.0") } },
@@ -343,7 +359,8 @@ function bad(g) {
     "bad-dev-fresh-extra-ini": { script: "check-dev-setup", code: "E_INI", files: { "dev-config/profiles/SkTr-fresh/StarfieldCustom.ini": crlf("[Papyrus]\nbEnableLogging=1\nbEnableTrace=1\nbLoadDebugInformation=1\n[Archive]\nbInvalidateOlderFiles=1\n") } },
     "bad-sfse-loader": { script: "check-no-sfse", code: "E_SFSE_LOADER", files: { "dev-listing.txt": devAdd(F("Stock Game\\sfse_loader.exe", 200000)) } },
     "bad-sfse-dll-in-mod": { script: "check-no-sfse", code: "E_DLL_PLUGIN", files: { "dev-listing.txt": devAdd(D("MO2\\mods\\Some Mod"), D("MO2\\mods\\Some Mod\\SFSE"), D("MO2\\mods\\Some Mod\\SFSE\\Plugins"), F("MO2\\mods\\Some Mod\\SFSE\\Plugins\\plugin.dll", 90000)) } },
-    "bad-wabbajack-changed": { script: "check-wabbajack-unchanged", code: "E_CHANGED", files: { "wabbajack-listing-after.txt": wabbajackListing(T("09:00")).replace(`profiles\\Odyssey\\plugins.txt\t9000\t${T("22:00", 8)}`, `profiles\\Odyssey\\plugins.txt\t9040\t${T("02:10")}`) } },
+    "bad-wabbajack-changed": { script: "check-wabbajack-unchanged", code: "E_CHANGED", files: { "wabbajack-listing-after.txt": wabbajackListing(T("09:00")).replace(`MO2\\profiles\\Odyssey\\plugins.txt\t9000\t${T("22:00", 8)}`, `MO2\\profiles\\Odyssey\\plugins.txt\t9040\t${T("02:10")}`) } },
+    "bad-wabbajack-no-profiles": { script: "check-wabbajack-unchanged", code: "E_FORMAT", files: { "wabbajack-listing-after.txt": listing(WJ, wabbajackRows().filter((r) => !r[1].includes("\\")), T("09:00"), { hashes: "no", maxDepth: 1, full: "profiles" }) } },
     "bad-ck-paths-not-landed": { script: "check-ck-paths", code: "E_NOT_LANDED", files: { "overwrite-after-ck.txt": listing(`${DEV}\\MO2\\overwrite`, [D("Scripts")], T("05:00")) } },
     "bad-ck-profile-extra-plugin": { script: "check-ck-paths", code: "E_CK_PLUGINS", files: { "dev-config/profiles/SkTr-ck/plugins.txt": crlf("*SFBGS003.esm\n*ShatteredSpace.esm\n") } },
     "bad-ck-ini-no-multimaster": { script: "check-ck-ini-ckpe", code: "E_INI", files: { "creationkitcustom-ini.txt": crlf(CK_INI.replace("bAllowMultipleMasterLoads=1\n", "")) } },

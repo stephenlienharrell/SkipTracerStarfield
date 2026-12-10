@@ -154,6 +154,20 @@
       "mo2-download.md"
     ]
   },
+  "bad-mo2-fix-unrecorded": {
+    "script": "tools/gates/wp-002/check-mo2-fresh.mjs",
+    "code": "E_FIX",
+    "changes": [
+      "mo2-download.md"
+    ]
+  },
+  "bad-mo2-fix-not-fresh": {
+    "script": "tools/gates/wp-002/check-mo2-fresh.mjs",
+    "code": "E_NOT_FRESH",
+    "changes": [
+      "mo2-download.md"
+    ]
+  },
   "bad-mo2-wrong-source": {
     "script": "tools/gates/wp-002/check-mo2-fresh.mjs",
     "code": "E_URL",
@@ -220,6 +234,13 @@
   "bad-wabbajack-changed": {
     "script": "tools/gates/wp-002/check-wabbajack-unchanged.mjs",
     "code": "E_CHANGED",
+    "changes": [
+      "wabbajack-listing-after.txt"
+    ]
+  },
+  "bad-wabbajack-no-profiles": {
+    "script": "tools/gates/wp-002/check-wabbajack-unchanged.mjs",
+    "code": "E_FORMAT",
     "changes": [
       "wabbajack-listing-after.txt"
     ]

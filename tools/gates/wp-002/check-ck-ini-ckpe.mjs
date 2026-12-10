@@ -26,7 +26,10 @@ run("CK INI AND CKPE RECORDED", ({ ev, args, flag }) => {
   // FaceGen export: §3.3 lists it but its key is [Inferred]; WP-002 either puts a FaceGen key in the ini or records in
   // ckpe.md that no CK ini on bor has one (facegen_ini_key: none (searched: ...), naming the dev copy's CreationKit.ini).
   if (!all.some((x) => /facegen/i.test(x.sec + x.k))) {
-    const fg = (kv.facegen_ini_key ?? "").trim();
+    // Also accept the PC's split form: facegen_key: no key found + facegen_searched: <files> (bor, 2026-12-10).
+    let fg = (kv.facegen_ini_key ?? "").trim();
+    if (!fg && /^no key found\b/i.test((kv.facegen_key ?? "").trim()) && (kv.facegen_searched ?? "").trim())
+      fg = `none (searched: ${kv.facegen_searched.trim()})`;
     if (!fg) flag("E_INI", "CreationKitCustom.ini has no FaceGen export setting, and ckpe.md records no facegen_ini_key: none (searched: ...) finding");
     else if (!/^none\b/i.test(fg) || !/searched:[^)]*\bCreationKit\.ini\b/i.test(fg)) flag("E_INI", `ckpe.md facegen_ini_key "${fg}" is not "none (searched: ...)" naming the dev copy's CreationKit.ini`);
   }

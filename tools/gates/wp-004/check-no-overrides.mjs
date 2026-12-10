@@ -1,21 +1,22 @@
 #!/usr/bin/env node
 // leaf-prep-b1-tooling:G7, G8 (WP-004 draft; D26: zero vanilla overrides; MASTER-PLAN s.2.3). Reads a SKTR_DUMP v1
-// stream and checks that every record of the plugin is its own: OWN=1, MASTERFILE is the plugin, and the master
-// index in the FormID's top byte equals the number of masters. A record that fails any of the three is an override.
+// stream and checks that every record of the plugin is its own: OWN=1 and MASTERFILE is the plugin. A record that
+// fails either is an override. (Was: also "the FormID's top byte equals the number of masters". Dropped 2026-12-10
+// after bor X3: SkTr_DumpRecords writes FormID(e), which SF1Edit gives in load-order form, so the top byte is the
+// plugin's load slot (01 in a Starfield.esm-only load), not its file-relative master index. The header gate's
+// OVERRIDES/HITME/OUTOFRANGE counts cover the index side.)
 //   <dump.txt> [--file <plugin>]      prints NO VANILLA OVERRIDES own=<n>
 //   --must-flag                       positive control: passes (CONTROL FLAGGED) only if an override of a record of
-//                                     every master is flagged, by all three tests.
+//                                     every master is flagged, by both tests.
 import { parseArgs, finish, fromRoot, readText } from "./lib.mjs";
 import { parseDump } from "../../xedit/dump-format.mjs";
 
 export function overrides(file) {
-  const ownIdx = file.masters.length;
   const out = [];
   for (const r of file.records) {
     const why = [];
     if (!r.own) why.push("OWN=0");
     if (r.masterFile.toLowerCase() !== file.name.toLowerCase()) why.push("MASTERFILE=" + r.masterFile);
-    if (parseInt(r.fid.slice(0, 2), 16) !== ownIdx) why.push("master index " + r.fid.slice(0, 2) + " != " + ownIdx.toString(16).padStart(2, "0").toUpperCase());
     if (why.length) out.push({ rec: r, why });
   }
   return out;
@@ -34,7 +35,7 @@ if (flags["--must-flag"]) {
   for (const m of file ? file.masters : []) {
     const hit = found.find((o) => o.rec.masterFile.toLowerCase() === m.toLowerCase());
     if (!hit) failures.push("no override of a " + m + " record was flagged");
-    else if (hit.why.length !== 3) failures.push("override of " + m + " caught by " + hit.why.length + " of 3 tests: " + hit.why.join(", "));
+    else if (hit.why.length !== 2) failures.push("override of " + m + " caught by " + hit.why.length + " of 2 tests: " + hit.why.join(", "));
   }
   finish(failures, "CONTROL FLAGGED", lines.map((l) => "flagged: " + l));
 } else {

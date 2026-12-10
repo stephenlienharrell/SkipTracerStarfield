@@ -135,7 +135,10 @@ def header_gate(text: str, file_name: str = "SkipTracer.esm") -> list[str]:
                       ("HITME", "0"), ("ERRORS", "0"), ("OUTOFRANGE", "0")):
         if r.get(key) != want:
             problems.append("%s=%s, want %s" % (key, r.get(key), want))
-    if not re.match(r"^FD[0-9A-F]{2}$", r.get("SLOT", ""), re.I) or r.get("SLOT", "").upper() == "FD00":
+    slot = r.get("SLOT", "")
+    if slot == "" and r.get("RECORDS") == "0":
+        pass  # a plugin with no records has no slot to report (WP-004 empty SkipTracer.esm, bor X1 2026-12-10)
+    elif not re.match(r"^FD[0-9A-F]{2}$", slot, re.I) or slot.upper() == "FD00":
         problems.append("SLOT=%s, want FDxx (not FD00)" % r.get("SLOT"))
     return problems
 

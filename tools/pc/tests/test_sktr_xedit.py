@@ -95,6 +95,12 @@ class XeditTests(unittest.TestCase):
         self.assertTrue(any("OVERRIDES" in p for p in problems))
         self.assertEqual(sktr_xedit.sig_counts(read(XFIX / "good-report.txt")), {"GLOB": 2, "QUST": 10})
 
+    def test_header_gate_empty_plugin_has_no_slot(self):
+        line = ("FILE=SkipTracer.esm MASTERS=Starfield.esm,SFBGS003.esm MEDIUM=1 LOCALIZED=0 OVERRIDES=0 ITM=0 "
+                "DELETED=0 HITME=0 ERRORS=0 SKIPPED_SIGS= RECORDS=%s SLOT= OUTOFRANGE=0 FLAGS=0x00000401 SIGCOUNTS=\n")
+        self.assertEqual(sktr_xedit.header_gate(line % "0"), [])
+        self.assertTrue(any("SLOT" in p for p in sktr_xedit.header_gate(line % "3")))
+
 
 if __name__ == "__main__":
     unittest.main()

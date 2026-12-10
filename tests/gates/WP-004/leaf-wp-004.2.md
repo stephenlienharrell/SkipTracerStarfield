@@ -79,18 +79,18 @@ Scope: on bor (E:\SkipTracerDev\repo, cmd.exe as WP-002 recorded, Python through
   EXPECT: ROUNDTRIP MATCH
   EVIDENCE: automatic-evidence=v1; definition-sha256=6067f755489b859cd351329f70d200deceac249a9726617232225ca65ac65591; exit=0; EXPECT=matched; output-sha256=2e20cfc5aa331d0b3b2980710ca51eccd3d44a5cb2ecf64f0370e01b149d35df; output-bytes=654; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B15: (PC free) acceptance "zero records overriding masters" on real records: every record of the throwaway plugin dump is its own (bor-run X3)
+- [x] B15: (PC free) acceptance "zero records overriding masters" on real records: every record of the throwaway plugin dump is its own (bor-run X3)
   CHECK: node tools/gates/wp-004/check-no-overrides.mjs tests/gates/WP-004/evidence/proto-dump.txt --file SkTr_Proto_WP004.esm
   EXPECT: NO VANILLA OVERRIDES
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=144f7d687148df57eadda7aace7cc0ba0287032802ad29f8d902ab0c58d9938e; exit=0; EXPECT=matched; output-sha256=065555470418d672dd20517ba035756b1ed6c862cced649d0161074a53fd7775; output-bytes=28; shell=/bin/sh; cwd=/home/user/skiptracerstarfield; path=5bf3d3fde07a/16 entries
 
 - [x] B16: (PC free) the SkTr_HeaderGate report of the throwaway plugin passes the header gate (medium, both masters, own IDs in range) (bor-run X3)
   CHECK: node tools/gates/wp-004/check-header.mjs tests/gates/WP-004/evidence/proto-headergate.txt --file SkTr_Proto_WP004.esm
   EXPECT: HEADER GATE OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=ee6fb09b13180184dfaf7ed93b88adc4c0f5a00db117a9d8bb90cd84dca1c625; exit=0; EXPECT=matched; output-sha256=a0fb45f953f5e9add07374971a1357dd294ade742ddd35664b3f5d0bf04a741c; output-bytes=30; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B17: (PC free) acceptance "the result picks the source of truth ... recorded in docs/toolchain.md with the failing types (manual: the orchestrator reads the compare report)": reviewer the orchestrator reads the round-trip report and the record list gaps and records the choice in the WP part of the toolchain doc
-  EVIDENCE: pending
+- [x] B17: (PC free) acceptance "the result picks the source of truth ... recorded in docs/toolchain.md with the failing types (manual: the orchestrator reads the compare report)": reviewer the orchestrator reads the round-trip report and the record list gaps and records the choice in the WP part of the toolchain doc
+  EVIDENCE: manual-review: orchestrator 2026-12-10, docs/parts/WP-004/toolchain.md (Source of truth per record type)
 
 - [x] B18: (windowless) carried live-141.5 step 6: a real tools\build.ps1 dev build of the generator-built SkipTracer.esm ends BUILD OK and its package listing holds SkipTracer.esm (bor-run A10, after X1)
   CHECK: node tools/gates/wp-004/check-bor-evidence.mjs release tests/gates/WP-004/evidence/release-build.txt tests/gates/WP-004/evidence/release-listing.txt

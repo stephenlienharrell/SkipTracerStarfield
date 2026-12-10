@@ -17,7 +17,17 @@ const TOOL = path.join(REPO_ROOT, "tools", "pc", "sktr_game.py");
 const LAYOUT = path.join(REPO_ROOT, "tools", "pc", "tests", "fakes141", "layout.py");
 const CATALOG = "ContentCatalog.txt";
 
+// sktr_game.py redacts the user's profile folder to C:\Users\USER in every record (public repo). On bor the fake
+// layout's temp folder lies under %USERPROFILE%, so the backup root is compared in the same redacted form.
+function redactProfile(p) {
+  const prof = (process.env.USERPROFILE || "").replace(/[\\/]+$/, "");
+  if (!prof || !p) return p;
+  const esc = prof.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return p.replace(new RegExp(esc, "ig"), "C:\\Users\\USER");
+}
+
 export function checkRecords(dir, backupRoot, flag, { expectChange = false } = {}) {
+  backupRoot = redactProfile(backupRoot);
   const need = (f) => { const p = path.join(dir, f); if (!existsSync(p)) { flag("E_MISSING", `${f} missing in ${dir}`); return null; } return readText(p); };
   const sTxt = need("localappdata-session.md");
   const L = {};

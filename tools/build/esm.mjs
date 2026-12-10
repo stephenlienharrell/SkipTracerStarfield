@@ -10,8 +10,13 @@
 //   TES4 subrecords: type[4], size u16, data; "XXXX" (size 4) gives a u32 size for the next subrecord.
 //   MAST = master file name (zstring). Header flags: 0x1 ESM, 0x80 Localized, 0x400 Medium [Unverified bit; the
 //   check cross-checks it against a reference medium master when --reference is given].
-// Own records carry the master index MasterCount in the FormID's top byte; a lower index is an override of that
-// master's record; a higher one is invalid ("HITME"). Own object IDs of a medium plugin fit 16 bits.
+// Own records carry, in the FormID's top byte, the number of FULL masters: medium masters (SFBGS003.esm) take no
+// full index. Proven on bor 2026-12-10: the CK (FH-3) and the generator both write own records as 01xxxxxx with
+// masters Starfield.esm + SFBGS003.esm, SF1Edit counts them own, and the game finds them (WP-141 H5). (Was: own
+// index = MasterCount, 02, which flagged every own record as an override of SFBGS003.) A lower index is an
+// override of that full master's record; top byte FD is a medium master's record (override of SFBGS003, whose
+// exact in-file encoding is [Unverified]; SF1Edit's OVERRIDES=0 gate is the authority there); anything else is
+// invalid ("HITME"). Own object IDs of a medium plugin fit 16 bits.
 import { readFileSync } from "node:fs";
 
 export const FLAG_ESM = 0x1, FLAG_LOCALIZED = 0x80, FLAG_MEDIUM = 0x400, FLAG_COMPRESSED = 0x40000;
@@ -76,7 +81,8 @@ export function hex8(n) {
 
 /**
  * The checks of MASTER-PLAN s.2.3 on one plugin. Returns { problems: [], summary: {...} }.
- * opts: { masters: [names] (exact, in order), reference: buffer or path of a known medium master }
+ * opts: { masters: [names] (exact, in order), reference: buffer or path of a known medium master,
+ *         mediumMasters: [names] of masters that are medium (default ["SFBGS003.esm"]) }
  */
 export function checkPlugin(file, opts = {}) {
   const p = readPlugin(file);
@@ -90,13 +96,16 @@ export function checkPlugin(file, opts = {}) {
     const ref = readPlugin(opts.reference);
     if (!(ref.flags & FLAG_MEDIUM)) problems.push("the reference medium master lacks 0x400 (flags 0x" + hex8(ref.flags) + "): the assumed medium bit is wrong");
   }
-  const own = p.masters.length;
+  const medium = new Set((opts.mediumMasters || ["SFBGS003.esm"]).map((m) => m.toLowerCase()));
+  const full = p.masters.filter((m) => !medium.has(m.toLowerCase()));
+  const own = full.length;
   let ownCount = 0, maxObj = 0;
   const bySig = {};
   for (const r of p.records) {
     bySig[r.sig] = (bySig[r.sig] || 0) + 1;
     const idx = r.formId >>> 24, obj = r.formId & 0xffffff;
-    if (idx < own) problems.push("override of " + p.masters[idx] + " record " + r.sig + " " + hex8(r.formId) + " at offset " + r.offset);
+    if (idx < own) problems.push("override of " + full[idx] + " record " + r.sig + " " + hex8(r.formId) + " at offset " + r.offset);
+    else if (idx === 0xfd) problems.push("override of a medium master (" + p.masters.filter((m) => medium.has(m.toLowerCase())).join(",") + ") record " + r.sig + " " + hex8(r.formId) + " at offset " + r.offset);
     else if (idx > own) problems.push("invalid master index in " + r.sig + " " + hex8(r.formId) + " at offset " + r.offset);
     else {
       ownCount++;

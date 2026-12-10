@@ -1,9 +1,9 @@
 COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\repo\tests\gates\WP-005\bor\harness\records.config.json build --frozen --specs E:\SkipTracerDev\scratch\WP005\variants\shot\specs --out E:\SkipTracerDev\scratch\WP005\variants\shot\out --data none
 EXIT=0
 PLAN OK records=1 masters=Starfield.esm lockChanged=false Quest=1
-WRITE OK E:\SkipTracerDev\scratch\WP005\variants\shot\out\SkTr_Harness005.esp records=1 bytes=537
+WRITE OK E:\SkipTracerDev\scratch\WP005\variants\shot\out\SkTr_Harness005.esp records=1 bytes=555
 DUMP OK E:\SkipTracerDev\scratch\WP005\variants\shot\out\dump.json records=1
 VERIFY OK records=1
-CONVERT OK {"in": "SkTr_Harness005.esp", "out": "SkTr_Harness005.esm", "bytes": 537, "flagsBefore": "0x0", "flagsAfter": "0x401", "masters": ["Starfield.esm"], "changedOffsets": [8, 9], "sha256In": "cf713acb12dec825af5797c9f7b3eba4cc5cd742e36e4e83fb55a7c0e0ab6ada", "sha256Out": "497d52311d74c8456f510f0e83323b7a466484de2dcdf28bca3d584e79583225"}
+CONVERT OK {"in": "SkTr_Harness005.esp", "out": "SkTr_Harness005.esm", "bytes": 555, "flagsBefore": "0x0", "flagsAfter": "0x401", "masters": ["Starfield.esm"], "changedOffsets": [8, 9], "sha256In": "68f19616e0f2ea18047cb4352bdd6b2cd56ebc2ba84a85b944d25dfd6a58a5be", "sha256Out": "30c9e67443847bc8ebcee00a39be84540c6f739e02235ada9ed7a521cb6f191e"}
 HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 3, "nextObjectId": 2049}, "headerBytes": 117}
 BUILD OK E:\SkipTracerDev\scratch\WP005\variants\shot\out\SkTr_Harness005.esm

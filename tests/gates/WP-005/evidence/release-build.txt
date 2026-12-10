@@ -1,36 +1,40 @@
-Skip Tracer build dev-ce71f41 work=E:\SkipTracerDev\build\dev-ce71f41
+Skip Tracer build dev-4c742a7 work=E:\SkipTracerDev\build\dev-4c742a7
 == input hashes
 INPUTS OK files=1
 == compile 17 script(s)
 == ESM header check (Node)
-ESM: override of SFBGS003.esm record GLOB 0100080B at offset 160
-ESM: override of SFBGS003.esm record GLOB 0100080C at offset 217
-ESM: override of SFBGS003.esm record GLOB 0100080D at offset 273
-ESM: override of SFBGS003.esm record GLOB 0100080E at offset 334
-ESM: override of SFBGS003.esm record GLOB 0100080F at offset 386
-ESM: override of SFBGS003.esm record GLOB 01000810 at offset 442
-ESM: override of SFBGS003.esm record GLOB 01000811 at offset 504
-ESM: override of SFBGS003.esm record GLOB 01000812 at offset 558
-ESM: override of SFBGS003.esm record GLOB 01000813 at offset 615
-ESM: override of SFBGS003.esm record GLOB 01000814 at offset 673
-ESM: override of SFBGS003.esm record GLOB 01000815 at offset 736
-ESM: override of SFBGS003.esm record GLOB 01000816 at offset 795
-ESM: override of SFBGS003.esm record GLOB 01000817 at offset 855
-ESM: override of SFBGS003.esm record GLOB 01000818 at offset 914
-ESM: override of SFBGS003.esm record GLOB 01000819 at offset 972
-ESM: override of SFBGS003.esm record QUST 01000800 at offset 1057
-ESM: override of SFBGS003.esm record QUST 01000801 at offset 1524
-ESM: override of SFBGS003.esm record QUST 01000802 at offset 2017
-ESM: override of SFBGS003.esm record QUST 01000803 at offset 2127
-ESM: override of SFBGS003.esm record QUST 01000804 at offset 2242
-ESM: override of SFBGS003.esm record QUST 01000805 at offset 2357
-ESM: override of SFBGS003.esm record QUST 01000806 at offset 2472
-ESM: override of SFBGS003.esm record QUST 01000807 at offset 2585
-ESM: override of SFBGS003.esm record QUST 01000808 at offset 2704
-ESM: override of SFBGS003.esm record QUST 01000809 at offset 2819
-ESM: override of SFBGS003.esm record QUST 0100080A at offset 2934
-ESM: override of SFBGS003.esm record MESG 0100081A at offset 3221
-ESM: override of SFBGS003.esm record MESG 0100081B at offset 3456
-records=28 own=0 masters=Starfield.esm,SFBGS003.esm flags=0x00000401 maxobj=0 sigs=GLOB:15;MESG:2;QUST:11
-BUILD STOPPED: ESM header check (Node) failed (exit 1)
-work folder (kept for evidence): E:\SkipTracerDev\build\dev-ce71f41
+records=28 own=28 masters=Starfield.esm,SFBGS003.esm flags=0x00000401 maxobj=81B sigs=GLOB:15;MESG:2;QUST:11
+ESM HEADER OK records=28 own=28 masters=Starfield.esm,SFBGS003.esm flags=0x00000401 file=SkipTracer.esm
+== console-safety lint (scripts)
+LINT OK scripts=17
+== script closure
+CLOSURE OK named=12 sources=17 pex=17 external=0
+== console-safety lint (staging)
+LINT OK stage=17
+== Archive2 Main
+BA2 Archiver Version 1.2.0.1 for Genesis
+Copyright (C) ZeniMax Media. All rights reserved.
+Adding "scripts/sktr/alertsquest.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\AlertsQuest.pex"...
+Adding "scripts/sktr/compat.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\Compat.pex"...
+Adding "scripts/sktr/corequest.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\CoreQuest.pex"...
+Adding "scripts/sktr/debug.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\Debug.pex"...
+Adding "scripts/sktr/devicequest.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\DeviceQuest.pex"...
+Adding "scripts/sktr/directorquest.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\DirectorQuest.pex"...
+Adding "scripts/sktr/ledgerquest.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\LedgerQuest.pex"...
+Adding "scripts/sktr/log.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\Log.pex"...
+Adding "scripts/sktr/memoryquest.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\MemoryQuest.pex"...
+Adding "scripts/sktr/rosterquest.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\RosterQuest.pex"...
+Adding "scripts/sktr/settings.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\Settings.pex"...
+Adding "scripts/sktr/sidesquest.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\SidesQuest.pex"...
+Adding "scripts/sktr/core/managerquest.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\Core\ManagerQuest.pex"...
+Adding "scripts/sktr/test/audit.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\Test\Audit.pex"...
+Adding "scripts/sktr/test/debugcmd.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\Test\DebugCmd.pex"...
+Adding "scripts/sktr/test/saytable.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\Test\SayTable.pex"...
+Adding "scripts/sktr/test/sequences.pex" to archive from "E:\SkipTracerDev\build\dev-4c742a7\stage\Main\Scripts\SkTr\Test\Sequences.pex"...
+Building archive "E:\SkipTracerDev\build\dev-4c742a7\package\SkipTracer - Main.ba2"...
+== console-safety lint (package)
+LINT OK package=2
+== package manifest
+MANIFEST OK files=2 pex=17
+BUILD OK dev-4c742a7 (dev build: no zip; zips come from a tag) package=E:\SkipTracerDev\build\dev-4c742a7\package
+work folder (kept for evidence): E:\SkipTracerDev\build\dev-4c742a7

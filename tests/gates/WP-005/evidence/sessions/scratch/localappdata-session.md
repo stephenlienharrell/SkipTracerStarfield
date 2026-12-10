@@ -1,11 +1,11 @@
-recorded_utc: 2026-12-10T21:58:53.607Z
+recorded_utc: 2026-12-10T22:26:25.609Z
 profile: SkTr-dev
-backup_dir: E:\SkipTracerBackup\localappdata-2026-12-10-2152Z
-started_utc: 2026-12-10T21:52:18.814Z
-finished_utc: 2026-12-10T21:58:53.461Z
-restored_utc: 2026-12-10T21:58:53.533Z
+backup_dir: E:\SkipTracerBackup\localappdata-2026-12-10-2225Z
+started_utc: 2026-12-10T22:25:05.643Z
+finished_utc: 2026-12-10T22:26:25.464Z
+restored_utc: 2026-12-10T22:26:25.544Z
 pipeline_cache: backed up, not restored, not compared (both installs rebuild it)
-restore_source: E:\SkipTracerBackup\localappdata-2026-12-10-2152Z\ContentCatalog.txt
+restore_source: E:\SkipTracerBackup\localappdata-2026-12-10-2225Z\ContentCatalog.txt
 before_sha256: e9cc9870535003e8cc685dac65c0291c73a357ebb2dc7441eaf3f138c981dc22
 restored_sha256: e9cc9870535003e8cc685dac65c0291c73a357ebb2dc7441eaf3f138c981dc22
 run_id: wp005-scratch

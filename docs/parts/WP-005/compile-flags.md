@@ -23,13 +23,19 @@ reaches the log is recorded here; the check is runnable on the evidence files.
 
 ## Results
 
-Not run yet (bor, leaf-wp-005.2 Part B). The rows below are filled from `check-compile-flags.mjs --emit` after the
-runs; until then the gate fails.
+Measured on bor 2026-12-10 (sessions `scratch` 22:25Z and `flagsrel` 22:37Z, both coc starts with the home ship
+given by the harness); rows pasted unchanged from `check-compile-flags.mjs --emit`.
 
 | Build | Log.pex SHA-256 (first 12) | Skip Tracer lines in Papyrus.0.log | Harness lines | Core ready |
 |---|---|---|---|---|
+| dev (no -release) | 60b54774ad26 | 15 | 12 | PASS |
+| release (-release) | a2756709b726 | 0 | 12 | PASS |
 
 ## What it means
 
-Filled after the runs, one paragraph: which lines the `-release` build dropped, whether anything else changed, and
-whether this confirms the section 2.5 rule (the shipped build is compiled without `-release`, so the log path ships).
+The `-release` build of `SkTr:Log` dropped every Skip Tracer line (15 in the dev run, 0 in the release run): all of
+them go through `Debug.Trace`, which `-release` strips because `Debug` is `DebugOnly`. Nothing else changed: the
+harness, compiled without `-release` in both runs, wrote the same 12 lines, so the Papyrus log was on both times, and
+Core initialised in both (`core-ready|PASS`), so stripping the trace calls did not change what Core does. This
+confirms the section 2.5 rule by measurement: a `-release` compile would ship a silent log path, so the shipped build
+is compiled without `-release`.

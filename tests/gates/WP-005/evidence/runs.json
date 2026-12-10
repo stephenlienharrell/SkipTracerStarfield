@@ -1,47 +1,166 @@
 {
  "format": "sktr-wp005-runs/1",
  "sessions": {
+  "flagsrel": {
+   "bat": [
+    "coc NewAtlantisSpaceport"
+   ],
+   "exit": 0,
+   "finished_utc": "2026-12-10T22:38:01Z",
+   "give_home_ship": true,
+   "log_pex_restored_sha256": "60b54774ad2671337d19f18b0ac11c88c6a29de963930f0d7c2a688d6ea961e6",
+   "log_pex_sha256": "a2756709b726073c946f0280b681716372580036d9dc84030d1bf27ffb3d936e",
+   "mode": "FIRST",
+   "papyrus_copied": true,
+   "release": true,
+   "started_utc": "2026-12-10T22:36:40Z",
+   "variant_sha256": "6ce1758484a6006edcbaa0806dc83f662abb8955a65bdc4c3d1abbf238f9d1a1"
+  },
   "midsave": {
    "bat": [
     "load SkTr005_vanilla"
    ],
-   "exit": 1,
-   "finished_utc": "2026-12-10T22:05:49Z",
-   "log_pex_sha256": "1be1369e5cd6e708ac77df587892a9170888022f7389d396c7451b955942d7c6",
+   "exit": 0,
+   "finished_utc": "2026-12-10T22:27:45Z",
+   "give_home_ship": false,
+   "log_pex_sha256": "60b54774ad2671337d19f18b0ac11c88c6a29de963930f0d7c2a688d6ea961e6",
    "mode": "CHECK_SAVE",
    "papyrus_copied": true,
    "release": false,
    "save_stem": "SkTr005_mid",
-   "started_utc": "2026-12-10T21:59:10Z",
-   "variant_sha256": "9e37ad8c968b317d7f524e153f96c40613365765bb21740ddce8b3ed82cd7a1f"
+   "started_utc": "2026-12-10T22:26:25Z",
+   "variant_sha256": "c053bc16dfb4de935f2eedaab566cf05be8f9125ba0eee8265f2c6f2996eee7c"
+  },
+  "quitb": {
+   "bat": [
+    "load SkTr005_quit"
+   ],
+   "exit": 0,
+   "finished_utc": "2026-12-10T22:35:10Z",
+   "give_home_ship": false,
+   "log_pex_sha256": "60b54774ad2671337d19f18b0ac11c88c6a29de963930f0d7c2a688d6ea961e6",
+   "mode": "CHECK_SETDEBUG_SAVE",
+   "papyrus_copied": true,
+   "release": false,
+   "save_stem": "SkTr005_debug",
+   "started_utc": "2026-12-10T22:33:50Z",
+   "variant_sha256": "71afdc202c70068308d4868e20ee1c1eff47fb47651100f5b0ad82bcfe903b11"
+  },
+  "reload1": {
+   "bat": [
+    "load SkTr005_mid"
+   ],
+   "exit": 0,
+   "finished_utc": "2026-12-10T22:28:56Z",
+   "give_home_ship": false,
+   "log_pex_sha256": "60b54774ad2671337d19f18b0ac11c88c6a29de963930f0d7c2a688d6ea961e6",
+   "mode": "CHECK",
+   "papyrus_copied": true,
+   "release": false,
+   "started_utc": "2026-12-10T22:27:45Z",
+   "variant_sha256": "cb7889f1095c3ae6cc477e9f97aca709f32d0fd18430e84d56442459648eb2ae"
+  },
+  "reload2": {
+   "bat": [
+    "load SkTr005_mid"
+   ],
+   "exit": 0,
+   "finished_utc": "2026-12-10T22:30:08Z",
+   "give_home_ship": false,
+   "log_pex_sha256": "60b54774ad2671337d19f18b0ac11c88c6a29de963930f0d7c2a688d6ea961e6",
+   "mode": "CHECK",
+   "papyrus_copied": true,
+   "release": false,
+   "started_utc": "2026-12-10T22:28:56Z",
+   "variant_sha256": "74995cecab9c85f2652e654184fb72036c89ccdf7107e58526404a77cefde1f0"
+  },
+  "reload3": {
+   "bat": [
+    "load SkTr005_mid"
+   ],
+   "exit": 0,
+   "finished_utc": "2026-12-10T22:31:19Z",
+   "give_home_ship": false,
+   "log_pex_sha256": "60b54774ad2671337d19f18b0ac11c88c6a29de963930f0d7c2a688d6ea961e6",
+   "mode": "CHECK",
+   "papyrus_copied": true,
+   "release": false,
+   "started_utc": "2026-12-10T22:30:08Z",
+   "variant_sha256": "b9949982ebe119ef47b40ad36675e96f3054892e2186842fe410bd0548340cc9"
+  },
+  "reload4": {
+   "bat": [
+    "load SkTr005_mid"
+   ],
+   "exit": 0,
+   "finished_utc": "2026-12-10T22:32:30Z",
+   "give_home_ship": false,
+   "log_pex_sha256": "60b54774ad2671337d19f18b0ac11c88c6a29de963930f0d7c2a688d6ea961e6",
+   "mode": "CHECK",
+   "papyrus_copied": true,
+   "release": false,
+   "started_utc": "2026-12-10T22:31:19Z",
+   "variant_sha256": "a8916f5398fb5b47c70f5a42755be24acac95f9bcdcbc83ee5250eb80782f818"
+  },
+  "reload5": {
+   "bat": [
+    "load SkTr005_mid"
+   ],
+   "exit": 0,
+   "finished_utc": "2026-12-10T22:33:50Z",
+   "give_home_ship": false,
+   "log_pex_sha256": "60b54774ad2671337d19f18b0ac11c88c6a29de963930f0d7c2a688d6ea961e6",
+   "mode": "CHECK_SAVE",
+   "papyrus_copied": true,
+   "release": false,
+   "save_stem": "SkTr005_quit",
+   "started_utc": "2026-12-10T22:32:30Z",
+   "variant_sha256": "43030d055917f3f59155bd1849371ae467a3fb14f21c193ca2288a2319daf9c2"
   },
   "scratch": {
    "bat": [
     "coc NewAtlantisSpaceport"
    ],
-   "exit": 1,
-   "finished_utc": "2026-12-10T21:58:53Z",
-   "log_pex_sha256": "1be1369e5cd6e708ac77df587892a9170888022f7389d396c7451b955942d7c6",
+   "exit": 0,
+   "finished_utc": "2026-12-10T22:26:25Z",
+   "give_home_ship": true,
+   "log_pex_sha256": "60b54774ad2671337d19f18b0ac11c88c6a29de963930f0d7c2a688d6ea961e6",
    "mode": "FIRST",
    "papyrus_copied": true,
    "release": false,
-   "started_utc": "2026-12-10T21:52:18Z",
-   "variant_sha256": "799c9923b008410cf7e7a73718235d877165c9b6284dcb85c259be84ae37c751"
+   "started_utc": "2026-12-10T22:25:05Z",
+   "variant_sha256": "292e10e3e99c45569bf7586ed3e022f5423f0328b7aa9c5906fbf9143d4af084"
+  },
+  "shot": {
+   "bat": [
+    "load SkTr005_debug"
+   ],
+   "exit": 0,
+   "finished_utc": "2026-12-10T22:36:40Z",
+   "give_home_ship": false,
+   "log_pex_sha256": "60b54774ad2671337d19f18b0ac11c88c6a29de963930f0d7c2a688d6ea961e6",
+   "mode": "SHOT",
+   "papyrus_copied": true,
+   "release": false,
+   "shots": 10,
+   "started_utc": "2026-12-10T22:35:10Z",
+   "variant_sha256": "30c9e67443847bc8ebcee00a39be84540c6f739e02235ada9ed7a521cb6f191e"
   },
   "vanilla": {
    "bat": [
     "coc NewAtlantisSpaceport"
    ],
    "exit": 0,
-   "finished_utc": "2026-12-10T21:52:18Z",
-   "log_pex_sha256": "1be1369e5cd6e708ac77df587892a9170888022f7389d396c7451b955942d7c6",
+   "finished_utc": "2026-12-10T22:25:05Z",
+   "give_home_ship": true,
+   "log_pex_sha256": "60b54774ad2671337d19f18b0ac11c88c6a29de963930f0d7c2a688d6ea961e6",
    "mode": "VANILLA",
    "papyrus_copied": true,
    "plugins_restored": true,
    "release": false,
    "save_stem": "SkTr005_vanilla",
-   "started_utc": "2026-12-10T21:51:15Z",
-   "variant_sha256": "fc109d0d5a11408c2716e39f9841d005831ed8b34376f01cf295269608b1feb2"
+   "started_utc": "2026-12-10T22:23:56Z",
+   "variant_sha256": "fec9348a08ed4c9d6bf230f46701646d6c54e824b6e968acf4eab79d16b0ec45"
   }
  }
 }

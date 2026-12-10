@@ -3,76 +3,76 @@
  "esm_sha256": "6623af2c2f139ab852c945cbb20521f4dcfc05473e0f083f4c5f4b95fb56769b",
  "format": "sktr-wp005-deploy/1",
  "harness_mod": "SkTr-Harness005",
- "harness_pex_sha256": "1567f9cda707ddd1f8c6a0f61ce463f7c10c7123368290669ffb2f2e3e884387",
+ "harness_pex_sha256": "55465b537509462321619da0fc5ee015130a2a732693ae28800be4798ff37209",
  "pex": [
   {
    "file": "Scripts/SkTr/AlertsQuest.pex",
-   "sha256": "a013d550b9750bfe385f5ccc5830562cdc197440fcb2f4dea8152f480600e11c"
+   "sha256": "47e533db221fcc18c03d74fe1a940a597b2cd2e9ecab00ec4cce6c11de9309ee"
   },
   {
    "file": "Scripts/SkTr/Compat.pex",
-   "sha256": "923d6b4d3b3b6855c84a2109b10bbcc4121c5e681028eff625cea7d70dd1b59b"
+   "sha256": "09a191fd7a372c48744080c17b36ed01acba802806b169299d8560bcd96530ec"
   },
   {
    "file": "Scripts/SkTr/Core/ManagerQuest.pex",
-   "sha256": "70d594dc9a39568c2de419df73ce5e008f9f3ada3b9498cff6fad6ce7591629e"
+   "sha256": "75f108e5f61b67aa25d5959a8fb1d9a1f27fdc1c4c7a317df607f661944e3bae"
   },
   {
    "file": "Scripts/SkTr/CoreQuest.pex",
-   "sha256": "0cf6bf73b0956e6a45688409ae2b581248d5c2de224c50cedb7b692621bbaf00"
+   "sha256": "933fa3408315cce063e8f82d3fb45db5cba12b2c238a837955579876bf5885ab"
   },
   {
    "file": "Scripts/SkTr/Debug.pex",
-   "sha256": "3a9250f6767f2504d1e9a9e976ab4f277006494c62e0cbffee106e1036a64522"
+   "sha256": "0d01f5e1ef25eb345f064c4acaa8d63c85e15f3f8472c9f78f51dacf97f66545"
   },
   {
    "file": "Scripts/SkTr/DeviceQuest.pex",
-   "sha256": "5f3ae629296596e18fa08e20bf2fdd5b9b101895c62690e17b1e613eb7a0b8d1"
+   "sha256": "5848666336954aac851a613d566c6f6686a5694655d33c9b0b9a860b3f1f652f"
   },
   {
    "file": "Scripts/SkTr/DirectorQuest.pex",
-   "sha256": "9ad19a68df851a40c986e1e3325588fdcf0e0b00970280af31211da12660a565"
+   "sha256": "8e935325074c62311b5f4538cee896f0675ce51bf59d94c044534d480a01e84a"
   },
   {
    "file": "Scripts/SkTr/LedgerQuest.pex",
-   "sha256": "a7b09245481f0261be787fdf802f91fc6652f9c0075d8a4d8e12739bd14e62f2"
+   "sha256": "07dac146ceb34fc148bbe9557a33cb1191918fd70080d742391bcb6316073aa0"
   },
   {
    "file": "Scripts/SkTr/Log.pex",
-   "sha256": "1be1369e5cd6e708ac77df587892a9170888022f7389d396c7451b955942d7c6"
+   "sha256": "60b54774ad2671337d19f18b0ac11c88c6a29de963930f0d7c2a688d6ea961e6"
   },
   {
    "file": "Scripts/SkTr/MemoryQuest.pex",
-   "sha256": "e9357d5cab2914bba25780346b8203beda8208ee185cc83d40fbd598d6504446"
+   "sha256": "d93e3d260162441aa1f839db4b25146dd7d14fe2c89c6a410934985c194fa610"
   },
   {
    "file": "Scripts/SkTr/RosterQuest.pex",
-   "sha256": "6772df62e43a9817d1b3601b96b4c0acc6ee2f71ab19265e1265b3e30b432f2b"
+   "sha256": "e4a3fdb75744cf8e95bdac9354cf9e14fe134df08cd14a2ed948fb8dd9b1e93c"
   },
   {
    "file": "Scripts/SkTr/Settings.pex",
-   "sha256": "b89fb629a1a6262a3c91222292bcda379f5b061cfb587c569495a11f8a8e7258"
+   "sha256": "c71386441426921e262d2da6e58859113d629c18f85add01170063a9ac351e93"
   },
   {
    "file": "Scripts/SkTr/SidesQuest.pex",
-   "sha256": "795f5ed58af5d90ad514645f0233ef270e9c64383d954813bc6354f87580c2b0"
+   "sha256": "a99129ad4412a452e8de456d12794b6ea71043e4ad74f4e298cbcfc23b9ba02a"
   },
   {
    "file": "Scripts/SkTr/Test/Audit.pex",
-   "sha256": "83bbfe21250ec6f3e46843d5894710efbc9453bc5c3f167cde38d4822b3499e4"
+   "sha256": "1467830b5e0d8d57e5494747dc5d2eba0b9d89727d04fea039615b65260eef0f"
   },
   {
    "file": "Scripts/SkTr/Test/DebugCmd.pex",
-   "sha256": "e093d42ced8ae0bc9f079fad37fb6025905232f3a6ae89e6fed82f5c4ac0dc8f"
+   "sha256": "de2b322bf8ad0b0c4648acd48962f60a05ff6e64f0490c060d8359090aea6aa8"
   },
   {
    "file": "Scripts/SkTr/Test/SayTable.pex",
-   "sha256": "e214fa9fa128ecac3b71e42d6d734e48906d37409a6e26ed01d7635824c65ffd"
+   "sha256": "d53e120ecb0106da9446683684559ff5c0788e35a30de10ad66232216c9e8f9f"
   },
   {
    "file": "Scripts/SkTr/Test/Sequences.pex",
-   "sha256": "617a59501d3ccbefc41286d367d101fa68a6ba76b15c6c19959c32e531f6ac8e"
+   "sha256": "0102e707d3c859fa6c03a1791efd3849f5aa4b78e45f11d2f9ff064f3884c2fc"
   }
  ],
- "recorded_utc": "2026-12-10T21:47:39Z"
+ "recorded_utc": "2026-12-10T22:23:45Z"
 }

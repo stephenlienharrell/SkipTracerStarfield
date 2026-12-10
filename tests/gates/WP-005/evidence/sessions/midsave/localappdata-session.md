@@ -1,11 +1,11 @@
-recorded_utc: 2026-12-10T22:05:49.164Z
+recorded_utc: 2026-12-10T22:27:45.795Z
 profile: SkTr-dev
-backup_dir: E:\SkipTracerBackup\localappdata-2026-12-10-2159Z
-started_utc: 2026-12-10T21:59:11.103Z
-finished_utc: 2026-12-10T22:05:49.037Z
-restored_utc: 2026-12-10T22:05:49.113Z
+backup_dir: E:\SkipTracerBackup\localappdata-2026-12-10-2226Z
+started_utc: 2026-12-10T22:26:26.094Z
+finished_utc: 2026-12-10T22:27:45.654Z
+restored_utc: 2026-12-10T22:27:45.729Z
 pipeline_cache: backed up, not restored, not compared (both installs rebuild it)
-restore_source: E:\SkipTracerBackup\localappdata-2026-12-10-2159Z\ContentCatalog.txt
+restore_source: E:\SkipTracerBackup\localappdata-2026-12-10-2226Z\ContentCatalog.txt
 before_sha256: e9cc9870535003e8cc685dac65c0291c73a357ebb2dc7441eaf3f138c981dc22
 restored_sha256: e9cc9870535003e8cc685dac65c0291c73a357ebb2dc7441eaf3f138c981dc22
 run_id: wp005-midsave

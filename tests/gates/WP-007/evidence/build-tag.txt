@@ -1,0 +1,33 @@
+COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Tag wp007-build-test-1
+STARTED_UTC=2026-12-10T23:44:44.536Z
+config: key "archives" is obsolete and ignored (the archive layout is packaging\archive2-manifest.json)
+config: key "voiceArchive" is obsolete and ignored (the archive layout is packaging\archive2-manifest.json)
+Skip Tracer build wp007-build-test-1 commit=13f81be0c0d963e6d712dd10ae2a8b8fc24dccff esmFrom=generator work=E:\SkipTracerDev\build\wp007-build-test-1
+== generator (records as code, frozen lock)
+PLAN OK records=28 masters=Starfield.esm,SFBGS003.esm lockChanged=false Global=15 Message=2 Quest=11
+WRITE OK E:\SkipTracerDev\build\wp007-build-test-1\records\SkipTracer.esp records=28 bytes=3744
+DUMP OK E:\SkipTracerDev\build\wp007-build-test-1\records\dump.json records=28
+VERIFY OK records=28
+CONVERT OK {"in": "SkipTracer.esp", "out": "SkipTracer.esm", "bytes": 3744, "flagsBefore": "0x0", "flagsAfter": "0x401", "masters": ["Starfield.esm", "SFBGS003.esm"], "changedOffsets": [8, 9], "sha256In": "a75b12a78876d612b02c3fc413b705d5f29172a64660271d91b4564c92136f43", "sha256Out": "6623af2c2f139ab852c945cbb20521f4dcfc05473e0f083f4c5f4b95fb56769b"}
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm", "SFBGS003.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 42, "nextObjectId": 2076}, "headerBytes": 136}
+BUILD OK E:\SkipTracerDev\build\wp007-build-test-1\records\SkipTracer.esm
+== input hashes
+INPUTS OK files=1
+plugin SkipTracer.esm sha256=6623af2c2f139ab852c945cbb20521f4dcfc05473e0f083f4c5f4b95fb56769b from=generator
+== compile 17 script(s)
+== ESM header check (Node) SkipTracer.esm
+records=28 own=28 masters=Starfield.esm,SFBGS003.esm flags=0x00000401 maxobj=81B sigs=GLOB:15;MESG:2;QUST:11
+ESM HEADER OK records=28 own=28 masters=Starfield.esm,SFBGS003.esm flags=0x00000401 file=SkipTracer.esm
+== SF1Edit report and header gate
+HEADER GATE: ERRORS=28, want 0
+RUN E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-ck run E:\SkipTracerDev\Tools\SF1Edit\SF1Edit64.exe -a "\"-D:E:\SkipTracerDev\Stock Game\Data\\\\\" -P:E:\SkipTracerDev\work\short-plugins-SkTr-ck.txt -autoload -nobuildrefs -script:SkTr_Report.pas -autoexit"
+ERRDETAIL FILE=SkipTracer.esm SIG=GLOB EDID=SkTr_G_Flag_Security FORMID=01000819 MSG=Warning: internal file FormID is a HITME: 01000819 (should be FD010819 )
+ERRDETAIL FILE=SkipTracer.esm SIG=MESG EDID=SkTr_MSG_Debug_Loaded FORMID=0100081A MSG=Warning: internal file FormID is a HITME: 0100081A (should be FD01081A )
+ERRDETAIL FILE=SkipTracer.esm SIG=MESG EDID=SkTr_MSG_VersionMismatch FORMID=0100081B MSG=Warning: internal file FormID is a HITME: 0100081B (should be FD01081B )
+FILE=SkipTracer.esm MASTERS=Starfield.esm,SFBGS003.esm MEDIUM=1 LOCALIZED=0 OVERRIDES=0 ITM=0 DELETED=0 HITME=0 ERRORS=28 SKIPPED_SIGS=GPOF,GPOG,RELA,TMLM RECORDS=28 SLOT=FD02 OUTOFRANGE=0 FLAGS=0x00000401 SIGCOUNTS=GLOB:15;MESG:2;QUST:11
+SKTR_REPORT_END files=1
+XEDIT OK script=SkTr_Report.pas report=E:\SkipTracerDev\build\wp007-build-test-1\logs\SkTr_Report.txt sha256=b9c936fe392339df94a5bfc6cb31fe85c9c072b2f64b871a41362ba3bb3143fa overwrite=empty
+work folder (kept for evidence): E:\SkipTracerDev\build\wp007-build-test-1
+BUILD STOPPED: SF1Edit report and header gate failed (exit 8)
+FINISHED_UTC=2026-12-10T23:45:31.624Z
+EXIT=6

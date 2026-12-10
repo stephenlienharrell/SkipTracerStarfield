@@ -219,7 +219,7 @@ Scope: one Node gate script per WP-002 acceptance clause (tools/gates/wp-002/che
   EXPECT: CONTROL FLAGGED E_ORDER
   EVIDENCE: automatic-evidence=v1; definition-sha256=690e145bc7083470f8ace4abb21e487aea185ede46d20fc54ec9b289e14763f0; exit=0; EXPECT=matched; output-sha256=1f3b542c97d81ea071b7ef13b9b870cbf482dd51ee323b7bd6fe8a41403f416f; output-bytes=140; shell=/bin/sh; cwd=/home/user/wp-002/repo; path=87817bc0e3a4/16 entries
 
-- [x] G43: check-mo2-fresh passes on the synthetic good evidence set: MO2 and the Starfield plugin fix were downloaded fresh from their GitHub release pages this session
+- [x] G43: check-mo2-fresh passes on the synthetic good evidence set: MO2 was downloaded fresh from its GitHub release page this session and the Starfield plugin fix is recorded as skipped (option a) (contract rev 6)
   CHECK: node tools/gates/wp-002/check-mo2-fresh.mjs --evidence tests/gates/WP-002/fixtures/good
   EXPECT: MO2 FRESH DOWNLOAD
   EVIDENCE: automatic-evidence=v1; definition-sha256=899d462fff581a0e7bb8429fc961114e7c51d576ca8bc2b53ac9d6ea0a2112c6; exit=0; EXPECT=matched; output-sha256=2b7342e558083efc52164ccb7ace019a0dd11fa12f6b19564c0d4e7e27b97489; output-bytes=19; shell=/bin/sh; cwd=/home/user/wp-002/repo; path=87817bc0e3a4/16 entries
@@ -438,3 +438,33 @@ Scope: one Node gate script per WP-002 acceptance clause (tools/gates/wp-002/che
   CHECK: node tools/gates/wp-002/check-toolchain-part.mjs --evidence tests/gates/WP-002/fixtures/bad-toolchain-empty-pin --must-flag E_EMPTY
   EXPECT: CONTROL FLAGGED E_EMPTY
   EVIDENCE: automatic-evidence=v1; definition-sha256=1f8fd4e954679c324bcaf406c5ad1019356bbd1f986b8663c793c8ff5a5bd465; exit=0; EXPECT=matched; output-sha256=9874c79ac3139f89af3abe9ef53b772f8596a31497abe5f88e4f92be198c414c; output-bytes=68; shell=/bin/sh; cwd=/home/user/wp-002/repo; path=87817bc0e3a4/16 entries
+
+- [ ] G87: check-tool-versions flags fixtures/bad-tool-mo2-fix-missing (changes tool-versions.json) with E_MISSING_TOOL (contract rev 7: the plugin-fix row with no entry)
+  CHECK: node tools/gates/wp-002/check-tool-versions.mjs --evidence tests/gates/WP-002/fixtures/bad-tool-mo2-fix-missing --must-flag E_MISSING_TOOL
+  EXPECT: CONTROL FLAGGED E_MISSING_TOOL
+  EVIDENCE: pending
+
+- [ ] G88: check-tool-versions flags fixtures/bad-tool-mo2-fix-status (changes tool-versions.json) with E_STATUS (contract rev 7: plugin fix status "skipped", not "skipped (option a)")
+  CHECK: node tools/gates/wp-002/check-tool-versions.mjs --evidence tests/gates/WP-002/fixtures/bad-tool-mo2-fix-status --must-flag E_STATUS
+  EXPECT: CONTROL FLAGGED E_STATUS
+  EVIDENCE: pending
+
+- [ ] G89: check-ck-ini-ckpe flags fixtures/bad-ck-ini-no-facegen (changes creationkitcustom-ini.txt) with E_INI (contract rev 7: no FaceGen key and no facegen_ini_key finding)
+  CHECK: node tools/gates/wp-002/check-ck-ini-ckpe.mjs --evidence tests/gates/WP-002/fixtures/bad-ck-ini-no-facegen --must-flag E_INI
+  EXPECT: CONTROL FLAGGED E_INI
+  EVIDENCE: pending
+
+- [ ] G90: check-mo2-fresh flags fixtures/bad-mo2-fix-unrecorded (changes mo2-download.md) with E_FIX (contract rev 6: neither the skip nor a fix download recorded)
+  CHECK: node tools/gates/wp-002/check-mo2-fresh.mjs --evidence tests/gates/WP-002/fixtures/bad-mo2-fix-unrecorded --must-flag E_FIX
+  EXPECT: CONTROL FLAGGED E_FIX
+  EVIDENCE: pending
+
+- [ ] G91: check-mo2-fresh flags fixtures/bad-mo2-fix-not-fresh (changes mo2-download.md) with E_NOT_FRESH (contract rev 6: a fix download recorded, but not fresh)
+  CHECK: node tools/gates/wp-002/check-mo2-fresh.mjs --evidence tests/gates/WP-002/fixtures/bad-mo2-fix-not-fresh --must-flag E_NOT_FRESH
+  EXPECT: CONTROL FLAGGED E_NOT_FRESH
+  EVIDENCE: pending
+
+- [ ] G92: check-wabbajack-unchanged flags fixtures/bad-wabbajack-no-profiles (changes wabbajack-listing-after.txt) with E_FORMAT (contract rev 6: the after listing does not cover the profiles folder)
+  CHECK: node tools/gates/wp-002/check-wabbajack-unchanged.mjs --evidence tests/gates/WP-002/fixtures/bad-wabbajack-no-profiles --must-flag E_FORMAT
+  EXPECT: CONTROL FLAGGED E_FORMAT
+  EVIDENCE: pending

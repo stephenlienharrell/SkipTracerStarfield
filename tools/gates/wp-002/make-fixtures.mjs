@@ -92,7 +92,7 @@ function toolVersions() {
       pv("SF1Edit", { name: "SF1Edit", path: `${DEV}\\Tools\\SF1Edit\\SF1Edit64.exe`, version: VERSIONS.sf1edit, sha256: SF1EDIT_SHA }),
       pv("Spriggit CLI", { name: "Spriggit CLI", path: `${DEV}\\Tools\\Spriggit\\Spriggit.CLI.exe`, version: VERSIONS.spriggit }),
       pv("MO2", { name: "MO2", path: `${DEV}\\MO2\\ModOrganizer.exe`, version: "2.5.2.0" }),
-      pv("MO2", { name: "MO2 Starfield plugin fix (drvictorvs)", path: `${DEV}\\MO2\\plugins\\game_starfield.dll`, version: VERSIONS.fix }),
+      { row: "MO2", name: "MO2 Starfield plugin fix (drvictorvs)", status: "skipped (option a)", note: "Stephen option a, 2026-12-09: plugins.txt restored from a template instead" },
       pv("Node.js", { name: "Node.js", path: "C:\\Users\\bor\\AppData\\Local\\Programs\\node\\node.exe", version: VERSIONS.node }),
       pv("Python", { name: "Python", path: "C:\\Users\\bor\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", version: "3.12.8", launcher: "py -3", venv: `${DEV}\\repo\\.venv\\` }),
       pv("git (no git-lfs, §1.2 O3)", { name: "git", path: `${DEV}\\Tools\\PortableGit\\cmd\\git.exe`, version: "2.47.1.windows.1", lfs: "absent" }),
@@ -118,7 +118,7 @@ function pipFreeze() {
 function toolchainPart(tv) {
   const rows = pinRows().map((r) => {
     const ts = tv.tools.filter((t) => t.row === r.tool);
-    const cell = ts.map((t) => (t.status === "deferred" ? `deferred to ${t.owner}` : `${t.name} ${t.commit ?? t.version}${t.sha256 ? ` (SHA-256 ${t.sha256})` : ""}`)).join("; ");
+    const cell = ts.map((t) => (t.status === "deferred" ? `deferred to ${t.owner}` : t.version === undefined ? `${t.name} ${t.status}` : `${t.name} ${t.commit ?? t.version}${t.sha256 ? ` (SHA-256 ${t.sha256})` : ""}`)).join("; ");
     return `| ${r.tool.replace(/\|/g, "\\|")} | ${r.target.replace(/\|/g, "\\|")} | ${cell} | ${r.notes.replace(/\|/g, "\\|")} |`;
   });
   const skel = parseTables(readTextFile(path.join(REPO_ROOT, "docs", "toolchain.md"))).find((t) => /^item$/i.test(t.header[0]));
@@ -328,6 +328,8 @@ function bad(g) {
     "bad-shell-python3": { script: "check-shell", code: "E_PYTHON", files: { "shell.txt": txt("shell.txt").replace("python_launcher: py -3", "python_launcher: python3") } },
     "bad-node-old": { script: "check-node", code: "E_VERSION", files: { "node-version.txt": txt("node-version.txt").replace(VERSIONS.node, "v14.21.3") } },
     "bad-tool-below-target": { script: "check-tool-versions", code: "E_TARGET", files: { "tool-versions.json": tvWith((j) => { j.tools[0].version = "1.15.222.0"; j.tools[1].version = "1.15.222.0"; j.tools[16].version = "1.15.222.0"; j.tools[4].for_ck = "1.15.222"; }) } },
+    "bad-tool-mo2-fix-missing": { script: "check-tool-versions", code: "E_MISSING_TOOL", files: { "tool-versions.json": tvWith((j) => { j.tools = j.tools.filter((t) => !/plugin fix/i.test(t.name)); }) } },
+    "bad-tool-mo2-fix-status": { script: "check-tool-versions", code: "E_STATUS", files: { "tool-versions.json": tvWith((j) => { j.tools.find((t) => /plugin fix/i.test(t.name)).status = "skipped"; }) } },
     "bad-tool-missing": { script: "check-tool-versions", code: "E_MISSING_TOOL", files: { "tool-versions.json": tvWith((j) => { j.tools = j.tools.filter((t) => t.name !== "PresentMon CLI"); }) } },
     "bad-tool-pip-missing": { script: "check-tool-versions", code: "E_TARGET", files: { "pip-freeze.txt": utf16(u16("pip-freeze.txt").replace(/\r\n/g, "\n").replace(/^numpy==.*\n/m, "")) } },
     "bad-freespace-after-copy": { script: "check-freespace", code: "E_ORDER", files: { "freespace-before.txt": kvSet("freespace-before.txt", "recorded_utc", T("01:30")) } },
@@ -364,6 +366,7 @@ function bad(g) {
     "bad-ck-paths-not-landed": { script: "check-ck-paths", code: "E_NOT_LANDED", files: { "overwrite-after-ck.txt": listing(`${DEV}\\MO2\\overwrite`, [D("Scripts")], T("05:00")) } },
     "bad-ck-profile-extra-plugin": { script: "check-ck-paths", code: "E_CK_PLUGINS", files: { "dev-config/profiles/SkTr-ck/plugins.txt": crlf("*SFBGS003.esm\n*ShatteredSpace.esm\n") } },
     "bad-ck-ini-no-multimaster": { script: "check-ck-ini-ckpe", code: "E_INI", files: { "creationkitcustom-ini.txt": crlf(CK_INI.replace("bAllowMultipleMasterLoads=1\n", "")) } },
+    "bad-ck-ini-no-facegen": { script: "check-ck-ini-ckpe", code: "E_INI", files: { "creationkitcustom-ini.txt": crlf(CK_INI.replace("\n[CreationKit_FaceGen]\nbExportFaceGenOnSave=1\n", "")) } },
     "bad-ck-ini-not-in-toolchain": { script: "check-ck-ini-ckpe", code: "E_TOOLCHAIN", files: { "toolchain.md": txt("toolchain.md").replace(/```ini[\s\S]*?```/, "(ini text not copied)") } },
     "bad-ckpe-in-game": { script: "check-ckpe-not-in-game", code: "E_CKPE_LOADED", files: { "starfield-modules.txt": utf16(u16("starfield-modules.txt").replace(/\r\n/g, "\n") + `${SG}\\winhttp.dll\n`) } },
     "bad-real-ini-changed": { script: "check-real-saves", code: "E_CHANGED", files: { "real-saves-ini-hashes-after.txt": realSaves(T("06:05")).replace(sha("prefs ini"), sha("prefs ini written by the dev game")) } },

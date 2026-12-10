@@ -27,6 +27,20 @@
       "tool-versions.json"
     ]
   },
+  "bad-tool-mo2-fix-missing": {
+    "script": "tools/gates/wp-002/check-tool-versions.mjs",
+    "code": "E_MISSING_TOOL",
+    "changes": [
+      "tool-versions.json"
+    ]
+  },
+  "bad-tool-mo2-fix-status": {
+    "script": "tools/gates/wp-002/check-tool-versions.mjs",
+    "code": "E_STATUS",
+    "changes": [
+      "tool-versions.json"
+    ]
+  },
   "bad-tool-missing": {
     "script": "tools/gates/wp-002/check-tool-versions.mjs",
     "code": "E_MISSING_TOOL",
@@ -260,6 +274,13 @@
     ]
   },
   "bad-ck-ini-no-multimaster": {
+    "script": "tools/gates/wp-002/check-ck-ini-ckpe.mjs",
+    "code": "E_INI",
+    "changes": [
+      "creationkitcustom-ini.txt"
+    ]
+  },
+  "bad-ck-ini-no-facegen": {
     "script": "tools/gates/wp-002/check-ck-ini-ckpe.mjs",
     "code": "E_INI",
     "changes": [

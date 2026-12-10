@@ -4,8 +4,8 @@ Run through the venv (never a bare python3):
     .venv\\Scripts\\python.exe tests\\gates\\WP-005\\bor\\wp005_runs.py <command> ...
 
 Commands (all windowless except "run", which starts the game through tools\\pc\\sktr_game.py: "PC free" only):
-  variants     write one harness spec per session into <scratch>\\variants\\<id>\\specs (Mode, SaveName, SessionId
-               and the other per-session values), then build each with tools\\records (frozen harness lock) into
+  variants     write one harness spec per session into <scratch>\\variants\\<id>\\specs (Mode, SaveName, SessionId,
+               GiveHomeShip and the other per-session values), then build each with tools\\records (frozen harness lock) into
                <scratch>\\variants\\<id>\\SkTr_Harness005.esm; evidence\\harness-variants.json lists their hashes.
   compile      PapyrusCompiler from E:\\SkipTracerDev\\build.config.json (the build's compiler, flags and vanilla
                sources), one script per call: every .psc under scripts\\Source without -release (dev pex), Log.psc
@@ -20,20 +20,27 @@ Commands (all windowless except "run", which starts the game through tools\\pc\\
                back after); for vanilla, SkipTracer.esm is turned off in plugins.txt for that session and put back. Each session is one sktr_game.py run (bat start: coc or load, harness log, self quit,
                restore); then the full Papyrus.0.log is copied and the save the harness made is found.
                evidence\\sessions\\<id>\\, evidence\\runs.json. Stops at the first failed session.
+               --base-save <stem>: the fallback when the harness cannot give a coc start a home ship: the vanilla
+               session loads that save (Stephen's own game past the Frontier hand-over, SkipTracer.esm off; open item
+               N25) instead of a coc start, and saves it again as the base save.
   status       print runs.json as one line per session.
 
 Sessions and what the gates read (tools/gates/wp-005/check-sessions.mjs, check-init-log.mjs):
-  vanilla   coc start, SkipTracer.esm off, harness VANILLA, save SkTr005_vanilla      (mid-save install: the save)
-  scratch   coc start, plugin on, FIRST (no save)                                     (scratch start; -release pair: dev)
+  vanilla   coc start, SkipTracer.esm off, harness VANILLA gives the home ship, save SkTr005_vanilla (the base save)
+  scratch   coc start, plugin on, harness gives the home ship, FIRST (no save)        (scratch start; -release pair: dev)
   midsave   load SkTr005_vanilla with the plugin on, CHECK_SAVE, save SkTr005_mid     (mid-save install)
   reload1-4 load SkTr005_mid, CHECK                                                   (five reloads)
   reload5   load SkTr005_mid, CHECK_SAVE, save SkTr005_quit                           (fifth reload; quit to desktop)
   quitb     load SkTr005_quit, CHECK_SETDEBUG_SAVE (SkTr_G_DebugMode=1), save SkTr005_debug  (load after the quit)
   shot      load SkTr005_debug, SHOT: window captures while the debug Message shows   (debug message on load)
-  flagsrel  coc start, plugin on, Log.pex compiled WITH -release, FIRST               (-release pair: release)
+  flagsrel  coc start, plugin on, home ship given, Log.pex WITH -release, FIRST        (-release pair: release)
   journal   load SkTr005_debug, JOURNAL hold (a person or computer use opens the journal; manual gate)
   newgame   Stephen's N25 case: no coc; he starts a New Game from the menu and plays until the Frontier is his
             home ship (Core waits for it, MASTER-PLAN 2.10); the harness then checks, and quits the game.
+Home ship: a coc start skips MQ101, so the player has no home ship and SkTr_Core waits for one (MASTER-PLAN 2.10).
+In every coc session (give_ship) the harness hands the player the vanilla Frontier through the vanilla quest
+SQ_PlayerShip (ResetHomeShip, as MQ101 does; SkTr_Harness005.GiveShip cites the lines). Sessions that load a save get
+the ship from the save: the base save (vanilla) carries it to midsave, reload1-5, quitb, shot and journal.
 Each launch is a fresh game process: "five reloads" are five launches that each load the same save (a reload inside
 one session needs window input; docs/parts/WP-005/plan-edits.md).
 """
@@ -79,6 +86,9 @@ class Session:
         assert mode in MODES, mode
         self.id, self.mode, self.start, self.core, self.save = sid, mode, start, core, save
         self.release, self.hold, self.ready, self.timeout, self.manual = release, hold, ready, timeout, manual
+        # a coc start has no home ship (it skips MQ101): the harness gives one. Loads inherit it; the menu New Game
+        # gets the Frontier from MQ101 itself.
+        self.give_ship = start == "coc"
 
 
 SESSIONS = [
@@ -107,12 +117,12 @@ def lock_ids(lock_path: Path = CORE_LOCK) -> dict:
     return {"CoreFormId": int(ids["SkTr_Core"]["formId"], 16), "DebugModeFormId": int(ids["SkTr_G_DebugMode"]["formId"], 16)}
 
 
-def variant_spec(template: str, s: Session, save_method: str = "byname", fallback_ship: int = 0, lock=None) -> str:
+def variant_spec(template: str, s: Session, save_method: str = "byname", lock=None) -> str:
     """The harness spec with this session's values. Every replaced property must be in the template exactly once."""
     lock = lock or lock_ids()
     values = {
         "Mode": s.mode, "SaveName": s.save, "SessionId": s.id, "SaveMethod": save_method,
-        "FallbackShipId": fallback_ship, "HoldSeconds": float(s.hold), "ReadyTimeout": float(s.ready),
+        "GiveHomeShip": s.give_ship, "HoldSeconds": float(s.hold), "ReadyTimeout": float(s.ready),
         "CoreFormId": lock["CoreFormId"], "DebugModeFormId": lock["DebugModeFormId"],
     }
     out = template
@@ -121,7 +131,9 @@ def variant_spec(template: str, s: Session, save_method: str = "byname", fallbac
         hits = pat.findall(out)
         if len(hits) != 1:
             raise ValueError("harness spec: property %s found %d times (want 1)" % (name, len(hits)))
-        if isinstance(val, str):
+        if isinstance(val, bool):
+            lit = "true" if val else "false"
+        elif isinstance(val, str):
             lit = json.dumps(val)
         elif isinstance(val, float):
             lit = repr(val)
@@ -131,7 +143,9 @@ def variant_spec(template: str, s: Session, save_method: str = "byname", fallbac
     return out
 
 
-def bat_lines(s: Session, state: dict) -> list:
+def bat_lines(s: Session, state: dict, base_save: str = "") -> list:
+    if base_save and s.id == "vanilla":
+        return ["load " + base_save]  # fallback: Stephen's own save past the Frontier hand-over (N25)
     if s.start == "coc":
         return ["coc " + COC_CELL]
     if s.start == "menu":
@@ -230,7 +244,7 @@ def cmd_variants(a) -> int:
         if vdir.exists():
             shutil.rmtree(vdir)
         (vdir / "specs").mkdir(parents=True)
-        write_text_lf(vdir / "specs" / "harness005.yaml", variant_spec(template, s, a.save_method, a.fallback_ship))
+        write_text_lf(vdir / "specs" / "harness005.yaml", variant_spec(template, s, a.save_method))
         cmd = [venv_python(), str(REPO / "tools" / "records" / "sktr_records.py"), "--config", str(HARNESS_CONFIG), "build",
                "--frozen", "--specs", str(vdir / "specs"), "--out", str(vdir / "out"), "--data", "none"]
         r = subprocess.run(cmd, cwd=str(REPO), capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -240,11 +254,11 @@ def cmd_variants(a) -> int:
         esm = vdir / "out" / HARNESS_PLUGIN
         good = r.returncode == 0 and esm.is_file()
         ok = ok and good
-        rows.append({"session": s.id, "mode": s.mode, "save": s.save, "exit": r.returncode,
+        rows.append({"session": s.id, "mode": s.mode, "save": s.save, "give_home_ship": s.give_ship, "exit": r.returncode,
                      "sha256": sha256_file(esm) if esm.is_file() else "MISSING"})
         print("%-9s %-20s %s" % (s.id, s.mode, "OK" if good else "FAILED (see %s)" % log.name))
     save_state(EVIDENCE / "harness-variants.json", {"format": "sktr-wp005-variants/1", "recorded_utc": utc(),
-                                                     "save_method": a.save_method, "fallback_ship": a.fallback_ship,
+                                                     "save_method": a.save_method,
                                                      "variants": rows})
     print("VARIANTS OK" if ok else "VARIANTS FAILED")
     return 0 if ok else 1
@@ -363,7 +377,7 @@ def shots_during(popen, s: Session, out: Path, poll: float = 1.0) -> list:
     return taken
 
 
-def run_session(s: Session, state: dict, profile: str, runner=None) -> int:
+def run_session(s: Session, state: dict, profile: str, runner=None, base_save: str = "") -> int:
     out = EVIDENCE / "sessions" / s.id
     if out.exists():
         shutil.rmtree(out)
@@ -391,8 +405,9 @@ def run_session(s: Session, state: dict, profile: str, runner=None) -> int:
            "log_pex_sha256": sha256_file(log_target) if log_target.is_file() else "MISSING", "release": s.release}
     since = time.time()
     try:
-        bats = bat_lines(s, state)
+        bats = bat_lines(s, state, base_save)
         rec["bat"] = bats
+        rec["give_home_ship"] = s.give_ship
         cmd = [venv_python(), str(REPO / "tools" / "pc" / "sktr_game.py")] + game_args(s, out, profile, bats)
         if runner:
             code = runner(cmd, s, out)
@@ -437,7 +452,7 @@ def cmd_run(a, runner=None) -> int:
     for sid in ids:
         s = BY_ID[sid]
         print("== session %s (%s, start %s)" % (s.id, s.mode, s.start))
-        code = run_session(s, state, a.profile, runner)
+        code = run_session(s, state, a.profile, runner, getattr(a, "base_save", "") or "")
         save_state(state_path, state)
         print("   exit=%d save=%s" % (code, state["sessions"][sid].get("save_stem")))
         if code != 0 and not a.keep_going:
@@ -459,7 +474,6 @@ def main(argv=None, runner=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("variants")
     v.add_argument("--save-method", choices=("byname", "request"), default="byname")
-    v.add_argument("--fallback-ship", type=lambda x: int(x, 0), default=0)
     c = sub.add_parser("compile")
     c.add_argument("--config", default="")
     d = sub.add_parser("deploy")
@@ -469,6 +483,7 @@ def main(argv=None, runner=None) -> int:
     r.add_argument("--only")
     r.add_argument("--from", dest="from_")
     r.add_argument("--keep-going", action="store_true")
+    r.add_argument("--base-save", default="", help="fallback base save stem for the vanilla session (bor-run.md)")
     sub.add_parser("status")
     a = ap.parse_args(argv)
     if a.cmd == "variants":

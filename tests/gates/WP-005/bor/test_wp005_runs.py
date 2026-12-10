@@ -26,12 +26,12 @@ class Helpers(unittest.TestCase):
     def test_variant_spec_sets_every_session_value(self):
         t = wp.HARNESS_SPEC.read_text(encoding="utf-8")
         s = wp.BY_ID["quitb"]
-        out = wp.variant_spec(t, s, "request", 0x1234)
+        out = wp.variant_spec(t, s, "request")
         self.assertIn('{name: Mode, type: string, value: "CHECK_SETDEBUG_SAVE"}', out)
         self.assertIn('{name: SaveName, type: string, value: "SkTr005_debug"}', out)
         self.assertIn('{name: SessionId, type: string, value: "quitb"}', out)
         self.assertIn('{name: SaveMethod, type: string, value: "request"}', out)
-        self.assertIn("{name: FallbackShipId, type: int, value: %d}" % 0x1234, out)
+        self.assertIn("{name: GiveHomeShip, type: bool, value: false}", out)
         self.assertIn("{name: ReadyTimeout, type: float, value: 300.0}", out)
         # only property values changed: same lines, same order
         self.assertEqual(len(t.splitlines()), len(out.splitlines()))
@@ -53,9 +53,25 @@ class Helpers(unittest.TestCase):
                 props = {p["name"]: p["value"] for p in plan["records"][0]["scripts"][0]["properties"]}
                 self.assertEqual(props["Mode"], s.mode)
                 self.assertEqual(props["SessionId"], s.id)
+                self.assertIs(props["GiveHomeShip"], s.give_ship)
+                self.assertEqual(props["HomeShipQuestId"], 0x174A2)
                 self.assertEqual(plan["records"][0]["formId"], "000800")
         finally:
             shutil.rmtree(tmp)
+
+    def test_give_ship_only_on_coc_starts(self):
+        # a coc start has no home ship (it skips MQ101): the harness gives one there and nowhere else
+        given = sorted(s.id for s in wp.SESSIONS if s.give_ship)
+        self.assertEqual(given, ["flagsrel", "scratch", "vanilla"])
+        t = wp.HARNESS_SPEC.read_text(encoding="utf-8")
+        self.assertIn("{name: GiveHomeShip, type: bool, value: true}", wp.variant_spec(t, wp.BY_ID["vanilla"]))
+        self.assertIn("{name: GiveHomeShip, type: bool, value: false}", wp.variant_spec(t, wp.BY_ID["midsave"]))
+        self.assertIn("{name: GiveHomeShip, type: bool, value: false}", wp.variant_spec(t, wp.BY_ID["newgame"]))
+
+    def test_base_save_fallback_bat(self):
+        self.assertEqual(wp.bat_lines(wp.BY_ID["vanilla"], {}, "Save12_Stephen"), ["load Save12_Stephen"])
+        # only the vanilla session changes
+        self.assertEqual(wp.bat_lines(wp.BY_ID["scratch"], {}, "Save12_Stephen"), ["coc NewAtlantisSpaceport"])
 
     def test_variant_spec_refuses_missing_property(self):
         with self.assertRaises(ValueError):
@@ -183,6 +199,17 @@ class Chain(unittest.TestCase):
         self.assertTrue(state["sessions"]["vanilla"]["plugins_restored"])
         # the dev Log.pex is back after the release session
         self.assertEqual((self.tmp / "dev" / "MO2" / "mods" / wp.CORE_MOD / "Scripts" / "SkTr" / "Log.pex").read_text(), "dev log")
+
+    def test_base_save_chain(self):
+        class A:
+            profile, only, from_, keep_going, base_save = "SkTr-dev", "vanilla,midsave", None, False, "Save3_Own"
+        self.assertEqual(wp.cmd_run(A(), runner=self.fake), 0)
+        bat = dict((sid, cmd[cmd.index("--bat-line") + 1]) for sid, cmd in self.calls)
+        self.assertEqual(bat["vanilla"], "load Save3_Own")
+        self.assertEqual(bat["midsave"], "load Save9_SkTr005_vanilla")
+        state = json.loads((self.tmp / "evidence" / "runs.json").read_text())
+        self.assertTrue(state["sessions"]["vanilla"]["give_home_ship"])
+        self.assertFalse(state["sessions"]["midsave"]["give_home_ship"])
 
     def test_missing_save_stops_the_chain(self):
         class A:

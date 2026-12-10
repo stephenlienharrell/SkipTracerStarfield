@@ -1,0 +1,22 @@
+[
+ {
+  "id": "vanilla",
+  "start": "coc",
+  "give": true
+ },
+ {
+  "id": "scratch",
+  "start": "coc",
+  "give": true
+ },
+ {
+  "id": "midsave",
+  "start": "load:vanilla",
+  "give": true
+ },
+ {
+  "id": "flagsrel",
+  "start": "coc",
+  "give": false
+ }
+]

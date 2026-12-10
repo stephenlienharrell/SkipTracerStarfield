@@ -51,6 +51,16 @@ Change, if the run shows it: decide whether scratch starts are made from a save 
 WP-008) or whether a dev-only path sets a home ship. leaf-wp-005.2 reports the result; the driver already takes
 `--fallback-ship <ref>` for a re-run if the orchestrator chooses that.
 
+Result and fix (2026-12-10): the first bor run proved it: scratch and the session loading the coc-made vanilla save
+logged `homeship=None` and Core never initialised. Fix (dev-only, nothing shipped): the harness gives every coc
+session the vanilla Frontier through `SQ_PlayerShip.ResetHomeShip`, the call MQ101 makes (`GiveShip`, cites in the
+harness and in `tests/gates/WP-005/vanilla-homeship-excerpt.md`), before the vanilla session makes the base save; the
+`--fallback-ship` option is gone. If the PC shows the call does not take, the base save comes from Stephen's own game
+past the Frontier hand-over (`run --base-save`, N25). Core's wait is kept: section 2.10 asks for it, and for a real
+player who installs before MQ101 it only defers Skip Tracer (one log line, a 5-second timer, nothing else blocked).
+Suggested plan text for section 2.10, unchanged in meaning: "Dev and test starts by `coc` have no home ship; test
+harnesses give one through SQ_PlayerShip (dev-only)."
+
 ## P5-7 Player-facing system text to confirm
 
 `plugin/records/core.yaml` holds two Message texts written for WP-005 (system text, no story):

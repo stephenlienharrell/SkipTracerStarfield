@@ -19,8 +19,8 @@ function compressed(type, formId) {
 }
 
 function plugin({ flags = FLAG_ESM | FLAG_MEDIUM, masters, extraGlob = [], extraCell = [] } = {}) {
-  const glob = groupBytes("GLOB", [recordBytes("GLOB", 0x02000800, Buffer.from("EDID\x11\x00SkTr_G_DebugMode\0", "latin1")), recordBytes("GLOB", 0x02000801), ...extraGlob]);
-  const cell = groupBytes("CELL", [groupBytes("\0\0\0\0", [recordBytes("CELL", 0x02000802), groupBytes("\x02\x08\x00\x02", [recordBytes("REFR", 0x02000803), compressed("REFR", 0x02000804), ...extraCell], 8)], 2)]);
+  const glob = groupBytes("GLOB", [recordBytes("GLOB", 0x01000800, Buffer.from("EDID\x11\x00SkTr_G_DebugMode\0", "latin1")), recordBytes("GLOB", 0x01000801), ...extraGlob]);
+  const cell = groupBytes("CELL", [groupBytes("\0\0\0\0", [recordBytes("CELL", 0x01000802), groupBytes("\x02\x08\x00\x02", [recordBytes("REFR", 0x01000803), compressed("REFR", 0x01000804), ...extraCell], 8)], 2)]);
   return pluginBytes({ flags, masters, groups: [glob, cell] });
 }
 
@@ -35,10 +35,10 @@ try {
   if (checkPlugin(clean, { reference: ref }).problems.length) failures.push("clean plugin flagged with a medium reference");
   const cases = [
     ["override of Starfield.esm", "override of Starfield.esm", plugin({ extraGlob: [recordBytes("GLOB", 0x000136ae)] })],
-    ["override of SFBGS003.esm", "override of SFBGS003.esm", plugin({ extraGlob: [recordBytes("GLOB", 0x01000a10)] })],
+    ["override of SFBGS003.esm (medium master, FD)", "override of a medium master (SFBGS003.esm)", plugin({ extraGlob: [recordBytes("GLOB", 0xfd000a10)] })],
     ["override inside a compressed record in a nested group", "override of Starfield.esm", plugin({ extraCell: [compressed("REFR", 0x00012345)] })],
-    ["invalid master index", "invalid master index", plugin({ extraGlob: [recordBytes("GLOB", 0x03000900)] })],
-    ["own object ID above FFFF", "above FFFF", plugin({ extraGlob: [recordBytes("GLOB", 0x02010000)] })],
+    ["invalid master index", "invalid master index", plugin({ extraGlob: [recordBytes("GLOB", 0x02000900)] })],
+    ["own object ID above FFFF", "above FFFF", plugin({ extraGlob: [recordBytes("GLOB", 0x01010000)] })],
     ["Localized flag", "LOCALIZED", plugin({ flags: FLAG_ESM | FLAG_MEDIUM | FLAG_LOCALIZED })],
     ["no medium flag", "medium flag", plugin({ flags: FLAG_ESM })],
     ["no ESM flag", "ESM flag", plugin({ flags: FLAG_MEDIUM })],

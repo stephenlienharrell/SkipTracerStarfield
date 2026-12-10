@@ -1,0 +1,65 @@
+{
+ "format": "sktr-wp008-run/1",
+ "id": "W08-MAIN",
+ "session": "W",
+ "input": "none",
+ "profile": "SkTr-dev",
+ "plugins": [
+  "SkTr_Proto_WP008.esm"
+ ],
+ "ini": [
+  "Papyrus:bEnableProfiling=1"
+ ],
+ "bat_lines": [
+  "scof sktr_W08-MAIN_scof.txt",
+  "set SkTr_Proto_W08_G_PreCoc to 1",
+  "cgf \"Debug.Trace\" \"SKTR-CGF-vanilla-pre-coc\"",
+  "cgf \"SkTrProto:Echo.Run\" \"pre-coc\"",
+  "DumpPapyrusStacks",
+  "coc QASmoke",
+  "set SkTr_Proto_W08_G_PostStart to 1",
+  "save SkTr_WP008_Scratch",
+  "player.additem f 111",
+  "player.modav CarryWeight 7",
+  "player.setlevel 7",
+  "prid 14",
+  "additem f 5000",
+  "cgf \"Debug.Trace\" \"SKTR-CGF-vanilla-post-coc\"",
+  "cgf \"SkTrProto:Echo.Run\" \"hy-phen-ated\"",
+  "cgf \"SkTrProto:Echo.Run\" hy-phen-unquoted",
+  "cgf \"SkTrProto:Echo.Run\" \"two-args\" \"b-two\"",
+  "cgf \"SkTrProto:Echo.Run\" \"three-args\" \"b-two\" \"c-three\"",
+  "cgf \"SkTrProto_EchoFlat.Run\" \"flat-hy-phen\"",
+  "cgf \"SkTrProto:Echo.StartSeq\" \"W08\" \"20\"",
+  "set GameHour to 10",
+  "set GameDaysPassed to 30",
+  "set timescale to 300",
+  "getglobalvalue SkTr_Proto_W08_G_PreCoc",
+  "player.showinventory",
+  "DumpPapyrusStacks"
+ ],
+ "command": "powershell -NoProfile -ExecutionPolicy Bypass -File E:\\SkipTracerDev\\repo\\tools\\pc\\sktr_game.ps1 -Id W08-MAIN -BatFile E:\\SkipTracerDev\\scratch\\WP008\\bats\\W08-MAIN.txt -UserLog SkTr_W08 -Timeout 420 -Mod SkTr-Proto-WP008 -Plugin SkTr_Proto_WP008.esm -Out tests\\gates\\WP-008\\evidence\\runs\\W08-MAIN\\game -- --quit-grace 40 --ini Papyrus:bEnableProfiling=1",
+ "planned_minutes": 3,
+ "shots": [],
+ "console_bats": [],
+ "notes": [],
+ "started_utc": "2026-12-10T20:52:24.361Z",
+ "finished_utc": "2026-12-10T20:52:24.594Z",
+ "elapsed_s": 0,
+ "exit_code": 1,
+ "papyrus_lines": 169,
+ "profiling_files": [],
+ "scof": {
+  "found": false,
+  "searched": [
+   "E:\\SkipTracerDev\\Stock Game",
+   "E:\\SkipTracerDev\\Stock Game\\Data",
+   "C:\\Users\\USER\\OneDrive\\Documents\\My Games\\Starfield",
+   "E:\\SkipTracerDev\\MO2\\overwrite",
+   "E:\\SkipTracerDev\\MO2\\overwrite\\Data"
+  ]
+ },
+ "new_saves": [],
+ "scratch_made": false,
+ "done_line": ""
+}

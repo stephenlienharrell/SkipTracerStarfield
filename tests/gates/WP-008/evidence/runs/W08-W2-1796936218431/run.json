@@ -1,0 +1,39 @@
+{
+ "format": "sktr-wp008-run/1",
+ "id": "W08-W2",
+ "session": "W",
+ "input": "none",
+ "profile": "SkTr-dev",
+ "plugins": [
+  "SkTr_Proto_WP008.esm",
+  "SkTr_Proto_WP008_W.esm"
+ ],
+ "ini": [],
+ "bat_lines": [
+  "coc CityAkilaCityTheRock"
+ ],
+ "command": "powershell -NoProfile -ExecutionPolicy Bypass -File E:\\SkipTracerDev\\repo\\tools\\pc\\sktr_game.ps1 -Id W08-W2 -BatFile E:\\SkipTracerDev\\scratch\\WP008\\bats\\W08-W2.txt -UserLog SkTr_W08 -Timeout 300 -Mod SkTr-Proto-WP008 -Plugin SkTr_Proto_WP008.esm -Out tests\\gates\\WP-008\\evidence\\runs\\W08-W2\\game --quit-grace 60 --plugin SkTr_Proto_WP008_W.esm",
+ "planned_minutes": 2,
+ "shots": [],
+ "console_bats": [],
+ "notes": [],
+ "started_utc": "2026-12-10T20:55:26.741Z",
+ "finished_utc": "2026-12-10T20:55:26.965Z",
+ "elapsed_s": 0,
+ "exit_code": 1,
+ "papyrus_lines": 3053,
+ "profiling_files": [],
+ "scof": {
+  "found": false,
+  "searched": [
+   "E:\\SkipTracerDev\\Stock Game",
+   "E:\\SkipTracerDev\\Stock Game\\Data",
+   "C:\\Users\\USER\\OneDrive\\Documents\\My Games\\Starfield",
+   "E:\\SkipTracerDev\\MO2\\overwrite",
+   "E:\\SkipTracerDev\\MO2\\overwrite\\Data"
+  ]
+ },
+ "new_saves": [],
+ "scratch_made": false,
+ "done_line": ""
+}

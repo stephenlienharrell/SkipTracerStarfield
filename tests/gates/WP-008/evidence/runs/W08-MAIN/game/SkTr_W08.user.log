@@ -1,0 +1,43 @@
+[14:53:43] SkTr_W08 log opened (PC-64)
+[14:53:43] SKTR|W08|Main|start|via=coc|version=1.16.244.0|rt=37.448002
+[14:53:43] SKTR|W08|Main|loaded|3d=true|waited=0.000000|cell=[Cell <QASmoke (002BE3A9)>]|loc=None
+[14:53:43] SKTR|W08|Main|snap|tag=Init|credits=5111|level=7|carryweight=142.000000|hour=8.004536|dayspassed=0.333522|gametime=0.333528|timescale=15.000000|precoc=0.000000|poststart=0.000000|marker=0.000000|order=0.000000|echo=5.000000|seqrequest=20.000000|seqstarter=1.000000|cell=[Cell <QASmoke (002BE3A9)>]|loc=None|rt=37.781002
+[14:53:43] SKTR|SEQ|W08|BEGIN|steps=20|starter=1|rt=38.014000
+[14:53:44] SKTR|SEQ|W08|step=1|starter=1|settled=true|rt=38.381001
+[14:53:44] SKTR|SEQ|W08|step=2|starter=1|settled=true|rt=38.747002
+[14:53:44] SKTR|SEQ|W08|step=3|starter=1|settled=true|rt=39.116001
+[14:53:45] SKTR|SEQ|W08|step=4|starter=1|settled=true|rt=39.481003
+[14:53:45] SKTR|SEQ|W08|step=5|starter=1|settled=true|rt=39.847000
+[14:53:45] SKTR|SEQ|W08|step=6|starter=1|settled=true|rt=40.214001
+[14:53:46] SKTR|SEQ|W08|step=7|starter=1|settled=true|rt=40.581001
+[14:53:46] SKTR|SEQ|W08|step=8|starter=1|settled=true|rt=40.947002
+[14:53:47] SKTR|SEQ|W08|step=9|starter=1|settled=true|rt=41.314003
+[14:53:47] SKTR|SEQ|W08|step=10|starter=1|settled=true|rt=41.681004
+[14:53:47] SKTR|SEQ|W08|step=11|starter=1|settled=true|rt=42.047001
+[14:53:48] SKTR|SEQ|W08|step=12|starter=1|settled=true|rt=42.414001
+[14:53:48] SKTR|SEQ|W08|step=13|starter=1|settled=true|rt=42.781002
+[14:53:48] SKTR|SEQ|W08|step=14|starter=1|settled=true|rt=43.147003
+[14:53:49] SKTR|SEQ|W08|step=15|starter=1|settled=true|rt=43.515003
+[14:53:49] SKTR|SEQ|W08|step=16|starter=1|settled=true|rt=43.881001
+[14:53:49] SKTR|W08|Main|snap|tag=settled|credits=5111|level=7|carryweight=142.000000|hour=8.030784|dayspassed=0.334616|gametime=0.334622|timescale=15.000000|precoc=0.000000|poststart=0.000000|marker=0.000000|order=0.000000|echo=5.000000|seqrequest=20.000000|seqstarter=1.000000|cell=[Cell <QASmoke (002BE3A9)>]|loc=None|rt=44.081001
+[14:53:49] SKTR|SEQ|W08|step=17|starter=1|settled=true|rt=44.247002
+[14:53:50] SKTR|SEQ|W08|step=18|starter=1|settled=true|rt=44.614002
+[14:53:50] SKTR|SEQ|W08|step=19|starter=1|settled=true|rt=44.981003
+[14:53:51] SKTR|SEQ|W08|step=20|starter=1|settled=true|rt=45.347004
+[14:53:51] SKTR|SEQ|W08|END|steps=20|starter=1|real_s=7.366001
+[14:54:00] SKTR|W08|time|console-timescale|days_before=0.334645|days_after=0.336416|hours=0.042516|requested=0.041667|gttimer=0|note=timescale_read=15.000000 real_s=10 implied_timescale=15.305586
+[14:54:00] SKTR|W08|MAIN|timescale-normalised|to=20 (Papyrus SetValue) so the next methods are not mixed with a fast clock
+[14:54:00] SKTR|W08|gttimer|id=12|gametime=0.419788
+[14:54:00] SKTR|W08|gttimer|id=11|gametime=0.419781
+[14:54:03] SKTR|W08|time|papyrus-gamehour|days_before=0.336424|days_after=0.420474|hours=2.017186|requested=2.000000|gttimer=1|note=GameHour.SetValue(+2) from the quest script
+[14:54:03] SKTR|W08|time|passtime-ontimer|called|hours=2|gametime=0.483120
+[14:54:03] SKTR|W08|gttimer|id=13|gametime=0.483143
+[14:54:08] SKTR|W08|time|passtime-ontimer|days_before=0.420481|days_after=0.484166|hours=1.528442|requested=2.000000|gttimer=1|note=called=1
+[14:54:08] SKTR|W08|gttimer|id=14|gametime=0.546697
+[14:54:11] SKTR|W08|time|passtime-direct|days_before=0.484174|days_after=0.547398|hours=1.517382|requested=2.000000|gttimer=1|note=Game.PassTime(2) inside the case function
+[14:54:11] SKTR|W08|Main|seq|ended=1|starter=1|waited=0.000000
+[14:54:11] SKTR|W08|Main|snap|tag=End|credits=5111|level=7|carryweight=142.000000|hour=13.137928|dayspassed=0.547414|gametime=0.547421|timescale=20.000000|precoc=0.000000|poststart=0.000000|marker=0.000000|order=0.000000|echo=5.000000|seqrequest=-1.000000|seqstarter=1.000000|cell=[Cell <QASmoke (002BE3A9)>]|loc=None|rt=66.003006
+[14:54:11] SKTR|W08|SHOT|main-end
+[14:54:15] SKTR|DONE|W08-Main|fail=0|loads=0
+[14:54:18] SKTR|W08|time|bed-script|activating|bed=[ObjectReference < (FF019B51)>]|base=[Form < (001E2722)>]|gametime=0.548900
+[14:54:18] SKTR|W08|SHOT|bed-after-activate

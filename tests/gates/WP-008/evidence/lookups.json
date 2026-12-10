@@ -1,0 +1,48 @@
+{
+ "format": "sktr-wp008-lookups/1",
+ "gameHour": {
+  "id": "000038",
+  "edid": "GameHour"
+ },
+ "gameDaysPassed": {
+  "id": "000039",
+  "edid": "GameDaysPassed"
+ },
+ "timeScale": {
+  "id": "00003A",
+  "edid": "TimeScale"
+ },
+ "carryWeight": {
+  "id": "0002DC",
+  "edid": "CarryWeight"
+ },
+ "credits": {
+  "id": "00000F",
+  "edid": "Credits"
+ },
+ "npc": {
+  "id": "005787",
+  "edid": "Companion_Barrett"
+ },
+ "bed": {
+  "id": "1E2722",
+  "edid": "Bed_Double02",
+  "full": "Bed",
+  "rule": "FURN with Bed and Single/Double/Bunk, shortest EditorID",
+  "candidates": 20
+ },
+ "w1": {
+  "id": "06BB29",
+  "edid": "CityNewAtlantisLodgeInt",
+  "full": "The Lodge",
+  "rule": "interior CELL with Lodge in EditorID or name, shortest EditorID",
+  "candidates": 2
+ },
+ "w2": {
+  "id": "227BA5",
+  "edid": "CityAkilaCityTheRock",
+  "full": "The Rock",
+  "rule": "interior CELL with Akila and Rock/Bar/Saloon, shortest EditorID",
+  "candidates": 2
+ }
+}

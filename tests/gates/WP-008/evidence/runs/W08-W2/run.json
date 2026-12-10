@@ -1,0 +1,48 @@
+{
+ "format": "sktr-wp008-run/1",
+ "id": "W08-W2",
+ "session": "W",
+ "input": "none",
+ "profile": "SkTr-dev",
+ "plugins": [
+  "SkTr_Proto_WP008.esm",
+  "SkTr_Proto_WP008_W.esm"
+ ],
+ "ini": [],
+ "bat_lines": [
+  "coc CityAkilaCityTheRock"
+ ],
+ "command": "powershell -NoProfile -ExecutionPolicy Bypass -File E:\\SkipTracerDev\\repo\\tools\\pc\\sktr_game.ps1 -Id W08-W2 -BatFile E:\\SkipTracerDev\\scratch\\WP008\\bats\\W08-W2.txt -UserLog SkTr_W08 -Timeout 300 -Mod SkTr-Proto-WP008 -Plugin SkTr_Proto_WP008.esm,SkTr_Proto_WP008_W.esm -Out tests\\gates\\WP-008\\evidence\\runs\\W08-W2\\game --quit-grace 60",
+ "planned_minutes": 2,
+ "shots": [
+  {
+   "name": "W08-W2-wait-place",
+   "utc": "2026-12-10T20:57:50.079Z",
+   "exit": 2,
+   "path": null,
+   "sha256": null,
+   "out": "ERROR: bad epoch 'WP008' (E1, E2 ...)"
+  }
+ ],
+ "console_bats": [],
+ "notes": [],
+ "started_utc": "2026-12-10T20:56:58.621Z",
+ "finished_utc": "2026-12-10T20:57:59.433Z",
+ "elapsed_s": 61,
+ "exit_code": 0,
+ "papyrus_lines": 468,
+ "profiling_files": [],
+ "scof": {
+  "found": false,
+  "searched": [
+   "E:\\SkipTracerDev\\Stock Game",
+   "E:\\SkipTracerDev\\Stock Game\\Data",
+   "C:\\Users\\USER\\OneDrive\\Documents\\My Games\\Starfield",
+   "E:\\SkipTracerDev\\MO2\\overwrite",
+   "E:\\SkipTracerDev\\MO2\\overwrite\\Data"
+  ]
+ },
+ "new_saves": [],
+ "scratch_made": false,
+ "done_line": "[14:57:53] SKTR|DONE|W08-W|fail=0|loads=0"
+}

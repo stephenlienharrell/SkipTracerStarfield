@@ -45,7 +45,8 @@ if ($BatFile) { $pyArgs += @('--bat-file', $BatFile) }
 if ($Done) { $pyArgs += @('--done', $Done) }
 if ($UserLog) { $pyArgs += @('--user-log', $UserLog) }
 foreach ($m in @($Mod)) { if ($m) { $pyArgs += @('--mod', $m) } }
-foreach ($p in @($Plugin)) { if ($p) { $pyArgs += @('--plugin', $p) } }
+# -Plugin "a.esm,b.esm": through powershell -File a second -Plugin cannot be given (bor WP-008, 2026-12-10).
+foreach ($p in @($Plugin | ForEach-Object { $_ -split ',' })) { if ($p) { $pyArgs += @('--plugin', $p.Trim()) } }
 if ($Out) { $pyArgs += @('--out', $Out) }
 if ($Records) { $pyArgs += @('--records', $Records) }
 foreach ($r in @($Rest)) { if ($r -and $r -ne '--') { $pyArgs += $r } }

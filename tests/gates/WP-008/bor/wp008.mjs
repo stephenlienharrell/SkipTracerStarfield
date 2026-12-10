@@ -220,13 +220,20 @@ function splitCmd(s) {
   return out;
 }
 export function gameCommand(def, batFile, outDir, hook) {
-  const ps = ["-Id", def.id, "-BatFile", batFile, "-UserLog", USER_LOG, "-Timeout", String(def.timeout), "-Mod", MOD, "-Plugin", PLUGIN, "-Out", outDir, "--", "--quit-grace", String(def.quitGrace)];
-  for (const p of def.plugins.slice(1)) ps.push("--plugin", p); // more than one -Plugin through -File arrives as one string (WP-141 RECORDS-try1)
-  for (const i of def.ini || []) ps.push("--ini", i);
+  const ps = ["-Id", def.id, "-BatFile", batFile, "-UserLog", USER_LOG, "-Timeout", String(def.timeout), "-Mod", MOD, "-Plugin", PLUGIN, "-Out", outDir, "--quit-grace", String(def.quitGrace)];
+  // No bare "--": powershell.exe 5.1 -File reads it as a parameter with an empty name and stops (bor W08-MAIN try 1,
+  // 2026-12-10). Arguments that start with "--" still go to sktr_game.ps1's $Rest unchanged.
+  const extra = def.plugins.slice(1);
   if (hook) {
+    for (const p of extra) ps.push("--plugin", p);
+    for (const i of def.ini || []) ps.push("--ini", i);
     const h = splitCmd(hook);
     return { prog: h[0], argv: [...h.slice(1), ...ps] };
   }
+  // powershell.exe -File binds "--plugin" to -Plugin, so a second plugin made "-Plugin specified more than once"
+  // (bor W08-W1 try 2, 2026-12-10). sktr_game.ps1 splits a comma list given to -Plugin instead.
+  if (extra.length) ps[ps.indexOf("-Plugin") + 1] = [PLUGIN, ...extra].join(",");
+  for (const i of def.ini || []) ps.push("--ini", i);
   return { prog: "powershell", argv: ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", W.join(REPO_ROOT, "tools", "pc", "sktr_game.ps1"), ...ps] };
 }
 function shotCommand(id, name, hook) {
@@ -293,7 +300,10 @@ async function cmdRun(o) {
   const savesDir = W.join(profileDir(), "saves");
   const savesBefore = listSaves(savesDir);
   const logsBefore = new Map(listScriptLogs(logs).map((r) => [r.rel, r]));
-  if (existsSync(userLog)) renameSync(userLog, W.join(runDir, "user-log-before-run.log"));
+  if (existsSync(userLog)) { // copy + delete, not rename: My Games (C:) and the repo (E:) are on different drives on bor (EXDEV)
+    copyFileSync(userLog, W.join(runDir, "user-log-before-run.log"));
+    unlinkSync(userLog);
+  }
   rec.started_utc = utc();
   const t0 = Date.now();
   const child = spawn(cmd.prog, cmd.argv, { stdio: ["ignore", "pipe", "pipe"] });

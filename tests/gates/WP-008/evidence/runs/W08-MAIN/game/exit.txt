@@ -1,0 +1,14 @@
+bat=scof sktr_W08-MAIN_scof.txt | set SkTr_Proto_W08_G_PreCoc to 1 | cgf "Debug.Trace" "SKTR-CGF-vanilla-pre-coc" | cgf "SkTrProto:Echo.Run" "pre-coc" | DumpPapyrusStacks | coc QASmoke | set SkTr_Proto_W08_G_PostStart to 1 | save SkTr_WP008_Scratch | player.additem f 111 | player.modav CarryWeight 7 | player.setlevel 7 | prid 14 | additem f 5000 | cgf "Debug.Trace" "SKTR-CGF-vanilla-post-coc" | cgf "SkTrProto:Echo.Run" "hy-phen-ated" | cgf "SkTrProto:Echo.Run" hy-phen-unquoted | cgf "SkTrProto:Echo.Run" "two-args" "b-two" | cgf "SkTrProto:Echo.Run" "three-args" "b-two" "c-three" | cgf "SkTrProto_EchoFlat.Run" "flat-hy-phen" | cgf "SkTrProto:Echo.StartSeq" "W08" "20" | set GameHour to 10 | set GameDaysPassed to 30 | set timescale to 300 | getglobalvalue SkTr_Proto_W08_G_PreCoc | player.showinventory | DumpPapyrusStacks
+command=E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run -e "Starfield (dev)"
+started_utc=2026-12-10T20:53:04.398Z
+game_started_s=2.2
+done_seen_s=73.2
+finished_utc=2026-12-10T20:55:00.940Z
+exit_reason=KILLED_AFTER_DONE
+log_done=1
+log_pass=0
+log_fail=0
+restored_utc=2026-12-10T20:55:01.014Z
+restore_ok=yes
+overwrite_after=EMPTY
+EXIT_REASON=KILLED_AFTER_DONE

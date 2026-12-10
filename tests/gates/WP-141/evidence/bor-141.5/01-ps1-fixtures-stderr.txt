@@ -1,0 +1,9 @@
+OVERWRITE NOT EMPTY AFTER RUN (1):
+  SkipTracer.esm
+Nothing was deleted. Empty it of SkTr leftovers by hand and report anything else (plan/03 §6.4).
+HEADER GATE: MASTERS=Starfield.esm,SFBGS003.esm,ShatteredSpace.esm, want Starfield.esm,SFBGS003.esm
+HEADER GATE: MEDIUM=0, want 1
+HEADER GATE: LOCALIZED=1, want 0
+HEADER GATE: OVERRIDES=1, want 0
+UNKNOWN Interface\Vanilla\SomeMenu.swf
+STOP: 1 unknown path(s) in overwrite; nothing was moved or deleted (plan/03 §6.5 step 3)

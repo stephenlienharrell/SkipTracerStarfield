@@ -13,7 +13,7 @@
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File tools\pc\sktr_wwise.ps1 -Action convert -WavDir E:\SFVoiceWork\wave1 -Out E:\SkipTracerDev\scratch\wwise\wave1
 #>
-[CmdletBinding()]
+[CmdletBinding(PositionalBinding = $false)]  # extra args after -- go to $Rest, never to a named parameter
 param(
     [Parameter(Mandatory = $true)][ValidateSet('convert', 'check', 'info')][string]$Action,
     [string]$Target,

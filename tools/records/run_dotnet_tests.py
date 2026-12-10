@@ -71,6 +71,14 @@ def main():
                              "--logger", "console;verbosity=normal"], HERE)
     m = re.search(r"Failed:\s*(\d+),\s*Passed:\s*(\d+),\s*Skipped:\s*(\d+),\s*Total:\s*(\d+)", t_out)
     summary = dict(zip(("failed", "passed", "skipped", "total"), map(int, m.groups()))) if m else None
+    if summary is None:  # .NET SDK 10.0.405 (bor) prints "Total tests: N" then "Passed: N" / "Failed: N" lines
+        tot = re.search(r"Total tests:\s*(\d+)", t_out)
+        if tot:
+            def count(word):
+                c = re.search(rf"^\s*{word}:\s*(\d+)\s*$", t_out, re.M)
+                return int(c.group(1)) if c else 0
+            summary = {"failed": count("Failed"), "passed": count("Passed"), "skipped": count("Skipped"),
+                       "total": int(tot.group(1))}
     tail = lambda s: "\n".join(s.strip().splitlines()[-40:])  # noqa: E731
     ev = {
         "format": "sktr-records-dotnet-evidence/1",

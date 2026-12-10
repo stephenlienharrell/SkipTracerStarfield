@@ -16,7 +16,7 @@
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File tools\pc\sktr_game.ps1 -Id E1-F02 -BatLine "load E1-F02-NEW" -Mod SkTr-Harness -Plugin SkTr_Harness.esm
 #>
-[CmdletBinding()]
+[CmdletBinding(PositionalBinding = $false)]  # extra args after -- go to $Rest, never to a named parameter
 param(
     [Parameter(Mandatory = $true)][string]$Id,
     [Alias('Profile')][string]$ProfileName = 'SkTr-dev',

@@ -1,0 +1,17 @@
+# Dev-only record spec for the harness plugin SkTr_Harness.esm (WP-141 leaf 141.5, live-141.5.txt step 3).
+# Built on bor with tools/records (output SkipTracer.esm, renamed to SkTr_Harness.esm: the file name is not inside
+# the file) and packed into the dev-only MO2 mod SkTr-Harness. Never shipped, never in plugin/records/.
+# CoreQuests and TestCellMarker stay empty until core quests exist: the smoke case then writes NOTRUN lines for them.
+records:
+  - kind: Quest
+    editorId: SkTr_Harness_SmokeQuest
+    name: SkTr harness smoke (dev only)
+    flags: [StartGameEnabled, RunOnce]
+    priority: 50
+    scripts:
+      - name: SkTr_HarnessSmoke
+        properties:
+          - {name: CaseId, type: string, value: SMOKE}
+          - {name: LogName, type: string, value: SkTr_Harness}
+    stages:
+      - {index: 0, log: Started}

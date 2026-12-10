@@ -15,7 +15,7 @@
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File tools\pc\sktr_ck_harvest.ps1 -Commit
 #>
-[CmdletBinding()]
+[CmdletBinding(PositionalBinding = $false)]  # extra args after -- go to $Rest, never to a named parameter
 param(
     [switch]$Commit,
     [switch]$SkipDump,

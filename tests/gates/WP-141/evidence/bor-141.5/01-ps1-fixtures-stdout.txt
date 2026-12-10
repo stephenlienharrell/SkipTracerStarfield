@@ -1,0 +1,50 @@
+RUN E:\SkipTracerDev\repo\.venv\Scripts\python.exe C:\Users\USER\AppData\Local\Temp\sktr-ps1-0a2f764493ba476789d6ea27bc234c7e\Tools\SF1Edit\fake_sf1edit.py -D:C:\Users\USER\AppData\Local\Temp\sktr-ps1-0a2f764493ba476789d6ea27bc234c7e\Data\ -P:C:\Users\USER\AppData\Local\Temp\sktr-ps1-0a2f764493ba476789d6ea27bc234c7e\plugins.txt -autoload -nobuildrefs -script:SkTr_Report.pas -autoexit
+FILE=SkipTracer.esm MASTERS=Starfield.esm,SFBGS003.esm MEDIUM=1 LOCALIZED=0 OVERRIDES=0 ITM=0 DELETED=0 HITME=0 ERRORS=0 SKIPPED_SIGS=GPOF,GPOG,RELA,TMLM RECORDS=12 SLOT=FD01 OUTOFRANGE=0 FLAGS=0x00000401 SIGCOUNTS=GLOB:2;QUST:10
+SKTR_REPORT_END files=1
+XEDIT OK script=SkTr_Report.pas report=C:\Users\USER\AppData\Local\Temp\sktr-ps1-0a2f764493ba476789d6ea27bc234c7e\out\r.txt sha256=cc38b2f5a1ca84bce66c877bc1a3b23259ed15fb27f7035d74f1f80bf1159721 overwrite=empty
+HEADER GATE OK file=SkipTracer.esm
+RUN E:\SkipTracerDev\repo\.venv\Scripts\python.exe C:\Users\USER\AppData\Local\Temp\sktr-ps1-1a47acc187254d3ebca173650b3a0d68\Tools\SF1Edit\fake_sf1edit.py -D:C:\Users\USER\AppData\Local\Temp\sktr-ps1-1a47acc187254d3ebca173650b3a0d68\Data\ -P:C:\Users\USER\AppData\Local\Temp\sktr-ps1-1a47acc187254d3ebca173650b3a0d68\plugins.txt -autoload -nobuildrefs -script:SkTr_Report.pas -autoexit
+RUN E:\SkipTracerDev\repo\.venv\Scripts\python.exe C:\Users\USER\AppData\Local\Temp\sktr-ps1-21e3d5eea5f1406ebd6a4d4077ef01e5\Tools\SF1Edit\fake_sf1edit.py -D:C:\Users\USER\AppData\Local\Temp\sktr-ps1-21e3d5eea5f1406ebd6a4d4077ef01e5\Data\ -P:C:\Users\USER\AppData\Local\Temp\sktr-ps1-21e3d5eea5f1406ebd6a4d4077ef01e5\plugins.txt -autoload -nobuildrefs -script:SkTr_Report.pas -autoexit
+FILE=SkipTracer.esm MASTERS=Starfield.esm,SFBGS003.esm,ShatteredSpace.esm MEDIUM=0 LOCALIZED=1 OVERRIDES=1 ITM=0 DELETED=0 HITME=0 ERRORS=0 SKIPPED_SIGS=GPOF,GPOG,RELA,TMLM RECORDS=12 SLOT=FD01 OUTOFRANGE=0 FLAGS=0x00000081 SIGCOUNTS=GLOB:2;QUST:10
+SKTR_REPORT_END files=1
+XEDIT OK script=SkTr_Report.pas report=C:\Users\USER\AppData\Local\Temp\sktr-ps1-21e3d5eea5f1406ebd6a4d4077ef01e5\out\r.txt sha256=130c269604ca215ac16ceaa5d31f8478674c90d80e4f72b0685e8a2b66f29b12 overwrite=empty
+HARVEST overwrite=8 known=8 unknown=0 changed_in_work=0
+  facegen     Meshes\Actors\Character\FaceGenData\FaceGeom\SkipTracer.esm\00000801.nif -> SkipTracer-work\Meshes\Actors\Character\FaceGenData\FaceGeom\SkipTracer.esm\00000801.nif
+  pex         Scripts\Fragments\Quests\QF_SkTr_Core_00000800.pex -> SkipTracer-work\Scripts\Fragments\Quests\QF_SkTr_Core_00000800.pex
+  pex         Scripts\SkTr\Ledger.pex -> SkipTracer-work\Scripts\SkTr\Ledger.pex
+  fragment    Scripts\Source\Fragments\Quests\QF_SkTr_Core_00000800.psc -> SkipTracer-work\Scripts\Source\Fragments\Quests\QF_SkTr_Core_00000800.psc + repo scripts/Source/Fragments/Quests/QF_SkTr_Core_00000800.psc
+  source      Scripts\Source\SkTr\Ledger.psc -> SkipTracer-work\Scripts\Source\SkTr\Ledger.psc + repo scripts/Source/SkTr/Ledger.psc
+  proto-plugin SkTr_Proto_WP012.esm -> SkTr-Proto-WP012\SkTr_Proto_WP012.esm
+  plugin      SkipTracer.esm -> SkipTracer-work\SkipTracer.esm
+  voice       Sound\Voice\SkipTracer.esm\genericmalerough\00000900_1.wem -> SkipTracer-work\Sound\Voice\SkipTracer.esm\genericmalerough\00000900_1.wem
+HEADER GATE OK slot=FD01
+NOTE: text dump skipped (--skip-dump)
+HARVEST OK moved=8 repo_files=2 overwrite=empty manifest=C:\Users\USER\AppData\Local\Temp\sktr-ps1-cf7d9d2baac9416e844659c04c1fe7c7\repo\plugin\harvest-manifest.json
+HARVEST overwrite=9 known=8 unknown=1 changed_in_work=0
+  facegen     Meshes\Actors\Character\FaceGenData\FaceGeom\SkipTracer.esm\00000801.nif -> SkipTracer-work\Meshes\Actors\Character\FaceGenData\FaceGeom\SkipTracer.esm\00000801.nif
+  pex         Scripts\Fragments\Quests\QF_SkTr_Core_00000800.pex -> SkipTracer-work\Scripts\Fragments\Quests\QF_SkTr_Core_00000800.pex
+  pex         Scripts\SkTr\Ledger.pex -> SkipTracer-work\Scripts\SkTr\Ledger.pex
+  fragment    Scripts\Source\Fragments\Quests\QF_SkTr_Core_00000800.psc -> SkipTracer-work\Scripts\Source\Fragments\Quests\QF_SkTr_Core_00000800.psc + repo scripts/Source/Fragments/Quests/QF_SkTr_Core_00000800.psc
+  source      Scripts\Source\SkTr\Ledger.psc -> SkipTracer-work\Scripts\Source\SkTr\Ledger.psc + repo scripts/Source/SkTr/Ledger.psc
+  proto-plugin SkTr_Proto_WP012.esm -> SkTr-Proto-WP012\SkTr_Proto_WP012.esm
+  plugin      SkipTracer.esm -> SkipTracer-work\SkipTracer.esm
+  voice       Sound\Voice\SkipTracer.esm\genericmalerough\00000900_1.wem -> SkipTracer-work\Sound\Voice\SkipTracer.esm\genericmalerough\00000900_1.wem
+bat=coc qasmoke
+command=E:\SkipTracerDev\repo\.venv\Scripts\python.exe C:\Users\USER\AppData\Local\Temp\sktr-ps1-f58a7d42a4b64e2a90345480170fc1dc\dev\MO2\ModOrganizer.py -p SkTr-dev run -e "Starfield (dev)"
+started_utc=2026-12-10T17:38:39.523Z
+game_started_s=0.2
+done_seen_s=0.2
+game_exit_s=0.4
+finished_utc=2026-12-10T17:38:39.944Z
+exit_reason=SELF
+log_done=1
+log_pass=1
+log_fail=0
+restored_utc=2026-12-10T17:38:39.960Z
+restore_ok=yes
+overwrite_after=EMPTY
+EXIT_REASON=SELF
+ENABLE SkTr-Harness in C:\Users\USER\AppData\Local\Temp\sktr-ps1-3e91c27ebfc444eca567fbc7e2509214\dev\MO2\profiles\SkTr-dev\modlist.txt
+RUN E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\pc\tests\fakes141\fake_wwiseconsole.py convert-external-source C:\Users\USER\AppData\Local\Temp\sktr-ps1-e2b93b4f2fcf499797dd20ccb96aa2b9\proj\Starfield.wproj --source-file C:\Users\USER\AppData\Local\Temp\sktr-ps1-e2b93b4f2fcf499797dd20ccb96aa2b9\out\sources.wsources --output Windows C:\Users\USER\AppData\Local\Temp\sktr-ps1-e2b93b4f2fcf499797dd20ccb96aa2b9\out\wem --platform Windows --no-wwise-dat
+WWISE OK converted=2 format=0xFFFF/1 ch/44100 Hz
+PS1 FIXTURES OK

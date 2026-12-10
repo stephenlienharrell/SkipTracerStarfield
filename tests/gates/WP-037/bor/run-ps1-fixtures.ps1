@@ -65,9 +65,10 @@ function Invoke-Xedit([string]$D, [switch]$Gate) {
     $fake = Join-Path $D 'Tools\SF1Edit\fake_sf1edit.py'
     $out = Join-Path $D 'out\r.txt'
     if ($Gate) {
-        & $xeditPs1 SkTr_Report.pas -Launch direct -SF1Edit $fake -Out $out -Timeout 60 -Gate -- --overwrite (Join-Path $D 'overwrite') --data (Join-Path $D 'Data') --plugins (Join-Path $D 'plugins.txt') --work (Join-Path $D 'work')
+        # Out-Host: in PS 5.1 a function returns all pipeline output, so the wrapper's lines must not reach it
+        & $xeditPs1 SkTr_Report.pas -Launch direct -SF1Edit $fake -Out $out -Timeout 60 -Gate -- --overwrite (Join-Path $D 'overwrite') --data (Join-Path $D 'Data') --plugins (Join-Path $D 'plugins.txt') --work (Join-Path $D 'work') | Out-Host
     } else {
-        & $xeditPs1 SkTr_Report.pas -Launch direct -SF1Edit $fake -Out $out -Timeout 60 -- --overwrite (Join-Path $D 'overwrite') --data (Join-Path $D 'Data') --plugins (Join-Path $D 'plugins.txt') --work (Join-Path $D 'work')
+        & $xeditPs1 SkTr_Report.pas -Launch direct -SF1Edit $fake -Out $out -Timeout 60 -- --overwrite (Join-Path $D 'overwrite') --data (Join-Path $D 'Data') --plugins (Join-Path $D 'plugins.txt') --work (Join-Path $D 'work') | Out-Host
     }
     return $LASTEXITCODE
 }
@@ -117,7 +118,7 @@ function New-HarvestLayout([bool]$WithUnknown) {
 }
 
 function Invoke-Harvest([string]$D) {
-    & $harvestPs1 -SkipDump -HeaderReport (Join-Path $fix 'xedit\good-report.txt') -- --overwrite (Join-Path $D 'overwrite') --mods (Join-Path $D 'mods') --repo (Join-Path $D 'repo')
+    & $harvestPs1 -SkipDump -HeaderReport (Join-Path $fix 'xedit\good-report.txt') -- --overwrite (Join-Path $D 'overwrite') --mods (Join-Path $D 'mods') --repo (Join-Path $D 'repo') | Out-Host
     return $LASTEXITCODE
 }
 
@@ -149,7 +150,7 @@ $py = Join-Path $repo '.venv\Scripts\python.exe'
 $fakes = Join-Path $repo 'tools\pc\tests\fakes141'
 
 function New-FakeLayout([string]$D) {
-    $json = & $py (Join-Path $fakes 'layout.py') $D
+    $json = (& $py (Join-Path $fakes 'layout.py') $D) -join "`n"
     $L = $json | ConvertFrom-Json
     foreach ($p in $L.env.PSObject.Properties) { Set-Item -Path ('Env:\' + $p.Name) -Value ([string]$p.Value) }
     return $L

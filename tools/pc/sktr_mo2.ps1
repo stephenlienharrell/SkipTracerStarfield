@@ -14,7 +14,7 @@
 .EXAMPLE
   powershell -NoProfile -ExecutionPolicy Bypass -File tools\pc\sktr_mo2.ps1 -Action install-zip -Target E:\SkipTracerDev\dist\SkipTracer-0.1.0.zip -Name SkipTracer -ProfileName SkTr-fresh
 #>
-[CmdletBinding()]
+[CmdletBinding(PositionalBinding = $false)]  # extra args after -- go to $Rest, never to a named parameter
 param(
     [Parameter(Mandatory = $true)][ValidateSet('enable', 'disable', 'enable-plugin', 'disable-plugin', 'install-zip', 'order', 'run', 'backup', 'restore')][string]$Action,
     [string]$Target,

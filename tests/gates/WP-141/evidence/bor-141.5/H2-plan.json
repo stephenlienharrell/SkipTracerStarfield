@@ -1,0 +1,513 @@
+{
+ "format": "sktr-records-plan/1",
+ "plugin": "SkipTracer.esp",
+ "esm": "SkipTracer.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "mutagen": "0.54.4",
+ "masters": [
+  "Starfield.esm"
+ ],
+ "masterStyles": {
+  "Starfield.esm": "Full",
+  "SFBGS003.esm": "Medium"
+ },
+ "records": [
+  {
+   "kind": "Npc",
+   "editorId": "SkTr_Example_Npc_Templated",
+   "formId": "000800",
+   "name": "Example Hunter",
+   "shortName": "Hunter",
+   "race": "2BBC09:Starfield.esm",
+   "template": "06631A:Starfield.esm",
+   "useTemplateActors": [
+    "AiData",
+    "AiPackages",
+    "AttackData",
+    "DefPackList",
+    "Inventory",
+    "ModelOrAnimation",
+    "Stats",
+    "Traits"
+   ],
+   "copyFrom": null,
+   "flags": [
+    "Unique"
+   ],
+   "factions": [
+    {
+     "faction": "000809:SkipTracer.esp",
+     "rank": 1
+    }
+   ],
+   "keywords": [
+    "000807:SkipTracer.esp"
+   ],
+   "voice": "01E43D:Starfield.esm"
+  },
+  {
+   "kind": "Npc",
+   "editorId": "SkTr_Example_Npc_Copy",
+   "formId": "000801",
+   "name": "Example Copy",
+   "shortName": null,
+   "race": null,
+   "template": null,
+   "useTemplateActors": null,
+   "copyFrom": "06631A:Starfield.esm",
+   "flags": null,
+   "factions": null,
+   "keywords": null,
+   "voice": null
+  },
+  {
+   "kind": "TerminalMenu",
+   "editorId": "SkTr_Example_TM_Root",
+   "formId": "000802",
+   "name": "Example terminal",
+   "style": "Windows",
+   "showBodyText": "Folder",
+   "buttonStyle": [],
+   "bodyTexts": [
+    "Welcome to the example terminal."
+   ],
+   "items": [
+    {
+     "id": 1,
+     "text": "Read the notice",
+     "shortText": null,
+     "flags": [],
+     "action": "displayText",
+     "displayText": "The notice text.",
+     "submenu": null
+    },
+    {
+     "id": 2,
+     "text": "Records",
+     "shortText": null,
+     "flags": [],
+     "action": "submenu",
+     "displayText": null,
+     "submenu": "000803:SkipTracer.esp"
+    },
+    {
+     "id": 3,
+     "text": "Log off",
+     "shortText": null,
+     "flags": [],
+     "action": "returnToDesktop",
+     "displayText": null,
+     "submenu": null
+    }
+   ]
+  },
+  {
+   "kind": "TerminalMenu",
+   "editorId": "SkTr_Example_TM_Sub",
+   "formId": "000803",
+   "name": "Records",
+   "style": "Windows",
+   "showBodyText": "Document",
+   "buttonStyle": [],
+   "bodyTexts": [],
+   "items": [
+    {
+     "id": 1,
+     "text": "Back",
+     "shortText": null,
+     "flags": [],
+     "action": "returnToPrevious",
+     "displayText": null,
+     "submenu": null
+    }
+   ]
+  },
+  {
+   "kind": "Terminal",
+   "editorId": "SkTr_Example_Terminal",
+   "formId": "000804",
+   "name": "Example terminal",
+   "menu": "000802:SkipTracer.esp"
+  },
+  {
+   "kind": "Global",
+   "editorId": "SkTr_Example_G_DataVersion",
+   "formId": "000805",
+   "value": 1.0,
+   "constant": true
+  },
+  {
+   "kind": "Global",
+   "editorId": "SkTr_Example_G_Tuning",
+   "formId": "000806",
+   "value": 0.25,
+   "constant": false
+  },
+  {
+   "kind": "Keyword",
+   "editorId": "SkTr_Example_KW_Hunter",
+   "formId": "000807",
+   "name": null,
+   "keywordType": "None",
+   "notes": "marks generator-written example actors"
+  },
+  {
+   "kind": "Keyword",
+   "editorId": "SkTr_Example_KW_Emotion",
+   "formId": "000808",
+   "name": "Example emotion keyword",
+   "keywordType": "None",
+   "notes": null
+  },
+  {
+   "kind": "Faction",
+   "editorId": "SkTr_Example_HunterFaction",
+   "formId": "000809",
+   "name": "Example Hunters",
+   "flags": [
+    "CanBeOwner",
+    "HiddenFromPC"
+   ],
+   "relations": [
+    {
+     "target": "00080A:SkipTracer.esp",
+     "reaction": "Enemy",
+     "modifier": 0
+    }
+   ],
+   "ranks": [
+    {
+     "number": 0,
+     "male": "Hunter",
+     "female": "Hunter"
+    },
+    {
+     "number": 1,
+     "male": "Lead Hunter",
+     "female": "Lead Hunter"
+    }
+   ]
+  },
+  {
+   "kind": "Faction",
+   "editorId": "SkTr_Example_PlayerEnemyFaction",
+   "formId": "00080A",
+   "name": null,
+   "flags": [
+    "HiddenFromPC"
+   ],
+   "relations": [],
+   "ranks": []
+  },
+  {
+   "kind": "Message",
+   "editorId": "SkTr_Example_Msg_Notice",
+   "formId": "00080B",
+   "name": "Example notice",
+   "text": "A console-safe message box: the player reads it and presses OK.",
+   "flags": [
+    "MessageBox"
+   ],
+   "ownerQuest": "00080D:SkipTracer.esp",
+   "displayTime": null,
+   "buttons": [
+    "OK",
+    "Not now"
+   ]
+  },
+  {
+   "kind": "Message",
+   "editorId": "SkTr_Example_Msg_Hud",
+   "formId": "00080C",
+   "name": null,
+   "text": "A short HUD line written by the generator.",
+   "flags": [],
+   "ownerQuest": null,
+   "displayTime": 4,
+   "buttons": []
+  },
+  {
+   "kind": "Quest",
+   "editorId": "SkTr_Example_Quest",
+   "formId": "00080D",
+   "name": "Example quest",
+   "flags": [
+    "RunOnce",
+    "StartGameEnabled"
+   ],
+   "priority": 50,
+   "questType": "None",
+   "scripts": [
+    {
+     "name": "SkTr:Example:ExampleQuest",
+     "properties": [
+      {
+       "name": "SkTr_Msg",
+       "type": "object",
+       "value": "00080B:SkipTracer.esp"
+      },
+      {
+       "name": "SkTr_Tuning",
+       "type": "object",
+       "value": "000806:SkipTracer.esp"
+      },
+      {
+       "name": "SkTr_Count",
+       "type": "int",
+       "value": 3
+      },
+      {
+       "name": "SkTr_Scale",
+       "type": "float",
+       "value": 1.5
+      },
+      {
+       "name": "SkTr_Debug",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "SkTr_Tag",
+       "type": "string",
+       "value": "example"
+      },
+      {
+       "name": "SkTr_PlayerRace",
+       "type": "object",
+       "value": "2BBC09:Starfield.esm"
+      }
+     ]
+    }
+   ],
+   "fragmentScript": "Fragments:Quests:QF_SkTr_Example_Quest_0000080D",
+   "fragments": [
+    {
+     "stage": 10,
+     "stageIndex": 0,
+     "function": "Fragment_Stage_0010_Item_00"
+    },
+    {
+     "stage": 100,
+     "stageIndex": 0,
+     "function": "Fragment_Stage_0100_Item_00"
+    }
+   ],
+   "stages": [
+    {
+     "index": 0,
+     "flags": [],
+     "logEntries": [
+      {
+       "flags": [],
+       "entry": "Started",
+       "note": null
+      }
+     ]
+    },
+    {
+     "index": 10,
+     "flags": [],
+     "logEntries": [
+      {
+       "flags": [],
+       "entry": "The example fragment ran.",
+       "note": null
+      }
+     ]
+    },
+    {
+     "index": 100,
+     "flags": [],
+     "logEntries": [
+      {
+       "flags": [
+        "CompleteQuest"
+       ],
+       "entry": "Done.",
+       "note": null
+      }
+     ]
+    }
+   ],
+   "objectives": [
+    {
+     "index": 10,
+     "flags": [],
+     "text": "Read the example notice"
+    }
+   ],
+   "aliases": [
+    {
+     "type": "reference",
+     "id": 0,
+     "name": "Hunter",
+     "flags": [
+      "AllowReuseInQuest",
+      "Optional"
+     ],
+     "uniqueActor": "000800:SkipTracer.esp",
+     "forcedReference": null,
+     "specificLocation": null
+    },
+    {
+     "type": "reference",
+     "id": 1,
+     "name": "Vanilla",
+     "flags": [
+      "Optional"
+     ],
+     "uniqueActor": "06631A:Starfield.esm",
+     "forcedReference": null,
+     "specificLocation": null
+    },
+    {
+     "type": "location",
+     "id": 2,
+     "name": "HuntLocation",
+     "flags": [
+      "Optional"
+     ],
+     "uniqueActor": null,
+     "forcedReference": null,
+     "specificLocation": null
+    }
+   ]
+  },
+  {
+   "kind": "DialogTopic",
+   "editorId": "SkTr_Example_Topic_Line",
+   "formId": "00080E",
+   "quest": "00080D:SkipTracer.esp",
+   "name": null,
+   "priority": 50.0,
+   "category": "Scene",
+   "subtype": "CustomScene",
+   "subtypeName": "CustomScene",
+   "flags": []
+  },
+  {
+   "kind": "DialogResponses",
+   "editorId": "SkTr_Example_Info_Line",
+   "formId": "00080F",
+   "topic": "00080E:SkipTracer.esp",
+   "prompt": null,
+   "speaker": "000800:SkipTracer.esp",
+   "responses": [
+    {
+     "text": "An example line, voiced from our own voice folder by WEM File number.",
+     "wemFile": 3259368,
+     "emotion": "000808:SkipTracer.esp",
+     "scriptNotes": ""
+    }
+   ],
+   "conditions": [
+    {
+     "function": "GetStage",
+     "runOn": "Subject",
+     "op": "GreaterThanOrEqualTo",
+     "value": 10.0,
+     "or": false,
+     "param1": "00080D:SkipTracer.esp",
+     "param2": null
+    },
+    {
+     "function": "GetGlobalValue",
+     "runOn": "Subject",
+     "op": "EqualTo",
+     "value": 1.0,
+     "or": true,
+     "param1": "000805:SkipTracer.esp",
+     "param2": null
+    },
+    {
+     "function": "GetIsID",
+     "runOn": "Subject",
+     "op": "EqualTo",
+     "value": 1.0,
+     "or": false,
+     "param1": "000800:SkipTracer.esp",
+     "param2": null
+    },
+    {
+     "function": "GetStageDone",
+     "runOn": "Subject",
+     "op": "EqualTo",
+     "value": 1.0,
+     "or": false,
+     "param1": "00080D:SkipTracer.esp",
+     "param2": 10
+    },
+    {
+     "function": "GetInFaction",
+     "runOn": "Subject",
+     "op": "EqualTo",
+     "value": 1.0,
+     "or": false,
+     "param1": "000809:SkipTracer.esp",
+     "param2": null
+    }
+   ],
+   "setParentQuestStage": {
+    "onBegin": -1,
+    "onEnd": 100
+   }
+  },
+  {
+   "kind": "DialogTopic",
+   "editorId": "SkTr_Example_Topic_Misc",
+   "formId": "000810",
+   "quest": "00080D:SkipTracer.esp",
+   "name": null,
+   "priority": 60.0,
+   "category": "Misc",
+   "subtype": "Custom",
+   "subtypeName": "Custom",
+   "flags": []
+  },
+  {
+   "kind": "DialogResponses",
+   "editorId": "SkTr_Example_Info_Plain",
+   "formId": "000811",
+   "topic": "000810:SkipTracer.esp",
+   "prompt": null,
+   "speaker": null,
+   "responses": [
+    {
+     "text": "A plain unvoiced line.",
+     "wemFile": 0,
+     "emotion": null,
+     "scriptNotes": ""
+    }
+   ],
+   "conditions": [
+    {
+     "function": "GetQuestRunning",
+     "runOn": "Subject",
+     "op": "EqualTo",
+     "value": 1.0,
+     "or": false,
+     "param1": "00080D:SkipTracer.esp",
+     "param2": null
+    }
+   ],
+   "setParentQuestStage": null
+  }
+ ],
+ "fragmentSources": [
+  {
+   "quest": "SkTr_Example_Quest",
+   "script": "Fragments:Quests:QF_SkTr_Example_Quest_0000080D",
+   "castTo": "SkTr:Example:ExampleQuest",
+   "fragments": [
+    {
+     "function": "Fragment_Stage_0010_Item_00",
+     "call": "OnStage10()"
+    },
+    {
+     "function": "Fragment_Stage_0100_Item_00",
+     "call": "OnDone()"
+    }
+   ]
+  }
+ ]
+}

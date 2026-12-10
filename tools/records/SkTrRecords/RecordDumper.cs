@@ -251,8 +251,8 @@ public static class RecordDumper
         o["style"] = (tm.Style ?? TerminalMenu.StyleOption.Windows).ToString();
         o["showBodyText"] = (tm.ShowBodyText ?? TerminalMenu.ShowBodyTextOption.Folder).ToString();
         o["buttonStyle"] = Plan.FlagNames(tm.MenuButtonStyle ?? 0);
-        o["bodyTexts"] = new JsonArray(tm.BodyTexts.Select(b => Text(b.Text)).ToArray());
-        o["items"] = new JsonArray(tm.MenuItems.Select(it =>
+        o["bodyTexts"] = new JsonArray((tm.BodyTexts ?? Enumerable.Empty<ITerminalMenuBodyTextGetter>()).Select(b => Text(b.Text)).ToArray());
+        o["items"] = new JsonArray((tm.MenuItems ?? Enumerable.Empty<ITerminalMenuItemGetter>()).Select(it =>
         {
             (string action, JsonNode? display, JsonNode? submenu) = it.Target switch
             {

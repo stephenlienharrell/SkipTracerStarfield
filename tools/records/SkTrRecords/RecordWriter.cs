@@ -354,7 +354,8 @@ public static class RecordWriter
         };
         var name = Plan.Str(r, "name");
         if (name != null) tm.Name = name;
-        foreach (var b in Plan.Arr(r, "bodyTexts")) tm.BodyTexts.Add(new TerminalMenuBodyText { Text = b!.GetValue<string>() });
+        // Mutagen 0.54.4 leaves BodyTexts and MenuItems null on a new TerminalMenu (bor, leaf 141.5): create on first use
+        foreach (var b in Plan.Arr(r, "bodyTexts")) (tm.BodyTexts ??= new ExtendedList<TerminalMenuBodyText>()).Add(new TerminalMenuBodyText { Text = b!.GetValue<string>() });
         foreach (var itn in Plan.Arr(r, "items"))
         {
             var it = itn!.AsObject();
@@ -381,7 +382,7 @@ public static class RecordWriter
             };
             var shortText = Plan.Str(it, "shortText");
             if (shortText != null) item.ShortText = shortText;
-            tm.MenuItems.Add(item);
+            (tm.MenuItems ??= new ExtendedList<TerminalMenuItem>()).Add(item);
         }
         return tm;
     }

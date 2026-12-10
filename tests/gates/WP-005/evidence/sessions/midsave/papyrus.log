@@ -1,0 +1,318 @@
+[15:59:21] Papyrus log opened (PC-64)
+[15:59:21] Update budget: 1.200000ms (Extra tasklet budget: 1.200000ms, Load screen budget: 500.000000ms)
+[15:59:21] Memory page: 128 (min) 512 (max) 153600 (max total)
+[15:59:21] Maximum stack depth: 100
+[15:59:21] This is a script log only and does not contain information on any other part of the game, including crashes.
+[15:59:21] warning: Failed to load script order file - initial load time may be slow
+[15:59:22] Cannot open store for class "TestElectrifiedWaterTriggerScript", missing file?
+[15:59:22] error: Unable to bind script TestElectrifiedWaterTriggerScript to  (001E9B90) because their base types do not match
+[15:59:22] Cannot open store for class "JS_TestScript_DeleteThis", missing file?
+[15:59:22] error: Unable to bind script JS_TestScript_DeleteThis to  (0020D270) because their base types do not match
+[15:59:24] Cannot open store for class "ENV_Temp_SetPlayerGravityScaleScript", missing file?
+[15:59:24] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000007) because their base types do not match
+[15:59:24] error: Unable to bind script LC088_DefensiveBatteryScript to LC088_LvlShip_DefenseBattery_Gamma (00046F61) because their base types do not match
+[15:59:24] error: Unable to bind script LC088_DefensiveBatteryScript to DefensiveBattery_Laser_Template (002251EE) because their base types do not match
+[15:59:24] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip01_Template (00255CC6) because their base types do not match
+[15:59:26] Cannot open store for class "BQ01_BarrettSceneBackupScript", missing file?
+[15:59:27] Cannot open store for class "SQ_ENV_OnHit_Burns", missing file?
+[15:59:27] error: Unable to bind script SQ_ENV_OnHit_Burns to SQ_ENV (00248D20) because their base types do not match
+[15:59:27] Cannot open store for class "MQ305PlayerShipPilotSeatScript", missing file?
+[15:59:27] Cannot open store for class "City_NA_Well01_QuestScript", missing file?
+[15:59:27] error: Unable to bind script City_NA_Well01_QuestScript to City_NA_Well01 (0027071C) because their base types do not match
+[15:59:27] Cannot open store for class "SQ_GenericCrewAliasScript", missing file?
+[15:59:30] Cannot open store for class "OutpostShipbuilderTerminalScript", missing file?
+[15:59:30] error: Unable to bind script OutpostShipbuilderTerminalScript to  (00299418) because their base types do not match
+[15:59:31] Cannot open store for class "dlc001:SFBGS001_ZGField_HazardEffectScript", missing file?
+[15:59:31] error: Unable to bind script dlc001:SFBGS001_ZGField_HazardEffectScript to  (0112A286) because their base types do not match
+[15:59:31] Cannot open store for class "NewScript_MP_Test", missing file?
+[15:59:31] error: Unable to bind script NewScript_MP_Test to  (0103B732) because their base types do not match
+[15:59:31] Cannot open store for class "dlc001:SFBGS001_VaruunWokButtonScript", missing file?
+[15:59:31] error: Unable to bind script dlc001:SFBGS001_VaruunWokButtonScript to  (01158076) because their base types do not match
+[15:59:32] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_LvlShip_ShieldAmplifier (0302AD87) because their base types do not match
+[15:59:32] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
+[15:59:32] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_LvlShip_ShieldAmplifier_Destroyed (030ABD4B) because their base types do not match
+[15:59:32] Cannot open store for class "SFTA03:SFTA03_MantisSpawnScript", missing file?
+[15:59:32] error: Unable to bind script SFTA03:SFTA03_MantisSpawnScript to  (FD045BDE) because their base types do not match
+[15:59:32] Cannot open store for class "SFTA03:SFTA03_ZeroGDeathScript", missing file?
+[15:59:32] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip01_Template (00255CC6) because their base types do not match
+[15:59:33] error: Unable to bind script LC088_DefensiveBatteryScript to DefensiveBattery_Laser_Template (002251EE) because their base types do not match
+[15:59:33] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip02_Template (00219042) because their base types do not match
+[15:59:33] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
+[15:59:37] Cannot open store for class "SFTA06:SFTA06OpenRefOnActivate", missing file?
+[15:59:37] error: Unable to bind script SFTA06:SFTA06OpenRefOnActivate to  (FD07712C) because their base types do not match
+[15:59:41] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[15:59:41] error: Unable to bind script BQ01_BarrettSceneBackupScript to alias Barrett on quest COM_Quest_Barrett_Q02 (00002FAE) because their base types do not match
+[15:59:41] warning: Property RewardAmount on script COM_CoraBookRemovalScript attached to alias Cora on quest COM_Companion_SamCoe_CoraCoe_Handler (00187BF1) cannot be initialized because the script no longer contains that property
+[15:59:41] warning: Property iStageToSet on script RI07_OperatingTableAliasScript attached to alias InternalNeuroampCase on quest RI07 (0018B718) cannot be initialized because the script no longer contains that property
+[15:59:41] error: Unable to bind script MQ305PlayerShipPilotSeatScript to alias PlayerShipPilotSeat on quest MQ305 (0024EF9C) because their base types do not match
+[15:59:41] error: Unable to bind script SQ_GenericCrewAliasScript to alias SpawnedGenericCrew on quest SQ_Crew (002A567D) because their base types do not match
+[15:59:41] error: Property StorageContainer on script dlc001:SFBGS001_Z03_HoarderScript attached to alias Trash on quest SFBGS001_VkaiZ03b (01040788) cannot be bound because  (0103E178) is not the right type
+[15:59:41] warning: Property SFBGS001LC60Int02 on script dlc001:SFBGS001_MQIN_FollowerWaitScript attached to alias Player on quest SFBGS001_MQIN (0110AAD5) cannot be initialized because the script no longer contains that property
+[15:59:41] warning: Property JemisonOrbit on script SFBGS00D:SSFL_SE_EC07_PlayerAliasScript attached to alias Player on quest SFFL_SE_EC07 (0205CE32) cannot be initialized because the script no longer contains that property
+[15:59:41] warning: Property iStageToSet on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[15:59:41] warning: Property myQuest on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[15:59:41] error: Unable to bind script SFTA03:SFTA03_ZeroGDeathScript to alias Mantis on quest sfta03 (FD0421BE) because their base types do not match
+[15:59:41] error: Property CombatTargets on script bescript attached to SFFL_BE_RS03 (02070178) cannot be bound because <nullptr alias> (51) on quest SFFL_BE_RS03 (02070178) is not the right type
+[15:59:42] warning: Property MQ305Delay on script SFBGS00D:SQ_StarbornContainerScript attached to SQ_StarbornContainer (020522D4) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property iResetStage on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property MajorQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property AllQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to BarrettREF (00005788) cannot be initialized because the script no longer contains that property
+[15:59:42] error: Property HailingShip on script SEScript attached to SFFL_SE_RS03 (02080D2E) cannot be bound because <nullptr alias> (38) on quest SFFL_SE_RS03 (02080D2E) is not the right type
+[15:59:42] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to andrejaRef (000059A9) cannot be initialized because the script no longer contains that property
+[15:59:42] error: Property StopFollowConditions on script DefaultFollowerToggleQuestScript attached to FFCydoniaZ05 (000D6927) cannot be bound because  (000E6F6F) is not the right type
+[15:59:42] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to SarahMorganREF (00005986) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property VendorContainerKeyword01 on script sq_groups_questscript attached to SQ_Groups (001A9565) cannot be initialized because the script no longer contains that property
+[15:59:42] error: Struct variable of property ChangeLocationStages on script defaultquestchangelocationscript attached to SFFL_SE_KT01_MoldBlobs (02063A89) cannot be bound because <nullptr alias> (97) on quest SFFL_SE_KT01_MoldBlobs (02063A89) is not the right type
+[15:59:42] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property PlayerAllyFaction on script SFBGS050:SecretDoorAutoTrigger attached to SecretDoor_AutomaticTrigger (03071FE3) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property SFBGS001_WwiseEvent_QST_MQ06_VortexGate_Burst on script dlc001:sfbgs001lc06questscript attached to SFBGS001LC06 (0101D3C6) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[15:59:42] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr form> (0112A290) is not the right type
+[15:59:42] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_01 (010D262B) is not the right type
+[15:59:42] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local (010D2623) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local (010D2623) is not the right type
+[15:59:42] The type of property StatsAchievements on object Achievements_TrackedStatsScript does not match the passed-in type at creation, property skipped.
+[15:59:42] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr form> (0112A294) is not the right type
+[15:59:42] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_00 (010D2626) is not the right type
+[15:59:42] error: Property SceneScientistMarker on script SFBGS050:SFTER_MS02QuestScript attached to SFTER_MS02 (03043828) cannot be bound because <nullptr form> (03061715) is not the right type
+[15:59:42] error: Property SFBGS001MasterQuest_KillAtBlack on script dlc001:sfbgs001masterquestscript attached to SFBGS001MasterQuest (0100081B) cannot be bound because  (01001CD5) is not the right type
+[15:59:42] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property CF03 on script CFSD01_QuestScript attached to CFSD01 (001E8E2A) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[15:59:42] warning: Property SFFL_MS01_CrimeDialogue_Vote on script SFBGS00D:SFFL_MS01_QuestScript attached to SFFL_MS01_Quest (0202123F) cannot be initialized because the script no longer contains that property
+[15:59:42] VM is freezing...
+[15:59:42] VM is frozen
+[15:59:42] Reverting game...
+[15:59:42] error: Unable to bind script NewScript_MP_Test to  (0103B732) because their base types do not match
+[15:59:42] error: Unable to bind script SQ_ENV_OnHit_Burns to SQ_ENV (00248D20) because their base types do not match
+[15:59:42] error: Unable to bind script City_NA_Well01_QuestScript to City_NA_Well01 (0027071C) because their base types do not match
+[15:59:42] error: Unable to bind script OutpostShipbuilderTerminalScript to  (00299418) because their base types do not match
+[15:59:42] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[15:59:42] error: Unable to bind script dlc001:SFBGS001_VaruunWokButtonScript to  (01158076) because their base types do not match
+[15:59:42] error: Unable to bind script JS_TestScript_DeleteThis to  (0020D270) because their base types do not match
+[15:59:42] error: Unable to bind script dlc001:SFBGS001_ZGField_HazardEffectScript to  (0112A286) because their base types do not match
+[15:59:42] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000007) because their base types do not match
+[15:59:42] error: Unable to bind script TestElectrifiedWaterTriggerScript to  (001E9B90) because their base types do not match
+[15:59:42] error: Unable to bind script SFTA06:SFTA06OpenRefOnActivate to  (FD07712C) because their base types do not match
+[15:59:42] error: Unable to bind script SFTA03:SFTA03_MantisSpawnScript to  (FD045BDE) because their base types do not match
+[15:59:51] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[15:59:51] Loading game...
+[15:59:51] error: Unable to bind script SQ_GenericCrewAliasScript to alias SpawnedGenericCrew on quest SQ_Crew (002A567D) because their base types do not match
+[15:59:51] error: Unable to bind script BQ01_BarrettSceneBackupScript to alias Barrett on quest COM_Quest_Barrett_Q02 (00002FAE) because their base types do not match
+[15:59:51] error: Unable to bind script MQ305PlayerShipPilotSeatScript to alias PlayerShipPilotSeat on quest MQ305 (0024EF9C) because their base types do not match
+[15:59:51] error: Unable to bind script SFTA03:SFTA03_ZeroGDeathScript to alias Mantis on quest sfta03 (FD0421BE) because their base types do not match
+[15:59:51] error: Property StopFollowConditions on script DefaultFollowerToggleQuestScript attached to FFCydoniaZ05 (000D6927) cannot be bound because  (000E6F6F) is not the right type
+[15:59:51] warning: Property SFFL_MS01_CrimeDialogue_Vote on script SFBGS00D:SFFL_MS01_QuestScript attached to SFFL_MS01_Quest (0202123F) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property SFBGS001LC60Int02 on script dlc001:SFBGS001_MQIN_FollowerWaitScript attached to alias Player on quest SFBGS001_MQIN (0110AAD5) cannot be initialized because the script no longer contains that property
+[15:59:51] error: Property CombatTargets on script bescript attached to SFFL_BE_RS03 (02070178) cannot be bound because <nullptr alias> (51) on quest SFFL_BE_RS03 (02070178) is not the right type
+[15:59:51] warning: Property RewardAmount on script COM_CoraBookRemovalScript attached to alias Cora on quest COM_Companion_SamCoe_CoraCoe_Handler (00187BF1) cannot be initialized because the script no longer contains that property
+[15:59:51] error: Property SceneScientistMarker on script SFBGS050:SFTER_MS02QuestScript attached to SFTER_MS02 (03043828) cannot be bound because <nullptr form> (03061715) is not the right type
+[15:59:51] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[15:59:51] error: Property StorageContainer on script dlc001:SFBGS001_Z03_HoarderScript attached to alias Trash on quest SFBGS001_VkaiZ03b (01040788) cannot be bound because  (0103E178) is not the right type
+[15:59:51] warning: Property MQ305Delay on script SFBGS00D:SQ_StarbornContainerScript attached to SQ_StarbornContainer (020522D4) cannot be initialized because the script no longer contains that property
+[15:59:51] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local (010D2623) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local (010D2623) is not the right type
+[15:59:51] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to andrejaRef (000059A9) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property VendorContainerKeyword01 on script sq_groups_questscript attached to SQ_Groups (001A9565) cannot be initialized because the script no longer contains that property
+[15:59:51] error: Struct variable of property ChangeLocationStages on script defaultquestchangelocationscript attached to SFFL_SE_KT01_MoldBlobs (02063A89) cannot be bound because <nullptr alias> (97) on quest SFFL_SE_KT01_MoldBlobs (02063A89) is not the right type
+[15:59:51] The type of property StatsAchievements on object Achievements_TrackedStatsScript does not match the passed-in type at creation, property skipped.
+[15:59:51] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr form> (0112A294) is not the right type
+[15:59:51] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_00 (010D2626) is not the right type
+[15:59:51] warning: Property iResetStage on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property MajorQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property AllQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property JemisonOrbit on script SFBGS00D:SSFL_SE_EC07_PlayerAliasScript attached to alias Player on quest SFFL_SE_EC07 (0205CE32) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property iStageToSet on script RI07_OperatingTableAliasScript attached to alias InternalNeuroampCase on quest RI07 (0018B718) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property SFBGS001_WwiseEvent_QST_MQ06_VortexGate_Burst on script dlc001:sfbgs001lc06questscript attached to SFBGS001LC06 (0101D3C6) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property PlayerAllyFaction on script SFBGS050:SecretDoorAutoTrigger attached to SecretDoor_AutomaticTrigger (03071FE3) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to SarahMorganREF (00005986) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[15:59:51] error: Property SFBGS001MasterQuest_KillAtBlack on script dlc001:sfbgs001masterquestscript attached to SFBGS001MasterQuest (0100081B) cannot be bound because  (01001CD5) is not the right type
+[15:59:51] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[15:59:51] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr form> (0112A290) is not the right type
+[15:59:51] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_01 (010D262B) is not the right type
+[15:59:51] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to BarrettREF (00005788) cannot be initialized because the script no longer contains that property
+[15:59:51] error: Property HailingShip on script SEScript attached to SFFL_SE_RS03 (02080D2E) cannot be bound because <nullptr alias> (38) on quest SFFL_SE_RS03 (02080D2E) is not the right type
+[15:59:51] warning: Property CF03 on script CFSD01_QuestScript attached to CFSD01 (001E8E2A) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property iStageToSet on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[15:59:51] warning: Property myQuest on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[15:59:51] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[15:59:54] VM is thawing...
+[15:59:54] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+stack:
+	[<nullptr form> (002A3959)].Scene.IsPlaying() - "<native>" Line ?
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.IsNearImportantScene() - "CompanionAffinityEventsScript.psc" Line 850
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.SendAffinityEvent() - "CompanionAffinityEventsScript.psc" Line 832
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.OnMagicEffectApply() - "CompanionAffinityEventsScript.psc" Line 458
+[15:59:54] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+stack:
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.IsNearImportantScene() - "CompanionAffinityEventsScript.psc" Line 850
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.SendAffinityEvent() - "CompanionAffinityEventsScript.psc" Line 832
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.OnMagicEffectApply() - "CompanionAffinityEventsScript.psc" Line 458
+[15:59:54] SkTr_Harness005 SKTR|H005|START session=midsave mode=CHECK_SAVE when=load save=SkTr005_mid method=byname
+[15:59:54] error: Cannot register for an event from a None object
+stack:
+	[SFBGS003_MB_EliteBounty01_WantedDead (FD00004A)].SFBGS003_SQ_Bounty_QuestScript.RegisterForRemoteEvent() - "<native>" Line ?
+	[SFBGS003_MB_EliteBounty01_WantedDead (FD00004A)].SFBGS003_SQ_Bounty_QuestScript.OnQuestInit() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 97
+[15:59:54] error: Cannot register for an event from a None object
+stack:
+	[SFBGS003_MB_EliteBounty01_WantedDead (FD00004A)].SFBGS003_SQ_Bounty_QuestScript.RegisterForRemoteEvent() - "<native>" Line ?
+	[SFBGS003_MB_EliteBounty01_WantedDead (FD00004A)].SFBGS003_SQ_Bounty_QuestScript.OnQuestInit() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 98
+[15:59:54] error: Cannot register for an event from a None object
+stack:
+	[SFBGS003_MB_EliteBounty01_WantedDead (FD00004A)].SFBGS003_SQ_Bounty_QuestScript.RegisterForRemoteEvent() - "<native>" Line ?
+	[SFBGS003_MB_EliteBounty01_WantedDead (FD00004A)].SFBGS003_SQ_Bounty_QuestScript.OnQuestInit() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 99
+[15:59:54] [Core] init SkTr_Core
+[15:59:54] error: Cannot call AllowPCDialogue() on a None object, aborting function call
+stack:
+	[sfta03 (FD0421BE)].SFTA03:SFTA03QuestScript.OlegTalk() - "SFTA03QuestScript.psc" Line 389
+	[SFTA03_MiscSupport (FD0421BD)].SFTA03:Fragments:Quests:QF_SFTA03_MiscSupport_FD0121BD.Fragment_Stage_0150_Item_00() - "QF_SFTA03_MiscSupport_FD0121BD.psc" Line 96
+[15:59:54] error:  (0024D02B): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+stack:
+	[ (0024D02B)].ObjectReference.PlayAnimation() - "<native>" Line ?
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShield() - "LandingPadBlastShields.psc" Line 107
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShields() - "LandingPadBlastShields.psc" Line 97
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.OnCellLoad() - "LandingPadBlastShields.psc" Line 33
+[15:59:54] error: Cannot call SetOverrideName() on a None object, aborting function call
+stack:
+	[alias PrimaryRef on quest SFBGS003_MB_EliteBounty01_WantedDead (FD00004A)].SFBGS003:SFBGS003_SQ_BountyMission_AliasScript.RenameBountyTarget() - "SFBGS003_SQ_BountyMission_AliasScript.psc" Line 189
+	[alias PrimaryRef on quest SFBGS003_MB_EliteBounty01_WantedDead (FD00004A)].SFBGS003:SFBGS003_SQ_BountyMission_AliasScript.OnAliasInit() - "SFBGS003_SQ_BountyMission_AliasScript.psc" Line 68
+[15:59:54] error:  (0024D02E): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+stack:
+	[ (0024D02E)].ObjectReference.PlayAnimation() - "<native>" Line ?
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShield() - "LandingPadBlastShields.psc" Line 107
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShields() - "LandingPadBlastShields.psc" Line 97
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.OnCellLoad() - "LandingPadBlastShields.psc" Line 33
+[15:59:54] error: Na_Terminal_SSNNRef (0025E05A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+stack:
+	[Na_Terminal_SSNNRef (0025E05A)].TerminalScript.PlayAnimationAndWait() - "<native>" Line ?
+	[Na_Terminal_SSNNRef (0025E05A)].TerminalScript.CheckOpenState() - "TerminalScript.psc" Line 155
+	[Na_Terminal_SSNNRef (0025E05A)].TerminalScript.OnTimer() - "TerminalScript.psc" Line 137
+[15:59:54] error: Cannot call SetValue() on a None object, aborting function call
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.SetBountyWantedAV() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 166
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestStarted() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 104
+[15:59:54] error: Cannot call AddKeyword() on a None object, aborting function call
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.SetBountyWantedAV() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 169
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestStarted() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 104
+[15:59:54] error: Cannot call AddKeyword() on a None object, aborting function call
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.SetBountyWantedAV() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 174
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestStarted() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 104
+[15:59:54] error: Cannot register for an event from a None object
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.RegisterForRemoteEvent() - "<native>" Line ?
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestInit() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 97
+[15:59:54] error: Cannot register for an event from a None object
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.RegisterForRemoteEvent() - "<native>" Line ?
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestInit() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 98
+[15:59:54] error: Cannot register for an event from a None object
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.RegisterForRemoteEvent() - "<native>" Line ?
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestInit() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 99
+[15:59:54] SkTr_Harness005 SKTR|H005|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[15:59:54] SkTr_Harness005 SKTR|H005|core-present|PASS skiptracer.esm
+[15:59:54] SkTr_Harness005 SKTR|H005|core-form|PASS id=2048
+[15:59:54] SkTr_Harness005 SKTR|H005|NOTE homeship=None
+[15:59:54] error: Cannot call Enable() on a None object, aborting function call
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnStageSet() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 114
+[15:59:54] warning: Assigning None to a non-object variable named "::temp21"
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnStageSet() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 114
+[15:59:54] error: Cannot calculate distance between and object and None
+stack:
+	[ (00064EEA)].sq_shipservicesactorscript.getDistance() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 83
+[15:59:55] error:  (0024D02D): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+stack:
+	[ (0024D02D)].ObjectReference.PlayAnimation() - "<native>" Line ?
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShield() - "LandingPadBlastShields.psc" Line 107
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShields() - "LandingPadBlastShields.psc" Line 97
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.OnCellLoad() - "LandingPadBlastShields.psc" Line 33
+[15:59:55] error:  (00064EEA): cannot be moved to a None object's location.
+stack:
+	[ (00064EEA)].sq_shipservicesactorscript.MoveTo() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 84
+[15:59:55] error: Cannot calculate distance between and object and None
+stack:
+	[ShipServices_ClinicRef (0014A7FF)].sq_shipservicesactorscript.getDistance() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 92
+[15:59:55] [Core] waiting for the player's home ship before init
+[15:59:55] error: ShipServices_ClinicRef (0014A7FF): cannot be moved to a None object's location.
+stack:
+	[ShipServices_ClinicRef (0014A7FF)].sq_shipservicesactorscript.MoveTo() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 93
+[15:59:55] error:  (0024D02C): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+stack:
+	[ (0024D02C)].ObjectReference.PlayAnimation() - "<native>" Line ?
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShield() - "LandingPadBlastShields.psc" Line 107
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShields() - "LandingPadBlastShields.psc" Line 97
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.OnCellLoad() - "LandingPadBlastShields.psc" Line 33
+[15:59:55] error: Cannot calculate distance between and object and None
+stack:
+	[ (001433E7)].sq_shipservicesactorscript.getDistance() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 99
+[15:59:55] error:  (001433E7): cannot be moved to a None object's location.
+stack:
+	[ (001433E7)].sq_shipservicesactorscript.MoveTo() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 100
+[16:00:02] SkTr_Harness005 SKTR|H005|NOTE save requested name=SkTr005_mid method=byname
+[16:00:02] SkTr_Harness005 SKTR|H005|NOTE run of session VANILLA resumed from the save and ended (now midsave)
+[16:01:12] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[16:01:39] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[16:04:08] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[16:04:25] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[16:04:52] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[16:05:15] SkTr_Harness005 SKTR|H005|core-ready|FAIL waited=300.000000
+[16:05:15] SkTr_Harness005 SKTR|H005|NOTE homeship=None
+[16:05:35] SkTr_Harness005 SKTR|H005|core-still-ready|FAIL after settle=20.000000
+[16:05:35] VM is freezing...
+[16:05:35] VM is frozen
+[16:05:35] Saving game...
+[16:05:35] VM is thawing...
+[16:05:43] SkTr_Harness005 SKTR|H005|NOTE save requested name=SkTr005_mid method=byname
+[16:05:43] SkTr_Harness005 SKTR|DONE|H005|mode=CHECK_SAVE when=load pass=3 fail=2

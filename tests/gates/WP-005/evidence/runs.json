@@ -1,0 +1,47 @@
+{
+ "format": "sktr-wp005-runs/1",
+ "sessions": {
+  "midsave": {
+   "bat": [
+    "load SkTr005_vanilla"
+   ],
+   "exit": 1,
+   "finished_utc": "2026-12-10T22:05:49Z",
+   "log_pex_sha256": "1be1369e5cd6e708ac77df587892a9170888022f7389d396c7451b955942d7c6",
+   "mode": "CHECK_SAVE",
+   "papyrus_copied": true,
+   "release": false,
+   "save_stem": "SkTr005_mid",
+   "started_utc": "2026-12-10T21:59:10Z",
+   "variant_sha256": "9e37ad8c968b317d7f524e153f96c40613365765bb21740ddce8b3ed82cd7a1f"
+  },
+  "scratch": {
+   "bat": [
+    "coc NewAtlantisSpaceport"
+   ],
+   "exit": 1,
+   "finished_utc": "2026-12-10T21:58:53Z",
+   "log_pex_sha256": "1be1369e5cd6e708ac77df587892a9170888022f7389d396c7451b955942d7c6",
+   "mode": "FIRST",
+   "papyrus_copied": true,
+   "release": false,
+   "started_utc": "2026-12-10T21:52:18Z",
+   "variant_sha256": "799c9923b008410cf7e7a73718235d877165c9b6284dcb85c259be84ae37c751"
+  },
+  "vanilla": {
+   "bat": [
+    "coc NewAtlantisSpaceport"
+   ],
+   "exit": 0,
+   "finished_utc": "2026-12-10T21:52:18Z",
+   "log_pex_sha256": "1be1369e5cd6e708ac77df587892a9170888022f7389d396c7451b955942d7c6",
+   "mode": "VANILLA",
+   "papyrus_copied": true,
+   "plugins_restored": true,
+   "release": false,
+   "save_stem": "SkTr005_vanilla",
+   "started_utc": "2026-12-10T21:51:15Z",
+   "variant_sha256": "fc109d0d5a11408c2716e39f9841d005831ed8b34376f01cf295269608b1feb2"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+[15:59:54] SkTr_Harness005 log opened (PC-64)
+[15:59:54] SKTR|H005|START session=midsave mode=CHECK_SAVE when=load save=SkTr005_mid method=byname
+[15:59:54] SKTR|H005|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[15:59:54] SKTR|H005|core-present|PASS skiptracer.esm
+[15:59:54] SKTR|H005|core-form|PASS id=2048
+[15:59:54] SKTR|H005|NOTE homeship=None
+[16:00:02] SKTR|H005|NOTE save requested name=SkTr005_mid method=byname
+[16:00:02] SKTR|H005|NOTE run of session VANILLA resumed from the save and ended (now midsave)
+[16:05:15] SKTR|H005|core-ready|FAIL waited=300.000000
+[16:05:15] SKTR|H005|NOTE homeship=None
+[16:05:35] SKTR|H005|core-still-ready|FAIL after settle=20.000000
+[16:05:43] SKTR|H005|NOTE save requested name=SkTr005_mid method=byname
+[16:05:43] SKTR|DONE|H005|mode=CHECK_SAVE when=load pass=3 fail=2

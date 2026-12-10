@@ -44,20 +44,20 @@ Scope: on bor (E:\SkipTracerDev\repo, cmd.exe as WP-002 recorded, Python only th
   EXPECT: DEV BUILD OK scripts=17
   EVIDENCE: automatic-evidence=v1; definition-sha256=ba80cbea7202583e1a06bf6f3ade1d2db0f28432b4307fc62968c4e231e244bf; exit=0; EXPECT=matched; output-sha256=18e88f7986dbbbb59d78d107bdd6899dbd22b04ba8cdbd013f00aec829dc5c8a; output-bytes=31; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B8: (PC free) SF1Edit's header gate on the built SkipTracer.esm passes: medium master, masters exactly the two, own IDs in range (bor-run X1)
+- [x] B8: (PC free) SF1Edit's header gate on the built SkipTracer.esm passes: medium master, masters exactly the two, own IDs in range (bor-run X1)
   CHECK: node tools/gates/wp-004/check-header.mjs tests/gates/WP-005/evidence/core-headergate.txt --file SkipTracer.esm
   EXPECT: HEADER GATE OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=2536ff52bd8b79f27829d6841c22b0c139ddbdfa3d85e45f8ac157887ae0c00f; exit=0; EXPECT=matched; output-sha256=a0fb45f953f5e9add07374971a1357dd294ade742ddd35664b3f5d0bf04a741c; output-bytes=30; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B9: (PC free) the SF1Edit text dump of SkipTracer.esm is split into plugin/dump/SkipTracer.esm with every record (the dump tools/build.ps1's closure check reads) (bor-run X1)
+- [x] B9: (PC free) the SF1Edit text dump of SkipTracer.esm is split into plugin/dump/SkipTracer.esm with every record (the dump tools/build.ps1's closure check reads) (bor-run X1)
   CHECK: node tools/gates/wp-004/check-split.mjs tests/gates/WP-005/evidence/core-dump.txt --file SkipTracer.esm
   EXPECT: SPLIT DUMP OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=dbf6ed2535d13aa004c0bfd95ba72207181ebfed47b7ee1d43823e4d3b936b6f; exit=0; EXPECT=matched; output-sha256=5e3645089cc3375dbdb474393c304db550e75af1ff73f6ed68ba5c5b5f11918b; output-bytes=66; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B10: (PC free) the SF1Edit dump shows no record of SkipTracer.esm that overrides a vanilla record (bor-run X1)
+- [x] B10: (PC free) the SF1Edit dump shows no record of SkipTracer.esm that overrides a vanilla record (bor-run X1)
   CHECK: node tools/gates/wp-004/check-no-overrides.mjs tests/gates/WP-005/evidence/core-dump.txt --file SkipTracer.esm
   EXPECT: NO VANILLA OVERRIDES
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=0e43cecc0b919164fb3ca6f15c978185a320837c119fb13a701a33ff124519b2; exit=0; EXPECT=matched; output-sha256=82c34c6e17cc304ac8689aefa6ac6d265630bb1ab7a0f14eba0bfacf6e514ca3; output-bytes=28; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [ ] B11: (PC free) every session of the default chain ran in its mode, ended DONE with no FAIL line, quit by itself and left its own Papyrus log (bor-run X2)
   CHECK: node tools/gates/wp-005/check-sessions.mjs --sessions vanilla,scratch,midsave,reload1,reload2,reload3,reload4,reload5,quitb,shot,flagsrel --mode vanilla:VANILLA --mode scratch:FIRST --mode midsave:CHECK_SAVE --mode reload5:CHECK_SAVE --mode quitb:CHECK_SETDEBUG_SAVE --mode shot:SHOT --mode flagsrel:FIRST
@@ -89,10 +89,10 @@ Scope: on bor (E:\SkipTracerDev\repo, cmd.exe as WP-002 recorded, Python only th
   EXPECT: INIT LOG OK
   EVIDENCE: pending
 
-- [ ] B17: (PC free) acceptance "only SkTr_Core acts at start and calls the others' Init() in the section 2.10 order (runnable on evidence files: the order of the init lines)" on the mid-save install (the scratch start's order is in B12) (bor-run X2)
+- [x] B17: (PC free) acceptance "only SkTr_Core acts at start and calls the others' Init() in the section 2.10 order (runnable on evidence files: the order of the init lines)" on the mid-save install (the scratch start's order is in B12) (bor-run X2)
   CHECK: node tools/gates/wp-005/check-init-log.mjs --only order tests/gates/WP-005/evidence/sessions/midsave/papyrus.log
   EXPECT: INIT LOG OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=4a2702c74fa704618f18b01d89fc50847f5ffff3027e07834a38dd4ced64498c; exit=0; EXPECT=matched; output-sha256=0b3870304dbc27debb016a85f2cd36946c15809a456aab327ff3234ff2ee08a9; output-bytes=57; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [ ] B18: (PC free) acceptance "with debug mode on, a debug Message shows on load" (log half): the load with SkTr_G_DebugMode set to 1 logs "[Core] debug message shown on load" and the load before it, with debug mode off, does not (bor-run X2)
   CHECK: node tools/gates/wp-005/check-sessions.mjs --sessions quitb,shot --expect "shot:\[core\] debug message shown on load" --absent "quitb:\[core\] debug message shown on load"
@@ -126,9 +126,9 @@ Scope: on bor (E:\SkipTracerDev\repo, cmd.exe as WP-002 recorded, Python only th
 - [x] B25: (windowless) no file the bor session commits for WP-005 holds the banned word, a Windows user folder other than the redacted one, a Steam ID or an e-mail address (bor-run C3)
   CHECK: node tools/gates/wp-004/check-hygiene.mjs --paths tests/gates/WP-005/evidence,plugin/SkipTracer,plugin/dump/SkipTracer.esm,plugin/SkipTracer.esm.sha256,plugin/harvest-manifest.json,docs/parts/WP-005/compile-flags.md
   EXPECT: WP004 HYGIENE OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=2ac101a955568bf24f24f46ad02376011cb276cd375ca7227e238fbd7113eff0; exit=0; EXPECT=matched; output-sha256=cbc25f61dc22793a9483de74852352498c551ecf6a937450a74c8783946c6fe4; output-bytes=26; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=2ac101a955568bf24f24f46ad02376011cb276cd375ca7227e238fbd7113eff0; exit=0; EXPECT=matched; output-sha256=5be6b14f8a5c940449c77ff0fb94e3de49d5a335af332b29b9c7d656ea68301c; output-bytes=27; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B26: (windowless) every file of the record export plugin/SkipTracer and of the split dump plugin/dump/SkipTracer.esm is in git (staged or committed): the repo's "*.esm" ignore rule also matches their record folders, so bor-run C4 adds them with git add -f before this check
+- [x] B26: (windowless) every file of the record export plugin/SkipTracer and of the split dump plugin/dump/SkipTracer.esm is in git (staged or committed): the repo's "*.esm" ignore rule also matches their record folders, so bor-run C4 adds them with git add -f before this check
   CHECK: node tools/gates/wp-005/check-tracked.mjs --paths plugin/SkipTracer,plugin/dump/SkipTracer.esm
   EXPECT: TRACKED OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=d91353adb861b4ac03ae5fdba2f11ec4d7434c7ad6316c3e871f4ebbcb3f01ab; exit=0; EXPECT=matched; output-sha256=f941605ace89566d66779ccfe20225cede840bc687069d620f084446feceb04f; output-bytes=20; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries

@@ -1,0 +1,52 @@
+records:
+  - kind: Quest
+    editorId: SkTr_Example_Quest
+    name: Example quest
+    flags: [StartGameEnabled, RunOnce]
+    priority: 50
+    scripts:
+      - name: SkTr:Example:ExampleQuest
+        properties:
+          - {name: SkTr_Msg, type: object, value: SkTr_Example_Msg_Notice}
+          - {name: SkTr_Tuning, type: object, value: SkTr_Example_G_Tuning}
+          - {name: SkTr_Count, type: int, value: 3}
+          - {name: SkTr_Scale, type: float, value: 1.5}
+          - {name: SkTr_Debug, type: bool, value: false}
+          - {name: SkTr_Tag, type: string, value: example}
+          - {name: SkTr_PlayerRace, type: object, value: "2BBC09:Starfield.esm"}
+    stages:
+      - {index: 0, log: Started}
+      - {index: 10, log: The example fragment ran., fragment: OnStage10()}
+      - {index: 100, completeQuest: true, log: Done., fragment: OnDone()}
+    objectives:
+      - {index: 10, text: Read the example notice}
+    aliases:
+      - {id: 0, name: Hunter, flags: [Optional, AllowReuseInQuest], uniqueActor: SkTr_Example_Npc_Templated}
+      - {id: 1, name: Vanilla, flags: [Optional], uniqueActor: "06631A:Starfield.esm"}
+      - {id: 2, type: location, name: HuntLocation, flags: [Optional]}
+    topics:
+      - editorId: SkTr_Example_Topic_Line
+        category: Scene
+        subtype: CustomScene
+        subtypeName: CustomScene
+        responses:
+          - editorId: SkTr_Example_Info_Line
+            speaker: SkTr_Example_Npc_Templated
+            lines:
+              - text: An example line, voiced from our own voice folder by WEM File number.
+                wemFile: 0x0031BBE8
+                emotion: SkTr_Example_KW_Emotion
+            conditions:
+              - {function: GetStage, quest: SkTr_Example_Quest, op: GreaterThanOrEqualTo, value: 10}
+              - {function: GetGlobalValue, global: SkTr_Example_G_DataVersion, op: EqualTo, value: 1, or: true}
+              - {function: GetIsID, ref: SkTr_Example_Npc_Templated}
+              - {function: GetStageDone, quest: SkTr_Example_Quest, stage: 10}
+              - {function: GetInFaction, faction: SkTr_Example_HunterFaction}
+            setStageOnEnd: 100
+      - editorId: SkTr_Example_Topic_Misc
+        priority: 60
+        responses:
+          - editorId: SkTr_Example_Info_Plain
+            lines: [A plain unvoiced line.]
+            conditions:
+              - {function: GetQuestRunning, quest: SkTr_Example_Quest}

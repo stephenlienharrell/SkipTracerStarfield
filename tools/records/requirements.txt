@@ -1,0 +1,4 @@
+# Pinned Python packages for tools\records\ (WP-141 leaf 141.3). Install into the repo venv on bor:
+#   E:\SkipTracerDev\repo\.venv\Scripts\python.exe -m pip install -r E:\SkipTracerDev\repo\tools\records\requirements.txt
+# PyYAML reads the record specs (YAML 1.1 safe loader). Wheels exist for CPython 3.12/3.13 win_amd64 and manylinux.
+PyYAML==6.0.3

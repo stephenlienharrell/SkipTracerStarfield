@@ -1,0 +1,113 @@
+# tools/records: records as code (WP-141 leaf 141.3)
+
+The generator writes Skip Tracer's plugin records from text specs instead of the Creation Kit. It grew out of the
+WP-205 P5 probe (`tools/pc/probe/mutagen/`), where Mutagen.Bethesda.Starfield 0.54.4 wrote a quest with a script,
+a property and a stage fragment, a dialogue topic and INFO, a message, a terminal and an NPC; Spriggit 0.41.0
+round-tripped the file byte for byte; SF1Edit read it back; and the game ran it (`tests/gates/WP-205/evidence/P5/`).
+
+```
+specs (YAML/JSON, plugin/records/)        python sktr_records.py plan
+  -> plan.json + formids.lock.json        (validated, deterministic, FormIDs locked)
+  -> SkipTracer.esp                       C# SkTrRecords write (Mutagen)          authoring mode B work file
+  -> dump.json -> verify                  C# SkTrRecords dump + the diff check    every planned field read back
+  -> SkipTracer.esm                       convert: Master + Medium flags only      the medium master that ships
+  -> header check                         masters only Starfield.esm, SFBGS003.esm
+  -> fragments (.psc)                     stage fragments, one call each           then PapyrusCompiler
+  -> Spriggit round trip + diff           plugin/SkipTracer/ review text
+```
+
+`python tools/records/sktr_records.py build` runs the whole chain. Each step also runs on its own (see the module
+docstring of `sktr_records.py`).
+
+## Setup
+
+- Python 3.12+ with `pip install -r tools/records/requirements.txt` (PyYAML 6.0.3). On bor use the repo venv.
+- .NET 10 SDK for the C# half (`global.json` pins 10.0.100, roll forward within 10.0). The generator finds it from
+  `SKTR_DOTNET`, the config's `bor.dotnetRoot`, or `PATH`. The first build restores Mutagen.Bethesda.Starfield
+  0.54.4 from NuGet (exact pins: `[x.y.z]`).
+- Game data is optional: without it the master styles come from the config (Starfield.esm full, SFBGS003.esm
+  medium). It is needed only to copy a vanilla NPC (`copyFrom`). The default path is the config's `bor.gameData`;
+  `--data none` turns it off.
+- Spriggit.CLI 0.41.0 with the `Spriggit.Yaml.Starfield` 0.41.0 package for the export step (`bor.spriggitCli`).
+
+`records.config.json` holds the plugin names, the spec folder (`plugin/records/`), the lock file, the allowed
+masters and their styles, the FormID range of a medium master (`000800`-`00FFFF`), and the pinned versions.
+
+## Specs
+
+Every `*.yaml`, `*.yml` and `*.json` file under the spec folder (recursive, sorted by path) holds
+`records: [...]`. A record names its `kind` and `editorId` (`SkTr_` prefix, letters, digits, `_`). References to
+our own records use EditorIDs; references to vanilla records use the plugin-local ID and the plugin name, for
+example `2BBC09:Starfield.esm` or `052D:SFBGS003.esm` (never a load-order `FD...` ID). `tools/records/examples/`
+has one of everything. Unknown fields are errors, so a typo never silently drops data.
+
+| Kind | Fields (all optional unless marked) |
+|---|---|
+| `Global` | `value` (number), `constant` |
+| `Keyword` | `name`, `keywordType` (Keyword.TypeEnum, default None), `notes` |
+| `Faction` | `name`, `flags`, `relations` [{`target`*, `reaction`, `modifier`}], `ranks` [{`number`, `male`, `female`}] |
+| `Message` | `text`*, `name` (title), `flags` (`MessageBox` needed with `buttons`), `ownerQuest`, `displayTime`, `buttons` |
+| `Quest` | `name`, `flags`, `priority`, `questType`, `scripts` [{`name`*, `properties` [{`name`*, `type`* object/int/float/bool/string, `value`}]}], `fragmentCastTo`, `stages` [{`index`*, `flags`, `log`, `note`, `completeQuest`, `failQuest`, `fragment` (one call, e.g. `OnStage10()`)}], `objectives` [{`index`*, `text`*, `flags`}], `aliases`, `topics` |
+| `QuestReferenceAlias` | in `aliases`: `id`*, `name`*, `flags`, `uniqueActor`, `forcedReference` (a vanilla placed ref by FormKey only) |
+| `QuestLocationAlias` | in `aliases` with `type: location`: `id`*, `name`*, `flags`, `specificLocation` |
+| `DialogTopic` | in a quest's `topics`: `editorId`*, `name`, `priority` (50), `category` (Misc), `subtype` (Custom), `subtypeName` (Custom), `flags`, `responses` |
+| `DialogResponses` | in a topic's `responses` (one INFO each): `editorId`*, `lines`* [text, or {`text`*, `wemFile`, `emotion`, `scriptNotes`}], `prompt`, `speaker`, `conditions`, `setStageOnBegin`, `setStageOnEnd` |
+| `Npc` | `name`, `shortName`, `flags`, `factions` [{`faction`*, `rank`}], `keywords`, `voice`, and either `template`* + `race`* (+ `useTemplateActors`, default all) or `copyFrom`* (needs game data; null fields keep the source's values) |
+| `TerminalMenu` | `name`, `style`, `showBodyText`, `buttonStyle`, `bodyTexts`, `items` [{`id`, `text`*, `shortText`, `flags`, `action` displayText/submenu/returnToPrevious/returnToDesktop/forceRedraw, `displayText`, `submenu`}] |
+| `Terminal` | `name`, `menu`* |
+
+Enum and flag names are Mutagen's (`schema/enums.json`, extracted from Mutagen 0.54.4 by
+`schema/extract_enums.py`). Flags are lists of single-bit names. Conditions (INFO only): `function` one of
+GetStage, GetStageDone (+`stage`), GetGlobalValue, GetIsID, GetQuestRunning, GetInFaction, with the matching
+`quest` / `global` / `ref` / `faction`, plus `op` (CompareOperator), `value`, `runOn`, `or`.
+
+## FormIDs
+
+`plugin/records/formids.lock.json` maps every EditorID to its local FormID and kind. A new EditorID gets the next
+free ID; one that leaves the specs moves to `retired` and its ID is never given to another record; if it comes
+back it gets its old ID. A FormID never changes kind. `plan --frozen` (use it in release builds) fails instead
+of changing the lock. Commit the lock with the specs: saves, voice files and FaceGen are keyed on FormIDs.
+
+## Rules the validator enforces
+
+`SkTr_` prefix; never the banned word of AGENTS.md (D131); records are always new (no `formKey`/`override`, D26);
+masters only Starfield.esm and SFBGS003.esm (D214) with local IDs in range for each master's style; no cells or
+placed references (D26; the holding cell and its actors stay a CK step); fragments hold one call (B3); message
+boxes for player text with buttons (console-safe UI); unknown fields, kinds and enum names are errors.
+
+## Not supported (rejected with E_UNSUPPORTED)
+
+| id | What | Route |
+|---|---|---|
+| `scenes` | Scenes (SCEN) | first unproven case: a later WP-141 leaf or WP-023 proves a Mutagen scene on bor; the CK until then |
+| `quest-scenes-field` | `scenes` inside a quest spec | as scenes |
+| `dialog-branches` | Dialogue branches (DLBR), player topic trees | the CK until a leaf proves branch + player topic in game |
+| `info-fragments` | INFO script fragments (TIF_) and INFO scripts | `setStageOnBegin`/`setStageOnEnd` plus a quest stage fragment; INFO fragments stay in the CK |
+| `terminal-scripts` | Scripts and fragments on terminals and terminal menus | later leaf; the CK meanwhile |
+| `alias-scripts` | Scripts on quest aliases | later leaf; script on the quest with GetAlias, or the CK |
+| `alias-other-kinds` | Collection, external and created-reference alias fills | later leaf or the CK |
+| `objective-targets` | Quest objective targets (QSTA) | later leaf; the CK meanwhile |
+| `other-conditions` | Condition functions outside the six above | add the function to `Conditions.cs` with a test, or the CK |
+| `packages` | AI packages (PACK) | the CK |
+| `story-manager` | Story Manager nodes | later leaf; the CK meanwhile |
+| `leveled-npcs` | Leveled NPC lists (LVLN) | later leaf; the CK meanwhile |
+| `faction-crime-vendor` | Faction crime values, vendor data, prisons | later leaf; the CK meanwhile |
+| `message-button-conditions` | Conditions on message buttons | later leaf; the CK meanwhile |
+| `navmesh` | Navmesh generation and finalize | CK GUI in a Stephen block (WP-205 P4: the switches never exit) |
+| `facegen` | Face morphs, FaceGen, head parts | CK bake (WP-205 P4) or a templated NPC that needs no bake |
+| `lip-files` | Lip files for INFO lines | CK GUI FaceFX compiler (WP-205 P8 failed) or ship without lips |
+
+Also outside the generator: cells and placed references (rejected with E_PLACED_REF), list and struct script
+properties, ship records, and anything else not in the table of kinds. A voiced INFO is written (WEM File number)
+but its playback from our own voice folder is still to be shown in game (leaf 141.5, WP-023).
+
+## Tests
+
+- Cloud: `python -m unittest discover -s tools/records/tests -t tools/records/tests` (planner, validator, lock,
+  convert, header, verify, fragments, Spriggit step with `tests/fake_spriggit.py`, CLI, fixture freshness).
+  `tests/make_fixtures.py` regenerates the gate fixtures under `tests/gates/WP-141/records/fixtures/`.
+- .NET host: `python tools/records/run_dotnet_tests.py` builds both projects, runs the in-memory Mutagen round-trip
+  tests (`SkTrRecords.Tests`: write, read back, dump equals plan; work-file header; byte-identical rewrite; the
+  converted `.esm` reads back; a lost VMAD property is caught; fragment shape as in P5), and writes
+  `tests/gates/WP-141/records/evidence/dotnet-test.json` bound to the C# source hash.
+- Gates: `tests/gates/WP-141/leaf-wp-141.3.md` (scripts in `tools/gates/wp-141/records/`).

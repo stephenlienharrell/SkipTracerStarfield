@@ -1,0 +1,20 @@
+{
+ "notes": "JSON specs work as well as YAML. Vanilla FormKeys here are from the WP-205 P5 evidence (tests/gates/WP-205/evidence/P5): Crowd_NA_Man_Coffee 06631A, HumanCrowdRace 2BBC09, GenericCrowdMale04 01E43D.",
+ "records": [
+  {"kind": "Npc", "editorId": "SkTr_Example_Npc_Templated", "name": "Example Hunter", "shortName": "Hunter",
+   "race": "2BBC09:Starfield.esm", "template": "06631A:Starfield.esm",
+   "useTemplateActors": ["Traits", "Stats", "AiData", "AiPackages", "ModelOrAnimation", "Inventory", "DefPackList", "AttackData"],
+   "flags": ["Unique"], "factions": [{"faction": "SkTr_Example_HunterFaction", "rank": 1}],
+   "keywords": ["SkTr_Example_KW_Hunter"], "voice": "01E43D:Starfield.esm"},
+  {"kind": "Npc", "editorId": "SkTr_Example_Npc_Copy", "name": "Example Copy", "copyFrom": "06631A:Starfield.esm"},
+  {"kind": "TerminalMenu", "editorId": "SkTr_Example_TM_Root", "name": "Example terminal",
+   "bodyTexts": ["Welcome to the example terminal."],
+   "items": [
+     {"id": 1, "text": "Read the notice", "action": "displayText", "displayText": "The notice text."},
+     {"id": 2, "text": "Records", "action": "submenu", "submenu": "SkTr_Example_TM_Sub"},
+     {"id": 3, "text": "Log off", "action": "returnToDesktop"}]},
+  {"kind": "TerminalMenu", "editorId": "SkTr_Example_TM_Sub", "name": "Records", "showBodyText": "Document",
+   "items": [{"id": 1, "text": "Back", "action": "returnToPrevious"}]},
+  {"kind": "Terminal", "editorId": "SkTr_Example_Terminal", "name": "Example terminal", "menu": "SkTr_Example_TM_Root"}
+ ]
+}

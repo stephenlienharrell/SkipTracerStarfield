@@ -85,7 +85,7 @@ export function scan(raw, configJson) {
   if (!/J \$Src 'packaging\/archive2-manifest\.json'/.test(code)) out.push("the archive layout is not read from the built tree's packaging/archive2-manifest.json");
   // steps
   const steps = [["generator", /\$Python @\(\$Records, 'build', '--frozen'/], ["verify-inputs", /'tools\/build\/verify-inputs\.mjs'/], ["compile", /Invoke-Native \$Compiler \$compileArgs/],
-    ["esm-check", /'tools\/build\/esm-check\.mjs'/], ["SF1Edit report gate", /'tools\/pc\/sktr_xedit\.ps1'\), 'SkTr_Report\.pas'[^\n]*'-Gate'/],
+    ["esm-check", /'tools\/build\/esm-check\.mjs'/], ["SF1Edit report gate", /'tools\/pc\/sktr_xedit\.py'\), 'run',\s*'SkTr_Report\.pas'[^)]*'--gate'/],
     ["report-line check", /'tools\/build\/report-line\.mjs'/], ["lint scripts", /console-safe\.mjs'\), '--scripts'/], ["script closure", /'tools\/build\/closure\.mjs'\), '--dump'/],
     ["debug records gate", /'tools\/build\/debug-gate\.mjs'/], ["lint staging", /console-safe\.mjs'\), '--stage'/], ["asset closures", /'tools\/build\/closure\.mjs'\), '--assets'/],
     ["Archive2", /Invoke-Step \('Archive2 ' \+ \$an\) \$Archive2 \$packArgs/], ["archive read-back", /'tools\/build\/ba2-verify\.mjs'/], ["lint package", /console-safe\.mjs'\), '--package'/],

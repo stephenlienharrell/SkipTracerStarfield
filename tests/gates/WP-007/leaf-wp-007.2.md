@@ -16,7 +16,7 @@ Scope: on bor (E:\SkipTracerDev\repo, cmd.exe as WP-002 recorded, Node from PATH
 
 - [ ] B2: (windowless) the Node BA2 reader the read-back and the package lint use reads every SFBGS003*.ba2 of the game (known version, GNRL or DX10, a name table), the bor confirmation of tools/build/ba2.mjs's format assumption (bor-run A2)
   CHECK: node tools/gates/wp-007/check-bor-evidence.mjs vanilla-ba2 --data "E:\SkipTracerDev\Stock Game\Data"
-  EXPECT: VANILLA BA2 OK archives=[1-9]
+  EXPECT: /VANILLA BA2 OK archives=[1-9]/
 
 - [x] B3: (windowless) build.ps1 -Release on bor stops with exit 3 before anything is compiled (P-01; bor-run A3)
   CHECK: node tools/gates/wp-007/check-bor-evidence.mjs exit tests/gates/WP-007/evidence/build-refusal.txt --code 3 --expect refused
@@ -25,7 +25,7 @@ Scope: on bor (E:\SkipTracerDev\repo, cmd.exe as WP-002 recorded, Node from PATH
 
 - [ ] B4: (windowless) a dev build from a clean checkout with the real PapyrusCompiler and Archive2 (-SkipXEdit) runs every step and ends BUILD OK: generator ESM, input hashes, compile without -release or -final, Node header check, lint, closure, debug records gate, staging lint, asset closures, Archive2 with read-back, package lint and manifest (bor-run A4)
   CHECK: node tools/gates/wp-007/check-bor-evidence.mjs build-log tests/gates/WP-007/evidence/build-dev1.txt
-  EXPECT: BUILD LOG OK version=dev-[0-9a-f]{7}
+  EXPECT: /BUILD LOG OK version=dev-[0-9a-f]{7}/
 
 - [x] B5: (windowless) the generator is deterministic on bor: a second dev build of the same commit gives the same SkipTracer.esm SHA-256 as the first, equal to plugin/SkipTracer.esm.sha256 (bor-run A4, A5)
   CHECK: node tools/gates/wp-007/check-bor-evidence.mjs determinism tests/gates/WP-007/evidence/build-summary-dev1.json tests/gates/WP-007/evidence/build-summary-dev2.json --record plugin/SkipTracer.esm.sha256
@@ -39,7 +39,7 @@ Scope: on bor (E:\SkipTracerDev\repo, cmd.exe as WP-002 recorded, Node from PATH
 
 - [ ] B7: (PC free) the SF1Edit report gate also fails on that override: sktr_xedit.py --gate on SkTr_Proto_WP007.esm (the same bytes, in the MO2 mod SkTr-Proto-WP007, on for this run only) exits 8 and the report counts OVERRIDES of 1 or more (bor-run B1)
   CHECK: node tools/gates/wp-007/check-bor-evidence.mjs xedit-override tests/gates/WP-007/evidence/xedit-override-run.txt tests/gates/WP-007/evidence/xedit-override-report.txt --file SkTr_Proto_WP007.esm
-  EXPECT: XEDIT OVERRIDE SEEN overrides=[1-9]
+  EXPECT: /XEDIT OVERRIDE SEEN overrides=[1-9]/
 
 - [ ] B8: (PC free) acceptance "from a clean checkout one command produces the zip": build.ps1 -Tag wp007-build-test-1 (a git worktree of the tag) runs every step including the SF1Edit report gate (REPORT LINE OK) and writes the zip into E:\SkipTracerDev\dist\wp007-build-test-1 (bor-run B2)
   CHECK: node tools/gates/wp-007/check-bor-evidence.mjs build-log tests/gates/WP-007/evidence/build-tag.txt --tag wp007-build-test-1 --xedit
@@ -47,11 +47,11 @@ Scope: on bor (E:\SkipTracerDev\repo, cmd.exe as WP-002 recorded, Node from PATH
 
 - [ ] B9: (windowless) every Archive2 call of the tag build was PC only: -create= a .ba2, -root=, -format=General or DDS, -compression=Default or None (D205; bor-run B3)
   CHECK: node tools/gates/wp-007/check-bor-evidence.mjs archive2-commands tests/gates/WP-007/evidence/archive2-commands.txt
-  EXPECT: ARCHIVE2 COMMANDS OK lines=[1-9]
+  EXPECT: /ARCHIVE2 COMMANDS OK lines=[1-9]/
 
 - [ ] B10: (windowless) the stored zip in the dist folder has the name and SHA-256 its build-summary.json records and holds only the plugin and its BA2s (TP-13; bor-run B3)
   CHECK: node tools/gates/wp-007/check-bor-evidence.mjs zip E:\SkipTracerDev\dist\wp007-build-test-1\SkipTracer-wp007-build-test-1.zip --summary tests/gates/WP-007/evidence/build-summary-tag.json
-  EXPECT: STORED ZIP OK entries=[2-9]
+  EXPECT: /STORED ZIP OK entries=[2-9]/
 
 - [ ] B11: (windowless) a second build of the same tag stops with exit 9 before any step and leaves the stored zip as it was (tag-once rule, TP-13; bor-run B3)
   CHECK: node tools/gates/wp-007/check-bor-evidence.mjs tag-once tests/gates/WP-007/evidence/build-tag-again.txt --tag wp007-build-test-1
@@ -77,11 +77,11 @@ Scope: on bor (E:\SkipTracerDev\repo, cmd.exe as WP-002 recorded, Node from PATH
 
 - [ ] B16: (windowless) after every run: MO2 overwrite is empty and no profile enables the mod SkTr-Proto-WP007 or the plugin SkTr_Proto_WP007.esm (bor-run B7)
   CHECK: node tools/gates/wp-007/check-bor-evidence.mjs hygiene --dev-root E:\SkipTracerDev
-  EXPECT: HYGIENE OK profiles=[1-9]
+  EXPECT: /HYGIENE OK profiles=[1-9]/
 
 - [ ] B17: (windowless) the Python suites WP-007 touches pass on bor through the venv: tools/records, tools/pc, the WP-005 run driver, the WP-007 fresh-install runner and the PE-6 tests (bor-run A6)
   CHECK: node tools/gates/wp-007/run-py-tests.mjs
-  EXPECT: PY TESTS OK records=[0-9]+ pc=[0-9]+ wp005=[0-9]+ wp007=[0-9]+ pe6=[0-9]+
+  EXPECT: /PY TESTS OK records=[0-9]+ pc=[0-9]+ wp005=[0-9]+ wp007=[0-9]+ pe6=[0-9]+/
 
 - [x] B18: (windowless) PE-6 on bor: sktr_records.py header through the venv refuses a one-master and a no-master plugin with E_MASTERS_EXACT and accepts the exact pair (bor-run A6)
   CHECK: node tools/gates/wp-007/check-records-header.mjs

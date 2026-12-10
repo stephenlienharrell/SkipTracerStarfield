@@ -378,6 +378,34 @@
       "first-hour.md"
     ]
   },
+  "bad-first-hour-fh8-missing": {
+    "script": "tools/gates/wp-002/check-first-hour.mjs",
+    "code": "E_ROW",
+    "changes": [
+      "first-hour.md"
+    ]
+  },
+  "bad-cc-restore-differs": {
+    "script": "tools/gates/wp-002/check-contentcatalog.mjs",
+    "code": "E_CHANGED",
+    "changes": [
+      "localappdata-restored.txt"
+    ]
+  },
+  "bad-cc-backup-late": {
+    "script": "tools/gates/wp-002/check-contentcatalog.mjs",
+    "code": "E_ORDER",
+    "changes": [
+      "localappdata-backup.txt"
+    ]
+  },
+  "bad-cc-backup-no-pipeline": {
+    "script": "tools/gates/wp-002/check-contentcatalog.mjs",
+    "code": "E_BACKUP",
+    "changes": [
+      "localappdata-backup.txt"
+    ]
+  },
   "bad-toolchain-empty-pin": {
     "script": "tools/gates/wp-002/check-toolchain-part.mjs",
     "code": "E_EMPTY",

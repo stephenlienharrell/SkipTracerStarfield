@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { FIXTURE_DIR, REPO_ROOT, parseTables, pinRows, readTextFile, sha256Text, snapshotText } from "./lib.mjs";
+import { FIXTURE_DIR, REPO_ROOT, firstHourExempt, parseTables, pinRows, readTextFile, sha256Text, snapshotText } from "./lib.mjs";
 
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const crlf = (s) => s.replace(/\r?\n/g, "\r\n");
@@ -154,14 +154,19 @@ function toolchainPart(tv) {
   ].join("\n");
 }
 
-function firstHour(swap = null, overrides = {}) {
+// The rows bor's table holds: every §3.7 row but the rev 5 exempt ones (FH-8b); FH-4 recorded as blocked, which
+// rev 5 allows. drop: ids left out (the bad-first-hour-fh8-missing control).
+function firstHour(swap = null, overrides = {}, drop = []) {
   const spec = parseTables(snapshotText("first-hour-3.7.md")).find((t) => t.header[0] === "#");
-  const rows = spec.rows.map((r, i) => {
+  const exempt = firstHourExempt();
+  const rows = spec.rows.filter((r) => !exempt.includes(r[0])).map((r, i) => {
     const n = String(i + 1).padStart(2, "0");
     return { id: r[0], test: r[1], settles: r[2], result: `recorded (fixture result ${r[0]})`, evidence: `fh/FH-${n}.md`, contra: "no" };
   });
   if (swap) { const [a, b] = swap; const sa = rows[a].settles; rows[a].settles = rows[b].settles; rows[b].settles = sa; }
+  Object.assign(rows.find((r) => r.id === "FH-4"), { result: "blocked: no .NET SDK (§1.2 N24), §2.2 default mode" });
   for (const [id, o] of Object.entries(overrides)) Object.assign(rows.find((r) => r.id === id), o);
+  for (const id of drop) rows.splice(rows.findIndex((r) => r.id === id), 1);
   const esc = (s) => s.replace(/\|/g, "\\|");
   return ["# First hour on bor (fixture)", "recorded_utc: " + T("12:00"), "", "| FH | Test | Settles | Result | Evidence | Contradicts plan |", "|---|---|---|---|---|---|",
     ...rows.map((r) => `| ${r.id} | ${esc(r.test)} | ${esc(r.settles)} | ${r.result} | ${r.evidence} | ${r.contra} |`), ""].join("\n");
@@ -278,6 +283,7 @@ function good() {
   put("admin-installs.md", `# Installs that need admin (fixture)\nrecorded_utc: ${T("01:02")}\nadmin_needed: listed\n\n| Item | Needs admin because | Done by | Done (UTC) |\n|---|---|---|---|\n| LocalDumps registry keys | HKLM write | Stephen | ${T("01:30")} |\n`);
   put("approval-tests.md", `# Computer-use approval tests (fixture)\nrecorded_utc: ${T("10:00")}\n\n## T1 relaunch\nresult: approvals survived the Starfield and MO2 relaunch\n`);
   put("first-hour.md", firstHour());
+  for (const [n, v] of Object.entries(localAppData())) put(n, v);
   for (let i = 1; i <= 12; i++) put(`fh/FH-${String(i).padStart(2, "0")}.md`, `fixture evidence for FH-${i}\n`);
   put("toolchain.md", toolchainPart(tv));
   return f;
@@ -308,6 +314,26 @@ function realSaves(at) {
   const R = "C:\\Users\\bor\\Documents\\My Games\\Starfield";
   return listing(R, [D("Data", T("20:00", 8)), D("Saves", T("21:00", 8)), F("Saves\\Save12_ABCDEF01_0_4E6577.sfs", 41000000, T("21:00", 8), sha("save12")), F("Saves\\Save13_ABCDEF01_0_4E6577.sfs", 41500000, T("21:05", 8), sha("save13")),
     F("StarfieldCustom.ini", 200, T("20:00", 1), sha("custom ini")), F("StarfieldPrefs.ini", 9000, T("21:05", 8), sha("prefs ini"))], at, { hashes: "yes", maxDepth: 1, full: "Saves" });
+}
+
+// One dev session with the rev 5 ContentCatalog.txt backup and restore (plan/03 §6.1 step 11, §6.4 step 8). The
+// session rewrites the catalog's Timestamp line (as a save load does) and the restore puts the before copy back.
+const LAD = "C:\\Users\\bor\\AppData\\Local\\Starfield";
+const CC_BACKUP = "E:\\SkipTracerBackup\\localappdata-2026-12-10-0510Z";
+function ladListing(root, at, cc, pc = sha("pipeline cache v1")) {
+  const rows = [F("ContentCatalog.txt", 5200, T("05:00"), cc)];
+  if (pc) rows.push(F("Pipeline.cache", 94523928, T("04:24"), pc));
+  return listing(root, rows, at, { hashes: "yes", maxDepth: 1 });
+}
+function localAppData(o = {}) {
+  const cc0 = sha("content catalog"), cc1 = sha("content catalog, timestamp rewritten");
+  return {
+    "localappdata-before.txt": ladListing(LAD, T("05:10"), cc0),
+    "localappdata-backup.txt": o.backup ?? ladListing(CC_BACKUP, o.backupAt ?? T("05:11"), cc0),
+    "localappdata-session.md": `recorded_utc: ${T("06:12")}\nprofile: SkTr-dev\nbackup_dir: ${CC_BACKUP}\nstarted_utc: ${T("05:20")}\nfinished_utc: ${T("06:00")}\nrestored_utc: ${T("06:10")}\npipeline_cache: backed up, not restored, not compared (both installs rebuild it)\nwhat: one dev session from the startup bat, one save load, harness quit (fixture)\n`,
+    "localappdata-after.txt": ladListing(LAD, T("06:05"), cc1, sha("pipeline cache v2")),
+    "localappdata-restored.txt": ladListing(LAD, T("06:11"), o.restored ?? cc0, sha("pipeline cache v2")),
+  };
 }
 
 function localDumps(exes) {
@@ -380,6 +406,10 @@ function bad(g) {
     "bad-first-hour-no-evidence": { script: "check-first-hour", code: "E_EVIDENCE_MISSING", files: { "fh/FH-05.md": null } },
     "bad-first-hour-plan03-order": { script: "check-first-hour", code: "E_WRONG_TEST", files: { "first-hour.md": firstHour([9, 11]) } },
     "bad-first-hour-pending": { script: "check-first-hour", code: "E_NO_RESULT", files: { "first-hour.md": firstHour(null, { "FH-8": { result: "pending" } }) } },
+    "bad-first-hour-fh8-missing": { script: "check-first-hour", code: "E_ROW", files: { "first-hour.md": firstHour(null, {}, ["FH-8"]) } },
+    "bad-cc-restore-differs": { script: "check-contentcatalog", code: "E_CHANGED", files: { "localappdata-restored.txt": localAppData({ restored: sha("content catalog, timestamp rewritten") })["localappdata-restored.txt"] } },
+    "bad-cc-backup-late": { script: "check-contentcatalog", code: "E_ORDER", files: { "localappdata-backup.txt": localAppData({ backupAt: T("05:30") })["localappdata-backup.txt"] } },
+    "bad-cc-backup-no-pipeline": { script: "check-contentcatalog", code: "E_BACKUP", files: { "localappdata-backup.txt": ladListing(CC_BACKUP, T("05:11"), sha("content catalog"), null) } },
     "bad-toolchain-empty-pin": { script: "check-toolchain-part", code: "E_EMPTY", files: { "toolchain.md": txt("toolchain.md").replace(/^(\| OBS portable \| [^|]+\| )[^|]+(\|)/m, "$1 $2") } },
   };
 }

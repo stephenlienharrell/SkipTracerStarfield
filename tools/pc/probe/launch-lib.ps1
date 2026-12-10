@@ -30,8 +30,12 @@ function Write-LaunchListing([string]$Id, [string]$When, [string]$Profile) {
 # ContentCatalog.txt: a launch that loads a save rewrites its "Timestamp" line (P2b runs, 2026-12-10). The "after"
 # listing is taken BEFORE any restore, so the gate still sees the change; then the copy taken by Write-LaunchListing
 # (when "before") is put back and its hash recorded in restore\contentcatalog-<id>-restored.txt.
+# $env:SKTR_CC_OUTER_RESTORE = '1' (WP-002 rev 5 session, docs/parts/WP-002/pc-followup-2.md): the caller backs
+# ContentCatalog.txt up to E:\SkipTracerBackup\ and restores it itself, so this launch writes its before/after
+# listings only: no restore here and no entry in the WP-205 launches.json.
 function Complete-Launch([string]$Id, [string]$Profile) {
     $after = Write-LaunchListing $Id 'after' $Profile
+    if ($env:SKTR_CC_OUTER_RESTORE -eq '1') { return }
     $cc = "$env:LOCALAPPDATA\Starfield\ContentCatalog.txt"
     $ccb = "E:\SkipTracerDev\scratch\WP205\contentcatalog-$Id-before.txt"
     if ((Test-Path $ccb) -and ((Get-FileHash $ccb).Hash -ne (Get-FileHash $cc).Hash)) {

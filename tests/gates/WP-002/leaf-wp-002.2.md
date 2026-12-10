@@ -2,7 +2,7 @@
 
 OWNS: docs/parts/WP-002/**, tests/gates/WP-002/evidence/**, tests/gates/WP-002/leaf-wp-002.2.md
 
-Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 session writes to E:\SkipTracerDev\evidence\WP-002\ and copies to tests/gates/WP-002/evidence/ (file names and formats: tests/gates/WP-002/EVIDENCE-SPEC.md), plus docs/parts/WP-002/toolchain.md, ck-paths.md and first-hour.md. Notes: the WP-002 block is snapshotted whole in tests/gates/WP-002/wp-002-block.md; scripts and fixtures come from leaf-wp-002.1 (cloud), which must be VERIFIED first. Run on bor from the repo checkout E:\SkipTracerDev\repo\ in the shell recorded in shell.txt (pass --shell <gate_check_shell> unless it is default): node tools/unlazy/scripts/gate-check.mjs --root . --cwd . --timeout 1800 --reverify --approve tests/gates/WP-002/leaf-wp-002.2.md . A re-verify from another shell or PATH fails G38 and is not evidence. The computer-use approval tests G28 and G29 are manual (the orchestrator reads approval-tests.md; the crash test, formerly G30, moved to WP-008); every other clause is runnable.
+Scope: every WP-002 acceptance clause, observed on bor from the evidence the B1 session writes to E:\SkipTracerDev\evidence\WP-002\ and copies to tests/gates/WP-002/evidence/ (file names and formats: tests/gates/WP-002/EVIDENCE-SPEC.md), plus docs/parts/WP-002/toolchain.md, ck-paths.md and first-hour.md. Notes: the WP-002 block is snapshotted whole in tests/gates/WP-002/wp-002-block.md; scripts and fixtures come from leaf-wp-002.1 (cloud), which must be VERIFIED first. Run on bor from the repo checkout E:\SkipTracerDev\repo\ in the shell recorded in shell.txt (pass --shell <gate_check_shell> unless it is default): node tools/unlazy/scripts/gate-check.mjs --root . --cwd . --timeout 1800 --reverify --approve tests/gates/WP-002/leaf-wp-002.2.md . A re-verify from another shell or PATH fails G38 and is not evidence. The computer-use approval tests G28 and G29 are manual (the orchestrator reads approval-tests.md; the crash test, formerly G30, moved to WP-008); every other clause is runnable. Rev 5 (2026-12-10): G39-G41 cover the ContentCatalog.txt backup/restore rule and the Pipeline.cache record; their evidence comes from one more shell-only dev session (docs/parts/WP-002/pc-followup-2.md).
 
 - [x] G0: this ledger has zero lint errors (manual-gate warnings expected)
   CHECK: node tools/unlazy/scripts/gate-lint.mjs tests/gates/WP-002/leaf-wp-002.2.md
@@ -182,7 +182,7 @@ Note (G30): moved to WP-008 under contract rev 8; the gate text is kept in docs/
   EXPECT: ADMIN LIST EMPTY OR DONE
   EVIDENCE: automatic-evidence=v1; definition-sha256=fa0df1685f9780acec46a61d5218f15ee3c985f41bac769fa7f3ef66f627a67f; exit=0; EXPECT=matched; output-sha256=fe36ff0401cfc6b512664ce17da79353251a199f087f186740145984c3b31b92; output-bytes=25; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [x] G37: acceptance (final audit §6): every first-hour test of §3.7 B1 step 0 has a recorded result and an existing evidence path in docs/parts/WP-002/first-hour.md
+- [x] G37: acceptance (final audit §6): every first-hour test of §3.7 B1 step 0 has a recorded result and an existing evidence path in docs/parts/WP-002/first-hour.md (m0 contract rev 5: FH-8b is outside the row check and FH-4 may be recorded as blocked, both read from the WP-002 block snapshot)
   CHECK: node tools/gates/wp-002/check-first-hour.mjs --evidence tests/gates/WP-002/evidence --table docs/parts/WP-002/first-hour.md
   EXPECT: FIRST HOUR TABLE COMPLETE
   EVIDENCE: automatic-evidence=v1; definition-sha256=5d400235b2c2c1306e09afb308c8ee744ae227381cd6bca4ae8049770065991d; exit=0; EXPECT=matched; output-sha256=49c6cdafedb142841359e21a9941fc79c63f77da86cf5dcef1ee415387582cad; output-bytes=26; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
@@ -191,3 +191,17 @@ Note (G30): moved to WP-008 under contract rev 8; the gate text is kept in docs/
   CHECK: node tools/gates/wp-002/check-toolchain-part.mjs --evidence tests/gates/WP-002/evidence --part docs/parts/WP-002/toolchain.md --current-path
   EXPECT: TOOLCHAIN PART FILLED
   EVIDENCE: automatic-evidence=v1; definition-sha256=832f11fc03475732faa9d4c4b1f153d84ff09a2d2a0d2d85d69136c203b0e22a; exit=0; EXPECT=matched; output-sha256=e01369a76fcb30a2d3ccbb2389e5ff966a059c4881d1a6b0eb2ccd3d47433947; output-bytes=22; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
+
+- [ ] G39: acceptance (m0 contract rev 5, FH-11, plan/03 §2 rule 11): the hash listings of the dev session also cover %LOCALAPPDATA%\Starfield\ContentCatalog.txt: it was copied to a folder under E:\SkipTracerBackup\ before the dev session and restored after it, and its hash after the restore equals its hash before the session
+  CHECK: node tools/gates/wp-002/check-contentcatalog.mjs --evidence tests/gates/WP-002/evidence
+  EXPECT: CONTENTCATALOG BACKED UP AND RESTORED
+  EVIDENCE: pending
+
+- [ ] G40: check-contentcatalog still flags fixtures/bad-cc-restore-differs on bor (positive control: a restored hash that differs from the pre-session hash)
+  CHECK: node tools/gates/wp-002/check-contentcatalog.mjs --evidence tests/gates/WP-002/fixtures/bad-cc-restore-differs --must-flag E_CHANGED
+  EXPECT: CONTROL FLAGGED E_CHANGED
+  EVIDENCE: pending
+
+- [ ] G41: acceptance (milestone-zero contract revision five): Pipeline.cache is backed up the same way (in the same E:\SkipTracerBackup\ folder, hash recorded) but not restored and left out of the equality check, because both installs rebuild it; reviewer: the orchestrator reads the localappdata session record (its pipeline_cache line) and the localappdata backup and after listings in the evidence folder
+  EVIDENCE: pending
+

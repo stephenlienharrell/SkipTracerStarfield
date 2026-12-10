@@ -7,6 +7,7 @@
 
 # Binaries stay on bor with SHA-256 hashes in the repo; no Git LFS (MASTER-PLAN §1.2 O3, D220)
 *.esm
+!*.esm/
 *.esp
 *.esl
 *.ba2

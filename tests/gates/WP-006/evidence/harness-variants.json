@@ -1,6 +1,6 @@
 {
  "format": "sktr-wp006-variants/1",
- "recorded_utc": "2026-12-11T08:31:08Z",
+ "recorded_utc": "2026-12-11T10:24:24Z",
  "variants": [
   {
    "cell": "SkTr_TestCell",
@@ -36,6 +36,13 @@
    "mode": "HOLD",
    "session": "hold",
    "sha256": "1ace2a1083ff9221c43a54e70137a8736309186e83fc19943eaaf822df03da03"
+  },
+  {
+   "cell": "SkTr_TestCell",
+   "exit": 0,
+   "mode": "HOLD",
+   "session": "term",
+   "sha256": "ac707f5ba60741d56ba6c5bfb007bd33147c469c92015e47b6058fcc84e769ce"
   }
  ]
 }

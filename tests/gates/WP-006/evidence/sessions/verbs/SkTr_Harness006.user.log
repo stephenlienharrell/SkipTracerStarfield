@@ -1,20 +1,20 @@
-[03:12:27] SkTr_Harness006 log opened (PC-64)
-[03:12:27] SKTR|H006|START session=VERBS mode=VERBS
-[03:12:27] SKTR|H006|cell-form|PASS id=2562
-[03:12:27] SKTR|H006|coc-cell|PASS in=[Cell <SkTr_TestCell (FD080A02)>] want=[Cell <SkTr_TestCell (FD080A02)>]
-[03:12:27] SKTR|H006|coc-3d|PASS 
-[03:12:32] SKTR|H006|coc-floor|PASS z0=-0.000199 z1=-0.000199
-[03:12:32] SKTR|H006|homeship-quest|PASS id=95394
-[03:12:32] SKTR|H006|NOTE sq_playership running=true waited=0.000000
-[03:12:32] SKTR|H006|NOTE frontier=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] marker=[LandingPadBlastShields <NewAtlantisShipLandingMarker (00023605)>]
-[03:12:38] SKTR|H006|homeship-given|PASS ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] cell=[Cell <SkyCell (FF0124C0)>]
-[03:12:38] SKTR|H006|core-form|PASS id=2048
-[03:12:38] SKTR|H006|core-ready|PASS waited=0.000000
-[03:12:43] SKTR|H006|debugmode-form|PASS id=2059
-[03:12:43] SKTR|H006|debugmode-1|PASS 
-[03:14:00] SKTR|H006|debugcmd-form|PASS id=2586
-[03:14:00] SKTR|H006|debugcmd-not-running|PASS before the first setstage
-[03:14:10] SKTR|H006|debugcmd-stage|PASS stage=10
-[03:14:10] SKTR|H006|debugmode-form|PASS id=2059
-[03:14:10] SKTR|H006|debugmode-0|PASS 
-[03:14:15] SKTR|DONE|H006|mode=VERBS pass=15 fail=0
+[04:30:46] SkTr_Harness006 log opened (PC-64)
+[04:30:46] SKTR|H006|START session=VERBS mode=VERBS
+[04:30:46] SKTR|H006|cell-form|PASS id=2562
+[04:30:46] SKTR|H006|coc-cell|PASS in=[Cell <SkTr_TestCell (FD080A02)>] want=[Cell <SkTr_TestCell (FD080A02)>]
+[04:30:46] SKTR|H006|coc-3d|PASS 
+[04:30:51] SKTR|H006|coc-floor|PASS z0=-0.000199 z1=-0.000199
+[04:30:51] SKTR|H006|homeship-quest|PASS id=95394
+[04:30:51] SKTR|H006|NOTE sq_playership running=true waited=0.000000
+[04:30:51] SKTR|H006|NOTE frontier=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] marker=[LandingPadBlastShields <NewAtlantisShipLandingMarker (00023605)>]
+[04:30:57] SKTR|H006|homeship-given|PASS ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] cell=[Cell <SkyCell (FF0124C0)>]
+[04:30:57] SKTR|H006|core-form|PASS id=2048
+[04:30:57] SKTR|H006|core-ready|PASS waited=0.000000
+[04:31:02] SKTR|H006|debugmode-form|PASS id=2059
+[04:31:02] SKTR|H006|debugmode-1|PASS 
+[04:32:19] SKTR|H006|debugcmd-form|PASS id=2586
+[04:32:19] SKTR|H006|debugcmd-not-running|PASS before the first setstage
+[04:32:30] SKTR|H006|debugcmd-stage|PASS stage=10
+[04:32:30] SKTR|H006|debugmode-form|PASS id=2059
+[04:32:30] SKTR|H006|debugmode-0|PASS 
+[04:32:35] SKTR|DONE|H006|mode=VERBS pass=15 fail=0

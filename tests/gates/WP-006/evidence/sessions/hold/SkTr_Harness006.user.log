@@ -1,23 +1,23 @@
-[03:46:57] SkTr_Harness006 log opened (PC-64)
-[03:46:57] SKTR|H006|START session=HOLD mode=HOLD
-[03:46:57] SKTR|H006|cell-form|PASS id=2562
-[03:46:57] SKTR|H006|coc-cell|PASS in=[Cell <SkTr_TestCell (FD080A02)>] want=[Cell <SkTr_TestCell (FD080A02)>]
-[03:46:57] SKTR|H006|coc-3d|PASS 
-[03:47:02] SKTR|H006|coc-floor|PASS z0=-0.000199 z1=-0.000199
-[03:47:02] SKTR|H006|homeship-quest|PASS id=95394
-[03:47:02] SKTR|H006|NOTE sq_playership running=true waited=0.000000
-[03:47:02] SKTR|H006|NOTE frontier=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] marker=[LandingPadBlastShields <NewAtlantisShipLandingMarker (00023605)>]
-[03:47:08] SKTR|H006|homeship-given|PASS ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] cell=[Cell <SkyCell (FF0124C0)>]
-[03:47:08] SKTR|H006|core-form|PASS id=2048
-[03:47:08] SKTR|H006|core-ready|PASS waited=0.000000
-[03:47:13] SKTR|H006|debugmode-form|PASS id=2059
-[03:47:13] SKTR|H006|debugmode-1|PASS 
-[03:47:13] SKTR|H006|dbgarg1-form|PASS id=2576
-[03:47:13] SKTR|H006|terminal-ref|PASS id=2568
-[03:47:18] SKTR|H006|NOTE terminal dist=0.900000 heading=0.000000 player=0.000000,4.900000,-0.000098 angle=180.000000 terminal=0.000000,4.000000,0.000000 terminal_angle=180.000000
-[03:47:18] SKTR|H006|debugcmd-console-id|PASS id=2586
-[03:47:18] SKTR|H006|NOTE console setstage FD080A1A 20 quest=[sktr:test:sequences <SkTr_DebugCmd (FD080A1A)>]
-[03:47:18] SKTR|H006|hold-now seconds=600.000000
-[04:00:19] SKTR|H006|debugmode-form|PASS id=2059
-[04:00:19] SKTR|H006|debugmode-0|PASS 
-[04:00:19] SKTR|DONE|H006|mode=HOLD pass=15 fail=0
+[04:33:32] SkTr_Harness006 log opened (PC-64)
+[04:33:32] SKTR|H006|START session=HOLD mode=HOLD
+[04:33:32] SKTR|H006|cell-form|PASS id=2562
+[04:33:32] SKTR|H006|coc-cell|PASS in=[Cell <SkTr_TestCell (FD080A02)>] want=[Cell <SkTr_TestCell (FD080A02)>]
+[04:33:33] SKTR|H006|coc-3d|PASS 
+[04:33:38] SKTR|H006|coc-floor|PASS z0=-0.000190 z1=-0.000190
+[04:33:38] SKTR|H006|homeship-quest|PASS id=95394
+[04:33:38] SKTR|H006|NOTE sq_playership running=true waited=0.000000
+[04:33:38] SKTR|H006|NOTE frontier=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] marker=[LandingPadBlastShields <NewAtlantisShipLandingMarker (00023605)>]
+[04:33:44] SKTR|H006|homeship-given|PASS ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] cell=[Cell <SkyCell (FF0124C0)>]
+[04:33:44] SKTR|H006|core-form|PASS id=2048
+[04:33:44] SKTR|H006|core-ready|PASS waited=0.000000
+[04:33:49] SKTR|H006|debugmode-form|PASS id=2059
+[04:33:49] SKTR|H006|debugmode-1|PASS 
+[04:33:49] SKTR|H006|dbgarg1-form|PASS id=2576
+[04:33:49] SKTR|H006|terminal-ref|PASS id=2568
+[04:33:53] SKTR|H006|NOTE terminal dist=0.900000 heading=0.000000 player=0.000000,4.900000,-0.000098 angle=180.000000 terminal=0.000000,4.000000,0.000000 terminal_angle=180.000000
+[04:33:53] SKTR|H006|debugcmd-console-id|PASS id=2586
+[04:33:53] SKTR|H006|NOTE console setstage FD080A1A 20 quest=[sktr:test:audit <SkTr_DebugCmd (FD080A1A)>]
+[04:33:53] SKTR|H006|hold-now seconds=600.000000
+[04:44:48] SKTR|H006|debugmode-form|PASS id=2059
+[04:44:48] SKTR|H006|debugmode-0|PASS 
+[04:44:48] SKTR|DONE|H006|mode=HOLD pass=15 fail=0

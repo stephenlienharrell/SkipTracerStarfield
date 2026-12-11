@@ -1,82 +1,82 @@
 {
  "core_mod": "SkipTracer-work",
- "esm_sha256": "c2fa591c01f880951488c79e03b6ff587f0b0037fce41ce80f141b9dde200b91",
+ "esm_sha256": "7526eebc61c1d7adb9f4c848401f6dc85b5fe0f6c525029bb12547272304a16b",
  "format": "sktr-wp006-deploy/1",
  "harness_mod": "SkTr-Harness006",
- "harness_pex_sha256": "562a2fbbf969cda837a1e5d92ceb79268b1a0fe34ab89491151eb5090c8226b0",
+ "harness_pex_sha256": "3936b17324143728bbac4338892ed8c022df854cf3366ffa32f7dc16d0b7ccab",
  "pex": [
   {
    "file": "Scripts/Fragments/Quests/QF_SkTr_DebugCmd_00000A1A.pex",
-   "sha256": "e4ba9833e55599680e8634960aec7e43d76c3a9a19f8113922abd630da3f82aa"
+   "sha256": "f15fc13e209a10ab2693e4ca2629a6c6e00ac8a8984568331bf9b9482286f878"
   },
   {
    "file": "Scripts/SkTr/AlertsQuest.pex",
-   "sha256": "5ef9f77e883b1dfb0a9e1c25fe2fc60574d381bf6981ba98910b64ff7c23e83f"
+   "sha256": "86de5a8c71f138e59f07bca03a1a6d29cc672bf43f456afdd4b9c5a34db3d13c"
   },
   {
    "file": "Scripts/SkTr/Compat.pex",
-   "sha256": "22ba519e45316e740996b002b6f5e3cf4a2c4900d218764021a39100e5961f27"
+   "sha256": "ceb859b549d10baa6da08cee502442f555f1c0dd1d2cc544b33fcba2bf13c741"
   },
   {
    "file": "Scripts/SkTr/Core/ManagerQuest.pex",
-   "sha256": "0783baab105238d4575ce277cd98d88d54937edefacb36c5182c2b7883fb57bd"
+   "sha256": "ca347422819de3063ab51b95f0f982afbaef80d67c00714c598ad7f8fe936457"
   },
   {
    "file": "Scripts/SkTr/CoreQuest.pex",
-   "sha256": "43edc60d0b5a14641a7c344a3b99366579d45909637ca5708c4cd27fd87a3b61"
+   "sha256": "1fd6daa29bfa62c053598df23dc8fdc1a4faadfd0ea78a744cf3f9a671c6757c"
   },
   {
    "file": "Scripts/SkTr/Debug.pex",
-   "sha256": "f238f5f9603aec24db19f7830169813c5f4d5de646e0cca375c345a06faa8e06"
+   "sha256": "acf05a186a7307509ddf88bf4c1c5ed4dbc82264382ab6ffe4f643e84c0ea488"
   },
   {
    "file": "Scripts/SkTr/DeviceQuest.pex",
-   "sha256": "67d3db45db603c423f7d9fa3b9b0a9150a115cad1275e956c84913ae6131e7ab"
+   "sha256": "5a26e9727ae7cbcff73cd7e9a8ffe46ed74cf3df9e71dadf097857c21d8e396d"
   },
   {
    "file": "Scripts/SkTr/DirectorQuest.pex",
-   "sha256": "526afdc4ed9b6a61dd4672964a75f22a4b4d09fc56b819233f761222f3a6c6a5"
+   "sha256": "6fa70bb61258b3e81bd53d2cb8932e74ac3316d3122abca91f5977f885d2d26c"
   },
   {
    "file": "Scripts/SkTr/LedgerQuest.pex",
-   "sha256": "1f419a2a4139940058a1cd0b3e9ba94f827d3487c43b8cfbd27fc0f8fb9ae9b3"
+   "sha256": "90be2d8555ad09838c921a4cec7c9d2b6d925f8ce305968a86cd05c35a1686dc"
   },
   {
    "file": "Scripts/SkTr/Log.pex",
-   "sha256": "54137dbee42f41176d4718d2d70e522b79d864cd61899a09ac139d1f0c79cf03"
+   "sha256": "8128a6396f863f7616742668005741f0da7a5fbf62e3de76c6a0a907cea98b03"
   },
   {
    "file": "Scripts/SkTr/MemoryQuest.pex",
-   "sha256": "12dc54f7106e222f8c66918f70bf07613c58ae6ed7845e0a30d4a605fda26f95"
+   "sha256": "0224e13fd4992c245933ba1c4a209e168dca0544b827568a2a9c28f324aadc4a"
   },
   {
    "file": "Scripts/SkTr/RosterQuest.pex",
-   "sha256": "410cbc2b104cfe1560abfeac9ced71aa2f2d2f084d9da327d619fac7beb4ff7d"
+   "sha256": "c7f0da7b3ea54160cf37bcb26b75f884fafc008961ca2402e3825d1daf35b0dc"
   },
   {
    "file": "Scripts/SkTr/Settings.pex",
-   "sha256": "9be06a75071d962135fb69a929c7694f5c987afe8c0e0c0cb067e26584634151"
+   "sha256": "1314d0b25bd0465fb797ac3e7e56b0502d1aeb3a0f2bea4211e737c25f719808"
   },
   {
    "file": "Scripts/SkTr/SidesQuest.pex",
-   "sha256": "b22a2f6a46f3e61d93bcef19f0a51e274730fd3ae095451f711418e983de11af"
+   "sha256": "d5c4f0e64231cccb0590aa75fd5e4d91dace7fbf190dee899b537f8648c9dfd3"
   },
   {
    "file": "Scripts/SkTr/Test/Audit.pex",
-   "sha256": "ec511090b26f09af74ad5f28c25b52c53888c2ea64969e7f5c14eb5bf579e55c"
+   "sha256": "d92280825ce96fc4bdf9928404f12c8f4c573b774b74fb1a6fbdd8a9763df99e"
   },
   {
    "file": "Scripts/SkTr/Test/DebugCmd.pex",
-   "sha256": "c45502bdb5ae5c5f28cd79e3c4ba8d91c459a91e9c099cde276c387c14b30652"
+   "sha256": "ec0a9c851d3f1b5452b9364a6ff4e87328dd1e4e4a8a8274861447f1b96992e2"
   },
   {
    "file": "Scripts/SkTr/Test/SayTable.pex",
-   "sha256": "067cfca0e8a7fceaefa3a7542e5fae78778d73dcf5b34aa8dfc3dc7be7099289"
+   "sha256": "0ecc1d37faa30f332a5fad707d8dff43bb10d0c891ed98550713a182932918fb"
   },
   {
    "file": "Scripts/SkTr/Test/Sequences.pex",
-   "sha256": "5f61b900cf4a14e142205ff14a54e3a27b912385ca24448b2c169411ed6e6e79"
+   "sha256": "7d6f37768b76c461248db574c3a411e97fd7b721e39560465136888092ba2a51"
   }
  ],
- "recorded_utc": "2026-12-11T09:07:17Z"
+ "recorded_utc": "2026-12-11T10:25:22Z"
 }

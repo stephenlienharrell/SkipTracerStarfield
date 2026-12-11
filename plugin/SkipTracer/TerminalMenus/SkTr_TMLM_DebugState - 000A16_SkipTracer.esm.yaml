@@ -50,7 +50,7 @@ MenuItems:
     MutagenObjectType: TerminalMenuItemDisplayText
     DisplayText:
       TargetLanguage: English
-      Value: 'Sent: probe. The result is in the Papyrus log (SKTR lines).'
+      Value: 'Queued: probe. It runs when you close the terminal; the result is in the Papyrus log (SKTR lines).'
 - Text:
     TargetLanguage: English
     Value: Heartbeat on (Arg1 1) or off (Arg1 0)

@@ -1,11 +1,10 @@
 PLAN OK records=63 masters=Starfield.esm,SFBGS003.esm lockChanged=false Cell=2 Global=19 Keyword=1 Message=2 Npc=1 PlacedObject=20 Quest=12 Terminal=1 TerminalMenu=5
 NAVMESH SkTr_TestCell count=1 ids=000A36
 NAVMESH SkTr_HoldingCell count=1 ids=000A35
-WRITE OK E:\SkipTracerDev\repo\tools\records\out\wp006\SkipTracer.esp records=65 bytes=17443
-LOCK RESERVED navmesh ids=000A35,000A36
+WRITE OK E:\SkipTracerDev\repo\tools\records\out\wp006\SkipTracer.esp records=65 bytes=17638
 DUMP OK E:\SkipTracerDev\repo\tools\records\out\wp006\dump.json records=63
 VERIFY OK records=63
-ESM OK E:\SkipTracerDev\repo\tools\records\out\wp006\SkipTracer.esm records=65 own=65 ownPrefix=FD01 bytes=17446
+ESM OK E:\SkipTracerDev\repo\tools\records\out\wp006\SkipTracer.esm records=65 own=65 ownPrefix=FD01 bytes=17641
 REENCODE OK {"records": 65, "own": 65, "ownPrefix": "FD01xxxx", "reencodedHeaders": 65, "reencodedGroupLabels": 6, "reencodedFieldIds": 75, "flagsAfter": "0x401"}
 DUMP OK E:\SkipTracerDev\repo\tools\records\out\wp006\dump-esm.json records=63
 VERIFY OK records=63

@@ -20,7 +20,7 @@ MenuItems:
     MutagenObjectType: TerminalMenuItemDisplayText
     DisplayText:
       TargetLanguage: English
-      Value: 'Sent: say. The result is in the Papyrus log (SKTR lines).'
+      Value: 'Queued: say. It runs when you close the terminal; the result is in the Papyrus log (SKTR lines).'
 - Text:
     TargetLanguage: English
     Value: Run sequence Arg1
@@ -30,7 +30,7 @@ MenuItems:
     MutagenObjectType: TerminalMenuItemDisplayText
     DisplayText:
       TargetLanguage: English
-      Value: 'Sent: seq. The result is in the Papyrus log (SKTR lines).'
+      Value: 'Queued: seq. It runs when you close the terminal; the result is in the Papyrus log (SKTR lines).'
 - Text:
     TargetLanguage: English
     Value: 'Audit control: place probe'
@@ -40,7 +40,7 @@ MenuItems:
     MutagenObjectType: TerminalMenuItemDisplayText
     DisplayText:
       TargetLanguage: English
-      Value: 'Sent: audit-control. The result is in the Papyrus log (SKTR lines).'
+      Value: 'Queued: audit-control. It runs when you close the terminal; the result is in the Papyrus log (SKTR lines).'
 - Text:
     TargetLanguage: English
     Value: 'Audit control: clear probes'
@@ -60,7 +60,7 @@ MenuItems:
     MutagenObjectType: TerminalMenuItemDisplayText
     DisplayText:
       TargetLanguage: English
-      Value: 'Sent: wait. The result is in the Papyrus log (SKTR lines).'
+      Value: 'Queued: wait. It runs when you close the terminal; the result is in the Papyrus log (SKTR lines).'
 - Text:
     TargetLanguage: English
     Value: Back

@@ -1,0 +1,79 @@
+{
+ "format": "sktr-wp007-fresh-profile/1",
+ "recorded_utc": "2026-12-11T02:14:04Z",
+ "profile": "SkTr-fresh",
+ "template": "SkTr-vanilla",
+ "template_files": [
+  "modlist.txt",
+  "plugins.txt",
+  "loadorder.txt",
+  "lockedorder.txt",
+  "StarfieldCustom.ini",
+  "StarfieldPrefs.ini",
+  "settings.ini"
+ ],
+ "zip": "SkipTracer-wp007-build-test-1.zip",
+ "zip_sha256": "0540d5ea65c0a6c762c4bfbe7379e8d1aa491a2827f53a2c0e9b1eed072c0472",
+ "zip_entries": [
+  "SkipTracer - Main.ba2",
+  "SkipTracer.esm"
+ ],
+ "mod": "SkipTracer",
+ "custom_ini": "[Papyrus]\nbEnableLogging=1\nbEnableTrace=1\nbLoadDebugInformation=1\n",
+ "mods_enabled": [
+  "SkipTracer",
+  "Owned-Creations-2026-12-09",
+  "Catalog-Creations-2026-12-09"
+ ],
+ "plugins_active": [
+  "Starfield.esm",
+  "BlueprintShips-Starfield.esm",
+  "SFBGS007.esm",
+  "SFBGS008.esm",
+  "SFBGS006.esm",
+  "SFBGS003.esm",
+  "SFBGS004.esm",
+  "SFBGS00D.esm",
+  "SFBGS047.esm",
+  "ShatteredSpace.esm",
+  "SFBGS050.esm",
+  "BlueprintShips-SFBGS050.esm",
+  "sfta01.esm",
+  "sfta02.esm",
+  "sfta03.esm",
+  "sfta04.esm",
+  "sfta05.esm",
+  "sfta06.esm",
+  "blueprintships-sfta03.esm",
+  "blueprintships-sfta06.esm",
+  "SkipTracer.esm"
+ ],
+ "load_order": [
+  "Starfield.esm",
+  "ShatteredSpace.esm",
+  "SFBGS003.esm",
+  "SFBGS004.esm",
+  "SFBGS006.esm",
+  "SFBGS007.esm",
+  "SFBGS008.esm",
+  "SFBGS00D.esm",
+  "SFBGS047.esm",
+  "SFBGS050.esm",
+  "sfta01.esm",
+  "sfta02.esm",
+  "sfta03.esm",
+  "sfta04.esm",
+  "sfta05.esm",
+  "sfta06.esm",
+  "SkipTracer.esm",
+  "BlueprintShips-Starfield.esm",
+  "BlueprintShips-SFBGS050.esm",
+  "blueprintships-sfta03.esm",
+  "blueprintships-sfta06.esm"
+ ],
+ "installed": [
+  "SkipTracer - Main.ba2  31500  3fdbf697a67d330426a7e35ca36f03f547087032082e11fed8b1341a47bb006f",
+  "SkipTracer.esm  3744  f5b0482b14761df90f48794a4c0a7a04810f2e880174c9cfa0e58be8e9099acd"
+ ],
+ "overwrite_files": 0
+}

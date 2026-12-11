@@ -1,0 +1,32 @@
+{
+ "format": "sktr-wp007-fresh-run/1",
+ "started_utc": "2026-12-11T02:30:46Z",
+ "profile": "SkTr-fresh",
+ "variant_sha256": "292e10e3e99c45569bf7586ed3e022f5423f0328b7aa9c5906fbf9143d4af084",
+ "harness_pex_sha256": "55465b537509462321619da0fc5ee015130a2a732693ae28800be4798ff37209",
+ "harness_ba2_sha256": "43e2214b0bc832a2372e3313f878e8a6dff3d5c9f7adaf98faf7383f8c75b0d3",
+ "cmd": [
+  "E:\\SkipTracerDev\\repo\\tools\\pc\\sktr_game.py",
+  "run",
+  "--id",
+  "wp007-fresh",
+  "--profile",
+  "SkTr-fresh",
+  "--user-log",
+  "SkTr_Harness005",
+  "--timeout",
+  "900",
+  "--out",
+  "E:\\SkipTracerDev\\repo\\tests\\gates\\WP-007\\evidence\\fresh\\session",
+  "--bat-line",
+  "coc NewAtlantisSpaceport",
+  "--mod",
+  "SkTr-Harness005",
+  "--plugin",
+  "SkTr_Harness005.esm"
+ ],
+ "exit": 0,
+ "lists_restored": true,
+ "papyrus_copied": true,
+ "finished_utc": "2026-12-11T02:32:06Z"
+}

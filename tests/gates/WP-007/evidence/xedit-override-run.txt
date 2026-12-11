@@ -1,14 +1,12 @@
 COMMAND=.venv\Scripts\python.exe tools\pc\sktr_xedit.py run tools\pc\xedit\SkTr_Report.pas --profile SkTr-dev --short --extra SkTr_Proto_WP007.esm --gate --file SkTr_Proto_WP007.esm --out tests\gates\WP-007\evidence\xedit-override-report.txt
-STARTED_UTC=2026-12-10T23:43:06.843Z
+STARTED_UTC=2026-12-11T02:12:29.100Z
 RUN E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run E:\SkipTracerDev\Tools\SF1Edit\SF1Edit64.exe -a "\"-D:E:\SkipTracerDev\Stock Game\Data\\\\\" -P:E:\SkipTracerDev\work\short-plugins-SkTr-dev.txt -autoload -nobuildrefs -script:SkTr_Report.pas -autoexit"
-ERRDETAIL FILE=SkTr_Proto_WP007.esm SIG=GLOB EDID=SkTr_G_Flag_Security FORMID=01000819 MSG=Warning: internal file FormID is a HITME: 01000819 (should be FD010819 )
-ERRDETAIL FILE=SkTr_Proto_WP007.esm SIG=MESG EDID=SkTr_MSG_Debug_Loaded FORMID=0100081A MSG=Warning: internal file FormID is a HITME: 0100081A (should be FD01081A )
-ERRDETAIL FILE=SkTr_Proto_WP007.esm SIG=MESG EDID=SkTr_MSG_VersionMismatch FORMID=0100081B MSG=Warning: internal file FormID is a HITME: 0100081B (should be FD01081B )
-FILE=SkTr_Proto_WP007.esm MASTERS=Starfield.esm,SFBGS003.esm MEDIUM=1 LOCALIZED=0 OVERRIDES=1 ITM=1 DELETED=0 HITME=0 ERRORS=28 SKIPPED_SIGS=GPOF,GPOG,RELA,TMLM RECORDS=29 SLOT=FD03 OUTOFRANGE=0 FLAGS=0x00000401 SIGCOUNTS=GLOB:16;MESG:2;QUST:11
+REF FILE=SFBGS003.esm FLAGS=0x00000481
+FILE=SkipTracer.esm MASTERS=Starfield.esm,SFBGS003.esm MEDIUM=1 LOCALIZED=0 OVERRIDES=0 ITM=0 DELETED=0 HITME=0 ERRORS=0 SKIPPED_SIGS=GPOF,GPOG,RELA,TMLM RECORDS=28 SLOT=FD02 OUTOFRANGE=0 FLAGS=0x00000401 SIGCOUNTS=GLOB:15;MESG:2;QUST:11
+FILE=SkTr_Proto_WP007.esm MASTERS=Starfield.esm,SFBGS003.esm MEDIUM=1 LOCALIZED=0 OVERRIDES=1 ITM=1 DELETED=0 HITME=0 ERRORS=0 SKIPPED_SIGS=GPOF,GPOG,RELA,TMLM RECORDS=29 SLOT=FD03 OUTOFRANGE=0 FLAGS=0x00000401 SIGCOUNTS=GLOB:16;MESG:2;QUST:11
 SKTR_REPORT_END files=2
-XEDIT OK script=SkTr_Report.pas report=tests\gates\WP-007\evidence\xedit-override-report.txt sha256=c3ec3cd01d7044a9a7e7dfd0098bbe7900f98d83cc2c84ca5f7cec100107b60a overwrite=empty
+XEDIT OK script=SkTr_Report.pas report=tests\gates\WP-007\evidence\xedit-override-report.txt sha256=4fa20e40fb7b734ca948a729d2bf0133b65f60f3e2b1abf055a95385d4ecb122 overwrite=empty
 HEADER GATE: OVERRIDES=1, want 0
 HEADER GATE: ITM=1, want 0
-HEADER GATE: ERRORS=28, want 0
-FINISHED_UTC=2026-12-10T23:43:37.726Z
+FINISHED_UTC=2026-12-11T02:13:01.095Z
 EXIT=8

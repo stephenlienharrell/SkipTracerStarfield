@@ -1,0 +1,5 @@
+COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Tag m0-test-1
+STARTED_UTC=2026-12-10T22:00:00.000Z
+BUILD STOPPED: E:/SkipTracerDev/fake/dist/m0-test-1/SkipTracer-m0-test-1.zip exists: a tag is built once; use the stored zip (TP-13)
+FINISHED_UTC=2026-12-10T22:05:00.000Z
+EXIT=9

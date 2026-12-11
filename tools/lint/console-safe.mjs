@@ -30,13 +30,18 @@
 //                        third parameter is abPromoteParentRefr]
 //   sfse-call            SFSE (or F4SE) named anywhere in code
 //   native-decl          a Native function or script in our sources (needs a DLL)
+// --pack <packaging/archive2-manifest.json>  with --package: take the plugins, their masters and the archive types
+//   from the committed Archive2 manifest (a BlueprintShips companion is listed there, RT-23) instead of the defaults.
 // --package <dir>  the folder that is zipped: plugins listed in the rules with exactly their masters, archives
 //   named "<plugin> - <suffix>.ba2" of the right BA2 type, no loose content except readme/changelog, nothing
 //   banned anywhere (DLL, ASI, EXE, INI, SFSE files), and inside every archive: no entry starting with Data\, no
 //   banned file type (.wav, .animset, .log, PNG and other non-DDS images, ...), textures only in the Textures
 //   archive, every .wem in the voice folder with its .ffxanim [Unverified, bor: the lip file sits beside the .wem].
-//   Ids: pkg-plugin, pkg-masters, pkg-archive-name, pkg-archive-type, pkg-banned, pkg-loose, ba2-data-prefix,
-//   ba2-filetype, ba2-layout, voice-closure, pkg-unreadable.
+//   Ids: pkg-plugin, pkg-masters, pkg-master-allowed, pkg-archive-name, pkg-archive-type, pkg-banned, pkg-loose,
+//   ba2-data-prefix, ba2-filetype, ba2-layout, voice-closure, pkg-unreadable.
+//   pkg-master-allowed (RT-23, M24-26): every master in the per-file lists is a base master of the rules
+//   (baseMasters: Starfield.esm, SFBGS003.esm) or a plugin of the package listed before it (a BlueprintShips
+//   companion takes SkipTracer.esm); never a vanilla BlueprintShips-* plugin.
 // --stage <dir>    the loose staging folders before Archive2 packs them: banned types (as inside an archive)
 //   and every .dds block-compressed (dds-not-bc), entries starting with Data (ba2-data-prefix).
 // Prints "LINT OK scripts=<n> package=<n>" or one "RULE <id> <file>:<line> <message>" line per finding and
@@ -307,12 +312,29 @@ function archiveEntryFindings(rel, name, add) {
   for (const re of P.bannedInArchive) if (new RegExp(re, "i").test(e)) add("ba2-filetype", rel, "banned file type: " + name);
 }
 
-export function lintPackage(dir) {
-  const P = RULES.package;
+// pack: packaging/archive2-manifest.json (the plugins with their masters and the archives with their BA2 types);
+// without it the defaults of console-safe-rules.json apply.
+export function packageRules(pack) {
+  if (!pack) return RULES.package;
+  const types = Object.fromEntries(Object.entries(pack.archives || {}).map(([n, a]) => [n, a.type]));
+  const { Main, ...optional } = types;
+  return { ...RULES.package, plugins: pack.plugins, archiveSuffixes: { Main }, optionalArchiveSuffixes: optional };
+}
+
+export function lintPackage(dir, pack) {
+  const P = packageRules(pack);
   const findings = [];
   const add = (rule, file, msg) => findings.push({ rule, file, line: 0, msg });
   const files = walk(dir).map((p) => path.relative(dir, p).split(path.sep).join("/"));
   const plugins = Object.keys(P.plugins);
+  plugins.forEach((name, i) => {
+    for (const m of P.plugins[name]) {
+      const own = plugins.slice(0, i).some((q) => q.toLowerCase() === m.toLowerCase());
+      const base = (P.baseMasters || []).some((q) => q.toLowerCase() === m.toLowerCase());
+      if (/^BlueprintShips-/i.test(m) || !(own || base))
+        add("pkg-master-allowed", name, "master " + m + " is not allowed (only " + (P.baseMasters || []).join(", ") + " or a plugin of the package listed earlier)");
+    }
+  });
   const stems = new Map(plugins.map((p) => [p.replace(/\.es[mpl]$/i, "").toLowerCase(), p]));
   const voice = [], lips = new Set();
   for (const rel of files) {
@@ -381,14 +403,15 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPat
 if (isMain) {
   const argv = process.argv.slice(2);
   const val = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
-  const scripts = val("--scripts"), pkg = val("--package"), stage = val("--stage");
-  if (!scripts && !pkg && !stage) { console.error("usage: console-safe.mjs --scripts <dir> [--package <dir>] [--stage <dir>] [--json]"); process.exit(2); }
+  const scripts = val("--scripts"), pkg = val("--package"), stage = val("--stage"), packFile = val("--pack");
+  const pack = packFile ? JSON.parse(readFileSync(packFile, "utf8")) : null;
+  if (!scripts && !pkg && !stage) { console.error("usage: console-safe.mjs --scripts <dir> [--package <dir> [--pack <archive2-manifest.json>]] [--stage <dir>] [--json]"); process.exit(2); }
   const all = [];
   const counts = {};
   for (const [k, dir, fnc] of [["scripts", scripts, lintScripts], ["package", pkg, lintPackage], ["stage", stage, lintStage]]) {
     if (!dir) continue;
     if (!existsSync(dir) || !statSync(dir).isDirectory()) { console.error("not a folder: " + dir); process.exit(2); }
-    const r = fnc(dir);
+    const r = fnc === lintPackage ? fnc(dir, pack) : fnc(dir);
     counts[k] = r.files;
     all.push(...r.findings);
   }

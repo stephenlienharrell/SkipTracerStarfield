@@ -1,0 +1,12 @@
+[20:05:30] SkTr_Harness005 log opened (PC-64)
+[20:05:30] SKTR|H005|START session=reload1 mode=CHECK when=load save= method=byname
+[20:05:31] SKTR|H005|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:05:31] SKTR|H005|core-present|PASS skiptracer.esm
+[20:05:31] SKTR|H005|core-form|PASS id=2048
+[20:05:31] SKTR|H005|NOTE homeship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>]
+[20:05:31] SKTR|H005|core-ready|PASS waited=0.000000
+[20:05:31] SKTR|H005|NOTE homeship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>]
+[20:05:39] SKTR|H005|NOTE save requested name= method=byname
+[20:05:39] SKTR|H005|NOTE run of session midsave resumed from the save and ended (now reload1)
+[20:05:51] SKTR|H005|core-still-ready|PASS after settle=20.000000
+[20:05:51] SKTR|DONE|H005|mode=CHECK when=load pass=5 fail=0

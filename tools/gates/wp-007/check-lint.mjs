@@ -5,8 +5,11 @@
 //   --controls <dir>  <dir>/expected.json maps each file to the exact set of rule ids it must get; every script rule
 //                     the lint documents must be exercised by some control; CLI exit 1 with "LINT FAILED";
 //                     prints CONTROL FLAGGED
+//   --real <dir>      (leaf-wp-007.1:G7) the real scripts/Source: no finding, the number of scripts read equals the
+//                     number of .psc files under <dir> counted here, CLI exit 0; prints LINT REAL OK
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { readdirSync } from "node:fs";
 import { parseArgs, finish, fromRoot, readText, REPO_ROOT } from "./lib.mjs";
 import { lintScripts } from "../../lint/console-safe.mjs";
 
@@ -14,7 +17,7 @@ const SCRIPT_RULES = ["debug-notification", "debug-messagebox", "import-debug", 
   "fragment-calls", "guard-latent", "guard-call", "guard-order", "guard-menu", "ref-array", "ref-struct-member", "encounter-ref",
   "setlinkedref-promote", "sfse-call", "native-decl"];
 
-const { flags } = parseArgs(process.argv.slice(2), ["--clean", "--controls"]);
+const { flags } = parseArgs(process.argv.slice(2), ["--clean", "--controls", "--real"]);
 const failures = [];
 const cli = (dir) => spawnSync(process.execPath, [fromRoot("tools/lint/console-safe.mjs"), "--scripts", dir], { encoding: "utf8", cwd: REPO_ROOT });
 // every documented rule id must appear in the lint's header comment and code
@@ -48,7 +51,18 @@ if (flags["--clean"]) {
   const c = cli(dir);
   if (c.status !== 1 || !/^LINT FAILED findings=\d+/m.test(c.stdout)) failures.push("CLI on the bad fixture: exit " + c.status);
   finish(failures, "CONTROL FLAGGED");
+} else if (flags["--real"]) {
+  const dir = fromRoot(flags["--real"]);
+  let psc = 0;
+  const count = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { if (e.isDirectory()) count(path.join(d, e.name)); else if (/\.psc$/i.test(e.name)) psc++; } };
+  count(dir);
+  const r = lintScripts(dir);
+  if (r.files !== psc || psc === 0) failures.push("the lint read " + r.files + " scripts, " + psc + " .psc files are under " + flags["--real"]);
+  for (const f of r.findings) failures.push("finding: " + f.rule + " " + f.file + ":" + f.line + " " + f.msg);
+  const c = cli(dir);
+  if (c.status !== 0 || !new RegExp("^LINT OK scripts=" + psc + "\\b", "m").test(c.stdout)) failures.push("CLI on " + flags["--real"] + ": exit " + c.status + " " + c.stdout + c.stderr);
+  finish(failures, "LINT REAL OK", ["scripts=" + r.files]);
 } else {
-  console.error("usage: --clean <dir> | --controls <dir>");
+  console.error("usage: --clean <dir> | --controls <dir> | --real <dir>");
   process.exitCode = 2;
 }

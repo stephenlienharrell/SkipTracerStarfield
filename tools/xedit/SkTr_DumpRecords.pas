@@ -29,7 +29,8 @@
     @@ENDFILE RECORDS=<n>
     SKTR_DUMP_END files=<n>
   OBJ is the object ID (FormID and $FFFFFF, file-relative); FID the FormID as SF1Edit reports it (load-order form: top byte = load slot, seen 2026-12-10 bor X3; was documented as master
-  index; own records carry MasterCount). OWN=1 when the record is new in this plugin (IsMaster); OWN=0 is an
+  index). In the file itself Starfield counts masters per style: own records of a medium plugin carry FD + the number
+  of medium masters (FD01xxxx with Starfield.esm and the medium SFBGS003.esm, as the CK writes; docs/parts/FID), not MasterCount. OWN=1 when the record is new in this plugin (IsMaster); OWN=0 is an
   override of MASTERFILE's record. Paths join element names with a backslash; an element that shares its name
   with a neighbour (array entries) gets [nnnn] with its index, zero-padded so sorting keeps array order.
   Values: a FormID reference is written as "@REF <SIG>:<file>:<6 hex object ID> <EditorID>" from the record it

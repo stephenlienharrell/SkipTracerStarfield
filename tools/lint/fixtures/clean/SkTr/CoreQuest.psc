@@ -11,12 +11,16 @@ ReferenceAlias Property Alias_Hunter Auto Const Mandatory
 Int[] PriceHistory
 Int Price = 0
 Int DataVersion = 1
+SkTr:Log Property Log Auto Const Mandatory
 
 Function Init()
-    If SkTr:Log.IsOn(2)
-        SkTr:Log.Info("Core", "init version " + DataVersion)
+    If Log.InfoOn()
+        Log.Info("Core", "init version " + DataVersion)
     EndIf
-    SkTr:Log.Info("Core", "plain text needs no check")
+    If Price > 0 && Log.ErrorOn()
+        Log.Error("Core", "price " + Price + " before init")
+    EndIf
+    Log.Info("Core", "plain text needs no check")
     PriceHistory = new Int[0]
 EndFunction
 

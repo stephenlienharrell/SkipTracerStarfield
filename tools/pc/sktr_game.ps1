@@ -44,8 +44,10 @@ foreach ($b in @($BatLine)) { if ($b) { $pyArgs += @('--bat-line', $b) } }
 if ($BatFile) { $pyArgs += @('--bat-file', $BatFile) }
 if ($Done) { $pyArgs += @('--done', $Done) }
 if ($UserLog) { $pyArgs += @('--user-log', $UserLog) }
-foreach ($m in @($Mod)) { if ($m) { $pyArgs += @('--mod', $m) } }
-foreach ($p in @($Plugin)) { if ($p) { $pyArgs += @('--plugin', $p) } }
+# Under powershell -File a list arrives as one "a,b" string, and a bare "--plugin" after -- is read as an
+# (ambiguous) parameter name, so -Mod/-Plugin take comma lists and are split here.
+foreach ($m in @($Mod)) { foreach ($m1 in ([string]$m -split ',')) { if ($m1.Trim()) { $pyArgs += @('--mod', $m1.Trim()) } } }
+foreach ($p in @($Plugin)) { foreach ($p1 in ([string]$p -split ',')) { if ($p1.Trim()) { $pyArgs += @('--plugin', $p1.Trim()) } } }
 if ($Out) { $pyArgs += @('--out', $Out) }
 if ($Records) { $pyArgs += @('--records', $Records) }
 foreach ($r in @($Rest)) { if ($r -and $r -ne '--') { $pyArgs += $r } }

@@ -1,5 +1,5 @@
 {
-  "comment": "Positive controls for tools/lint/console-safe.mjs (leaf-prep-b1-tooling:G14): each file must be flagged with exactly these rule ids (as a set).",
+  "comment": "Positive controls for tools/lint/console-safe.mjs (leaf-prep-b1-tooling:G14): each file must be flagged with exactly these rule ids (as a set). leaf-wp-007.1:G6 adds BadLogProperty.psc (WP-005 Log property calls).",
   "files": {
     "SkTr/BadDebug.psc": [
       "debug-notification",
@@ -53,6 +53,9 @@
     "Fragments/Scenes/SF_SkTr_Self_02000902.psc": [
       "fragment-calls",
       "fragment-logic"
+    ],
+    "SkTr/BadLogProperty.psc": [
+      "log-string"
     ]
   }
 }

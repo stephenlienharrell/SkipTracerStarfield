@@ -180,6 +180,34 @@ class ProcsTests(unittest.TestCase):
             self.assertEqual(p.running(["Starfield.exe"]), [("starfield.exe", 5)])
             self.assertEqual(p.running(["ModOrganizer.exe"]), [])
 
+    def test_path_aware_only_dev_copy_counts(self):
+        dev = "E:\\SkipTracerDev\\MO2\\ModOrganizer.exe"
+        mine = "E:\\Wabbajack\\My Starfield List\\ModOrganizer.exe"
+        with TempDir() as d:
+            f = d / "p.json"
+            f.write_text(json.dumps([{"name": "ModOrganizer.exe", "pid": 7, "path": mine},
+                                     {"name": "ModOrganizer.exe", "pid": 8, "path": dev.lower().replace("\\", "/")},
+                                     {"name": "ModOrganizer.exe", "pid": 9},
+                                     {"name": "Starfield.exe", "pid": 10, "path": "C:\\Steam\\Starfield.exe"}]),
+                         encoding="utf-8")
+            p = sktr_game.Procs(fake=str(f))
+            at = {"ModOrganizer.exe": [dev]}
+            # positive control: name-only sees all three MO2s
+            self.assertEqual(len(p.running(["ModOrganizer.exe"])), 3)
+            # path-aware: Stephen's MO2 (7) never counts; unreadable path (9) refuses but is never killed
+            self.assertEqual(p.running(["ModOrganizer.exe"], at), [("ModOrganizer.exe", 8), ("ModOrganizer.exe", 9)])
+            self.assertEqual(p.owned(["ModOrganizer.exe"], at), [("ModOrganizer.exe", 8)])
+            # names not in `at` stay name-only (the game blocks wherever it runs from)
+            self.assertEqual(p.running(["Starfield.exe"], at), [("Starfield.exe", 10)])
+
+    def test_stephens_mo2_does_not_block_run(self):
+        with TempDir() as d:
+            f = d / "p.json"
+            f.write_text(json.dumps([{"name": "ModOrganizer.exe", "pid": 7,
+                                      "path": "E:\\Wabbajack\\My Starfield List\\ModOrganizer.exe"}]), encoding="utf-8")
+            p = sktr_game.Procs(fake=str(f))
+            self.assertEqual(p.running(sktr_game.BUSY, sktr_game.dev_tools_at()), [])
+
 
 if __name__ == "__main__":
     unittest.main()

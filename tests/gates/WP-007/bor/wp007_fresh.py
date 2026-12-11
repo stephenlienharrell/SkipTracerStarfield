@@ -155,6 +155,34 @@ def game_args(profile: str, out: Path, timeout: int) -> list:
             "--mod", wp5.HARNESS_MOD, "--plugin", wp5.HARNESS_PLUGIN]
 
 
+HARNESS_BA2 = "SkTr_Harness005 - Main.ba2"
+
+
+def archive2_exe() -> Path:
+    cfg = json.loads(read_text(dev_path("build.config.json")))
+    return Path(cfg["archive2"])
+
+
+def pack_harness_ba2(hmod: Path, hpex: Path) -> Path:
+    """SkTr-fresh has only the three [Papyrus] INI lines (no [Archive] bInvalidateOlderFiles/sResourceDataDirsFinal),
+    so the game ignores loose .pex there: the harness script must come from a BA2 named after its plugin
+    (bor 2026-12-11: the first fresh run logged 'Cannot open store for class "SkTr_Harness005"' and timed out).
+    Packs <hmod>\\Scripts\\SkTr_Harness005.pex into <hmod>\\SkTr_Harness005 - Main.ba2 with Archive2 (PC only, D205);
+    in SkTr-dev the loose copy still wins (bInvalidateOlderFiles=1)."""
+    stage = dev_path("scratch", "WP007", "harness-ba2")
+    if stage.exists():
+        shutil.rmtree(stage)
+    (stage / "Scripts").mkdir(parents=True)
+    shutil.copy2(hpex, stage / "Scripts" / hpex.name)
+    ba2 = guard_write(hmod / HARNESS_BA2)
+    cmd = [str(archive2_exe()), str(stage), "-create=" + str(ba2), "-root=" + str(stage), "-format=General",
+           "-compression=Default"]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0 or not ba2.is_file():
+        raise SystemExit("ERROR: Archive2 failed (%d): %s" % (r.returncode, (r.stdout + r.stderr).strip()[-400:]))
+    return ba2
+
+
 def cmd_run(a, runner=None, procs=None) -> int:
     if not runner:
         sktr_mo2.require_closed(procs)
@@ -169,6 +197,7 @@ def cmd_run(a, runner=None, procs=None) -> int:
         print("ERROR: WP-005 harness missing (%s, %s): run wp005_runs.py variants, compile, deploy" % (variant, hpex), file=sys.stderr)
         return 5
     shutil.copy2(variant, guard_write(hmod / wp5.HARNESS_PLUGIN))
+    ba2 = None if runner else pack_harness_ba2(hmod, hpex)  # tests pass a runner and have no Archive2
     ev = EVIDENCE_DIR(a)
     out = ev / "session"
     if out.exists():
@@ -178,7 +207,8 @@ def cmd_run(a, runner=None, procs=None) -> int:
     before = {n: sktr_mo2.read_list(pdir / n) for n in ("modlist.txt", "plugins.txt")}
     cmd = [sys.executable, str(REPO / "tools" / "pc" / "sktr_game.py")] + game_args(a.profile, out, a.timeout)
     rec = {"format": "sktr-wp007-fresh-run/1", "started_utc": utc(), "profile": a.profile,
-           "variant_sha256": sha256_file(variant), "harness_pex_sha256": sha256_file(hpex), "cmd": cmd[1:]}
+           "variant_sha256": sha256_file(variant), "harness_pex_sha256": sha256_file(hpex),
+           "harness_ba2_sha256": sha256_file(ba2) if ba2 else None, "cmd": cmd[1:]}
     code = runner(cmd, out) if runner else subprocess.run(cmd, cwd=str(REPO)).returncode
     rec["exit"] = code
     after = {n: sktr_mo2.read_list(pdir / n) for n in ("modlist.txt", "plugins.txt")}

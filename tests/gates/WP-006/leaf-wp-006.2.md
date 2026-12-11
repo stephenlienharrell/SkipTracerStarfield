@@ -164,9 +164,10 @@ Scope: on bor (E:\SkipTracerDev\repo, cmd.exe, Python only through .venv\Scripts
   EXPECT: DEBUG LOG OK wait
   EVIDENCE: automatic-evidence=v1; definition-sha256=53c87ce92e0a8a1a86e648899cdd0bce1b25cffc4b42de09a4eb21e6a37ae8bd; exit=0; EXPECT=matched; output-sha256=e449fc978ea8b53049a927739de0c47a854bad3ef60a88a70169c316928d50fe; output-bytes=50; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=0c0527bc47a1/5 entries
 
-- [ ] B32: (PC free) the hold session ran with debug mode 1 and Arg1 = 1 in the test cell, found the debug terminal ref and SkTr_DebugCmd and logged its console FormID, held for the computer-use block and ended DONE with no FAIL (bor-run X7)
+- [x] B32: (PC free) the hold session ran with debug mode 1 and Arg1 = 1 in the test cell, found the debug terminal ref and SkTr_DebugCmd and logged its console FormID, held for the computer-use block and ended DONE with no FAIL (bor-run X7)
   CHECK: node tools/gates/wp-006/check-bor006.mjs harness hold
   EXPECT: HARNESS OK session=hold mode=HOLD
+  EVIDENCE: automatic-evidence=v1; definition-sha256=074e9d1410957ffeca6e9ecd5c1c224f840ccd9b3a26d4db4f6e50f52e399400; exit=0; EXPECT=matched; output-sha256=23b37fa4ff15a3d7f5360682b66eea76a307282f3806b3b7c7eeda62b217ffd0; output-bytes=34; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=0c0527bc47a1/5 entries
 
 - [ ] B33: (PC free) acceptance "dbg say <line ID> sets a debug global to the line's say ID, makes the right speaker say the line's topic, logs SKTR|SAY|<line ID> and clears the global": carried, because no voiced line of ours exists yet; reviewer: the WP that ships the first voiced line with a debug_say_id runs check-debug-log.mjs say --id <that line ID> on its session log and writes the result here (bor-run, the carried dbg say step)
 
@@ -174,10 +175,10 @@ Scope: on bor (E:\SkipTracerDev\repo, cmd.exe, Python only through .venv\Scripts
   CHECK: node tools/gates/wp-006/check-debug-log.mjs term --items 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27 tests/gates/WP-006/evidence/sessions/hold/papyrus.log
   EXPECT: DEBUG LOG OK term
 
-- [ ] B35: (PC free) the console line cgf "SkTr:Debug.Run" "mark" "WP006-CON" typed by hand wrote exactly SKTR|MARK|WP006-CON (the console path itself, not the harness) (bor-run X7)
+- [x] B35: (PC free) the console line cgf "SkTr:Debug.Run" "mark" "WP006-CON" typed by hand wrote exactly SKTR|MARK|WP006-CON (the console path itself, not the harness) (bor-run X7)
   CHECK: node tools/gates/wp-006/check-debug-log.mjs mark --id WP006-CON tests/gates/WP-006/evidence/sessions/hold/papyrus.log
   EXPECT: DEBUG LOG OK mark
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=d14cbbb939dae00c45b41522b6decde79a379e44c689129cd8d106ceb0928303; exit=0; EXPECT=matched; output-sha256=b19d91d6b145fa68c2a33e1e54b67b315668ff43677f54e8797954f44958face; output-bytes=50; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=0c0527bc47a1/5 entries
 
 - [ ] B36: (PC free) the console line setstage <SkTr_DebugCmd's load-order FormID> 20 typed twice (the console keeps no EditorIDs at runtime) ran audit twice, each followed by SKTR|CMD|ready (bor-run X7)
   CHECK: node tools/gates/wp-006/check-debug-log.mjs cmd --stage 20 tests/gates/WP-006/evidence/sessions/hold/papyrus.log

@@ -75,7 +75,7 @@
   PASS leaf-wp-006.1:G17: plugin/records/wp006-cells.json is the render of the template and the committed picks
        exit=0; EXPECT=matched; output=sha256=ce7579f6081e3cb7dcc3f79361393efc3845d4d9db46ec5bde06306545f80360; bytes=89
   PASS leaf-wp-006.1:G18: the pick rules choose the expected bases (the NavMeshSeedMarker and the light included) from a good lookup fixture, pick --check flags an edited picks file, a cut or incomplete lookup (no floor, no race, no seed, no usable light) is refused, and the render of good picks passes the final cell scan (one seed ref at each cell's start, lights in the test cell) with every new record, the seed and light refs included, inside the WP-006 block
-       exit=0; EXPECT=matched; output=sha256=b32c66263835eda3e452a8ca6c43e0357c8aa30c2c435e08121e24c99c086d5c; bytes=703
+       exit=0; EXPECT=matched; output=sha256=12f6bccddd721a566052cb88d077a8ca4029238d27f0bb55e4b1eb15df13fd05; bytes=703
   PASS leaf-wp-006.1:G19: the WP-006 specs match the scripts: every record is in the WP-006 block, SkTr_DebugCmd is not start-game-enabled, allows repeated stages and has one stage per code, the argument globals exist, every script property has one fill of the right type, and the audit probe carries SkTr_KW_Spawned
        exit=0; EXPECT=matched; output=sha256=95d52ebafc9d93af65eb0d56ab68547e0632b36211cbedb6c5434fa770e04fa6; bytes=221
   PASS leaf-wp-006.1:G20: the spec scan flags a fixture with a broken DebugCmd quest, a missing argument global, a missing fill and a probe without the keyword (positive control for G19)
@@ -119,4 +119,4 @@
   PASS leaf-wp-006.1:G39: the final cell check flags a fixture whose cells lack the NavMeshSeedMarker ref and the test cell's light refs, with fixture picks that name both bases (positive control for the E_SEED and E_LIGHT rules of B5; WP-006 b10: the CK refuses navmesh generation without a seed marker, the unlit test cell drew as a white void)
        exit=0; EXPECT=matched; output=sha256=11be8b8a30fd0eab70cd74968b7c3386dfa7111decb7e563fdd170680742deb4; bytes=1674
 leaf-wp-006.1.md: 40 gates
-ALL MET (40 met, reran: 40, previously met reverified: 39)
+ALL MET (40 met, reran: 40, previously met reverified: 40)

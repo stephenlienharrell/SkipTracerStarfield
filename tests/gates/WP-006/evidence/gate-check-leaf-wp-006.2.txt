@@ -100,18 +100,18 @@
        exit=0; EXPECT=matched; output=sha256=d0052c433cb29ae4c9eefaa92ddd0684ddbc550ff91cc4b385f68959fc80523d; bytes=50
   PASS leaf-wp-006.2:B31: (PC free) the wait verb really passed 2 game hours of GetCurrentGameTime from the timer event (Game.PassTime, then the GameHour top-up of the shortfall; FH-12 input for WP-008) (bor-run X6)
        exit=0; EXPECT=matched; output=sha256=e449fc978ea8b53049a927739de0c47a854bad3ef60a88a70169c316928d50fe; bytes=50
-  FAIL leaf-wp-006.2:B32: (PC free) the hold session ran with debug mode 1 and Arg1 = 1 in the test cell, found the debug terminal ref and SkTr_DebugCmd and logged its console FormID, held for the computer-use block and ended DONE with no FAIL (bor-run X7)
-       exit=1; EXPECT=not matched; output=FAIL: FAIL: no SKTR|DONE|H006 line (the run did not finish) | E:\SkipTracerDev\repo\tests\gates\WP-006\bor\wp006_runs.py:23: SyntaxWarning: invalid escape sequence '\D' | enabled MO2 mods or Stock Game\Data); with --log (or the live harness user log if it exists) it also reads
+  PASS leaf-wp-006.2:B32: (PC free) the hold session ran with debug mode 1 and Arg1 = 1 in the test cell, found the debug terminal ref and SkTr_DebugCmd and logged its console FormID, held for the computer-use block and ended DONE with no FAIL (bor-run X7)
+       exit=0; EXPECT=matched; output=sha256=23b37fa4ff15a3d7f5360682b66eea76a307282f3806b3b7c7eeda62b217ffd0; bytes=34
   FAIL leaf-wp-006.2:B34: (PC free) acceptance "terminal pages open and each action logs": every terminal item 1..27, reached through the four pages, wrote SKTR|TERM|item=<n> followed by its verb's line (bor-run X7)
-       exit=1; EXPECT=not matched; output=mode=term logs=1 sktr lines=49 | FAIL: no SKTR|TERM|item=2 line | FAIL: no SKTR|TERM|item=3 line | FAIL: no SKTR|TERM|item=4 line | FAIL: no SKTR|TERM|item=6 line | FAIL: no SKTR|TERM|item=7 line | ... | FAIL: no SKTR|TERM|item=26 line | FAIL: no SKTR|TERM|item=27 line
-  FAIL leaf-wp-006.2:B35: (PC free) the console line cgf "SkTr:Debug.Run" "mark" "WP006-CON" typed by hand wrote exactly SKTR|MARK|WP006-CON (the console path itself, not the harness) (bor-run X7)
-       exit=1; EXPECT=not matched; output=mode=mark logs=1 sktr lines=49 | FAIL: want exactly one line "SKTR|MARK|WP006-CON", found: none
+       exit=1; EXPECT=not matched; output=mode=term logs=1 sktr lines=599 | FAIL: item 1: no dump line after SKTR|TERM|item=1 | FAIL: no SKTR|TERM|item=2 line | FAIL: no SKTR|TERM|item=3 line | FAIL: no SKTR|TERM|item=4 line | FAIL: no SKTR|TERM|item=5 line | ... | FAIL: no SKTR|TERM|item=26 line | FAIL: no SKTR|TERM|item=27 line
+  PASS leaf-wp-006.2:B35: (PC free) the console line cgf "SkTr:Debug.Run" "mark" "WP006-CON" typed by hand wrote exactly SKTR|MARK|WP006-CON (the console path itself, not the harness) (bor-run X7)
+       exit=0; EXPECT=matched; output=sha256=b19d91d6b145fa68c2a33e1e54b67b315668ff43677f54e8797954f44958face; bytes=50
   FAIL leaf-wp-006.2:B36: (PC free) the console line setstage <SkTr_DebugCmd's load-order FormID> 20 typed twice (the console keeps no EditorIDs at runtime) ran audit twice, each followed by SKTR|CMD|ready (bor-run X7)
-       exit=1; EXPECT=not matched; output=mode=cmd logs=1 sktr lines=49 | FAIL: run 1 of stage 20 wrote no audit line | FAIL: run 1 of stage 20 has no SKTR|CMD|ready after its verb line | FAIL: run 2 of stage 20 wrote no audit line | FAIL: run 2 of stage 20 has no SKTR|CMD|ready after its verb line
+       exit=1; EXPECT=not matched; output=mode=cmd logs=1 sktr lines=599 | FAIL: run 1 of stage 20 wrote no audit line | FAIL: run 1 of stage 20 has no SKTR|CMD|ready after its verb line
   PASS leaf-wp-006.2:B37: (windowless) no file the bor session commits for WP-006 holds the banned word, a Windows user folder other than the redacted one, a Steam ID or an e-mail address (bor-run C1)
        exit=0; EXPECT=matched; output=sha256=9fb45719765c28efdfcd5bc8a0708552d7f819c3cca26d76716042221b69c706; bytes=27
   PASS leaf-wp-006.2:B38: (windowless) every file of the record export plugin/SkipTracer and of the split dump plugin/dump/SkipTracer.esm is in git (staged or committed) (bor-run C2)
        exit=0; EXPECT=matched; output=sha256=bf74d26515054ff849a135bcd7ec9b98c63b5dcc12ed933049f982d99bf8a399; bytes=21
 leaf-wp-006.2.md: 39 gates
-UNMET: 5 (met: 34, reran: 38, previously met reverified: 33)
-  leaf-wp-006.2:B32, leaf-wp-006.2:B33, leaf-wp-006.2:B34, leaf-wp-006.2:B35, leaf-wp-006.2:B36
+UNMET: 3 (met: 36, reran: 38, previously met reverified: 34)
+  leaf-wp-006.2:B33, leaf-wp-006.2:B34, leaf-wp-006.2:B36

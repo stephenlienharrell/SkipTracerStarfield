@@ -30,3 +30,27 @@ Driven from the shell with no person at the PC: SendInput scancodes and relative
   menus/console delayed; needs a look at the harness hold code.
 - Not re-run: a re-run needs a fixed key plan (one Tab per item, never a second Tab at page level) and the full 15 min,
   and the hold-end issue is not mine to fix on bor.
+
+## Try 2 (09:46-10:00Z, same batch)
+
+Try 1's runs-hold.txt and session folder are kept on bor in E:\SkipTracerDev\scratch\b11\ (runs-hold-try1.txt,
+hold-try1\). Try 2 overwrote the evidence. Screenshots t01-t11.png and c01-c04.png in the same folder.
+
+- Console first. The try-1 mark line failed because PowerShell dropped the double quotes from the typed argument
+  (the console showed `cgf SkTr:Debug.Run mark WP006-CON` -> `Script command "cgf" not found`, see c02). Typed from a
+  file this time. Papyrus log: `[03:48:07] SKTR|CMD|ready`, `[03:48:07] SKTR|CMD|run|stage=20`,
+  `[03:48:16] SKTR|CMD|run|stage=20`, then all at `[03:48:27]`: `SKTR|MARK|WP006-CON`, `SKTR|AUDIT|...`,
+  `SKTR|CMD|ready`, `SKTR|AUDIT|...`, `SKTR|CMD|ready`. B35 met. B36 unmet: the stage fragment logs `run` at once,
+  but both audits (and their ready lines) came together 11-20 s later, although the console was closed ~3.5 s after
+  each line; the first `ready` (03:48:07) precedes the first run, so the checker pairs them wrongly.
+- Terminal: **the verbs do not run while the terminal menu is open.** `SKTR|TERM|item=1` 03:48:50,
+  `item=25` 03:49:11, `item=12` 03:50:14, `item=25` 03:50:22, and their verb lines (`SKTR|STATE|END|id=1|lines=41`,
+  `SKTR|DBG|hb|OK|On` x2, `SKTR|DBG|Spawn|stub|owner=SkTr_Roster`) all at 03:50:41, the second the terminal closed.
+  This is the run sheet's "terminal menu also holds Papyrus timers" case: B34 needs a script change (run the verb
+  without a timer, or log TERM and verb in the fragment), not a re-run. I stopped driving the pages there.
+- Keyboard navigation of the terminal is also unreliable for a script: after Tab from a "Sent" screen the page stays
+  drawn but focus is on the side menu; Enter on a side item sometimes reopens the previous page (item 25 ran twice).
+  The mouse cannot move the menu cursor (raw input ignores SendInput moves). A person is the practical driver.
+- The session ended by itself this time: `SKTR|DONE|H006|mode=HOLD pass=15 fail=0`, exit_reason=SELF, at 04:00:19
+  local (hold-now 03:47:18 + 600 s, plus ~3 min of menu time: the hold timer also pauses in menus). Try 1's kill
+  at the timeout fits that: its menus and console used up the margin. B32 met.

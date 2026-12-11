@@ -97,7 +97,7 @@ Scope: every WP-006 clause (block copied whole in tests/gates/WP-006/wp-006-bloc
 - [x] G18: the pick rules choose the expected bases (the NavMeshSeedMarker and the light included) from a good lookup fixture, pick --check flags an edited picks file, a cut or incomplete lookup (no floor, no race, no seed, no usable light) is refused, and the render of good picks passes the final cell scan (one seed ref at each cell's start, lights in the test cell) with every new record, the seed and light refs included, inside the WP-006 block
   CHECK: node tools/gates/wp-006/prove-render-cells.mjs
   EXPECT: RENDER CELLS PROVEN
-  EVIDENCE: automatic-evidence=v1; definition-sha256=33caef4744958eea3360784d5662786158919ee1c5ace68393ce74935f5c2fc3; exit=0; EXPECT=matched; output-sha256=b32c66263835eda3e452a8ca6c43e0357c8aa30c2c435e08121e24c99c086d5c; output-bytes=703; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=0c0527bc47a1/5 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=33caef4744958eea3360784d5662786158919ee1c5ace68393ce74935f5c2fc3; exit=0; EXPECT=matched; output-sha256=12f6bccddd721a566052cb88d077a8ca4029238d27f0bb55e4b1eb15df13fd05; output-bytes=703; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=0c0527bc47a1/5 entries
 
 - [x] G19: the WP-006 specs match the scripts: every record is in the WP-006 block, SkTr_DebugCmd is not start-game-enabled, allows repeated stages and has one stage per code, the argument globals exist, every script property has one fill of the right type, and the audit probe carries SkTr_KW_Spawned
   CHECK: node tools/gates/wp-006/check-spec006.mjs

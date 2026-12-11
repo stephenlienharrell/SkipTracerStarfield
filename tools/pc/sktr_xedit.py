@@ -163,16 +163,25 @@ def overwrite_files(overwrite: Path) -> list[str]:
                   (p.is_dir() and not any(p.iterdir())))
 
 
-def sf1edit_running() -> bool:
-    if not is_windows():
-        return False
-    res = subprocess.run(["tasklist", "/FI", "IMAGENAME eq SF1Edit64.exe", "/NH"], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    return "sf1edit64.exe" in res.stdout.lower()
+def _dev_sf1edit(sf1edit=None) -> dict:
+    return {"SF1Edit64.exe": [str(sf1edit or dev_path("Tools", "SF1Edit", "SF1Edit64.exe"))]}
 
 
-def kill_sf1edit() -> None:
-    if is_windows():
-        subprocess.run(["taskkill", "/IM", "SF1Edit64.exe", "/F"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+def sf1edit_running(sf1edit=None, procs=None) -> bool:
+    """The dev SF1Edit only (by executable path): Stephen's own modlist SF1Edit never counts."""
+    if procs is None:
+        from sktr_game import Procs
+        procs = Procs()
+    return bool(procs.owned(["SF1Edit64.exe"], _dev_sf1edit(sf1edit)))
+
+
+def kill_sf1edit(sf1edit=None, procs=None) -> None:
+    """Kill the dev SF1Edit by pid; never by image name (that would also end Stephen's own SF1Edit)."""
+    if procs is None:
+        from sktr_game import Procs
+        procs = Procs()
+    for _, pid in procs.owned(["SF1Edit64.exe"], _dev_sf1edit(sf1edit)):
+        procs.kill_tree(pid)
 
 
 def build_command(args, sf1edit: Path, script_name: str, plugins: Path) -> list[str]:
@@ -242,11 +251,11 @@ def cmd_run(args) -> int:
     except subprocess.TimeoutExpired:
         timed_out = True
         proc.kill()
-        kill_sf1edit()
-    while not timed_out and sf1edit_running():  # MO2 may return before SF1Edit ends
+        kill_sf1edit(sf1edit)
+    while not timed_out and sf1edit_running(sf1edit):  # MO2 may return before SF1Edit ends
         if time.monotonic() - start > args.timeout:
             timed_out = True
-            kill_sf1edit()
+            kill_sf1edit(sf1edit)
             break
         time.sleep(2)
 

@@ -90,6 +90,25 @@ class ListEditTests(unittest.TestCase):
             self.assertIn("ModOrganizer.exe is running", err)
             self.assertEqual(read(t.prof / "modlist.txt"), before)
 
+    def test_stephens_own_mo2_does_not_block(self):
+        # His Wabbajack MO2 runs from another folder; only the dev MO2 (by path) blocks profile edits.
+        with TempDir() as d:
+            t = Layout(d, busy=[{"name": "ModOrganizer.exe", "pid": 4242,
+                                 "path": "E:\\Wabbajack\\My Starfield List\\ModOrganizer.exe"}])
+            code, out, err = t.run("enable", "SkTr-Harness")
+            self.assertEqual(code, 0, err)
+            self.assertIn("+SkTr-Harness", read(t.prof / "modlist.txt"))
+
+    def test_dev_mo2_by_path_blocks(self):
+        with TempDir() as d:
+            t = Layout(d)
+            dev = str(Path(t.env["SKTR_DEV_ROOT"]) / "MO2" / "ModOrganizer.exe")
+            Path(t.env["SKTR_FAKE_PROCS"]).write_text(json.dumps([{"name": "ModOrganizer.exe", "pid": 5, "path": dev}]),
+                                                      encoding="utf-8")
+            code, out, err = t.run("enable", "SkTr-Harness")
+            self.assertEqual(code, 6)
+            self.assertIn("ModOrganizer.exe is running", err)
+
     def test_backup_restore_round_trip(self):
         with TempDir() as d:
             t = Layout(d)

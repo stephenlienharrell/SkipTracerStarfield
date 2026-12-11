@@ -157,9 +157,10 @@ public static class Io
     public static StarfieldMod ReadMutable(string path, JsonObject plan, string? data)
     {
         var choice = StarfieldMod.Create(StarfieldRelease.Starfield).FromPath(path).WithLoadOrder(LoadOrder(plan));
-        return data != null
+        // Mutable().Construct() is typed IStarfieldMod in Mutagen 0.54.4; the object is a StarfieldMod.
+        return (StarfieldMod)(data != null
             ? choice.WithDataFolder(data).Mutable().Construct()
-            : choice.WithNoDataFolder().WithKnownMasters(KnownMasters(plan)).Mutable().Construct();
+            : choice.WithNoDataFolder().WithKnownMasters(KnownMasters(plan)).Mutable().Construct());
     }
 
     public static IStarfieldModDisposableGetter Read(string path, JsonObject plan, string? data)

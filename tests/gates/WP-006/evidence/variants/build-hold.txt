@@ -4,6 +4,9 @@ PLAN OK records=1 masters=Starfield.esm lockChanged=false Quest=1
 WRITE OK E:\SkipTracerDev\scratch\WP006\variants\hold\out\SkTr_Harness006.esp records=1 bytes=586
 DUMP OK E:\SkipTracerDev\scratch\WP006\variants\hold\out\dump.json records=1
 VERIFY OK records=1
-CONVERT OK {"in": "SkTr_Harness006.esp", "out": "SkTr_Harness006.esm", "bytes": 586, "flagsBefore": "0x0", "flagsAfter": "0x401", "masters": ["Starfield.esm"], "changedOffsets": [8, 9], "sha256In": "511ad710337dd8eabc6e6073bcb7966f5f408aa6d7681c0de4e148a3221935e9", "sha256Out": "7983dffb57b0b21c689a2b226f355bc7ddcdfb0c8790366d0b5b31a2e5e86e41"}
+ESM OK E:\SkipTracerDev\scratch\WP006\variants\hold\out\SkTr_Harness006.esm records=1 own=1 ownPrefix=FD00 bytes=586
+REENCODE OK {"records": 1, "own": 1, "ownPrefix": "FD00xxxx", "reencodedHeaders": 1, "reencodedGroupLabels": 0, "reencodedFieldIds": 0, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP006\variants\hold\out\dump-esm.json records=1
+VERIFY OK records=1
 HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 3, "nextObjectId": 2049}, "headerBytes": 117}
 BUILD OK E:\SkipTracerDev\scratch\WP006\variants\hold\out\SkTr_Harness006.esm

@@ -1,15 +1,17 @@
 {
  "format": "sktr-records-dotnet-evidence/1",
- "utc": "2026-12-10T23:37:11Z",
+ "utc": "2026-12-11T05:44:10Z",
  "host": "Windows 11 AMD64",
  "dotnetVersion": "10.0.405",
- "sourceSha256": "2138561b19a713db9a084e063d94102c8814114a7e3d1941e382bb7b4fdadb19",
+ "sourceSha256": "4ea457d508a7eda528f83ca5907e2cb8814421ed1806ea4e30a648d22179fcc4",
  "sourceFiles": [
   "SkTrRecords.Tests/CellTests.cs",
+  "SkTrRecords.Tests/MediumEncodingTests.cs",
   "SkTrRecords.Tests/RoundTripTests.cs",
   "SkTrRecords.Tests/SkTrRecords.Tests.csproj",
   "SkTrRecords/CellWriter.cs",
   "SkTrRecords/Conditions.cs",
+  "SkTrRecords/MediumEncoding.cs",
   "SkTrRecords/Plan.cs",
   "SkTrRecords/Program.cs",
   "SkTrRecords/RecordDumper.cs",
@@ -21,10 +23,10 @@
  "testExit": 0,
  "summary": {
   "failed": 0,
-  "passed": 15,
+  "passed": 23,
   "skipped": 0,
-  "total": 15
+  "total": 23
  },
- "buildTail": "Determining projects to restore...\n  All projects are up-to-date for restore.\n  SkTrRecords -> E:\\SkipTracerDev\\repo\\tools\\records\\SkTrRecords\\bin\\Release\\net10.0\\SkTrRecords.dll\n  SkTrRecords.Tests -> E:\\SkipTracerDev\\repo\\tools\\records\\SkTrRecords.Tests\\bin\\Release\\net10.0\\SkTrRecords.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:01.30",
- "testTail": "Test run for E:\\SkipTracerDev\\repo\\tools\\records\\SkTrRecords.Tests\\bin\\Release\\net10.0\\SkTrRecords.Tests.dll (.NETCoreApp,Version=v10.0)\nA total of 1 test files matched the specified pattern.\n[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)\n[xUnit.net 00:00:00.04]   Discovering: SkTrRecords.Tests\n[xUnit.net 00:00:00.07]   Discovered:  SkTrRecords.Tests\n[xUnit.net 00:00:00.08]   Starting:    SkTrRecords.Tests\n  Passed SkTrRecords.Tests.CellTests.InteriorCellsSitInTheirBlocks [1 s]\n  Passed SkTrRecords.Tests.CellTests.ReflectedMembersExistInThisMutagenBuild [< 1 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.WorkFileHeaderIsPlainEspWithAllowedMasters [1 s]\n  Passed SkTrRecords.Tests.RoundTripTests.FragmentsMatchTheP5Shape [2 ms]\n  Passed SkTrRecords.Tests.CellTests.NavmeshImportRefusesASourceWithoutTheCell [147 ms]\n  Passed SkTrRecords.Tests.CellTests.NextFormIdOptionIsKept [31 ms]\n  Passed SkTrRecords.Tests.CellTests.CellsAndRefsRoundTrip [47 ms]\n  Passed SkTrRecords.Tests.CellTests.NavmeshImportRefusesACellWithNoNavmesh [4 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.LostVmadPropertyIsCaughtByTheDiff [89 ms]\n[xUnit.net 00:00:01.38]   Finished:    SkTrRecords.Tests\n  Passed SkTrRecords.Tests.RoundTripTests.FixturePlanCoversEveryKind [< 1 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.WriteThenReadEqualsPlan [5 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.CopyFromWithoutGameDataFailsClearly [1 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.DeclaredMastersAreWrittenWithNoRecords [6 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.WritingTwiceGivesIdenticalBytes [11 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.ConvertedEsmReadsBackWithTheSameRecords [6 ms]\n\nTest Run Successful.\nTotal tests: 15\n     Passed: 15\n Total time: 1.6667 Seconds"
+ "buildTail": "Determining projects to restore...\n  All projects are up-to-date for restore.\n  SkTrRecords -> E:\\SkipTracerDev\\repo\\tools\\records\\SkTrRecords\\bin\\Release\\net10.0\\SkTrRecords.dll\n  SkTrRecords.Tests -> E:\\SkipTracerDev\\repo\\tools\\records\\SkTrRecords.Tests\\bin\\Release\\net10.0\\SkTrRecords.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.11",
+ "testTail": "Test run for E:\\SkipTracerDev\\repo\\tools\\records\\SkTrRecords.Tests\\bin\\Release\\net10.0\\SkTrRecords.Tests.dll (.NETCoreApp,Version=v10.0)\nA total of 1 test files matched the specified pattern.\n[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)\n[xUnit.net 00:00:00.24]   Discovering: SkTrRecords.Tests\n[xUnit.net 00:00:00.29]   Discovered:  SkTrRecords.Tests\n[xUnit.net 00:00:00.30]   Starting:    SkTrRecords.Tests\n  Passed SkTrRecords.Tests.CellTests.InteriorCellsSitInTheirBlocks [3 s]\n  Passed SkTrRecords.Tests.CellTests.ReflectedMembersExistInThisMutagenBuild [< 1 ms]\n  Passed SkTrRecords.Tests.CellTests.NavmeshImportRefusesASourceWithoutTheCell [154 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.WorkFileHeaderIsPlainEspWithAllowedMasters [3 s]\n  Passed SkTrRecords.Tests.RoundTripTests.FragmentsMatchTheP5Shape [1 ms]\n  Passed SkTrRecords.Tests.CellTests.NextFormIdOptionIsKept [31 ms]\n  Passed SkTrRecords.Tests.CellTests.CellsAndRefsRoundTrip [56 ms]\n  Passed SkTrRecords.Tests.CellTests.NavmeshImportRefusesACellWithNoNavmesh [7 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.LostVmadPropertyIsCaughtByTheDiff [99 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.FixturePlanCoversEveryKind [< 1 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.WriteThenReadEqualsPlan [4 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.CopyFromWithoutGameDataFailsClearly [1 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.DeclaredMastersAreWrittenWithNoRecords [11 ms]\n  Passed SkTrRecords.Tests.RoundTripTests.WritingTwiceGivesIdenticalBytes [4 ms]\n  Passed SkTrRecords.Tests.MediumEncodingTests.OwnObjectIdAboveFfffIsRefused [58 ms]\n  Passed SkTrRecords.Tests.MediumEncodingTests.OnlyFlagsAndOwnFormIdsChange [15 ms]\n  Passed SkTrRecords.Tests.MediumEncodingTests.WritingTheEsmTwiceGivesIdenticalBytes [7 ms]\n  Passed SkTrRecords.Tests.MediumEncodingTests.OwnRecordHeadersAreFd01InTheEsmAnd01InTheWorkFile [12 ms]\n  Passed SkTrRecords.Tests.MediumEncodingTests.MutagenStillHasTheMediumListField [< 1 ms]\n[xUnit.net 00:00:03.77]   Finished:    SkTrRecords.Tests\n  Passed SkTrRecords.Tests.MediumEncodingTests.FormIdLabelledGroupsAreReencodedToo [4 ms]\n  Passed SkTrRecords.Tests.MediumEncodingTests.NameRuleAndPlainWorkFileAreEnforced [10 ms]\n  Passed SkTrRecords.Tests.MediumEncodingTests.WithoutRegistrationMutagenWritesTheFullStyle [9 ms]\n  Passed SkTrRecords.Tests.MediumEncodingTests.EsmReadsBackEqualToThePlan [5 ms]\n\nTest Run Successful.\nTotal tests: 23\n     Passed: 23\n Total time: 4.7590 Seconds"
 }

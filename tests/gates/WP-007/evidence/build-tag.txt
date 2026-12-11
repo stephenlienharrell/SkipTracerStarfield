@@ -1,0 +1,76 @@
+COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Tag wp007-build-test-1
+STARTED_UTC=2026-12-11T02:13:05.193Z
+config: key "archives" is obsolete and ignored (the archive layout is packaging\archive2-manifest.json)
+config: key "voiceArchive" is obsolete and ignored (the archive layout is packaging\archive2-manifest.json)
+Skip Tracer build wp007-build-test-1 commit=18bfb95aacf4e977c1373a88ec31c74c51d0d670 esmFrom=generator work=E:\SkipTracerDev\build\wp007-build-test-1
+== generator (records as code, frozen lock)
+PLAN OK records=28 masters=Starfield.esm,SFBGS003.esm lockChanged=false Global=15 Message=2 Quest=11
+WRITE OK E:\SkipTracerDev\build\wp007-build-test-1\records\SkipTracer.esp records=28 bytes=3744
+DUMP OK E:\SkipTracerDev\build\wp007-build-test-1\records\dump.json records=28
+VERIFY OK records=28
+ESM OK E:\SkipTracerDev\build\wp007-build-test-1\records\SkipTracer.esm records=28 own=28 ownPrefix=FD01 bytes=3744
+REENCODE OK {"records": 28, "own": 28, "ownPrefix": "FD01xxxx", "reencodedHeaders": 28, "reencodedGroupLabels": 0, "reencodedFieldIds": 49, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\build\wp007-build-test-1\records\dump-esm.json records=28
+VERIFY OK records=28
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm", "SFBGS003.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 42, "nextObjectId": 2076}, "headerBytes": 136}
+BUILD OK E:\SkipTracerDev\build\wp007-build-test-1\records\SkipTracer.esm
+== input hashes
+INPUTS OK files=1
+plugin SkipTracer.esm sha256=f5b0482b14761df90f48794a4c0a7a04810f2e880174c9cfa0e58be8e9099acd from=generator
+== compile 17 script(s)
+== ESM header check (Node) SkipTracer.esm
+records=28 own=28 masters=Starfield.esm,SFBGS003.esm flags=0x00000401 maxobj=81B sigs=GLOB:15;MESG:2;QUST:11
+ESM HEADER OK records=28 own=28 masters=Starfield.esm,SFBGS003.esm flags=0x00000401 file=SkipTracer.esm
+== SF1Edit report and header gate
+RUN E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-ck run E:\SkipTracerDev\Tools\SF1Edit\SF1Edit64.exe -a "\"-D:E:\SkipTracerDev\Stock Game\Data\\\\\" -P:E:\SkipTracerDev\work\short-plugins-SkTr-ck.txt -autoload -nobuildrefs -script:SkTr_Report.pas -autoexit"
+REF FILE=SFBGS003.esm FLAGS=0x00000481
+FILE=SkipTracer.esm MASTERS=Starfield.esm,SFBGS003.esm MEDIUM=1 LOCALIZED=0 OVERRIDES=0 ITM=0 DELETED=0 HITME=0 ERRORS=0 SKIPPED_SIGS=GPOF,GPOG,RELA,TMLM RECORDS=28 SLOT=FD02 OUTOFRANGE=0 FLAGS=0x00000401 SIGCOUNTS=GLOB:15;MESG:2;QUST:11
+SKTR_REPORT_END files=1
+XEDIT OK script=SkTr_Report.pas report=E:\SkipTracerDev\build\wp007-build-test-1\logs\SkTr_Report.txt sha256=93018c0b049476a9eb540c534bb30cc994e8703e6e6ed62ebe1c2a65cd361185 overwrite=empty
+HEADER GATE OK file=SkipTracer.esm
+== SF1Edit report line (section 2.5)
+REPORT LINE FILE=SkipTracer.esm MASTERS=Starfield.esm,SFBGS003.esm MEDIUM=1 LOCALIZED=0 OVERRIDES=0 ITM=0 DELETED=0 ERRORS=0 SKIPPED_SIGS=GPOF,GPOG,RELA,TMLM RECORDS=28
+REPORT LINE OK files=1
+== console-safety lint (scripts)
+LINT OK scripts=17
+== script closure
+CLOSURE OK named=12 sources=17 pex=17 external=0
+== debug records gate (section 2.6, TP-35)
+RELEASE GATE OK quests=11 testQuests=0 debugMode=0/0 scripts=17
+== console-safety lint (staging)
+LINT OK stage=17
+== FaceGen and voice closures
+ASSET CLOSURE OK npcs=0 templated=0 voiced=0
+== Archive2 Main
+BA2 Archiver Version 1.2.0.1 for Genesis
+Copyright (C) ZeniMax Media. All rights reserved.
+Adding "scripts/sktr/alertsquest.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\AlertsQuest.pex"...
+Adding "scripts/sktr/compat.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\Compat.pex"...
+Adding "scripts/sktr/corequest.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\CoreQuest.pex"...
+Adding "scripts/sktr/debug.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\Debug.pex"...
+Adding "scripts/sktr/devicequest.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\DeviceQuest.pex"...
+Adding "scripts/sktr/directorquest.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\DirectorQuest.pex"...
+Adding "scripts/sktr/ledgerquest.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\LedgerQuest.pex"...
+Adding "scripts/sktr/log.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\Log.pex"...
+Adding "scripts/sktr/memoryquest.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\MemoryQuest.pex"...
+Adding "scripts/sktr/rosterquest.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\RosterQuest.pex"...
+Adding "scripts/sktr/settings.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\Settings.pex"...
+Adding "scripts/sktr/sidesquest.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\SidesQuest.pex"...
+Adding "scripts/sktr/core/managerquest.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\Core\ManagerQuest.pex"...
+Adding "scripts/sktr/test/audit.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\Test\Audit.pex"...
+Adding "scripts/sktr/test/debugcmd.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\Test\DebugCmd.pex"...
+Adding "scripts/sktr/test/saytable.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\Test\SayTable.pex"...
+Adding "scripts/sktr/test/sequences.pex" to archive from "E:\SkipTracerDev\build\wp007-build-test-1\stage\Main\Scripts\SkTr\Test\Sequences.pex"...
+Building archive "E:\SkipTracerDev\build\wp007-build-test-1\package\SkipTracer - Main.ba2"...
+== archive read-back Main
+BA2 OK SkipTracer - Main.ba2 type=GNRL version=2 files=17
+== console-safety lint (package)
+LINT OK package=2
+== package manifest
+MANIFEST OK files=2 pex=17
+== zip
+ZIP OK entries=2 sha256=0540d5ea65c0a6c762c4bfbe7379e8d1aa491a2827f53a2c0e9b1eed072c0472
+BUILD OK wp007-build-test-1 zip=E:\SkipTracerDev\dist\wp007-build-test-1\SkipTracer-wp007-build-test-1.zip sha256=0540d5ea65c0a6c762c4bfbe7379e8d1aa491a2827f53a2c0e9b1eed072c0472
+work folder (kept for evidence): E:\SkipTracerDev\build\wp007-build-test-1
+FINISHED_UTC=2026-12-11T02:13:58.162Z
+EXIT=0

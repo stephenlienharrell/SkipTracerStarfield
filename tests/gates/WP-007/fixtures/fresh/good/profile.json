@@ -1,0 +1,49 @@
+{
+ "format": "sktr-wp007-fresh-profile/1",
+ "recorded_utc": "2026-12-10T23:00:00Z",
+ "profile": "SkTr-fresh",
+ "template": "SkTr-vanilla",
+ "template_files": [
+  "modlist.txt",
+  "plugins.txt",
+  "loadorder.txt",
+  "StarfieldCustom.ini",
+  "StarfieldPrefs.ini",
+  "settings.ini"
+ ],
+ "zip": "SkipTracer-m0-build-1.zip",
+ "zip_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+ "mod": "SkipTracer",
+ "custom_ini": "[Papyrus]\nbEnableLogging=1\nbEnableTrace=1\nbLoadDebugInformation=1\n",
+ "mods_enabled": [
+  "SkipTracer",
+  "Owned-Creations-2026-12-09"
+ ],
+ "plugins_active": [
+  "SFBGS003.esm",
+  "SkipTracer.esm"
+ ],
+ "load_order": [
+  "Starfield.esm",
+  "ShatteredSpace.esm",
+  "SFBGS003.esm",
+  "SFBGS004.esm",
+  "SFBGS006.esm",
+  "SFBGS007.esm",
+  "SFBGS008.esm",
+  "SFBGS00D.esm",
+  "SFBGS047.esm",
+  "SFBGS050.esm",
+  "SkipTracer.esm",
+  "BlueprintShips-Starfield.esm"
+ ],
+ "installed": [
+  "SkipTracer - Main.ba2  40960  bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "SkipTracer.esm  2048  cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+ ],
+ "overwrite_files": 0,
+ "zip_entries": [
+  "SkipTracer - Main.ba2",
+  "SkipTracer.esm"
+ ]
+}

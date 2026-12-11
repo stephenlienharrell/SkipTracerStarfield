@@ -47,6 +47,19 @@ def _cmp(path, want, got, out, skip_null):
         out.append(("E_FIELD_MISSING" if got is None and want is not None else "E_VALUE_DIFF", path, want, got))
 
 
+def rekey(obj, src, dst):
+    """A dump of SkipTracer.esm read as one of SkipTracer.esp: every "XXXXXX:<src>" link and the plugin name become
+    <dst>. FormIDs inside the files never hold the name, so the two files hold the same records (FID change)."""
+    suffix = ":" + src
+    if isinstance(obj, dict):
+        return {k: (dst if k == "plugin" and v == src else rekey(v, src, dst)) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [rekey(v, src, dst) for v in obj]
+    if isinstance(obj, str) and obj.endswith(suffix):
+        return obj[:-len(suffix)] + ":" + dst
+    return obj
+
+
 def verify(plan, dump, schema=None):
     """Return a list of (code, path, want, got); empty means the dump equals the plan."""
     schema = schema or load_schema()

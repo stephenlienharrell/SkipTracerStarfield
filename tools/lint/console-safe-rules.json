@@ -1,5 +1,5 @@
 {
-  "comment": "Rules data for tools/lint/console-safe.mjs (WP-007 draft, leaf-prep-b1-tooling). MASTER-PLAN s.2.4 (LockGuard rules a-d, fragments hold one call, no stray references), s.2.5 step 4b (console-safety lint, D85, D88, D205), s.2.6 (no Debug call other than Trace; trace text only inside the log-level check, P-01). Entries marked [Unverified] are confirmed on bor by WP-007's PC leaf; logGuardPattern is a placeholder until WP-005 names the SkTr:Log level check.",
+  "comment": "Rules data for tools/lint/console-safe.mjs (WP-007 draft, leaf-prep-b1-tooling). MASTER-PLAN s.2.4 (LockGuard rules a-d, fragments hold one call, no stray references), s.2.5 step 4b (console-safety lint, D85, D88, D205), s.2.6 (no Debug call other than Trace; trace text only inside the log-level check, P-01). Entries marked [Unverified] are confirmed on bor by WP-007's PC leaf; logCallPattern and logGuardPattern follow WP-005's SkTr:Log (writers Error/Warn/Info/TraceLine and the machine-line writers, reached through a \"Log\" property; level checks Log.<Level>On()), WP-007.",
   "refTypes": [
     "Actor",
     "ObjectReference",
@@ -65,9 +65,9 @@
   ],
   "menuFunctionPattern": "^(On)?Menu",
   "sfsePattern": "\\bSFSE\\b|\\bF4SE\\b",
-  "logCallPattern": "^(SkTr:Log\\.\\w+|Debug\\.Trace)$",
+  "logCallPattern": "^((SkTr:)?Log\\.(Error|Warn|Info|TraceLine|Mark|StateBegin|StateLine|StateEnd|Audit|SeqStep|SeqEnd|SeqFail|Say|Scene|Probe|Heartbeat|DbgRefused|DbgResult|CmdReady|CmdRun|RefsBegin|RefsLine|RefsEnd)|Debug\\.Trace)$",
   "logScriptName": "SkTr:Log",
-  "logGuardPattern": "SkTr:Log\\.(IsOn|Enabled|ShouldLog|LevelOn)\\b|\\bLogLevel\\b|\\bLogOn\\b",
+  "logGuardPattern": "\\b(SkTr:)?Log\\.(Error|Warn|Info|Trace|Machine)On\\s*\\(\\s*\\)",
   "package": {
     "plugins": {
       "SkipTracer.esm": [
@@ -75,6 +75,10 @@
         "SFBGS003.esm"
       ]
     },
+    "baseMasters": [
+      "Starfield.esm",
+      "SFBGS003.esm"
+    ],
     "archiveSuffixes": {
       "Main": "GNRL"
     },

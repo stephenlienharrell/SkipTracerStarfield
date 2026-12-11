@@ -1,0 +1,14 @@
+[20:04:08] SkTr_Harness005 log opened (PC-64)
+[20:04:08] SKTR|H005|START session=scratch mode=First when=Start save= method=byname
+[20:04:08] SKTR|H005|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:04:08] SKTR|H005|core-present|PASS skiptracer.esm
+[20:04:08] SKTR|H005|core-form|PASS id=2048
+[20:04:08] SKTR|H005|NOTE homeship=None
+[20:04:08] SKTR|H005|homeship-quest|PASS id=95394
+[20:04:08] SKTR|H005|NOTE sq_playership running=true waited=0.000000
+[20:04:08] SKTR|H005|NOTE frontier=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] marker=[LandingPadBlastShields <NewAtlantisShipLandingMarker (00023605)>]
+[20:04:15] SKTR|H005|homeship-given|PASS ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] cell=[Cell <SkyCell (FF013DFC)>]
+[20:04:15] SKTR|H005|core-ready|PASS waited=0.000000
+[20:04:15] SKTR|H005|NOTE homeship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>]
+[20:04:35] SKTR|H005|core-still-ready|PASS after settle=20.000000
+[20:04:35] SKTR|DONE|H005|mode=First when=Start pass=7 fail=0

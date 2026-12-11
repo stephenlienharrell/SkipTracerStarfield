@@ -1,0 +1,37 @@
+[16:25:16] Papyrus log opened (PC-64)
+[16:25:16] Update budget: 1.200000ms (Extra tasklet budget: 1.200000ms, Load screen budget: 500.000000ms)
+[16:25:16] Memory page: 128 (min) 512 (max) 153600 (max total)
+[16:25:16] Maximum stack depth: 100
+[16:25:16] This is a script log only and does not contain information on any other part of the game, including crashes.
+[16:25:16] Cannot open store for class "TestElectrifiedWaterTriggerScript", missing file?
+[16:25:16] error: Unable to bind script TestElectrifiedWaterTriggerScript to  (001E9B90) because their base types do not match
+[16:25:16] Cannot open store for class "JS_TestScript_DeleteThis", missing file?
+[16:25:16] error: Unable to bind script JS_TestScript_DeleteThis to  (0020D270) because their base types do not match
+[16:25:53] [Core] init SkTr_Core
+[16:25:53] SkTr_Harness005 SKTR|H005|START session=scratch mode=First when=Start save= method=byname
+[16:25:53] SkTr_Harness005 SKTR|H005|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[16:25:53] SkTr_Harness005 SKTR|H005|core-present|PASS skiptracer.esm
+[16:25:53] SkTr_Harness005 SKTR|H005|core-form|PASS id=2048
+[16:25:53] SkTr_Harness005 SKTR|H005|NOTE homeship=None
+[16:25:53] SkTr_Harness005 SKTR|H005|homeship-quest|PASS id=95394
+[16:25:53] SkTr_Harness005 SKTR|H005|NOTE sq_playership running=true waited=0.000000
+[16:25:53] SkTr_Harness005 SKTR|H005|NOTE frontier=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] marker=[LandingPadBlastShields <NewAtlantisShipLandingMarker (00023605)>]
+[16:25:54] [Core] waiting for the player's home ship before init
+[16:25:59] [Core] init SkTr_Settings
+[16:25:59] [Core] init SkTr_Compat
+[16:25:59] [Core] init SkTr_Ledger
+[16:25:59] [Core] init SkTr_Memory
+[16:25:59] [Core] init SkTr_Roster
+[16:25:59] [Core] init SkTr_Sides
+[16:25:59] [Core] init SkTr_Director
+[16:25:59] [Core] init SkTr_Device
+[16:25:59] [Core] init SkTr_Alerts
+[16:25:59] [Core] init SkTr_Debug
+[16:25:59] [Core] all systems initialised
+[16:25:59] [Core] migrate 0->1
+[16:25:59] [Core] version check when=Init data=0 target=1 plugin=1 action=migrated
+[16:26:00] SkTr_Harness005 SKTR|H005|homeship-given|PASS ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] cell=[Cell <SkyCell (FF013DE2)>]
+[16:26:00] SkTr_Harness005 SKTR|H005|core-ready|PASS waited=0.000000
+[16:26:00] SkTr_Harness005 SKTR|H005|NOTE homeship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>]
+[16:26:20] SkTr_Harness005 SKTR|H005|core-still-ready|PASS after settle=20.000000
+[16:26:20] SkTr_Harness005 SKTR|DONE|H005|mode=First when=Start pass=7 fail=0

@@ -54,6 +54,12 @@ from sktr_common import (SafetyError, dev_path, die, guard_exec, guard_write, is
 import sktr_mo2  # noqa: E402
 
 BUSY = ("ModOrganizer.exe", "Starfield.exe", "CreationKit.exe", "SF1Edit64.exe")
+
+
+def dev_tools_at(mo2=None) -> dict:
+    """The dev copies of MO2 and SF1Edit: only these count as busy (Stephen's own modlist MO2/SF1Edit may run)."""
+    return {"ModOrganizer.exe": [str(mo2 or dev_path("MO2", "ModOrganizer.exe"))],
+            "SF1Edit64.exe": [str(dev_path("Tools", "SF1Edit", "SF1Edit64.exe"))]}
 GAME = "Starfield.exe"
 CATALOG = "ContentCatalog.txt"
 CACHE = "Pipeline.cache"
@@ -109,32 +115,78 @@ def utc_now() -> str:
 # ------------------------------------------------------------------ processes
 
 class Procs:
-    """Running processes by image name (tasklist on Windows; a JSON file under the SKTR_FAKE_PROCS test hook)."""
+    """Running processes: image name, pid and executable path (PowerShell CIM on Windows, tasklist as a fallback
+    with no paths; a JSON file under the SKTR_FAKE_PROCS test hook, entries {name, pid, path?}).
+
+    A check can be path-aware: running(names, at={name: [exe paths]}) then counts a process of a listed name only
+    when its executable is one of those paths, so Stephen's own Mod Organizer or SF1Edit (his Wabbajack modlist)
+    never blocks or gets killed by a dev run. A process whose path cannot be read still counts for a refusal
+    check (safe side) but never for a kill (owned())."""
 
     def __init__(self, fake=None):
         self.fake = fake or os.environ.get("SKTR_FAKE_PROCS")
 
-    def _all(self) -> list[tuple[str, int]]:
+    def _all(self) -> list[tuple[str, int, str | None]]:
         if self.fake:
             try:
                 with open(self.fake, "r", encoding="utf-8") as fh:
-                    return [(e["name"], int(e["pid"])) for e in json.load(fh)]
+                    return [(e["name"], int(e["pid"]), e.get("path")) for e in json.load(fh)]
             except (OSError, ValueError):
                 return []
         if not is_windows():
             return []
+        ps = ("Get-CimInstance Win32_Process | ForEach-Object { '{0}|{1}|{2}' -f $_.ProcessId, $_.Name, "
+              "$_.ExecutablePath }")
+        try:
+            res = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], capture_output=True,
+                                 text=True, encoding="utf-8", errors="replace", check=False, timeout=60)
+            rows = []
+            for line in res.stdout.splitlines():
+                parts = line.strip().split("|", 2)
+                if len(parts) == 3 and parts[0].isdigit():
+                    rows.append((parts[1], int(parts[0]), parts[2] or None))
+            if res.returncode == 0 and rows:
+                return rows
+        except (OSError, subprocess.TimeoutExpired):
+            pass
         out = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, encoding="utf-8",
                              errors="replace", check=False).stdout
         rows = []
         for line in out.splitlines():
             m = re.match(r'^"([^"]+)","(\d+)"', line.strip())
             if m:
-                rows.append((m.group(1), int(m.group(2))))
+                rows.append((m.group(1), int(m.group(2)), None))
         return rows
 
-    def running(self, names) -> list[tuple[str, int]]:
+    @staticmethod
+    def _norm(path) -> str:
+        return os.path.normcase(str(path).strip().strip('"').replace("/", "\\")).lower()
+
+    def _match(self, names, at, unknown: bool) -> list[tuple[str, int]]:
         keys = {n.lower() for n in names}
-        return [(n, p) for n, p in self._all() if n.lower() in keys]
+        where = {k.lower(): {self._norm(x) for x in v} for k, v in (at or {}).items()}
+        hits = []
+        for n, p, path in self._all():
+            k = n.lower()
+            if k not in keys:
+                continue
+            if k in where:
+                if path is None:
+                    if not unknown:
+                        continue
+                elif self._norm(path) not in where[k]:
+                    continue
+            hits.append((n, p))
+        return hits
+
+    def running(self, names, at=None) -> list[tuple[str, int]]:
+        """Processes with one of these image names; for a name in `at`, only those running from a listed path
+        (or whose path is unreadable: refuse on the safe side)."""
+        return self._match(names, at, unknown=True)
+
+    def owned(self, names, at=None) -> list[tuple[str, int]]:
+        """Like running(), but a process whose path is unreadable is left out: the list of what a run may kill."""
+        return self._match(names, at, unknown=False)
 
     def kill_tree(self, pid: int, popen=None) -> None:
         if popen is not None and popen.pid == pid:
@@ -346,9 +398,10 @@ class Session:
             self.procs.kill_tree(game_pid, popen)
         # MO2 may stay after the game (P2): give it a moment, then end it.
         end = time.monotonic() + self.a.mo2_grace
-        while time.monotonic() < end and (popen.poll() is None or self.procs.running(["ModOrganizer.exe"])):
+        mine = {"ModOrganizer.exe": [str(self.mo2)]}
+        while time.monotonic() < end and (popen.poll() is None or self.procs.owned(["ModOrganizer.exe"], mine)):
             time.sleep(self.a.poll)
-        for _, pid in self.procs.running(["ModOrganizer.exe"]):
+        for _, pid in self.procs.owned(["ModOrganizer.exe"], mine):
             self.procs.kill_tree(pid)
             self.kv["mo2_killed"] = "yes"
         if popen.poll() is None:
@@ -426,7 +479,7 @@ def restore_from(session_dir: Path, profile_name: str, profile: Path) -> None:
 def cmd_run(a, procs: Procs) -> int:
     if not ID_RE.match(a.id):
         die("bad --id %r (letters, digits, - and _; it names the bat file sktr_<id>.txt)" % a.id)
-    busy = procs.running(BUSY)
+    busy = procs.running(BUSY, dev_tools_at(a.mo2))
     if busy:
         print("ERROR: not starting: %s running (MO2, the game, the CK and SF1Edit must be closed; plan/03 §2 rule 5)"
               % ", ".join("%s pid %d" % b for b in busy), file=sys.stderr)
@@ -495,7 +548,7 @@ def main(argv=None, procs=None) -> int:
     if a.cmd == "run":
         return cmd_run(a, procs)
     if a.cmd == "restore":
-        if procs.running(BUSY):
+        if procs.running(BUSY, dev_tools_at()):
             print("ERROR: close MO2, the game, the CK and SF1Edit first", file=sys.stderr)
             return 6
         restore_from(Path(a.session), a.profile, sktr_mo2.profile_dir(a.profile))

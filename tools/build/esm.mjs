@@ -10,13 +10,17 @@
 //   TES4 subrecords: type[4], size u16, data; "XXXX" (size 4) gives a u32 size for the next subrecord.
 //   MAST = master file name (zstring). Header flags: 0x1 ESM, 0x80 Localized, 0x400 Medium [Unverified bit; the
 //   check cross-checks it against a reference medium master when --reference is given].
-// Own records carry, in the FormID's top byte, the number of FULL masters: medium masters (SFBGS003.esm) take no
-// full index. Proven on bor 2026-12-10: the CK (FH-3) and the generator both write own records as 01xxxxxx with
-// masters Starfield.esm + SFBGS003.esm, SF1Edit counts them own, and the game finds them (WP-141 H5). (Was: own
-// index = MasterCount, 02, which flagged every own record as an override of SFBGS003.) A lower index is an
-// override of that full master's record; top byte FD is a medium master's record (override of SFBGS003, whose
-// exact in-file encoding is [Unverified]; SF1Edit's OVERRIDES=0 gate is the authority there); anything else is
-// invalid ("HITME"). Own object IDs of a medium plugin fit 16 bits.
+// FormID encoding inside a Starfield file (xEdit wbImplementation.pas GetFileFileID / ComputeFixedFormID /
+// TryLoadOrderFileIDtoFileFileID with gcComplexFileFileID, which only gmSF1 has; READ, xEdit f18e880, see
+// docs/parts/FID/research.md): the masters are counted per style. A full master's record is <its index among the
+// FULL masters><6-hex object ID>; a medium master's record is FD <its index among the MEDIUM masters, 1 byte><4-hex
+// object ID>. The plugin's own records use its own style: a medium plugin's own records are FD <number of medium
+// masters><4-hex object ID> (FD01xxxx with Starfield.esm + the medium SFBGS003.esm), as the Creation Kit writes them
+// when it saves a medium .esm (bor FH-3 mode A: 01000800 -> FD010800); a full plugin's are <number of full
+// masters><6 hex>. Any other top byte, or FD with a higher medium index, is a FormID SF1Edit reads as own but warns
+// about ("internal file FormID is a HITME ... should be FD01..."): this check reports it as invalid. History: own
+// index = MasterCount (02) until 2026-12-10; = number of full masters (01, the old generator's flag-only convert;
+// the game accepts it, SF1Edit warns on every record) until the FID change; now FD + number of medium masters.
 import { readFileSync } from "node:fs";
 
 export const FLAG_ESM = 0x1, FLAG_LOCALIZED = 0x80, FLAG_MEDIUM = 0x400, FLAG_COMPRESSED = 0x40000;
@@ -97,24 +101,61 @@ export function checkPlugin(file, opts = {}) {
     if (!(ref.flags & FLAG_MEDIUM)) problems.push("the reference medium master lacks 0x400 (flags 0x" + hex8(ref.flags) + "): the assumed medium bit is wrong");
   }
   const medium = new Set((opts.mediumMasters || ["SFBGS003.esm"]).map((m) => m.toLowerCase()));
-  const full = p.masters.filter((m) => !medium.has(m.toLowerCase()));
-  const own = full.length;
+  const enc = encoding(p.masters, medium, (p.flags & FLAG_MEDIUM) !== 0);
   let ownCount = 0, maxObj = 0;
   const bySig = {};
   for (const r of p.records) {
     bySig[r.sig] = (bySig[r.sig] || 0) + 1;
-    const idx = r.formId >>> 24, obj = r.formId & 0xffffff;
-    if (idx < own) problems.push("override of " + full[idx] + " record " + r.sig + " " + hex8(r.formId) + " at offset " + r.offset);
-    else if (idx === 0xfd) problems.push("override of a medium master (" + p.masters.filter((m) => medium.has(m.toLowerCase())).join(",") + ") record " + r.sig + " " + hex8(r.formId) + " at offset " + r.offset);
-    else if (idx > own) problems.push("invalid master index in " + r.sig + " " + hex8(r.formId) + " at offset " + r.offset);
-    else {
+    const c = classify(r.formId, enc);
+    const where = r.sig + " " + hex8(r.formId) + " at offset " + r.offset;
+    if (c.kind === "own") {
       ownCount++;
-      if (obj > maxObj) maxObj = obj;
-      if (obj > 0xffff) problems.push("own object ID " + obj.toString(16).toUpperCase() + " above FFFF in " + r.sig + " " + hex8(r.formId) + " (medium range is 4 hex digits)");
-    }
+      if (c.obj > maxObj) maxObj = c.obj;
+      if (c.obj > 0xffff) problems.push("own object ID " + c.obj.toString(16).toUpperCase() + " above FFFF in " + where + " (medium range is 4 hex digits)");
+    } else if (c.kind === "full") problems.push("override of " + c.master + " record " + where);
+    else if (c.kind === "medium") problems.push("override of a medium master (" + c.master + ") record " + where);
+    else problems.push("invalid master index in " + where + " (HITME: " + c.why + "; own records of this plugin are " + enc.ownLabel + ")");
   }
-  return { problems, summary: { masters: p.masters, flags: p.flags, records: p.records.length, own: ownCount, maxObj, bySig } };
+  return { problems, summary: { masters: p.masters, flags: p.flags, records: p.records.length, own: ownCount, maxObj, ownPrefix: enc.ownLabel, bySig } };
 }
+
+/** How a plugin with these masters encodes FormIDs: { full: [names], medium: [names], isMedium, ownLabel }. */
+export function encoding(masters, mediumSet, isMedium) {
+  const medium = mediumSet instanceof Set ? mediumSet : new Set((mediumSet || ["SFBGS003.esm"]).map((m) => m.toLowerCase()));
+  const full = masters.filter((m) => !medium.has(m.toLowerCase()));
+  const med = masters.filter((m) => medium.has(m.toLowerCase()));
+  const ownLabel = isMedium ? "FD" + hex2(med.length) + "xxxx" : hex2(full.length) + "xxxxxx";
+  return { full, medium: med, isMedium, ownLabel };
+}
+
+function hex2(n) {
+  return n.toString(16).toUpperCase().padStart(2, "0");
+}
+
+/**
+ * One FormID as stored in the file: { kind: "own" | "full" | "medium" | "invalid", master, obj, why }.
+ * own: FD <medium count> xxxx in a medium plugin, <full count> xxxxxx in a full one; full: top byte below the full
+ * master count; medium: FD <index below the medium master count> xxxx; everything else invalid.
+ */
+export function classify(formId, enc) {
+  const id = formId >>> 0, top = id >>> 24;
+  if (top === 0xfd) {
+    const mi = (id >>> 16) & 0xff, obj = id & 0xffff;
+    if (mi < enc.medium.length) return { kind: "medium", master: enc.medium[mi], obj };
+    if (enc.isMedium && mi === enc.medium.length) return { kind: "own", obj };
+    return { kind: "invalid", obj, why: "medium index " + hex2(mi) + " with " + enc.medium.length + " medium master(s)" + (enc.isMedium ? "" : " in a plugin without the medium flag") };
+  }
+  if (top === 0xfe) return { kind: "invalid", obj: id & 0xfff, why: "light (FE) index; Skip Tracer has no light master" };
+  if (top < enc.full.length) return { kind: "full", master: enc.full[top], obj: id & 0xffffff };
+  if (!enc.isMedium && top === enc.full.length) return { kind: "own", obj: id & 0xffffff };
+  return { kind: "invalid", obj: id & 0xffffff, why: "full index " + hex2(top) + " with " + enc.full.length + " full master(s)" + (enc.isMedium ? ", a full-style own index in a medium plugin" : "") };
+}
+
+/** The canonical in-file FormID of an own object ID (what the CK and xEdit write). */
+export function ownFormId(enc, obj) {
+  return enc.isMedium ? ((0xfd000000 | (enc.medium.length << 16) | (obj & 0xffff)) >>> 0) : (((enc.full.length << 24) | (obj & 0xffffff)) >>> 0);
+}
+
 
 // ---- writer for test fixtures only (gates generate synthetic plugins; binaries are never committed)
 function subrecord(type, data) {

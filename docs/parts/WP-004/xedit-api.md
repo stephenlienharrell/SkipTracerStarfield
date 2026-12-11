@@ -13,7 +13,7 @@ Draft by leaf-prep-b1-tooling (cloud, 2026-12-09) for the WP-004 leaves. Scripts
 | `FileCount` | xEdit function | number of loaded files | WP-037 |
 | `FileByIndex` | xEdit function | each loaded file | WP-037 |
 | `GetFileName` | xEdit function | file name of a file handle | WP-037 |
-| `MasterCount` | xEdit function | number of masters of a file; also the master index own records carry | WP-037 |
+| `MasterCount` | xEdit function | number of masters of a file (not the own index: Starfield counts masters per style, FID change) | WP-037 |
 | `MasterByIndex` | xEdit function | the masters, in header order | WP-037 |
 | `RecordCount` | xEdit function | number of records of a file (TES4 included) | WP-037 |
 | `RecordByIndex` | xEdit function | each record of a file | WP-037 |
@@ -22,7 +22,8 @@ Draft by leaf-prep-b1-tooling (cloud, 2026-12-09) for the WP-004 leaves. Scripts
 | `ElementByPath` | xEdit function | `'Record Header\Record Flags'` of the file header | Confident; the path is the one WP-037's `GetElementNativeValues` call already uses |
 | `Name` | xEdit function | element name used in dump paths; flag names | Confident |
 | `Signature` | xEdit function | record signature | WP-037 |
-| `FormID` | xEdit function | file-relative FormID (top byte = master index) | WP-037 |
+| `FormID` | xEdit function | the FormID as stored in the file (full master index, or FD + medium index) | WP-037 |
+| `FixedFormID` | xEdit function | the FormID SF1Edit fixes the stored one to; differs from `FormID` exactly when SF1Edit warns "internal file FormID is a HITME" (xejviScriptAdapterRecord.pas, wbImplementation.pas ComputeFixedFormID) | READ, xEdit source f18e880; [Unverified on bor] until the FID bor run |
 | `EditorID` | xEdit function | EditorID | WP-037 |
 | `IsMaster` | xEdit function | true when the record is new in this file (not an override) | WP-037 |
 | `MasterOrSelf` | xEdit function | the original record of an override or reference target | Confident |

@@ -7,40 +7,41 @@ using Xunit;
 
 namespace SkTrRecords.Tests;
 
+[Collection(MutagenStaticState.Name)]
 public class RoundTripTests
 {
-    static string RepoRoot()
+    internal static string RepoRoot()
     {
         var d = new DirectoryInfo(AppContext.BaseDirectory);
         while (d != null && !File.Exists(Path.Combine(d.FullName, "tools", "records", "records.config.json"))) d = d.Parent;
         return d?.FullName ?? throw new DirectoryNotFoundException("repo root (tools/records/records.config.json) not found");
     }
 
-    static JsonObject FixturePlan() =>
+    internal static JsonObject FixturePlan() =>
         Plan.Load(Path.Combine(RepoRoot(), "tests", "gates", "WP-141", "records", "fixtures", "verify", "plan.json"));
 
-    static string Temp(string name)
+    internal static string Temp(string name)
     {
         var dir = Path.Combine(Path.GetTempPath(), "sktr-records-tests", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
         return Path.Combine(dir, name);
     }
 
-    static string WritePlan(JsonObject plan, string fileName)
+    internal static string WritePlan(JsonObject plan, string fileName)
     {
         var path = Temp(fileName);
         Io.Write(RecordWriter.Build(plan), plan, path, null);
         return path;
     }
 
-    static JsonObject DumpOf(string path, JsonObject plan)
+    internal static JsonObject DumpOf(string path, JsonObject plan)
     {
         using var mod = Io.Read(path, plan, null);
         return RecordDumper.Dump(mod);
     }
 
     /// <summary>Every field of every planned record equals the dump (floats to float32 precision).</summary>
-    static List<string> Diff(JsonObject plan, JsonObject dump)
+    internal static List<string> Diff(JsonObject plan, JsonObject dump)
     {
         var errors = new List<string>();
         var got = dump["records"]!.AsArray().ToDictionary(r => r!["formId"]!.GetValue<string>(), r => r!.AsObject());
@@ -141,23 +142,6 @@ public class RoundTripTests
         var a = File.ReadAllBytes(WritePlan(plan, "SkipTracer.esp"));
         var b = File.ReadAllBytes(WritePlan(plan, "SkipTracer.esp"));
         Assert.Equal(a, b);
-    }
-
-    [Fact]
-    public void ConvertedEsmReadsBackWithTheSameRecords()
-    {
-        // Mode B convert (tools/records/recordslib/esp.py): set Master + Medium in the TES4 flags, nothing else.
-        var plan = FixturePlan();
-        var esp = WritePlan(plan, "SkipTracer.esp");
-        var bytes = File.ReadAllBytes(esp);
-        var flags = BitConverter.ToUInt32(bytes, 8) | 0x1u | 0x400u;
-        BitConverter.GetBytes(flags).CopyTo(bytes, 8);
-        var esm = Path.Combine(Path.GetDirectoryName(esp)!, "SkipTracer.esm");
-        File.WriteAllBytes(esm, bytes);
-        var asEsm = JsonNode.Parse(plan.ToJsonString().Replace(":SkipTracer.esp\"", ":SkipTracer.esm\""))!.AsObject();
-        var dump = DumpOf(esm, asEsm);
-        Assert.Empty(Diff(asEsm, dump));
-        Assert.Equal("401", dump["headerFlags"]!.GetValue<string>());
     }
 
     [Fact]

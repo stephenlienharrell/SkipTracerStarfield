@@ -1,0 +1,34 @@
+[20:07:53] SkTr_Harness log opened (PC-64)
+[20:07:53] SKTR|HARNESS|START case=Records version=1.16.244.0 config="Release Final"
+[20:07:53] SKTR|Records|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:07:53] SKTR|Records|000800|PASS kind=NPC form=[Form < (FD080800)>] formid=-49805312
+[20:07:53] SKTR|Records|000801|PASS kind=NPC form=[Form < (FD080801)>] formid=-49805311
+[20:07:53] SKTR|Records|000802|PASS kind=TerminalMenu form=[Form < (FD080802)>] formid=-49805310
+[20:07:53] SKTR|Records|000803|PASS kind=TerminalMenu form=[Form < (FD080803)>] formid=-49805309
+[20:07:53] SKTR|Records|000804|PASS kind=Terminal form=[Form < (FD080804)>] formid=-49805308
+[20:07:53] SKTR|Records|000805|PASS kind=Global form=[Form <SkTr_Example_G_DataVersion (FD080805)>] formid=-49805307
+[20:07:53] SKTR|Records|000806|PASS kind=Global form=[GlobalVariable <SkTr_Example_G_Tuning (FD080806)>] formid=-49805306
+[20:07:53] SKTR|Records|000807|PASS kind=Keyword form=[Form <SkTr_Example_KW_Hunter (FD080807)>] formid=-49805305
+[20:07:53] SKTR|Records|000808|PASS kind=Keyword form=[Form <SkTr_Example_KW_Emotion (FD080808)>] formid=-49805304
+[20:07:53] SKTR|Records|000809|PASS kind=Faction form=[Form < (FD080809)>] formid=-49805303
+[20:07:53] SKTR|Records|00080A|PASS kind=Faction form=[Form < (FD08080A)>] formid=-49805302
+[20:07:53] SKTR|Records|00080B|PASS kind=Message form=[Message < (FD08080B)>] formid=-49805301
+[20:07:53] SKTR|Records|00080C|PASS kind=Message form=[Form < (FD08080C)>] formid=-49805300
+[20:07:53] SKTR|Records|00080D|PASS kind=Quest form=[SkTr:Example:ExampleQuest <SkTr_Example_Quest (FD08080D)>] formid=-49805299
+[20:07:53] SKTR|Records|00080E|PASS kind=DialogTopic form=[Form <SkTr_Example_Topic_Line (FD08080E)>] formid=-49805298
+[20:07:53] SKTR|Records|00080F|PASS kind=DialogResponses form=[Form <topic info FD08080F on quest SkTr_Example_Quest (FD08080D)>] formid=-49805297
+[20:07:53] SKTR|Records|000810|PASS kind=DialogTopic form=[Form <SkTr_Example_Topic_Misc (FD080810)>] formid=-49805296
+[20:07:53] SKTR|Records|000811|PASS kind=DialogResponses form=[Form <topic info FD080811 on <nullptr quest>>] formid=-49805295
+[20:07:53] SKTR|Records|quest|running=true stage=0 tuning=0.250000
+[20:07:53] SKTR|EXAMPLE|OnStage10|msg=[Message < (FD08080B)>] tuning=[GlobalVariable <SkTr_Example_G_Tuning (FD080806)>] count=3 scale=1.500000 debug=false tag=example race=[Race <HumanCrowdRace (002BBC09)>]
+[20:07:53] SKTR|Records|stage10|PASS stage=10
+[20:07:53] SKTR|Records|fragment10|PASS tuning=42.000000 waited=0.000000
+[20:07:53] SKTR|Records|npc3d|PASS ref=[Actor < (FF01C24E)>] base=[Form < (FD080800)>] waited=0.000000
+[20:07:53] SKTR|Records|npcbase|PASS base=[Form < (FD080800)>] want=[ActorBase < (FD080800)>]
+[20:07:53] SKTR|Records|npcrace|PASS race=[Race <HumanCrowdRace (002BBC09)>] want=[Race <HumanCrowdRace (002BBC09)>]
+[20:07:53] SKTR|Records|npcfaction|PASS infaction=true rank=1
+[20:07:53] SKTR|Records|presay|t=46.995003
+[20:07:59] SKTR|Records|say|topic=[Topic <SkTr_Example_Topic_Line (FD08080E)>] actor=[Actor < (FF01C24E)>] t=52.161003
+[20:08:04] SKTR|EXAMPLE|OnDone
+[20:08:11] SKTR|Records|postsay|stage=100 t=64.394005
+[20:08:11] SKTR|DONE|Records|pass=25 fail=0

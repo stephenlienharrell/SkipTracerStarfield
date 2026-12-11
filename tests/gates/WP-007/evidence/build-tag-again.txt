@@ -1,0 +1,7 @@
+COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Tag wp007-build-test-1
+STARTED_UTC=2026-12-11T02:14:03.091Z
+config: key "archives" is obsolete and ignored (the archive layout is packaging\archive2-manifest.json)
+config: key "voiceArchive" is obsolete and ignored (the archive layout is packaging\archive2-manifest.json)
+BUILD STOPPED: E:\SkipTracerDev\dist\wp007-build-test-1\SkipTracer-wp007-build-test-1.zip exists: a tag is built once; use the stored zip (TP-13)
+FINISHED_UTC=2026-12-11T02:14:03.501Z
+EXIT=9

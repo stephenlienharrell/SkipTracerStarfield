@@ -1,0 +1,32 @@
+{
+  "format": "sktr-archive2-manifest/1",
+  "comment": "The Archive2 manifest for PC (WP-007; MASTER-PLAN section 2.5 steps 4-5, section 2.11 'Archive2 options'). tools/build.ps1 reads it from the tree it builds (a tag build reads the tag's copy), so the archive layout is versioned with the code. plugins: every plugin the zip ships, first SkipTracer.esm, each with its exact master list (D214; a BlueprintShips-SkipTracer.esm companion is added here only if WP-015 selects one, RT-23, M24-26). mediumMasters: masters that are medium plugins (they take no full master index; tools/build/esm.mjs). archives: '<plugin stem> - <name>.ba2', one Archive2 call each with this format and compression; type is the BA2 header type the read-back expects. PC archives only: General or DDS, no console format (D205). voiceArchive: Main, or Voices_en with compression None if WP-023's packed-voice test asks for it (P-09). closures: section 2.5 step 4c rules; the paths are [Unverified] until the first CK FaceGen export (WP-023 for voice) confirms them on bor.",
+  "plugins": {
+    "SkipTracer.esm": ["Starfield.esm", "SFBGS003.esm"]
+  },
+  "mediumMasters": ["SFBGS003.esm", "SkipTracer.esm"],
+  "archives": {
+    "Main": { "type": "GNRL", "format": "General", "compression": "Default", "folders": ["Scripts", "Meshes", "Geometries", "Materials", "Sound", "Interface"] },
+    "Textures": { "type": "DX10", "format": "DDS", "compression": "Default", "folders": ["Textures"] },
+    "Voices_en": { "type": "GNRL", "format": "General", "compression": "None", "folders": [] }
+  },
+  "voiceArchive": "Main",
+  "closures": {
+    "facegen": {
+      "comment": "Every own NPC_ record that does not take its traits from a template needs its FaceGen files in an archive (section 2.5 step 4c). Vanilla puts baked face textures at textures/actors/character/facecustomization/starfield.esm/<8 hex>_color.dds (research/npcs/03-npc-graphics.md, READ); the face mesh path and the ID form for a medium plugin are [Unverified] until the first FaceGen export. {plugin} is the plugin file name, {id} the 8-hex FormID as 00 + the 6-hex local ID.",
+      "signature": "NPC_",
+      "templatedLine": "(Template Flags\\\\(Use )?Traits = 1|Use Traits = 1)",
+      "files": [
+        "Meshes/Actors/Character/FaceGenData/FaceGeom/{plugin}/{id}.nif",
+        "Textures/Actors/Character/FaceCustomization/{plugin}/{id}_color.dds"
+      ]
+    },
+    "voice": {
+      "comment": "Every response of an own INFO record that names a WEM file number needs <number>.wem and <number>.ffxanim in one voice-type folder under Sound/Voice/{plugin}/ (Starfield names voice files after the response's WEM File number with the top byte zeroed: research/vanilla-voices/02-transcripts-and-extraction.md, READ). The element name is [Unverified] until WP-023.",
+      "signature": "INFO",
+      "wemLine": "WEM File",
+      "folder": "Sound/Voice/{plugin}",
+      "extensions": [".wem", ".ffxanim"]
+    }
+  }
+}

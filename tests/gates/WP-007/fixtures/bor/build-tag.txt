@@ -1,0 +1,61 @@
+COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Tag m0-test-1
+STARTED_UTC=2026-12-10T22:00:00.000Z
+Skip Tracer build m0-test-1 commit=adef2df91150a5181d89980a0c1a336577462c6d esmFrom=generator work=E:/SkipTracerDev/fake/build/m0-test-1
+== generator (records as code, frozen lock)
+PLAN OK records=28 masters=Starfield.esm,SFBGS003.esm lockChanged=false Global=15 Message=2 Quest=11
+BUILD OK E:/SkipTracerDev/fake/build/m0-test-1/records/SkipTracer.esm (fake generator)
+== input hashes
+INPUTS OK files=3
+plugin SkipTracer.esm sha256=02385bcce6092fc1f020d52c69857386b509151c116ba4cec1a392208d46ad7e from=generator
+== compile 17 script(s)
+== ESM header check (Node) SkipTracer.esm
+records=2 own=2 masters=Starfield.esm,SFBGS003.esm flags=0x00000401 maxobj=801 sigs=GLOB:2
+ESM HEADER OK records=2 own=2 masters=Starfield.esm,SFBGS003.esm flags=0x00000401 file=SkipTracer.esm
+== SF1Edit report: not run in this build (-SkipXEdit or sf1editCheck false); the tag build runs it
+== console-safety lint (scripts)
+LINT OK scripts=17
+== script closure
+CLOSURE OK named=12 sources=17 pex=17 external=0
+== debug records gate (section 2.6, TP-35)
+RELEASE GATE OK quests=11 testQuests=0 debugMode=0/0 scripts=17
+== console-safety lint (staging)
+LINT OK stage=19
+== FaceGen and voice closures
+ASSET CLOSURE OK npcs=0 templated=0 voiced=0
+== Archive2 Main
+Adding "meshes/sktr/test.nif" to archive (fake)
+Adding "scripts/sktr/alertsquest.pex" to archive (fake)
+Adding "scripts/sktr/compat.pex" to archive (fake)
+Adding "scripts/sktr/core/managerquest.pex" to archive (fake)
+Adding "scripts/sktr/corequest.pex" to archive (fake)
+Adding "scripts/sktr/debug.pex" to archive (fake)
+Adding "scripts/sktr/devicequest.pex" to archive (fake)
+Adding "scripts/sktr/directorquest.pex" to archive (fake)
+Adding "scripts/sktr/ledgerquest.pex" to archive (fake)
+Adding "scripts/sktr/log.pex" to archive (fake)
+Adding "scripts/sktr/memoryquest.pex" to archive (fake)
+Adding "scripts/sktr/rosterquest.pex" to archive (fake)
+Adding "scripts/sktr/settings.pex" to archive (fake)
+Adding "scripts/sktr/sidesquest.pex" to archive (fake)
+Adding "scripts/sktr/test/audit.pex" to archive (fake)
+Adding "scripts/sktr/test/debugcmd.pex" to archive (fake)
+Adding "scripts/sktr/test/saytable.pex" to archive (fake)
+Adding "scripts/sktr/test/sequences.pex" to archive (fake)
+Building archive "E:/SkipTracerDev/fake/build/m0-test-1/package/SkipTracer - Main.ba2"... (fake)
+== archive read-back Main
+BA2 OK SkipTracer - Main.ba2 type=GNRL version=2 files=18
+== Archive2 Textures
+Adding "textures/sktr/test.dds" to archive (fake)
+Building archive "E:/SkipTracerDev/fake/build/m0-test-1/package/SkipTracer - Textures.ba2"... (fake)
+== archive read-back Textures
+BA2 OK SkipTracer - Textures.ba2 type=DX10 version=2 files=1
+== console-safety lint (package)
+LINT OK package=3
+== package manifest
+MANIFEST OK files=3 pex=17
+== zip
+ZIP OK entries=3 sha256=b1cf626680c2dd0218d83f986e5d22686fa6108e972b8481b7393f546fe3bb4c
+BUILD OK m0-test-1 zip=E:/SkipTracerDev/fake/dist/m0-test-1/SkipTracer-m0-test-1.zip sha256=b1cf626680c2dd0218d83f986e5d22686fa6108e972b8481b7393f546fe3bb4c
+work folder (kept for evidence): E:/SkipTracerDev/fake/build/m0-test-1
+FINISHED_UTC=2026-12-10T22:05:00.000Z
+EXIT=0

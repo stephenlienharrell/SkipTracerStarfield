@@ -8,7 +8,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { deflateRawSync } from "node:zlib";
+import { deflateRawSync, inflateRawSync } from "node:zlib";
 import { listTree, argMap, sha256File } from "./common.mjs";
 
 const CRC_TABLE = (() => {
@@ -53,6 +53,32 @@ export function zipBuffer(entries) {
   end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(entries.length, 8); end.writeUInt16LE(entries.length, 10);
   end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(offset, 16);
   return Buffer.concat([...locals, cd, end]);
+}
+
+/** Read a zip's central directory and entries: [{ name, size, crc, data }] (stored or deflated, no Zip64). */
+export function readZip(buf) {
+  let end = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 22 - 0xffff); i--) if (buf.readUInt32LE(i) === 0x06054b50) { end = i; break; }
+  if (end < 0) throw new Error("not a zip: no end of central directory");
+  const count = buf.readUInt16LE(end + 10), cdSize = buf.readUInt32LE(end + 12), cdOff = buf.readUInt32LE(end + 16);
+  if (cdOff + cdSize > end) throw new Error("bad central directory");
+  const out = [];
+  let o = cdOff;
+  for (let i = 0; i < count; i++) {
+    if (buf.readUInt32LE(o) !== 0x02014b50) throw new Error("bad central header " + i);
+    const method = buf.readUInt16LE(o + 10), crc = buf.readUInt32LE(o + 16) >>> 0, csize = buf.readUInt32LE(o + 20), size = buf.readUInt32LE(o + 24);
+    const nlen = buf.readUInt16LE(o + 28), xlen = buf.readUInt16LE(o + 30), clen = buf.readUInt16LE(o + 32), loff = buf.readUInt32LE(o + 42);
+    const name = buf.toString("utf8", o + 46, o + 46 + nlen);
+    if (buf.readUInt32LE(loff) !== 0x04034b50) throw new Error("bad local header for " + name);
+    const start = loff + 30 + buf.readUInt16LE(loff + 26) + buf.readUInt16LE(loff + 28);
+    const raw = buf.subarray(start, start + csize);
+    const data = method === 0 ? Buffer.from(raw) : method === 8 ? inflateRawSync(raw) : null;
+    if (!data) throw new Error(name + ": unsupported compression method " + method);
+    if (data.length !== size || crc32(data) !== crc) throw new Error(name + ": size or CRC mismatch");
+    out.push({ name, size, crc, data });
+    o += 46 + nlen + xlen + clen;
+  }
+  return out;
 }
 
 export function zipDir(dir) {

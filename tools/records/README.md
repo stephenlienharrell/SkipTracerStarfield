@@ -10,7 +10,9 @@ specs (YAML/JSON, plugin/records/)        python sktr_records.py plan
   -> plan.json + formids.lock.json        (validated, deterministic, FormIDs locked)
   -> SkipTracer.esp                       C# SkTrRecords write (Mutagen)          authoring mode B work file
   -> dump.json -> verify                  C# SkTrRecords dump + the diff check    every planned field read back
-  -> SkipTracer.esm                       convert: Master + Medium flags only      the medium master that ships
+  -> SkipTracer.esm                       C# SkTrRecords esm (Mutagen re-encode)  the medium master that ships:
+                                          flags 0x401, own FormIDs FD01xxxx         (docs/parts/FID/research.md)
+  -> check_reencode, dump, verify         only flags and own FormIDs changed; the .esm reads back equal to the plan
   -> header check                         masters only Starfield.esm, SFBGS003.esm
   -> fragments (.psc)                     stage fragments, one call each           then PapyrusCompiler
   -> Spriggit round trip + diff           plugin/SkipTracer/ review text
@@ -107,10 +109,11 @@ but its playback from our own voice folder is still to be shown in game (leaf 14
 ## Tests
 
 - Cloud: `python -m unittest discover -s tools/records/tests -t tools/records/tests` (planner, validator, lock,
-  convert, header, verify, fragments, Spriggit step with `tests/fake_spriggit.py`, CLI, fixture freshness).
+  convert, header, verify, re-encode check (`test_fid.py`), fragments, Spriggit step with `tests/fake_spriggit.py`, CLI, fixture freshness).
   `tests/make_fixtures.py` regenerates the gate fixtures under `tests/gates/WP-141/records/fixtures/`.
 - .NET host: `python tools/records/run_dotnet_tests.py` builds both projects, runs the in-memory Mutagen round-trip
-  tests (`SkTrRecords.Tests`: write, read back, dump equals plan; work-file header; byte-identical rewrite; the
-  converted `.esm` reads back; a lost VMAD property is caught; fragment shape as in P5), and writes
+  tests (`SkTrRecords.Tests`: write, read back, dump equals plan; work-file header; byte-identical rewrite;
+  `MediumEncodingTests`: the `.esm` has own records FD01xxxx, changes only flags and own FormIDs, reads back equal to
+  the plan, and Mutagen still has the medium list the build registers in; a lost VMAD property is caught; fragment shape as in P5), and writes
   `tests/gates/WP-141/records/evidence/dotnet-test.json` bound to the C# source hash.
 - Gates: `tests/gates/WP-141/leaf-wp-141.3.md` (scripts in `tools/gates/wp-141/records/`).

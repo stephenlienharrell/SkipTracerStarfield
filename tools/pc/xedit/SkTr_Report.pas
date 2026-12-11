@@ -62,13 +62,18 @@ end;
 function SigCountText(sigs: TStringList): string;
 var
   i, run: integer;
+  last: boolean;
 begin
   Result := '';
   sigs.Sort;
   run := 0;
   for i := 0 to sigs.Count - 1 do begin
     run := run + 1;
-    if (i = sigs.Count - 1) or (sigs[i + 1] <> sigs[i]) then begin
+    { JvInterpreter evaluates both sides of "or" (no short circuit), so sigs[i + 1] is read only when i is not the
+      last index (bor 2026-12-10, same fix as SkTr_HeaderGate.pas). }
+    last := i = sigs.Count - 1;
+    if not last then last := sigs[i + 1] <> sigs[i];
+    if last then begin
       if Result <> '' then Result := Result + ';';
       Result := Result + sigs[i] + ':' + IntToStr(run);
       run := 0;
@@ -78,7 +83,7 @@ end;
 
 function ReportFile(f: IInterface): integer;
 var
-  i, overrides, itm, deleted, hitme, errors, outOfRange, ownIdx: integer;
+  i, overrides, itm, deleted, hitme, errors, outOfRange: integer;
   e: IInterface;
   sig, slot, err: string;
   fid, lofid: cardinal;
@@ -87,7 +92,6 @@ var
 begin
   overrides := 0; itm := 0; deleted := 0; hitme := 0; errors := 0; outOfRange := 0;
   slot := '';
-  ownIdx := MasterCount(f);
   counts := TStringList.Create;
   try
     for i := 0 to RecordCount(f) - 1 do begin
@@ -100,8 +104,11 @@ begin
           Inc(overrides);
           if ConflictThisForMainRecord(e) = ctIdenticalToMaster then Inc(itm);
         end else begin
-          if (fid shr 24) > ownIdx then Inc(hitme);
-          if (fid and $00FFFFFF) > $FFFF then Inc(outOfRange);
+          { HITME exactly when SF1Edit warns "internal file FormID is a HITME": the stored FormID is not the fixed one
+            (a medium plugin's own records are FD<number of medium masters>xxxx; FID change). An FD FormID holds
+            a 16-bit object ID; any other own form with an object ID above $FFFF is out of the medium range. }
+          if fid <> FixedFormID(e) then Inc(hitme);
+          if ((fid shr 24) <> $FD) and ((fid and $00FFFFFF) > $FFFF) then Inc(outOfRange);
           if slot = '' then begin
             lofid := GetLoadOrderFormID(e);
             slot := IntToHex(lofid shr 16, 4);

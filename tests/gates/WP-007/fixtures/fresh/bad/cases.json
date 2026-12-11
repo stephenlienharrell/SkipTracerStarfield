@@ -1,0 +1,172 @@
+{
+ "note": "Positive controls for tools/gates/wp-007/check-fresh.mjs (leaf-wp-007.1 G27). Each case is ../good with one change; every case must be flagged with the message part given. good/session/ is cut from tests/gates/WP-005/evidence/sessions/scratch/ (bor; profile name changed to SkTr-fresh); good/profile.json and run.json are hand-written in wp007_fresh.py's format with placeholder hashes.",
+ "cases": [
+  {
+   "name": "extra ini line",
+   "file": "profile.json",
+   "json": [
+    "custom_ini",
+    "[Papyrus]\nbEnableLogging=1\nbEnableTrace=1\nbLoadDebugInformation=1\n[General]\nsTestFile1=x.esp\n"
+   ],
+   "expect": "StarfieldCustom.ini"
+  },
+  {
+   "name": "dev mod enabled",
+   "file": "profile.json",
+   "json": [
+    "mods_enabled",
+    [
+     "SkipTracer",
+     "SkipTracer-work"
+    ]
+   ],
+   "expect": "dev mod"
+  },
+  {
+   "name": "plugin not active",
+   "file": "profile.json",
+   "json": [
+    "plugins_active",
+    [
+     "SFBGS003.esm"
+    ]
+   ],
+   "expect": "SkipTracer.esm not active"
+  },
+  {
+   "name": "overwrite not empty",
+   "file": "profile.json",
+   "json": [
+    "overwrite_files",
+    2
+   ],
+   "expect": "overwrite"
+  },
+  {
+   "name": "dev zip installed",
+   "file": "profile.json",
+   "json": [
+    "zip",
+    "SkipTracer-dev-abc1234.zip"
+   ],
+   "expect": "tagged zip"
+  },
+  {
+   "name": "plugin before its master",
+   "file": "profile.json",
+   "json": [
+    "load_order",
+    [
+     "Starfield.esm",
+     "SkipTracer.esm",
+     "SFBGS003.esm"
+    ]
+   ],
+   "expect": "load order"
+  },
+  {
+   "name": "game exit nonzero",
+   "file": "run.json",
+   "json": [
+    "exit",
+    7
+   ],
+   "expect": "run exit"
+  },
+  {
+   "name": "lists not restored",
+   "file": "run.json",
+   "json": [
+    "lists_restored",
+    false
+   ],
+   "expect": "restored"
+  },
+  {
+   "name": "killed at timeout",
+   "file": "session/exit.txt",
+   "replace": [
+    "EXIT_REASON=SELF",
+    "EXIT_REASON=KILLED_AT_TIMEOUT"
+   ],
+   "expect": "EXIT_REASON"
+  },
+  {
+   "name": "harness FAIL line",
+   "file": "session/SkTr_Harness005.user.log",
+   "replace": [
+    "core-ready|PASS",
+    "core-ready|FAIL"
+   ],
+   "expect": "core-ready"
+  },
+  {
+   "name": "init line missing",
+   "file": "session/papyrus.log",
+   "replace": [
+    "[Core] init SkTr_Ledger\n",
+    ""
+   ],
+   "expect": "init"
+  },
+  {
+   "name": "SkTr script store missing",
+   "file": "session/papyrus.log",
+   "append": "[16:25:59] Cannot open store for class \"SkTr:Log\", missing file?\n",
+   "expect": "SkTr script error"
+  },
+  {
+   "name": "missing master",
+   "file": "session/papyrus.log",
+   "append": "[16:25:16] SkipTracer.esm: missing master SFBGS003.esm\n",
+   "expect": "missing master"
+  },
+  {
+   "name": "zip hash differs from the stored one",
+   "file": "build-summary.json",
+   "json": [
+    "zipSha256",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   ],
+   "expect": "differs from the stored build"
+  },
+  {
+   "name": "installed file not in the zip",
+   "file": "profile.json",
+   "json": [
+    "installed",
+    [
+     "SkipTracer - Main.ba2  40960  bbbb",
+     "SkipTracer.esm  2048  cccc",
+     "Scripts/SkTr/Log.pex  900  dddd"
+    ]
+   ],
+   "expect": "installed files differ from the zip"
+  },
+  {
+   "name": "loose file in the zip",
+   "file": "profile.json",
+   "json": [
+    "zip_entries",
+    [
+     "SkipTracer - Main.ba2",
+     "SkipTracer.esm",
+     "SkipTracer.ini"
+    ]
+   ],
+   "expect": "installed files differ"
+  },
+  {
+   "name": "SkTr bind error",
+   "file": "session/papyrus.log",
+   "append": "[16:25:59] error: Unable to bind script SkTr:CoreQuest to SkTr_Core (01000800) because their base types do not match\n",
+   "expect": "SkTr script error"
+  },
+  {
+   "name": "archive error",
+   "file": "session/papyrus.log",
+   "append": "[16:25:16] error: Failed to open archive SkipTracer - Main.ba2\n",
+   "expect": "archive error"
+  }
+ ]
+}

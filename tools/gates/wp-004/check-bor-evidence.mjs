@@ -4,7 +4,7 @@
 //
 //   build-log <log> --lock <formids.lock.json> --esm <name>
 //       the output of "sktr_records.py build --frozen": PLAN OK with records = the lock's EditorID count and masters
-//       exactly Starfield.esm,SFBGS003.esm; WRITE OK, DUMP OK, VERIFY OK with the same count; CONVERT OK to flags
+//       exactly Starfield.esm,SFBGS003.esm; WRITE OK, DUMP OK, VERIFY OK with the same count; REENCODE OK (or CONVERT OK in older logs) to flags
 //       0x401 with the same masters; HEADER OK master/medium true, localized/light false, the same masters; BUILD OK
 //       naming <name>.                                                               -> BUILD LOG OK records=<n>
 //   spriggit <result> [--record <esm.sha256>] [--export <dir>] [--expect-no-diff]
@@ -69,8 +69,14 @@ if (mode === "build-log") {
     const v = /^VERIFY OK records=(\d+)/m.exec(t);
     if (!v) flag("E_VERIFY", "no VERIFY OK line (the readback differs from the plan)");
     else if (Number(v[1]) !== n) flag("E_COUNT", `VERIFY OK records=${v[1]}, the lock holds ${n}`);
-    const conv = jsonAfter(t, "CONVERT OK ");
-    if (!conv) flag("E_CONVERT", "no CONVERT OK line");
+    // The convert step: REENCODE OK (the Mutagen re-encode of the FID change, own records FD01xxxx), or CONVERT OK in
+    // logs written before it (flag-only convert; the masters are on that line).
+    const reenc = jsonAfter(t, "REENCODE OK ");
+    const conv = reenc ? null : jsonAfter(t, "CONVERT OK ");
+    if (reenc) {
+      if (reenc.flagsAfter !== "0x401") flag("E_FLAGS", `re-encode flagsAfter ${reenc.flagsAfter}`);
+      if (reenc.ownPrefix !== "FD01xxxx") flag("E_OWN_PREFIX", `re-encode ownPrefix ${reenc.ownPrefix}, want FD01xxxx`);
+    } else if (!conv) flag("E_CONVERT", "no REENCODE OK or CONVERT OK line");
     else {
       if (conv.flagsAfter !== "0x401") flag("E_FLAGS", `convert flagsAfter ${conv.flagsAfter}`);
       if ((conv.masters || []).join(",") !== MASTERS) flag("E_MASTERS", `convert masters ${(conv.masters || []).join(",")}`);

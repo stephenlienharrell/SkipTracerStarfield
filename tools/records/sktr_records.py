@@ -7,10 +7,12 @@ Commands (paths default to tools/records/records.config.json, relative to the re
   write      plan.json -> SkipTracer.esp work file (C# Mutagen writer; needs the .NET 10 SDK)
   dump       plugin -> dump.json in the plan's shape (C# Mutagen reader)
   verify     plan.json vs dump.json (the diff check)
-  convert    SkipTracer.esp -> SkipTracer.esm (mode B: Master + Medium flags, no other byte changes)
+  convert    record-less SkipTracer.esp -> SkipTracer.esm (Master + Medium flags only; refuses a file with records)
+  esm        SkipTracer.esp -> SkipTracer.esm (mode B: C# Mutagen re-encodes every FormID in the medium style, own
+             records FD01xxxx, then the byte-level re-encode check; docs/parts/FID)
   header     print and check a plugin header (masters only Starfield.esm / SFBGS003.esm)
   spriggit   Spriggit serialize/deserialize/serialize round trip and diff against a committed tree
-  build      plan -> write -> dump -> verify -> convert -> header [-> fragments] [-> spriggit]
+  build      plan -> write -> dump -> verify -> esm -> dump -> verify -> header [-> fragments] [-> spriggit]
 Exit 0 on success; errors print one line per finding as CODE: where: message and exit 1.
 """
 from __future__ import annotations
@@ -105,6 +107,8 @@ def cmd_dump(a, cfg):
 def cmd_verify(a, cfg):
     plan = planner.load_json(repo_path(a.plan))
     dump = planner.load_json(repo_path(a.dump))
+    if dump.get("plugin") != plan.get("plugin") and dump.get("plugin") == plan.get("esm"):
+        dump = verify.rekey(dump, plan["esm"], plan["plugin"])  # the shipped .esm read back: same records
     diffs = verify.verify(plan, dump)
     if diffs:
         fail([f"{c}: {p}: plan={json.dumps(w)} dump={json.dumps(g)}" for c, p, w, g in diffs])
@@ -113,17 +117,33 @@ def cmd_verify(a, cfg):
 
 def cmd_convert(a, cfg):
     try:
-        rep = esp.convert(repo_path(a.input), repo_path(a.out), list(cfg["allowedMasters"]))
+        rep = esp.convert(repo_path(a.input), repo_path(a.out), list(cfg["allowedMasters"]),
+                          exact=bool(cfg.get("mastersExact")))
     except esp.HeaderError as e:
         fail([str(e)])
     print("CONVERT OK " + json.dumps(rep))
+
+
+def medium_masters(cfg):
+    return [m for m, style in cfg["allowedMasters"].items() if style == "Medium"]
+
+
+def cmd_esm(a, cfg):
+    src, dst = repo_path(a.input), repo_path(a.out)
+    run_cs(cfg, ["esm", "--plan", str(repo_path(a.plan)), "--in", str(src), "--out", str(dst)], data_dir(a, cfg))
+    try:
+        rep = esp.check_reencode(src.read_bytes(), dst.read_bytes(), medium_masters(cfg))
+    except esp.HeaderError as e:
+        fail([str(e)])
+    print("REENCODE OK " + json.dumps(rep))
 
 
 def cmd_header(a, cfg):
     p = repo_path(a.plugin)
     try:
         info = esp.read_header(p.read_bytes())
-        esp.check_header(info, list(cfg["allowedMasters"]), expect_esm=p.suffix.lower() == ".esm")
+        esp.check_header(info, list(cfg["allowedMasters"]), expect_esm=p.suffix.lower() == ".esm",
+                         exact=bool(cfg.get("mastersExact")))
     except esp.HeaderError as e:
         fail([str(e)])
     print("HEADER OK " + json.dumps(info))
@@ -145,7 +165,8 @@ def cmd_spriggit(a, cfg):
     sp = cfg["spriggit"]
     try:
         rep = spriggit.run(spriggit_cli(a, cfg), repo_path(a.plugin), repo_path(a.work), a.data or cfg["bor"]["gameData"],
-                           sp["version"], sp["package"], compare=repo_path(a.compare) if a.compare else None, update=a.update)
+                           sp["version"], sp["package"], compare=repo_path(a.compare) if a.compare else None, update=a.update,
+                           medium_masters=medium_masters(cfg))
     except spriggit.SpriggitError as e:
         fail([str(e)])
     if rep["exportDiff"]:
@@ -162,7 +183,9 @@ def cmd_build(a, cfg):
     cmd_write(argparse.Namespace(plan=str(out / "plan.json"), out=str(esp_path), data=a.data), cfg)
     cmd_dump(argparse.Namespace(plugin=str(esp_path), out=str(out / "dump.json"), plan=str(out / "plan.json"), data=a.data), cfg)
     cmd_verify(argparse.Namespace(plan=str(out / "plan.json"), dump=str(out / "dump.json")), cfg)
-    cmd_convert(argparse.Namespace(input=str(esp_path), out=str(esm_path)), cfg)
+    cmd_esm(argparse.Namespace(plan=str(out / "plan.json"), input=str(esp_path), out=str(esm_path), data=a.data), cfg)
+    cmd_dump(argparse.Namespace(plugin=str(esm_path), out=str(out / "dump-esm.json"), plan=str(out / "plan.json"), data=a.data), cfg)
+    cmd_verify(argparse.Namespace(plan=str(out / "plan.json"), dump=str(out / "dump-esm.json")), cfg)
     cmd_header(argparse.Namespace(plugin=str(esm_path)), cfg)
     if a.fragments:
         cmd_fragments(argparse.Namespace(plan=str(out / "plan.json"), out=a.fragments), cfg)
@@ -190,6 +213,9 @@ def main(argv=None):
     p.add_argument("--plan", required=True), p.add_argument("--dump", required=True)
     p = sub.add_parser("convert")
     p.add_argument("--in", dest="input", required=True), p.add_argument("--out", required=True)
+    p = sub.add_parser("esm")
+    p.add_argument("--plan", required=True), p.add_argument("--in", dest="input", required=True), p.add_argument("--out", required=True)
+    p.add_argument("--data")
     p = sub.add_parser("header")
     p.add_argument("--plugin", required=True)
     p = sub.add_parser("spriggit")
@@ -205,7 +231,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     cfg = planner.load_config(a.config)
     {"plan": cmd_plan, "fragments": cmd_fragments, "write": cmd_write, "dump": cmd_dump, "verify": cmd_verify,
-     "convert": cmd_convert, "header": cmd_header, "spriggit": cmd_spriggit, "build": cmd_build}[a.cmd](a, cfg)
+     "convert": cmd_convert, "esm": cmd_esm, "header": cmd_header, "spriggit": cmd_spriggit, "build": cmd_build}[a.cmd](a, cfg)
 
 
 if __name__ == "__main__":

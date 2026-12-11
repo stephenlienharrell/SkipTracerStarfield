@@ -5,7 +5,8 @@ and identical YAML trees on bor with Spriggit.CLI 0.41.0 and Spriggit.Yaml.Starf
 Checks: every step exits 0; YAML tree A equals tree B byte for byte (E_ROUNDTRIP_DIFF); the rebuilt plugin
 holds the same records as the input (E_ROUNDTRIP_BYTES: same size, same TES4 header, same (signature, FormID)
 list per top group, compared as sets because Spriggit 0.41 puts records back in EditorID order and sorts VMAD
-properties by name, bor finding F3 2026-12-10); content equality is proven by tree A == tree B, since Spriggit
+properties by name, bor finding F3 2026-12-10; FormIDs compared as (owner, object ID), because Spriggit's own
+Mutagen writes a medium plugin's own records as 01xxxxxx where the input has the CK-native FD01xxxx, FID change); content equality is proven by tree A == tree B, since Spriggit
 exports the rebuilt plugin again; optionally tree A against a committed tree
 (E_EXPORT_DIFF, the review diff for a commit) or copy tree A there (update).
 """
@@ -79,14 +80,24 @@ def records(data: bytes):
     return data[:end], {k: sorted(v) for k, v in out.items()}
 
 
-def same_records(a: bytes, b: bytes):
-    """None when b holds the same records as a (order inside a group ignored), else the reason."""
+def canonical_records(data: bytes, medium_masters=("SFBGS003.esm",)):
+    """records() with every FormID as (owner, object ID) (owner None = the plugin itself, as xEdit fixes it)."""
+    from . import esp
+    head, recs = records(data)
+    info = esp.read_header(head)
+    enc = esp.encoding(info["masters"], medium_masters, info["medium"])
+    return head, {k: sorted(((s, esp.canonical(f, enc)) for s, f in v), key=repr) for k, v in recs.items()}
+
+
+def same_records(a: bytes, b: bytes, medium_masters=("SFBGS003.esm",)):
+    """None when b holds the same records as a (order inside a group ignored, FormIDs by owner and object), else
+    the reason."""
     if len(a) != len(b):
         return f"size {len(b)} != {len(a)}"
     try:
-        ha, ra = records(a)
-        hb, rb = records(b)
-    except ValueError as e:
+        ha, ra = canonical_records(a, medium_masters)
+        hb, rb = canonical_records(b, medium_masters)
+    except Exception as e:  # ValueError from records(), esp.HeaderError from a broken TES4
         return f"unreadable: {e}"
     if ha != hb:
         return "TES4 header differs"
@@ -108,7 +119,8 @@ def commands(cli, plugin, work, data, version, package):
     ]
 
 
-def run(cli, plugin, work, data, version, package, compare=None, update=False, timeout=600, runner=subprocess.run):
+def run(cli, plugin, work, data, version, package, compare=None, update=False, timeout=600, runner=subprocess.run,
+        medium_masters=("SFBGS003.esm",)):
     plugin, work = Path(plugin), Path(work)
     if work.exists():
         shutil.rmtree(work)
@@ -125,14 +137,15 @@ def run(cli, plugin, work, data, version, package, compare=None, update=False, t
     rt = work / "rt" / plugin.name
     if not rt.is_file():
         raise SpriggitError("E_ROUNDTRIP_BYTES", f"rebuilt {plugin.name} is missing")
-    why = same_records(plugin.read_bytes(), rt.read_bytes())
+    why = same_records(plugin.read_bytes(), rt.read_bytes(), medium_masters)
     if why:
         raise SpriggitError("E_ROUNDTRIP_BYTES", f"rebuilt {plugin.name} does not hold the input's records: {why}")
     d = tree_diff(work / "yaml-a", work / "yaml-b")
     if d:
         raise SpriggitError("E_ROUNDTRIP_DIFF", "YAML trees differ after a round trip: " + "; ".join(d[:20]))
     report = {"files": len(tree(work / "yaml-a")), "sha256": hashlib.sha256(plugin.read_bytes()).hexdigest(), "exportDiff": None,
-              "byteIdentical": rt.read_bytes() == plugin.read_bytes()}
+              "byteIdentical": rt.read_bytes() == plugin.read_bytes(),
+              "sameFormIdEncoding": records(rt.read_bytes())[1] == records(plugin.read_bytes())[1]}
     if compare is not None:
         compare = Path(compare)
         if update:

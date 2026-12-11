@@ -178,7 +178,6 @@ class Rekey(unittest.TestCase):
 FAKE = [sys.executable, str(HERE / "fake_spriggit.py")]
 
 
-@unittest.skipIf(os.name == "nt", "the fake dotnet is a #! script")
 class EsmCommand(unittest.TestCase):
     """sktr_records.py esm: the C# writer (faked) then the byte-level re-encode check."""
 
@@ -190,7 +189,13 @@ class EsmCommand(unittest.TestCase):
         (d / "SkipTracer.esp").write_bytes(a)
         (d / "source.esm").write_bytes(esm_bytes)
         (d / "plan.json").write_text("{}", encoding="utf-8")
-        env = dict(os.environ, SKTR_DOTNET=str(HERE / "fake_dotnet.py"), FAKE_ESM_SOURCE=str(d / "source.esm"))
+        fake = str(HERE / "fake_dotnet.py")
+        if os.name == "nt":
+            # Windows cannot run a #! script: a .cmd wrapper runs the fake through this Python (bor, 2026-12-11).
+            wrapper = d / "dotnet.cmd"
+            wrapper.write_text('@"%s" "%s" %%*\r\n' % (sys.executable, fake), encoding="utf-8")
+            fake = str(wrapper)
+        env = dict(os.environ, SKTR_DOTNET=fake, FAKE_ESM_SOURCE=str(d / "source.esm"))
         return subprocess.run([sys.executable, str(RECORDS / "sktr_records.py"), "esm", "--plan", str(d / "plan.json"),
                                "--in", str(d / "SkipTracer.esp"), "--out", str(d / "SkipTracer.esm"), "--data", "none"],
                               capture_output=True, text=True, env=env)

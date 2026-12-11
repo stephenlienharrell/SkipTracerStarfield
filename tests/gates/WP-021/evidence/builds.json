@@ -1,0 +1,74 @@
+{
+ "format": "sktr-wp021-builds/1",
+ "proto": {
+  "exit": 0,
+  "sha256": "488fc9e719e176e87fb2ae775dc5fc810af59cb83fbb7a172b937387d93498c9"
+ },
+ "recorded_utc": "2026-12-11T10:28:55Z",
+ "save_method": "byname",
+ "variants": [
+  {
+   "exit": 0,
+   "give_home_ship": true,
+   "hold": 60.0,
+   "mode": "MAKE",
+   "save": "SkTr021_A",
+   "session": "make-a",
+   "sha256": "3f91168f14df7fdbe19979c3720a20a004c35b76d036cb6f8f02fe3efbf645da"
+  },
+  {
+   "exit": 0,
+   "give_home_ship": false,
+   "hold": 300.0,
+   "mode": "KEEP",
+   "save": "",
+   "session": "keep-a",
+   "sha256": "214c1306240b83fbcbe18d693de55ca83b454d6e5161938d91086519bcf2c3a2"
+  },
+  {
+   "exit": 0,
+   "give_home_ship": false,
+   "hold": 1800.0,
+   "mode": "REMOVED",
+   "save": "SkTr021_A_after",
+   "session": "removed-a",
+   "sha256": "8f3caa070395c2543cd61fd86c3efc36f58f56d3534aef51aef8a5624f26de1a"
+  },
+  {
+   "exit": 0,
+   "give_home_ship": false,
+   "hold": 120.0,
+   "mode": "RELOAD",
+   "save": "",
+   "session": "reload-a",
+   "sha256": "70e578fd117cc7b6f510195179b93bcafcc7a2df703cccfa220882cb1125843a"
+  },
+  {
+   "exit": 0,
+   "give_home_ship": true,
+   "hold": 60.0,
+   "mode": "MAKE_CLEAN",
+   "save": "SkTr021_B",
+   "session": "make-b",
+   "sha256": "164d6360562daca8b6de04edade95176bc0611821cac7c67e192b4b7a88b7d28"
+  },
+  {
+   "exit": 0,
+   "give_home_ship": false,
+   "hold": 1800.0,
+   "mode": "REMOVED",
+   "save": "SkTr021_B_after",
+   "session": "removed-b",
+   "sha256": "5ecdbe422efba65b185b0024b87ea2505af10e0e79d4075bded25af1c84f866a"
+  },
+  {
+   "exit": 0,
+   "give_home_ship": false,
+   "hold": 120.0,
+   "mode": "RELOAD",
+   "save": "",
+   "session": "reload-b",
+   "sha256": "3757396b0731e4235034e6fbd0441e67dffc10b7c74f76b80843fe17a1fa7f9e"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "commit": "18bfb95aacf4e977c1373a88ec31c74c51d0d670",
+ "format": "sktr-wp021-deploy/1",
+ "harness_mod": "SkTr-Harness021",
+ "harness_pex_sha256": "4f897681984f313ab0475b818ed8df148e11657b43ba14e9e27b043d5973395b",
+ "profile": "SkTr-dev",
+ "profile_after": "# format: sktr-wp021-profile v1\nmodlist.txt\tc4119a4f2cb7fb19c332e7682431800af78aabfcbd6e18b80ad513b41436dd22\nplugins.txt\tf91a05949e3640107c21adb25999a98521094605c73c9c92d6099348cb7f8a63\nloadorder.txt\t38703c5230cb5fc93e315c0f7a00b533ac5df6b39cfa4d3218b1507db35a4ea5\nlockedorder.txt\tc1f50a51c8d7d3ec665d605fe7c2726d915c74c537696ea29c4c70c17e901613\nStarfieldCustom.ini\t8bf9f3849260d454bb47c414133052f648d9a7121d8438174d0850b30a98944c\nStarfieldPrefs.ini\t474ea14384f531ccfd63bbf6cc6b674b8c515c8fa98b85ed9582ddf4ed04ac31\n",
+ "proto_esm_sha256": "488fc9e719e176e87fb2ae775dc5fc810af59cb83fbb7a172b937387d93498c9",
+ "proto_mod": "SkTr-Proto-WP021",
+ "proto_pex_sha256": "4ff868fff3ff05c58c537a400fe80d0e687961f1051c6478b0abbcb038b07823",
+ "recorded_utc": "2026-12-11T10:46:26Z",
+ "summary": "build-summary-tag.json",
+ "summary_zip_sha256": "0540d5ea65c0a6c762c4bfbe7379e8d1aa491a2827f53a2c0e9b1eed072c0472",
+ "tag": "wp007-build-test-1",
+ "v0_esm_sha256": "f5b0482b14761df90f48794a4c0a7a04810f2e880174c9cfa0e58be8e9099acd",
+ "v0_files": [
+  "SkipTracer - Main.ba2  31500  3fdbf697a67d330426a7e35ca36f03f547087032082e11fed8b1341a47bb006f",
+  "SkipTracer.esm  3744  f5b0482b14761df90f48794a4c0a7a04810f2e880174c9cfa0e58be8e9099acd",
+  "PLUGINS_ENABLED=SkipTracer.esm"
+ ],
+ "v0_loose_pex": [],
+ "v0_mod": "SkipTracer-v0",
+ "zip": "SkipTracer-wp007-build-test-1.zip",
+ "zip_sha256": "0540d5ea65c0a6c762c4bfbe7379e8d1aa491a2827f53a2c0e9b1eed072c0472"
+}

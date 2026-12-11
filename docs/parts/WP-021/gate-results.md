@@ -74,13 +74,13 @@ the harness logged START, from the live watch).
 
 | session | mode | removed | outcome | checks pass/fail | save | START after s |
 |---|---|---|---|---|---|---|
-| make-a | not run | - | - | - | - | - |
-| keep-a | not run | - | - | - | - | - |
-| removed-a | not run | - | - | - | - | - |
-| reload-a | not run | - | - | - | - | - |
-| make-b | not run | - | - | - | - | - |
-| removed-b | not run | - | - | - | - | - |
-| reload-b | not run | - | - | - | - | - |
+| make-a | MAKE | no | DONE_SELF | 11/0 | SkTr021_A | 50 |
+| keep-a | KEEP | no | DONE_SELF | 5/1 | - | 45.3 |
+| removed-a | REMOVED | yes | DONE_SELF | 6/0 | SkTr021_A_after | 45.3 |
+| reload-a | RELOAD | yes | DONE_SELF | 6/0 | - | 45.3 |
+| make-b | MAKE_CLEAN | no | DONE_SELF | 15/0 | SkTr021_B | 50 |
+| removed-b | REMOVED | yes | DONE_SELF | 6/0 | SkTr021_B_after | 45.3 |
+| reload-b | RELOAD | yes | DONE_SELF | 6/0 | - | 45.3 |
 
 ## Load message
 
@@ -90,11 +90,11 @@ message the load showed, whether it waited for a click, and who clicked (or "non
 
 | session | captures | message |
 |---|---|---|
-| keep-a | not run | not run |
-| removed-a | not run | not run |
-| reload-a | not run | not run |
-| removed-b | not run | not run |
-| reload-b | not run | not run |
+| keep-a | 2 | TO WRITE |
+| removed-a | 2 | TO WRITE |
+| reload-a | 2 | TO WRITE |
+| removed-b | 2 | TO WRITE |
+| reload-b | 2 | TO WRITE |
 
 ## Papyrus log after removal
 
@@ -104,11 +104,11 @@ loaded; `new vs control` = distinct messages (FormIDs and numbers masked) not in
 
 | session | log lines | error lines | warning lines | missing types | SkTr types missing | bind failures | stack mismatches | link failures | new vs control |
 |---|---|---|---|---|---|---|---|---|---|
-| keep-a | not run | - | - | - | - | - | - | - | - |
-| removed-a | not run | - | - | - | - | - | - | - | - |
-| reload-a | not run | - | - | - | - | - | - | - | - |
-| removed-b | not run | - | - | - | - | - | - | - | - |
-| reload-b | not run | - | - | - | - | - | - | - | - |
+| keep-a | 568 | 68 | 66 | 0 | none | 43 | 0 | 0 | control |
+| removed-a | 495 | 113 | 107 | 15 | sktr:alertsquest, sktr:compat, sktr:core:managerquest, sktr:corequest, sktr:debug, sktr:devicequest, sktr:directorquest, sktr:ledgerquest, sktr:log, sktr:memoryquest, sktr:rosterquest, sktr:settings, sktr:sidesquest, sktr_proto021_enc, sktr_proto021_enc#encslot | 41 | 0 | 0 | 45 |
+| reload-a | 226 | 69 | 69 | 0 | none | 44 | 0 | 0 | 1 |
+| removed-b | 485 | 92 | 107 | 14 | sktr:alertsquest, sktr:compat, sktr:core:managerquest, sktr:corequest, sktr:debug, sktr:devicequest, sktr:directorquest, sktr:ledgerquest, sktr:log, sktr:memoryquest, sktr:rosterquest, sktr:settings, sktr:sidesquest, sktr_proto021_enc | 41 | 0 | 0 | 29 |
+| reload-b | 223 | 66 | 69 | 0 | none | 41 | 0 | 0 | 1 |
 
 ## Stability
 
@@ -118,11 +118,11 @@ over three beats, no hang, and the game quit by itself after DONE.
 
 | session | hold s | beats | span s | wall span s | max gap s | outcome | stable |
 |---|---|---|---|---|---|---|---|
-| keep-a | not run | - | - | - | - | - | - |
-| removed-a | not run | - | - | - | - | - | - |
-| reload-a | not run | - | - | - | - | - | - |
-| removed-b | not run | - | - | - | - | - | - |
-| reload-b | not run | - | - | - | - | - | - |
+| keep-a | 300 | 10 | 304.4 | 304 | 30.5 | DONE_SELF | yes |
+| removed-a | 1800 | 60 | 1826.2 | 1826 | 30.6 | DONE_SELF | yes |
+| reload-a | 120 | 4 | 121.6 | 121 | 30.4 | DONE_SELF | yes |
+| removed-b | 1800 | 60 | 1826 | 1826 | 30.6 | DONE_SELF | yes |
+| reload-b | 120 | 4 | 121.6 | 122 | 30.4 | DONE_SELF | yes |
 
 ## Spawned actors
 
@@ -131,7 +131,26 @@ reference of a Starfield.esm NPC; `own-base`: its base is the stand-in's NPC rec
 
 | session | tag | role | exists | deleted | disabled | loaded 3D | base |
 |---|---|---|---|---|---|---|---|
-| not run | - | - | - | - | - | - | - |
+| make-a | Live | vanilla-base | yes | false | false | true | [ActorBase < (0006631A)>] |
+| make-a | Live | own-base | yes | false | false | true | [ActorBase < (FD090801)>] |
+| keep-a | KEEP | vanilla-base | no | - | - | - | - |
+| keep-a | KEEP | own-base | no | - | - | - | - |
+| removed-a | load | vanilla-base | no | - | - | - | - |
+| removed-a | load | own-base | no | - | - | - | - |
+| removed-a | after-hold | vanilla-base | no | - | - | - | - |
+| removed-a | after-hold | own-base | no | - | - | - | - |
+| reload-a | load | vanilla-base | no | - | - | - | - |
+| reload-a | load | own-base | no | - | - | - | - |
+| make-b | Live | vanilla-base | yes | false | false | true | [ActorBase < (0006631A)>] |
+| make-b | Live | own-base | yes | false | false | true | [ActorBase < (FD090801)>] |
+| make-b | after-cleanup | vanilla-base | no | - | - | - | - |
+| make-b | after-cleanup | own-base | no | - | - | - | - |
+| removed-b | load | vanilla-base | no | - | - | - | - |
+| removed-b | load | own-base | no | - | - | - | - |
+| removed-b | after-hold | vanilla-base | no | - | - | - | - |
+| removed-b | after-hold | own-base | no | - | - | - | - |
+| reload-b | load | vanilla-base | no | - | - | - | - |
+| reload-b | load | own-base | no | - | - | - | - |
 
 ## Cleanup routine (make-b)
 
@@ -139,7 +158,19 @@ Measured from make-b's Papyrus log (the stand-in's `sd-*` and `stood-down` lines
 
 | step | result | detail |
 |---|---|---|
-| not run | - | - |
+| stand-in sd-merged-stop | PASS | core_ready=false |
+| stand-in sd-timers | PASS | hb gt setup cancelled |
+| stand-in sd-unregister | PASS | all remote events |
+| stand-in sd-despawn-0 | PASS | id=-16645038 ref=[Actor < (FF020452)>] |
+| stand-in sd-despawn-1 | PASS | id=-16645029 ref=[Actor < (FF02045B)>] |
+| stand-in sd-slot-stopped | PASS | quest=[Quest <SkTr_Proto021_Slot (FD090805)>] waited=0.000000 |
+| stand-in sd-debugmode-off | PASS | debugmode=[GlobalVariable <SkTr_G_DebugMode (FD08080B)>] |
+| stand-in sd-sktr-quests-stopped | PASS | not_stopped=0 waited=0.000000 |
+| stand-in stood-down | PASS | bad=0 |
+| harness cleanup-done | PASS | state=2 waited=6.000000 |
+| harness cleanup-proto-stopped | PASS | running=false slot_running=false |
+| harness cleanup-sktr-quests-stopped | PASS | stopped=11 of=11 |
+| harness cleanup-actors-gone | PASS | vanilla_id=-16645038 own_id=-16645029 |
 
 ## Notes
 

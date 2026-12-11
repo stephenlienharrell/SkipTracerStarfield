@@ -1,0 +1,19 @@
+[05:27:38] SkTr_Harness021 log opened (PC-64)
+[05:27:38] SKTR|H021|START session=reload-a mode=Reload when=load made_by=make-a save= method=byname
+[05:27:39] SKTR|H021|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:27:39] SKTR|H021|core-absent|PASS SkipTracer.esm
+[05:27:39] SKTR|H021|proto-absent|PASS SkTr_Proto_WP021.esm
+[05:27:39] SKTR|H021|core-form-gone|PASS id=2048
+[05:27:39] SKTR|H021|proto-form-gone|PASS id=2052
+[05:27:39] SKTR|H021|REC|save|made_by=make-a vanilla_id=-16644795 own_id=-16644786
+[05:27:39] SKTR|H021|REC|Actor|tag=load role=vanilla-base id=-16644795 known=1 exists=0
+[05:27:39] SKTR|H021|REC|Actor|tag=load role=own-base id=-16644786 known=1 exists=0
+[05:27:39] SKTR|H021|hold|BEGIN seconds=120.000000 every=30.000000
+[05:27:47] SKTR|H021|NOTE save requested name= method=byname
+[05:27:47] SKTR|H021|NOTE run of session removed-a resumed from the save and ended (now reload-a)
+[05:28:09] SKTR|H021|hb|n=1 t=30.329998 gap=30.329998 gt=0.668548 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:28:39] SKTR|H021|hb|n=2 t=60.763004 gap=30.433006 gt=0.673825 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:29:10] SKTR|H021|hb|n=3 t=91.197006 gap=30.433998 gt=0.679102 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:29:40] SKTR|H021|hb|n=4 t=121.629013 gap=30.432007 gt=0.684380 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:29:40] SKTR|H021|hold-complete|PASS beats=4 seconds=121.629013 maxgap=30.433998
+[05:29:40] SKTR|DONE|H021|mode=Reload when=load pass=6 fail=0

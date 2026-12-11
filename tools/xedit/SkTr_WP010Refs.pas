@@ -391,7 +391,22 @@ begin
   if not Assigned(Result) then Result := ChildrenOf(GetContainer(r));
 end;
 
-procedure TestRef(r: IInterface);
+{ '/SIG/SIG/.../': every base signature some query can match ('' = no filter, when a query has '*'). Lets TestRef
+  skip the query loop for the many references no query can match (bor 2026-12-11: the unfiltered walk ran past
+  90 minutes on the full load order). }
+function WantedSigs: string;
+var
+  q: integer;
+begin
+  Result := '/';
+  for q := 0 to QId.Count - 1 do begin
+    if QKind[q] = 'cellrefs' then Result := Result + 'NPC_/'
+    else Result := Result + UpperCase(QSig[q]) + '/';
+  end;
+  if Pos('*', Result) > 0 then Result := '';
+end;
+
+procedure TestRef(r: IInterface; want: string);
 var
   q: integer;
   b, c: IInterface;
@@ -400,6 +415,8 @@ begin
   b := LinksTo(ElementBySignature(r, 'NAME'));
   if not Assigned(b) then Exit;
   bs := Signature(b);
+  if want <> '' then
+    if Pos('/' + UpperCase(bs) + '/', want) = 0 then Exit;
   be := EditorID(b);
   for q := 0 to QId.Count - 1 do begin
     if not Full(q) then begin
@@ -426,8 +443,9 @@ procedure RunAll;
 var
   i, j, n: integer;
   f, r: IInterface;
-  s: string;
+  s, want: string;
 begin
+  want := WantedSigs;
   for i := 0 to FileCount - 1 do begin
     f := FileByIndex(i);
     if not IsOurFile(GetFileName(f)) then begin
@@ -437,7 +455,7 @@ begin
         r := RecordByIndex(f, j);
         s := Signature(r);
         if SameText(s, 'REFR') or SameText(s, 'ACHR') then
-          if IsMaster(r) then TestRef(r);
+          if IsMaster(r) then TestRef(r, want);
       end;
     end;
   end;

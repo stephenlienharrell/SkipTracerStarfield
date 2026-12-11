@@ -23,7 +23,9 @@ run("SNAPSHOTS UNCHANGED", (args, problem) => {
     const b = parseListing(readText(repoPath(p.after)), p.after);
     for (const x of [...a.problems, ...b.problems]) problem("E_LISTING", x);
     if (a.root.toLowerCase() !== b.root.toLowerCase()) problem("E_LISTING", `roots differ: ${a.root} / ${b.root}`);
-    if (!a.rows) problem("E_LISTING", `${p.before}: no rows`);
+    // An empty "before" listing means a cut-short snapshot, except for MO2 overwrite, which the run sheet requires to
+    // be empty before the runs (bor 2026-12-11); anything added there still fails as E_ADDED.
+    if (!a.rows && !/[\\/]overwrite$/i.test(a.root)) problem("E_LISTING", `${p.before}: no rows`);
     for (const [k, e] of a.entries) {
       const f = b.entries.get(k);
       if (!f) { problem("E_REMOVED", `${a.root}\\${e.path}`); continue; }

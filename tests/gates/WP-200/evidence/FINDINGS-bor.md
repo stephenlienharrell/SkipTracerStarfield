@@ -25,3 +25,15 @@ C5 unmet (the expected outcome of a No; C6 met). Vanilla headers 11/11 equal (al
 - Q04 RequiresGuard variable written outside its guard: cloud PASS, **CK FAIL@10**
   (`variable iCount requires guard countguard to be locked`). The CK enforces RequiresGuard access; the cloud checker
   does not. Same rule is what puts P07's line 12 first.
+
+## b11 re-run (2026-12-11 ~08:40Z, cloud fixes to C08 and P03 at 1799de5)
+
+- S2 VANILLA HEADERS MATCH key=11/11 all=same. S3 CK RUN OK samples=20 probes=5 pass=12 fail=13; CK EVIDENCE OK logs=25.
+- P03 now SAME (cloud FAIL@7, CK FAIL@7). P07 SAME at 11.
+- C08 still DIFF: CK FAIL@25 "Guards were locked, but no members requiring them were used: countguard".
+  Line 25 is `LockGuard CountGuard, ListGuard` whose block only touches iValues (ListGuard). The CK rejects any guard in
+  a LockGuard list that the block does not use; the cloud checker does not check this. Either the sample drops
+  CountGuard from line 25 (then the two-guard form needs a block that uses both, e.g. `iCount += 1` too) or the checker
+  gains the rule. Sample left untouched per the run sheet.
+- Probes: Q01 PASS, Q02 PASS, Q03 FAIL@8 (Protected Pacify), Q04 FAIL@10 (iCount requires countguard) - CK and cloud agree on all four.
+- Result: RESULTS DIFFER diffs=1, ANSWER No 19/20. Gate check: 6/7 met, C5 unmet.

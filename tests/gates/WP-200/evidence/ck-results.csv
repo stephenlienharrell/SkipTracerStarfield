@@ -6,12 +6,12 @@ scripts/Source/SkTr/Core/ManagerQuest.psc,PASS,,,
 scripts/Source/SkTr/Test/DebugCmd.psc,PASS,,,
 scripts/Source/SkTr/Settings.psc,PASS,,,
 scripts/Source/SkTr/MemoryQuest.psc,PASS,,,
-tests/gates/WP-200/samples/clean/SkTr200_C08_Guards.psc,FAIL,7,6,guard ListGuard is not protecting any variables or auto properties
+tests/gates/WP-200/samples/clean/SkTr200_C08_Guards.psc,FAIL,25,1,"Guards were locked, but no members requiring them were used: countguard"
 tests/gates/WP-200/samples/clean/SkTr200_C09_Structs.psc,PASS,,,
 tests/gates/WP-200/samples/clean/SkTr200_C10_Expressions.psc,PASS,,,
 tests/gates/WP-200/samples/planted/SkTr200_P01_Syntax.psc,FAIL,7,63,missing RPAREN at '\\n'
 tests/gates/WP-200/samples/planted/SkTr200_P02_ReservedLength.psc,FAIL,8,5,no viable alternative at input 'Length'
-tests/gates/WP-200/samples/planted/SkTr200_P03_TypeMismatch.psc,FAIL,6,0,function Reset cannot override function defined in quest because functions defined in non-native scripts cannot override functions in native scripts
+tests/gates/WP-200/samples/planted/SkTr200_P03_TypeMismatch.psc,FAIL,7,5,type mismatch while assigning to a int (cast missing or types unrelated)
 tests/gates/WP-200/samples/planted/SkTr200_P04_UndefinedVariable.psc,FAIL,8,1,variable iMissing is undefined
 tests/gates/WP-200/samples/planted/SkTr200_P05_UnknownFunction.psc,FAIL,6,8,AddCredits is not a function or does not exist
 tests/gates/WP-200/samples/planted/SkTr200_P06_ArgumentCount.psc,FAIL,7,1,too many arguments passed to function

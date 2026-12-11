@@ -9,6 +9,4 @@ No output generated for SkTr200_C08_Guards.psc, compilation failed.
 
 Batch compile of 1 files finished. 0 succeeded, 1 failed.
 Failed on SkTr200_C08_Guards.psc
-E:\SkipTracerDev\repo\tests\gates\WP-200\samples\clean\SkTr200_C08_Guards.psc(7,6): guard ListGuard is not protecting any variables or auto properties
-E:\SkipTracerDev\repo\tests\gates\WP-200\samples\clean\SkTr200_C08_Guards.psc(12,5): bBusy cannot require guard logicguard because the guard is flagged as protecting function logic only
-E:\SkipTracerDev\repo\tests\gates\WP-200\samples\clean\SkTr200_C08_Guards.psc(24,1): Guards were locked, but no members requiring them were used: countguard, listguard
+E:\SkipTracerDev\repo\tests\gates\WP-200\samples\clean\SkTr200_C08_Guards.psc(25,1): Guards were locked, but no members requiring them were used: countguard

@@ -78,3 +78,12 @@ INFERRED until `docs/parts/WP-008/bor-run.md` has run; the orchestrator raises t
   the "good" evidence fixture for the evidence gates. PROVEN (cloud, `check-runner.mjs`: 5 runs in about 11 s).
 - **Markdown tables in gates.** A cell parser must ignore `|` inside backticks and `\|`, or console lines and log
   formats in cells split the row. PROVEN (cloud).
+- **Papyrus may not print a string literal in the casing it was written in.** `Snap("init")` and `Snap("end")` were
+  logged as `tag=Init` and `tag=End`. Papyrus strings are case-insensitive shared strings, so the engine can print
+  another casing of the same letters. A log parser must compare keys and tags without case. PROVEN (bor, W08-MAIN
+  user log against W08Main.psc).
+- **Keep re-run history, but let gates read only the latest run.** When a runner keeps a superseded run by renaming
+  its folder (`<ID>` to `<ID>-<epoch ms>`), the evidence checks must group folders by run id and read only the exact
+  `<ID>` folder. If that folder is incomplete, the run counts as incomplete: an older good run must not stand in
+  for it. Add a positive-control fixture with a bad latest run next to a good superseded run, which must be
+  flagged. PROVEN (cloud, against the bor evidence and the fixture).

@@ -20,6 +20,10 @@
 //               was not there)
 //   ratio       both wait places have a ratio from SkTr_FH12.Dump lines, and docs/parts/WP-008/travel-loop-ratios.md
 //               gives the same numbers (within 0.01)
+// Only the latest run of each run id is read (derive.mjs loadRuns): runs/<ID>-<ms> folders that `wp008.mjs run --again`
+// left behind are history, named in the success line and otherwise ignored.
+//   baseline    the MAIN-minus-base credit and CarryWeight deltas are numbers (W-run init snap as the base, MAIN
+//               settled snap; tags without case) and the player.additem-f / player.modav rows agree with them
 //   catalog     every run's ContentCatalog.txt records pass tools/gates/wp-002/check-contentcatalog.mjs, and each
 //               session's start and end catalog hashes are equal (plan/03 section 2 rule 11)
 import { spawnSync } from "node:child_process";
@@ -98,7 +102,7 @@ run("EVIDENCE", ({ opt, flag }) => {
         else ok.push(`${r.id}:${first}`);
       }
       if (!ok.some((x) => x.endsWith(":coc"))) flag("E_SEQ", "no no-input run from a coc start finished its sequence");
-      return `UNATTENDED START OK ${ok.join(" ")}`;
+      return `UNATTENDED START OK ${ok.join(" ")}; superseded runs ignored: ${R.history.map((h) => h.folder).join(" ") || "none"}`;
     }
     case "stacks-prof": {
       const m = R["W08-MAIN"];
@@ -140,6 +144,23 @@ run("EVIDENCE", ({ opt, flag }) => {
       }
       return `RATIOS OK ${["W1", "W2"].map((t) => `${t}=${d.ratio[t] ? d.ratio[t].ratio.toFixed(4) : "-"}`).join(" ")}`;
     }
+    case "baseline": {
+      // the MAIN-minus-base deltas behind the player.additem-f and player.modav facts are numbers: the base is the
+      // new-character snap of W08-W1 (or W08-W2) tagged init, the MAIN value its snap tagged settled (tags compare
+      // without case; bor logs Init), and both cheat-sheet rows agree with the facts
+      if (!d.base) flag("E_NO_BASE", "no init snap in W08-W1 or W08-W2 (the new-character baseline)");
+      if (!d.mainSettled) flag("E_NO_BASE", "no settled snap in W08-MAIN");
+      const cred = d.mainSettled && d.base ? Number(d.mainSettled.credits) - Number(d.base.credits) : NaN;
+      const cw = d.mainSettled && d.base ? Number(d.mainSettled.carryweight) - Number(d.base.carryweight) : NaN;
+      if (!Number.isFinite(cred) || !Number.isFinite(cw)) flag("E_NO_BASE", `MAIN-base credits=${cred} CarryWeight=${cw}`);
+      const rows = sheetRows(sheetFile);
+      for (const k of ["player.additem-f", "player.modav"]) {
+        const row = rows.get(k), f = d.facts[k];
+        if (!f) flag("E_NO_BASE", `${k}: no fact`);
+        else if (!row || row.Works !== f.works) flag("E_DISAGREES", `${k}: sheet ${row ? row.Works : "-"}, evidence ${f.works} (${f.why})`);
+      }
+      return `BASELINE OK credits=${cred} CarryWeight=${cw}`;
+    }
     case "catalog": {
       let n = 0;
       for (const r of Object.values(R)) {
@@ -157,7 +178,8 @@ run("EVIDENCE", ({ opt, flag }) => {
         if (!start || !end) flag("E_SESSION", `${f}: needs a start and an end line`);
         else if (start[3] !== end[3]) flag("E_SESSION", `${f}: ContentCatalog.txt ${start[3].slice(0, 12)} at the start, ${end[3].slice(0, 12)} at the end`);
       }
-      return `CATALOG RESTORED ${n} runs ${sessions.length} sessions`;
+      for (const x of R.incomplete) flag("E_NO_RECORD", `${x.id}: the latest run folder ${x.folder} has no run.json (an older run of that id is not used in its place)`);
+      return `CATALOG RESTORED ${n} runs ${sessions.length} sessions; superseded runs ignored: ${R.history.map((h) => h.folder).join(" ") || "none"}`;
     }
     default:
       flag("E_USAGE", `unknown --mode ${mode}`);

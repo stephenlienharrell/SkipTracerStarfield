@@ -3,34 +3,60 @@
 // (console-only output such as getglobalvalue) must cite a screenshot that run.json records.
 // Evidence layout (written by tests/gates/WP-008/bor/wp008.mjs run): <ev>/runs/<ID>/run.json, papyrus-sktr.log,
 // dumpstacks.txt, game/SkTr_W08.user.log (sktr_game.py's copy of the harness log), game/exit.txt.
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { USER_LOG, readMaybe, sktrLines } from "./lib08.mjs";
 
 const num = (v) => (v === undefined || v === null || v === "" ? NaN : Number(v));
 const near = (a, b, eps = 0.01) => Math.abs(a - b) < eps;
 
+// Superseded runs: `wp008.mjs run --again` renames the old <ev>/runs/<ID> to <ID>-<Date.now()> and writes the new run
+// to <ID>. Those renamed folders are kept as history and ignored by every check: only the latest run of each run id
+// counts. The latest is the folder named exactly <ID>; only when there is none does the newest <ID>-<ms> stand in.
+// A latest folder without run.json (an --again run that died before writing it) is reported in `incomplete`, and
+// the older run is not used in its place.
+const SUPERSEDED = /^(.+)-(\d{10,})$/;
+
 export function loadRuns(ev) {
   const runs = {};
+  const history = [];
+  const incomplete = [];
   const dir = path.join(ev, "runs");
+  Object.defineProperty(runs, "history", { value: history, enumerable: false });
+  Object.defineProperty(runs, "incomplete", { value: incomplete, enumerable: false });
   if (!existsSync(dir)) return runs;
-  for (const id of readdirSync(dir)) {
-    const rj = path.join(dir, id, "run.json");
-    if (!existsSync(rj)) continue;
-    const rec = JSON.parse(readMaybe(rj));
-    const user = sktrLines(readMaybe(path.join(dir, id, "game", `${USER_LOG}.user.log`)));
-    const pap = sktrLines(readMaybe(path.join(dir, id, "papyrus-sktr.log")));
-    const papRaw = readMaybe(path.join(dir, id, "papyrus-sktr.log"));
-    const stacks = readMaybe(path.join(dir, id, "dumpstacks.txt"));
-    const exit = readMaybe(path.join(dir, id, "game", "exit.txt"));
-    runs[id] = { id, dir: path.join(dir, id), rec, user, pap, papRaw, stacks, exit };
+  const names = readdirSync(dir).filter((n) => statSync(path.join(dir, n)).isDirectory());
+  const groups = new Map();
+  for (const n of names) {
+    const m = SUPERSEDED.exec(n);
+    const id = m ? m[1] : n;
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push({ name: n, ts: m ? Number(m[2]) : Infinity });
+  }
+  const read = (name) => {
+    const rec = JSON.parse(readMaybe(path.join(dir, name, "run.json")));
+    const user = sktrLines(readMaybe(path.join(dir, name, "game", `${USER_LOG}.user.log`)));
+    const pap = sktrLines(readMaybe(path.join(dir, name, "papyrus-sktr.log")));
+    const papRaw = readMaybe(path.join(dir, name, "papyrus-sktr.log"));
+    const stacks = readMaybe(path.join(dir, name, "dumpstacks.txt"));
+    const exit = readMaybe(path.join(dir, name, "game", "exit.txt"));
+    return { dir: path.join(dir, name), folder: name, rec, user, pap, papRaw, stacks, exit };
+  };
+  for (const [id, list] of groups) {
+    list.sort((a, b) => b.ts - a.ts); // the exact <ID> folder (ts Infinity) first, then the newest superseded one
+    const [latest, ...older] = list;
+    for (const o of older) history.push({ id, folder: o.name });
+    if (!existsSync(path.join(dir, latest.name, "run.json"))) { incomplete.push({ id, folder: latest.name }); continue; }
+    runs[id] = { id, ...read(latest.name) };
   }
   return runs;
 }
 
+// Tags compare without case: W08Main.psc calls Snap("init") and Snap("end"), but bor logs tag=Init and tag=End
+// (bor 2026-12-11; Papyrus strings are case-insensitive and the engine may print another casing of the same text).
 function snap(run, tag) {
   if (!run) return null;
-  const s = run.user.find((l) => l.parts[1] === "W08" && l.parts[3] === "snap" && l.kv.tag === tag);
+  const s = run.user.find((l) => l.parts[1] === "W08" && l.parts[3] === "snap" && String(l.kv.tag || "").toLowerCase() === tag.toLowerCase());
   return s ? s.kv : null;
 }
 function line(run, pred) {
@@ -141,5 +167,5 @@ export function derive(ev) {
       ratio[tag] = { run: r.id, cell: b.kv.cell, dayLength: num(b.kv.dayLength), localHours: dl, universalHours: du, ratio: dl > 0 ? du / dl : NaN };
     }
   }
-  return { runs, base, facts, time, ratio };
+  return { runs, base, mainSettled: mainS, facts, time, ratio };
 }

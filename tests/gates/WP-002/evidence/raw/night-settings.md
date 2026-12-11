@@ -8,6 +8,6 @@
 | Dynamic Lock | EnableGoodbye= | unchanged | not touched |
 | Windows Update | not paused | paused to 2027-01-13 15:56Z (35 days) | admin\B1-admin-once.ps1, Stephen approved UAC (admin-run.txt) |
 | Crash dumps | none | Starfield.exe + CreationKit.exe minidumps (DumpType 1, 10 each) to E:\SkipTracerDev\crashdumps | admin script (HKLM WER LocalDumps) |
-| PresentMon without elevation | - | steph in Performance Log Users (effective after next sign-in) | admin script |
+| PresentMon without elevation | - | USER in Performance Log Users (effective after next sign-in) | admin script |
 | Default audio output stays on | not checked yet | - | checked at the first audio self-test (WP-008) |
 Power scheme: Power Scheme GUID: 6fecc5ae-f350-48a5-b669-b472cb895ccf  (Turbo)

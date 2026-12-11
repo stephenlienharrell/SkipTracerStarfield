@@ -1,8 +1,8 @@
 ﻿**********************
 Windows PowerShell transcript start
 Start time: 20261209095652
-Username: BOR\steph
-RunAs User: BOR\steph
+Username: BOR\USER
+RunAs User: BOR\USER
 Configuration Name: 
 Machine: BOR (Microsoft Windows NT 10.0.26300.0)
 Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:\SkipTracerDev\admin\B1-admin-once.ps1
@@ -16,7 +16,7 @@ WSManStackVersion: 3.0
 PSRemotingProtocolVersion: 2.3
 SerializationVersion: 1.1.0.1
 **********************
-Run as: BOR\steph  elevated: True  at 2026-12-09T09:56:52.3824401-06:00
+Run as: BOR\USER  elevated: True  at 2026-12-09T09:56:52.3824401-06:00
 LocalDumps set: HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\Starfield.exe
 
 
@@ -29,7 +29,7 @@ LocalDumps set: HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDu
 DumpFolder : E:\SkipTracerDev\crashdumps
 DumpType   : 1
 DumpCount  : 10
-Added BOR\steph to Performance Log Users
+Added BOR\USER to Performance Log Users
 Windows Update paused 2026-12-09T15:56:52Z -> 2027-01-13T15:56:52Z
 
 

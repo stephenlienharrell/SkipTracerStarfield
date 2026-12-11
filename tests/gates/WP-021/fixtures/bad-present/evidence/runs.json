@@ -1,0 +1,280 @@
+{
+ "format": "sktr-wp021-runs/1",
+ "sessions": {
+  "keep-a": {
+   "bat": [
+    "load SkTr021_A"
+   ],
+   "exit": 0,
+   "exit_reason": "SELF",
+   "finished_utc": "2026-12-11T09:01:42Z",
+   "give_home_ship": false,
+   "hold": 300.0,
+   "lists": {
+    "active_mods": [
+     "SkTr-Harness021",
+     "SkTr-Proto-WP021",
+     "SkTr-Harness005",
+     "SkipTracer-v0"
+    ],
+    "active_plugins": [
+     "SFBGS003.esm",
+     "SkipTracer.esm",
+     "SkTr_Proto_WP021.esm",
+     "SkTr_Harness021.esm"
+    ],
+    "lockedorder": [
+     "SkipTracer.esm|3",
+     "SFBGS003.esm|1"
+    ]
+   },
+   "lists_restored": true,
+   "mode": "KEEP",
+   "outcome": "DONE_SELF",
+   "papyrus_copied": true,
+   "removed": false,
+   "started_utc": "2026-12-11T09:01:42Z",
+   "variant_sha256": "e70c72ffebdfad0a238e1af480663d48ce8bc07f3a16f8ba0d482e654e775b7d",
+   "watch": {
+    "beats_seen": 10,
+    "done_seen_s": 0.0,
+    "first_hb_s": 0.0,
+    "hang": false,
+    "hang_gap_s": 180.0,
+    "last_hb_s": 0.0,
+    "live": false,
+    "max_gap_wall_s": 0.0,
+    "start_seen_s": 0.0
+   }
+  },
+  "make-a": {
+   "bat": [
+    "coc NewAtlantisSpaceport"
+   ],
+   "exit": 0,
+   "exit_reason": "SELF",
+   "finished_utc": "2026-12-11T09:01:42Z",
+   "give_home_ship": true,
+   "hold": 60.0,
+   "lists": {
+    "active_mods": [
+     "SkTr-Harness021",
+     "SkTr-Proto-WP021",
+     "SkTr-Harness005",
+     "SkipTracer-v0"
+    ],
+    "active_plugins": [
+     "SFBGS003.esm",
+     "SkipTracer.esm",
+     "SkTr_Proto_WP021.esm",
+     "SkTr_Harness021.esm"
+    ],
+    "lockedorder": [
+     "SkipTracer.esm|3",
+     "SFBGS003.esm|1"
+    ]
+   },
+   "lists_restored": true,
+   "mode": "MAKE",
+   "outcome": "DONE_SELF",
+   "papyrus_copied": true,
+   "removed": false,
+   "save_stem": "SkTr021_A",
+   "started_utc": "2026-12-11T09:01:42Z",
+   "variant_sha256": "6ff2b524713a7da44e1604d91b84bc16032439093ef8c5ee813603191f4f61c4",
+   "watch": {
+    "beats_seen": 0,
+    "done_seen_s": 0.0,
+    "first_hb_s": null,
+    "hang": false,
+    "hang_gap_s": 180.0,
+    "last_hb_s": null,
+    "live": false,
+    "max_gap_wall_s": 0.0,
+    "start_seen_s": 0.0
+   }
+  },
+  "make-b": {
+   "bat": [
+    "coc NewAtlantisSpaceport"
+   ],
+   "exit": 0,
+   "exit_reason": "SELF",
+   "finished_utc": "2026-12-11T09:01:42Z",
+   "give_home_ship": true,
+   "hold": 60.0,
+   "lists": {
+    "active_mods": [
+     "SkTr-Harness021",
+     "SkTr-Proto-WP021",
+     "SkTr-Harness005",
+     "SkipTracer-v0"
+    ],
+    "active_plugins": [
+     "SFBGS003.esm",
+     "SkipTracer.esm",
+     "SkTr_Proto_WP021.esm",
+     "SkTr_Harness021.esm"
+    ],
+    "lockedorder": [
+     "SkipTracer.esm|3",
+     "SFBGS003.esm|1"
+    ]
+   },
+   "lists_restored": true,
+   "mode": "MAKE_CLEAN",
+   "outcome": "DONE_SELF",
+   "papyrus_copied": true,
+   "removed": false,
+   "save_stem": "SkTr021_B",
+   "started_utc": "2026-12-11T09:01:42Z",
+   "variant_sha256": "467e04018f58d98d39bea99062e617ed7428db0ab25ab483f3769767c09f5b65",
+   "watch": {
+    "beats_seen": 0,
+    "done_seen_s": 0.0,
+    "first_hb_s": null,
+    "hang": false,
+    "hang_gap_s": 180.0,
+    "last_hb_s": null,
+    "live": false,
+    "max_gap_wall_s": 0.0,
+    "start_seen_s": 0.0
+   }
+  },
+  "reload-a": {
+   "exit": 10,
+   "finished_utc": "2026-12-11T09:01:42Z",
+   "hold": 120.0,
+   "mode": "RELOAD",
+   "outcome": "SKIPPED",
+   "removed": true,
+   "skipped": "session reload-a loads the save of removed-a, which has no recorded save",
+   "started_utc": "2026-12-11T09:01:42Z"
+  },
+  "reload-b": {
+   "bat": [
+    "load SkTr021_B_after"
+   ],
+   "exit": 0,
+   "exit_reason": "SELF",
+   "finished_utc": "2026-12-11T09:01:42Z",
+   "give_home_ship": false,
+   "hold": 120.0,
+   "lists": {
+    "active_mods": [
+     "SkTr-Harness021",
+     "SkTr-Harness005"
+    ],
+    "active_plugins": [
+     "SFBGS003.esm",
+     "SkTr_Harness021.esm"
+    ],
+    "lockedorder": [
+     "SFBGS003.esm|1"
+    ]
+   },
+   "lists_restored": true,
+   "mode": "RELOAD",
+   "outcome": "DONE_SELF",
+   "papyrus_copied": true,
+   "removed": true,
+   "started_utc": "2026-12-11T09:01:42Z",
+   "variant_sha256": "97ed724a96ea5bc88476fbfeae74397156242d88f0522f362712260f2ede66f1",
+   "watch": {
+    "beats_seen": 4,
+    "done_seen_s": 0.0,
+    "first_hb_s": 0.0,
+    "hang": false,
+    "hang_gap_s": 180.0,
+    "last_hb_s": 0.0,
+    "live": false,
+    "max_gap_wall_s": 0.0,
+    "start_seen_s": 0.0
+   }
+  },
+  "removed-a": {
+   "bat": [
+    "load SkTr021_A"
+   ],
+   "exit": 1,
+   "exit_reason": "SELF",
+   "finished_utc": "2026-12-11T09:01:42Z",
+   "give_home_ship": false,
+   "hold": 1800.0,
+   "lists": {
+    "active_mods": [
+     "SkTr-Harness021",
+     "SkTr-Harness005"
+    ],
+    "active_plugins": [
+     "SFBGS003.esm",
+     "SkTr_Harness021.esm"
+    ],
+    "lockedorder": [
+     "SFBGS003.esm|1"
+    ]
+   },
+   "lists_restored": true,
+   "mode": "REMOVED",
+   "outcome": "DONE_SELF",
+   "papyrus_copied": true,
+   "removed": true,
+   "save_stem": null,
+   "started_utc": "2026-12-11T09:01:42Z",
+   "variant_sha256": "de53b5bc45a7065f4472f01d5a47ab82dc318b7fcc842c8c72072954b3a5c4de",
+   "watch": {
+    "beats_seen": 0,
+    "done_seen_s": 0.0,
+    "first_hb_s": null,
+    "hang": false,
+    "hang_gap_s": 180.0,
+    "last_hb_s": null,
+    "live": false,
+    "max_gap_wall_s": 0.0,
+    "start_seen_s": 0.0
+   }
+  },
+  "removed-b": {
+   "bat": [
+    "load SkTr021_B"
+   ],
+   "exit": 0,
+   "exit_reason": "SELF",
+   "finished_utc": "2026-12-11T09:01:42Z",
+   "give_home_ship": false,
+   "hold": 1800.0,
+   "lists": {
+    "active_mods": [
+     "SkTr-Harness021",
+     "SkTr-Harness005"
+    ],
+    "active_plugins": [
+     "SFBGS003.esm",
+     "SkTr_Harness021.esm"
+    ],
+    "lockedorder": [
+     "SFBGS003.esm|1"
+    ]
+   },
+   "lists_restored": true,
+   "mode": "REMOVED",
+   "outcome": "DONE_SELF",
+   "papyrus_copied": true,
+   "removed": true,
+   "save_stem": "SkTr021_B_after",
+   "started_utc": "2026-12-11T09:01:42Z",
+   "variant_sha256": "6c9d248de7c9702eda8bdaf0c884abd325b1f3a1a175d1107011d3bef3be8f22",
+   "watch": {
+    "beats_seen": 60,
+    "done_seen_s": 0.0,
+    "first_hb_s": 0.0,
+    "hang": false,
+    "hang_gap_s": 180.0,
+    "last_hb_s": 0.0,
+    "live": false,
+    "max_gap_wall_s": 0.0,
+    "start_seen_s": 0.0
+   }
+  }
+ }
+}

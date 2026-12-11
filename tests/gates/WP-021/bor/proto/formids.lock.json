@@ -1,0 +1,27 @@
+{
+ "format": "sktr-records-lock/1",
+ "plugin": "SkTr_Proto_WP021.esp",
+ "ids": {
+  "SkTr_Proto021_Enc": {
+   "formId": "000804",
+   "kind": "Quest"
+  },
+  "SkTr_Proto021_Fac": {
+   "formId": "000800",
+   "kind": "Faction"
+  },
+  "SkTr_Proto021_G_Cmd": {
+   "formId": "000802",
+   "kind": "Global"
+  },
+  "SkTr_Proto021_G_State": {
+   "formId": "000803",
+   "kind": "Global"
+  },
+  "SkTr_Proto021_Npc": {
+   "formId": "000801",
+   "kind": "Npc"
+  }
+ },
+ "retired": {}
+}

@@ -1,0 +1,27 @@
+{
+ "format": "sktr-wp021-compile/1",
+ "harness": {
+  "exit": 0,
+  "imports": [
+   "tests/gates/WP-021/bor/harness",
+   "E:\\SkipTracerDev\\Tools\\vanilla-scripts\\Source"
+  ],
+  "log": "harness.txt",
+  "pex": "aaa9402664f1a41f40ebbc52c9993eb66aeb366602958fdfaa283b71e64db123",
+  "script": "SkTr_Harness021.psc"
+ },
+ "proto": {
+  "exit": 0,
+  "imports": [
+   "tests/gates/WP-021/bor/proto",
+   "E:\\SkipTracerDev\\repo\\scripts\\Source",
+   "E:\\SkipTracerDev\\Tools\\vanilla-scripts\\Source"
+  ],
+  "log": "proto.txt",
+  "pex": "148de9c5a7a44d19e56cd9ae1a554bf67847afb0c58f6e12fa29ac7ddfca9940",
+  "script": "SkTr_Proto021_Enc.psc"
+ },
+ "recorded_utc": "2026-12-11T00:00:00Z",
+ "release_flag": false,
+ "vanilla_dirs": 1
+}

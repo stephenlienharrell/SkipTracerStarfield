@@ -1,0 +1,54 @@
+# Dev-only record spec for SkTr_Proto_WP021.esm (leaf-wp-021.2): the stand-in for a running Skip Tracer encounter in
+# the G-15 removal test. MASTER-PLAN section 1.1 rule 4: a throwaway test plugin of a gate WP, built only on bor, in its
+# own MO2 mod SkTr-Proto-WP021, enabled only for the WP-021 sessions, never in the committed load order or the
+# package; the repo keeps this spec, its lock, the built file's hash and its SF1Edit text dump (tests/gates/WP-021/proto/).
+# It is removed together with SkipTracer.esm, because SkipTracer.esm has no encounter records yet (WP-045/WP-048 build
+# them): what a real encounter would leave in a save (a running quest with timers and event registrations, alias
+# slots holding spawned actors, runtime faction membership, a struct array) is here instead.
+# Vanilla FormIDs (never from memory):
+#   06631A:Starfield.esm  Crowd_NA_Man_Coffee (NPC_), the source NPC of the WP-205 P5 probe
+#                         (tests/gates/WP-205/evidence/P5/mutagen-run.txt line 1): a New Atlantis crowd civilian, so the
+#                         spawned actors start no fight at NewAtlantisSpaceport;
+#   2BBC09:Starfield.esm  HumanCrowdRace (RACE), the race of that probe NPC
+#                         (tests/gates/WP-205/evidence/P5/xedit-readback.txt: "RNAM - Race = HumanCrowdRace ... [RACE:002BBC09]").
+# Properties in name order (PE-3).
+masters: [Starfield.esm]
+records:
+  - kind: Faction
+    editorId: SkTr_Proto021_Fac
+    name: SkTr WP-021 stand-in encounter faction
+    flags: [HiddenFromPC]
+  - kind: Npc
+    editorId: SkTr_Proto021_Npc
+    name: SkTr WP-021 stand-in grunt
+    template: "06631A:Starfield.esm"
+    race: "2BBC09:Starfield.esm"
+  - kind: Global
+    editorId: SkTr_Proto021_G_Cmd
+    value: 0
+  - kind: Global
+    editorId: SkTr_Proto021_G_State
+    value: 0
+  - kind: Quest
+    editorId: SkTr_Proto021_Enc
+    name: SkTr WP-021 stand-in encounter (dev only)
+    priority: 50
+    scripts:
+      - name: SkTr_Proto021_Enc
+        properties:
+          - {name: AliasOwnId, type: int, value: 1}
+          - {name: AliasVanillaId, type: int, value: 0}
+          - {name: CmdGlobal, type: object, value: SkTr_Proto021_G_Cmd}
+          - {name: CoreFormId, type: int, value: 2048}
+          - {name: CorePlugin, type: string, value: SkipTracer.esm}
+          - {name: DebugModeFormId, type: int, value: 2059}
+          - {name: EncFaction, type: object, value: SkTr_Proto021_Fac}
+          - {name: GameTimerHours, type: float, value: 0.25}
+          - {name: HeartbeatSeconds, type: float, value: 5.0}
+          - {name: OwnNpc, type: object, value: SkTr_Proto021_Npc}
+          - {name: ReadyTimeout, type: float, value: 300.0}
+          - {name: StateGlobal, type: object, value: SkTr_Proto021_G_State}
+          - {name: VanillaNpc, type: object, value: "06631A:Starfield.esm"}
+    aliases:
+      - {id: 0, name: StandInVanillaBase, flags: [Optional, AllowReuseInQuest]}
+      - {id: 1, name: StandInOwnBase, flags: [Optional, AllowReuseInQuest]}

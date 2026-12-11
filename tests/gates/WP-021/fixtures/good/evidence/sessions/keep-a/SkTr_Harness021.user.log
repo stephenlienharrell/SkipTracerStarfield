@@ -1,0 +1,20 @@
+[20:00:00] SkTr_Harness021 log opened (PC-64)
+[20:00:00] SKTR|H021|START session=keep-a mode=KEEP when=load made_by=make-a save= method=byname
+[20:00:01] SKTR|H021|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:00:01] SKTR|H021|core-present|PASS skiptracer.esm
+[20:00:01] SKTR|H021|proto-present|PASS sktr_proto_wp021.esm
+[20:00:01] SKTR|H021|encounter-still-live|PASS running=True state=1
+[20:00:01] SKTR|H021|aliases-same|PASS vanilla_id=-16773100 own_id=-16773099 made_by=make-a
+[20:00:01] SKTR|H021|hold|BEGIN seconds=300.000000 every=30.000000
+[20:00:31] SKTR|H021|hb|n=1 t=30.000000 gap=30.000000 gt=1.600001 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:01:01] SKTR|H021|hb|n=2 t=60.000000 gap=30.000000 gt=1.600002 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:01:31] SKTR|H021|hb|n=3 t=90.000000 gap=30.000000 gt=1.600003 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:02:01] SKTR|H021|hb|n=4 t=120.000000 gap=30.000000 gt=1.600004 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:02:31] SKTR|H021|hb|n=5 t=150.000000 gap=30.000000 gt=1.600005 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:03:01] SKTR|H021|hb|n=6 t=180.000000 gap=30.000000 gt=1.600006 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:03:31] SKTR|H021|hb|n=7 t=210.000000 gap=30.000000 gt=1.600007 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:04:01] SKTR|H021|hb|n=8 t=240.000000 gap=30.000000 gt=1.600008 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:04:31] SKTR|H021|hb|n=9 t=270.000000 gap=30.000000 gt=1.600009 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:05:01] SKTR|H021|hb|n=10 t=300.000000 gap=30.000000 gt=1.600010 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:05:01] SKTR|H021|hold-complete|PASS beats=10 seconds=300.000000 maxgap=30.000000
+[20:05:01] SKTR|DONE|H021|mode=KEEP when=load pass=6 fail=0

@@ -1,0 +1,12 @@
+[20:00:00] SkTr_Harness021 log opened (PC-64)
+[20:00:00] SKTR|H021|START session=removed-a mode=REMOVED when=load made_by=make-a save=SkTr021_A_after method=byname
+[20:00:01] SKTR|H021|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:00:01] SKTR|H021|core-absent|FAIL skiptracer.esm
+[20:00:01] SKTR|H021|proto-absent|FAIL sktr_proto_wp021.esm
+[20:00:01] SKTR|H021|core-form-gone|FAIL id=2048
+[20:00:01] SKTR|H021|proto-form-gone|FAIL id=2052
+[20:00:01] SKTR|H021|REC|save|made_by=make-a vanilla_id=-16773100 own_id=-16773099
+[20:00:01] SKTR|H021|REC|actor|tag=load role=vanilla-base id=-16773100 known=1 exists=1 ref=[Actor < (FF000814)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>]
+[20:00:01] SKTR|H021|REC|actor|tag=load role=own-base id=-16773099 known=1 exists=0
+[20:00:01] SKTR|H021|NOTE removal not in effect; no hold and no save
+[20:00:02] SKTR|DONE|H021|mode=REMOVED when=load pass=1 fail=4

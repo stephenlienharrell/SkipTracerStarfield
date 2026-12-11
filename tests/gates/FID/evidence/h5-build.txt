@@ -1,0 +1,9 @@
+PLAN OK records=18 masters=Starfield.esm lockChanged=false DialogResponses=2 DialogTopic=2 Faction=2 Global=2 Keyword=2 Message=2 Npc=2 Quest=1 Terminal=1 TerminalMenu=2
+WRITE OK E:\SkipTracerDev\scratch\FID\examples\SkipTracer.esp records=18 bytes=4066
+DUMP OK E:\SkipTracerDev\scratch\FID\examples\dump.json records=18
+VERIFY OK records=18
+ESM OK E:\SkipTracerDev\scratch\FID\examples\SkipTracer.esm records=18 own=18 ownPrefix=FD00 bytes=4066
+REENCODE OK {"records": 18, "own": 18, "ownPrefix": "FD00xxxx", "reencodedHeaders": 18, "reencodedGroupLabels": 3, "reencodedFieldIds": 19, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\FID\examples\dump-esm.json records=18
+VERIFY OK records=18
+E_MASTERS_EXACT: masters ['Starfield.esm'] must be exactly ['Starfield.esm', 'SFBGS003.esm'] (PE-6)

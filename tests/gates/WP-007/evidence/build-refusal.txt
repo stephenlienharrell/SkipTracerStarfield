@@ -1,5 +1,5 @@
 COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -Release
-STARTED_UTC=2026-12-10T23:40:51.197Z
+STARTED_UTC=2026-12-11T02:09:25.214Z
 BUILD STOPPED: refused: -release and -final are never used (MASTER-PLAN 2.5 step 2, P-01)
-FINISHED_UTC=2026-12-10T23:40:51.385Z
+FINISHED_UTC=2026-12-11T02:09:25.422Z
 EXIT=3

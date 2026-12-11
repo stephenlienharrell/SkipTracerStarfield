@@ -3,13 +3,13 @@
 Question: can an open-source Papyrus compiler with Starfield support run in the cloud and flag the same errors as the
 CK's compiler on a sample of 20 scripts (10 clean, 10 with one planted error each)?
 
-**Answer: No** (19 of 20 samples give the same verdict and, for a failure, the same lowest error line).
+**Answer: Yes** (20 of 20 samples give the same verdict and, for a failure, the same lowest error line).
 
 Compare rule: for a failing script both lists record its error on the lowest line (tools/papyrus-check/lib.mjs
 lowestError). Both compilers print errors in the order of their passes, not by line (the CK printed P07's line 12
 before line 11), so "the first error printed" would compare pass order, not what was found.
 
-Branch (MASTER-PLAN WP-200, No): every cloud leaf that writes Papyrus ends with a compile gate in its next PC batch. The cloud checker may still be run as an advisory pre-check, never as a gate.
+Branch (MASTER-PLAN WP-200, Yes): every cloud leaf that writes Papyrus adds a gate "the checker passes on every changed script" (`node tools/papyrus-check/check.mjs <changed .psc files>`, token PAPYRUS CHECK OK). The CK compile on bor stays the build's compile (MASTER-PLAN 2.5); the cloud check is the early gate.
 
 Evidence: cloud list `tests/gates/WP-200/results/cloud.csv`, CK list `tests/gates/WP-200/evidence/ck-results.csv`.
 
@@ -23,7 +23,7 @@ SAME C04 clean cloud=PASS ck=PASS scripts/Source/SkTr/Core/ManagerQuest.psc
 SAME C05 clean cloud=PASS ck=PASS scripts/Source/SkTr/Test/DebugCmd.psc
 SAME C06 clean cloud=PASS ck=PASS scripts/Source/SkTr/Settings.psc
 SAME C07 clean cloud=PASS ck=PASS scripts/Source/SkTr/MemoryQuest.psc
-DIFF C08 clean cloud=PASS ck=FAIL@25 tests/gates/WP-200/samples/clean/SkTr200_C08_Guards.psc  ck: Guards were locked, but no members requiring them were used: countguard
+SAME C08 clean cloud=PASS ck=PASS tests/gates/WP-200/samples/clean/SkTr200_C08_Guards.psc
 SAME C09 clean cloud=PASS ck=PASS tests/gates/WP-200/samples/clean/SkTr200_C09_Structs.psc
 SAME C10 clean cloud=PASS ck=PASS tests/gates/WP-200/samples/clean/SkTr200_C10_Expressions.psc
 SAME P01 planted cloud=FAIL@7 ck=FAIL@7 tests/gates/WP-200/samples/planted/SkTr200_P01_Syntax.psc
@@ -40,7 +40,7 @@ SAME P10 planted cloud=FAIL@6 ck=FAIL@6 tests/gates/WP-200/samples/planted/SkTr2
 
 ## Sample-set notes (measured from the CK list and the samples)
 
-- C08 is listed clean, but the CK compiler rejects it (line 25: Guards were locked, but no members requiring them were used: countguard).
+(none)
 
 ## Probes (information only, not part of the 20)
 

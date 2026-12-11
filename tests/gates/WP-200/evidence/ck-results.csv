@@ -6,7 +6,7 @@ scripts/Source/SkTr/Core/ManagerQuest.psc,PASS,,,
 scripts/Source/SkTr/Test/DebugCmd.psc,PASS,,,
 scripts/Source/SkTr/Settings.psc,PASS,,,
 scripts/Source/SkTr/MemoryQuest.psc,PASS,,,
-tests/gates/WP-200/samples/clean/SkTr200_C08_Guards.psc,FAIL,25,1,"Guards were locked, but no members requiring them were used: countguard"
+tests/gates/WP-200/samples/clean/SkTr200_C08_Guards.psc,PASS,,,
 tests/gates/WP-200/samples/clean/SkTr200_C09_Structs.psc,PASS,,,
 tests/gates/WP-200/samples/clean/SkTr200_C10_Expressions.psc,PASS,,,
 tests/gates/WP-200/samples/planted/SkTr200_P01_Syntax.psc,FAIL,7,63,missing RPAREN at '\\n'

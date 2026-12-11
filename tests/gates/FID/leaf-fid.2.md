@@ -4,29 +4,35 @@ OWNS: tests/gates/FID/leaf-fid.2.md, tests/gates/FID/evidence/**, plugin/SkipTra
 
 Scope: the PC half of FID. leaf-fid.1 (cloud) changed the build so the shipped SkipTracer.esm (a medium master with masters Starfield.esm [full] and SFBGS003.esm [medium]) writes its own records as FD01xxxx, the form the Creation Kit and SF1Edit use, instead of 01xxxxxx (SF1Edit "HITME"); the reasons and sources are docs/parts/FID/research.md. This leaf runs it on bor: the C# tests (Mutagen cannot be restored in the cloud), the rebuild, the Node header check with the old 01 file as positive control, SF1Edit, and the game. Runbook: docs/parts/FID/bor-run.md; every gate names its step. (windowless) gates may run while Stephen uses the PC; (PC free) gates only after he says "PC free". B10 is optional and manual: mark it not run unless P4 ran.
 
-- [ ] B0: (windowless) this ledger passes strict lint with no error and no warning except the manual-gate warning of B10
+- [x] B0: (windowless) this ledger passes strict lint with no error and no warning except the manual-gate warning of B10
   CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/FID/leaf-fid.2.md --manual B10
   EXPECT: LEDGER LINT OK manual=1
+  EVIDENCE: automatic-evidence=v1; definition-sha256=d122e5d405065a2269a7a8aa18a8bffc51d34831997e938010fa7c43fdb029b7; exit=0; EXPECT=matched; output-sha256=955236fc6942146a3d7021742c91b255e69ea67ba9964a04629acb9a7d59a7bd; output-bytes=24; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B1: (windowless) the C# xunit suite, MediumEncodingTests included, passed on bor against the current C# source (bor-run W1)
+- [x] B1: (windowless) the C# xunit suite, MediumEncodingTests included, passed on bor against the current C# source (bor-run W1)
   CHECK: node tools/gates/wp-141/records/check-dotnet-evidence.mjs
   EXPECT: RECORDS DOTNET TESTS PASSED
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f0572880fff060e31d039759df1ccad1768e671f3f1d9963373fbb4647e27b48; exit=0; EXPECT=matched; output-sha256=0187b1354333103db3b04b6cff43f6c1ccd2b43212eeb9811245dddc5dc7e17c; output-bytes=28; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B2: (windowless) the frozen rebuild wrote the .esp, verified it, re-encoded it to the .esm with own records FD01xxxx and only flags and own FormIDs changed, read the .esm back equal to the plan, and passed the header check (bor-run W2)
+- [x] B2: (windowless) the frozen rebuild wrote the .esp, verified it, re-encoded it to the .esm with own records FD01xxxx and only flags and own FormIDs changed, read the .esm back equal to the plan, and passed the header check (bor-run W2)
   CHECK: node tools/gates/fid/check-bor-evidence.mjs build tests/gates/FID/evidence/build.txt
   EXPECT: BUILD FID OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=09e83f4bbebb14854c42320753baf7a924ae37c23554555be12b3d2432fe0304; exit=0; EXPECT=matched; output-sha256=6f3f9145233427c76744bdcacd788dd1a144ec3bb370f0fb65ee0f32d2de4d11; output-bytes=24; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B3: (windowless) the independent Node header check reads the rebuilt plugin as a medium master with masters exactly Starfield.esm, SFBGS003.esm and every record own FD01 (bor-run W3)
+- [x] B3: (windowless) the independent Node header check reads the rebuilt plugin as a medium master with masters exactly Starfield.esm, SFBGS003.esm and every record own FD01 (bor-run W3)
   CHECK: node tools/gates/fid/check-bor-evidence.mjs esmcheck tests/gates/FID/evidence/esm-check.txt
   EXPECT: ESMCHECK FID OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=9ff9c287e6d5d6795ae18f03ffd42acd0ed112082331aef1228fa4f0cc6e43a4; exit=0; EXPECT=matched; output-sha256=311fe3778048201dbd0fb080b79178c49d71290199b1081fae20b1845165e83a; output-bytes=27; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B4: (windowless) positive control for B3: the same check on the WP-005 plugin built the old way (own 01xxxxxx) flags every record as HITME full index 01 (bor-run W3)
+- [x] B4: (windowless) positive control for B3: the same check on the WP-005 plugin built the old way (own 01xxxxxx) flags every record as HITME full index 01 (bor-run W3)
   CHECK: node tools/gates/fid/check-bor-evidence.mjs old01 tests/gates/FID/evidence/esm-check-old01.txt
   EXPECT: OLD01 FLAGGED
+  EVIDENCE: automatic-evidence=v1; definition-sha256=7cc71173ff7010b92b8b9751df76b387ef36024562f9a88c62150c7f0cd52a14; exit=0; EXPECT=matched; output-sha256=b6416c28bf7cef29fe3d074e565deaa6c69ffff4db0d3aa4f44c415e9b853e74; output-bytes=25; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
-- [ ] B5: (windowless) the Spriggit export of the rebuilt plugin equals the committed tree, comparing own records by owner and object ID (bor-run W4)
+- [x] B5: (windowless) the Spriggit export of the rebuilt plugin equals the committed tree, comparing own records by owner and object ID (bor-run W4)
   CHECK: node tools/gates/fid/check-bor-evidence.mjs spriggit tests/gates/FID/evidence/spriggit.txt
   EXPECT: SPRIGGIT FID OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=88d1885b1939e218a410f0deb6c0e03bff7d617d43861e40921ede1ac833957e; exit=0; EXPECT=matched; output-sha256=2b61000366390c1ec3f832874caa4397d70eedbfd3b4e7026fa6f015998a9365; output-bytes=16; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [ ] B6: (PC free) SF1Edit reports SkipTracer.esm as medium with HITME=0, ERRORS=0, OUTOFRANGE=0 and the lock's record count (bor-run P1)
   CHECK: node tools/gates/fid/check-bor-evidence.mjs report tests/gates/FID/evidence/sktr-report.txt

@@ -1,0 +1,4 @@
+# WP-010 gate decisions (orchestrator)
+
+- 2026-12-11: leaf-wp-010.1 G20 (run sheet and 010.2 ledger fit, every 010.2 gate still open) and G22 (010.2 draft ledger lints with only its two manual warnings) are pre-run checks of the draft. They were met at the cloud re-verify (2026-12-11 01:20Z, 23/23) and are frozen at the bor runs b10/b11: after the PC run the 010.2 ledger is ticked and gained B9-B11 (B7 and B8 became runnable), so both checks now fail by design. Not softened, not re-run; leaf-wp-010.2 is the live ledger (11/11 re-verified in the cloud 2026-12-11 10:20Z).
+- 2026-12-11: leaf-wp-010.2 B8 done by the orchestrator: 7_second_pass.csv and 7_second_pass_stages.csv (b11 Part D run) copied to research/xedit-lookups/, README section 7 and the INDEX row updated; `check-research.mjs --pc` gives PC RESULTS COPIED.

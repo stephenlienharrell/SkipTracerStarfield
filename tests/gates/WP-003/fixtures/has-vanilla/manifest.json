@@ -12,13 +12,33 @@
     {
       "path": "scripts/Source/Fragments/Quests/QF_SkTr_Core_01000800.psc",
       "content": "ScriptName Fragments:Quests:QF_SkTr_Core_01000800 extends Quest Hidden Const\r\n; A CK fragment of our quest, so the scan must not flag it.\r\n"
+    },
+    {
+      "path": "tools/pc/harness/FakeVanillaHarness.psc",
+      "content": "ScriptName FakeVanillaHarness extends Quest\r\n; Made-up: a harness folder script without SkTr_ in its name must be flagged.\r\n"
+    },
+    {
+      "path": "tools/pc/harness/SkTr_HarnessOk.psc",
+      "content": "ScriptName SkTr_HarnessOk extends Quest\r\n; Our own harness script, so the scan must not flag it.\r\n"
+    },
+    {
+      "path": "tests/gates/WP-999/evidence/sessions/vanilla/Starfield.esm",
+      "content": "not a real plugin; a Bethesda plugin name inside an evidence vanilla folder must still be flagged (R2)\r\n"
+    },
+    {
+      "path": "tests/gates/WP-999/evidence/sessions/vanilla/papyrus.log",
+      "content": "our own run log, so the scan must not flag it\r\n"
     }
   ],
   "mustFlag": [
-    "scripts/Source/Vanilla/FakeVanillaDoorScript.psc"
+    "scripts/Source/Vanilla/FakeVanillaDoorScript.psc",
+    "tools/pc/harness/FakeVanillaHarness.psc",
+    "tests/gates/WP-999/evidence/sessions/vanilla/Starfield.esm"
   ],
   "mustPass": [
     "scripts/Source/SkTr/CoreQuest.psc",
-    "scripts/Source/Fragments/Quests/QF_SkTr_Core_01000800.psc"
+    "scripts/Source/Fragments/Quests/QF_SkTr_Core_01000800.psc",
+    "tools/pc/harness/SkTr_HarnessOk.psc",
+    "tests/gates/WP-999/evidence/sessions/vanilla/papyrus.log"
   ]
 }

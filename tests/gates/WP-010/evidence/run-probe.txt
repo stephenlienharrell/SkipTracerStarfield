@@ -1,0 +1,7 @@
+RUN E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run E:\SkipTracerDev\Tools\SF1Edit\SF1Edit64.exe -a "\"-D:E:\SkipTracerDev\Stock Game\Data\\\\\" -P:E:\SkipTracerDev\work\short-plugins-SkTr-dev.txt -autoload -nobuildrefs -script:SkTr_WP010ProbeScen.pas -autoexit"
+CELLOF	0022EEE3	1	ACHR	0	0029A8E6	0029A8E6	1	GRUP Cell Temporary Children of StationTheKeyInterior "The Key" [CELL:0029A8E6]
+CELLOF	000482F7	1	REFR	0	002BF4E4	002BF4E4	1	GRUP Cell Temporary Children of CityNeonEuphorika "Euphorika" [CELL:002BF4E4]
+CELLOF	0006185D	1	REFR	0	00017BD6	00017BD6	1	GRUP Cell Temporary Children of OESF08Ext01 [CELL:00017BD6] (in OESF008World "Civilian Outpost" [WRLD:00017BD8] at 0,0)
+CELLOF	000D4615	1	REFR	0	00037E84	00037E84	1	GRUP Cell Temporary Children of OEJP029Ext01 [CELL:00037E84] (in OEJP029World "Civilian Outpost" [WRLD:00080FC9] at -1,0)
+SKTR_WP010_END	SkTr_WP010ProbeScen	quests=1	children=197	scen=5	scenmaster=5	cellof=4
+XEDIT OK script=SkTr_WP010ProbeScen.pas report=tests\gates\WP-010\evidence\SkTr_WP010ProbeScen.txt sha256=4c187de30178b9130e399bf9a3d89c595ca230d99b72e4f5dfbcb583181436a1 overwrite=empty

@@ -1003,12 +1003,16 @@ LOCKW-SYSTEM,found,LCTN,S_Test2,00061517,061517,Starfield.esm,full,name: _Test2,
 LOCKW-SYSTEM,found,LCTN,S_Test1,00061518,061518,Starfield.esm,full,name: _Test1,,pc:SkTr_WP010Records
 LOCKW-SYSTEM,found,LCTN,SBohr,00061519,061519,Starfield.esm,full,name: Bohr,,pc:SkTr_WP010Records
 HAIL-STAGES,found,QUST,SE_Player_KT_Trait_Wanted,000EA112,0EA112,Starfield.esm,full,name: Space Encounter Wanted,,pc:SkTr_WP010Records
+HAIL-SCENES,found,SCEN,SE_Player_Trait_Wanted_HailCombat,000E86E5,0E86E5,Starfield.esm,full,,,pc:SkTr_WP010Records
+HAIL-SCENES,found,SCEN,SE_Player_Trait_Wanted_HailIntimidate,000EA0BE,0EA0BE,Starfield.esm,full,,,pc:SkTr_WP010Records
+HAIL-SCENES,found,SCEN,SE_Player_Trait_Wanted_HailRejected,000EA0C0,0EA0C0,Starfield.esm,full,,,pc:SkTr_WP010Records
+HAIL-SCENES,found,SCEN,SE_Player_Trait_Wanted_HailAccepted,000EA0C1,0EA0C1,Starfield.esm,full,,,pc:SkTr_WP010Records
+HAIL-SCENES,found,SCEN,SE_Player_Trait_Wanted_HailStart,000EA0C2,0EA0C2,Starfield.esm,full,,,pc:SkTr_WP010Records
 OE-KMK-HOSTILE,found,QUST,OE_KMK_HostileHumans_Dropship,000F7DCC,0F7DCC,Starfield.esm,full,name: Hostile Humans,,pc:SkTr_WP010Records
 OE-KMK-HOSTILE,found,QUST,OE_KMK_HostileHumans,002308A3,2308A3,Starfield.esm,full,name: Hostile Humans,,pc:SkTr_WP010Records
 OE-KMK-HOSTILE,found,QUST,OE_KMK_HostileHumans_Ship,003E56E3,3E56E3,Starfield.esm,full,name: Hostile Humans - Ship Landing,,pc:SkTr_WP010Records
 FLEET-FACTION,not-found,,,,,,,,"SF1Edit SkTr_WP010Records: edid FACT ""CrimsonFleetFaction"" over Starfield.esm;Starfield.exe;ShatteredSpace.esm;SFBGS003.esm;SFBGS004.esm;SFBGS006.esm;SFBGS007.esm;SFBGS008.esm;SFBGS00D.esm;SFBGS047.esm;SFBGS050.esm;SkipTracer.esm;sfta01.esm;sfta02.esm;sfta03.esm;sfta04.esm;sfta05.esm;sfta06.esm;BlueprintShips-Starfield.esm;BlueprintShips-SFBGS050.esm",pc:SkTr_WP010Records
 ART-1-FLST,not-found,,,,,,,,"SF1Edit SkTr_WP010Records: contains FLST ""Artifact"" over Starfield.esm;Starfield.exe;ShatteredSpace.esm;SFBGS003.esm;SFBGS004.esm;SFBGS006.esm;SFBGS007.esm;SFBGS008.esm;SFBGS00D.esm;SFBGS047.esm;SFBGS050.esm;SkipTracer.esm;sfta01.esm;sfta02.esm;sfta03.esm;sfta04.esm;sfta05.esm;sfta06.esm;BlueprintShips-Starfield.esm;BlueprintShips-SFBGS050.esm",pc:SkTr_WP010Records
-HAIL-SCENES,not-found,,,,,,,,"SF1Edit SkTr_WP010Records: prefix SCEN ""SE_Player_KT_Trait_Wanted"" over Starfield.esm;Starfield.exe;ShatteredSpace.esm;SFBGS003.esm;SFBGS004.esm;SFBGS006.esm;SFBGS007.esm;SFBGS008.esm;SFBGS00D.esm;SFBGS047.esm;SFBGS050.esm;SkipTracer.esm;sfta01.esm;sfta02.esm;sfta03.esm;sfta04.esm;sfta05.esm;sfta06.esm;BlueprintShips-Starfield.esm;BlueprintShips-SFBGS050.esm",pc:SkTr_WP010Records
 KEY-KIOSK-REFS,found,REFR,base:LC088_Key_InactiveMissionBoardConsole_CF,0001F933,01F933,Starfield.esm,full,match; base ACTI:000CC9F7 LC088_Key_InactiveMissionBoardConsole_CF; cell 0029A8E6 StationTheKeyInterior,,pc:SkTr_WP010Refs
 KEY-KIOSK-REFS,found,REFR,base:LC088_Key_InactiveMissionBoardConsole_CF,0001FA9D,01FA9D,Starfield.esm,full,match; base ACTI:000CC9F7 LC088_Key_InactiveMissionBoardConsole_CF; cell 0029A8E6 StationTheKeyInterior,,pc:SkTr_WP010Refs
 KEY-KIOSK-REFS,found,REFR,base:LC088_Key_InactiveMissionBoardConsole_CF,0001FACE,01FACE,Starfield.esm,full,match; base ACTI:000CC9F7 LC088_Key_InactiveMissionBoardConsole_CF; cell 0029A8E6 StationTheKeyInterior,,pc:SkTr_WP010Refs

@@ -125,7 +125,7 @@ Q	LOCKW-STATION	haskw	LCTN	LocTypeStarStation/LocTypeStarstationInterior			3
 Q	LOCKW-ORBIT	haskw	LCTN	LocTypeOrbit			3
 Q	LOCKW-SYSTEM	haskw	LCTN	LocTypeStarSystem		*	3
 Q	HAIL-STAGES	edid	QUST	SE_Player_KT_Trait_Wanted		Stages;Objectives;VMAD	1
-Q	HAIL-SCENES	prefix	SCEN	SE_Player_KT_Trait_Wanted		*	10
+Q	HAIL-SCENES	childof	SCEN	SE_Player_KT_Trait_Wanted		*	10
 Q	OE-KMK-HOSTILE	prefix	QUST	OE_KMK_HostileHumans		*	5
 HIT	CRIME-FACTIONS	FACT	000021BD	Starfield.esm	Starfield.esm	CF06_KomikoEuphorikaFaction	
 D	CRIME-FACTIONS	000021BD	DATA - Flags\Flags	0000000000000000000000000000000000000000000000000000000000000000
@@ -89687,6 +89687,622 @@ D	HAIL-STAGES	000EA112	Stages\Stage[0011]\Log Entries\Log Entry\QSDT - Stage Fla
 D	HAIL-STAGES	000EA112	Stages\Stage[0011]\Log Entries\Log Entry\NAM2 - Note	Stop Stage
 D	HAIL-STAGES	000EA112	Stages\Stage[0011]\Log Entries\Log Entry\Stage Complete Data\Reward Data\QSRD - Count	0
 D	HAIL-STAGES	000EA112	Stages\Stage[0011]\Log Entries\Log Entry\Stage Complete Data\Reward Data\QSRD - End Marker	
+HIT	HAIL-SCENES	SCEN	000E86E5	Starfield.esm	Starfield.esm	SE_Player_Trait_Wanted_HailCombat	
+D	HAIL-SCENES	000E86E5	Quest	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000E86E5	EDID - Editor ID	SE_Player_Trait_Wanted_HailCombat
+D	HAIL-SCENES	000E86E5	FNAM - Flags\Hailing	1
+D	HAIL-SCENES	000E86E5	FNAM - Flags\Ship Dialogue Only	1
+D	HAIL-SCENES	000E86E5	Phases\Phase\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000E86E5	Phases\Phase\NAM0 - Name	
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0000]\CTDA - CTDA\Type	10000000
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0000]\CTDA - CTDA\Unused	00 00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0000]\CTDA - CTDA\Comparison Value	1.000000
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0000]\CTDA - CTDA\Function	GetStageDone
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0000]\CTDA - CTDA\Unused	00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0000]\CTDA - CTDA\Parameter #1	TraitWanted [QUST:000EA113]
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0000]\CTDA - CTDA\Parameter #2	010 Player has encountered a bounty hunter once
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0000]\CTDA - CTDA\Run On	Subject
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0000]\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0000]\CTDA - CTDA\Parameter #3	-1
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0001]\CTDA - CTDA\Type	10000000
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0001]\CTDA - CTDA\Unused	00 00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0001]\CTDA - CTDA\Comparison Value	0.000000
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0001]\CTDA - CTDA\Function	GetStageDone
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0001]\CTDA - CTDA\Unused	00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0001]\CTDA - CTDA\Parameter #1	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0001]\CTDA - CTDA\Parameter #2	020 Ecliptics Attack
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0001]\CTDA - CTDA\Run On	Subject
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0001]\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000E86E5	Phases\Phase\Start Conditions\Conditions\Condition[0001]\CTDA - CTDA\Parameter #3	-1
+D	HAIL-SCENES	000E86E5	Phases\Phase\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Type	10010000
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Unused	00 00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Comparison Value	1.000000
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Function	GetStageDone
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Unused	00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Parameter #1	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Parameter #2	020 Ecliptics Attack
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Run On	Subject
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Parameter #3	-1
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Type	10010000
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Unused	00 00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Comparison Value	1.000000
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Function	PlayerHailResponse
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Unused	00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Parameter #1	00 00 00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Parameter #2	00 00 00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Run On	Quest Alias
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Parameter #3	100 PatrolShip01
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Type	10010000
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Unused	00 00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Comparison Value	2.000000
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Function	PlayerHailResponse
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Unused	00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Parameter #1	00 00 00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Parameter #2	00 00 00 00
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Run On	Quest Alias
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000E86E5	Phases\Phase\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Parameter #3	100 PatrolShip01
+D	HAIL-SCENES	000E86E5	Phases\Phase\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000E86E5	Phases\Phase\WNAM - Editor Width	500
+D	HAIL-SCENES	000E86E5	Phases\Phase\HNAM - Marker Phase End	
+D	HAIL-SCENES	000E86E5	Actors\Actor\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000E86E5	Actors\Actor\LNAM - Flags\Run Only Scene Packages	1
+D	HAIL-SCENES	000E86E5	Actors\Actor\DNAM - Behaviour Flags\Death End	1
+D	HAIL-SCENES	000E86E5	Actors\Actor\DNAM - Behaviour Flags\Combat End	1
+D	HAIL-SCENES	000E86E5	Actors\Actor\DNAM - Behaviour Flags\Dialogue Pause	1
+D	HAIL-SCENES	000E86E5	Actors\Actor\DNAM - Behaviour Flags\Reaction Radius Pause	1
+D	HAIL-SCENES	000E86E5	Actions\Action\ANAM - Type	Dialogue
+D	HAIL-SCENES	000E86E5	Actions\Action\NAM0 - Name	
+D	HAIL-SCENES	000E86E5	Actions\Action\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000E86E5	Actions\Action\INAM - Index	1
+D	HAIL-SCENES	000E86E5	Actions\Action\FNAM - Flags\Looping	1
+D	HAIL-SCENES	000E86E5	Actions\Action\SNAM - Start Phase	0
+D	HAIL-SCENES	000E86E5	Actions\Action\ENAM - End Phase	0
+D	HAIL-SCENES	000E86E5	Actions\Action\Dialogue\DATA - Topic	[DIAL:000E870F] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000E86E5	Actions\Action\Dialogue\DMAX - Looping - Max	15.000000
+D	HAIL-SCENES	000E86E5	Actions\Action\Dialogue\DMIN - Looping - Min	5.000000
+D	HAIL-SCENES	000E86E5	Actions\Action\Dialogue\Head Tracking\HNAM - Marker[0000]	
+D	HAIL-SCENES	000E86E5	Actions\Action\Dialogue\Head Tracking\HNAM - Marker[0001]	
+D	HAIL-SCENES	000E86E5	Actions\Action\ANAM - Marker	
+D	HAIL-SCENES	000E86E5	PNAM - Parent Quest	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000E86E5	INAM - Last Action Index	1
+D	HAIL-SCENES	000E86E5	VNAM - Unknown	03 00 00 00 03 00 00 00 03 00 00 00 03 00 00 00 03 00 00 00
+D	HAIL-SCENES	000E86E5	BOLV - Unknown	
+D	HAIL-SCENES	000E86E5	XNAM - Index	20
+HIT	HAIL-SCENES	SCEN	000EA0BE	Starfield.esm	Starfield.esm	SE_Player_Trait_Wanted_HailIntimidate	
+D	HAIL-SCENES	000EA0BE	Quest	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000EA0BE	EDID - Editor ID	SE_Player_Trait_Wanted_HailIntimidate
+D	HAIL-SCENES	000EA0BE	FNAM - Flags\Player Dialogue	1
+D	HAIL-SCENES	000EA0BE	FNAM - Flags\No Follower Idle Chatter	1
+D	HAIL-SCENES	000EA0BE	FNAM - Flags\Ship Dialogue Only	1
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0000]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0000]\NAM0 - Name	Intimidate
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0000]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0000]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0000]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0000]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0001]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0001]\NAM0 - Name	Finish
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0001]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0001]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0001]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0001]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0002]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0002]\NAM0 - Name	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0002]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0002]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0002]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0002]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0003]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0003]\NAM0 - Name	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0003]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0003]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0003]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0BE	Phases\Phase[0003]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0BE	Actors\Actor[0000]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0BE	Actors\Actor[0000]\LNAM - Flags\Run Only Scene Packages	1
+D	HAIL-SCENES	000EA0BE	Actors\Actor[0000]\DNAM - Behaviour Flags\Death End	1
+D	HAIL-SCENES	000EA0BE	Actors\Actor[0000]\DNAM - Behaviour Flags\Combat End	1
+D	HAIL-SCENES	000EA0BE	Actors\Actor[0000]\DNAM - Behaviour Flags\Reaction Radius Pause	1
+D	HAIL-SCENES	000EA0BE	Actors\Actor[0001]\ALID - Actor ID	101 PatrolShip02
+D	HAIL-SCENES	000EA0BE	Actors\Actor[0001]\LNAM - Flags\Run Only Scene Packages	1
+D	HAIL-SCENES	000EA0BE	Actors\Actor[0001]\DNAM - Behaviour Flags\Death End	1
+D	HAIL-SCENES	000EA0BE	Actors\Actor[0001]\DNAM - Behaviour Flags\Combat End	1
+D	HAIL-SCENES	000EA0BE	Actors\Actor[0001]\DNAM - Behaviour Flags\Reaction Radius Pause	1
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\ANAM - Type	Player Dialogue
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\NAM0 - Name	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\INAM - Index	2
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\SNAM - Start Phase	0
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\ENAM - End Phase	0
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\Player Dialogue\Head Tracking\HNAM - Marker	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\Player Dialogue\Head Tracking\HTID -  Actors\Actor ID #0	Player
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\Player Dialogue\Head Tracking\HNAM - Marker	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\Player Dialogue\DTGT - Dialogue Target Actor	100 PatrolShip01
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\Player Dialogue\Dialogue Topics\Choice[0000]\ESCE - Player Choice	[DIAL:000EA0FF] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\Player Dialogue\Dialogue Topics\Choice[0000]\ESCS - NPC Response	[DIAL:000EA100] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\Player Dialogue\Dialogue Topics\Choice[0001]\ESCE - Player Choice	[DIAL:000EA101] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\Player Dialogue\Dialogue Topics\Choice[0001]\ESCS - NPC Response	[DIAL:000EA102] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\Player Dialogue\Dialogue Topics\Choice[0002]\ESCE - Player Choice	[DIAL:000EA103] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\Player Dialogue\Dialogue Topics\Choice[0002]\ESCS - NPC Response	[DIAL:000EA104] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\Player Dialogue\Dialogue Topics\Choice[0003]\ESCE - Player Choice	[DIAL:000EA105] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\Player Dialogue\Dialogue Topics\Choice[0003]\ESCS - NPC Response	[DIAL:000EA106] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0BE	Actions\Action[0000]\ANAM - Marker	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0001]\ANAM - Type	Dialogue
+D	HAIL-SCENES	000EA0BE	Actions\Action[0001]\NAM0 - Name	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0001]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0BE	Actions\Action[0001]\INAM - Index	3
+D	HAIL-SCENES	000EA0BE	Actions\Action[0001]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0BE	Actions\Action[0001]\SNAM - Start Phase	1
+D	HAIL-SCENES	000EA0BE	Actions\Action[0001]\ENAM - End Phase	1
+D	HAIL-SCENES	000EA0BE	Actions\Action[0001]\Dialogue\DATA - Topic	[DIAL:000EA107] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0BE	Actions\Action[0001]\Dialogue\DMAX - Looping - Max	10.000000
+D	HAIL-SCENES	000EA0BE	Actions\Action[0001]\Dialogue\DMIN - Looping - Min	1.000000
+D	HAIL-SCENES	000EA0BE	Actions\Action[0001]\Dialogue\Head Tracking\HNAM - Marker[0000]	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0001]\Dialogue\Head Tracking\HNAM - Marker[0001]	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0001]\ANAM - Marker	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0002]\ANAM - Type	Dialogue
+D	HAIL-SCENES	000EA0BE	Actions\Action[0002]\NAM0 - Name	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0002]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0BE	Actions\Action[0002]\INAM - Index	4
+D	HAIL-SCENES	000EA0BE	Actions\Action[0002]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0BE	Actions\Action[0002]\SNAM - Start Phase	3
+D	HAIL-SCENES	000EA0BE	Actions\Action[0002]\ENAM - End Phase	3
+D	HAIL-SCENES	000EA0BE	Actions\Action[0002]\Dialogue\DATA - Topic	[DIAL:000EA110] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0BE	Actions\Action[0002]\Dialogue\DMAX - Looping - Max	10.000000
+D	HAIL-SCENES	000EA0BE	Actions\Action[0002]\Dialogue\DMIN - Looping - Min	1.000000
+D	HAIL-SCENES	000EA0BE	Actions\Action[0002]\Dialogue\Head Tracking\HNAM - Marker[0000]	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0002]\Dialogue\Head Tracking\HNAM - Marker[0001]	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0002]\ANAM - Marker	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0003]\ANAM - Type	Dialogue
+D	HAIL-SCENES	000EA0BE	Actions\Action[0003]\NAM0 - Name	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0003]\ALID - Actor ID	101 PatrolShip02
+D	HAIL-SCENES	000EA0BE	Actions\Action[0003]\INAM - Index	5
+D	HAIL-SCENES	000EA0BE	Actions\Action[0003]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0BE	Actions\Action[0003]\SNAM - Start Phase	2
+D	HAIL-SCENES	000EA0BE	Actions\Action[0003]\ENAM - End Phase	2
+D	HAIL-SCENES	000EA0BE	Actions\Action[0003]\Dialogue\DATA - Topic	[DIAL:000EA111] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0BE	Actions\Action[0003]\Dialogue\DMAX - Looping - Max	10.000000
+D	HAIL-SCENES	000EA0BE	Actions\Action[0003]\Dialogue\DMIN - Looping - Min	1.000000
+D	HAIL-SCENES	000EA0BE	Actions\Action[0003]\Dialogue\Head Tracking\HNAM - Marker[0000]	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0003]\Dialogue\Head Tracking\HNAM - Marker[0001]	
+D	HAIL-SCENES	000EA0BE	Actions\Action[0003]\ANAM - Marker	
+D	HAIL-SCENES	000EA0BE	PNAM - Parent Quest	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000EA0BE	INAM - Last Action Index	7
+D	HAIL-SCENES	000EA0BE	VNAM - Unknown	03 00 00 00 03 00 00 00 03 00 00 00 03 00 00 00 03 00 00 00
+D	HAIL-SCENES	000EA0BE	BOLV - Unknown	
+D	HAIL-SCENES	000EA0BE	XNAM - Index	20
+HIT	HAIL-SCENES	SCEN	000EA0C0	Starfield.esm	Starfield.esm	SE_Player_Trait_Wanted_HailRejected	
+D	HAIL-SCENES	000EA0C0	Quest	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000EA0C0	EDID - Editor ID	SE_Player_Trait_Wanted_HailRejected
+D	HAIL-SCENES	000EA0C0	FNAM - Flags\Ship Dialogue Only	1
+D	HAIL-SCENES	000EA0C0	Phases\Phase\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0C0	Phases\Phase\NAM0 - Name	
+D	HAIL-SCENES	000EA0C0	Phases\Phase\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0C0	Phases\Phase\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0C0	Phases\Phase\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0C0	Phases\Phase\SCQS - Set Parent Quest Stage\On Start	-1
+D	HAIL-SCENES	000EA0C0	Phases\Phase\SCQS - Set Parent Quest Stage\On Completion	20
+D	HAIL-SCENES	000EA0C0	Phases\Phase\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0C0	Actors\Actor\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C0	Actors\Actor\LNAM - Flags\Run Only Scene Packages	1
+D	HAIL-SCENES	000EA0C0	Actors\Actor\DNAM - Behaviour Flags\Death End	1
+D	HAIL-SCENES	000EA0C0	Actors\Actor\DNAM - Behaviour Flags\Combat End	1
+D	HAIL-SCENES	000EA0C0	Actors\Actor\DNAM - Behaviour Flags\Dialogue Pause	1
+D	HAIL-SCENES	000EA0C0	Actors\Actor\DNAM - Behaviour Flags\Reaction Radius Pause	1
+D	HAIL-SCENES	000EA0C0	Actions\Action\ANAM - Type	Dialogue
+D	HAIL-SCENES	000EA0C0	Actions\Action\NAM0 - Name	
+D	HAIL-SCENES	000EA0C0	Actions\Action\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C0	Actions\Action\INAM - Index	1
+D	HAIL-SCENES	000EA0C0	Actions\Action\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0C0	Actions\Action\SNAM - Start Phase	0
+D	HAIL-SCENES	000EA0C0	Actions\Action\ENAM - End Phase	0
+D	HAIL-SCENES	000EA0C0	Actions\Action\Dialogue\DATA - Topic	[DIAL:000EA0F7] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C0	Actions\Action\Dialogue\DMAX - Looping - Max	10.000000
+D	HAIL-SCENES	000EA0C0	Actions\Action\Dialogue\DMIN - Looping - Min	1.000000
+D	HAIL-SCENES	000EA0C0	Actions\Action\Dialogue\Head Tracking\HNAM - Marker[0000]	
+D	HAIL-SCENES	000EA0C0	Actions\Action\Dialogue\Head Tracking\HNAM - Marker[0001]	
+D	HAIL-SCENES	000EA0C0	Actions\Action\ANAM - Marker	
+D	HAIL-SCENES	000EA0C0	PNAM - Parent Quest	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000EA0C0	INAM - Last Action Index	1
+D	HAIL-SCENES	000EA0C0	VNAM - Unknown	03 00 00 00 03 00 00 00 03 00 00 00 03 00 00 00 03 00 00 00
+D	HAIL-SCENES	000EA0C0	BOLV - Unknown	
+D	HAIL-SCENES	000EA0C0	XNAM - Index	20
+HIT	HAIL-SCENES	SCEN	000EA0C1	Starfield.esm	Starfield.esm	SE_Player_Trait_Wanted_HailAccepted	
+D	HAIL-SCENES	000EA0C1	Quest	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000EA0C1	EDID - Editor ID	SE_Player_Trait_Wanted_HailAccepted
+D	HAIL-SCENES	000EA0C1	FNAM - Flags\Player Dialogue	1
+D	HAIL-SCENES	000EA0C1	FNAM - Flags\No Follower Idle Chatter	1
+D	HAIL-SCENES	000EA0C1	FNAM - Flags\Greeting	1
+D	HAIL-SCENES	000EA0C1	FNAM - Flags\Ship Dialogue Only	1
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0000]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0000]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0000]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0000]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0000]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0000]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0001]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0001]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0001]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0001]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0001]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0001]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0002]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0002]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0002]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0002]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0002]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0002]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0003]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0003]\NAM0 - Name	Player: Loop
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0003]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0003]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0003]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0003]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0004]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0004]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0004]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0004]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0004]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0004]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0005]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0005]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0005]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0005]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0005]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0005]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0006]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0006]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0006]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0006]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0006]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0006]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0007]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0007]\NAM0 - Name	Player Choice: Bounty
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0007]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0007]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0007]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0007]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0008]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0008]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0008]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0008]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0008]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0008]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\Start Conditions\Conditions\Condition\CTDA - CTDA\Type	10000000
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\Start Conditions\Conditions\Condition\CTDA - CTDA\Unused	00 00 00
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\Start Conditions\Conditions\Condition\CTDA - CTDA\Comparison Value	0.000000
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\Start Conditions\Conditions\Condition\CTDA - CTDA\Function	GetStageDone
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\Start Conditions\Conditions\Condition\CTDA - CTDA\Unused	00 00
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\Start Conditions\Conditions\Condition\CTDA - CTDA\Parameter #1	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\Start Conditions\Conditions\Condition\CTDA - CTDA\Parameter #2	100 First time through done
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\Start Conditions\Conditions\Condition\CTDA - CTDA\Run On	Subject
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\Start Conditions\Conditions\Condition\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\Start Conditions\Conditions\Condition\CTDA - CTDA\Parameter #3	-1
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\FNAM - Flags\Start - WalkAway Phase	1
+D	HAIL-SCENES	000EA0C1	Phases\Phase[0009]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0C1	Actors\Actor[0000]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Actors\Actor[0000]\LNAM - Flags\Run Only Scene Packages	1
+D	HAIL-SCENES	000EA0C1	Actors\Actor[0000]\DNAM - Behaviour Flags\Death End	1
+D	HAIL-SCENES	000EA0C1	Actors\Actor[0000]\DNAM - Behaviour Flags\Combat End	1
+D	HAIL-SCENES	000EA0C1	Actors\Actor[0000]\DNAM - Behaviour Flags\Reaction Radius Pause	1
+D	HAIL-SCENES	000EA0C1	Actors\Actor[0001]\ALID - Actor ID	101 PatrolShip02
+D	HAIL-SCENES	000EA0C1	Actors\Actor[0001]\LNAM - Flags\Run Only Scene Packages	1
+D	HAIL-SCENES	000EA0C1	Actors\Actor[0001]\DNAM - Behaviour Flags\Death End	1
+D	HAIL-SCENES	000EA0C1	Actors\Actor[0001]\DNAM - Behaviour Flags\Combat End	1
+D	HAIL-SCENES	000EA0C1	Actors\Actor[0001]\DNAM - Behaviour Flags\Reaction Radius Pause	1
+D	HAIL-SCENES	000EA0C1	Actions\Action[0000]\ANAM - Type	Dialogue
+D	HAIL-SCENES	000EA0C1	Actions\Action[0000]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0000]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Actions\Action[0000]\INAM - Index	3
+D	HAIL-SCENES	000EA0C1	Actions\Action[0000]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0000]\SNAM - Start Phase	4
+D	HAIL-SCENES	000EA0C1	Actions\Action[0000]\ENAM - End Phase	4
+D	HAIL-SCENES	000EA0C1	Actions\Action[0000]\Dialogue\DATA - Topic	[DIAL:000EA0FB] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0000]\Dialogue\DMAX - Looping - Max	10.000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0000]\Dialogue\DMIN - Looping - Min	1.000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0000]\Dialogue\Head Tracking\HNAM - Marker[0000]	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0000]\Dialogue\Head Tracking\HNAM - Marker[0001]	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0000]\ANAM - Marker	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0001]\ANAM - Type	Start Scene
+D	HAIL-SCENES	000EA0C1	Actions\Action[0001]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0001]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Actions\Action[0001]\INAM - Index	4
+D	HAIL-SCENES	000EA0C1	Actions\Action[0001]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0001]\SNAM - Start Phase	9
+D	HAIL-SCENES	000EA0C1	Actions\Action[0001]\ENAM - End Phase	9
+D	HAIL-SCENES	000EA0C1	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene\LCEP - Scene	SE_Player_Trait_Wanted_HailRejected [SCEN:000EA0C0] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene\INTT - Phase Index	0
+D	HAIL-SCENES	000EA0C1	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene\CITC - Condition Count	0
+D	HAIL-SCENES	000EA0C1	Actions\Action[0001]\ANAM - Marker	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0002]\ANAM - Type	Dialogue
+D	HAIL-SCENES	000EA0C1	Actions\Action[0002]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0002]\ALID - Actor ID	101 PatrolShip02
+D	HAIL-SCENES	000EA0C1	Actions\Action[0002]\INAM - Index	5
+D	HAIL-SCENES	000EA0C1	Actions\Action[0002]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0002]\SNAM - Start Phase	5
+D	HAIL-SCENES	000EA0C1	Actions\Action[0002]\ENAM - End Phase	5
+D	HAIL-SCENES	000EA0C1	Actions\Action[0002]\Dialogue\DATA - Topic	[DIAL:000EA0FA] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0002]\Dialogue\DMAX - Looping - Max	10.000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0002]\Dialogue\DMIN - Looping - Min	1.000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0002]\Dialogue\Head Tracking\HNAM - Marker[0000]	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0002]\Dialogue\Head Tracking\HNAM - Marker[0001]	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0002]\ANAM - Marker	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0003]\ANAM - Type	Dialogue
+D	HAIL-SCENES	000EA0C1	Actions\Action[0003]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0003]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Actions\Action[0003]\INAM - Index	6
+D	HAIL-SCENES	000EA0C1	Actions\Action[0003]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0003]\SNAM - Start Phase	6
+D	HAIL-SCENES	000EA0C1	Actions\Action[0003]\ENAM - End Phase	6
+D	HAIL-SCENES	000EA0C1	Actions\Action[0003]\Dialogue\DATA - Topic	[DIAL:000EA0FC] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0003]\Dialogue\DMAX - Looping - Max	10.000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0003]\Dialogue\DMIN - Looping - Min	1.000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0003]\Dialogue\Head Tracking\HNAM - Marker[0000]	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0003]\Dialogue\Head Tracking\HNAM - Marker[0001]	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0003]\ANAM - Marker	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\ANAM - Type	Player Dialogue
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\INAM - Index	7
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\SNAM - Start Phase	7
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\ENAM - End Phase	7
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\Head Tracking\HNAM - Marker	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\Head Tracking\HTID -  Actors\Actor ID #0	Player
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\Head Tracking\HNAM - Marker	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\DTGT - Dialogue Target Actor	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\Dialogue Topics\Choice[0000]\ESCE - Player Choice	[DIAL:000EA0FD] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\Dialogue Topics\Choice[0000]\ESCS - NPC Response	[DIAL:000EA0FE] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\Dialogue Topics\Choice[0001]\ESCE - Player Choice	[DIAL:000EA108] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\Dialogue Topics\Choice[0001]\ESCS - NPC Response	[DIAL:000EA109] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\Dialogue Topics\Choice[0002]\ESCE - Player Choice	[DIAL:000EA10A] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\Dialogue Topics\Choice[0002]\ESCS - NPC Response	[DIAL:000EA10B] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\Dialogue Topics\Choice[0003]\ESCE - Player Choice	[DIAL:000EA10C] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\Dialogue Topics\Choice[0003]\ESCS - NPC Response	[DIAL:000EA10D] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\Dialogue Topics\Choice[0004]\ESCE - Player Choice	[DIAL:000EA10E] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\Player Dialogue\Dialogue Topics\Choice[0004]\ESCS - NPC Response	[DIAL:000EA10F] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0004]\ANAM - Marker	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\ANAM - Type	Player Dialogue
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\INAM - Index	9
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\SNAM - Start Phase	3
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\ENAM - End Phase	3
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\Player Dialogue\Head Tracking\HNAM - Marker[0000]	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\Player Dialogue\Head Tracking\HNAM - Marker[0001]	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\Player Dialogue\DTGT - Dialogue Target Actor	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\Player Dialogue\Dialogue Topics\Choice[0000]\ESCE - Player Choice	[DIAL:000A932C] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\Player Dialogue\Dialogue Topics\Choice[0000]\ESCS - NPC Response	[DIAL:000A932D] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\Player Dialogue\Dialogue Topics\Choice[0001]\ESCE - Player Choice	[DIAL:000A932E] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\Player Dialogue\Dialogue Topics\Choice[0001]\ESCS - NPC Response	[DIAL:000A932F] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\Player Dialogue\Dialogue Topics\Choice[0002]\ESCE - Player Choice	[DIAL:000A9330] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\Player Dialogue\Dialogue Topics\Choice[0002]\ESCS - NPC Response	[DIAL:000A9331] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\Player Dialogue\Dialogue Topics\Choice[0003]\ESCE - Player Choice	[DIAL:000A9332] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\Player Dialogue\Dialogue Topics\Choice[0003]\ESCS - NPC Response	[DIAL:000A9333] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0005]\ANAM - Marker	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\ANAM - Type	Dialogue
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\INAM - Index	10
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\SNAM - Start Phase	0
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\ENAM - End Phase	0
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\Dialogue\DATA - Topic	[DIAL:000A9316] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\Dialogue\DMAX - Looping - Max	10.000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\Dialogue\DMIN - Looping - Min	1.000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\Dialogue\Head Tracking\HNAM - Marker	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\Dialogue\Head Tracking\HTID -  Actors\Actor ID #0	Player
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\Dialogue\Head Tracking\FNAM - Force Rotate	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\Dialogue\Head Tracking\PNAM - Force Rotate Must Complete	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\Dialogue\Head Tracking\HNAM - Marker	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0006]\ANAM - Marker	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0007]\ANAM - Type	Dialogue
+D	HAIL-SCENES	000EA0C1	Actions\Action[0007]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0007]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Actions\Action[0007]\INAM - Index	11
+D	HAIL-SCENES	000EA0C1	Actions\Action[0007]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0007]\SNAM - Start Phase	8
+D	HAIL-SCENES	000EA0C1	Actions\Action[0007]\ENAM - End Phase	8
+D	HAIL-SCENES	000EA0C1	Actions\Action[0007]\Dialogue\DATA - Topic	[DIAL:000A9314] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0007]\Dialogue\DMAX - Looping - Max	10.000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0007]\Dialogue\DMIN - Looping - Min	1.000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0007]\Dialogue\Head Tracking\HNAM - Marker[0000]	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0007]\Dialogue\Head Tracking\HNAM - Marker[0001]	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0007]\ANAM - Marker	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\ANAM - Type	Player Dialogue
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\INAM - Index	12
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\SNAM - Start Phase	1
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\ENAM - End Phase	1
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\Player Dialogue\Head Tracking\HNAM - Marker[0000]	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\Player Dialogue\Head Tracking\HNAM - Marker[0001]	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\Player Dialogue\DTGT - Dialogue Target Actor	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\Player Dialogue\Dialogue Topics\Choice[0000]\ESCE - Player Choice	[DIAL:000A931C] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\Player Dialogue\Dialogue Topics\Choice[0000]\ESCS - NPC Response	[DIAL:000A9328] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\Player Dialogue\Dialogue Topics\Choice[0001]\ESCE - Player Choice	[DIAL:000A9329] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\Player Dialogue\Dialogue Topics\Choice[0001]\ESCS - NPC Response	[DIAL:000A932A] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\Player Dialogue\Dialogue Topics\Choice[0002]\ESCE - Player Choice	[DIAL:000A932B] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\Player Dialogue\Dialogue Topics\Choice[0002]\ESCS - NPC Response	[DIAL:000A9336] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0008]\ANAM - Marker	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0009]\ANAM - Type	Start Scene
+D	HAIL-SCENES	000EA0C1	Actions\Action[0009]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C1	Actions\Action[0009]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Actions\Action[0009]\INAM - Index	13
+D	HAIL-SCENES	000EA0C1	Actions\Action[0009]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0C1	Actions\Action[0009]\SNAM - Start Phase	2
+D	HAIL-SCENES	000EA0C1	Actions\Action[0009]\ENAM - End Phase	2
+D	HAIL-SCENES	000EA0C1	Actions\Action[0009]\Start Scene\Start Scenes\Start Scene\LCEP - Scene	SE_Player_Trait_Wanted_HailAccepted [SCEN:000EA0C1] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C1	Actions\Action[0009]\Start Scene\Start Scenes\Start Scene\INTT - Phase Index	7
+D	HAIL-SCENES	000EA0C1	Actions\Action[0009]\Start Scene\Start Scenes\Start Scene\SSPN - Start Phase for Scene	Player Choice: Bounty
+D	HAIL-SCENES	000EA0C1	Actions\Action[0009]\Start Scene\Start Scenes\Start Scene\CITC - Condition Count	0
+D	HAIL-SCENES	000EA0C1	Actions\Action[0009]\ANAM - Marker	
+D	HAIL-SCENES	000EA0C1	PNAM - Parent Quest	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000EA0C1	INAM - Last Action Index	13
+D	HAIL-SCENES	000EA0C1	VNAM - Unknown	03 00 00 00 03 00 00 00 03 00 00 00 03 00 00 00 03 00 00 00
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0000]\CTDA - CTDA\Type	10000000
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0000]\CTDA - CTDA\Unused	A7 0C 00
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0000]\CTDA - CTDA\Comparison Value	0.000000
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0000]\CTDA - CTDA\Function	GetStageDone
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0000]\CTDA - CTDA\Unused	00 00
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0000]\CTDA - CTDA\Parameter #1	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0000]\CTDA - CTDA\Parameter #2	100 First time through done
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0000]\CTDA - CTDA\Run On	Subject
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0000]\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0000]\CTDA - CTDA\Parameter #3	-1
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0001]\CTDA - CTDA\Type	10000000
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0001]\CTDA - CTDA\Unused	A7 0C 00
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0001]\CTDA - CTDA\Comparison Value	0.000000
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0001]\CTDA - CTDA\Function	GetStageDone
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0001]\CTDA - CTDA\Unused	00 00
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0001]\CTDA - CTDA\Parameter #1	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0001]\CTDA - CTDA\Parameter #2	020 Ecliptics Attack
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0001]\CTDA - CTDA\Run On	Subject
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0001]\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0001]\CTDA - CTDA\Parameter #3	-1
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0002]\CTDA - CTDA\Type	10000000
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0002]\CTDA - CTDA\Unused	A7 0C 00
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0002]\CTDA - CTDA\Comparison Value	1.000000
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0002]\CTDA - CTDA\Function	GetIsAliasRef
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0002]\CTDA - CTDA\Unused	00 00
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0002]\CTDA - CTDA\Parameter #1	100 PatrolShip01
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0002]\CTDA - CTDA\Parameter #2	00 00 00 00
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0002]\CTDA - CTDA\Run On	Subject
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0002]\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000EA0C1	Conditions\Condition[0002]\CTDA - CTDA\Parameter #3	-1
+D	HAIL-SCENES	000EA0C1	BOLV - Unknown	
+D	HAIL-SCENES	000EA0C1	XNAM - Index	10
+HIT	HAIL-SCENES	SCEN	000EA0C2	Starfield.esm	Starfield.esm	SE_Player_Trait_Wanted_HailStart	
+D	HAIL-SCENES	000EA0C2	Quest	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000EA0C2	EDID - Editor ID	SE_Player_Trait_Wanted_HailStart
+D	HAIL-SCENES	000EA0C2	FNAM - Flags\Hailing	1
+D	HAIL-SCENES	000EA0C2	FNAM - Flags\Ship Dialogue Only	1
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\NAM0 - Name	HailStart
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Type	10000000
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Unused	00 00 00
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Comparison Value	0.000000
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Function	GetStageDone
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Unused	00 00
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Parameter #1	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Parameter #2	090 Player learns of bounty
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Run On	Subject
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0000]\CTDA - CTDA\Parameter #3	-1
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Type	10000000
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Unused	00 00 00
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Comparison Value	0.000000
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Function	GetStageDone
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Unused	00 00
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Parameter #1	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Parameter #2	080 Credits paid no bounty increase
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Run On	Subject
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0001]\CTDA - CTDA\Parameter #3	-1
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Type	10010000
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Unused	00 00 00
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Comparison Value	1.000000
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Function	PlayerHailResponse
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Unused	00 00
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Parameter #1	00 00 00 00
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Parameter #2	00 00 00 00
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Run On	Quest Alias
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0002]\CTDA - CTDA\Parameter #3	100 PatrolShip01
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0003]\CTDA - CTDA\Type	10010000
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0003]\CTDA - CTDA\Unused	00 00 00
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0003]\CTDA - CTDA\Comparison Value	2.000000
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0003]\CTDA - CTDA\Function	PlayerHailResponse
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0003]\CTDA - CTDA\Unused	00 00
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0003]\CTDA - CTDA\Parameter #1	00 00 00 00
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0003]\CTDA - CTDA\Parameter #2	00 00 00 00
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0003]\CTDA - CTDA\Run On	Quest Alias
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0003]\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\Completion Conditions\Conditions\Condition[0003]\CTDA - CTDA\Parameter #3	100 PatrolShip01
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0000]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0001]\HNAM - Marker Phase Start	
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0001]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0001]\NEXT - End Marker Start Conditions	
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0001]\NEXT - End Marker Completion Conditions	
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0001]\WNAM - Editor Width	500
+D	HAIL-SCENES	000EA0C2	Phases\Phase[0001]\HNAM - Marker Phase End	
+D	HAIL-SCENES	000EA0C2	Actors\Actor\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C2	Actors\Actor\LNAM - Flags\Run Only Scene Packages	1
+D	HAIL-SCENES	000EA0C2	Actors\Actor\DNAM - Behaviour Flags\Death End	1
+D	HAIL-SCENES	000EA0C2	Actors\Actor\DNAM - Behaviour Flags\Combat End	1
+D	HAIL-SCENES	000EA0C2	Actors\Actor\DNAM - Behaviour Flags\Dialogue Pause	1
+D	HAIL-SCENES	000EA0C2	Actors\Actor\DNAM - Behaviour Flags\Reaction Radius Pause	1
+D	HAIL-SCENES	000EA0C2	Actions\Action[0000]\ANAM - Type	Dialogue
+D	HAIL-SCENES	000EA0C2	Actions\Action[0000]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C2	Actions\Action[0000]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C2	Actions\Action[0000]\INAM - Index	1
+D	HAIL-SCENES	000EA0C2	Actions\Action[0000]\FNAM - Flags\Looping	1
+D	HAIL-SCENES	000EA0C2	Actions\Action[0000]\SNAM - Start Phase	0
+D	HAIL-SCENES	000EA0C2	Actions\Action[0000]\ENAM - End Phase	0
+D	HAIL-SCENES	000EA0C2	Actions\Action[0000]\Dialogue\DATA - Topic	[DIAL:000EA0F8] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C2	Actions\Action[0000]\Dialogue\DMAX - Looping - Max	20.000000
+D	HAIL-SCENES	000EA0C2	Actions\Action[0000]\Dialogue\DMIN - Looping - Min	10.000000
+D	HAIL-SCENES	000EA0C2	Actions\Action[0000]\Dialogue\Head Tracking\HNAM - Marker[0000]	
+D	HAIL-SCENES	000EA0C2	Actions\Action[0000]\Dialogue\Head Tracking\HNAM - Marker[0001]	
+D	HAIL-SCENES	000EA0C2	Actions\Action[0000]\ANAM - Marker	
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\ANAM - Type	Start Scene
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\NAM0 - Name	
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\ALID - Actor ID	100 PatrolShip01
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\INAM - Index	3
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\FNAM - Flags	0000000000000000000000000000000000000000000000000000000000000000
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\SNAM - Start Phase	1
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\ENAM - End Phase	1
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0000]\LCEP - Scene	SE_Player_Trait_Wanted_HailRejected [SCEN:000EA0C0] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0000]\INTT - Phase Index	0
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0000]\CITC - Condition Count	1
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0000]\Conditions\Condition\CTDA - CTDA\Type	10000000
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0000]\Conditions\Condition\CTDA - CTDA\Unused	00 00 00
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0000]\Conditions\Condition\CTDA - CTDA\Comparison Value	2.000000
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0000]\Conditions\Condition\CTDA - CTDA\Function	PlayerHailResponse
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0000]\Conditions\Condition\CTDA - CTDA\Unused	F9 44
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0000]\Conditions\Condition\CTDA - CTDA\Parameter #1	00 00 00 00
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0000]\Conditions\Condition\CTDA - CTDA\Parameter #2	00 00 00 00
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0000]\Conditions\Condition\CTDA - CTDA\Run On	Quest Alias
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0000]\Conditions\Condition\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0000]\Conditions\Condition\CTDA - CTDA\Parameter #3	100 PatrolShip01
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0001]\LCEP - Scene	SE_Player_Trait_Wanted_HailAccepted [SCEN:000EA0C1] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0001]\INTT - Phase Index	0
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0001]\CITC - Condition Count	1
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0001]\Conditions\Condition\CTDA - CTDA\Type	10000000
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0001]\Conditions\Condition\CTDA - CTDA\Unused	00 00 00
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0001]\Conditions\Condition\CTDA - CTDA\Comparison Value	1.000000
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0001]\Conditions\Condition\CTDA - CTDA\Function	PlayerHailResponse
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0001]\Conditions\Condition\CTDA - CTDA\Unused	F9 44
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0001]\Conditions\Condition\CTDA - CTDA\Parameter #1	00 00 00 00
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0001]\Conditions\Condition\CTDA - CTDA\Parameter #2	00 00 00 00
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0001]\Conditions\Condition\CTDA - CTDA\Run On	Quest Alias
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0001]\Conditions\Condition\CTDA - CTDA\Reference	0
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0001]\Conditions\Condition\CTDA - CTDA\Parameter #3	100 PatrolShip01
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0002]\LCEP - Scene	SE_Player_Trait_Wanted_HailStart [SCEN:000EA0C2] (in SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112])
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0002]\INTT - Phase Index	0
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0002]\SSPN - Start Phase for Scene	HailStart
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\Start Scene\Start Scenes\Start Scene[0002]\CITC - Condition Count	0
+D	HAIL-SCENES	000EA0C2	Actions\Action[0001]\ANAM - Marker	
+D	HAIL-SCENES	000EA0C2	PNAM - Parent Quest	SE_Player_KT_Trait_Wanted "Space Encounter Wanted" [QUST:000EA112]
+D	HAIL-SCENES	000EA0C2	INAM - Last Action Index	6
+D	HAIL-SCENES	000EA0C2	VNAM - Unknown	03 00 00 00 03 00 00 00 03 00 00 00 03 00 00 00 03 00 00 00
+D	HAIL-SCENES	000EA0C2	BOLV - Unknown	
+D	HAIL-SCENES	000EA0C2	XNAM - Index	0
 HIT	OE-KMK-HOSTILE	QUST	000F7DCC	Starfield.esm	Starfield.esm	OE_KMK_HostileHumans_Dropship	Hostile Humans
 D	OE-KMK-HOSTILE	000F7DCC	EDID - Editor ID	OE_KMK_HostileHumans_Dropship
 D	OE-KMK-HOSTILE	000F7DCC	VMAD - Virtual Machine Adapter\Version	6
@@ -92758,6 +93374,6 @@ DONE	LOCKW-STATION	3	1
 DONE	LOCKW-ORBIT	3	1
 DONE	LOCKW-SYSTEM	3	1
 DONE	HAIL-STAGES	1	1
-DONE	HAIL-SCENES	0	0
+DONE	HAIL-SCENES	5	0
 DONE	OE-KMK-HOSTILE	3	0
-SKTR_WP010_END	SkTr_WP010Records	queries=108	hits=1007
+SKTR_WP010_END	SkTr_WP010Records	queries=108	hits=1012

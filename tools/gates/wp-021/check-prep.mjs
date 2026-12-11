@@ -24,7 +24,9 @@ const modes = ["--compile", "--builds", "--deploy", "--dump"].filter((m) => flag
 const findings = [];
 const add = (code, msg) => findings.push({ code, msg });
 const load = (name) => { const f = path.join(evidence, name); if (!existsSync(f)) { add("E_MISSING", `no ${rel(f)}`); return null; } return readJson(f); };
-const isSource = (p) => /(^|[\\/])scripts[\\/]Source[\\/]?$/i.test(p);
+// The repo's scripts/Source, not the vanilla sources: those also end in Scripts\Source, inside an MO2 mod folder
+// (E:\SkipTracerDev\MO2\mods\Vanilla-Script-Sources\Scripts\Source; bor b11 found the false E_HARNESS_IMPORTS).
+const isSource = (p) => /(^|[\\/])scripts[\\/]Source[\\/]?$/i.test(p) && !/[\\/]mods[\\/][^\\/]+[\\/]scripts[\\/]Source[\\/]?$/i.test(p);
 
 if (!modes.length) add("E_USAGE", "give --compile, --builds, --deploy and/or --dump");
 

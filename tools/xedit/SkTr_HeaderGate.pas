@@ -23,12 +23,16 @@
   then REF lines for SFBGS003.esm (a known medium master) with its FLAGS and FLAGNAMES, so the medium bit can be
   cross-checked on bor, and SKTR_HEADERGATE_END files=<n>.
   OUTOFRANGE: an own record whose object ID is above $FFFF (a medium plugin has 4-hex-digit local IDs).
-  HITME: a record whose master index is above MasterCount (an invalid FormID).
+  HITME: a record whose stored FormID is not the one SF1Edit fixes it to (FormID <> FixedFormID), exactly when
+  SF1Edit warns "internal file FormID is a HITME". Starfield counts masters per style: a medium plugin's own records
+  are FD <number of medium masters> xxxx (FD01xxxx with Starfield.esm + the medium SFBGS003.esm), the form the CK
+  writes; the old flag-only convert's 01xxxxxx is a HITME (FID change, docs/parts/FID/research.md). The object ID of
+  an FD FormID is its low 16 bits, of any other its low 24.
   Counting matches tools/pc/xedit/SkTr_Report.pas (WP-037), so the two reports can be compared line by line.
 
   xEdit scripting API relied on (docs/parts/WP-004/xedit-api.md): FileCount, FileByIndex, GetFileName,
   MasterCount, MasterByIndex, RecordCount, RecordByIndex, ElementByIndex, ElementCount, ElementByPath, Name,
-  Signature, FormID, EditorID, IsMaster, MasterOrSelf, GetFile, GetElementNativeValues, ProgramPath, AddMessage;
+  Signature, FormID, FixedFormID, EditorID, IsMaster, MasterOrSelf, GetFile, GetElementNativeValues, ProgramPath, AddMessage;
   Pascal RTL: Assigned, IntToHex, IntToStr, SameText, Copy; TStringList Create/Add/Sort/SaveToFile/Free/Count.
   [Unverified, bor]: that the children of 'Record Header\Record Flags' are the set flags with their names.
 }
@@ -98,7 +102,7 @@ end;
 
 procedure GateFile(f: IInterface);
 var
-  i, own, overrides, hitme, outOfRange, ownIdx: integer;
+  i, own, overrides, hitme, outOfRange: integer;
   e: IInterface;
   sig: string;
   fid, obj, minObj, maxObj: cardinal;
@@ -106,7 +110,6 @@ var
 begin
   own := 0; overrides := 0; hitme := 0; outOfRange := 0;
   minObj := $FFFFFF; maxObj := 0;
-  ownIdx := MasterCount(f);
   sigs := TStringList.Create;
   details := TStringList.Create;
   try
@@ -116,8 +119,8 @@ begin
       if sig <> 'TES4' then begin
         sigs.Add(sig);
         fid := FormID(e);
-        obj := fid and $FFFFFF;
-        if (fid shr 24) > ownIdx then begin
+        if (fid shr 24) = $FD then obj := fid and $FFFF else obj := fid and $FFFFFF;
+        if fid <> FixedFormID(e) then begin
           Inc(hitme);
           details.Add('HITME SIG=' + sig + ' FID=' + IntToHex(fid, 8) + ' EDID=' + EditorID(e));
         end;

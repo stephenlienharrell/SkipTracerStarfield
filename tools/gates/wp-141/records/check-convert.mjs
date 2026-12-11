@@ -29,7 +29,9 @@ function masters(buf) {
 const codes = (out) => out.split(/\r?\n/).map((l) => l.split(":")[0]).filter((c) => /^E_[A-Z_]+$/.test(c));
 
 const d = tmp();
-const tail = Buffer.concat([Buffer.from("GRUP"), Buffer.alloc(20, 7), Buffer.from("QUST"), Buffer.alloc(40, 9)]);
+// A well-formed empty QUST group: the convert is flag-only for a work file WITHOUT records (FID change: a file with
+// records needs the Mutagen re-encode, `sktr_records.py esm`, and convert refuses it with E_CONVERT_RECORDS).
+const tail = Buffer.concat([Buffer.from("GRUP"), (() => { const b = Buffer.alloc(20); b.writeUInt32LE(24, 0); b.write("QUST", 4, "latin1"); b.fill(7, 12); return b; })()]);
 const esp = path.join(d, "SkipTracer.esp"), esm = path.join(d, "SkipTracer.esm");
 if (control === "extra-master") {
   fs.writeFileSync(esp, plugin(["Starfield.esm", "SFBGS003.esm", "sfta01.esm"], 0, tail));

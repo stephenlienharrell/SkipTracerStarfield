@@ -66,10 +66,12 @@ def require_closed(procs=None) -> None:
     if procs is None:
         from sktr_game import Procs
         procs = Procs()
-    running = procs.running(BUSY)
+    # Only the dev MO2 counts: Stephen's own modlist MO2 is another portable instance with its own profiles.
+    running = procs.running(BUSY, {"ModOrganizer.exe": [str(mo2_dir() / "ModOrganizer.exe")]})
     if running:
-        print("ERROR: ModOrganizer.exe is running (pid %s); profile files are edited only while MO2 is closed "
-              "(plan/03 §2 rule 5)" % ", ".join(str(p) for _, p in running), file=sys.stderr)
+        print("ERROR: the dev ModOrganizer.exe is running (%s, pid %s); profile files are edited only while it is "
+              "closed (plan/03 §2 rule 5)" % (mo2_dir() / "ModOrganizer.exe", ", ".join(str(p) for _, p in running)),
+              file=sys.stderr)
         raise SystemExit(6)
 
 

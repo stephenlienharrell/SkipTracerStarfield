@@ -235,6 +235,14 @@ Function TermItem(Int aiItemID)
 	EndIf
 EndFunction
 
+; SKTR|TERM|later|item=<n>: the item's verb was queued (latent work) and runs when the terminal menu closes (WP-006 b11:
+; Papyrus timers are held while the menu is open). Written right after SKTR|TERM|item=<n>.
+Function TermLater(Int aiItemID)
+	If iLevel >= LVL_ERROR
+		Debug.Trace("SKTR|TERM|later|item=" + aiItemID)
+	EndIf
+EndFunction
+
 ; SKTR|WAIT|hours=<n> game_days_before=<d> game_days_after=<d> ("dbg wait", plan/03 §8.1, FH-12)
 Function TimePassed(Int aiHours, Float afDaysBefore, Float afDaysAfter)
 	If iLevel >= LVL_ERROR

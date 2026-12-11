@@ -1,9 +1,10 @@
 Scriptname SkTr:Debug extends Quest
-{WP-006 positive control for check-reach.mjs: Submit skips the debug-mode check. Never compiled.}
+{WP-006 positive control for check-reach.mjs: Submit skips the debug-mode check, Run reaches RunNow. Never compiled.}
 
 Function Run(String asVerb) Global
 	SkTr:Debug dq = Game.GetFormFromFile(0x080A, "SkipTracer.esm") as SkTr:Debug
 	dq.Submit(asVerb)
+	dq.RunNow(asVerb) ; bad: the cgf global reaches the way now (FH-9)
 EndFunction
 
 Function Submit(String asVerb)

@@ -38,6 +38,7 @@ const SAMPLES = [
   ["RefsEnd", [1]],
   ["NoDebugQuest", ["dump"]],
   ["TermItem", [13]],
+  ["TermLater", [20]],
   ["TimePassed", [2, 3.5, 3.583333]],
 ];
 const DUMP_WRITERS = ["StateBegin", "StateLine", "StateEnd"];

@@ -8,12 +8,19 @@
 //   mark --id <ID> <log>...         exactly one line that is exactly SKTR|MARK|<ID>
 //   dump <log>...                   sktr_log.py diff-state reads two complete dumps (exit 0) and the last dump has every key
 //                                   group of tests/gates/WP-006/dump-key-groups.json
-//   cmd --stage <n> <log>...        the fallback ran stage n twice in a row: two SKTR|CMD|run|stage=<n>, each followed by the
-//                                   code's verb line and then SKTR|CMD|ready
+//   cmd --stage <n> [--within <s>] <log>...   the fallback ran stage n twice in a row: two SKTR|CMD|run|stage=<n>, each
+//                                   followed by the code's verb line and then exactly one SKTR|CMD|ready; no ready line
+//                                   anywhere in the log without a run line before it (WP-006 b11: a ready at quest start
+//                                   came before the first run); with --within, each ready at most <s> seconds after its
+//                                   run line (b11: 11-20 s through the timer queue)
 //   seq --name <s> --steps <k> <log>...   steps 1..k in order, then SKTR|SEQ|<s>|END, no FAIL
 //   audit-control <log>...          an AUDIT line, SKTR|DBG|audit-control|ok, then an AUDIT line whose spawned_loaded is higher
 //   term --items <n,n,...> <log>... each terminal item n wrote SKTR|TERM|item=<n> and then, before the next TERM line, the
-//                                   line of the verb its code runs (the Codes table)
+//                                   line of the verb its code runs (the Codes table): the verb runs inside the terminal
+//                                   event. A code on the sheet's "Later codes:" line instead writes SKTR|TERM|later|item=<n>
+//                                   as the next SKTR line, and its verb line may come any time after (it runs when the
+//                                   terminal closes: Papyrus timers are held while the menu is open, b11); a later line for
+//                                   any other code is a failure
 //   refs <log>...                   the last dump-refs: SKTR|REFS|BEGIN, k lines SKTR|REFS|<owner>|<hex>, SKTR|REFS|END|count=k
 //   say --id <line ID> <log>...     SKTR|SAY|<line ID> (written only after the line's topic was played)
 //   wait --hours <n> <log>...       SKTR|WAIT|hours=<n> game_days_before=<d> game_days_after=<d> with after - before
@@ -32,18 +39,30 @@ for (let i = 0; i < argv.length; i++) {
 }
 if (!mode || !logs.length) { console.error("usage: check-debug-log.mjs <mode> [options] <log>..."); process.exit(2); }
 
-const TS = /^\[(?:\d{1,2}\/\d{1,2}\/\d{4} - )?\d{1,2}:\d{2}:\d{2}\s*(?:[AP]M)?\]\s?(.*)$/i;
+const TS = /^\[(?:\d{1,2}\/\d{1,2}\/\d{4} - )?(\d{1,2}):(\d{2}):(\d{2})\s*([AP]M)?\]\s?(.*)$/i;
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
-const all = [];
-for (const f of logs) for (const raw of readLines(f)) { const m = raw.match(TS); if (m) all.push(m[1].trim()); }
-const sktr = all.filter((t) => /^SKTR\|/i.test(t));
+const all = [], allSec = [];
+for (const f of logs) for (const raw of readLines(f)) {
+  const m = raw.match(TS);
+  if (!m) continue;
+  let h = Number(m[1]) % (m[4] ? 12 : 24);
+  if (m[4] && m[4].toUpperCase() === "PM") h += 12;
+  all.push(m[5].trim());
+  allSec.push(h * 3600 + Number(m[2]) * 60 + Number(m[3]));
+}
+const sktrSec = [];
+const sktr = all.filter((t, i) => { const k = /^SKTR\|/i.test(t); if (k) sktrSec.push(allSec[i]); return k; });
+// seconds from line i to line j of sktr (a log that runs past midnight wraps once)
+const elapsed = (i, j) => { const d = sktrSec[j] - sktrSec[i]; return d < 0 ? d + 86400 : d; };
 
 // cheat sheet tables
 let section = "";
-const verbs = new Map(), codes = new Map();
+const verbs = new Map(), codes = new Map(), laterCodes = new Set();
 for (const line of readLines(fromRoot("docs", "parts", "WP-006", "console-cheatsheet.md"))) {
   const h = line.match(/^##\s+(.*)$/);
   if (h) { section = h[1]; continue; }
+  const lc = section.startsWith("Codes") && line.match(/^Later codes: ([\d, ]+)/);
+  if (lc) for (const n of lc[1].split(/,\s*/).filter(Boolean)) laterCodes.add(Number(n));
   const c = cells(line);
   if (!c || /^-+$/.test(c[0]) || /^(Verb|Code)$/.test(c[0])) continue;
   if (section === "Verbs" && c.length === 5) verbs.set(c[0], c[4]);
@@ -101,15 +120,28 @@ if (mode === "verbs") {
     const runs = [];
     sktr.forEach((t, i) => { if (same(t, `SKTR|CMD|run|stage=${stage}`)) runs.push(i); });
     if (runs.length !== 2) problems.push(`${runs.length} runs of stage ${stage} (want 2)`);
+    const within = opts.within === undefined ? null : Number(opts.within);
     runs.forEach((start, k) => {
       const end = k + 1 < runs.length ? runs[k + 1] : sktr.length;
       const seg = sktr.slice(start + 1, end);
       const vi = seg.findIndex(verbLine(verb));
       const ri = seg.findIndex((t) => same(t, "SKTR|CMD|ready"));
+      const readies = seg.filter((t) => same(t, "SKTR|CMD|ready")).length;
       if (vi < 0) problems.push(`run ${k + 1} of stage ${stage} wrote no ${verb} line`);
       if (ri < 0 || ri < vi) problems.push(`run ${k + 1} of stage ${stage} has no SKTR|CMD|ready after its verb line`);
+      else if (readies !== 1) problems.push(`run ${k + 1} of stage ${stage} is followed by ${readies} SKTR|CMD|ready lines (want 1)`);
+      if (ri >= 0 && within !== null && elapsed(start, start + 1 + ri) > within)
+        problems.push(`run ${k + 1} of stage ${stage}: ready ${elapsed(start, start + 1 + ri)} s after the run line (want at most ${within} s)`);
     });
   }
+  let open = false;
+  sktr.forEach((t, i) => {
+    if (/^SKTR\|CMD\|run\|/i.test(t)) open = true;
+    else if (same(t, "SKTR|CMD|ready")) {
+      if (!open) problems.push(`stray SKTR|CMD|ready (line ${i + 1} of the SKTR lines) with no SKTR|CMD|run line before it`);
+      open = false;
+    }
+  });
 } else if (mode === "seq") {
   const name = opts.name, steps = Number(opts.steps);
   const mine = sktr.filter((t) => t.toLowerCase().startsWith(`SKTR|SEQ|${name}|`.toLowerCase()));
@@ -133,8 +165,17 @@ if (mode === "verbs") {
     const at = termIdx.findIndex(([, id]) => id === n);
     if (at < 0) { problems.push(`no SKTR|TERM|item=${n} line`); continue; }
     const end = at + 1 < termIdx.length ? termIdx[at + 1][0] : sktr.length;
-    if (!sktr.slice(termIdx[at][0] + 1, end).some(verbLine(verb))) problems.push(`item ${n}: no ${verb} line after SKTR|TERM|item=${n}`);
+    const i0 = termIdx[at][0];
+    const laterLine = same(sktr[i0 + 1] || "", `SKTR|TERM|later|item=${n}`);
+    if (laterCodes.has(n)) {
+      if (!laterLine) problems.push(`item ${n} (a later code): the next SKTR line is not SKTR|TERM|later|item=${n}`);
+      if (!sktr.slice(i0 + 1).some(verbLine(verb))) problems.push(`item ${n}: no ${verb} line after SKTR|TERM|item=${n} (it runs when the terminal closes)`);
+    } else {
+      if (laterLine) problems.push(`item ${n} logged SKTR|TERM|later but is not a later code (it must run at once)`);
+      if (!sktr.slice(i0 + 1, end).some(verbLine(verb))) problems.push(`item ${n}: no ${verb} line after SKTR|TERM|item=${n} before the next item (the verb must run inside the terminal event)`);
+    }
   }
+  if (!laterCodes.size) problems.push('the cheat sheet has no "Later codes:" line under Codes');
 } else if (mode === "refs") {
   const b = sktr.map((t, i) => (/^SKTR\|REFS\|BEGIN$/i.test(t) ? i : -1)).filter((i) => i >= 0).pop();
   if (b === undefined) problems.push("no SKTR|REFS|BEGIN line");

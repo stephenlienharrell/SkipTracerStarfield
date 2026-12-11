@@ -58,7 +58,7 @@ records:
       - {id: 1, text: "Dump state", displayText: "Sent: dump. The result is in the Papyrus log (SKTR lines)."}
       - {id: 2, text: "Audit spawned refs", displayText: "Sent: audit. The result is in the Papyrus log (SKTR lines)."}
       - {id: 3, text: "Dump held refs", displayText: "Sent: dump-refs. The result is in the Papyrus log (SKTR lines)."}
-      - {id: 4, text: "Probe FormID", displayText: "Sent: probe. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 4, text: "Probe FormID", displayText: "Queued: probe. It runs when you close the terminal; the result is in the Papyrus log (SKTR lines)."}
       - {id: 25, text: "Heartbeat on (Arg1 1) or off (Arg1 0)", displayText: "Sent: hb. The result is in the Papyrus log (SKTR lines)."}
       - {id: 26, text: "Reload log level", displayText: "Sent: loglevel. The result is in the Papyrus log (SKTR lines)."}
       - {id: 199, text: "Back", action: returnToPrevious}
@@ -101,11 +101,11 @@ records:
     bodyTexts:
       - "Each item runs one debug verb through SkTr:Debug (the same code path as the console). Arguments: SkTr_G_DbgArg1..3."
     items:
-      - {id: 19, text: "Say line Arg1", displayText: "Sent: say. The result is in the Papyrus log (SKTR lines)."}
-      - {id: 20, text: "Run sequence Arg1", displayText: "Sent: seq. The result is in the Papyrus log (SKTR lines)."}
-      - {id: 23, text: "Audit control: place probe", displayText: "Sent: audit-control. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 19, text: "Say line Arg1", displayText: "Queued: say. It runs when you close the terminal; the result is in the Papyrus log (SKTR lines)."}
+      - {id: 20, text: "Run sequence Arg1", displayText: "Queued: seq. It runs when you close the terminal; the result is in the Papyrus log (SKTR lines)."}
+      - {id: 23, text: "Audit control: place probe", displayText: "Queued: audit-control. It runs when you close the terminal; the result is in the Papyrus log (SKTR lines)."}
       - {id: 24, text: "Audit control: clear probes", displayText: "Sent: audit-clear. The result is in the Papyrus log (SKTR lines)."}
-      - {id: 27, text: "Pass Arg1 hours", displayText: "Sent: wait. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 27, text: "Pass Arg1 hours", displayText: "Queued: wait. It runs when you close the terminal; the result is in the Papyrus log (SKTR lines)."}
       - {id: 199, text: "Back", action: returnToPrevious}
 
   - kind: Quest

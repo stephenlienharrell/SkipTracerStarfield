@@ -76,3 +76,26 @@ game by WP-006 yet. The bor ledger leaf-wp-006.2 names the gate that proves or r
   hard to find on a screenshot. Place light refs (a vanilla omni LIGH) above the floor and start the player facing
   the object a screen-driven test needs, at a known distance. [PROVEN: the void, WP-006 b10 X7 notes; the fix
   INFERRED until b11]
+- Papyrus timers are also held while a terminal menu (Starfield's STARWARE terminal) is open, not only the console: a
+  terminal item whose handler queued work for a timer logged its own line at once and the work's lines only the second
+  the menu closed. The `OnTerminalMenuItemRun` handler itself runs while the menu is open, so do the work in the handler
+  (non-latent calls) and keep a timer only for work that waits; tell the player on the item's screen that it runs when
+  the terminal closes. [PROVEN: WP-006 bor b11 X7 log timestamps; the in-handler fix INFERRED until the next run]
+- A quest that is not start-game-enabled is started by the first `setstage` on it, so its `OnQuestInit` runs just before
+  that stage's fragment: a "ready" line logged from `OnQuestInit` came before the first command's run line. Do not log
+  a command interface's ready at quest start unless the quest is restarted on purpose after each command.
+  [PROVEN: WP-006 b10 and b11 logs, ready one line before the first run]
+- A stage fragment can run a short command at once even while the console is still open (its lines carry the second
+  the command was typed); routing it through a timer instead made each run's lines come 11-20 s late and both runs'
+  lines arrive together. [PROVEN for the fragment's own line, WP-006 b11; the inline verb INFERRED until the next run]
+- Starfield's STARWARE terminal menu ignores synthetic mouse moves (SendInput relative moves do not move its cursor) and
+  its keyboard focus moves between the page and the side menu after a "displayText" screen, so a script cannot drive
+  it reliably; plan terminal tests for a person, and check them from the log afterwards. [REPORTED: WP-006 b11 X7
+  notes, PrintWindow captures]
+- Typing console lines into the game through a PowerShell-built string can drop the double quotes (`cgf
+  "Script.Func" "a"` arrived as `cgf Script.Func a` -> `Script command "cgf" not found`); type them from a file or the
+  clipboard. [REPORTED: WP-006 b11 X7 try 1]
+- Gate or tool output that a public repo keeps should pass through one redaction step that rewrites
+  `<drive>:\Users\<name>` (also the JSON `\\` and the `/` spellings) and the USERPROFILE value to `C:\Users\USER`;
+  a Node wrapper that spawns the tool and writes the file itself also avoids cmd.exe `> file 2>&1` encoding quirks.
+  [PROVEN in the cloud: tools/gates/wp-006/gate-check-redacted.mjs --prove]

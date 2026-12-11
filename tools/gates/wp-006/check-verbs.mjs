@@ -55,7 +55,7 @@ for (const v of sheetVerbs.keys()) if (!dispatchVerbs.has(v)) problems.push(`che
 // RunCode: code -> verb
 const runCode = body("RunCode");
 const codeVerb = new Map();
-for (const m of runCode.matchAll(/aiCode == (\d+)\s*\n\s*(?:If [^\n]*\n\s*)?Submit\("([a-z_-]+)"/g)) codeVerb.set(Number(m[1]), m[2]);
+for (const m of runCode.matchAll(/aiCode == (\d+)\s*\n\s*(?:If [^\n]*\n\s*)?Deliver\("([a-z_-]+)"/g)) codeVerb.set(Number(m[1]), m[2]);
 for (const [code, verb] of codeVerb) {
   const row = codes.get(code);
   if (!row) { problems.push(`code ${code} (${verb}) is not in the cheat sheet's Codes table`); continue; }
@@ -93,8 +93,28 @@ for (const m of menus) {
   }
 }
 const sortedTerm = [...termCodes].sort((a, b) => a - b);
+
+// later codes (WP-006 b11: Papyrus timers are held while the terminal menu is open, so a terminal item runs its verb at
+// once unless its verb does latent work): SkTr:Debug.RunsLater, the sheet's "Later codes:" line and the items whose
+// screen says "Queued: ... runs when you close the terminal" name the same codes; every other item says "Sent: <verb>".
+const laterScript = [...body("RunsLater").matchAll(/aiCode == (\d+)/g)].map((m) => Number(m[1])).sort((a, b) => a - b);
+const laterLine = readText(fromRoot("docs", "parts", "WP-006", "console-cheatsheet.md")).match(/^Later codes: ([\d, ]+)/m);
+const laterSheet = laterLine ? laterLine[1].split(/,\s*/).filter(Boolean).map(Number).sort((a, b) => a - b) : [];
+const laterTerm = [];
+for (const m of menus) for (const it of m.items) {
+  if (it.id >= 100) continue;
+  const verb = codeVerb.get(it.id) || "";
+  const text = String(it.displayText || it.text2 || it.response || "");
+  if (/^Queued: /.test(text) && /runs when you close the terminal/.test(text)) laterTerm.push(it.id);
+  else if (!new RegExp(`^Sent: ${verb.replace(/[-]/g, "\\-")}\\b`).test(text)) problems.push(`terminal item ${it.id} screen "${text}" is neither "Sent: ${verb}..." nor "Queued: ... runs when you close the terminal"`);
+}
+laterTerm.sort((a, b) => a - b);
+if (!laterScript.length) problems.push("SkTr:Debug.RunsLater names no code");
+if (!laterLine) problems.push('the cheat sheet has no "Later codes:" line');
+if (laterSheet.join(",") !== laterScript.join(",")) problems.push(`later codes: sheet ${laterSheet.join(",")} != SkTr:Debug.RunsLater ${laterScript.join(",")}`);
+if (laterTerm.join(",") !== laterScript.join(",")) problems.push(`later codes: terminal "Queued" items ${laterTerm.join(",")} != SkTr:Debug.RunsLater ${laterScript.join(",")}`);
 const wantCodes = [...codeVerb.keys()].sort((a, b) => a - b);
 if (sortedTerm.join(",") !== wantCodes.join(",")) problems.push(`terminal item codes ${sortedTerm.join(",")} != RunCode codes ${wantCodes.join(",")} (each exactly once)`);
 
-console.log(`plan verbs=${planVerbs.size} (${[...planVerbs].join(" ")}) dispatch=${dispatchVerbs.size} sheet=${sheetVerbs.size} codes=${codeVerb.size} stages=${stages.length} terminal=${termCodes.length} pages=${pages.size}`);
+console.log(`plan verbs=${planVerbs.size} (${[...planVerbs].join(" ")}) dispatch=${dispatchVerbs.size} sheet=${sheetVerbs.size} codes=${codeVerb.size} stages=${stages.length} terminal=${termCodes.length} pages=${pages.size} later=${laterScript.join(",")}`);
 finish(problems, "VERBS COVERED");

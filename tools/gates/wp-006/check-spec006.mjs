@@ -7,7 +7,8 @@
 //  E_CMD       SkTr_DebugCmd is not the TP-34 fallback quest: start game enabled, one of the section 2.10 quests, a name,
 //              aliases or objectives; no AllowRepeatedStages; stages other than code*10 for the codes 1..27 each with the
 //              one call RunStage(<stage>); fragments not cast to SkTr:Test:DebugCmd; or SkTr:Test:DebugCmd writes an
-//              init line (anything but Log.CmdReady in OnQuestInit) or RestartAfterRun is not filled False
+//              init line (anything but "If RestartAfterRun / Log.CmdReady() / EndIf" in OnQuestInit) or RestartAfterRun
+//              is not filled False
 //  E_ARGS      SkTr_G_DbgArg1..3 missing, not plain globals at 0, or not the globals SkTr:Debug and SkTr:Test:DebugCmd read
 //  E_SCRIPTS   a quest carries a script with no source, or SkTr_DebugCmd does not carry the four SkTr:Test scripts
 //  E_FILL      a property value names no record, the wrong kind, an array, or a Mandatory property is empty; or a
@@ -75,7 +76,9 @@ const dcs = scripts["sktr:test:debugcmd"];
 if (dcs) {
   const init = blocks(dcs.text).find((b) => b.name === "OnQuestInit");
   const body = init ? init.body.map((l) => l.masked.trim()).filter(Boolean) : [];
-  if (body.join("|") !== "Log.CmdReady()") flag("E_CMD", "SkTr:Test:DebugCmd.OnQuestInit", `does ${body.join("; ") || "nothing"} (want only Log.CmdReady(): no init line, TP-34)`);
+  // WP-006 b11: an unconditional ready at quest start came before the first run line (the first setstage starts the
+  // stopped quest); ready at start belongs to the stop-and-start route alone.
+  if (body.join("|") !== "If RestartAfterRun|Log.CmdReady()|EndIf") flag("E_CMD", "SkTr:Test:DebugCmd.OnQuestInit", `does ${body.join("; ") || "nothing"} (want only "If RestartAfterRun / Log.CmdReady() / EndIf": no init line, TP-34, and no ready at a plain start)`);
 }
 
 // ---- argument globals

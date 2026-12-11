@@ -2,12 +2,14 @@
 // leaf-wp-006.1 / leaf-wp-006.2 (WP-006 clause: with SkTr_G_DebugMode at 0 every verb changes nothing and logs one refusal
 // line, and no player-reachable dialogue, terminal or activator outside the test cell calls SkTr:Debug). Static part;
 // the runtime refusals are check-debug-log.mjs refused on the bor log. Findings (code: where: message):
-//  E_GATE         SkTr:Debug's entry points do not all pass the debug-mode check first: Submit and RunVerb must open with
-//                 "If SkTr_G_DebugMode.GetValueInt() != 1" -> Log.DbgRefused -> Return; Run, RunCode and the terminal
-//                 event may only reach verbs through Submit; Dispatch is called by RunVerb alone, RunVerb by DrainQueue
-//                 alone, DrainQueue from OnTimer alone
+//  E_GATE         SkTr:Debug's entry points do not all pass the debug-mode check first: Submit, RunNow and RunVerb must
+//                 open with "If SkTr_G_DebugMode.GetValueInt() != 1" -> Log.DbgRefused -> Return; Run, RunCode and the
+//                 terminal event may only reach verbs through Submit (queued) or RunNow (at once, WP-006 b11: the
+//                 terminal menu holds Papyrus timers), and Run (cgf, FH-9) through Submit alone; Dispatch is called by
+//                 RunVerb alone, RunVerb by DrainQueue and RunNow alone, DrainQueue from OnTimer alone, RunNow and
+//                 Submit's other way by Deliver, Deliver by RunCode alone
 //  E_CALLER       a script other than SkTr:Debug, SkTr:Test:* and the SkTr_DebugCmd stage fragments calls a debug entry
-//                 point (Run, Submit, RunVerb, RunCode, RunTerminalItem, Dispatch, DrainQueue)
+//                 point (Run, Submit, RunNow, Deliver, RunVerb, RunCode, RunTerminalItem, Dispatch, DrainQueue)
 //  E_TERMINAL     a debug terminal menu (SkTr_TMLM_Debug*) is used by a terminal other than SkTr_TERM_Debug, linked from a
 //                 menu that is not a debug menu, or SkTr_TERM_Debug is placed outside SkTr_TestCell
 //  E_DIALOGUE     a dialogue topic belongs to SkTr_Debug or SkTr_DebugCmd (a player could reach it through dialogue)
@@ -25,7 +27,7 @@ const opt = (n, d) => { const i = argv.indexOf(n); return i >= 0 && i + 1 < argv
 const mustFlag = (opt("--must-flag", "") || "").split(",").filter(Boolean);
 const findings = [];
 const flag = (code, where, msg) => findings.push(`${code}: ${where}: ${msg}`);
-const ENTRY = ["Run", "Submit", "RunVerb", "RunCode", "RunTerminalItem", "Dispatch", "DrainQueue"];
+const ENTRY = ["Run", "Submit", "RunNow", "Deliver", "RunVerb", "RunCode", "RunTerminalItem", "Dispatch", "DrainQueue"];
 const ENTRY_RE = new RegExp(`\\b(${ENTRY.join("|")})\\s*\\(`, "g");
 
 // ---- scripts
@@ -46,23 +48,24 @@ const dbg = scripts.find((s) => /^SkTr:Debug$/i.test(s.name));
 if (!dbg) flag("E_GATE", "scripts", "no SkTr:Debug script");
 else {
   const fn = (n) => dbg.blocks.find((b) => b.name.toLowerCase() === n.toLowerCase());
-  for (const n of ["Submit", "RunVerb"]) {
+  for (const n of ["Submit", "RunNow", "RunVerb"]) {
     const b = fn(n);
     const code = b ? b.body.map((l) => l.masked.trim()).filter(Boolean) : [];
     if (!b || !/^If SkTr_G_DebugMode\.GetValueInt\(\) != 1$/i.test(code[0] || "") || !/^Log\.DbgRefused\(/i.test(code[1] || "") || !/^Return$/i.test(code[2] || ""))
       flag("E_GATE", `SkTr:Debug.${n}`, "does not open with the debug-mode check, one refusal line and Return");
   }
   const callersOf = (target) => dbg.blocks.filter((b) => b.body.some((l) => new RegExp(`(^|[^.\\w])${target}\\s*\\(`, "i").test(l.masked))).map((b) => b.name);
-  const want = { Dispatch: ["RunVerb"], RunVerb: ["DrainQueue"], DrainQueue: ["OnTimer"] };
+  const want = { Dispatch: ["RunVerb"], RunVerb: ["DrainQueue", "RunNow"], DrainQueue: ["OnTimer"], RunNow: ["Deliver"], Deliver: ["RunCode"] };
   for (const [t, w] of Object.entries(want)) {
-    const got = callersOf(t).filter((n) => n.toLowerCase() !== t.toLowerCase());
-    if (got.join(",") !== w.join(",")) flag("E_GATE", `SkTr:Debug.${t}`, `called by ${got.join(", ") || "nothing"} (want ${w.join(", ")})`);
+    const got = callersOf(t).filter((n) => n.toLowerCase() !== t.toLowerCase()).sort();
+    if (got.join(",") !== [...w].sort().join(",")) flag("E_GATE", `SkTr:Debug.${t}`, `called by ${got.join(", ") || "nothing"} (want ${w.join(", ")})`);
   }
   for (const n of ["Run", "RunCode", "RunTerminalItem", "ObjectReference.OnTerminalMenuItemRun"]) {
     const b = fn(n);
     if (!b) { flag("E_GATE", `SkTr:Debug.${n}`, "missing"); continue; }
     const body = b.body.map((l) => l.masked).join("\n");
-    if (/\b(RunVerb|Dispatch|DrainQueue|Do[A-Z]\w*)\s*\(/.test(body)) flag("E_GATE", `SkTr:Debug.${n}`, "reaches a verb without Submit");
+    if (/\b(RunVerb|Dispatch|DrainQueue|Do[A-Z]\w*)\s*\(/.test(body)) flag("E_GATE", `SkTr:Debug.${n}`, "reaches a verb without Submit or RunNow");
+    if (n === "Run" && /\b(RunNow|Deliver|RunCode)\s*\(/.test(body)) flag("E_GATE", "SkTr:Debug.Run", "the cgf global reaches the way now (FH-9: cgf only queues)");
   }
 }
 

@@ -4,14 +4,38 @@ Written by leaf-wp-006.1 (cloud, 2026-12-10). Ledger: `tests/gates/WP-006/leaf-w
 **cmd.exe** from `E:\SkipTracerDev\repo`, Python only through `.venv\Scripts\python.exe` (never a bare `python`).
 Part A and Part C are windowless (they can run while Stephen uses the PC). Part B is one block that runs **only after
 Stephen says "PC free"**: SF1Edit twice (scripts, no window input), the Creation Kit once (the navmesh: the one step in
-this WP that needs a person or a computer-use session at the window), the game five times (four sessions quit by
-themselves; the fifth holds the game for a short computer-use block at the debug terminal and the console). The
+this WP that needs a person or a computer-use session at the window), the game six times (four sessions quit by
+themselves; the fifth holds the game for a short computer-use block at the console; the sixth holds it for Stephen at
+the debug terminal, X9). The
 windowless steps between them (pick, render, builds, Spriggit, deploy) stay inside Part B because each needs the
 output of the window step before it. Everything Part B opens is closed again before it ends.
 
-Time: Part A about 20 min, Part B about 80 min (SF1Edit lookup 5, render and work build 5, CK navmesh 15, final build
-and export 10, SF1Edit readback 5, four game sessions 25, the hold session with its computer-use block 15), Part C
-about 10 min.
+Time: Part A about 20 min, Part B about 90 min (SF1Edit lookup 5, render and work build 5, CK navmesh 15, final build
+and export 10, SF1Edit readback 5, four game sessions 25, the hold session with its console block 10, Stephen's
+terminal session 15), Part C about 10 min.
+
+**Re-run after batch b11 (2026-12-11, b11 ended 36/39 on leaf-wp-006.2).** Run only what the cloud fix changed:
+A0, A2, A3; then in Part B X4, X5, X6, X7 (console only) and X9 (Stephen, the terminal); then C1 and C2. Skip A1 (no C#
+change), X1, X2 and X3: the picks, the cells, the lock and the CK's navmesh file
+`tools\records\out\wp006-ck\SkipTracer.esp` from b11 stay (check that file is still there before X4; if it is gone,
+run X2 and X3 again first). What b11 found and what changed:
+- B34: the debug terminal menu holds Papyrus timers like the console, so every item's verb (queued for SkTr_Debug's
+  timer) ran only when the menu closed. Now the terminal event runs the verb at once (`SkTr:Debug.RunNow`, no timer).
+  Five codes do latent work and stay queued: 4 probe, 19 say, 20 seq, 23 audit-control, 27 wait (`SkTr:Debug.RunsLater`,
+  the cheat sheet's "Later codes:" line); their item logs `SKTR|TERM|later|item=<n>` and its screen says "Queued: ...
+  It runs when you close the terminal" (a record text change, so the plugin is rebuilt in X4). The gate reads that:
+  a later item's verb line may come after "Exit", every other item's before the next item. The STARWARE menu's
+  keyboard focus was unreliable for a script and the mouse could not move its cursor, so B34 is now Stephen's own
+  short session (X9, gate label "(PC free, Stephen)").
+- B36: two causes. The stray `SKTR|CMD|ready` before the first run was `SkTr:Test:DebugCmd.OnQuestInit` (the first
+  setstage starts the stopped quest, whose init logged ready): it now logs ready only on the RestartAfterRun route. The
+  11-20 s delay was the timer hop (Papyrus timers wait while the console or any menu is open, or while the game is
+  paused; even the cgf mark typed before the setstage lines came at the same second): the stage fragment now runs the
+  verb inside its own call, so each run logs run, its verb's lines, ready at once. The gates `cmd` mode (B27, B36) now
+  also fails a stray ready, a second ready after one run, and (`--within 5`) a ready more than 5 s after its run.
+- X2 order: `check-cells --final` runs after `plan` (before it, the lock lacks the new ref IDs: E_LOCK_CHANGED).
+- C2: the gate-check output goes through `tools\gates\wp-006\gate-check-redacted.mjs`, which writes the file with every
+  Windows user folder as `C:\Users\USER` (the repo is public).
 
 **Re-run after batch b10 (2026-12-11, b10 ended 34/39 on leaf-wp-006.2).** Run the whole sheet again, Part A, Part B
 (X1 to X7) and Part C, end to end: the cloud fix changed the scripts (A2), the harness (A3), the lookup (X1: it now
@@ -68,10 +92,11 @@ Gates: B2
 ```
 .venv\Scripts\python.exe tests\gates\WP-006\bor\wp006_runs.py variants
 ```
-Must end `VARIANTS OK` (five builds of `SkTr_Harness006.esm`: cell, holding, refuse, verbs, hold).
+Must end `VARIANTS OK` (six builds of `SkTr_Harness006.esm`: cell, holding, refuse, verbs, hold, term; hold and term
+are the same HOLD build with their own session ID).
 Gates: B3
 
-## Part B: PC free (only after Stephen says "PC free"), about 80 min
+## Part B: PC free (only after Stephen says "PC free"), about 90 min
 
 Before X1: MO2, the game, the CK and SF1Edit closed; MO2 `overwrite` empty; the profile `SkTr-dev` without
 `SkTr_Harness006.esm` active.
@@ -90,8 +115,8 @@ Gates: none here (B4-B6 read this file; they are named in X2)
 ```
 node tools\gates\wp-006\render-cells.mjs pick --lookup tests\gates\WP-006\evidence\lookup006.txt --out tools\gates\wp-006\cells\picks.json
 node tools\gates\wp-006\render-cells.mjs render
-node tools\gates\wp-006\check-cells.mjs --final tests\gates\WP-006\evidence\lookup006.txt
 .venv\Scripts\python.exe tools\records\sktr_records.py plan --out tools\records\out\wp006-plan\plan.json
+node tools\gates\wp-006\check-cells.mjs --final tests\gates\WP-006\evidence\lookup006.txt
 .venv\Scripts\python.exe tools\records\sktr_records.py next-free --block WP-006
 .venv\Scripts\python.exe tools\records\sktr_records.py build --out tools\records\out\wp006-work --next-formid <the hex next-free printed> > tests\gates\WP-006\evidence\build-work.txt 2>&1
 ```
@@ -99,7 +124,8 @@ node tools\gates\wp-006\check-cells.mjs --final tests\gates\WP-006\evidence\look
 rewrites `plugin\records\wp006-cells.json` from the real bases: each cell now holds `<cell>_NavSeed` (the picked
 NavMeshSeedMarker, at the COC marker, the player start) and `<cell>_Light01..` (the picked light: five 4 m above the
 test cell floor, one in the holding cell); `check-cells` must print `CELLS OK FINAL` (it fails with E_SEED / E_LIGHT
-while a cell lacks them). The `plan` step runs before `next-free` on purpose: it writes the 8 new ref IDs (2 seeds, 6
+while a cell lacks them, and with E_LOCK_CHANGED if it runs before `plan`, b11). The `plan` step runs before
+`check-cells` and `next-free` on purpose: it writes the 8 new ref IDs (2 seeds, 6
 lights) into `plugin\records\formids.lock.json` first (it prints `lockChanged=true` once; the planner gives them the
 next IDs of the WP-006 block, after the b10 navmesh IDs 000A25 and 000A26, which stay reserved and unused), so the
 `--next-formid` that `next-free` prints lies above them and the CK's new navmesh IDs cannot collide with a planned ref.
@@ -168,48 +194,77 @@ log, self quit, restore); every session first gives the vanilla Frontier as home
 It stops at the first failed session; `status` shows which; `run --from <session>` continues after a fix.
 Gates: B19, B20, B21, B22, B23, B24, B25, B26, B27, B28, B29, B30, B31
 
-### X7 The hold session and its computer-use block, about 15 min
+### X7 The hold session and its console block (computer use), about 10 min
 Windowless first (MO2 closed): the console ID of `SkTr_DebugCmd` for this profile, derived from the load order
 (`FD<medium slot>0A1A`; the console keeps no EditorIDs at runtime, b10):
 ```
 .venv\Scripts\python.exe tests\gates\WP-006\bor\wp006_runs.py console-id --profile SkTr-dev
 ```
-It prints `DERIVED setstage <ID> 20` (b10's run used FD080A1A). Then the session:
+It prints `DERIVED setstage <ID> 20` (b10 and b11 used FD080A1A). Then the session:
 ```
 .venv\Scripts\python.exe tests\gates\WP-006\bor\wp006_runs.py run --only hold > tests\gates\WP-006\evidence\runs-hold.txt 2>&1
 ```
-The harness sets debug mode 1 and `SkTr_G_DbgArg1` to 1, moves the player 1.5 m in front of the debug terminal (on the
-line from the start point to the terminal, which stands 4 m ahead of the start at (0, 4), lit by five light refs) and
-turns the player to face it, logs `SKTR|H006|NOTE terminal dist=.. heading=..` and `SKTR|H006|NOTE console setstage
-<ID> 20 quest=..` (the ID the game itself gives the quest), then `hold-now`, and holds the game for 600 s; then it
-quits the game itself. Once `hold-now` is in the harness user log, run `wp006_runs.py console-id --profile SkTr-dev`
-again from a second shell (it reads the live user log): it prints `LOGGED setstage <ID> 20` and `MATCH`; on
-`MISMATCH` type the LOGGED ID and write both into the run notes. In the hold time the person (or a computer-use
-session) at the window, in this order:
-1. The first screenshot shows the terminal straight ahead, about 1.5 m away (a desk-top computer whose screen floats about 0.7 to 1.1 m above the floor: the picked TERM has no desk of its own, its OBND box starts 0.73 m up). Press the activate key (E). If no
-   activation prompt shows, the NOTE line's `heading` is the turn in degrees from the player's facing to the terminal
-   (positive: to the right); turn by that, step forward until the prompt shows, then press E. Write what the first
-   screenshot showed (lit room, terminal visible or not) into the run notes.
-2. Open each page in turn (State, Ledger, Director, Tests) and run every item of the page once, top to bottom, waiting
-   on its "Sent: ..." screen about 2 s (the verb runs in a Papyrus timer just after the item) and going back each
-   time: State 1, 2, 3, 4, 25, 26; Ledger 5, 6, 7, 8, 9, 10, 11, 18; Director 12, 13, 14, 15, 16, 17, 21, 22; Tests 19,
-   20, 23, 24, 27. (25 is `hb 1`, which starts a once-a-second heartbeat line; 27 waits one game hour.) Then "Exit".
-3. The console (the first open in a session may show the "disable achievements" box: answer OK). Type one line per
-   console open, and close the console after each line and wait about 3 s before opening it again (the verbs run in a
-   Papyrus timer, which does not run while the console is open; b10 typed both setstage lines in one open, so the
-   audit lines came only after the console closed and B36 failed):
-   `cgf "SkTr:Debug.Run" "mark" "WP006-CON"`, then `setstage <ID> 20`, then `setstage <ID> 20` again, with `<ID>`
-   the LOGGED one (else the DERIVED one). Never `setstage SkTr_DebugCmd 20`.
-4. Leave the game alone; it quits by itself when the hold ends.
-Write into the run notes what the terminal pages showed (any page that did not open, any item missing). If the
-terminal menu also holds Papyrus timers (as the console does), every verb line comes only after "Exit" and B34 fails
-with "no <verb> line after SKTR|TERM|item=<n>": report that with the log, it needs a script change, not a re-run.
-Gates: B32, B34, B35, B36
+The harness sets debug mode 1 and `SkTr_G_DbgArg1` to 1, moves the player in front of the debug terminal, logs
+`SKTR|H006|NOTE console setstage <ID> 20 quest=..` (the ID the game itself gives the quest), then `hold-now`, and holds
+the game for 600 s; then it quits the game itself. Once `hold-now` is in the harness user log, run
+`wp006_runs.py console-id --profile SkTr-dev` again from a second shell (it reads the live user log): it prints `LOGGED
+setstage <ID> 20` and `MATCH`; on `MISMATCH` type the LOGGED ID and write both into the run notes. In the hold time
+the computer-use session at the window (the terminal is not used here: it is X9):
+1. The console (the first open in a session may show the "disable achievements" box: answer OK). Type one line per
+   console open, close the console after each line and wait about 3 s before opening it again. Type the lines from a
+   file or the clipboard, not through a PowerShell string: b11 try 1 lost the double quotes that way (`Script command
+   "cgf" not found`). The lines, in this order: `cgf "SkTr:Debug.Run" "mark" "WP006-CON"`, then `setstage <ID> 20`,
+   then `setstage <ID> 20` again, with `<ID>` the LOGGED one (else the DERIVED one). Never `setstage SkTr_DebugCmd 20`.
+   Each setstage now logs `SKTR|CMD|run|stage=20`, its `SKTR|AUDIT|...` line and `SKTR|CMD|ready` within a second
+   (the verb runs inside the stage's call; the mark still waits for the console to close: cgf is queued, FH-9).
+2. Leave the game alone; it quits by itself when the hold ends. Keep the game window in front for the whole hold
+   (a game in the background pauses, and so do its Papyrus timers).
+Write into the run notes the time of each typed line. If a setstage line logs its run but no audit and ready line in
+the same second, report the log lines (B36 then needs a script change, not a re-run).
+Gates: B32, B35, B36
 
 ### X8 dbg say (carried, not run now)
 `dbg say <line ID>` needs a voiced INFO line of ours; WP-006 has none (the builder never invents story content). The
 orchestrator carries B33 to the first WP that ships a voiced line with a `debug_say_id`.
 Gates: B33
+
+### X9 Stephen at the debug terminal, about 15 min (his part about 10 min)
+Only Stephen does this step: the STARWARE terminal menu's keyboard focus is unreliable for a script and the mouse
+cannot move its cursor (b11), so no computer-use session drives it. The shell part (MO2 closed), by the bor session or
+by Stephen:
+```
+.venv\Scripts\python.exe tests\gates\WP-006\bor\wp006_runs.py run --only term > tests\gates\WP-006\evidence\runs-term.txt 2>&1
+```
+It starts the game in the test cell with the hold build (debug mode 1, `SkTr_G_DbgArg1` = 1), in front of the debug
+terminal, and quits the game by itself about 10 minutes after the cell loads (the hold time does not count while the
+terminal is open; the runner's limit is 30 min). Stephen's checklist, at the game window:
+1. Wait until the game shows the lit test room with the terminal ahead (about 1 min after start). Walk to it if needed
+   and press E on it.
+2. Run every item once, page by page, in this order, going back to the page after each item:
+   - DEBUG STATE: Dump state, Audit spawned refs, Dump held refs, Probe FormID, Heartbeat, Reload log level
+     (codes 1, 2, 3, 4, 25, 26).
+   - DEBUG LEDGER: Set band, Add Fleet price, Add Tracker price, Set UC crime, Set side, Set layer flag, Set leader,
+     Set contracts done (5, 6, 7, 8, 9, 10, 11, 18).
+   - DEBUG DIRECTOR: Spawn hunter, Force strike, Force capture, Start Open Season, Tell, Set hunter stage, Verify
+     mirrors, Force director phase (12, 13, 14, 15, 16, 17, 21, 22).
+   - DEBUG TESTS: Say line, Run sequence, Audit control: place probe, Audit control: clear probes, Pass hours
+     (19, 20, 23, 24, 27).
+   Most items show "Sent: <verb>. The result is in the Papyrus log". Five show "Queued: <verb>. It runs when you close
+   the terminal" (Probe FormID, Say line, Run sequence, Audit control: place probe, Pass hours): that is expected.
+   The order does not matter for the check; an item pressed twice does no harm.
+3. Choose "Exit" on the main page. Do not touch the console. Leave the game; it quits by itself (or, after the
+   runner prints its result, it is already closed).
+4. Note anything odd (an item missing, a page that did not open, a screen other than "Sent" or "Queued") in
+   `tests\gates\WP-006\evidence\x9-notes.md`.
+Then the checker over the log the session copied (windowless; it is B34's CHECK):
+```
+node tools\gates\wp-006\check-debug-log.mjs term --items 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27 tests\gates\WP-006\evidence\sessions\term\papyrus.log
+```
+`DEBUG LOG OK term` means every item logged `SKTR|TERM|item=<n>` and its verb's line right after (the five queued
+ones: `SKTR|TERM|later|item=<n>` at once and their verb line after "Exit"). Any `FAIL:` line names the item; an item
+Stephen did not reach is `no SKTR|TERM|item=<n> line` (run X9 again, only the missing pages are needed but every item
+must be in the one log).
+Gates: B34
 
 ### Then
 Tell Stephen the PC is his again (the game, MO2, the CK and SF1Edit closed; `overwrite` empty).
@@ -228,8 +283,8 @@ Gates: B37
 git add tests\gates\WP-006 tests\gates\WP-141\records\evidence\dotnet-test.json plugin\SkipTracer.esm.sha256 plugin\harvest-manifest.json plugin\records tools\gates\wp-006\cells
 git add -f plugin\SkipTracer plugin\dump\SkipTracer.esm
 node tools\gates\wp-005\check-tracked.mjs --paths plugin/SkipTracer,plugin/dump/SkipTracer.esm
-node tools\unlazy\scripts\gate-check.mjs --root . --cwd . --reverify --approve tests\gates\WP-006\leaf-wp-006.2.md > tests\gates\WP-006\evidence\gate-check-leaf-wp-006.2.txt 2>&1
-node tools\unlazy\scripts\gate-check.mjs --root . --cwd . --reverify --approve tests\gates\WP-006\leaf-wp-006.1.md > tests\gates\WP-006\evidence\gate-check-leaf-wp-006.1-bor.txt 2>&1
+node tools\gates\wp-006\gate-check-redacted.mjs --out tests\gates\WP-006\evidence\gate-check-leaf-wp-006.2.txt -- --root . --cwd . --reverify --approve tests\gates\WP-006\leaf-wp-006.2.md
+node tools\gates\wp-006\gate-check-redacted.mjs --out tests\gates\WP-006\evidence\gate-check-leaf-wp-006.1-bor.txt -- --root . --cwd . --reverify --approve tests\gates\WP-006\leaf-wp-006.1.md
 git add tests\gates\WP-006
 git commit -m "WP-006 leaf-wp-006.2 (bor): cells with navmesh, export, SF1Edit readback, in-game debug runs"
 git push origin wp-006-cells

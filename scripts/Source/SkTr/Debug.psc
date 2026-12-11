@@ -1,15 +1,22 @@
 Scriptname SkTr:Debug extends SkTr:Core:ManagerQuest
 {SkTr_Debug: the debug backend (F-02; MASTER-PLAN §2.6; plan/03 §8.1; WP-006). Game start, inert unless debug mode.
-Entry points, all through one code path (Submit -> queue -> OnTimer -> RunVerb -> Dispatch):
-- console:   cgf "SkTr:Debug.Run" "<verb>" "<arg1>" "<arg2>" "<arg3>"   (global function Run)
+Entry points, all ending in one code path (RunVerb -> Dispatch), reached two ways:
+- queued:  Submit -> queue -> OnTimer(TIMER_RUN) -> DrainQueue -> RunVerb. The console's cgf always takes this way (FH-9).
+- now:     RunNow -> RunVerb, on the caller's own thread (a terminal event or a stage fragment, never a cgf global).
+- console:   cgf "SkTr:Debug.Run" "<verb>" "<arg1>" "<arg2>" "<arg3>"   (global function Run -> Submit)
 - terminal:  SkTr_TERM_Debug in SkTr_TestCell; this script registers for the placed terminal's OnTerminalMenuItemRun
-             (remote event) and maps the item ID (= the code of the cheat sheet) to a verb; arguments from SkTr_G_DbgArg1..3
+             (remote event) and maps the item ID (= the code of the cheat sheet) to a verb; arguments from SkTr_G_DbgArg1..3.
+             The verb runs at once in the event (RunNow): Papyrus timers are held while the terminal menu is open (WP-006
+             bor b11: every queued verb line came the second the menu closed). The codes RunsLater names (latent work:
+             PlaceAtMe, Say, the seq and wait timers) are queued instead; the event logs SKTR|TERM|later|item=<n> and the
+             item's screen says the verb runs when the terminal closes.
 - fallback:  set SkTr_G_DbgArg1 to <n> ... then setstage <SkTr_DebugCmd's runtime FormID> <code * 10> (SkTr:Test:DebugCmd
              calls RunCode with abFromCmd; the console keeps no EditorIDs at runtime, so it takes FD<slot>0A1A, not the
-             name). A verb from the fallback is marked in the queue; when it has run, SkTr:Test:DebugCmd.VerbDone logs
-             SKTR|CMD|ready (so ready always follows the verb's own lines).
+             name). The verb runs at once inside the stage fragment's call (RunNow; the RunsLater codes are queued), then
+             SkTr:Test:DebugCmd.VerbDone logs SKTR|CMD|ready, so ready always follows the verb's own lines (b11: a queued
+             verb waited for the timer, 11-20 s after its run line).
 FH-9 (plan/03 §8.1): Run is not latent. It stores the verb on this quest (Submit), starts a short timer and returns; the
-verb runs in OnTimer, where waits and latent calls work. Run never waits and never starts a quest.
+verb runs in OnTimer, where waits and latent calls work. Run never waits, never starts a quest and never calls RunNow.
 Every verb refuses, changes nothing and logs one SKTR|DBG|refused line unless SkTr_G_DebugMode is 1 (P-01, TP-35).
 Verbs whose system is not built yet log SKTR|DBG|<verb>|stub|owner=<quest>; the owning WP fills its DebugCommand().
 Only this script, the SkTr:Test helpers and the SkTr_DebugCmd fragments may call SkTr:Debug's verbs (lint, WP-006 gate).}
@@ -99,8 +106,8 @@ EndFunction
 
 ; ---------------------------------------------------------------- the one code path
 
-; Every entry point (cgf, terminal, fallback) hands its verb here. Refuses at once while debug mode is off (one line, no
-; change); else queues the verb and starts TIMER_RUN. Not latent: it only reads a global, writes the queue and starts a timer.
+; The queued way (cgf always; the terminal and the fallback for the RunsLater codes). Refuses at once while debug mode is
+; off (one line, no change); else queues the verb and starts TIMER_RUN. Not latent: it only reads a global, writes the queue and starts a timer.
 ; abFromCmd (the SkTr_DebugCmd fallback only): SKTR|CMD|ready is logged once the queued verb is done (DrainQueue ->
 ; CmdDone), never before; a refusal here is answered by SkTr:Test:DebugCmd.RunStage itself (Submit stays non-latent, FH-9).
 Function Submit(String asVerb, String asArg1 = "", String asArg2 = "", String asArg3 = "", Bool abFromCmd = False)
@@ -136,7 +143,37 @@ Function Submit(String asVerb, String asArg1 = "", String asArg2 = "", String as
 	StartTimer(RUN_DELAY, TIMER_RUN)
 EndFunction
 
-; The fallback's hand-back, called by DrainQueue after a queued fallback verb ran (from the timer event only):
+; The way now (the terminal event and the stage fragment, never a cgf global: check-fh9.mjs, check-reach.mjs). Refuses at
+; once while debug mode is off (one line, no change); else runs the verb on the caller's thread, then the fallback's
+; hand-back. Papyrus timers are held while a menu (the terminal, the console) is open; this way needs none.
+Function RunNow(String asVerb, String asArg1 = "", String asArg2 = "", String asArg3 = "", Bool abFromCmd = False)
+	If SkTr_G_DebugMode.GetValueInt() != 1
+		Log.DbgRefused(asVerb)
+		Return
+	EndIf
+	RunVerb(asVerb, asArg1, asArg2, asArg3)
+	CmdDone(abFromCmd)
+EndFunction
+
+; RunCode's hand-over: now or queued.
+Function Deliver(String asVerb, String asArg1, String asArg2, String asArg3, Bool abFromCmd, Bool abNow)
+	If abNow
+		RunNow(asVerb, asArg1, asArg2, asArg3, abFromCmd)
+	Else
+		Submit(asVerb, asArg1, asArg2, asArg3, abFromCmd)
+	EndIf
+EndFunction
+
+; The codes whose verb does latent work and so goes through the queue even from the terminal and the fallback: probe and
+; audit-control (PlaceAtMe), say (Say), seq (its steps are timers) and wait (Game.PassTime from the timer event, plan/03
+; §8.1, and Utility.Wait in the GameHour top-up). The terminal shows "Queued: ... runs when you close the terminal" for
+; exactly these (plugin/records/wp006-debug.yaml); docs/parts/WP-006/console-cheatsheet.md lists them; check-verbs.mjs
+; keeps the three equal.
+Bool Function RunsLater(Int aiCode)
+	Return aiCode == 4 || aiCode == 19 || aiCode == 20 || aiCode == 23 || aiCode == 27
+EndFunction
+
+; The fallback's hand-back, called by DrainQueue (timer event) or RunNow after a fallback verb ran:
 ; SkTr:Test:DebugCmd logs SKTR|CMD|ready (or restarts itself, RestartAfterRun).
 Function CmdDone(Bool abFromCmd)
 	If !abFromCmd
@@ -301,11 +338,15 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, Int auiMen
 		Return
 	EndIf
 	Log.TermItem(auiMenuItemID)
+	If RunsLater(auiMenuItemID) && SkTr_G_DebugMode.GetValueInt() == 1
+		Log.TermLater(auiMenuItemID)
+	EndIf
 	RunTerminalItem(auiMenuItemID)
 EndEvent
 
+; Now (in this event's thread), apart from the RunsLater codes (RunCode queues those).
 Function RunTerminalItem(Int aiCode)
-	RunCode(aiCode, ArgValue(SkTr_G_DbgArg1), ArgValue(SkTr_G_DbgArg2), ArgValue(SkTr_G_DbgArg3))
+	RunCode(aiCode, ArgValue(SkTr_G_DbgArg1), ArgValue(SkTr_G_DbgArg2), ArgValue(SkTr_G_DbgArg3), False, True)
 EndFunction
 
 Int Function ArgValue(GlobalVariable akArg)
@@ -315,72 +356,74 @@ Int Function ArgValue(GlobalVariable akArg)
 	Return akArg.GetValueInt()
 EndFunction
 
-; Number table (docs/parts/WP-006/console-cheatsheet.md "Codes"): code -> verb and string arguments, then Submit.
+; Number table (docs/parts/WP-006/console-cheatsheet.md "Codes"): code -> verb and string arguments, then Deliver.
 ; abFromCmd: called by SkTr:Test:DebugCmd (the setstage fallback), which wants SKTR|CMD|ready after the verb.
-Function RunCode(Int aiCode, Int aiArg1, Int aiArg2, Int aiArg3, Bool abFromCmd = False)
+; abNow: the caller is a terminal event or a stage fragment, so the verb may run on its thread (not for RunsLater codes).
+Function RunCode(Int aiCode, Int aiArg1, Int aiArg2, Int aiArg3, Bool abFromCmd = False, Bool abNow = False)
 	String a1 = "" + aiArg1
 	String a2 = "" + aiArg2
 	Bool c = abFromCmd
+	Bool n = abNow && !RunsLater(aiCode)
 	If aiCode == 1
-		Submit("dump", "", "", "", c)
+		Deliver("dump", "", "", "", c, n)
 	ElseIf aiCode == 2
-		Submit("audit", "", "", "", c)
+		Deliver("audit", "", "", "", c, n)
 	ElseIf aiCode == 3
-		Submit("dump-refs", "", "", "", c)
+		Deliver("dump-refs", "", "", "", c, n)
 	ElseIf aiCode == 4
-		Submit("probe", "", "", "", c)
+		Deliver("probe", "", "", "", c, n)
 	ElseIf aiCode == 5
-		Submit("band", a1, "", "", c)
+		Deliver("band", a1, "", "", c, n)
 	ElseIf aiCode == 6
-		Submit("price", "fleet", a1, "", c)
+		Deliver("price", "fleet", a1, "", c, n)
 	ElseIf aiCode == 7
-		Submit("price", "tracker", a1, "", c)
+		Deliver("price", "tracker", a1, "", c, n)
 	ElseIf aiCode == 8
-		Submit("crime", "uc", a1, "", c)
+		Deliver("crime", "uc", a1, "", c, n)
 	ElseIf aiCode == 9
-		Submit("side", SideName(aiArg1), "", "", c)
+		Deliver("side", SideName(aiArg1), "", "", c, n)
 	ElseIf aiCode == 10
-		Submit("flag", a1, a2, "", c)
+		Deliver("flag", a1, a2, "", c, n)
 	ElseIf aiCode == 11
-		Submit("leader", a1, "", "", c)
+		Deliver("leader", a1, "", "", c, n)
 	ElseIf aiCode == 12
-		Submit("spawn", a1, "", "", c)
+		Deliver("spawn", a1, "", "", c, n)
 	ElseIf aiCode == 13
-		Submit("force", "strike", "", "", c)
+		Deliver("force", "strike", "", "", c, n)
 	ElseIf aiCode == 14
-		Submit("force", "capture", "", "", c)
+		Deliver("force", "capture", "", "", c, n)
 	ElseIf aiCode == 15
-		Submit("openseason", "", "", "", c)
+		Deliver("openseason", "", "", "", c, n)
 	ElseIf aiCode == 16
-		Submit("tell", a1, "", "", c)
+		Deliver("tell", a1, "", "", c, n)
 	ElseIf aiCode == 17
-		Submit("stage", a1, a2, "", c)
+		Deliver("stage", a1, a2, "", c, n)
 	ElseIf aiCode == 18
-		Submit("contracts_done", a1, "", "", c)
+		Deliver("contracts_done", a1, "", "", c, n)
 	ElseIf aiCode == 19
-		Submit("say", a1, "", "", c)
+		Deliver("say", a1, "", "", c, n)
 	ElseIf aiCode == 20
 		If Sequences == None
-			Submit("seq", "", "", "", c)
+			Deliver("seq", "", "", "", c, n)
 		Else
-			Submit("seq", Sequences.NameFor(aiArg1), "", "", c)
+			Deliver("seq", Sequences.NameFor(aiArg1), "", "", c, n)
 		EndIf
 	ElseIf aiCode == 21
-		Submit("verify-mirrors", "", "", "", c)
+		Deliver("verify-mirrors", "", "", "", c, n)
 	ElseIf aiCode == 22
-		Submit("phase", a1, "", "", c)
+		Deliver("phase", a1, "", "", c, n)
 	ElseIf aiCode == 23
-		Submit("audit-control", "", "", "", c)
+		Deliver("audit-control", "", "", "", c, n)
 	ElseIf aiCode == 24
-		Submit("audit-clear", "", "", "", c)
+		Deliver("audit-clear", "", "", "", c, n)
 	ElseIf aiCode == 25
-		Submit("hb", a1, "", "", c)
+		Deliver("hb", a1, "", "", c, n)
 	ElseIf aiCode == 26
-		Submit("loglevel", "", "", "", c)
+		Deliver("loglevel", "", "", "", c, n)
 	ElseIf aiCode == 27
-		Submit("wait", a1, "", "", c)
+		Deliver("wait", a1, "", "", c, n)
 	Else
-		Submit("code-" + aiCode, "", "", "", c)
+		Deliver("code-" + aiCode, "", "", "", c, n)
 	EndIf
 EndFunction
 

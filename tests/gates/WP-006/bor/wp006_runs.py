@@ -12,8 +12,8 @@ Commands ("variants", "compile", "deploy", "status" are windowless; "run" starts
              One log per call under evidence\\compile\\; evidence\\compile.json.
   deploy     SkipTracer.esm (--esm) and the dev pex into the MO2 mod SkipTracer-work, the harness pex into SkTr-Harness006
              (MO2 closed); evidence\\deploy.json.
-  run        the session chain (default: cell holding refuse verbs; "hold" only when named: it waits for the computer-use
-             block). Each session is one tools\\pc\\sktr_game.py run (bat start "coc <cell>", harness log, self quit,
+  run        the session chain (default: cell holding refuse verbs; "hold" and "term" only when named: they wait for a
+             person or a computer-use block at the window). Each session is one tools\\pc\\sktr_game.py run (bat start "coc <cell>", harness log, self quit,
              restore); the full Papyrus.0.log is copied to evidence\\sessions\\<id>\\papyrus.log. evidence\\runs.json.
   status     runs.json as one line per session.
   console-id [--profile SkTr-dev] [--log <harness user log or papyrus log>]
@@ -29,8 +29,12 @@ Sessions (what the gates read: tools/gates/wp-006/check-debug-log.mjs on the cop
   refuse    coc SkTr_TestCell, REFUSE: debug mode 0, every verb through SkTr:Debug.Run -> one refusal line each
   verbs     coc SkTr_TestCell, VERBS: debug mode 1, every verb, mark, two dumps, audit control, seq selftest50, the
             SkTr_DebugCmd stage set twice, wait 2, debug mode 0 again
-  hold      coc SkTr_TestCell, HOLD: debug mode 1, Arg1 = 1, hold 600 s for the computer-use block (terminal pages, the
-            console lines), then quit                                                          (manual: computer use)
+  hold      coc SkTr_TestCell, HOLD: debug mode 1, Arg1 = 1, hold 600 s for the computer-use block (the console lines),
+            then quit                                                                          (manual: computer use)
+  term      the same HOLD build and start, its own evidence folder: Stephen runs the 27 debug terminal items by hand
+            (WP-006 b11: the STARWARE menu's keyboard focus is unreliable for a script and the mouse cannot move its
+            cursor), then it quits by itself; timeout 1800 s because the hold timer pauses while the terminal is open
+                                                                                               (manual: Stephen)
 Home ship: every session is a coc start, so the harness gives the vanilla Frontier first (WP-005 GiveShip).
 """
 
@@ -87,6 +91,7 @@ SESSIONS = [
     Session("refuse", "REFUSE", "SkTr_TestCell"),
     Session("verbs", "VERBS", "SkTr_TestCell"),
     Session("hold", "HOLD", "SkTr_TestCell", hold=600.0, timeout=1200.0, manual=True),
+    Session("term", "HOLD", "SkTr_TestCell", hold=600.0, timeout=1800.0, manual=True),
 ]
 BY_ID = {s.id: s for s in SESSIONS}
 DEFAULT_CHAIN = [s.id for s in SESSIONS if not s.manual]

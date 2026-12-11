@@ -61,6 +61,8 @@ class Helpers(unittest.TestCase):
     def test_chain_and_bat(self):
         self.assertEqual(wp.chain(), ["cell", "holding", "refuse", "verbs"])
         self.assertEqual(wp.chain(only=["hold"]), ["hold"])
+        self.assertEqual(wp.chain(only=["term"]), ["term"])
+        self.assertEqual((wp.BY_ID["term"].mode, wp.BY_ID["term"].manual), ("HOLD", True))
         self.assertEqual(wp.chain(from_="refuse"), ["refuse", "verbs"])
         with self.assertRaises(ValueError):
             wp.chain(only=["nope"])

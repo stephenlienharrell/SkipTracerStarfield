@@ -38,6 +38,7 @@ const seqLines = (k, failAt = 0) => {
   for (let i = 1; i <= k; i++) { if (i === failAt) { out.push(render("SeqFail", ["selftest50", i, "not_settled"])); return out; } out.push(render("SeqStep", ["selftest50", i])); }
   return out.concat([render("SeqEnd", ["selftest50"])]);
 };
+const filler = (k) => Array.from({ length: k }, (_, i) => `[Core] other line ${i + 1}`);
 const brokenDump = dumpLines(2, keys); brokenDump.splice(3, 1, render("StateLine", ["brokenkey"]));
 
 const cases = [
@@ -46,9 +47,21 @@ const cases = [
   ["mark", ["--id", "E1-W06"], [render("Mark", ["E1-W06"])], [render("Mark", ["E1-W06-extra"])]],
   ["dump", [], [...dumpLines(1, keys), ...dumpLines(2, keys, { game_days: "12.5" })], [...dumpLines(1, keys), ...brokenDump]],
   ["cmd", ["--stage", "50"], [...cmdRun(50, "band"), ...cmdRun(50, "band")], cmdRun(50, "band")],
+  // WP-006 b11 shape: a ready at quest start before the first run, both audits and readies after the second run
+  ["cmd", ["--stage", "20", "--within", "5"], [...cmdRun(20, "audit"), ...cmdRun(20, "audit")],
+    [render("CmdReady", []), render("CmdRun", [20]), render("CmdRun", [20]), render("Mark", ["WP006-CON"]), ...line("audit"), render("CmdReady", []), ...line("audit"), render("CmdReady", [])]],
+  // in order, but the first ready comes 10 s after its run line (40 other lines in between, four per second)
+  ["cmd", ["--stage", "20", "--within", "5"], [...cmdRun(20, "audit"), ...filler(40), ...cmdRun(20, "audit")],
+    [render("CmdRun", [20]), ...filler(40), ...line("audit"), render("CmdReady", []), ...cmdRun(20, "audit")]],
   ["seq", ["--name", "selftest50", "--steps", "50"], seqLines(50), seqLines(50, 17)],
-  ["term", ["--items", "1,13,23"], [render("TermItem", [1]), ...line("dump"), render("TermItem", [13]), render("DbgResult", ["force", "stub", "owner=SkTr_Director"]), render("TermItem", [23]), render("DbgResult", ["audit-control", "ok", "placed=1"])],
+  ["term", ["--items", "1,13,23"], [render("TermItem", [1]), ...line("dump"), render("TermItem", [13]), render("DbgResult", ["force", "stub", "owner=SkTr_Director"]), render("TermItem", [23]), render("TermLater", [23]), render("DbgResult", ["audit-control", "ok", "placed=1"])],
     [render("TermItem", [1]), ...line("dump"), render("TermItem", [13]), render("TermItem", [23]), render("DbgResult", ["audit-control", "ok", "placed=1"]), render("DbgResult", ["force", "stub", "owner=SkTr_Director"])]],
+  // later code 4 (probe): its later line comes at once, the verb line after the terminal closes (after later items)
+  ["term", ["--items", "1,4,13"], [render("TermItem", [1]), ...line("dump"), render("TermItem", [4]), render("TermLater", [4]), render("TermItem", [13]), render("DbgResult", ["force", "stub", "owner=SkTr_Director"]), ...line("probe")],
+    [render("TermItem", [1]), ...line("dump"), render("TermItem", [4]), render("TermItem", [13]), render("DbgResult", ["force", "stub", "owner=SkTr_Director"]), ...line("probe")]],
+  // a code that is not a later code must not be queued
+  ["term", ["--items", "1,13"], [render("TermItem", [1]), ...line("dump"), render("TermItem", [13]), render("DbgResult", ["force", "stub", "owner=SkTr_Director"])],
+    [render("TermItem", [1]), ...line("dump"), render("TermItem", [13]), render("TermLater", [13]), render("DbgResult", ["force", "stub", "owner=SkTr_Director"])]],
   ["refs", [], [render("RefsBegin", []), render("RefsLine", ["SkTr_Roster", "FF000A3C"]), render("RefsEnd", [1])],
     [render("RefsBegin", []), render("RefsLine", ["SkTr_Roster", "FF000A3C"]), render("RefsEnd", [2])]],
   ["say", ["--id", "Patience_t1"], [render("Say", ["Patience_t1"])], [render("DbgResult", ["say", "unknown", "id=Patience_t1"])]],
@@ -58,10 +71,12 @@ const cases = [
 ];
 const failures = [];
 const tmp = tmpDir();
+let n = 0;
 try {
   for (const [mode, opts, good, bad] of cases) {
     for (const [kind, lines, want] of [["good", good, true], ["bad", bad, false]]) {
-      const f = path.join(tmp, `${mode}-${kind}.log`);
+      n += 1;
+      const f = path.join(tmp, `${mode}-${n}-${kind}.log`);
       writeText(f, logFile(lines));
       const r = node([CHECK, mode, ...opts, f]);
       const passed = r.code === 0 && r.out.includes("DEBUG LOG OK " + mode);

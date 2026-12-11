@@ -45,7 +45,8 @@ the codes; `SkTr:Debug` reaches them through its `SkTr_DebugCmd` property".
 
 - `tests/console-cheatsheet.md`: merge `docs/parts/WP-006/console-cheatsheet.md`.
 - `tests/regression.md`: add the leaf-wp-006.2 runtime gates B19-B36 as regression cases (`wp006_runs.py` sessions).
-- `docs/runtime-changes.md`: `SkTr_Debug` gains the terminal registration and the queue timer; `SkTr_DebugCmd` is new
+- `docs/runtime-changes.md`: `SkTr_Debug` gains the terminal registration, the queue timer (cgf) and the way now (terminal
+  event and stage fragments run the verb at once, b11); `SkTr_DebugCmd` is new
   (not start-game-enabled).
 - `CHANGELOG.md`: WP-006 entry.
 
@@ -62,3 +63,13 @@ the codes; `SkTr:Debug` reaches them through its `SkTr_DebugCmd` property".
 - WP-005's `check-spec.mjs` (extra quests allowed when not start-game-enabled; fill types for the new kinds) and
   `check-own-index.mjs` (counts only the WP-005 block) were changed minimally so they keep checking WP-005's own
   records with the WP-006 records in the same spec folder and lock.
+
+## P6-8 Debug terminal and setstage fallback run the verb at once (bor b11)
+
+Finding: the debug terminal menu holds Papyrus timers like the console, so the verbs queued for `SkTr_Debug`'s timer
+ran only when the terminal closed; through the timer, a setstage run's lines came 11-20 s after its run line (B34, B36
+unmet in b11). Change: plan/03 section 8.1 "every entry point queues the verb for the timer event" -> "the console's
+`cgf` queues the verb for `SkTr_Debug`'s timer event (FH-9); the terminal event and the `SkTr_DebugCmd` stage fragments
+run it at once on their own thread, except the latent-work codes (probe, say, seq, audit-control, wait), which are
+queued and run when the menu or console closes (the terminal item says so)". Also: the WP-006 terminal clause is
+checked by Stephen at the terminal (bor-run X9), because a script cannot drive the STARWARE menu.

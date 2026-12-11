@@ -106,12 +106,16 @@ Only if P2 fails in a way that points at FormIDs, or the orchestrator asks. Rebu
 convert (examples have only Starfield.esm as master, so their own records become FD00xxxx), put it in the dev mod
 `SkTr-WP141-Records`, turn `SkipTracer-work` off for the run, and run the H5 case:
 ```
-.venv\Scripts\python.exe tools\records\sktr_records.py build --specs tools\records\examples --lock E:\SkipTracerDev\scratch\FID\examples.lock.json --out E:\SkipTracerDev\scratch\FID\examples --data none > tests\gates\FID\evidence\h5-build.txt 2>&1
+.venv\Scripts\python.exe tools\records\sktr_records.py build --specs tools\records\examples --lock E:\SkipTracerDev\scratch\FID\examples.lock.json --out E:\SkipTracerDev\scratch\FID\examples --data "E:\SkipTracerDev\Stock Game\Data" > tests\gates\FID\evidence\h5-build.txt 2>&1
 copy /Y E:\SkipTracerDev\scratch\FID\examples\SkipTracer.esm E:\SkipTracerDev\MO2\mods\SkTr-WP141-Records\SkipTracer.esm
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\pc\sktr_mo2.ps1 -Action disable -Target SkipTracer-work
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\pc\sktr_game.ps1 -Id FID-H5 -BatLine "load SkTr_G31_devsession" -Mod SkTr-WP141-Records -Plugin SkTr_HarnessRecords.esm -Out tests\gates\FID\evidence\h5 -- --plugin SkipTracer.esm
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\pc\sktr_game.ps1 -Id FID-H5 -BatLine "load SkTr_G31_devsession" -Mod SkTr-WP141-Records -Plugin "SkTr_HarnessRecords.esm,SkipTracer.esm" -Out tests\gates\FID\evidence\h5
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\pc\sktr_mo2.ps1 -Action enable -Target SkipTracer-work
 ```
+(bor 2026-12-11: the examples copy a vanilla NPC, so the build needs `--data` = the game Data folder, not `none`; and
+it ends `E_MASTERS_EXACT` exit 1 because the examples have only Starfield.esm as master. The `.esm` is already
+written after `ESM OK`, `REENCODE OK ... FD00xxxx` and the second `VERIFY OK`, which is all H5 needs. `-Plugin` takes
+a comma list: a bare `-- --plugin` is refused by `powershell -File`.)
 (The examples lock must give the H2 IDs 000800-000811: a fresh lock does, the specs are planned in path order; if
 `h5-build.txt` shows other IDs, stop.) Pass: the harness user log has 18 `SKTR|Records|<id>|PASS` lines,
 `stage10|PASS` and `fragment10|PASS` (all VMAD properties arrived), as in 141.5. Gates: B10 (optional; mark it

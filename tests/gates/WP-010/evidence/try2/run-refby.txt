@@ -1,0 +1,8 @@
+RUN E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run E:\SkipTracerDev\Tools\SF1Edit\SF1Edit64.exe -a "\"-D:E:\SkipTracerDev\Stock Game\Data\\\\\" -P:E:\SkipTracerDev\work\short-plugins-SkTr-dev.txt -autoload -script:SkTr_WP010RefBy.pas -autoexit"
+REFCACHE MOVED 15 -> E:\SkipTracerDev\xedit-refcache\20261211-000135
+DONE	JOIN-WRITERS-SFTA00	1	0
+DONE	JOIN-WRITERS-MISCPOINTER	1	0
+DONE	WANTED-REMOVERS	1	0
+DONE	ART-7-AVREFS	1	0
+SKTR_WP010_END	SkTr_WP010RefBy	queries=6	hits=7
+XEDIT OK script=SkTr_WP010RefBy.pas report=tests\gates\WP-010\evidence\SkTr_WP010RefBy.txt sha256=d93c53ddcef838fb8eca51a384b47248c95214f75776e2fce37115084ffc09bb overwrite=empty

@@ -177,6 +177,7 @@ public static class RecordDumper
             ["uniqueActor"] = Link(r.UniqueActor),
             ["forcedReference"] = Link(r.ForcedReference),
             ["specificLocation"] = null,
+            ["layout"] = AliasLayout.Of(r),
         },
         IQuestLocationAliasGetter l => new JsonObject
         {
@@ -187,6 +188,7 @@ public static class RecordDumper
             ["uniqueActor"] = null,
             ["forcedReference"] = null,
             ["specificLocation"] = Link(l.SpecificLocation),
+            ["layout"] = AliasLayout.Of(l),
         },
         _ => new JsonObject { ["type"] = "unsupported:" + a.GetType().Name.Replace("BinaryOverlay", "") },
     };

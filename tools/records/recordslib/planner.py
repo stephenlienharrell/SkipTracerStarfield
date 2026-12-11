@@ -518,7 +518,8 @@ class Planner:
             if not isinstance(a, dict):
                 self.err("E_TYPE", aw, "alias must be a mapping")
                 continue
-            self.check_keys(aw, "Alias", a, {"id", "name", "type", "flags", "uniqueActor", "forcedReference", "specificLocation"},
+            self.check_keys(aw, "Alias", a, {"id", "name", "type", "flags", "uniqueActor", "forcedReference", "specificLocation",
+                                             "layoutProbe"},
                             unsupported_keys={"scripts", "conditions", "packages", "createReference", "external", "findMatchingRef", "items"})
             t = a.get("type", "reference")
             if t not in ("reference", "location"):
@@ -527,7 +528,8 @@ class Planner:
             al = {"type": t, "id": self.integer(aw, a.get("id"), "id", None, 0, 2**31 - 1),
                   "name": self.text(aw, a.get("name"), "name", required=True),
                   "flags": self.flags(aw, a.get("flags"), "AQuestAlias.Flag", "flags"),
-                  "uniqueActor": None, "forcedReference": None, "specificLocation": None}
+                  "uniqueActor": None, "forcedReference": None, "specificLocation": None,
+                  "layout": self.alias_layout(aw, a.get("layoutProbe"), t)}
             if al["id"] is None:
                 self.err("E_REQUIRED", aw, "alias id is required (scripts and saves bind to it)")
             if t == "reference":
@@ -561,6 +563,23 @@ class Planner:
                 "questType": self.enum(w, s.get("questType"), "Quest.TypeEnum", "questType", "None"),
                 "scripts": scripts, "fragmentScript": frag_script, "fragments": fragments,
                 "stages": stages, "objectives": sorted(objectives, key=lambda o: o["index"]), "aliases": aliases}
+
+    def alias_layout(self, where, probe, alias_type):
+        """The alias subrecord layout the writer emits (WP-206). "vanilla" (the default, the only one a real plugin may
+        use): every alias carries ALFG (Orbit Altitude Mult, 0.0) after FNAM and every reference alias carries VTCK
+        (Voice Types, NULL) before ALED, as in every vanilla Starfield quest. The other values recreate a broken
+        layout for the WP-206 in-game test only ("b12" = neither, the WP-021 b12 layout; "noVtck"; "noAlfg") and need
+        "allowAliasLayoutProbe": true in the config (the dev-only test plugin's config; never records.config.json)."""
+        if probe is None:
+            return "vanilla"
+        if not self.cfg.get("allowAliasLayoutProbe"):
+            self.err("E_UNSUPPORTED", where, "layoutProbe is for the WP-206 dev-only test plugin (config allowAliasLayoutProbe)")
+            return "vanilla"
+        allowed = ("b12", "noVtck", "noAlfg") if alias_type == "reference" else ("b12",)  # a location alias has no VTCK
+        if probe not in allowed:
+            self.err("E_ENUM", where, f"layoutProbe: '{probe}' is not one of {', '.join(allowed)} for a {alias_type} alias")
+            return "vanilla"
+        return probe
 
     def build_topic(self, w, s, parent):
         self.check_keys(w, "DialogTopic", s, {"editorId", "name", "priority", "category", "subtype", "subtypeName", "flags",

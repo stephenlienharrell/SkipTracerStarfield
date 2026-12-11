@@ -1,0 +1,34 @@
+vanilla quests=5 (MS04:26 SE_ZW08:14 SE_ZW14:14 SE_ZW15:14 SFBGS003_SQ_WantedPosters:1) reference=64 location=5
+b12 quests=2 (SkTr_Proto021_Enc:2 SkTr_Proto021_Slot:1) reference=3 location=0
+reference alias subrecord presence (vanilla n/64 | b12 n/3):
+  ALDN vanilla=1 b12=0
+  ALEA vanilla=28 b12=0
+  ALED vanilla=64 b12=3
+  ALEQ vanilla=28 b12=0
+  ALFA vanilla=14 b12=0
+  ALFC vanilla=12 b12=0
+  ALFG vanilla=64 b12=0
+  ALFR vanilla=6 b12=0
+  ALFV vanilla=7 b12=0
+  ALID vanilla=64 b12=3
+  ALLA vanilla=12 b12=0
+  ALPC vanilla=1 b12=0
+  ALRT vanilla=14 b12=0
+  ALSP vanilla=1 b12=0
+  ALST vanilla=64 b12=3
+  ALUA vanilla=6 b12=0
+  CNTO vanilla=5 b12=0
+  COCT vanilla=5 b12=0
+  CTDA vanilla=4 b12=0
+  FNAM vanilla=64 b12=3
+  KSIZ vanilla=1 b12=0
+  KWDA vanilla=1 b12=0
+  SCCM vanilla=4 b12=0
+  VTCK vanilla=64 b12=0
+in every vanilla reference alias: ALED ALFG ALID ALST FNAM VTCK
+in every vanilla location alias: ALED ALFG ALID ALLS FNAM
+ANAM next alias ID above every alias ID: vanilla=true b12=true (SkTr_Proto021_Enc=2 SkTr_Proto021_Slot=1)
+generator fixture: reference=4 location=1 missing=none
+b12 symptom: GetAlias(0) -> ProbeSecondAlias (its ALST is 1), GetAlias(1) -> None
+b12 symptom: GetAlias(0) -> ProbeSecondAlias (its ALST is 1), GetAlias(1) -> None
+DIFFERENCE NAMED ref_missing=ALFG,VTCK loc_missing=n/a(b12 has no location alias) anam=same generator_missing=none

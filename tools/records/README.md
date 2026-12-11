@@ -53,13 +53,24 @@ has one of everything. Unknown fields are errors, so a typo never silently drops
 | `Faction` | `name`, `flags`, `relations` [{`target`*, `reaction`, `modifier`}], `ranks` [{`number`, `male`, `female`}] |
 | `Message` | `text`*, `name` (title), `flags` (`MessageBox` needed with `buttons`), `ownerQuest`, `displayTime`, `buttons` |
 | `Quest` | `name`, `flags`, `priority`, `questType`, `scripts` [{`name`*, `properties` [{`name`*, `type`* object/int/float/bool/string, `value`}]}], `fragmentCastTo`, `stages` [{`index`*, `flags`, `log`, `note`, `completeQuest`, `failQuest`, `fragment` (one call, e.g. `OnStage10()`)}], `objectives` [{`index`*, `text`*, `flags`}], `aliases`, `topics` |
-| `QuestReferenceAlias` | in `aliases`: `id`*, `name`*, `flags`, `uniqueActor`, `forcedReference` (a vanilla placed ref by FormKey only) |
-| `QuestLocationAlias` | in `aliases` with `type: location`: `id`*, `name`*, `flags`, `specificLocation` |
+| `QuestReferenceAlias` | in `aliases`: `id`*, `name`*, `flags`, `uniqueActor`, `forcedReference` (a vanilla placed ref by FormKey only); `layoutProbe` (WP-206 test plugins only, below) |
+| `QuestLocationAlias` | in `aliases` with `type: location`: `id`*, `name`*, `flags`, `specificLocation`; `layoutProbe` (as above) |
 | `DialogTopic` | in a quest's `topics`: `editorId`*, `name`, `priority` (50), `category` (Misc), `subtype` (Custom), `subtypeName` (Custom), `flags`, `responses` |
 | `DialogResponses` | in a topic's `responses` (one INFO each): `editorId`*, `lines`* [text, or {`text`*, `wemFile`, `emotion`, `scriptNotes`}], `prompt`, `speaker`, `conditions`, `setStageOnBegin`, `setStageOnEnd` |
 | `Npc` | `name`, `shortName`, `flags`, `factions` [{`faction`*, `rank`}], `keywords`, `voice`, and either `template`* + `race`* (+ `useTemplateActors`, default all) or `copyFrom`* (needs game data; null fields keep the source's values) |
 | `TerminalMenu` | `name`, `style`, `showBodyText`, `buttonStyle`, `bodyTexts`, `items` [{`id`, `text`*, `shortText`, `flags`, `action` displayText/submenu/returnToPrevious/returnToDesktop/forceRedraw, `displayText`, `submenu`}] |
 | `Terminal` | `name`, `menu`* |
+
+**Alias layout (WP-206).** Every alias is written in the vanilla Starfield layout: `ALST`/`ALLS`, `ALID`, `FNAM`,
+`ALFG` (Orbit Altitude Mult, 0.0) right after `FNAM`, the fill subrecords, and for a reference alias `VTCK` (Voice
+Types, NULL) just before `ALED`; `ANAM` (next alias ID = largest ID + 1) comes before the first alias. Every vanilla
+alias read has both (`docs/parts/WP-206/bor-run.md`, background); Mutagen 0.54.4 writes `ALFG` and `VTCK` only when they are set,
+and without them (WP-021 b12) the game resolved a 2-alias quest wrongly (`GetAlias(0)` gave the alias with ID 1,
+`GetAlias(1)` None). The plan records each alias's `layout` (`vanilla`) and the dump reads it back from the bytes, so
+the diff check catches a layout regression. `layoutProbe: b12 | noVtck | noAlfg` rebuilds a broken layout for the
+WP-206 in-game test; the planner refuses it unless the config sets `"allowAliasLayoutProbe": true` (only
+`tests/gates/WP-206/bor/proto/records.config.json` does). Byte-level check of any built plugin:
+`node tools/gates/wp-206/qust-alias-layout.mjs --plugin <file> --check`.
 
 Enum and flag names are Mutagen's (`schema/enums.json`, extracted from Mutagen 0.54.4 by
 `schema/extract_enums.py`). Flags are lists of single-bit names. Conditions (INFO only): `function` one of
@@ -114,6 +125,6 @@ but its playback from our own voice folder is still to be shown in game (leaf 14
 - .NET host: `python tools/records/run_dotnet_tests.py` builds both projects, runs the in-memory Mutagen round-trip
   tests (`SkTrRecords.Tests`: write, read back, dump equals plan; work-file header; byte-identical rewrite;
   `MediumEncodingTests`: the `.esm` has own records FD01xxxx, changes only flags and own FormIDs, reads back equal to
-  the plan, and Mutagen still has the medium list the build registers in; a lost VMAD property is caught; fragment shape as in P5), and writes
+  the plan, and Mutagen still has the medium list the build registers in; a lost VMAD property is caught; fragment shape as in P5; `AliasLayoutTests`: the written bytes hold the vanilla alias layout, the probe layouts lack what they name, the layout reads back equal to the plan), and writes
   `tests/gates/WP-141/records/evidence/dotnet-test.json` bound to the C# source hash.
 - Gates: `tests/gates/WP-141/leaf-wp-141.3.md` (scripts in `tools/gates/wp-141/records/`).

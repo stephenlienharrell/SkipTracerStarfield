@@ -229,9 +229,11 @@ public static class RecordWriter
             {
                 var a = an!.AsObject();
                 var flags = Plan.Flags<AQuestAlias.Flag>(a, "flags");
+                var layout = AliasLayout.Parse(Plan.Str(a, "layout"));
                 if (Plan.Str(a, "type") == "location")
                 {
                     var la = new QuestLocationAlias { ID = (uint)Plan.Int(a, "id"), Name = Plan.Str(a, "name")!, Flags = flags };
+                    if (layout.Alfg) la.ALFG = 0;
                     var loc = Plan.KeyOrNull(a, "specificLocation");
                     if (loc != null) la.SpecificLocation.SetTo(loc.Value);
                     q.Aliases.Add(la);
@@ -239,10 +241,12 @@ public static class RecordWriter
                 else
                 {
                     var ra = new QuestReferenceAlias { ID = (uint)Plan.Int(a, "id"), Name = Plan.Str(a, "name")!, Flags = flags };
+                    if (layout.Alfg) ra.ALFG = 0;
                     var ua = Plan.KeyOrNull(a, "uniqueActor");
                     if (ua != null) ra.UniqueActor.SetTo(ua.Value);
                     var fr = Plan.KeyOrNull(a, "forcedReference");
                     if (fr != null) ra.ForcedReference.SetTo(fr.Value);
+                    if (layout.Vtck) ra.VoiceTypes.SetTo(FormKey.Null);
                     q.Aliases.Add(ra);
                 }
             }

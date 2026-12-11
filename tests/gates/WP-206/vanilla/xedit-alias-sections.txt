@@ -1,0 +1,1015 @@
+# WP-206: vanilla QUST alias sections, copied 2026-12-11 from the project's read-only SF1Edit lookups
+# (research/xedit-lookups/2_ms04_full_dump.txt, 3_se_zw_quests_full_dumps.txt, 4_wanted_posters_system_quest.txt;
+# SF1Edit full element trees of the winning records, element order = xEdit definition order, only present elements
+# listed). Only the ANAM line and the Aliases block of each quest are kept (data, not instructions).
+
+==== QUST MS04 [001CD001] (source 2_ms04_full_dump.txt)
+  ANAM - Next Alias ID = 27
+  Aliases
+    Reference Alias
+      ALST - Alias ID = 1
+      ALID - Alias Name = Player
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Unique Reference
+        ALUA - Actor = Player "Player" [NPC_:00000007]   -> NPC_ Player [00000007]
+      SCCM - Script Comment = 100 - Intro Slate / 600 - Mantis Spacesuit /  / (MS04PlayerScript) / 355 - Slate1 / 360 - Slate02
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 0
+      ALID - Alias Name = SecretOutpostSlate
+      FNAM - Flags = 011
+        Optional = 1
+        Quest Object = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      SCCM - Script Comment = 200
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Location Alias
+      ALLS - Alias ID = 4
+      ALID - Alias Name = MantisLairLocation
+      FNAM - Flags = 10000000010000001
+        Reserves Location = 1
+        Allow Reserved = 1
+        Allow Explored = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      Specific Location
+        ALFL - Location = LC119MantisLairLocation "Lair of the Mantis" [LCTN:0023DE55]   -> LCTN LC119MantisLairLocation [0023DE55]
+      ALED - Alias End Marker
+    Location Alias
+      ALLS - Alias ID = 17
+      ALID - Alias Name = MantisWorldLocation
+      FNAM - Flags = 10000000010000001
+        Reserves Location = 1
+        Allow Reserved = 1
+        Allow Explored = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      Specific Location
+        ALFL - Location = LC119MantisLairLocation "Lair of the Mantis" [LCTN:0023DE55]   -> LCTN LC119MantisLairLocation [0023DE55]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 18
+      ALID - Alias Name = WorldMapMarker
+      FNAM - Flags = 00000001
+        Allow Disabled = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 017 MantisWorldLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = MapMarkerRefType [LCRT:0002271F]   -> LCRT MapMarkerRefType [0002271F]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 19
+      ALID - Alias Name = InitialSpacer
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 017 MantisWorldLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = MS04_InitialSpacer [LCRT:00110BBF]   -> LCRT MS04_InitialSpacer [00110BBF]
+      ALFV - Forced Voice = SpacerMale04 [VTYP:002A2C76]   -> VTYP SpacerMale04 [002A2C76]
+      VTCK - Voice Types = SpacerMale04 [VTYP:002A2C76]   -> VTYP SpacerMale04 [002A2C76]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 2
+      ALID - Alias Name = PuzzleMarker
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Specific Reference
+        ALFR - Reference = MS04PuzzleMarkerREF [REFR:0018B48D] (Places XMarker [STAT:0000003B] in LC119MantisLair "Lair of the Mantis" [CELL:00293F1E])   -> REFR MS04PuzzleMarkerREF [0018B48D]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 3
+      ALID - Alias Name = Livvey
+      FNAM - Flags = 00000000001
+        Protected = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      Unique Reference
+        ALUA - Actor = MS04Livvey "Livvey" [NPC_:001CCFAD]   -> NPC_ MS04Livvey [001CCFAD]
+      Alias Package Data
+        ALPC - Package = MS04LivveyBetrayPackage [PACK:00186408]   -> PACK MS04LivveyBetrayPackage [00186408]
+        ALPC - Package = MS04LivveyFollowsPlayer [PACK:001CCFA4]   -> PACK MS04LivveyFollowsPlayer [001CCFA4]
+        ALPC - Package = MS04LivveyInitialPackage [PACK:0018B47C]   -> PACK MS04LivveyInitialPackage [0018B47C]
+      SCCM - Script Comment = Distance: 390 / Death: 480
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 21
+      ALID - Alias Name = BetrayalDoor
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 004 MantisLairLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = AutofillGeneric30 [LCRT:0024C455]   -> LCRT AutofillGeneric30 [0024C455]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 23
+      ALID - Alias Name = BetrayalTrigger
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Specific Reference
+        ALFR - Reference = LC119RobotActivationTrigger [REFR:0010E4A9] (Places LC119_RobotActivationTrigger [ACTI:000FB310] in LC119MantisLair "Lair of the Mantis" [CELL:00293F1E])   -> REFR LC119RobotActivationTrigger [0010E4A9]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 5
+      ALID - Alias Name = Spacer01_GoldMine
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 004 MantisLairLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = AutofillGeneric01 [LCRT:0007828B]   -> LCRT AutofillGeneric01 [0007828B]
+      Container Items
+        COCT - Count = 1
+        Items
+          Item
+            CNTO - Item
+              Item = MS04_SpacerSlate01 "Lair Slate: The Gold Mine" [BOOK:001CCFA9]   -> BOOK MS04_SpacerSlate01 [001CCFA9]
+              Count = 1
+      ALFV - Forced Voice = SpacerMale01 [VTYP:002BCA3E]   -> VTYP SpacerMale01 [002BCA3E]
+      VTCK - Voice Types = SpacerMale01 [VTYP:002BCA3E]   -> VTYP SpacerMale01 [002BCA3E]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 6
+      ALID - Alias Name = Spacer02_LeonCorpse
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 004 MantisLairLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = AutofillGeneric02 [LCRT:0007828C]   -> LCRT AutofillGeneric02 [0007828C]
+      Container Items
+        COCT - Count = 1
+        Items
+          Item
+            CNTO - Item
+              Item = MS04_SpacerSlate02 "Lair Slate: Leon's Corpse" [BOOK:001CCFA8]   -> BOOK MS04_SpacerSlate02 [001CCFA8]
+              Count = 1
+      ALFV - Forced Voice = SpacerFemale01 [VTYP:002BCA3D]   -> VTYP SpacerFemale01 [002BCA3D]
+      VTCK - Voice Types = SpacerFemale01 [VTYP:002BCA3D]   -> VTYP SpacerFemale01 [002BCA3D]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 7
+      ALID - Alias Name = Spacer03_Leon1
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 004 MantisLairLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = AutofillGeneric03 [LCRT:0007828D]   -> LCRT AutofillGeneric03 [0007828D]
+      Container Items
+        COCT - Count = 1
+        Items
+          Item
+            CNTO - Item
+              Item = MS04_LeonSlate1 "Leon Voclain - Sic Semper Tyrannis" [BOOK:001CCFB1]   -> BOOK MS04_LeonSlate1 [001CCFB1]
+              Count = 1
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 8
+      ALID - Alias Name = Spacer04_Leon2
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 004 MantisLairLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = AutofillGeneric04 [LCRT:0007828E]   -> LCRT AutofillGeneric04 [0007828E]
+      Container Items
+        COCT - Count = 1
+        Items
+          Item
+            CNTO - Item
+              Item = MS04_LeonSlate2 "Leon Voclain - Mantis Revealed" [BOOK:001CCFB0]   -> BOOK MS04_LeonSlate2 [001CCFB0]
+              Count = 1
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 9
+      ALID - Alias Name = Spacer05
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 004 MantisLairLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = AutofillGeneric05 [LCRT:000782A4]   -> LCRT AutofillGeneric05 [000782A4]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 13
+      ALID - Alias Name = Spacer06
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 004 MantisLairLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = AutofillGeneric06 [LCRT:0007828F]   -> LCRT AutofillGeneric06 [0007828F]
+      ALFV - Forced Voice = SpacerFemale01 [VTYP:002BCA3D]   -> VTYP SpacerFemale01 [002BCA3D]
+      VTCK - Voice Types = SpacerFemale01 [VTYP:002BCA3D]   -> VTYP SpacerFemale01 [002BCA3D]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 20
+      ALID - Alias Name = Spacer07
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 004 MantisLairLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = AutofillGeneric07 [LCRT:00078290]   -> LCRT AutofillGeneric07 [00078290]
+      ALFV - Forced Voice = SpacerFemale01 [VTYP:002BCA3D]   -> VTYP SpacerFemale01 [002BCA3D]
+      VTCK - Voice Types = SpacerFemale01 [VTYP:002BCA3D]   -> VTYP SpacerFemale01 [002BCA3D]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 10
+      ALID - Alias Name = MantisSpacesuit
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 004 MantisLairLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = AutofillGeneric10 [LCRT:00078293]   -> LCRT AutofillGeneric10 [00078293]
+      Container Items
+        COCT - Count = 1
+        Items
+          Item
+            CNTO - Item
+              Item = LL_Spacesuit_MS04_Mantis_FullSet_HighestQuality_Legendary_Reward [LVLI:00047D09]   -> LVLI LL_Spacesuit_MS04_Mantis_FullSet_HighestQuality_Legendary_Reward [00047D09]
+              Count = 1
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 11
+      ALID - Alias Name = MantisStarship
+      FNAM - Flags = 000000000000001
+        Uses Stored Text = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 004 MantisLairLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = AutofillGeneric11 [LCRT:00078294]   -> LCRT AutofillGeneric11 [00078294]
+      ALDN - Display Name = MS04ShipActivatorName "Starship Lift Controls" [MESG:003C1AEC]   -> MESG MS04ShipActivatorName [003C1AEC]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 14
+      ALID - Alias Name = DorianeMessage01
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 004 MantisLairLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = AutofillGeneric21 [LCRT:0007829E]   -> LCRT AutofillGeneric21 [0007829E]
+      SCCM - Script Comment = Distance: 350 /  / Actvate: 365
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 15
+      ALID - Alias Name = DorianeMessage02
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Location Alias Reference
+        ALFA - Alias = 004 MantisLairLocation   -> ALLS  [00000000]
+        ALRT - Ref Type = AutofillGeneric22 [LCRT:0007829F]   -> LCRT AutofillGeneric22 [0007829F]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 22
+      ALID - Alias Name = MantisShip
+      FNAM - Flags = 00000001
+        Allow Disabled = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      Specific Reference
+        ALFR - Reference = [REFR:0014E2FA] (Places MantisShip_Template [GBFM:0002CC6C] in [CELL:001B1BB9] (in LC119TheMantisLairWorld "Lair of the Mantis" [WRLD:001B1BBA]) at -1,0)   -> REFR  [0014E2FA]
+      Keywords
+        KSIZ - Keyword Count = 1
+        KWDA - Keywords
+          Keyword = BEEmptyShip [KYWD:0017A84B]   -> KYWD BEEmptyShip [0017A84B]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 16
+      ALID - Alias Name = companion
+      FNAM - Flags = 0100000000000000000010011
+        Optional = 1
+        External Alias - Linked = 1
+        Is Companion = 1
+        Optional All Scenes = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SQ_Companions "Handles various systems for Companions" [QUST:002A567C]   -> QUST SQ_Companions [002A567C]
+        ALEA - Alias = 000 ActiveCompanion   -> ALST  [00000000]
+      VTCK - Voice Types = Default_CompanionVoicesList "Voice and other companion forms" [FLST:0002935D]   -> FLST Default_CompanionVoicesList [0002935D]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 24
+      ALID - Alias Name = LivveyExplosionMarker
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Specific Reference
+        ALFR - Reference = LivveyExplosionMarker [REFR:00163F7D] (Places XMarker [STAT:0000003B] in LC119MantisLair "Lair of the Mantis" [CELL:00293F1E])   -> REFR LivveyExplosionMarker [00163F7D]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 25
+      ALID - Alias Name = Breadcrumb01
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Specific Reference
+        ALFR - Reference = MS04BreadcrumbToPuzzleMarker_01 [REFR:000F0EE5] (Places XMarker [STAT:0000003B] in LC119MantisLair "Lair of the Mantis" [CELL:00293F1E])   -> REFR MS04BreadcrumbToPuzzleMarker_01 [000F0EE5]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 26
+      ALID - Alias Name = Breadcrumb02
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Specific Reference
+        ALFR - Reference = MS04BreadcrumbToPuzzleMarker_02 [REFR:000F0EE6] (Places XMarker [STAT:0000003B] in LC119MantisLair "Lair of the Mantis" [CELL:00293F1E])   -> REFR MS04BreadcrumbToPuzzleMarker_02 [000F0EE6]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+==== QUST SE_ZW08 [0012C072] (source 3_se_zw_quests_full_dumps.txt)
+  ANAM - Next Alias ID = 102
+  Aliases
+    Reference Alias
+      ALST - Alias ID = 1
+      ALID - Alias Name = Player
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Unique Reference
+        ALUA - Actor = Player "Player" [NPC_:00000007]   -> NPC_ Player [00000007]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 8
+      ALID - Alias Name = PlayerShip
+      FNAM - Flags = 00000000000000000001
+        Create Ref - Temp = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SQ_PlayerShip "Aliases for the Player's Current Ship" [QUST:000174A2]   -> QUST SQ_PlayerShip [000174A2]
+        ALEA - Alias = 000 PlayerShip   -> ALST  [00000000]
+      Match Conditions
+        Conditions
+          Condition
+            CTDA - CTDA
+              Type = 10000000
+              Unused = FF FF FF
+              Comparison Value = 1.000000
+              Function = ShipContainsRef
+              Unused = F9 44
+              Parameter #1 = PlayerRef [PLYR:00000014]   -> PLYR PlayerRef [00000014]
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+              Parameter #3 = -1
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Location Alias
+      ALLS - Alias ID = 15
+      ALID - Alias Name = OrbitLocation
+      FNAM - Flags = 100000001000000000000000000001
+        Reserves Location = 1
+        Stores Text = 1
+        Current Alias System = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      Match Conditions
+        Conditions
+          Condition
+            CTDA - CTDA
+              Type = 10000000
+              Unused = 10 00 00
+              Comparison Value = 0.000000
+              Function = LocationHasKeyword
+              Unused = F8 44
+              Parameter #1 = LocTypeSENotAllowed [KYWD:002253D1]   -> KYWD LocTypeSENotAllowed [002253D1]
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+              Parameter #3 = -1
+      ALSY - Current Alias System = 008 PlayerShip   -> ALST  [00000000]
+      ALKF - Location Type Keyword = LocTypeOrbit [KYWD:00016504]   -> KYWD LocTypeOrbit [00016504]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 62
+      ALID - Alias Name = ----------
+      FNAM - Flags = 01
+        Optional = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 66
+      ALID - Alias Name = MapMarker
+      FNAM - Flags = 010000010000000000001
+        Optional = 1
+        Allow Disabled = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW08_SpaceCell [QUST:0002B8DF]   -> QUST SE_ZW08_SpaceCell [0002B8DF]
+        ALEA - Alias = 009 MapMarker   -> ALST  [00000000]
+      ALLA - Linked Aliases
+        Linked Alias #0
+          Keyword = MapMarkerLinkedRefNameOverride [KYWD:0017FEBA]   -> KYWD MapMarkerLinkedRefNameOverride [0017FEBA]
+          Alias = 098 LegendaryShip   -> ALST  [00000000]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 75
+      ALID - Alias Name = PatrolStartMarker01
+      FNAM - Flags = 010000000000000000001
+        Optional = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW08_SpaceCell [QUST:0002B8DF]   -> QUST SE_ZW08_SpaceCell [0002B8DF]
+        ALEA - Alias = 002 PatrolStartMarker01   -> ALST  [00000000]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 99
+      ALID - Alias Name = PatrolStartMarker02
+      FNAM - Flags = 010000000000000000001
+        Optional = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW08_SpaceCell [QUST:0002B8DF]   -> QUST SE_ZW08_SpaceCell [0002B8DF]
+        ALEA - Alias = 003 PatrolStartMarker02   -> ALST  [00000000]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 100
+      ALID - Alias Name = PatrolStartMarker03
+      FNAM - Flags = 010000000000000000001
+        Optional = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW08_SpaceCell [QUST:0002B8DF]   -> QUST SE_ZW08_SpaceCell [0002B8DF]
+        ALEA - Alias = 004 PatrolStartMarker03   -> ALST  [00000000]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 84
+      ALID - Alias Name = -----------
+      FNAM - Flags = 01
+        Optional = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 98
+      ALID - Alias Name = LegendaryShip
+      FNAM - Flags = 010000000000000000001
+        Optional = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW08_SpaceCell [QUST:0002B8DF]   -> QUST SE_ZW08_SpaceCell [0002B8DF]
+        ALEA - Alias = 005 LegendaryShip   -> ALST  [00000000]
+      ALFV - Forced Voice = SpacerMale03 [VTYP:002A2C75]   -> VTYP SpacerMale03 [002A2C75]
+      Alias Factions
+        ALFC - Faction = PlayerFriendFaction [FACT:00106C31]   -> FACT PlayerFriendFaction [00106C31]
+        ALFC - Faction = SpacerFaction [FACT:0027BB8C]   -> FACT SpacerFaction [0027BB8C]
+      VTCK - Voice Types = SpacerMale03 [VTYP:002A2C75]   -> VTYP SpacerMale03 [002A2C75]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 96
+      ALID - Alias Name = GuardShip01
+      FNAM - Flags = 010000000000001000001
+        Optional = 1
+        Uses Stored Text = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW08_SpaceCell [QUST:0002B8DF]   -> QUST SE_ZW08_SpaceCell [0002B8DF]
+        ALEA - Alias = 006 GuardShip01   -> ALST  [00000000]
+      ALLA - Linked Aliases
+        Linked Alias #0
+          Keyword = NULL - Null Reference [00000000]
+          Alias = 075 PatrolStartMarker01   -> ALST  [00000000]
+      Alias Factions
+        ALFC - Faction = PlayerFriendFaction [FACT:00106C31]   -> FACT PlayerFriendFaction [00106C31]
+        ALFC - Faction = SpacerFaction [FACT:0027BB8C]   -> FACT SpacerFaction [0027BB8C]
+      VTCK - Voice Types = VoicesDialogueScumShip [FLST:002BCB7B]   -> FLST VoicesDialogueScumShip [002BCB7B]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 97
+      ALID - Alias Name = GuardShip02
+      FNAM - Flags = 010000000000001000001
+        Optional = 1
+        Uses Stored Text = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW08_SpaceCell [QUST:0002B8DF]   -> QUST SE_ZW08_SpaceCell [0002B8DF]
+        ALEA - Alias = 007 GuardShip02   -> ALST  [00000000]
+      ALLA - Linked Aliases
+        Linked Alias #0
+          Keyword = NULL - Null Reference [00000000]
+          Alias = 098 LegendaryShip   -> ALST  [00000000]
+      Alias Factions
+        ALFC - Faction = PlayerFriendFaction [FACT:00106C31]   -> FACT PlayerFriendFaction [00106C31]
+        ALFC - Faction = SpacerFaction [FACT:0027BB8C]   -> FACT SpacerFaction [0027BB8C]
+      VTCK - Voice Types = VoicesDialogueSpacerShip [FLST:002BCB80]   -> FLST VoicesDialogueSpacerShip [002BCB80]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 95
+      ALID - Alias Name = GuardShip03
+      FNAM - Flags = 010000000000001000001
+        Optional = 1
+        Uses Stored Text = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW08_SpaceCell [QUST:0002B8DF]   -> QUST SE_ZW08_SpaceCell [0002B8DF]
+        ALEA - Alias = 008 GuardShip03   -> ALST  [00000000]
+      ALLA - Linked Aliases
+        Linked Alias #0
+          Keyword = NULL - Null Reference [00000000]
+          Alias = 77
+      Alias Factions
+        ALFC - Faction = PlayerFriendFaction [FACT:00106C31]   -> FACT PlayerFriendFaction [00106C31]
+        ALFC - Faction = SpacerFaction [FACT:0027BB8C]   -> FACT SpacerFaction [0027BB8C]
+      VTCK - Voice Types = VoicesDialogueScumShip [FLST:002BCB7B]   -> FLST VoicesDialogueScumShip [002BCB7B]
+      ALED - Alias End Marker
+    Ref Collection Alias
+      ALCS - Alias ID = 101
+      ALMI - Max Initial Fill Count = 9
+      ALAM - Unknown = 00 00 00 00
+      Reference Alias
+        ALST - Alias ID = 101
+        ALID - Alias Name = LegendaryShips
+        FNAM - Flags = 0100100101
+          Optional = 1
+          Allow Dead = 1
+          Allow Disabled = 1
+          Allow Reserved = 1
+        ALFG - Orbit Altitude Mult = 0.000000
+        VTCK - Voice Types = NULL - Null Reference [00000000]
+        ALED - Alias End Marker
+==== QUST SE_ZW14 [0005EAF0] (source 3_se_zw_quests_full_dumps.txt)
+  ANAM - Next Alias ID = 104
+  Aliases
+    Reference Alias
+      ALST - Alias ID = 1
+      ALID - Alias Name = Player
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Unique Reference
+        ALUA - Actor = Player "Player" [NPC_:00000007]   -> NPC_ Player [00000007]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 8
+      ALID - Alias Name = PlayerShip
+      FNAM - Flags = 00000000000000000001
+        Create Ref - Temp = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SQ_PlayerShip "Aliases for the Player's Current Ship" [QUST:000174A2]   -> QUST SQ_PlayerShip [000174A2]
+        ALEA - Alias = 000 PlayerShip   -> ALST  [00000000]
+      Match Conditions
+        Conditions
+          Condition
+            CTDA - CTDA
+              Type = 10000000
+              Unused = FF FF FF
+              Comparison Value = 1.000000
+              Function = ShipContainsRef
+              Unused = F9 44
+              Parameter #1 = PlayerRef [PLYR:00000014]   -> PLYR PlayerRef [00000014]
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+              Parameter #3 = -1
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Location Alias
+      ALLS - Alias ID = 15
+      ALID - Alias Name = OrbitLocation
+      FNAM - Flags = 100000001000000000000000000001
+        Reserves Location = 1
+        Stores Text = 1
+        Current Alias System = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      Match Conditions
+        Conditions
+          Condition
+            CTDA - CTDA
+              Type = 10000000
+              Unused = 10 00 00
+              Comparison Value = 0.000000
+              Function = LocationHasKeyword
+              Unused = F8 44
+              Parameter #1 = LocTypeSENotAllowed [KYWD:002253D1]   -> KYWD LocTypeSENotAllowed [002253D1]
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+              Parameter #3 = -1
+      ALSY - Current Alias System = 008 PlayerShip   -> ALST  [00000000]
+      ALKF - Location Type Keyword = LocTypeOrbit [KYWD:00016504]   -> KYWD LocTypeOrbit [00016504]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 62
+      ALID - Alias Name = ----------
+      FNAM - Flags = 01
+        Optional = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 66
+      ALID - Alias Name = MapMarker
+      FNAM - Flags = 010000010000000000001
+        Optional = 1
+        Allow Disabled = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW14_SpaceCell [QUST:0002B8D6]   -> QUST SE_ZW14_SpaceCell [0002B8D6]
+        ALEA - Alias = 009 MapMarker   -> ALST  [00000000]
+      ALLA - Linked Aliases
+        Linked Alias #0
+          Keyword = MapMarkerLinkedRefNameOverride [KYWD:0017FEBA]   -> KYWD MapMarkerLinkedRefNameOverride [0017FEBA]
+          Alias = 098 Legendary Va'ruun Ship   -> ALST  [00000000]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 75
+      ALID - Alias Name = PatrolStartMarker01
+      FNAM - Flags = 010000000000000000001
+        Optional = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW14_SpaceCell [QUST:0002B8D6]   -> QUST SE_ZW14_SpaceCell [0002B8D6]
+        ALEA - Alias = 002 PatrolStartMarker01   -> ALST  [00000000]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 99
+      ALID - Alias Name = PatrolStartMarker02
+      FNAM - Flags = 010000000000000000001
+        Optional = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW14_SpaceCell [QUST:0002B8D6]   -> QUST SE_ZW14_SpaceCell [0002B8D6]
+        ALEA - Alias = 003 PatrolStartMarker02   -> ALST  [00000000]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 100
+      ALID - Alias Name = PatrolStartMarker03
+      FNAM - Flags = 010000000000000000001
+        Optional = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW14_SpaceCell [QUST:0002B8D6]   -> QUST SE_ZW14_SpaceCell [0002B8D6]
+        ALEA - Alias = 004 PatrolStartMarker03   -> ALST  [00000000]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 84
+      ALID - Alias Name = -----------
+      FNAM - Flags = 01
+        Optional = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 98
+      ALID - Alias Name = Legendary Va'ruun Ship
+      FNAM - Flags = 010000000000000000001
+        Optional = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW14_SpaceCell [QUST:0002B8D6]   -> QUST SE_ZW14_SpaceCell [0002B8D6]
+        ALEA - Alias = 005 LegendaryShip   -> ALST  [00000000]
+      Alias Factions
+        ALFC - Faction = PlayerEnemyFaction [FACT:00106C2F]   -> FACT PlayerEnemyFaction [00106C2F]
+        ALFC - Faction = PlayerFriendFaction [FACT:00106C31]   -> FACT PlayerFriendFaction [00106C31]
+        ALFC - Faction = VaruunFaction [FACT:0027872A]   -> FACT VaruunFaction [0027872A]
+      VTCK - Voice Types = VoicesDialogueVaruunZealotsShip [FLST:002BCB71]   -> FLST VoicesDialogueVaruunZealotsShip [002BCB71]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 96
+      ALID - Alias Name = GuardShip01
+      FNAM - Flags = 010000000000001000001
+        Optional = 1
+        Uses Stored Text = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW14_SpaceCell [QUST:0002B8D6]   -> QUST SE_ZW14_SpaceCell [0002B8D6]
+        ALEA - Alias = 006 GuardShip01   -> ALST  [00000000]
+      ALLA - Linked Aliases
+        Linked Alias #0
+          Keyword = NULL - Null Reference [00000000]
+          Alias = 075 PatrolStartMarker01   -> ALST  [00000000]
+      Alias Factions
+        ALFC - Faction = PlayerFriendFaction [FACT:00106C31]   -> FACT PlayerFriendFaction [00106C31]
+        ALFC - Faction = VaruunFaction [FACT:0027872A]   -> FACT VaruunFaction [0027872A]
+      VTCK - Voice Types = VoicesDialogueVaruunZealotsShip [FLST:002BCB71]   -> FLST VoicesDialogueVaruunZealotsShip [002BCB71]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 101
+      ALID - Alias Name = GuardShip02
+      FNAM - Flags = 010000000000001000001
+        Optional = 1
+        Uses Stored Text = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW14_SpaceCell [QUST:0002B8D6]   -> QUST SE_ZW14_SpaceCell [0002B8D6]
+        ALEA - Alias = 007 GuardShip02   -> ALST  [00000000]
+      ALLA - Linked Aliases
+        Linked Alias #0
+          Keyword = NULL - Null Reference [00000000]
+          Alias = 075 PatrolStartMarker01   -> ALST  [00000000]
+      Alias Factions
+        ALFC - Faction = PlayerFriendFaction [FACT:00106C31]   -> FACT PlayerFriendFaction [00106C31]
+        ALFC - Faction = VaruunFaction [FACT:0027872A]   -> FACT VaruunFaction [0027872A]
+      VTCK - Voice Types = VoicesDialogueVaruunZealotsShip [FLST:002BCB71]   -> FLST VoicesDialogueVaruunZealotsShip [002BCB71]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 102
+      ALID - Alias Name = GuardShip03
+      FNAM - Flags = 010000000000001000001
+        Optional = 1
+        Uses Stored Text = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW14_SpaceCell [QUST:0002B8D6]   -> QUST SE_ZW14_SpaceCell [0002B8D6]
+        ALEA - Alias = 008 GuardShip03   -> ALST  [00000000]
+      ALLA - Linked Aliases
+        Linked Alias #0
+          Keyword = NULL - Null Reference [00000000]
+          Alias = 075 PatrolStartMarker01   -> ALST  [00000000]
+      Alias Factions
+        ALFC - Faction = PlayerFriendFaction [FACT:00106C31]   -> FACT PlayerFriendFaction [00106C31]
+        ALFC - Faction = VaruunFaction [FACT:0027872A]   -> FACT VaruunFaction [0027872A]
+      VTCK - Voice Types = VoicesDialogueVaruunZealotsShip [FLST:002BCB71]   -> FLST VoicesDialogueVaruunZealotsShip [002BCB71]
+      ALED - Alias End Marker
+    Ref Collection Alias
+      ALCS - Alias ID = 103
+      ALMI - Max Initial Fill Count = 9
+      ALAM - Unknown = 00 00 00 00
+      Reference Alias
+        ALST - Alias ID = 103
+        ALID - Alias Name = LegendaryShips
+        FNAM - Flags = 0100100101
+          Optional = 1
+          Allow Dead = 1
+          Allow Disabled = 1
+          Allow Reserved = 1
+        ALFG - Orbit Altitude Mult = 0.000000
+        VTCK - Voice Types = NULL - Null Reference [00000000]
+        ALED - Alias End Marker
+==== QUST SE_ZW15 [0005EAEF] (source 3_se_zw_quests_full_dumps.txt)
+  ANAM - Next Alias ID = 104
+  Aliases
+    Reference Alias
+      ALST - Alias ID = 1
+      ALID - Alias Name = Player
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Unique Reference
+        ALUA - Actor = Player "Player" [NPC_:00000007]   -> NPC_ Player [00000007]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 8
+      ALID - Alias Name = PlayerShip
+      FNAM - Flags = 00000000000000000001
+        Create Ref - Temp = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SQ_PlayerShip "Aliases for the Player's Current Ship" [QUST:000174A2]   -> QUST SQ_PlayerShip [000174A2]
+        ALEA - Alias = 000 PlayerShip   -> ALST  [00000000]
+      Match Conditions
+        Conditions
+          Condition
+            CTDA - CTDA
+              Type = 10000000
+              Unused = FF FF FF
+              Comparison Value = 1.000000
+              Function = ShipContainsRef
+              Unused = F9 44
+              Parameter #1 = PlayerRef [PLYR:00000014]   -> PLYR PlayerRef [00000014]
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+              Parameter #3 = -1
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Location Alias
+      ALLS - Alias ID = 15
+      ALID - Alias Name = OrbitLocation
+      FNAM - Flags = 100000001000000000000000000001
+        Reserves Location = 1
+        Stores Text = 1
+        Current Alias System = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      Match Conditions
+        Conditions
+          Condition
+            CTDA - CTDA
+              Type = 10000000
+              Unused = 10 00 00
+              Comparison Value = 0.000000
+              Function = LocationHasKeyword
+              Unused = F8 44
+              Parameter #1 = LocTypeSENotAllowed [KYWD:002253D1]   -> KYWD LocTypeSENotAllowed [002253D1]
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+              Parameter #3 = -1
+      ALSY - Current Alias System = 008 PlayerShip   -> ALST  [00000000]
+      ALKF - Location Type Keyword = LocTypeOrbit [KYWD:00016504]   -> KYWD LocTypeOrbit [00016504]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 62
+      ALID - Alias Name = ----------
+      FNAM - Flags = 01
+        Optional = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 66
+      ALID - Alias Name = MapMarker
+      FNAM - Flags = 010000010000000000001
+        Optional = 1
+        Allow Disabled = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW15_SpaceCell [QUST:0002B8E2]   -> QUST SE_ZW15_SpaceCell [0002B8E2]
+        ALEA - Alias = 009 MapMarker   -> ALST  [00000000]
+      Match Conditions
+        Conditions
+          Condition
+            CTDA - CTDA
+              Type = 10000000
+              Unused = 00 00 00
+              Comparison Value = 1.000000
+              Function = HasRefType
+              Unused = F9 44
+              Parameter #1 = MapMarkerRefType [LCRT:0002271F]   -> LCRT MapMarkerRefType [0002271F]
+              Parameter #2 = 00 00 00 00
+              Run On = Subject
+              Reference = 0
+              Parameter #3 = -1
+      ALLA - Linked Aliases
+        Linked Alias #0
+          Keyword = MapMarkerLinkedRefNameOverride [KYWD:0017FEBA]   -> KYWD MapMarkerLinkedRefNameOverride [0017FEBA]
+          Alias = 098 Legendary Ecliptic Ship   -> ALST  [00000000]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 75
+      ALID - Alias Name = PatrolStartMarker01
+      FNAM - Flags = 010000000000000000001
+        Optional = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW15_SpaceCell [QUST:0002B8E2]   -> QUST SE_ZW15_SpaceCell [0002B8E2]
+        ALEA - Alias = 002 PatrolStartMarker01   -> ALST  [00000000]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 99
+      ALID - Alias Name = PatrolStartMarker02
+      FNAM - Flags = 010000000000000000001
+        Optional = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW15_SpaceCell [QUST:0002B8E2]   -> QUST SE_ZW15_SpaceCell [0002B8E2]
+        ALEA - Alias = 003 PatrolStartMarker02   -> ALST  [00000000]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 100
+      ALID - Alias Name = PatrolStartMarker03
+      FNAM - Flags = 010000000000000000001
+        Optional = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW15_SpaceCell [QUST:0002B8E2]   -> QUST SE_ZW15_SpaceCell [0002B8E2]
+        ALEA - Alias = 004 PatrolStartMarker03   -> ALST  [00000000]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 84
+      ALID - Alias Name = -----------
+      FNAM - Flags = 01
+        Optional = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 98
+      ALID - Alias Name = Legendary Ecliptic Ship
+      FNAM - Flags = 010000000000000000001
+        Optional = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW15_SpaceCell [QUST:0002B8E2]   -> QUST SE_ZW15_SpaceCell [0002B8E2]
+        ALEA - Alias = 005 LegendaryShip   -> ALST  [00000000]
+      ALFV - Forced Voice = EclipticMale01 [VTYP:002BCA4E]   -> VTYP EclipticMale01 [002BCA4E]
+      Alias Factions
+        ALFC - Faction = PlayerFriendFaction [FACT:00106C31]   -> FACT PlayerFriendFaction [00106C31]
+      VTCK - Voice Types = EclipticMale01 [VTYP:002BCA4E]   -> VTYP EclipticMale01 [002BCA4E]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 96
+      ALID - Alias Name = GuardShip01
+      FNAM - Flags = 010000000000001000001
+        Optional = 1
+        Uses Stored Text = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW15_SpaceCell [QUST:0002B8E2]   -> QUST SE_ZW15_SpaceCell [0002B8E2]
+        ALEA - Alias = 006 GuardShip01   -> ALST  [00000000]
+      ALLA - Linked Aliases
+        Linked Alias #0
+          Keyword = NULL - Null Reference [00000000]
+          Alias = 075 PatrolStartMarker01   -> ALST  [00000000]
+      Alias Factions
+        ALFC - Faction = PlayerFriendFaction [FACT:00106C31]   -> FACT PlayerFriendFaction [00106C31]
+        ALFC - Faction = EclipticFaction [FACT:0027028D]   -> FACT EclipticFaction [0027028D]
+      VTCK - Voice Types = VoicesDialogueEclipticShip [FLST:002BCB61]   -> FLST VoicesDialogueEclipticShip [002BCB61]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 101
+      ALID - Alias Name = GuardShip02
+      FNAM - Flags = 010000000000001000001
+        Optional = 1
+        Uses Stored Text = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW15_SpaceCell [QUST:0002B8E2]   -> QUST SE_ZW15_SpaceCell [0002B8E2]
+        ALEA - Alias = 007 GuardShip02   -> ALST  [00000000]
+      ALLA - Linked Aliases
+        Linked Alias #0
+          Keyword = NULL - Null Reference [00000000]
+          Alias = 075 PatrolStartMarker01   -> ALST  [00000000]
+      Alias Factions
+        ALFC - Faction = PlayerFriendFaction [FACT:00106C31]   -> FACT PlayerFriendFaction [00106C31]
+        ALFC - Faction = EclipticFaction [FACT:0027028D]   -> FACT EclipticFaction [0027028D]
+      VTCK - Voice Types = VoicesDialogueEclipticShip [FLST:002BCB61]   -> FLST VoicesDialogueEclipticShip [002BCB61]
+      ALED - Alias End Marker
+    Reference Alias
+      ALST - Alias ID = 102
+      ALID - Alias Name = GuardShip03
+      FNAM - Flags = 010000000000001000001
+        Optional = 1
+        Uses Stored Text = 1
+        External Alias - Linked = 1
+      ALFG - Orbit Altitude Mult = 0.000000
+      External Alias Reference
+        ALEQ - Quest = SE_ZW15_SpaceCell [QUST:0002B8E2]   -> QUST SE_ZW15_SpaceCell [0002B8E2]
+        ALEA - Alias = 008 GuardShip03   -> ALST  [00000000]
+      ALLA - Linked Aliases
+        Linked Alias #0
+          Keyword = NULL - Null Reference [00000000]
+          Alias = 075 PatrolStartMarker01   -> ALST  [00000000]
+      Alias Factions
+        ALFC - Faction = PlayerFriendFaction [FACT:00106C31]   -> FACT PlayerFriendFaction [00106C31]
+        ALFC - Faction = EclipticFaction [FACT:0027028D]   -> FACT EclipticFaction [0027028D]
+      VTCK - Voice Types = VoicesDialogueEclipticShip [FLST:002BCB61]   -> FLST VoicesDialogueEclipticShip [002BCB61]
+      ALED - Alias End Marker
+    Ref Collection Alias
+      ALCS - Alias ID = 103
+      ALMI - Max Initial Fill Count = 9
+      ALAM - Unknown = 00 00 00 00
+      Reference Alias
+        ALST - Alias ID = 103
+        ALID - Alias Name = LegendaryShips
+        FNAM - Flags = 0100100101
+          Optional = 1
+          Allow Dead = 1
+          Allow Disabled = 1
+          Allow Reserved = 1
+        ALFG - Orbit Altitude Mult = 0.000000
+        VTCK - Voice Types = NULL - Null Reference [00000000]
+        ALED - Alias End Marker
+==== QUST SFBGS003_SQ_WantedPosters [FD007A0E] (source 4_wanted_posters_system_quest.txt)
+  ANAM - Next Alias ID = 2
+  Aliases
+    Reference Alias
+      ALST - Alias ID = 0
+      ALID - Alias Name = Player
+      FNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+      ALFG - Orbit Altitude Mult = 0.000000
+      Unique Reference
+        ALUA - Actor = Player "Player" [NPC_:00000007]   -> NPC_ Player [00000007]
+      Alias Spells
+        ALSP - Spell = SFBGS003_abAddPerk_ActivatePoster "Activate Poster" [SPEL:FD00F6CD]   -> SPEL SFBGS003_abAddPerk_ActivatePoster [FD00F6CD]
+      VTCK - Voice Types = NULL - Null Reference [00000000]
+      ALED - Alias End Marker

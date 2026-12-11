@@ -1,0 +1,43 @@
+{
+ "format": "sktr-wp206-answer/1",
+ "answer": "Yes",
+ "branch": "generator writes multi-alias quests (vanilla alias layout)",
+ "quests": {
+  "Fixed": {
+   "layout": "vanilla",
+   "resolved": "4/4",
+   "ok": true
+  },
+  "Order": {
+   "layout": "vanilla",
+   "resolved": "4/4",
+   "ok": true
+  },
+  "Mixed": {
+   "layout": "vanilla",
+   "resolved": "4/4",
+   "ok": true
+  },
+  "NoVtck": {
+   "layout": "noVtck",
+   "resolved": "0/4",
+   "ok": false
+  },
+  "NoAlfg": {
+   "layout": "noAlfg",
+   "resolved": "4/4",
+   "ok": true
+  },
+  "B12": {
+   "layout": "b12",
+   "resolved": "0/4",
+   "ok": false
+  }
+ },
+ "probes": {
+  "noVtck": "broken",
+  "noAlfg": "resolves",
+  "b12": "broken"
+ },
+ "log_sha_note": "computed from tests/gates/WP-206/fixtures/session-good.user.log"
+}

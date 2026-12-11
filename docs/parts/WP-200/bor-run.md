@@ -21,7 +21,9 @@ each, marked `; PLANTED: <class>` on the error line (syntax, reserved word `Leng
 unknown function, argument count, undeclared guard, SelfOnly call on another object, instance call from a Global
 function, object type mismatch). Plus 5 probes (`samples\probes\SkTr200Q\`, 4 questions and their support script) whose CK behaviour is unknown; they are
 reported, never counted. The cloud list is `tests\gates\WP-200\results\cloud.csv` (leaf-wp-200.1 G11). A sample
-matches when both lists give the same verdict and, for a failure, the same first error line.
+matches when both lists give the same verdict and, for a failure, the same lowest error line (both lists record a
+failing script's error on its lowest line, since 2026-12-11: the CK prints errors in pass order, not by line; the CK
+list can be re-derived from the logs with `node tools\gates\wp-200\ck-run.mjs --from-logs <ck-logs> --results <csv>`).
 
 ## Steps
 
@@ -101,8 +103,8 @@ Gates: all (re-verify)
   its log (`-i=`) and at S2.
 - A planted sample passes in the CK: the CK does not treat that construct as an error; the cloud checker is stricter
   there. Record it (DIFF) and leave the sample as it is.
-- Same verdict, other line: the CK reports the error elsewhere (usually a syntax error reported on the next token).
-  It is a DIFF under the strict rule; note it in the report, the orchestrator decides whether the answer stands.
+- Same verdict, other line: the CK reports the error elsewhere (usually a syntax error reported on the next token,
+  or a second error on an earlier line). It is a DIFF under the strict rule; note it in the report, the orchestrator decides whether the answer stands.
 - The probes never change the answer; their CK result is what WP-200 wants to learn from them (Q01 unqualified sibling
   type, Q02 latent call inside LockGuard, Q03 Protected call from an unrelated script, Q04 a RequiresGuard variable
   written outside its guard).

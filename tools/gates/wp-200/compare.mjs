@@ -2,8 +2,11 @@
 // WP-200: compares the cloud checker's result list with the CK compiler's on the 20 samples of samples.json.
 //   --cloud <csv> --ck <csv> [--samples <samples.json>] [--must-flag <n>]
 // Both lists use the columns file,verdict,line,col,message (tools/papyrus-check/lib.mjs). A sample matches when both
-// lists have a row for it, the verdicts are equal, and for FAIL the first error line is equal (columns are not compared:
-// the CK counts them from 0, Caprica from 1). Every sample of the 20 must match. Probe rows, when both lists have them,
+// lists have a row for it, the verdicts are equal, and for FAIL the recorded error line is equal (columns are not
+// compared: the CK counts them from 0, Caprica from 1). Both lists record a failing script's LOWEST error line
+// (tools/papyrus-check/lib.mjs lowestError), not the first one printed: both compilers print errors in pass order, not
+// line order (the CK printed P07's (12,2) before (11,11) on bor, 2026-12-11), so "first printed" compared pass order.
+// tools/gates/wp-200/compare-all-errors.mjs compares every error line in the cloud. Every sample of the 20 must match. Probe rows, when both lists have them,
 // are printed as INFO lines and never decide the result.
 // Prints one line per sample (SAME or DIFF), then RESULTS MATCH samples=20, or exits 1 with RESULTS DIFFER diffs=<k>.
 // --must-flag <n> is the positive control: exit 0 with CONTROL FLAGGED MISMATCH only when exactly n samples differ.

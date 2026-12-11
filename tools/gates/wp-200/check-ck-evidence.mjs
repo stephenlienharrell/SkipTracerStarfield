@@ -4,12 +4,15 @@
 //     docs/toolchain.md), its SHA-256, the flags file, "no -release, no -final", 20 samples and the probes;
 //   - one log per sample and probe, each with COMMAND, CWD and EXIT, the command naming PapyrusCompiler.exe, the sample
 //     file, -f= and -i=, and never -release or -final;
-//   - ck-results.csv has one row per sample and probe with verdict PASS or FAIL.
+//   - ck-results.csv has one row per sample and probe with verdict PASS or FAIL, and every row is exactly what the log
+//     says (ck-run.mjs rowFromLog: the verdict, and for FAIL the error on the lowest line), so the list cannot be edited
+//     by hand and a list re-derived with ck-run.mjs --from-logs after a rule change is checked against the raw output.
 //   [--evidence <dir>] (default tests/gates/WP-200/evidence). Prints CK EVIDENCE OK logs=<n>.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { REPO_ROOT, loadSamples, finish } from "./lib.mjs";
 import { readResults } from "../../papyrus-check/lib.mjs";
+import { rowFromLog, logNameOf } from "./ck-run.mjs";
 
 const argv = process.argv.slice(2);
 const ev = path.resolve(REPO_ROOT, argv.includes("--evidence") ? argv[argv.indexOf("--evidence") + 1] : path.join("tests", "gates", "WP-200", "evidence"));
@@ -44,8 +47,14 @@ else {
   const rows = new Map(readResults(csv).map((r) => [r.file.toLowerCase(), r]));
   for (const e of entries) {
     const r = rows.get(e.file.toLowerCase());
-    if (!r) fails.push(`no CK row for ${e.id}`);
-    else if (!["PASS", "FAIL"].includes(r.verdict)) fails.push(`${e.id}: verdict ${r.verdict}`);
+    if (!r) { fails.push(`no CK row for ${e.id}`); continue; }
+    if (!["PASS", "FAIL"].includes(r.verdict)) fails.push(`${e.id}: verdict ${r.verdict}`);
+    const lf = path.join(logs, logNameOf(e));
+    if (!existsSync(lf)) continue;
+    const want = rowFromLog(e, readFileSync(lf, "utf8"));
+    const got = [r.verdict, r.line ?? "", r.col ?? "", r.message ?? ""].join("|");
+    const exp = [want.verdict, want.line ?? "", want.col ?? "", want.message ?? ""].join("|");
+    if (got !== exp) fails.push(`${e.id}: ck-results.csv row '${got}' is not what its log says '${exp}' (re-derive: node tools/gates/wp-200/ck-run.mjs --from-logs <evidence>/ck-logs --results <evidence>/ck-results.csv)`);
   }
 }
 finish(fails, `CK EVIDENCE OK logs=${entries.length}`);

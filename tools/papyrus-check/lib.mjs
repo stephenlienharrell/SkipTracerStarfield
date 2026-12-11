@@ -99,8 +99,31 @@ export function parseCkOutput(out) {
   return { errors, succeeded: summary ? Number(summary[1]) : null, failed: summary ? Number(summary[2]) : null };
 }
 
+// The error a result list records for a failing script: the one on the LOWEST line (then lowest column) among that
+// script's own errors, not the first one printed. Both compilers print their errors in the order of their passes, not
+// by line: the CK compiler printed P07's guard-access error (12,2) before the undeclared guard (11,11), and Caprica
+// prints C08's lock-use error (24) before the guard declaration errors (12, 7) (WP-200 bor run, 2026-12-11). The
+// lowest line is the same on both sides whenever both find the same set of errors, whatever their pass order.
+export function lowestError(errors) {
+  let best = null;
+  for (const e of errors) if (!best || e.line < best.line || (e.line === best.line && e.col < best.col)) best = e;
+  return best;
+}
+
+// Does a diagnostic's file name this script? The CK compiler prints absolute Windows paths (or paths relative to its
+// working folder), Caprica paths relative to the namespace root. Compared as forward-slash, lower-case paths: the
+// diagnostic path (joined to cwd when relative) must end with "/" + the script's repo-relative path. Pure string work,
+// so it gives the same answer on Linux for a log written on Windows (ck-run.mjs --from-logs).
+export function diagIsFile(diagFile, cwd, repoRelFile) {
+  const norm = (p) => String(p).replace(/\\/g, "/").toLowerCase();
+  const abs = /^([a-z]:)?\//i.test(norm(diagFile)) ? norm(diagFile) : norm(cwd).replace(/\/$/, "") + "/" + norm(diagFile).replace(/^\.\//, "");
+  const want = "/" + norm(repoRelFile).replace(/^\/+/, "");
+  return abs.endsWith(want);
+}
+
 // Result lists (cloud and CK): CSV, one row per script, header file,verdict,line,col,message. file is repo-relative
-// with forward slashes; verdict PASS or FAIL; line/col of the first error in that script (empty when PASS).
+// with forward slashes; verdict PASS or FAIL; line/col/message of the script's error on the lowest line (lowestError;
+// empty when PASS).
 export const RESULT_HEADER = "file,verdict,line,col,message";
 function csvCell(s) {
   const v = String(s ?? "");

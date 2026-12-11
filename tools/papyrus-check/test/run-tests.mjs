@@ -4,7 +4,7 @@
 // mismatches reported), the Caprica and CK diagnostic parsers (formats seen in this WP and in WP-002's bor logs), and the
 // result-list writer and reader (quoting round trip). Prints PAPYRUS CHECK TESTS OK tests=<n>.
 import path from "node:path";
-import { scriptNameOf, namespaceRoot, parseCapricaOutput, parseCkOutput, writeResults, parseCsvLine, RESULT_HEADER } from "../lib.mjs";
+import { scriptNameOf, namespaceRoot, parseCapricaOutput, parseCkOutput, lowestError, diagIsFile, writeResults, parseCsvLine, RESULT_HEADER } from "../lib.mjs";
 
 const fails = [];
 let n = 0;
@@ -53,6 +53,22 @@ eq("ck errors", ck.errors.map((e) => [e.file, e.line, e.col]), [["<unknown>", 0,
 eq("ck summary", [ck.succeeded, ck.failed], [0, 1]);
 const ok = parseCkOutput("Compiling \"SkTr\\Log.psc\"...\r\nCompilation succeeded.\r\n\r\nBatch compile of 1 files finished. 1 succeeded, 0 failed.\r\n");
 eq("ck success", [ok.errors.length, ok.succeeded, ok.failed], [0, 1, 0]);
+
+// the recorded error is the one on the lowest line, whatever the print order (CK output of WP-200 P07 on bor)
+const p07 = parseCkOutput([
+  "E:\\SkipTracerDev\\repo\\tests\\gates\\WP-200\\samples\\planted\\SkTr200_P07_UndeclaredGuard.psc(12,2): variable iCount requires guard countguard to be locked",
+  "E:\\SkipTracerDev\\repo\\tests\\gates\\WP-200\\samples\\planted\\SkTr200_P07_UndeclaredGuard.psc(12,2): variable iCount requires guard countguard to be locked",
+  "E:\\SkipTracerDev\\repo\\tests\\gates\\WP-200\\samples\\planted\\SkTr200_P07_UndeclaredGuard.psc(11,11): guard ListGuard is undefined",
+].join("\r\n"));
+eq("lowest line wins over print order", [lowestError(p07.errors).line, lowestError(p07.errors).message], [11, "guard ListGuard is undefined"]);
+eq("lowest column on the same line", lowestError([{ line: 3, col: 9 }, { line: 3, col: 2 }]).col, 2);
+eq("no errors, no lowest", lowestError([]), null);
+const rel07 = "tests/gates/WP-200/samples/planted/SkTr200_P07_UndeclaredGuard.psc";
+eq("diag file: absolute Windows path", diagIsFile(p07.errors[0].file, "E:\\SkipTracerDev\\repo\\tests\\gates\\WP-200\\samples\\planted", rel07), true);
+eq("diag file: relative to the working folder", diagIsFile("SkTr\\Log.psc", "E:\\SkipTracerDev\\repo\\scripts\\Source", "scripts/Source/SkTr/Log.psc"), true);
+eq("diag file: POSIX relative", diagIsFile("SkTr/Log.psc", "/r/scripts/Source/", "scripts/Source/SkTr/Log.psc"), true);
+eq("diag file: another script", diagIsFile("E:\\x\\scripts\\Source\\SkTr\\Debug.psc", "E:\\x", "scripts/Source/SkTr/Log.psc"), false);
+eq("diag file: a name that only ends the same", diagIsFile("E:\\x\\scripts\\Source\\SkTr\\MyLog.psc", "E:\\x", "scripts/Source/SkTr/Log.psc"), false);
 
 // result list round trip
 const text = writeResults([{ file: "a/b.psc", verdict: "PASS" }, { file: "c.psc", verdict: "FAIL", line: 3, col: 1, message: "Too many arguments, \"x\"" }]);

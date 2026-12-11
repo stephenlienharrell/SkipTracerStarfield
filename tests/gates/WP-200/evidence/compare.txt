@@ -5,22 +5,22 @@ SAME C04 clean cloud=PASS ck=PASS scripts/Source/SkTr/Core/ManagerQuest.psc
 SAME C05 clean cloud=PASS ck=PASS scripts/Source/SkTr/Test/DebugCmd.psc
 SAME C06 clean cloud=PASS ck=PASS scripts/Source/SkTr/Settings.psc
 SAME C07 clean cloud=PASS ck=PASS scripts/Source/SkTr/MemoryQuest.psc
-DIFF C08 clean cloud=PASS ck=FAIL@7 tests/gates/WP-200/samples/clean/SkTr200_C08_Guards.psc  ck: guard ListGuard is not protecting any variables or auto properties
+SAME C08 clean cloud=FAIL@7 ck=FAIL@7 tests/gates/WP-200/samples/clean/SkTr200_C08_Guards.psc
 SAME C09 clean cloud=PASS ck=PASS tests/gates/WP-200/samples/clean/SkTr200_C09_Structs.psc
 SAME C10 clean cloud=PASS ck=PASS tests/gates/WP-200/samples/clean/SkTr200_C10_Expressions.psc
 SAME P01 planted cloud=FAIL@7 ck=FAIL@7 tests/gates/WP-200/samples/planted/SkTr200_P01_Syntax.psc
 SAME P02 planted cloud=FAIL@8 ck=FAIL@8 tests/gates/WP-200/samples/planted/SkTr200_P02_ReservedLength.psc
-SAME P03 planted cloud=FAIL@7 ck=FAIL@7 tests/gates/WP-200/samples/planted/SkTr200_P03_TypeMismatch.psc
+SAME P03 planted cloud=FAIL@6 ck=FAIL@6 tests/gates/WP-200/samples/planted/SkTr200_P03_TypeMismatch.psc
 SAME P04 planted cloud=FAIL@8 ck=FAIL@8 tests/gates/WP-200/samples/planted/SkTr200_P04_UndefinedVariable.psc
 SAME P05 planted cloud=FAIL@6 ck=FAIL@6 tests/gates/WP-200/samples/planted/SkTr200_P05_UnknownFunction.psc
 SAME P06 planted cloud=FAIL@7 ck=FAIL@7 tests/gates/WP-200/samples/planted/SkTr200_P06_ArgumentCount.psc
-DIFF P07 planted cloud=FAIL@11 ck=FAIL@12 tests/gates/WP-200/samples/planted/SkTr200_P07_UndeclaredGuard.psc  ck: variable iCount requires guard countguard to be locked
+SAME P07 planted cloud=FAIL@11 ck=FAIL@11 tests/gates/WP-200/samples/planted/SkTr200_P07_UndeclaredGuard.psc
 SAME P08 planted cloud=FAIL@9 ck=FAIL@9 tests/gates/WP-200/samples/planted/SkTr200_P08_SelfOnlyCall.psc
 SAME P09 planted cloud=FAIL@11 ck=FAIL@11 tests/gates/WP-200/samples/planted/SkTr200_P09_GlobalCallsInstance.psc
 SAME P10 planted cloud=FAIL@6 ck=FAIL@6 tests/gates/WP-200/samples/planted/SkTr200_P10_ObjectTypeMismatch.psc
-INFO probe Q01 cloud=FAIL@4 ck=PASS tests/gates/WP-200/samples/probes/SkTr200Q/Q01_SiblingType.psc
+INFO probe Q01 cloud=PASS ck=PASS tests/gates/WP-200/samples/probes/SkTr200Q/Q01_SiblingType.psc
 INFO probe Q02 cloud=PASS ck=PASS tests/gates/WP-200/samples/probes/SkTr200Q/Q02_LatentInGuard.psc
 INFO probe Q03 cloud=FAIL@8 ck=FAIL@8 tests/gates/WP-200/samples/probes/SkTr200Q/Q03_ProtectedCall.psc  ck: Cannot access Protected function Pacify declared in companioncrimeresponsescript
-INFO probe Q04 cloud=PASS ck=FAIL@10 tests/gates/WP-200/samples/probes/SkTr200Q/Q04_UnguardedAccess.psc  ck: variable iCount requires guard countguard to be locked
+INFO probe Q04 cloud=FAIL@10 ck=FAIL@10 tests/gates/WP-200/samples/probes/SkTr200Q/Q04_UnguardedAccess.psc  ck: variable iCount requires guard countguard to be locked
 INFO probe Q00 cloud=PASS ck=PASS tests/gates/WP-200/samples/probes/SkTr200Q/Helper.psc
-RESULTS DIFFER diffs=2 samples=20
+RESULTS MATCH samples=20

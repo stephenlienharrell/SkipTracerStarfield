@@ -6,21 +6,21 @@ scripts/Source/SkTr/Core/ManagerQuest.psc,PASS,,,
 scripts/Source/SkTr/Test/DebugCmd.psc,PASS,,,
 scripts/Source/SkTr/Settings.psc,PASS,,,
 scripts/Source/SkTr/MemoryQuest.psc,PASS,,,
-tests/gates/WP-200/samples/clean/SkTr200_C08_Guards.psc,PASS,,,
+tests/gates/WP-200/samples/clean/SkTr200_C08_Guards.psc,FAIL,7,7,guard ListGuard is not protecting any variables or auto properties
 tests/gates/WP-200/samples/clean/SkTr200_C09_Structs.psc,PASS,,,
 tests/gates/WP-200/samples/clean/SkTr200_C10_Expressions.psc,PASS,,,
 tests/gates/WP-200/samples/planted/SkTr200_P01_Syntax.psc,FAIL,7,63,Syntax error! Expected ')' got 'EOL'.
 tests/gates/WP-200/samples/planted/SkTr200_P02_ReservedLength.psc,FAIL,8,6,Syntax error! Expected 'Identifier' got 'Length'.
-tests/gates/WP-200/samples/planted/SkTr200_P03_TypeMismatch.psc,FAIL,7,15,No implicit conversion from 'string' to 'int' exists!
+tests/gates/WP-200/samples/planted/SkTr200_P03_TypeMismatch.psc,FAIL,6,10,function Reset cannot override function defined in Quest because functions defined in non-native scripts cannot override functions in native scripts
 tests/gates/WP-200/samples/planted/SkTr200_P04_UndefinedVariable.psc,FAIL,8,2,Unresolved identifier 'iMissing'!
 tests/gates/WP-200/samples/planted/SkTr200_P05_UnknownFunction.psc,FAIL,6,9,Unresolved function name 'AddCredits'!
 tests/gates/WP-200/samples/planted/SkTr200_P06_ArgumentCount.psc,FAIL,7,2,"Too many arguments passed to 'StartTimer': 3 given, it takes 2!"
-tests/gates/WP-200/samples/planted/SkTr200_P07_UndeclaredGuard.psc,FAIL,11,12,Unresolved identifier 'ListGuard'!
+tests/gates/WP-200/samples/planted/SkTr200_P07_UndeclaredGuard.psc,FAIL,11,12,guard ListGuard is undefined
 tests/gates/WP-200/samples/planted/SkTr200_P08_SelfOnlyCall.psc,FAIL,9,13,Function 'StartTimer' is SelfOnly and can only be called on Self!
 tests/gates/WP-200/samples/planted/SkTr200_P09_GlobalCallsInstance.psc,FAIL,11,2,You cannot call non-global functions from within a global function. 'Bump' is not a global function.
 tests/gates/WP-200/samples/planted/SkTr200_P10_ObjectTypeMismatch.psc,FAIL,6,22,No implicit conversion from 'Actor' to 'SkTr:Log' exists!
-tests/gates/WP-200/samples/probes/SkTr200Q/Q01_SiblingType.psc,FAIL,4,3,Unable to resolve type 'Helper'!
+tests/gates/WP-200/samples/probes/SkTr200Q/Q01_SiblingType.psc,PASS,,,
 tests/gates/WP-200/samples/probes/SkTr200Q/Q02_LatentInGuard.psc,PASS,,,
 tests/gates/WP-200/samples/probes/SkTr200Q/Q03_ProtectedCall.psc,FAIL,8,16,Function 'Pacify' is Protected and can only be called from 'CompanionCrimeResponseScript' or a script that extends it!
-tests/gates/WP-200/samples/probes/SkTr200Q/Q04_UnguardedAccess.psc,PASS,,,
+tests/gates/WP-200/samples/probes/SkTr200Q/Q04_UnguardedAccess.psc,FAIL,10,2,variable iCount requires guard CountGuard to be locked
 tests/gates/WP-200/samples/probes/SkTr200Q/Helper.psc,PASS,,,

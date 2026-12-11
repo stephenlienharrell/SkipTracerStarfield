@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // leaf-wp-200.1 G14b: proves the leaf-wp-200.2 gate scripts in the cloud before bor runs them.
 //   1. ck-run.mjs with the fake compiler behind a shell wrapper named PapyrusCompiler.exe (POSIX only) writes evidence that check-ck-evidence.mjs accepts;
-//   2. positive control: the same evidence with "-release" added to one log's command is rejected;
+//   2. positive controls: the same evidence with "-release" added to one log's command is rejected, and so is evidence
+//      whose ck-results.csv row was edited away from what its log says (the row must be re-derived from the log);
 //   3. record-answer.mjs writes Yes for the equal fixture list and No for the mismatch fixture, and its check mode
 //      accepts the written file and rejects a file whose answer was edited.
 // Prints BOR GATES OK.
@@ -37,6 +38,18 @@ try {
     writeFileSync(lf, readFileSync(lf, "utf8").replace(/^(COMMAND=.*)$/m, "$1 -release"));
     const no = node("check-ck-evidence.mjs", ["--evidence", bad]);
     if (no.status === 0 || !/-release\/-final used/.test(no.stderr)) fails.push("check-ck-evidence accepted a -release command");
+    const edited = path.join(tmp, "evidence-edited");
+    cpSync(ev, edited, { recursive: true });
+    const csvFile = path.join(edited, "ck-results.csv");
+    const csvText = readFileSync(csvFile, "utf8");
+    const flipped = csvText.replace(/^(tests\/gates\/WP-200\/samples\/planted\/[^,]+),FAIL,(\d+),/m, (m0, f, l) => `${f},FAIL,${Number(l) + 1},`);
+    if (flipped === csvText) fails.push("positive control: no planted FAIL row to edit");
+    writeFileSync(csvFile, flipped);
+    const ed = node("check-ck-evidence.mjs", ["--evidence", edited]);
+    if (ed.status === 0 || !/is not what its log says/.test(ed.stderr)) fails.push("check-ck-evidence accepted a hand-edited ck-results.csv row");
+    const rederived = node("ck-run.mjs", ["--from-logs", path.join(edited, "ck-logs"), "--results", csvFile]);
+    const again = node("check-ck-evidence.mjs", ["--evidence", edited]);
+    if (rederived.status !== 0 || again.status !== 0) fails.push(`ck-run --from-logs did not restore the list: ${(rederived.stdout + rederived.stderr + again.stderr).trim().split("\n").slice(-2).join(" | ")}`);
   }
   const cloud = path.join("tests", "gates", "WP-200", "results", "cloud.csv");
   const yes = path.join(tmp, "yes.md"), noFile = path.join(tmp, "no.md");

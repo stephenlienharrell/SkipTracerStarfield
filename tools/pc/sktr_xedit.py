@@ -260,6 +260,22 @@ def cmd_run(args) -> int:
         time.sleep(2)
 
     after = overwrite_files(overwrite)
+    if args.build_refs and after:
+        # With references built, SF1Edit saves its reference cache next to itself; under MO2's VFS that lands in
+        # overwrite\SF1Edit Cache\*.refcache (bor 2026-12-11, WP-010 RefBy). Only that cache is moved out, to
+        # E:\SkipTracerDev\xedit-refcache\<stamp>\ (nothing is deleted); anything else still fails the run.
+        cache = [f for f in after if re.fullmatch(r"SF1Edit Cache[\\/][^\\/]+\.refcache", f, re.I)]
+        if cache:
+            dest = dev_path("xedit-refcache", timestamp())
+            guard_write(dest)
+            dest.mkdir(parents=True, exist_ok=True)
+            for f in cache:
+                shutil.move(str(overwrite / f), str(dest / Path(f).name))
+            cdir = overwrite / "SF1Edit Cache"
+            if cdir.is_dir() and not any(cdir.iterdir()):
+                cdir.rmdir()
+            print("REFCACHE MOVED %d -> %s" % (len(cache), dest))
+            after = overwrite_files(overwrite)
     if after:
         print("OVERWRITE NOT EMPTY AFTER RUN (%d):" % len(after), file=sys.stderr)
         for f in after:

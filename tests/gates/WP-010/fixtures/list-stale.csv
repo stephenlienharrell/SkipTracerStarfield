@@ -1,0 +1,129 @@
+# WP-010 lookup list (leaf-wp-010.1). One row per lookup item of the WP-010 Outputs and Added outputs lines; the
+# clause column names the clause in tests/gates/WP-010/clause-map.md that the item answers. tools/xedit/make-wp010-lookups.mjs
+# turns this list into the read-only SF1Edit scripts SkTr_WP010Records.pas (kinds edid, prefix, contains, has, haskw,
+# hasvalue, childof), SkTr_WP010Refs.pas (refs, cellrefs) and SkTr_WP010RefBy.pas (refby; run with --build-refs).
+# childof: records of sig in the child group of the quest(s) whose whole EditorID is the target, whatever their names.
+# Matching is case-insensitive. target: "a/b" = a or b; "a+b" = a and b (each part may hold "/" alternatives);
+# edid matches the whole EditorID, prefix its start, contains a substring. sig "A/B" searches several signatures.
+# dump: ";"-separated top-level elements of the winning override written under each match ("*" = whole record).
+# cell (refs only): tokens the cell EditorID must hold. limit: most matches reported per item.
+id,clause,item,kind,sig,target,cell,dump,limit,notes
+CRIME-FACTIONS,crime-factions,every faction that tracks crime (has crime values),has,FACT,CRVA,,DATA;CRVA,300,crime factions carry a CRVA crime-values element
+CRIME-FACTIONS-NAMED,crime-factions,crime factions by EditorID (CrimeFaction*),prefix,FACT,CrimeFaction,,DATA;CRVA,100,names from vanilla script properties (CrimeFactionUC etc.)
+SEC-NEWATLANTIS,security-factions,New Atlantis / UC security,contains,FACT,UC/NewAtlantis/Vanguard+Security/Guard/Marshal/Police,,DATA,40,
+SEC-AKILA,security-factions,Akila City security (Freestar Rangers),contains,FACT,Akila/Freestar/Ranger+Security/Guard/Ranger/Faction,,DATA,40,
+SEC-NEON,security-factions,Neon security (Ryujin / Neon),contains,FACT,Neon/Ryujin/Volii+Security/Guard,,DATA,40,
+SEC-CYDONIA,security-factions,Cydonia security,contains,FACT,Cydonia/Deimos+Security/Guard,,DATA,40,
+SEC-THEWELL,security-factions,The Well security,contains,FACT,Well+Security/Guard,,DATA,40,
+SEC-PARADISO,security-factions,Paradiso security,contains,FACT,Paradiso+Security/Guard,,DATA,40,
+SEC-REDMILE,security-factions,Red Mile security,contains,FACT,RedMile+Security/Guard,,DATA,40,
+SEC-GAGARIN,security-factions,Gagarin security,contains,FACT,Gagarin+Security/Guard/Militia,,DATA,40,
+SEC-HOPETOWN,security-factions,HopeTown security,contains,FACT,HopeTown/HT_+Security/Guard,,DATA,40,
+SEC-THEKEY,security-factions,The Key (Crimson Fleet) guards,contains,FACT,TheKey/CF_Key/CFKey/CrimsonFleet+Guard/Security/Faction,,DATA,40,
+SEC-ECSCONSTANT,security-factions,ECS Constant security,contains,FACT,ECSConstant/Constant+Security/Guard,,DATA,40,
+SEC-DAZRA,security-factions,Dazra guards (Shattered Space),contains,FACT,Dazra/Varuun+Guard/Security,,DATA,40,
+SEC-ALL,security-factions,every faction named Security or Guard (cross-check for the per-city rows),contains,FACT,Security/Guard,,,300,
+SCR-WANTEDPOSTER,script-wantedposter,records carrying SFBGS003_WantedPosterQuestScript,hasvalue,QUST,SFBGS003:SFBGS003_WantedPosterQuestScript/SFBGS003_WantedPosterQuestScript,,VMAD,20,source read in the cloud (research/xedit-lookups/7_script_sources.md)
+SCR-SQWANTEDPOSTERS,script-sqwantedposters,records carrying SFBGS003_SQ_WantedPostersQuestScript,hasvalue,QUST,SFBGS003:SFBGS003_SQ_WantedPostersQuestScript/SFBGS003_SQ_WantedPostersQuestScript,,VMAD,5,source read in the cloud
+SCR-SQBOUNTY,script-sqbounty,records carrying SFBGS003_SQ_Bounty_QuestScript,hasvalue,QUST,SFBGS003_SQ_Bounty_QuestScript/SFBGS003:SFBGS003_SQ_Bounty_QuestScript,,VMAD,20,source read in the cloud
+SCR-AFFINITY,script-affinity,records carrying CompanionAffinityScript,hasvalue,QUST/NPC_,CompanionAffinityScript,,,20,source read in the cloud; first pass found it on four companion NPC_ records
+SCR-AFFINITYEVENTS,g34-affinity,records carrying companionaffinityeventsscript,hasvalue,QUST,CompanionAffinityEventsScript,,,10,source read in the cloud; first pass found it on SQ_Companions
+Q-CF01,cf-questline,Deep Cover,edid,QUST,CF01,,Stages;Objectives,1,
+Q-CF02,cf-questline,Rook Meets King (CF02 done stage),edid,QUST,CF02,,Stages;Objectives,1,
+Q-CF03,cf-questline,Echoes of the Past,edid,QUST,CF03,,Stages,1,
+Q-CF04,cf-questline,Breaking the Bank,edid,QUST,CF04,,Stages,1,
+Q-CF05,cf-questline,The Best There Is,edid,QUST,CF05,,Stages,1,
+Q-CF06,cf-questline,Absolute Power (also for the ABS-PWR save),edid,QUST,CF06,,Stages,1,
+Q-CF07,cf-questline,Eye of the Storm,edid,QUST,CF07,,Stages,1,
+Q-CF08-FLEET,cf-endings,Legacy's End (Fleet ending),edid,QUST,CF08_Fleet,,Stages;Objectives,1,
+Q-CF08-SYSDEF,cf-endings,Legacy's End (SysDef ending),edid,QUST,CF08_SysDef,,Stages;Objectives,1,
+Q-CF-MAIN,cf-endings,Crimson Fleet controller and post-quest coverage,edid,QUST,CF_Main/CF_Post,,Stages;VMAD,2,
+Q-CFSD01,burden-of-proof,Burden of Proof outcomes,edid,QUST,CFSD01,,Stages;Objectives,1,
+Q-VIGILANCE,vigilance-brig,Vigilance brig and Vigilance assault quests,prefix,QUST,LC082/LC088_Vigilance,,Stages,10,
+Q-MQ204,mq204,High Price to Pay,edid,QUST,MQ204,,Stages,1,
+Q-ENTANGLED,entangled,Entangled,edid,QUST,MQ207C,,Stages,1,
+Q-REVELATION,revelation,Revelation,edid,QUST,MQ302b,,Stages,1,
+Q-UNITY,unity,One Giant Leap (MQ305) and Unity (MQ206B),edid,QUST,MQ305/MQ206B,,Stages,2,
+Q-KRYX,kryx-assaults,Crimson Fleet final battle assaults (LC088_Key / LC088_Space),prefix,QUST,LC088,,Stages,10,"mapping of ""Kryx's Legacy assaults"" to LC088 is [Inferred]"
+Q-SCALEDCITADEL,scaled-citadel,The Scaled Citadel (Shattered Space),contains,QUST,Citadel,,Stages,10,ShatteredSpace.esm only if owned
+Q-CAPTAINSBOUNTY,captains-bounty,Captain's Bounty,edid,QUST,Hope02,,Stages,1,
+Q-EXORCISM,exorcism,Exorcism,edid,QUST,City_ER_Exorcism,,Stages,1,
+Q-MQ105,all-that-money,All That Money Can Buy,edid,QUST,MQ105,,Stages,1,
+Q-MQ202,no-sudden-moves,No Sudden Moves,edid,QUST,MQ202,,Stages,1,
+Q-MATHIS,mathis,Mathis Castillo (crew quest and the brig/assault quests that hold him),edid,QUST,CREW_EliteCrew_MathisCastillo/CF08_Fleet_Misc,,Stages,2,
+NPC-MATHIS,mathis,Mathis Castillo NPC,edid,NPC_,Crew_Elite_MathisCastillo,,,1,first pass 00018947
+Q-RAKE,rake,Rake (the CF02 boarding quest that holds him),edid,QUST,BE_CF02_Ragana_BoardingQuest,,Stages,1,
+NPC-RAKE,rake,Rake NPC,contains,NPC_,Rake,,,10,
+Q-ESTELLE,estelle-blame,Estelle blame (assault on The Key and Fleet post-quest),edid,QUST,LC088_Key/CF08_Fleet_Misc,,Stages,2,
+Q-RONHOPE,ron-hope,Ron Hope (Freestar FC03 and FC09),edid,QUST,FC03/FC09,,Stages,2,
+NPC-RONHOPE,ron-hope,Ron Hope NPC,contains,NPC_,RonHope,,,5,
+Q-RYUJIN,ryujin-outcomes,Ryujin Industries outcomes,edid,QUST,RI05/RI06/RI07/RI08/RI08_PostQuest,,Stages,5,
+Q-UNEARTHED,unearthed,Unearthed,edid,QUST,MQ301,,Stages,1,
+Q-INTERDICTION,starborn-interdiction,Starborn cruise interdiction,contains,QUST,SE_JG04_B+Starborn/Interdi,,Stages,10,Free Lanes update quests SFFL_SE_JG04_B_*
+Q-WANTED-SE,trait-wanted,SE_Player_KT_Trait_Wanted* quests,prefix,QUST,SE_Player_KT_Trait_Wanted,,Stages,10,
+GLOB-WANTED-CHANCE,trait-wanted-globals,chance globals of the Wanted space encounters (G-08 retired by D162; kept for the record),contains,GLOB,KT_Trait_Wanted/TraitWanted,,,20,
+KIOSK-TRACKERS-BASE,trackers-kiosk,Trackers / bounty kiosk base objects,contains,TERM/ACTI/FURN,Bounty/ClearBounty/TrackersAlliance/TA_+Kiosk/Terminal,,,20,
+KIOSK-TRACKERS-REFS,trackers-kiosk,placed Trackers / bounty kiosk references,refs,TERM/ACTI/FURN,Bounty/ClearBounty+Kiosk/Terminal,,,40,
+KEY-KIOSK-REFS,key-board-kiosk,The Key mission board kiosk references,refs,TERM/ACTI/FURN,MissionBoard,Key,,20,
+KEY-SHINYA-CHAIR,shinya-chair,Shinya Voss and the furniture in her cell,cellrefs,FURN,Shinya,,,40,anchor = placed Shinya Voss actor
+UNITY-COUNTER,ngplus-counter,Unity / NG+ counter actor values,edid,AVIF,PlayerUnityTimesEntered/MQ305JumpedToUnity,,,2,artifact-count.md §5
+ARTIFACT-SOURCES,artifact-sources,globals and actor values named Artifact / Armillary / Unity,contains,GLOB/AVIF,Artifact/Armillary/Unity,,,60,artifact-count.md §6 item 4
+ART-COUNTER,artifact-sources,quests that carry StarbornTempleQuestScript (per-playthrough Artifact flags),hasvalue,QUST,StarbornTempleQuestScript,,VMAD,5,cloud READ: currentPlaythroughArtifacts / SetPlayerAcquiredArtifact
+ART-TEMPLES-GLOBAL,artifact-sources,GLOB MQUndiscoveredTemples (+1 per Artifact acquired; -1 per temple found),edid,GLOB,MQUndiscoveredTemples,,*,1,cloud READ: StarbornTempleQuestScript
+KEY-CF-STAGES,key-gating,CF01/CF02 stages and objectives that gate The Key,edid,QUST,CF01/CF02,,Stages;Objectives;Aliases;VMAD,2,same records as Q-CF01/Q-CF02 with VMAD; CF02 alias CF02_ShinyaChair holds the Shinya chair (fragment 1875)
+KEY-DOCKING,key-docking,The Key locations (docking target),contains,LCTN,StationTheKey,,*,10,docking permission is set by script (cloud notes)
+KEY-LOADDOORS,key-loaddoors,load doors in The Key cells,refs,DOOR,*,TheKey/Key,XTEL;XLOC,80,
+KEY-DIALOGUE,key-dialogue,DialogueCFTheKey stages and script,edid,QUST,DialogueCFTheKey,,Stages;VMAD,1,
+KEY-BOARD-GLOBAL,key-board-global,MissionBoardAccessAllowed_CF global,edid,GLOB,MissionBoardAccessAllowed_CF,,*,1,
+KEY-BOARD-WRITERS,key-board-global,every record that references MissionBoardAccessAllowed_CF,refby,GLOB,MissionBoardAccessAllowed_CF,,,100,writers are told apart from readers in the cloud notes
+SFTA00-STAGES,sfta00,SFTA00 stages incl. 1900,edid,QUST,SFTA00,,Stages;Objectives;VMAD,1,
+MISCPOINTER-STAGES,miscpointer,SFBGS003_MiscPointer stages,edid,QUST,SFBGS003_MiscPointer,,Stages;VMAD,1,
+ARTIFACT-FORMS,artifact-forms,Artifact_* MISC forms,prefix,MISC,Artifact_,,KWDA;VMAD,40,artifact-count.md §6 item 1
+ARTIFACT-HELD,artifact-held,where Artifacts are held (references to the Artifact items),refby,MISC,Artifact_ALPHA/Artifact_OMEGA,,,60,two sample letters; the same holds for all 24
+SCR-AFFINITY-G34,g34-affinity,G-34 script sources CompanionAffinityScript / companionaffinityeventsscript (carriers),hasvalue,QUST/NPC_,CompanionAffinityScript/CompanionAffinityEventsScript,,,30,
+SCR-POSTERS-G35,g35-posters,G-35 poster scripts (carriers),hasvalue,QUST,SFBGS003:SFBGS003_WantedPosterQuestScript/SFBGS003:SFBGS003_SQ_WantedPostersQuestScript,,,30,
+CF02-DONE,cf02-done,CF02 Rook Meets King done stage,edid,QUST,CF02,,Stages,1,
+LEGACYSEND-FLEET,legacys-end-fleet,Legacy's End Fleet ending stage,edid,QUST,CF08_Fleet,,Stages,1,
+JOIN-WRITERS-SFTA00,join-writers,records that reference SFTA00 (writers for a scripted join),refby,QUST,SFTA00,,,100,
+JOIN-WRITERS-MISCPOINTER,join-writers,records that reference SFBGS003_MiscPointer,refby,QUST,SFBGS003_MiscPointer,,,100,
+SFTA01,sfta-missions,Bounty: The Vulture and its completion stage,edid,QUST,SFTA01,,Stages,1,sfta01.esm
+SFTA02,sfta-missions,Bounty: The Widow and its completion stage,edid,QUST,SFTA02,,Stages,1,sfta02.esm
+SFTA03,sfta-missions,Bounty: The Fallen Hero and its completion stage,edid,QUST,SFTA03,,Stages,1,sfta03.esm
+SFTA04,sfta-missions,Bounty: The Lovers and its completion stage,edid,QUST,SFTA04,,Stages,1,sfta04.esm
+SFTA05,sfta-missions,Seokguh Oni and its completion stage,edid,QUST,SFTA05,,Stages,1,sfta05.esm
+SFTA06,sfta-missions,Return of the Starjacker and its completion stage,edid,QUST,SFTA06,,Stages,1,sfta06.esm
+MQ101-FLEET,mq101-fleet,One Small Step stages and aliases (Fleet NPCs at Vectera),edid,QUST,MQ101,,Stages;Aliases,1,
+MQ104B-FLEET,mq101-fleet,Back to Vectera stages and aliases,edid,QUST,MQ104B,,Stages;Aliases,1,
+FLEET-FACTION,mq101-fleet,the vanilla Crimson Fleet faction (for the alias check),edid,FACT,CrimsonFleetFaction,,DATA,1,
+WANTED-PERK,wanted-perk,the Wanted trait perk,contains,PERK,Wanted,,*,10,
+WANTED-REMOVERS,wanted-perk,every record that references the Wanted trait perk (removers),refby,PERK,TRAIT_Wanted,,,100,EditorID TRAIT_Wanted is [Inferred]; WANTED-PERK gives the real one
+PEACEMAKER,peacemaker,Peacemaker,edid,QUST,City_ER_Peace,,Stages,1,
+CALLSIGN,starjacker-callsign,the callsign picked in The Starjacker (support quest and actor value),contains,QUST/AVIF/GLOB,TASupport/TrackerName/TrackersAllianceSupport,,VMAD,10,
+ART-1-MISC,artifact-list,§6 item 1: Artifact_* MISC (keywords and scripts),prefix,MISC,Artifact_,,KWDA;VMAD,40,
+ART-1-FLST,artifact-list,§6 item 1: form lists that hold the Artifact items,contains,FLST,Artifact,,*,20,
+ART-2-MQ00,artifact-list,§6 item 2: MQ00 script properties,edid,QUST,MQ00,,VMAD,1,
+ART-3-STAGES,artifact-list,§6 item 3: stages of the main-quest quests,edid,QUST,MQ101/MQ102/MQ103/MQ104A/MQ105/MQ201/MQ202/MQ207/MQ207B/MQ207C/MQ301/MQ302b/MQ303/MQ304/MQ305/MQ401/MQ402/MQ404/MQ204,,Stages,19,
+ART-3-NGPLUS,artifact-list,§6 item 3: NG+ variant quests MQ401a-j,prefix,QUST,MQ401,,Stages,12,
+ART-4-GLOBALS,artifact-list,§6 item 4: GLOB and AVIF named Artifact / Armillary / Unity / MQ,contains,GLOB/AVIF,Artifact/Armillary/Unity,,,80,MQ-named globals are many; the MQ part is covered by the stage dumps
+ART-5-ARMILLARY,artifact-list,§6 item 5: Armillary records,contains,ACTI/CONT/FURN/GBFM/OMOD/COBJ/KYWD/MISC,Armillary,,VMAD,60,
+ART-6-COLLECTION,artifact-list,§6 item 6: Lodge Artifact Collection,contains,ACTI/CONT/FURN,ArtifactCollection/Artifact_Collection/LodgeArtifact,,VMAD,20,
+ART-7-AVREFS,artifact-list,§6 item 7: who references PlayerUnityTimesEntered,refby,AVIF,PlayerUnityTimesEntered,,,100,
+ART-8-MQ402,artifact-list,§6 item 8: MQ402 objectives,edid,QUST,MQ402,,Objectives,1,
+ABS-PWR,abs-pwr,Absolute Power quest (ABS-PWR save),edid,QUST,CF06,,Stages,1,plan/02 keeps the ABS-PWR save
+NAEVA,naeva,Naeva's Revenge quest (NAEVA save),edid,QUST,SE_Player_ZW12,,Stages,1,plan/02 keeps the NAEVA save
+BOARD-QUESTS,boarding,vanilla boarding-encounter quests,prefix,QUST,BE_,,,120,
+BOARD-NODES,boarding,Story Manager nodes that start boarding encounters (ship selection conditions),contains,SMQN/SMBN,BE/Boarding/Derelict,,*,40,
+BOARD-KEYWORDS,boarding,keywords that select a ship for boarding,contains,KYWD,Boarding/BE_/Derelict,,,60,
+LOCKW-ALL,location-keywords,every LocType keyword,prefix,KYWD,LocType,,,400,
+LOCKW-SETTLEMENT,location-keywords,3 locations with LocTypeSettlement,haskw,LCTN,LocTypeSettlement,,,3,
+LOCKW-CITY,location-keywords,3 locations with a city keyword,haskw,LCTN,LocTypeMajorOrbital/LocTypeCity/LocTypeCityMajor,,,3,the city keyword is [Inferred]; LOCKW-ALL lists the real ones
+LOCKW-POI,location-keywords,3 locations with a POI keyword,haskw,LCTN,LocTypePOI/LocTypeLandmark/LocTypeDungeon,,,3,
+LOCKW-OUTPOST,location-keywords,3 locations with LocTypeOutpost,haskw,LCTN,LocTypeOutpost,,,3,
+LOCKW-SHIPINT,location-keywords,3 locations with a ship interior keyword,haskw,LCTN,LocTypeShip/LocTypeStarshipInterior/LocTypeShipInterior,,,3,
+LOCKW-STATION,location-keywords,3 locations with a station keyword,haskw,LCTN,LocTypeStarStation/LocTypeStarstationInterior,,,3,
+LOCKW-ORBIT,location-keywords,3 locations with LocTypeOrbit,haskw,LCTN,LocTypeOrbit,,,3,
+LOCKW-SYSTEM,location-keywords,3 star-system locations (system ownership),haskw,LCTN,LocTypeStarSystem,,*,3,ownership is read from the LCTN dump
+HAIL-STAGES,wanted-hail,SE_Player_KT_Trait_Wanted stages,edid,QUST,SE_Player_KT_Trait_Wanted,,Stages;Objectives;VMAD,1,
+HAIL-SCENES,wanted-hail,scenes of SE_Player_KT_Trait_Wanted,childof,SCEN,SE_Player_KT_Trait_Wanted,,*,10,by quest child group; the first bor run (prefix) found 0; the cloud dialogue export names the scenes SE_Player_Trait_Wanted_HailStart and HailCombat (no KT_)
+OE-KMK-HOSTILE,oe-kmk-hostile,structure of OE_KMK_HostileHumans_Ship,prefix,QUST,OE_KMK_HostileHumans,,*,5,
+FIX-STALE,artifact-list,fixture row,edid,QUST,FixtureStale,,,1,control only

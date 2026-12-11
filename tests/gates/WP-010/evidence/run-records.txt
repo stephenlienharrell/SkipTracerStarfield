@@ -1,0 +1,7 @@
+RUN E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run E:\SkipTracerDev\Tools\SF1Edit\SF1Edit64.exe -a "\"-D:E:\SkipTracerDev\Stock Game\Data\\\\\" -P:E:\SkipTracerDev\work\short-plugins-SkTr-dev.txt -autoload -nobuildrefs -script:SkTr_WP010Records.pas -autoexit"
+DONE	LOCKW-SYSTEM	3	1
+DONE	HAIL-STAGES	1	1
+DONE	HAIL-SCENES	5	0
+DONE	OE-KMK-HOSTILE	3	0
+SKTR_WP010_END	SkTr_WP010Records	queries=108	hits=1012
+XEDIT OK script=SkTr_WP010Records.pas report=tests\gates\WP-010\evidence\SkTr_WP010Records.txt sha256=a8da00080fe71a92bbb2f0e1fcb76b70658a126d032b96f79392fd072ea3bfa9 overwrite=empty

@@ -1,0 +1,80 @@
+FormKey: 000A16:SkipTracer.esm
+EditorID: SkTr_TMLM_DebugState
+Name:
+  TargetLanguage: English
+  Value: DEBUG STATE
+ShowBodyText: Folder
+MenuButtonStyle: []
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: 'Each item runs one debug verb through SkTr:Debug (the same code path as the console). Arguments: SkTr_G_DbgArg1..3.'
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Dump state
+  UnusedISET2: 0x000000
+  ID: 1
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: dump. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Audit spawned refs
+  UnusedISET2: 0x000000
+  ID: 2
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: audit. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Dump held refs
+  UnusedISET2: 0x000000
+  ID: 3
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: dump-refs. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Probe FormID
+  UnusedISET2: 0x000000
+  ID: 4
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: probe. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Heartbeat on (Arg1 1) or off (Arg1 0)
+  UnusedISET2: 0x000000
+  ID: 25
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: hb. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Reload log level
+  UnusedISET2: 0x000000
+  ID: 26
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: loglevel. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Back
+  UnusedISET2: 0x000000
+  ID: 199
+  Target:
+    MutagenObjectType: TerminalMenuItemReturnToPrevious

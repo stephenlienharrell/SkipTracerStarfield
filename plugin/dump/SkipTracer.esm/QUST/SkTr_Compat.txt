@@ -1,4 +1,4 @@
-@@RECORD SIG=QUST OBJ=000802 FID=01000802 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_Compat
+@@RECORD SIG=QUST OBJ=010802 FID=FD010802 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_Compat
 ANAM - Next Alias ID = 0
 DNAM - General\Flags\Start Game Enabled = 1
 DNAM - General\Priority = 0
@@ -17,7 +17,7 @@ VMAD - Virtual Machine Adapter\Scripts\Script\Flags = Local
 VMAD - Virtual Machine Adapter\Scripts\Script\Properties\Property\Flags = Edited
 VMAD - Virtual Machine Adapter\Scripts\Script\Properties\Property\Type = Object
 VMAD - Virtual Machine Adapter\Scripts\Script\Properties\Property\Value\Object Union\Object v2\Alias = None
-VMAD - Virtual Machine Adapter\Scripts\Script\Properties\Property\Value\Object Union\Object v2\FormID = @REF QUST:SkipTracer.esm:000800 SkTr_Core
+VMAD - Virtual Machine Adapter\Scripts\Script\Properties\Property\Value\Object Union\Object v2\FormID = @REF QUST:SkipTracer.esm:010800 SkTr_Core
 VMAD - Virtual Machine Adapter\Scripts\Script\Properties\Property\Value\Object Union\Object v2\Unused = 00 00
 VMAD - Virtual Machine Adapter\Scripts\Script\Properties\Property\propertyName = Log
 VMAD - Virtual Machine Adapter\Scripts\Script\ScriptName = SkTr:Compat

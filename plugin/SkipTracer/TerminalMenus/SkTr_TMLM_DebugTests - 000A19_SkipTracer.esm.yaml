@@ -1,0 +1,70 @@
+FormKey: 000A19:SkipTracer.esm
+EditorID: SkTr_TMLM_DebugTests
+Name:
+  TargetLanguage: English
+  Value: DEBUG TESTS
+ShowBodyText: Folder
+MenuButtonStyle: []
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: 'Each item runs one debug verb through SkTr:Debug (the same code path as the console). Arguments: SkTr_G_DbgArg1..3.'
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Say line Arg1
+  UnusedISET2: 0x000000
+  ID: 19
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: say. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Run sequence Arg1
+  UnusedISET2: 0x000000
+  ID: 20
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: seq. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: 'Audit control: place probe'
+  UnusedISET2: 0x000000
+  ID: 23
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: audit-control. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: 'Audit control: clear probes'
+  UnusedISET2: 0x000000
+  ID: 24
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: audit-clear. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Pass Arg1 hours
+  UnusedISET2: 0x000000
+  ID: 27
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: wait. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Back
+  UnusedISET2: 0x000000
+  ID: 199
+  Target:
+    MutagenObjectType: TerminalMenuItemReturnToPrevious

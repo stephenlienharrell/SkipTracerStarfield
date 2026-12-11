@@ -1,0 +1,861 @@
+FormKey: 000A02:SkipTracer.esm
+EditorID: SkTr_TestCell
+Name:
+  TargetLanguage: English
+  Value: Skip Tracer Test Cell
+Flags:
+- IsInteriorCell
+LightingTemplate: 0300E2:Starfield.esm
+NavigationMeshes:
+- FormKey: 000A26:SkipTracer.esm
+  IsCompressed: True
+  MajorRecordFlagsRaw: 262144
+  FormVersion: 582
+  StarfieldMajorRecordFlags:
+  - Compressed
+  NavmeshGeometry:
+    Versioning:
+    - Break0
+    Parent:
+      MutagenObjectType: CellNavmeshParent
+      Parent: 000A02:SkipTracer.esm
+    Vertices:
+    - Point: 0.375, 3.7249908, 0.058659315
+      Unknown: 1
+    - Point: 15.925001, -15.925009, 0.058659315
+      Unknown: 1
+    - Point: 8.025002, -15.925009, 0.058659315
+      Unknown: 1
+    - Point: 15.925001, -5.975009, 0.058659315
+      Unknown: 1
+    - Point: 15.925001, 3.9749908, 0.058659315
+      Unknown: 1
+    - Point: 0.42500114, 3.9749908, 0.058659315
+      Unknown: 1
+    - Point: 0.32500076, 4.524992, 0.058659315
+      Unknown: 1
+    - Point: 15.925001, 15.924992, 0.058659315
+      Unknown: 1
+    - Point: 15.925001, 9.924992, 0.058659315
+      Unknown: 1
+    - Point: 7.9750004, 15.924992, 0.058659315
+      Unknown: 1
+    - Point: -15.924999, -6.025009, 0.058659315
+      Unknown: 1
+    - Point: -15.924999, -15.925009, 0.058659315
+      Unknown: 1
+    - Point: 0.025001526, 4.574991, 0.058659315
+      Unknown: 1
+    - Point: -0.27499962, 4.524992, 0.058659315
+      Unknown: 1
+    - Point: 0.025001526, 15.924992, 0.058659315
+      Unknown: 1
+    - Point: -15.924999, 15.924992, 0.058659315
+      Unknown: 1
+    - Point: -7.9749994, 15.924992, 0.058659315
+      Unknown: 1
+    - Point: -15.924999, 9.924992, 0.058659315
+      Unknown: 1
+    - Point: -0.12499905, -15.925009, 0.058659315
+      Unknown: 1
+    - Point: -8.025, -15.925009, 0.058659315
+      Unknown: 1
+    - Point: -0.42499924, 3.9249916, 0.058659315
+      Unknown: 1
+    - Point: -0.37499905, 3.7249908, 0.058659315
+      Unknown: 1
+    - Point: -15.924999, 3.9249916, 0.058659315
+      Unknown: 1
+    - Point: -0.24999905, -6.100009, 0.058659315
+    - Point: 7.8375006, -6.037509, 0.058659315
+    - Point: 7.9000015, -10.950008, 0.058659315
+    - Point: 11.975001, -10.950008, 0.058659315
+    - Point: 11.950001, 9.949991, 0.058659315
+    - Point: 6.187501, 6.962491, 0.058659315
+    - Point: 4.200001, 9.949991, 0.058659315
+    - Point: -11.974999, -10.975009, 0.058659315
+    - Point: -11.949999, 9.924992, 0.058659315
+    - Point: -4.1999993, 9.924992, 0.058659315
+    - Point: -8.025, -10.975009, 0.058659315
+    - Point: -6.049999, -13.450008, 0.058659315
+    - Point: -8.0875, -6.062509, 0.058659315
+    - Point: -8.15, -1.1500092, 0.058659315
+    - Point: 3.8562508, -10.981258, 0.058659315
+    - Point: -4.2312493, -1.1687589, 0.058659315
+    - Point: 3.7312508, -1.1562591, 0.058659315
+    - Point: 9.828126, -3.565634, 0.058659315
+    - Point: 11.056252, 5.468741, 0.058659315
+    - Point: -6.187499, 6.9249916, 0.058659315
+    - Point: -11.05625, 5.4249916, 0.058659315
+    - Point: -5.7406244, 4.6749916, 0.058659315
+    Triangles:
+    - Vertices: 39, 23, 24
+      EdgeLink_0_1: 56
+      EdgeLink_1_2: 52
+      EdgeLink_2_0: 58
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 26, 25, 2
+      EdgeLink_0_1: 29
+      EdgeLink_1_2: 27
+      EdgeLink_2_0: 30
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 21, 3, 0
+      EdgeLink_0_1: 57
+      EdgeLink_1_2: 3
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 3, 4, 0
+      EdgeLink_0_1: -1
+      EdgeLink_1_2: 4
+      EdgeLink_2_0: 2
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 1
+    - Vertices: 0, 4, 5
+      EdgeLink_0_1: 3
+      EdgeLink_1_2: 33
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 49152
+    - Vertices: 3, 26, 1
+      EdgeLink_0_1: 29
+      EdgeLink_1_2: 30
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 4
+    - Vertices: 27, 28, 41
+      EdgeLink_0_1: 34
+      EdgeLink_1_2: 59
+      EdgeLink_2_0: 60
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 27, 8, 9
+      EdgeLink_0_1: 32
+      EdgeLink_1_2: 11
+      EdgeLink_2_0: 34
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 5, 29, 14
+      EdgeLink_0_1: 36
+      EdgeLink_1_2: 35
+      EdgeLink_2_0: 9
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 5, 14, 6
+      EdgeLink_0_1: 8
+      EdgeLink_1_2: 10
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 16384
+    - Vertices: 6, 14, 12
+      EdgeLink_0_1: 9
+      EdgeLink_1_2: 18
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 16384
+    - Vertices: 9, 8, 7
+      EdgeLink_0_1: 7
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 6
+    - Vertices: 30, 11, 19
+      EdgeLink_0_1: 37
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 46
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 2
+    - Vertices: 22, 21, 20
+      EdgeLink_0_1: 49
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 63
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 31, 42, 32
+      EdgeLink_0_1: 64
+      EdgeLink_1_2: 62
+      EdgeLink_2_0: 41
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 22, 31, 17
+      EdgeLink_0_1: 61
+      EdgeLink_1_2: 40
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 4
+    - Vertices: 16, 32, 14
+      EdgeLink_0_1: 41
+      EdgeLink_1_2: 42
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 4
+    - Vertices: 14, 20, 13
+      EdgeLink_0_1: 42
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 18
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 16384
+    - Vertices: 14, 13, 12
+      EdgeLink_0_1: 17
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 10
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 49152
+    - Vertices: 17, 16, 15
+      EdgeLink_0_1: 40
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 6
+    - Vertices: 30, 34, 33
+      EdgeLink_0_1: 46
+      EdgeLink_1_2: 45
+      EdgeLink_2_0: 43
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 23, 35, 33
+      EdgeLink_0_1: 54
+      EdgeLink_1_2: 47
+      EdgeLink_2_0: 44
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 10, 36, 22
+      EdgeLink_0_1: 50
+      EdgeLink_1_2: 49
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 4
+    - Vertices: 24, 37, 25
+      EdgeLink_0_1: 52
+      EdgeLink_1_2: 51
+      EdgeLink_2_0: 28
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 35, 38, 36
+      EdgeLink_0_1: 54
+      EdgeLink_1_2: 53
+      EdgeLink_2_0: 50
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 39, 40, 21
+      EdgeLink_0_1: 58
+      EdgeLink_1_2: 57
+      EdgeLink_2_0: 56
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 32768
+    - Vertices: 37, 23, 18
+      EdgeLink_0_1: 52
+      EdgeLink_1_2: 44
+      EdgeLink_2_0: 51
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 32768
+    - Vertices: 25, 18, 2
+      EdgeLink_0_1: 51
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 2
+    - Vertices: 25, 3, 24
+      EdgeLink_0_1: 29
+      EdgeLink_1_2: 55
+      EdgeLink_2_0: 23
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 26, 3, 25
+      EdgeLink_0_1: 5
+      EdgeLink_1_2: 28
+      EdgeLink_2_0: 1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 26, 2, 1
+      EdgeLink_0_1: 1
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 5
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 2
+    - Vertices: 28, 9, 29
+      EdgeLink_0_1: 34
+      EdgeLink_1_2: 35
+      EdgeLink_2_0: 36
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 27, 4, 8
+      EdgeLink_0_1: 60
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 7
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 2
+    - Vertices: 41, 5, 4
+      EdgeLink_0_1: 59
+      EdgeLink_1_2: 4
+      EdgeLink_2_0: 60
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 28, 27, 9
+      EdgeLink_0_1: 6
+      EdgeLink_1_2: 7
+      EdgeLink_2_0: 31
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 29, 9, 14
+      EdgeLink_0_1: 31
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 8
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 2
+    - Vertices: 29, 5, 28
+      EdgeLink_0_1: 8
+      EdgeLink_1_2: 59
+      EdgeLink_2_0: 31
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 16384
+    - Vertices: 30, 10, 11
+      EdgeLink_0_1: 43
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 12
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 2
+    - Vertices: 34, 19, 18
+      EdgeLink_0_1: 46
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: 45
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 2
+    - Vertices: 42, 43, 44
+      EdgeLink_0_1: 64
+      EdgeLink_1_2: 65
+      EdgeLink_2_0: 66
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 31, 16, 17
+      EdgeLink_0_1: 41
+      EdgeLink_1_2: 19
+      EdgeLink_2_0: 15
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 32, 16, 31
+      EdgeLink_0_1: 16
+      EdgeLink_1_2: 40
+      EdgeLink_2_0: 14
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 32, 20, 14
+      EdgeLink_0_1: 62
+      EdgeLink_1_2: 17
+      EdgeLink_2_0: 16
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 33, 10, 30
+      EdgeLink_0_1: 47
+      EdgeLink_1_2: 37
+      EdgeLink_2_0: 20
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 33, 18, 23
+      EdgeLink_0_1: 45
+      EdgeLink_1_2: 26
+      EdgeLink_2_0: 21
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 32768
+    - Vertices: 34, 18, 33
+      EdgeLink_0_1: 38
+      EdgeLink_1_2: 44
+      EdgeLink_2_0: 20
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 34, 30, 19
+      EdgeLink_0_1: 20
+      EdgeLink_1_2: 12
+      EdgeLink_2_0: 38
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 35, 10, 33
+      EdgeLink_0_1: 50
+      EdgeLink_1_2: 43
+      EdgeLink_2_0: 21
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 38, 23, 21
+      EdgeLink_0_1: 54
+      EdgeLink_1_2: 56
+      EdgeLink_2_0: 53
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 36, 21, 22
+      EdgeLink_0_1: 53
+      EdgeLink_1_2: 13
+      EdgeLink_2_0: 22
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 16384
+    - Vertices: 36, 10, 35
+      EdgeLink_0_1: 22
+      EdgeLink_1_2: 47
+      EdgeLink_2_0: 24
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 37, 18, 25
+      EdgeLink_0_1: 26
+      EdgeLink_1_2: 27
+      EdgeLink_2_0: 23
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 37, 24, 23
+      EdgeLink_0_1: 23
+      EdgeLink_2_0: 26
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 38, 21, 36
+      EdgeLink_0_1: 48
+      EdgeLink_1_2: 49
+      EdgeLink_2_0: 24
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 38, 35, 23
+      EdgeLink_0_1: 24
+      EdgeLink_1_2: 21
+      EdgeLink_2_0: 48
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 40, 24, 3
+      EdgeLink_0_1: 58
+      EdgeLink_1_2: 28
+      EdgeLink_2_0: 57
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 39, 21, 23
+      EdgeLink_0_1: 25
+      EdgeLink_1_2: 48
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 49152
+    - Vertices: 40, 3, 21
+      EdgeLink_0_1: 55
+      EdgeLink_1_2: 2
+      EdgeLink_2_0: 25
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 40, 39, 24
+      EdgeLink_0_1: 25
+      EdgeLink_2_0: 55
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 41, 28, 5
+      EdgeLink_0_1: 6
+      EdgeLink_1_2: 36
+      EdgeLink_2_0: 33
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 32768
+    - Vertices: 41, 4, 27
+      EdgeLink_0_1: 33
+      EdgeLink_1_2: 32
+      EdgeLink_2_0: 6
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 43, 31, 22
+      EdgeLink_0_1: 64
+      EdgeLink_1_2: 15
+      EdgeLink_2_0: 65
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 42, 20, 32
+      EdgeLink_0_1: 66
+      EdgeLink_1_2: 42
+      EdgeLink_2_0: 14
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 16384
+    - Vertices: 44, 22, 20
+      EdgeLink_0_1: 65
+      EdgeLink_1_2: 13
+      EdgeLink_2_0: 66
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 43, 42, 31
+      EdgeLink_0_1: 39
+      EdgeLink_1_2: 14
+      EdgeLink_2_0: 61
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 44, 43, 22
+      EdgeLink_0_1: 39
+      EdgeLink_1_2: 61
+      EdgeLink_2_0: 63
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 44, 20, 42
+      EdgeLink_0_1: 63
+      EdgeLink_1_2: 62
+      EdgeLink_2_0: 39
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 32768
+    Cover:
+    - Vertex1: 7
+      Vertex2: 1
+      Data: 2147485185
+    - Vertex1: 1
+      Vertex2: 11
+      Data: 1537
+    - Vertex1: 11
+      Vertex2: 15
+      Data: 1537
+    - Vertex1: 15
+      Vertex2: 7
+      Data: 1537
+    CoverTriangleMappings:
+    - Cover: 22
+    - Cover: 49
+      Triangle: 1
+    - Cover: 90
+      Triangle: 2
+    - Cover: 46
+      Triangle: 3
+    - Cover: 78
+      Triangle: 2
+    - Cover: 62
+      Triangle: 2
+    - Cover: 121
+      Triangle: 1
+    - Cover: 129
+    - Cover: 77
+      Triangle: 3
+    - Cover: 45
+    - Cover: 141
+      Triangle: 3
+    - Cover: 153
+      Triangle: 1
+    - Cover: 66
+      Triangle: 3
+    - Cover: 12
+    - Cover: 149
+      Triangle: 2
+    - Cover: 109
+      Triangle: 1
+    GridSize: 3
+    GridMaxDistance: 10.616667, 10.616667
+    GridMin: -15.924999, -15.925009, 0.058659315
+    GridMax: 15.925001, 15.924992, 3.4028235E+38
+    GridArrays:
+    - GridCell:
+      - 14
+      - 0
+      - 12
+      - 20
+      - 21
+      - 22
+      - 24
+      - 37
+      - 38
+      - 43
+      - 44
+      - 45
+      - 46
+      - 47
+      - 50
+      - 54
+      - 13
+      - 0
+      - 0
+      - 21
+      - 23
+      - 26
+      - 27
+      - 38
+      - 44
+      - 45
+      - 48
+      - 51
+      - 52
+      - 54
+      - 56
+      - 15
+      - 0
+      - 0
+      - 1
+      - 2
+      - 3
+      - 5
+      - 23
+      - 27
+      - 28
+      - 29
+      - 30
+      - 51
+      - 52
+      - 55
+      - 57
+      - 58
+      - 13
+      - 0
+      - 13
+      - 15
+      - 22
+      - 24
+      - 39
+      - 49
+      - 50
+      - 53
+      - 54
+      - 61
+      - 63
+      - 65
+      - 66
+      - 26
+      - 0
+      - 0
+      - 2
+      - 3
+      - 4
+      - 8
+      - 9
+      - 10
+      - 13
+      - 17
+      - 18
+      - 24
+      - 25
+      - 33
+      - 36
+      - 42
+      - 48
+      - 49
+      - 53
+      - 54
+      - 56
+      - 57
+      - 58
+      - 59
+      - 62
+      - 63
+      - 66
+      - 12
+      - 0
+      - 0
+      - 2
+      - 3
+      - 4
+      - 25
+      - 32
+      - 33
+      - 55
+      - 57
+      - 58
+      - 59
+      - 60
+      - 12
+      - 0
+      - 14
+      - 15
+      - 16
+      - 19
+      - 39
+      - 40
+      - 41
+      - 61
+      - 62
+      - 64
+      - 65
+      - 66
+      - 15
+      - 0
+      - 8
+      - 9
+      - 10
+      - 14
+      - 16
+      - 17
+      - 18
+      - 31
+      - 35
+      - 36
+      - 41
+      - 42
+      - 59
+      - 62
+      - 66
+      - 11
+      - 0
+      - 6
+      - 7
+      - 11
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      - 59
+      - 60
+      - 12
+      - 8
+  PreCutMapEntries: []
+  MajorFlags:
+  - 0x40000
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000A07:SkipTracer.esm
+  MajorRecordFlagsRaw: 1024
+  EditorID: SkTr_TestCell_COC
+  StarfieldMajorRecordFlags:
+  - 0x400
+  Base: 000032:Starfield.esm
+- MutagenObjectType: PlacedObject
+  FormKey: 000A08:SkipTracer.esm
+  MajorRecordFlagsRaw: 1024
+  EditorID: SkTr_TestCell_DebugTerminalRef
+  StarfieldMajorRecordFlags:
+  - 0x400
+  Base: 000A00:SkipTracer.esm
+  Position: 0, 4, 0
+  Rotation: 0, 0, 3.1415927
+- MutagenObjectType: PlacedObject
+  FormKey: 000A09:SkipTracer.esm
+  MajorRecordFlagsRaw: 1024
+  EditorID: SkTr_TestCell_Spawn01
+  StarfieldMajorRecordFlags:
+  - 0x400
+  Base: 000034:Starfield.esm
+  Position: -9, -9, 0
+  Rotation: 0, 0, 0.7853982
+- MutagenObjectType: PlacedObject
+  FormKey: 000A0A:SkipTracer.esm
+  MajorRecordFlagsRaw: 1024
+  EditorID: SkTr_TestCell_Spawn02
+  StarfieldMajorRecordFlags:
+  - 0x400
+  Base: 000034:Starfield.esm
+  Position: 9, -9, 0
+  Rotation: 0, 0, 5.497787
+- MutagenObjectType: PlacedObject
+  FormKey: 000A0B:SkipTracer.esm
+  MajorRecordFlagsRaw: 1024
+  EditorID: SkTr_TestCell_Spawn03
+  StarfieldMajorRecordFlags:
+  - 0x400
+  Base: 000034:Starfield.esm
+  Position: -9, 9, 0
+  Rotation: 0, 0, 2.3561945
+- MutagenObjectType: PlacedObject
+  FormKey: 000A0C:SkipTracer.esm
+  MajorRecordFlagsRaw: 1024
+  EditorID: SkTr_TestCell_Spawn04
+  StarfieldMajorRecordFlags:
+  - 0x400
+  Base: 000034:Starfield.esm
+  Position: 9, 9, 0
+  Rotation: 0, 0, 3.9269907
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 000A03:SkipTracer.esm
+  EditorID: SkTr_TestCell_Floor01
+  Base: 042591:Starfield.esm
+  Position: -8, -8, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A04:SkipTracer.esm
+  EditorID: SkTr_TestCell_Floor02
+  Base: 042591:Starfield.esm
+  Position: -8, 8, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A05:SkipTracer.esm
+  EditorID: SkTr_TestCell_Floor03
+  Base: 042591:Starfield.esm
+  Position: 8, -8, 0
+- MutagenObjectType: PlacedObject
+  FormKey: 000A06:SkipTracer.esm
+  EditorID: SkTr_TestCell_Floor04
+  Base: 042591:Starfield.esm
+  Position: 8, 8, 0

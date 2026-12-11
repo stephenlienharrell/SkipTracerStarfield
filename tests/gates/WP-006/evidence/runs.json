@@ -1,0 +1,65 @@
+{
+ "format": "sktr-wp006-runs/1",
+ "sessions": {
+  "cell": {
+   "bat": [
+    "coc SkTr_TestCell"
+   ],
+   "cell": "SkTr_TestCell",
+   "exit": 0,
+   "finished_utc": "2026-12-11T07:25:49Z",
+   "mode": "CELL",
+   "papyrus_copied": true,
+   "started_utc": "2026-12-11T07:24:59Z",
+   "variant_sha256": "24833c57327e27a86bdc2515d66a515493573a8f79a177139ba4f3a3ce16a05f"
+  },
+  "hold": {
+   "bat": [
+    "coc SkTr_TestCell"
+   ],
+   "cell": "SkTr_TestCell",
+   "exit": 0,
+   "finished_utc": "2026-12-11T07:44:19Z",
+   "mode": "HOLD",
+   "papyrus_copied": true,
+   "started_utc": "2026-12-11T07:30:29Z",
+   "variant_sha256": "543daf1a3744159334b74bf622ec1e6442ad62ff771bb094c1b0be59f69c47ec"
+  },
+  "holding": {
+   "bat": [
+    "coc SkTr_HoldingCell"
+   ],
+   "cell": "SkTr_HoldingCell",
+   "exit": 0,
+   "finished_utc": "2026-12-11T07:26:40Z",
+   "mode": "CELL",
+   "papyrus_copied": true,
+   "started_utc": "2026-12-11T07:25:49Z",
+   "variant_sha256": "88cfb19795b665f83e327c31de8b37879ea1d8f5977cad5d6d1e8bac1af63753"
+  },
+  "refuse": {
+   "bat": [
+    "coc SkTr_TestCell"
+   ],
+   "cell": "SkTr_TestCell",
+   "exit": 0,
+   "finished_utc": "2026-12-11T07:27:48Z",
+   "mode": "REFUSE",
+   "papyrus_copied": true,
+   "started_utc": "2026-12-11T07:26:40Z",
+   "variant_sha256": "63b6a6b06965cff199e119bf0717065b29c72d77adea1648c954665b5bedc6c1"
+  },
+  "verbs": {
+   "bat": [
+    "coc SkTr_TestCell"
+   ],
+   "cell": "SkTr_TestCell",
+   "exit": 0,
+   "finished_utc": "2026-12-11T07:30:22Z",
+   "mode": "VERBS",
+   "papyrus_copied": true,
+   "started_utc": "2026-12-11T07:27:48Z",
+   "variant_sha256": "bec1206e4d66f630cd47f6bbfb7d8d22987e037b1043f7db5790a174213b116f"
+  }
+ }
+}

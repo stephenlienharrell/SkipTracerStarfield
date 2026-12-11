@@ -1,0 +1,100 @@
+FormKey: 000A18:SkipTracer.esm
+EditorID: SkTr_TMLM_DebugDirector
+Name:
+  TargetLanguage: English
+  Value: DEBUG DIRECTOR
+ShowBodyText: Folder
+MenuButtonStyle: []
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: 'Each item runs one debug verb through SkTr:Debug (the same code path as the console). Arguments: SkTr_G_DbgArg1..3.'
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Spawn hunter Arg1
+  UnusedISET2: 0x000000
+  ID: 12
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: spawn. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Force strike
+  UnusedISET2: 0x000000
+  ID: 13
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: force strike. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Force capture
+  UnusedISET2: 0x000000
+  ID: 14
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: force capture. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Start Open Season
+  UnusedISET2: 0x000000
+  ID: 15
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: openseason. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Tell Arg1
+  UnusedISET2: 0x000000
+  ID: 16
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: tell. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Set hunter Arg1 stage to Arg2
+  UnusedISET2: 0x000000
+  ID: 17
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: stage. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Verify mirrors
+  UnusedISET2: 0x000000
+  ID: 21
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: verify-mirrors. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Force director phase Arg1
+  UnusedISET2: 0x000000
+  ID: 22
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: phase. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Back
+  UnusedISET2: 0x000000
+  ID: 199
+  Target:
+    MutagenObjectType: TerminalMenuItemReturnToPrevious

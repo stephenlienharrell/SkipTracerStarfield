@@ -1,0 +1,155 @@
+FormKey: 000A0D:SkipTracer.esm
+EditorID: SkTr_HoldingCell
+Flags:
+- IsInteriorCell
+LightingTemplate: 0300E2:Starfield.esm
+NavigationMeshes:
+- FormKey: 000A25:SkipTracer.esm
+  IsCompressed: True
+  MajorRecordFlagsRaw: 262144
+  FormVersion: 582
+  StarfieldMajorRecordFlags:
+  - Compressed
+  NavmeshGeometry:
+    Versioning:
+    - Break0
+    Parent:
+      MutagenObjectType: CellNavmeshParent
+      Parent: 000A0D:SkipTracer.esm
+    Vertices:
+    - Point: 5.9249997, 5.9249926, 0.08365956
+      Unknown: 1
+    - Point: -5.925, 5.9249926, 0.08365956
+      Unknown: 1
+    - Point: -0.025000095, 5.9249926, 0.08365956
+      Unknown: 1
+    - Point: 5.9249997, -5.9250073, 0.08365956
+      Unknown: 1
+    - Point: 5.9249997, -0.025007248, 0.08365956
+      Unknown: 1
+    - Point: -5.925, -5.9250073, 0.08365956
+      Unknown: 1
+    - Point: -5.925, -0.025007248, 0.08365956
+      Unknown: 1
+    - Point: -0.025000095, -5.9250073, 0.08365956
+      Unknown: 1
+    - Point: -0.025000095, -7.1525574E-06, 0.08365956
+    Triangles:
+    - Vertices: 7, 8, 6
+      EdgeLink_0_1: 7
+      EdgeLink_1_2: 6
+      EdgeLink_2_0: 5
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 2, 8, 4
+      EdgeLink_0_1: 6
+      EdgeLink_1_2: 7
+      EdgeLink_2_0: 2
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 2, 4, 0
+      EdgeLink_0_1: 1
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 6
+    - Vertices: 6, 2, 1
+      EdgeLink_0_1: 6
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 6
+    - Vertices: 4, 7, 3
+      EdgeLink_0_1: 7
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 6
+    - Vertices: 7, 6, 5
+      EdgeLink_1_2: -1
+      EdgeLink_2_0: -1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+      CoverFlags: 6
+    - Vertices: 8, 2, 6
+      EdgeLink_0_1: 1
+      EdgeLink_1_2: 3
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    - Vertices: 8, 7, 4
+      EdgeLink_1_2: 4
+      EdgeLink_2_0: 1
+      Height: 3.4028235E+38
+      Flags:
+      - Found
+    Cover:
+    - Vertex2: 3
+      Data: 2147485185
+    - Vertex1: 3
+      Vertex2: 5
+      Data: 1537
+    - Vertex1: 5
+      Vertex2: 1
+      Data: 1537
+    - Vertex1: 1
+      Data: 1537
+    CoverTriangleMappings:
+    - Cover: 10
+      Triangle: 3
+    - Cover: 13
+      Triangle: 3
+    - Cover: 9
+    - Cover: 22
+      Triangle: 1
+    - Cover: 18
+    - Cover: 21
+      Triangle: 2
+    - Cover: 14
+      Triangle: 2
+    - Cover: 17
+      Triangle: 1
+    GridSize: 1
+    GridMaxDistance: 11.85, 11.85
+    GridMin: -5.925, -5.9250073, 0.08365956
+    GridMax: 5.9249997, 5.9249926, 3.4028235E+38
+    GridArrays:
+    - GridCell:
+      - 8
+      - 0
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 12
+      - 8
+  PreCutMapEntries: []
+  MajorFlags:
+  - 0x40000
+Persistent:
+- MutagenObjectType: PlacedObject
+  FormKey: 000A0F:SkipTracer.esm
+  MajorRecordFlagsRaw: 1024
+  EditorID: SkTr_HoldingCell_COC
+  StarfieldMajorRecordFlags:
+  - 0x400
+  Base: 000032:Starfield.esm
+Temporary:
+- MutagenObjectType: PlacedObject
+  FormKey: 000A0E:SkipTracer.esm
+  EditorID: SkTr_HoldingCell_Floor01
+  Base: 042591:Starfield.esm
+  Scale: 0.75

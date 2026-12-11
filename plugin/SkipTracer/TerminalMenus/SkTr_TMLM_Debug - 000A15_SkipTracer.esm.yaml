@@ -1,0 +1,52 @@
+FormKey: 000A15:SkipTracer.esm
+EditorID: SkTr_TMLM_Debug
+Name:
+  TargetLanguage: English
+  Value: SKIP TRACER DEBUG
+ShowBodyText: Folder
+MenuButtonStyle: []
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: Test cell only. Every action refuses unless SkTr_G_DebugMode is 1. Arguments come from SkTr_G_DbgArg1, SkTr_G_DbgArg2 and SkTr_G_DbgArg3 (set them from the console). Results go to the Papyrus log (SKTR lines).
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: State
+  UnusedISET2: 0x000000
+  ID: 101
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000A16:SkipTracer.esm
+- Text:
+    TargetLanguage: English
+    Value: Ledger
+  UnusedISET2: 0x000000
+  ID: 102
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000A17:SkipTracer.esm
+- Text:
+    TargetLanguage: English
+    Value: Director
+  UnusedISET2: 0x000000
+  ID: 103
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000A18:SkipTracer.esm
+- Text:
+    TargetLanguage: English
+    Value: Tests
+  UnusedISET2: 0x000000
+  ID: 104
+  Target:
+    MutagenObjectType: TerminalMenuItemSubmenu
+    Submenu: 000A19:SkipTracer.esm
+- Text:
+    TargetLanguage: English
+    Value: Exit
+  UnusedISET2: 0x000000
+  ID: 199
+  Target:
+    MutagenObjectType: TerminalMenuItemReturnToDesktop

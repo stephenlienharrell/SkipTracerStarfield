@@ -1,0 +1,238 @@
+FormKey: 000A1A:SkipTracer.esm
+EditorID: SkTr_DebugCmd
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SkTr:Test:Audit
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_Debug_AuditProbe
+      Object: 000A01:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_KW_Spawned
+      Object: 000A14:SkipTracer.esm
+  - Name: SkTr:Test:DebugCmd
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DebugQuest
+      Object: 00080A:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Log
+      Object: 000800:SkipTracer.esm
+    - MutagenObjectType: ScriptBoolProperty
+      Name: RestartAfterRun
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_DbgArg1
+      Object: 000A10:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_DbgArg2
+      Object: 000A11:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_DbgArg3
+      Object: 000A12:SkipTracer.esm
+  - Name: SkTr:Test:SayTable
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_DebugSay
+      Object: 000A13:SkipTracer.esm
+  - Name: SkTr:Test:Sequences
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_G_DebugMode
+      Object: 00080B:SkipTracer.esm
+  Script:
+    Name: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+  Fragments:
+  - Stage: 10
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0010_Item_00
+  - Stage: 20
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0020_Item_00
+  - Stage: 30
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0030_Item_00
+  - Stage: 40
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0040_Item_00
+  - Stage: 50
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0050_Item_00
+  - Stage: 60
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0060_Item_00
+  - Stage: 70
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0070_Item_00
+  - Stage: 80
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0080_Item_00
+  - Stage: 90
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0090_Item_00
+  - Stage: 100
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0100_Item_00
+  - Stage: 110
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0110_Item_00
+  - Stage: 120
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0120_Item_00
+  - Stage: 130
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0130_Item_00
+  - Stage: 140
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0140_Item_00
+  - Stage: 150
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0150_Item_00
+  - Stage: 160
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0160_Item_00
+  - Stage: 170
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0170_Item_00
+  - Stage: 180
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0180_Item_00
+  - Stage: 190
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0190_Item_00
+  - Stage: 200
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0200_Item_00
+  - Stage: 210
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0210_Item_00
+  - Stage: 220
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0220_Item_00
+  - Stage: 230
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0230_Item_00
+  - Stage: 240
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0240_Item_00
+  - Stage: 250
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0250_Item_00
+  - Stage: 260
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0260_Item_00
+  - Stage: 270
+    Unknown2: 1
+    ScriptName: Fragments:Quests:QF_SkTr_DebugCmd_00000A1A
+    FragmentName: Fragment_Stage_0270_Item_00
+Data:
+  Flags:
+  - AllowRepeatedStages
+  Unused: 0x000000
+Stages:
+- Index: 10
+  LogEntries:
+  - Flags: []
+- Index: 20
+  LogEntries:
+  - Flags: []
+- Index: 30
+  LogEntries:
+  - Flags: []
+- Index: 40
+  LogEntries:
+  - Flags: []
+- Index: 50
+  LogEntries:
+  - Flags: []
+- Index: 60
+  LogEntries:
+  - Flags: []
+- Index: 70
+  LogEntries:
+  - Flags: []
+- Index: 80
+  LogEntries:
+  - Flags: []
+- Index: 90
+  LogEntries:
+  - Flags: []
+- Index: 100
+  LogEntries:
+  - Flags: []
+- Index: 110
+  LogEntries:
+  - Flags: []
+- Index: 120
+  LogEntries:
+  - Flags: []
+- Index: 130
+  LogEntries:
+  - Flags: []
+- Index: 140
+  LogEntries:
+  - Flags: []
+- Index: 150
+  LogEntries:
+  - Flags: []
+- Index: 160
+  LogEntries:
+  - Flags: []
+- Index: 170
+  LogEntries:
+  - Flags: []
+- Index: 180
+  LogEntries:
+  - Flags: []
+- Index: 190
+  LogEntries:
+  - Flags: []
+- Index: 200
+  LogEntries:
+  - Flags: []
+- Index: 210
+  LogEntries:
+  - Flags: []
+- Index: 220
+  LogEntries:
+  - Flags: []
+- Index: 230
+  LogEntries:
+  - Flags: []
+- Index: 240
+  LogEntries:
+  - Flags: []
+- Index: 250
+  LogEntries:
+  - Flags: []
+- Index: 260
+  LogEntries:
+  - Flags: []
+- Index: 270
+  LogEntries:
+  - Flags: []

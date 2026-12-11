@@ -1,0 +1,12 @@
+PLAN OK records=55 masters=Starfield.esm,SFBGS003.esm lockChanged=false Cell=2 Global=19 Keyword=1 Message=2 Npc=1 PlacedObject=12 Quest=12 Terminal=1 TerminalMenu=5
+NAVMESH SkTr_TestCell count=1 ids=000A26
+NAVMESH SkTr_HoldingCell count=1 ids=000A25
+WRITE OK E:\SkipTracerDev\repo\tools\records\out\wp006\SkipTracer.esp records=57 bytes=16701
+DUMP OK E:\SkipTracerDev\repo\tools\records\out\wp006\dump.json records=55
+VERIFY OK records=55
+ESM OK E:\SkipTracerDev\repo\tools\records\out\wp006\SkipTracer.esm records=57 own=57 ownPrefix=FD01 bytes=16704
+REENCODE OK {"records": 57, "own": 57, "ownPrefix": "FD01xxxx", "reencodedHeaders": 57, "reencodedGroupLabels": 6, "reencodedFieldIds": 75, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\repo\tools\records\out\wp006\dump-esm.json records=55
+VERIFY OK records=55
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm", "SFBGS003.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 87, "nextObjectId": 2599}, "headerBytes": 136}
+BUILD OK E:\SkipTracerDev\repo\tools\records\out\wp006\SkipTracer.esm

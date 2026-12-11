@@ -1,0 +1,11 @@
+@@RECORD SIG=REFR OBJ=010A08 FID=FD010A08 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_TestCell_DebugTerminalRef
+Cell = @REF CELL:SkipTracer.esm:010A02 SkTr_TestCell
+DATA - Position/Rotation\Position\X = 0.000000
+DATA - Position/Rotation\Position\Y = 4.000000
+DATA - Position/Rotation\Position\Z = 0.000000
+DATA - Position/Rotation\Rotation\X = 0.0000
+DATA - Position/Rotation\Rotation\Y = 0.0000
+DATA - Position/Rotation\Rotation\Z = 180.0000
+EDID - Editor ID = SkTr_TestCell_DebugTerminalRef
+NAME - Base = @REF TERM:SkipTracer.esm:010A00 SkTr_TERM_Debug
+Record Flags = 00000000001

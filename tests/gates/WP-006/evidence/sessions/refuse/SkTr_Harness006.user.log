@@ -1,0 +1,17 @@
+[01:27:19] SkTr_Harness006 log opened (PC-64)
+[01:27:19] SKTR|H006|START session=Refuse mode=Refuse
+[01:27:19] SKTR|H006|cell-form|PASS id=2562
+[01:27:20] SKTR|H006|coc-cell|PASS in=[Cell <SkTr_TestCell (FD080A02)>] want=[Cell <SkTr_TestCell (FD080A02)>]
+[01:27:20] SKTR|H006|coc-3d|PASS 
+[01:27:25] SKTR|H006|coc-floor|PASS z0=-0.000199 z1=-0.000199
+[01:27:25] SKTR|H006|homeship-quest|PASS id=95394
+[01:27:25] SKTR|H006|NOTE sq_playership running=true waited=0.000000
+[01:27:25] SKTR|H006|NOTE frontier=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] marker=[LandingPadBlastShields <NewAtlantisShipLandingMarker (00023605)>]
+[01:27:31] SKTR|H006|homeship-given|PASS ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] cell=[Cell <SkyCell (FF0124C0)>]
+[01:27:31] SKTR|H006|core-form|PASS id=2048
+[01:27:31] SKTR|H006|core-ready|PASS waited=0.000000
+[01:27:36] SKTR|H006|debugmode-form|PASS id=2059
+[01:27:36] SKTR|H006|debugmode-0|PASS 
+[01:27:36] SKTR|H006|NOTE refuse-begin
+[01:27:41] SKTR|H006|NOTE refuse-end
+[01:27:41] SKTR|DONE|H006|mode=Refuse pass=10 fail=0

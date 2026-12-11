@@ -278,10 +278,18 @@ index b45eeb3..5a6ed30 100644
    for (auto v : variables) {
      if (!v->referenceState.isRead) {
 diff --git a/Caprica/papyrus/PapyrusResolutionContext.cpp b/Caprica/papyrus/PapyrusResolutionContext.cpp
-index 2aba3ae..9f62ac8 100644
+index 2aba3ae..7f2c614 100644
 --- a/Caprica/papyrus/PapyrusResolutionContext.cpp
 +++ b/Caprica/papyrus/PapyrusResolutionContext.cpp
-@@ -15,6 +15,11 @@
+@@ -1,6 +1,7 @@
+ #include <papyrus/PapyrusResolutionContext.h>
+ 
+ #include <algorithm>
++#include <cctype>
+ #include <memory>
+ #include <unordered_map>
+ #include <unordered_set>
+@@ -15,6 +16,11 @@
  #include <papyrus/PapyrusCompilationContext.h>
  #include <papyrus/PapyrusCustomEvent.h>
  #include <papyrus/PapyrusFunction.h>
@@ -293,7 +301,7 @@ index 2aba3ae..9f62ac8 100644
  #include <papyrus/PapyrusObject.h>
  #include <papyrus/PapyrusScript.h>
  #include <papyrus/PapyrusStruct.h>
-@@ -77,6 +82,10 @@ bool PapyrusResolutionContext::canExplicitlyCast(CapricaFileLocation loc,
+@@ -77,6 +83,10 @@ bool PapyrusResolutionContext::canExplicitlyCast(CapricaFileLocation loc,
          return isObjectSomeParentOf(dest.resolved.obj, src.resolved.obj);
        return false;
      case PapyrusType::Kind::Array:
@@ -304,7 +312,7 @@ index 2aba3ae..9f62ac8 100644
        if (src.type == PapyrusType::Kind::Array && src.getElementType().type == PapyrusType::Kind::ResolvedObject &&
            dest.getElementType().type == PapyrusType::Kind::ResolvedObject) {
          // TODO: New in starfield, downcasting arrays of objects is allowed if explicit (VERIFY)
-@@ -669,9 +678,9 @@ PapyrusIdentifier PapyrusResolutionContext::tryResolveFunctionIdentifier(const P
+@@ -669,9 +679,9 @@ PapyrusIdentifier PapyrusResolutionContext::tryResolveFunctionIdentifier(const P
        fk = PapyrusBuiltinArrayFunctionKind::Remove;
      } else if (idEq(ident.res.name, "removelast")) {
        fk = PapyrusBuiltinArrayFunctionKind::RemoveLast;
@@ -316,7 +324,7 @@ index 2aba3ae..9f62ac8 100644
      } else {
        reportingContext.fatal(ident.location,
                               "Unknown function '{}' called on an array expression!",
-@@ -706,4 +715,132 @@ PapyrusIdentifier PapyrusResolutionContext::tryResolveFunctionIdentifier(const P
+@@ -706,4 +716,139 @@ PapyrusIdentifier PapyrusResolutionContext::tryResolveFunctionIdentifier(const P
    return ident;
  }
  
@@ -383,6 +391,7 @@ index 2aba3ae..9f62ac8 100644
 +  LockFrame f;
 +  f.location = loc;
 +  f.names = std::move(names);
++  f.used.assign(f.names.size(), false);
 +  lockFrames.push_back(std::move(f));
 +}
 +
@@ -391,27 +400,33 @@ index 2aba3ae..9f62ac8 100644
 +    return;
 +  auto f = std::move(lockFrames.back());
 +  lockFrames.pop_back();
-+  if (f.used || !object)
++  if (!object)
 +    return;
-+  // only a lock of plain guards (all of them declared, none ProtectsFunctionLogic) must use a member
++  // Per guard (CK b11, C08 line 25: "LockGuard CountGuard, ListGuard" whose block uses only a ListGuard member fails
++  // with "...: countguard"): every plain guard of the lock (declared, not ProtectsFunctionLogic) must have a member
++  // requiring it used inside the block. The CK lists the unused ones in lower case, in lock order, joined by ", ".
 +  std::string list;
-+  for (auto& n : f.names) {
-+    auto g = findGuardIn(object, n);
++  for (size_t i = 0; i < f.names.size(); i++) {
++    if (f.used[i])
++      continue;
++    auto g = findGuardIn(object, f.names[i]);
 +    if (!g || g->protectsFunctionLogic)
-+      return;
++      continue;
 +    if (!list.empty())
 +      list += ", ";
-+    list += n.to_string();
++    for (auto c : f.names[i].to_string())
++      list += (char)std::tolower((unsigned char)c);
 +  }
-+  reportingContext.error(f.location, "Guards were locked, but no members requiring them were used: {}", list);
++  if (!list.empty())
++    reportingContext.error(f.location, "Guards were locked, but no members requiring them were used: {}", list);
 +}
 +
 +void PapyrusResolutionContext::markGuardsUsed(const std::vector<identifier_ref>& required) {
 +  for (auto& f : lockFrames)
-+    for (auto& n : f.names)
++    for (size_t i = 0; i < f.names.size(); i++)
 +      for (auto& r : required)
-+        if (idEq(n, r))
-+          f.used = true;
++        if (idEq(f.names[i], r))
++          f.used[i] = true;
 +}
 +
 +void PapyrusResolutionContext::noteGuardedCall(const PapyrusFunction* fn) {
@@ -450,7 +465,7 @@ index 2aba3ae..9f62ac8 100644
 +
  }}
 diff --git a/Caprica/papyrus/PapyrusResolutionContext.h b/Caprica/papyrus/PapyrusResolutionContext.h
-index 63be9b3..ca98332 100644
+index 63be9b3..a30a180 100644
 --- a/Caprica/papyrus/PapyrusResolutionContext.h
 +++ b/Caprica/papyrus/PapyrusResolutionContext.h
 @@ -79,6 +79,20 @@ struct PapyrusResolutionContext final {
@@ -482,7 +497,7 @@ index 63be9b3..ca98332 100644
 +  struct LockFrame final {
 +    CapricaFileLocation location;
 +    std::vector<identifier_ref> names;
-+    bool used { false };
++    std::vector<bool> used {}; // per name in names: a member requiring that guard was used inside the block
 +  };
 +  std::vector<LockFrame> lockFrames {};
 +  void markGuardsUsed(const std::vector<identifier_ref>& required);

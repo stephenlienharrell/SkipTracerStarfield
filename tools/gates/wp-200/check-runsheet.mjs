@@ -4,7 +4,9 @@
 //   - every command line in its code blocks: starts no Creation Kit, MO2, game or screen tool; never passes -release or
 //     -final; and every repo script it runs (node tools\...) exists;
 //   - the CK compile goes through ck-run.mjs with the build config, the compare through compare.mjs on cloud.csv and
-//     the CK list, the answer through record-answer.mjs --write, and the gate check with --reverify --approve;
+//     the CK list, the answer through record-answer.mjs --write, and the gate check with --reverify --approve through
+//     redact-gate-check.mjs into the evidence file (the Windows user folder redacted; the repo is public), never
+//     gate-check.mjs run directly;
 //   - every gate id of tests/gates/WP-200/leaf-wp-200.2.md is named on a "Gates:" line, and every script a CHECK of that
 //     ledger calls is run somewhere in the sheet.
 // Prints RUNSHEET OK steps=<n> commands=<m>.
@@ -33,6 +35,10 @@ has(/node tools\\gates\\wp-200\\ck-run\.mjs --config E:\\SkipTracerDev\\build\.c
 has(/node tools\\gates\\wp-200\\compare\.mjs --cloud tests\\gates\\WP-200\\results\\cloud\.csv --ck tests\\gates\\WP-200\\evidence\\ck-results\.csv/, "comparing the cloud list with the CK list");
 has(/node tools\\gates\\wp-200\\record-answer\.mjs .*--write/, "recording the answer");
 has(/gate-check\.mjs --root \. --cwd \. --reverify --approve tests\\gates\\WP-200\\leaf-wp-200\.2\.md/, "running the gate check");
+has(/^node tools\\gates\\wp-200\\redact-gate-check\.mjs --root \. --cwd \. --reverify --approve tests\\gates\\WP-200\\leaf-wp-200\.2\.md --out tests\\gates\\WP-200\\evidence\\gate-check-leaf-wp-200\.2\.txt$/, "running the gate check through the redacting wrapper into the evidence file");
+for (const c of cmds) {
+  if (/unlazy\\scripts\\gate-check\.mjs/i.test(c)) fails.push(`runs gate-check.mjs directly (its output names the Windows user folder; use redact-gate-check.mjs): ${c}`);
+}
 const ids = [...ledger.matchAll(/^- \[[ x]\] (C\d+):/gm)].map((m) => m[1]);
 if (!ids.length) fails.push("no gates in leaf-wp-200.2.md");
 const named = new Set();

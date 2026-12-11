@@ -27,6 +27,7 @@ Function AddValue(Int aiValue)
 			iValues = new Int[0]
 		EndIf
 		iValues.Add(aiValue)
+		iCount = iValues.Length
 	EndLockGuard
 EndFunction
 

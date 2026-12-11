@@ -86,12 +86,16 @@ Gates: C5, C6
 
 ### S5 Gate check and commit
 ```
-node tools\unlazy\scripts\gate-check.mjs --root . --cwd . --reverify --approve tests\gates\WP-200\leaf-wp-200.2.md > tests\gates\WP-200\evidence\gate-check-leaf-wp-200.2.txt 2>&1
-type tests\gates\WP-200\evidence\gate-check-leaf-wp-200.2.txt
+node tools\gates\wp-200\redact-gate-check.mjs --root . --cwd . --reverify --approve tests\gates\WP-200\leaf-wp-200.2.md --out tests\gates\WP-200\evidence\gate-check-leaf-wp-200.2.txt
 git add tests\gates\WP-200\evidence tests\gates\WP-200\leaf-wp-200.2.md docs\parts\WP-200\answer.md
 git commit -m "WP-200 leaf-wp-200.2 (bor): CK compiler on the 20 samples, compare, answer"
 git push origin wp-200-papyrus-check
 ```
+`redact-gate-check.mjs` runs `tools\unlazy\scripts\gate-check.mjs` with the same arguments, cwd and environment (so
+the PATH-keyed approvals are unchanged), prints its output and writes it to the evidence file with the Windows user
+folder redacted: every `C:\Users\<name>` (in the `PATH=`, `PATH:` and `APPROVED:` lines and anywhere else) becomes
+`C:\Users\USER`, and the login name as a whole word becomes `USER`, because the repo is public. It refuses to write a
+file that still names a user. Never redirect `gate-check.mjs` into the evidence folder directly.
 Approve only after reading every CHECK of the ledger and the scripts they call (`tools\gates\wp-200\*.mjs`,
 `tools\papyrus-check\lib.mjs`, `tools\papyrus-check\test\run-tests.mjs`, `tools\gates\wp-004\lint-ledger.mjs`). The
 `.pex` files in the scratch folder are throwaway and are never committed (`*.pex` is ignored).

@@ -15,7 +15,7 @@ written by `record-answer.mjs` from the cloud list and the committed bor CK list
 | Commit | `932705b74bd4380f2ead4f49455980856742b399` (2023-10-16) |
 | Upstream | https://github.com/Orvid/Caprica, master `e4dee0860914d75e770d3f9ab374f7aba474b701` (2024-06-14); its five commits not in the pin change only the vcpkg build files, the compiler sources are the same |
 | License | MIT (`LICENSE` at the pinned commit: "The MIT License (MIT) Copyright (c) 2015 Orvid King"); use, modification and redistribution allowed, the notice must be kept. Nothing of Caprica is committed here: setup fetches it |
-| Our patch | `tools/papyrus-check/patches/caprica-linux-starfield.patch`, SHA-256 `a47e85aca5afd08b346f42f2393d81bad2cd3a2cab93a42d1546c84e2f17e8e7` (pinned in `tools/papyrus-check/pins.json`) |
+| Our patch | `tools/papyrus-check/patches/caprica-linux-starfield.patch`, SHA-256 `058781a9bd3f8dedb26d8b080c5895a76bd416d4a17684b2b7aaecc977f907a5` (pinned in `tools/papyrus-check/pins.json`) |
 | Build | `clang++` (Ubuntu clang 18.1.3 in the cloud container), `-msse4.2`, CMake Release, Boost 1.83, fmt, pugixml from apt |
 | Vanilla headers | https://github.com/rux616/modding-sf1-scripts-vanilla at `35607bebe68411be3ac9e962df0254244490470d` (Creation Kit and Starfield 1.16.244.0, Papyrus Compiler 4.7.0.5, per the mirror's README), folder `Scripts/Source`, flags file `Scripts/Source/Starfield_Papyrus_Flags.flg`; fetched at setup into the ignored cache `tools/papyrus-check/.cache/vanilla/`, never committed (D220). Their hashes (no text) are in `tests/gates/WP-200/vanilla-headers.json` so bor can confirm the CK compiles against the same headers |
 | Runs where | the Linux cloud container only (bor keeps the CK's `PapyrusCompiler.exe`) |
@@ -39,7 +39,7 @@ and no `-final`, like the build (MASTER-PLAN §2.5). Caprica's own language exte
 
 The pinned Caprica predates the Starfield Creation Kit (it says so in its own banner: the Starfield syntax was "experimental",
 to be fixed "when the Creation Kit comes out in early 2024"), and its Linux port did not build or run. The patch
-(27 files of the compiler, 461 lines added and 96 removed) does only this:
+(27 files of the compiler, 469 lines added and 96 removed) does only this:
 
 1. **Linux build and run.** POSIX headers instead of `io.h`/`intrin.h`, `<algorithm>` includes, no `ptrace` probe, a
    user name fallback in containers, file mode on `open`; a crash on blank lines when reading a script's name (and
@@ -66,12 +66,15 @@ to be fixed "when the Creation Kit comes out in early 2024"), and its Linux port
      a variable or property may not require a `ProtectsFunctionLogic` guard ("... because the guard is flagged as
      protecting function logic only", C08); reading or writing a script variable or `Auto` property that has
      `RequiresGuard(G)` is an error unless an enclosing `LockGuard`/`TryLockGuard` (not its `Else`) locks G or the
-     enclosing function has `RequiresGuard(G)` ("variable iCount requires guard countguard to be locked", Q04, P07); a
-     `LockGuard`/`TryLockGuard` of plain guards whose body uses no member that requires any of them is an error ("Guards
-     were locked, but no members requiring them were used", C08 line 24; a call of a `RequiresGuard` function counts as
-     a use); a lock of an undeclared guard is the error "guard X is undefined" and no longer stops the compile (P07).
+     enclosing function has `RequiresGuard(G)` ("variable iCount requires guard countguard to be locked", Q04, P07); every
+     plain guard named in a `LockGuard`/`TryLockGuard` must have a member that requires it used inside the block, else
+     the lock line is an error listing the unused ones in lower case ("Guards were locked, but no members requiring them
+     were used: countguard, listguard", C08 line 24 of the first bor run; "...: countguard" for `LockGuard CountGuard,
+     ListGuard` whose block used only a ListGuard member, C08 line 25 of bor b11, so the rule is per guard, not per
+     lock; a call of a `RequiresGuard` function counts as a use; `ProtectsFunctionLogic` guards are exempt); a lock of an undeclared guard is the error "guard X is undefined" and no longer stops the compile (P07).
      In vanilla every plain guard is required by a variable or auto property (31 guards) and no `ProtectsFunctionLogic`
      guard is (73 guards; counted from the mirror).
+     The per-guard lock rule passes all 222 vanilla `LockGuard`/`TryLockGuard` statements, of which one locks two guards.
    - *Native overrides*: a function (not an event) of a non-native script may not override a function of a `Native`
      script ("function Reset cannot override function defined in quest because functions defined in non-native scripts
      cannot override functions in native scripts", P03 line 6, an error the sample did not plant).
@@ -106,8 +109,7 @@ depend on it. The CK list is re-derived from the raw compiler output in the comm
   directly. These make the checker stricter, not looser.
 - Guard rules not modelled (no CK evidence either way): a call of a `RequiresGuard` function outside a lock of its
   guard is not checked (it only counts as a use of an enclosing lock); access through `Self.x` or another object is
-  not checked; whether the "no members used" rule applies per guard or per lock statement is not known (the checker
-  reports only a lock whose guards are all plain and none used, the narrower reading). A latent call inside
+  not checked. A latent call inside
   `LockGuard` (probe Q02) is accepted by both.
 - The checker does not produce the shipped `.pex` (the CK compiler on bor does, MASTER-PLAN §2.5) and does not check
   the CK-only parts of a build: fragments the CK writes, property fills, or anything in the plugin.

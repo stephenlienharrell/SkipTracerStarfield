@@ -42,7 +42,7 @@ const lint = spawnSync(process.execPath, [fromRoot("tools/gates/wp-004/lint-ledg
 if (lint.status !== 0 || !/LEDGER LINT OK manual=0/.test(lint.stdout)) failures.push("lint: " + lint.stdout + lint.stderr);
 const T = tmpDir();
 try {
-  const bad = text.replace("- [ ] B2: (windowless) ", "- [ ] B2: ").replace(/CHECK: node tools\/gates\/wp-007\/check-bor-evidence\.mjs exit /, "CHECK: grep -c refused ");
+  const bad = text.replace(/- \[[ x]\] B2: \(windowless\) /, "- [ ] B2: ").replace(/CHECK: node tools\/gates\/wp-007\/check-bor-evidence\.mjs exit /, "CHECK: grep -c refused ");
   const c = scan(bad);
   if (!c.p.some((x) => x.startsWith("B2: description")) || !c.p.some((x) => x.startsWith("B3: CHECK"))) failures.push("control not flagged: " + c.p.join("; "));
   else console.log("control flagged: " + c.p.join("; "));

@@ -75,7 +75,7 @@ the harness logged START, from the live watch).
 | session | mode | removed | outcome | checks pass/fail | save | START after s |
 |---|---|---|---|---|---|---|
 | make-a | MAKE | no | DONE_SELF | 10/0 | SkTr021_A | 0 |
-| keep-a | KEEP | no | DONE_SELF | 6/0 | - | 0 |
+| keep-a | KEEP | no | DONE_SELF | 5/1 | - | 0 |
 | removed-a | REMOVED | yes | CRASH | 6/0 | SkTr021_A_after | 0 |
 | reload-a | RELOAD | yes | DONE_SELF | 6/0 | - | 0 |
 | make-b | MAKE_CLEAN | no | DONE_SELF | 14/0 | SkTr021_B | 0 |
@@ -104,7 +104,7 @@ loaded; `new vs control` = distinct messages (FormIDs and numbers masked) not in
 
 | session | log lines | error lines | warning lines | missing types | SkTr types missing | bind failures | stack mismatches | link failures | new vs control |
 |---|---|---|---|---|---|---|---|---|---|
-| keep-a | 24 | 0 | 1 | 0 | none | 0 | 0 | 0 | control |
+| keep-a | 36 | 0 | 1 | 0 | none | 0 | 0 | 0 | control |
 | removed-a | 9 | 2 | 5 | 4 | sktr:corequest, sktr:debug, sktr:log, sktr_proto021_enc | 1 | 0 | 0 | 6 |
 | reload-a | 5 | 0 | 3 | 2 | sktr:corequest, sktr:debug | 0 | 0 | 0 | 2 |
 | removed-b | 9 | 2 | 5 | 4 | sktr:corequest, sktr:debug, sktr:log, sktr_proto021_enc | 1 | 0 | 0 | 6 |
@@ -133,6 +133,8 @@ reference of a Starfield.esm NPC; `own-base`: its base is the stand-in's NPC rec
 |---|---|---|---|---|---|---|---|
 | make-a | live | vanilla-base | yes | false | false | true | [ActorBase <Crowd_NA_Man_Coffee (0006631A)>] |
 | make-a | live | own-base | yes | false | false | true | [ActorBase <SkTr_Proto021_Npc (FD020801)>] |
+| keep-a | KEEP | vanilla-base | no | - | - | - | - |
+| keep-a | KEEP | own-base | no | - | - | - | - |
 | removed-a | load | vanilla-base | yes | false | false | true | [ActorBase <Crowd_NA_Man_Coffee (0006631A)>] |
 | removed-a | load | own-base | no | - | - | - | - |
 | removed-a | after-hold | vanilla-base | yes | false | false | true | [ActorBase <Crowd_NA_Man_Coffee (0006631A)>] |
@@ -159,8 +161,8 @@ Measured from make-b's Papyrus log (the stand-in's `sd-*` and `stood-down` lines
 | stand-in sd-merged-stop | PASS | core_ready=False |
 | stand-in sd-timers | PASS | hb gt setup cancelled |
 | stand-in sd-unregister | PASS | all remote events |
-| stand-in sd-despawn-0 | PASS | id=-16773100 ref=[Actor < (FF000814)>] |
-| stand-in sd-despawn-1 | PASS | id=-16773099 ref=[Actor < (FF000815)>] |
+| stand-in sd-despawn-0 | PASS | id=-16773100 ref=[Actor < (FF001014)>] |
+| stand-in sd-despawn-1 | PASS | id=-16773099 ref=[Actor < (FF001015)>] |
 | stand-in sd-slot-stopped | PASS | quest=[Quest <SkTr_Proto021_Slot (FD020805)>] waited=0.500000 |
 | stand-in sd-debugmode-off | PASS | debugmode=[GlobalVariable <SkTr_G_DebugMode (FD01080B)>] |
 | stand-in sd-sktr-quests-stopped | PASS | not_stopped=0 waited=1.000000 |

@@ -13,6 +13,10 @@ root and copies what it writes into:
      profile  the profile's lists differ after the chain     prep     compile/builds/deploy records that break the rules
      lists    removed-a ran with SkipTracer.esm still active  hbafter  make-b: a SkTr:Debug heartbeat after the stand-down
      gap      removed-a: four beats missing (a 150 s gap) and the live watch flagged a hang
+     keep-respawn  keep-a: the stand-in's setup ran again on the load (a spawn line) and its beat counter restarted
+     keep-empty    keep-a: an alias empty after the load (aliases-same vanilla_id=0, the stand-in's load line v=None)
+     keep-drift    keep-a: a stand-in beat during the hold names another ref than the load line
+     probe         make-a: the alias-probe line without its slot0 field
 The gate scripts must accept good/ and raise the named finding on each bad case (positive controls).
 """
 
@@ -98,13 +102,19 @@ def proto_dump(root: Path, proto_sha: str) -> None:
     (root / "SkTr_Proto_WP021.esm.sha256").write_text("%s  SkTr_Proto_WP021.esm\n" % proto_sha, encoding="utf-8", newline="\n")
 
 
+SKELETON_AT = "0e07cd9"
+
+
 def results_docs(good_ev: Path) -> None:
     """good/gate-results.md: the skeleton filled from good/evidence by check-results.mjs --fill, with the person-written
     cells (load message, answer lines) written as a bor session would. bad-results/gate-results.md plants a wrong
     answer, an edited measured row and an unwritten message cell (controls for --check and --answer)."""
     root = HERE.parent.parent.parent.parent
     doc = HERE / "good" / "gate-results.md"
-    shutil.copy2(root / "docs" / "parts" / "WP-021" / "gate-results.md", doc)
+    # the skeleton as the cloud leaf handed it to bor b12 (commit SKELETON_AT): the working doc holds bor results now
+    skel = subprocess.run(["git", "show", SKELETON_AT + ":docs/parts/WP-021/gate-results.md"], cwd=root, check=True,
+                          capture_output=True, text=True, encoding="utf-8").stdout
+    doc.write_text(skel.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
     subprocess.run(["node", str(root / "tools" / "gates" / "wp-021" / "check-results.mjs"), "--fill", "--doc", str(doc),
                     "--evidence", str(good_ev)], check=True, cwd=root)
     md = doc.read_text(encoding="utf-8")
@@ -122,6 +132,39 @@ def results_docs(good_ev: Path) -> None:
     md = md.replace("| removed-a | REMOVED | yes | DONE_SELF |", "| removed-a | REMOVED | yes | CRASH |", 1)
     md = md.replace("| keep-a | 0 | none seen (fixture) |", "| keep-a | 0 | TO WRITE |", 1)
     (bad / "gate-results.md").write_text(md, encoding="utf-8", newline="\n")
+
+
+KEEP_CASES = ["keep-respawn", "keep-empty", "keep-drift", "probe"]
+
+
+def keep_controls(good: Path) -> None:
+    """bad-keep-*/ and bad-probe/: the good make-a and keep-a with one planted fault each (controls of check-sessions.mjs
+    aliases-persist and of the alias-probe field check; bor b12 finding: created refs are renumbered on load)."""
+    def edit(f: Path, old: str, new: str, append: str = "") -> None:
+        t = f.read_text(encoding="utf-8")
+        if old and old not in t:
+            raise SystemExit("keep_controls: %r not in %s" % (old, f))
+        f.write_text(t.replace(old, new, 1) + append if old else t + append, encoding="utf-8", newline="\n")
+    for case in KEEP_CASES:
+        ev = HERE / ("bad-" + case) / "evidence"
+        ev.mkdir(parents=True)
+        shutil.copy2(good / "runs.json", ev / "runs.json")
+        for sid in ("make-a", "keep-a"):
+            shutil.copytree(good / "sessions" / sid, ev / "sessions" / sid)
+        kp = ev / "sessions" / "keep-a" / "papyrus.log"
+        if case == "keep-respawn":
+            edit(kp, "SKTR|P021|load|n=1 beats=12 ", "SKTR|P021|load|n=1 beats=0 ",
+                 "[23:59:58] SKTR|P021|spawn-0|PASS ref=[Actor < (FF000F93)>] id=-16773229 base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>] alias=0 reg=True\n")
+        elif case == "keep-empty":
+            edit(ev / "sessions" / "keep-a" / "SkTr_Harness021.user.log", "aliases-same|FAIL vanilla_id=-16773229 ", "aliases-same|FAIL vanilla_id=0 ")
+            edit(kp, "SKTR|P021|load|n=1 beats=12 state=1 v=[ObjectReference < (FF000F93)>]", "SKTR|P021|load|n=1 beats=12 state=1 v=None")
+        elif case == "keep-drift":
+            edit(kp, "SKTR|P021|hb|n=20 state=1 v=[ObjectReference < (FF000F93)>]", "SKTR|P021|hb|n=20 state=1 v=[ObjectReference < (FF000FA0)>]")
+        elif case == "probe":
+            mp = ev / "sessions" / "make-a" / "papyrus.log"
+            t = mp.read_text(encoding="utf-8")
+            i = t.index(" slot0=", t.index("SKTR|P021|alias-probe|"))
+            mp.write_text(t[:i] + t[t.index("\n", i):], encoding="utf-8", newline="\n")
 
 
 def harness_bad() -> None:
@@ -161,10 +204,11 @@ def runsheet_bad() -> None:
 
 
 def main() -> int:
-    for d in [HERE / "good"] + [HERE / ("bad-" + c) for c in list(CASES) + ["profile", "prep", "lists", "hbafter", "gap", "results"]] + [HERE / "harness-bad", HERE / "runsheet-bad"]:
+    for d in [HERE / "good"] + [HERE / ("bad-" + c) for c in list(CASES) + ["profile", "prep", "lists", "hbafter", "gap", "results"] + KEEP_CASES] + [HERE / "harness-bad", HERE / "runsheet-bad"]:
         if d.exists():
             shutil.rmtree(d)
-    tmp = run_chain({})
+    # the good chain's keep-a as bor b12 ran it: the aliases hold the saved actors under new runtime FormIDs
+    tmp = run_chain({"keep-a": "renumber"})
     good = HERE / "good" / "evidence"
     shutil.copytree(tmp / "evidence", good)
     prep_records(good)
@@ -215,9 +259,10 @@ def main() -> int:
     w = json.loads((ev / "sessions" / "removed-a" / "watch.json").read_text(encoding="utf-8"))
     w.update({"live": True, "hang": True, "max_gap_wall_s": 151.0})
     (ev / "sessions" / "removed-a" / "watch.json").write_text(json.dumps(w, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    keep_controls(good)
     harness_bad()
     runsheet_bad()
-    print("FIXTURES WRITTEN good + bad: " + ", ".join(list(CASES) + ["profile", "prep", "lists", "hbafter", "gap", "results"]) + " + harness-bad, runsheet-bad")
+    print("FIXTURES WRITTEN good + bad: " + ", ".join(list(CASES) + ["profile", "prep", "lists", "hbafter", "gap", "results"] + KEEP_CASES) + " + harness-bad, runsheet-bad")
     return 0
 
 

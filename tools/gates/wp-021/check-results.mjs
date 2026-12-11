@@ -12,13 +12,16 @@
 //               E_ANSWER_RULE; a Yes becomes Partial when the Load message table records that a removed or reload
 //               load waited for a click); G15-BRANCH names "documented uninstall path" or "revert to a pre-install save" and
 //               fits the answer (E_BRANCH); G15-EVIDENCE is written (E_EVIDENCE). Token G15 ANSWER RECORDED <answer>.
-// Options: --doc FILE (default docs/parts/WP-021/gate-results.md), --evidence DIR, --must-flag CODE,... (control).
+// Options: --doc FILE (default docs/parts/WP-021/gate-results.md), --at REV (read the doc as committed at git revision
+// REV, read-only: --skeleton --at <the commit the cloud leaf handed to bor> checks the hand-off skeleton after the bor
+// run has filled the doc), --evidence DIR, --must-flag CODE,... (control).
 import path from "node:path";
 import { writeFileSync, existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { parseArgs, finish, finishControl, readText, tableUnder, row, splitRow, RESULTS_DOC, EVIDENCE, REPO_ROOT } from "./lib.mjs";
 import { TABLES, tableMessageCaptures, ruleAnswer } from "./evidence-lib.mjs";
 
-const { flags } = parseArgs(process.argv.slice(2), ["--doc", "--evidence", "--must-flag"]);
+const { flags } = parseArgs(process.argv.slice(2), ["--doc", "--at", "--evidence", "--must-flag"]);
 const doc = flags["--doc"] ? path.resolve(REPO_ROOT, flags["--doc"]) : RESULTS_DOC;
 const NOWHERE = path.join(REPO_ROOT, "tests", "gates", "WP-021", "fixtures", "no-such-evidence");
 const evidence = flags["--skeleton"] ? NOWHERE : (flags["--evidence"] ? path.resolve(REPO_ROOT, flags["--evidence"]) : EVIDENCE);
@@ -68,9 +71,18 @@ function replaceRows(md, heading, rows) {
   return lines.join("\n");
 }
 
-if (!existsSync(doc)) add("E_TABLE_MISSING", `no results doc ${doc}`);
+// The doc's text: the working file, or (--at REV) the blob committed at REV.
+function docText() {
+  if (!flags["--at"]) return existsSync(doc) ? readText(doc) : null;
+  const relp = path.relative(REPO_ROOT, doc).split(path.sep).join("/");
+  const r = spawnSync("git", ["show", `${flags["--at"]}:${relp}`], { cwd: REPO_ROOT, encoding: "utf8", windowsHide: true });
+  return r.status === 0 ? r.stdout.replace(/\r\n/g, "\n") : null;
+}
+const docMd = docText();
+if (flags["--at"] && flags["--fill"]) add("E_USAGE", "--fill writes the working file; it cannot take --at");
+else if (docMd === null) add("E_TABLE_MISSING", `no results doc ${doc}${flags["--at"] ? " at " + flags["--at"] : ""}`);
 else {
-  let md = readText(doc);
+  let md = docMd;
   if (flags["--fill"]) {
     for (const [h, fn] of Object.entries(TABLES)) md = replaceRows(md, h, fn(evidence));
     md = replaceRows(md, MESSAGE, expectedMessageRows(md, true));
@@ -115,7 +127,7 @@ else {
 if (flags["--must-flag"]) finishControl(new Set(findings.map((f) => f.code)), flags["--must-flag"]);
 else if (flags["--fill"]) { if (findings.length) finish(findings.map((f) => `${f.code} ${f.msg}`), ""); }
 else {
-  const a = existsSync(doc) ? answers(readText(doc)) : {};
+  const a = docMd !== null ? answers(docMd) : {};
   const token = flags["--skeleton"] ? "RESULTS SKELETON OK" : flags["--check"] ? "RESULTS MATCH EVIDENCE"
     : "G15 ANSWER RECORDED " + ((a.answer || "").split(/\s/)[0]);
   finish(findings.map((f) => `${f.code} ${f.msg}`), token);

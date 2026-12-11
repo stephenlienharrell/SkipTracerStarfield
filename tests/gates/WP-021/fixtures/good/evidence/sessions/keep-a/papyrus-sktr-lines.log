@@ -1,5 +1,17 @@
 warning: Property Foo on script VanillaThing attached to (0001A2B3) cannot be initialized because the script no longer contains that property
-SKTR|P021|load|n=1 beats=12 state=1 v=[Actor < (FF000814)>] o=[Actor < (FF000815)>]
+SKTR|P021|load|n=1 beats=12 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]
+SKTR|P021|hb|n=13 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]
+SKTR|P021|hb|n=14 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]
+SKTR|P021|hb|n=15 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]
+SKTR|P021|hb|n=16 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]
+SKTR|P021|hb|n=17 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]
+SKTR|P021|hb|n=18 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]
+SKTR|P021|hb|n=19 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]
+SKTR|P021|hb|n=20 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]
+SKTR|P021|hb|n=21 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]
+SKTR|P021|hb|n=22 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]
+SKTR|P021|hb|n=23 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]
+SKTR|P021|hb|n=24 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]
 SKTR|HB|late_ms=4
 SKTR|HB|late_ms=4
 SKTR|HB|late_ms=4

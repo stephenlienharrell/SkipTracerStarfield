@@ -4,7 +4,9 @@
 [20:00:01] SKTR|H021|core-present|PASS skiptracer.esm
 [20:00:01] SKTR|H021|proto-present|PASS sktr_proto_wp021.esm
 [20:00:01] SKTR|H021|encounter-still-live|PASS running=True slot_running=True state=1
-[20:00:01] SKTR|H021|aliases-same|PASS vanilla_id=-16773100 own_id=-16773099 made_by=make-a
+[20:00:01] SKTR|H021|aliases-same|FAIL vanilla_id=-16773229 own_id=-16773227 made_by=make-a
+[20:00:01] SKTR|H021|REC|actor|tag=KEEP role=vanilla-base id=-16773100 known=1 exists=0
+[20:00:01] SKTR|H021|REC|actor|tag=KEEP role=own-base id=-16773099 known=1 exists=0
 [20:00:01] SKTR|H021|hold|BEGIN seconds=300.000000 every=30.000000
 [20:00:31] SKTR|H021|hb|n=1 t=30.000000 gap=30.000000 gt=1.600001 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
 [20:01:01] SKTR|H021|hb|n=2 t=60.000000 gap=30.000000 gt=1.600002 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
@@ -17,4 +19,4 @@
 [20:04:31] SKTR|H021|hb|n=9 t=270.000000 gap=30.000000 gt=1.600009 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
 [20:05:01] SKTR|H021|hb|n=10 t=300.000000 gap=30.000000 gt=1.600010 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
 [20:05:01] SKTR|H021|hold-complete|PASS beats=10 seconds=300.000000 maxgap=30.000000
-[20:05:01] SKTR|DONE|H021|mode=KEEP when=load pass=6 fail=0
+[20:05:01] SKTR|DONE|H021|mode=KEEP when=load pass=5 fail=1

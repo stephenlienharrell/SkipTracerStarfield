@@ -6,7 +6,7 @@
 [20:00:01] SKTR|H021|core-form-gone|PASS id=2048
 [20:00:01] SKTR|H021|proto-form-gone|PASS id=2052
 [20:00:01] SKTR|H021|REC|save|made_by=make-a vanilla_id=-16773100 own_id=-16773099
-[20:00:01] SKTR|H021|REC|actor|tag=load role=vanilla-base id=-16773100 known=1 exists=1 ref=[Actor < (FF000814)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>]
+[20:00:01] SKTR|H021|REC|actor|tag=load role=vanilla-base id=-16773100 known=1 exists=1 ref=[Actor < (FF001014)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>]
 [20:00:01] SKTR|H021|REC|actor|tag=load role=own-base id=-16773099 known=1 exists=0
 [20:00:01] SKTR|H021|hold|BEGIN seconds=1800.000000 every=30.000000
 [20:00:31] SKTR|H021|hb|n=1 t=30.000000 gap=30.000000 gt=1.600001 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
@@ -70,7 +70,7 @@
 [20:29:31] SKTR|H021|hb|n=59 t=1770.000000 gap=30.000000 gt=1.600059 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
 [20:30:01] SKTR|H021|hb|n=60 t=1800.000000 gap=30.000000 gt=1.600060 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
 [20:30:01] SKTR|H021|hold-complete|PASS beats=60 seconds=1800.000000 maxgap=30.000000
-[20:30:01] SKTR|H021|REC|actor|tag=after-hold role=vanilla-base id=-16773100 known=1 exists=1 ref=[Actor < (FF000814)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>]
+[20:30:01] SKTR|H021|REC|actor|tag=after-hold role=vanilla-base id=-16773100 known=1 exists=1 ref=[Actor < (FF001014)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>]
 [20:30:01] SKTR|H021|REC|actor|tag=after-hold role=own-base id=-16773099 known=1 exists=0
 [20:30:09] SKTR|H021|NOTE save requested name=SkTr021_A_after method=byname
 [20:30:09] SKTR|DONE|H021|mode=REMOVED when=load pass=6 fail=0

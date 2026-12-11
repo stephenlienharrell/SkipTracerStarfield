@@ -64,7 +64,7 @@ def user_log(sid: str, mode: str, made_by: str, save: str, hold: float, flavour:
     check("3d", True, "waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]", 1)
     wrote = False
     reason = "SELF"
-    vid, oid = -16773100, -16773099  # FF000814, FF000815 as signed Int
+    vid, oid = -16773100, -16773099  # FF001014, FF001015 as signed Int
     if mode.startswith("MAKE"):
         check("core-present", True, "skiptracer.esm")
         check("proto-present", True, "sktr_proto_wp021.esm")
@@ -77,24 +77,24 @@ def user_log(sid: str, mode: str, made_by: str, save: str, hold: float, flavour:
               "SKTR|DBG|hb|ok|on",
               "SKTR|P021|slot-start|PASS quest=[Quest <SkTr_Proto021_Slot (FD020805)>] started=True running=True",
               "SKTR|P021|alias-probe| enc0=[ReferenceAlias <alias StandInVanillaBase on quest SkTr_Proto021_Enc (FD020804)>]/[ReferenceAlias <alias StandInVanillaBase on quest SkTr_Proto021_Enc (FD020804)>] enc1=None/None enc2=None/None slot0=[ReferenceAlias <alias StandInOwnBase on quest SkTr_Proto021_Slot (FD020805)>]/[ReferenceAlias <alias StandInOwnBase on quest SkTr_Proto021_Slot (FD020805)>]",
-              "SKTR|P021|spawn-0|PASS ref=[Actor < (FF000814)>] id=%d base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>] alias=0 reg=True" % vid,
-              "SKTR|P021|spawn-1|PASS ref=[Actor < (FF000815)>] id=%d base=[ActorBase <SkTr_Proto021_Npc (FD020801)>] alias=0 reg=True" % oid,
-              "SKTR|P021|live|PASS v=[Actor < (FF000814)>] o=[Actor < (FF000815)>] slots=2 hb=5.000000 gt_hours=0.250000"]
+              "SKTR|P021|spawn-0|PASS ref=[Actor < (FF001014)>] id=%d base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>] alias=0 reg=True" % vid,
+              "SKTR|P021|spawn-1|PASS ref=[Actor < (FF001015)>] id=%d base=[ActorBase <SkTr_Proto021_Npc (FD020801)>] alias=0 reg=True" % oid,
+              "SKTR|P021|live|PASS v=[Actor < (FF001014)>] o=[Actor < (FF001015)>] slots=2 hb=5.000000 gt_hours=0.250000"]
         P += ["SKTR|HB|late_ms=%d" % (3 + k % 4) for k in range(12)]
-        P += ["SKTR|P021|hb|n=%d state=1 v=[Actor < (FF000814)>] o=[Actor < (FF000815)>]" % k for k in range(1, 13)]
+        P += ["SKTR|P021|hb|n=%d state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]" % k for k in range(1, 13)]
         P += ["SKTR|P021|gt|n=1 gt=1.512000"]
         check("core-running", True, "quest=[Quest <SkTr_Core (FD010800)>]", 5)
         check("encounter-live", True, "state=1 waited=5.000000")
         check("aliases-filled", True, "vanilla_id=%d own_id=%d" % (vid, oid))
-        line("SKTR|H021|REC|actor|tag=live role=vanilla-base id=%d known=1 exists=1 ref=[Actor < (FF000814)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>]" % vid)
-        line("SKTR|H021|REC|actor|tag=live role=own-base id=%d known=1 exists=1 ref=[Actor < (FF000815)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <SkTr_Proto021_Npc (FD020801)>]" % oid)
+        line("SKTR|H021|REC|actor|tag=live role=vanilla-base id=%d known=1 exists=1 ref=[Actor < (FF001014)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>]" % vid)
+        line("SKTR|H021|REC|actor|tag=live role=own-base id=%d known=1 exists=1 ref=[Actor < (FF001015)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <SkTr_Proto021_Npc (FD020801)>]" % oid)
         line("SKTR|H021|REC|pre-save|state=1 enc_running=True core_running=True held=%.6f" % hold, hold)
         if mode == "MAKE_CLEAN":
             bad = flavour == "cleanup-fail"
             P += ["SKTR|P021|standdown|BEGIN", "SKTR|P021|sd-merged-stop|PASS core_ready=False", "SKTR|P021|sd-timers|PASS hb gt setup cancelled",
                   "SKTR|P021|sd-unregister|PASS all remote events",
-                  "SKTR|P021|sd-despawn-0|PASS id=%d ref=[Actor < (FF000814)>]" % vid,
-                  "SKTR|P021|sd-despawn-1|%s id=%d ref=[Actor < (FF000815)>]" % ("FAIL" if bad else "PASS", oid),
+                  "SKTR|P021|sd-despawn-0|PASS id=%d ref=[Actor < (FF001014)>]" % vid,
+                  "SKTR|P021|sd-despawn-1|%s id=%d ref=[Actor < (FF001015)>]" % ("FAIL" if bad else "PASS", oid),
                   "SKTR|P021|sd-slot-stopped|PASS quest=[Quest <SkTr_Proto021_Slot (FD020805)>] waited=0.500000",
                   "SKTR|P021|sd-debugmode-off|PASS debugmode=[GlobalVariable <SkTr_G_DebugMode (FD01080B)>]",
                   "SKTR|P021|sd-sktr-quests-stopped|PASS not_stopped=0 waited=1.000000",
@@ -115,8 +115,18 @@ def user_log(sid: str, mode: str, made_by: str, save: str, hold: float, flavour:
         check("core-present", True, "skiptracer.esm")
         check("proto-present", True, "sktr_proto_wp021.esm")
         check("encounter-still-live", True, "running=True slot_running=True state=1")
-        check("aliases-same", True, "vanilla_id=%d own_id=%d made_by=%s" % (vid, oid, made_by))
-        P += ["SKTR|P021|load|n=1 beats=12 state=1 v=[Actor < (FF000814)>] o=[Actor < (FF000815)>]"]
+        if flavour == "renumber":
+            # as bor b12 showed: created (FF) refs get new runtime FormIDs when the save loads, so the harness's
+            # aliases-same (pre-save IDs) fails while the aliases still hold the saved actors under their new IDs
+            kv_, ko_ = -16773229, -16773227  # FF000F93, FF000F95 as signed Int
+            check("aliases-same", False, "vanilla_id=%d own_id=%d made_by=%s" % (kv_, ko_, made_by))
+            line("SKTR|H021|REC|actor|tag=KEEP role=vanilla-base id=%d known=1 exists=0" % vid)
+            line("SKTR|H021|REC|actor|tag=KEEP role=own-base id=%d known=1 exists=0" % oid)
+            P += ["SKTR|P021|load|n=1 beats=12 state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]"]
+            P += ["SKTR|P021|hb|n=%d state=1 v=[ObjectReference < (FF000F93)>] o=[ObjectReference < (FF000F95)>]" % k for k in range(13, 25)]
+        else:
+            check("aliases-same", True, "vanilla_id=%d own_id=%d made_by=%s" % (vid, oid, made_by))
+            P += ["SKTR|P021|load|n=1 beats=12 state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]"]
         P += ["SKTR|HB|late_ms=4"] * 20
     else:
         present = flavour == "present"
@@ -129,7 +139,7 @@ def user_log(sid: str, mode: str, made_by: str, save: str, hold: float, flavour:
         if cleaned:
             line("SKTR|H021|REC|actor|tag=load role=vanilla-base id=%d known=1 exists=0" % vid)
         else:
-            line("SKTR|H021|REC|actor|tag=load role=vanilla-base id=%d known=1 exists=1 ref=[Actor < (FF000814)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>]" % vid)
+            line("SKTR|H021|REC|actor|tag=load role=vanilla-base id=%d known=1 exists=1 ref=[Actor < (FF001014)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>]" % vid)
         line("SKTR|H021|REC|actor|tag=load role=own-base id=%d known=1 exists=0" % oid)
         if present:
             line("SKTR|H021|NOTE removal not in effect; no hold and no save")
@@ -157,7 +167,7 @@ def user_log(sid: str, mode: str, made_by: str, save: str, hold: float, flavour:
         if made_by == "make-b":
             line("SKTR|H021|REC|actor|tag=after-hold role=vanilla-base id=%d known=1 exists=0" % vid)
         else:
-            line("SKTR|H021|REC|actor|tag=after-hold role=vanilla-base id=%d known=1 exists=1 ref=[Actor < (FF000814)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>]" % vid)
+            line("SKTR|H021|REC|actor|tag=after-hold role=vanilla-base id=%d known=1 exists=1 ref=[Actor < (FF001014)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>]" % vid)
         line("SKTR|H021|REC|actor|tag=after-hold role=own-base id=%d known=1 exists=0" % oid)
     if save and flavour != "nosave":
         line("SKTR|H021|NOTE save requested name=%s method=byname" % save, 8)

@@ -1,12 +1,11 @@
 # WP-021 Gate G-15: plugin removal behaviour (early): results
 
-Status: SKELETON (cloud leaf-wp-021.1, 2026-12-11). Nothing here is a result yet: the bor run
-(`docs/parts/WP-021/bor-run.md`, ledger `tests/gates/WP-021/leaf-wp-021.2.md`) fills it. The tables under headings
-marked "measured" are written by `node tools/gates/wp-021/check-results.mjs --fill` from `tests/gates/WP-021/evidence/`
-and re-checked against the evidence by the bor gates, so they are never typed by hand; the answer lines, the load
-message column and the notes are written by whoever reads the evidence (the bor session, then the orchestrator).
-The orchestrator merges this file into `docs/gate-results.md`. It feeds WP-030 (uninstall decision) and WP-137
-(removal tests per item).
+Status: RESULT (bor batch b12, 2026-12-11: Part A, X1 and the seven-session chain on branch wp-021-removal at 0e07cd9,
+evidence commit 975eb30; Part C finished in the cloud on 2026-12-11 from the committed evidence). The tables under
+headings marked "measured" are written by `node tools/gates/wp-021/check-results.mjs --fill` from
+`tests/gates/WP-021/evidence/` and re-checked against the evidence by gate B18, so they are never typed by hand; the
+answer lines, the load message column and the notes are written by whoever reads the evidence. The orchestrator
+merges this file into `docs/gate-results.md`. It feeds WP-030 (uninstall decision) and WP-137 (removal tests per item).
 
 Earlier batch: bor batch b11 (2026-12-11, commit 4931c6f) gave no result: make-a and make-b could not fill the
 stand-in's own-base alias slot (`spawn-1|FAIL ... alias=None`), so no save was made. Its results, ledger and evidence
@@ -17,9 +16,9 @@ Branch if yes: "Documented uninstall path". Fallback: "Readme: revert to a pre-i
 
 ## Answer
 
-G15-ANSWER: not recorded
-G15-BRANCH: not recorded
-G15-EVIDENCE: not recorded
+G15-ANSWER: Yes (synthetic: stand-in encounter, coc-built saves, loads by the console `load` command of the startup bat; "pass (synthetic)" of plan/03 section 7.3 until WP-137 repeats it with the real encounter and Prepare to uninstall)
+G15-BRANCH: documented uninstall path
+G15-EVIDENCE: tests/gates/WP-021/evidence/sessions/ removed-a and removed-b (Stability rows: hold 1800 s, 60 beats, span 1826 s, max gap 30.6 s, DONE_SELF, stable=yes; harness 6/0 checks: core-absent, proto-absent, core-form-gone, proto-form-gone, hold-complete), reload-a and reload-b (the saves made after removal loaded: DONE_SELF, 6/0 checks, 4 beats over 120 s); Papyrus table (missing types are only the removed SkTr and stand-in scripts; 0 stack mismatches, 0 link failures); Load message table (no load waited for a click, from the START timing; captures not opened by a person, see Notes); rule of check-results.mjs --answer
 
 Rule the bor gate applies (`check-results.mjs --answer`): **Yes** when both removals (without and with the cleanup
 routine run first) held 30 minutes stable and both saves made after removal loaded cleanly; **No** when the removal
@@ -90,11 +89,11 @@ message the load showed, whether it waited for a click, and who clicked (or "non
 
 | session | captures | message |
 |---|---|---|
-| keep-a | 2 | TO WRITE |
-| removed-a | 2 | TO WRITE |
-| reload-a | 2 | TO WRITE |
-| removed-b | 2 | TO WRITE |
-| reload-b | 2 | TO WRITE |
+| keep-a | 2 | none seen (keep-a-before-start-00, keep-a-after-start): the control; did not wait for a click (START 45.3 s after launch, unattended) |
+| removed-a | 2 | none seen (removed-a-before-start-00, removed-a-after-start): did not wait for a click (START 45.3 s after launch, as the control keep-a, unattended); the 20 s capture is byte-identical to keep-a's |
+| reload-a | 2 | none seen (reload-a-before-start-00, reload-a-after-start): did not wait for a click (START 45.3 s after launch, as the control keep-a, unattended); the 20 s capture is byte-identical to keep-a's |
+| removed-b | 2 | none seen (removed-b-before-start-00, removed-b-after-start): did not wait for a click (START 45.3 s after launch, as the control keep-a, unattended); the 20 s capture is byte-identical to keep-a's |
+| reload-b | 2 | none seen (reload-b-before-start-00, reload-b-after-start): did not wait for a click (START 45.3 s after launch, as the control keep-a, unattended); the 20 s capture is byte-identical to keep-a's |
 
 ## Papyrus log after removal
 
@@ -174,5 +173,41 @@ Measured from make-b's Papyrus log (the stand-in's `sd-*` and `stood-down` lines
 
 ## Notes
 
-(written after the bor run: anything the tables do not show, for example a message seen only on screen, a click
-that was needed, or a Papyrus line worth quoting with its session and line number)
+Written in the cloud on 2026-12-11 from the committed b12 evidence (the PNG captures stay on bor and were not opened
+here).
+
+- **Load message, what the files show.** Each load session has two captures (`shots.txt`): `<id>-before-start-00`
+  at the 20 s mark and `<id>-after-start` 10 s after the harness logged START. The five 20 s captures are the same
+  file: SHA-256 `1cceaa2e4c4602076feeb3b45a39bd35174efb83db08556dee023ddd646e1b44`, nonblack 0.070, 1302x776, in keep-a
+  (nothing removed) as in removed-a, reload-a, removed-b and reload-b, so at 20 s the removed loads showed exactly the
+  control's screen. The after-start captures differ per session (in-game frames, nonblack 0.64-0.97). In every load
+  session the harness logged START 45.3 s after launch (watch.json `start_seen_s` 45.27-45.33), the same as the
+  control, and nobody was at the PC: a message box that waits for a click stops the load before START (run sheet,
+  "A load waits on a message box"), so no load waited for a click. **Not shown by the files:** a message that
+  appeared and went away by itself between the 20 s capture and START, or one that does not stop the load; and what
+  a player sees when loading such a save from the Load menu: every load here was the console `load <save>` of the
+  startup bat (`sStartingConsoleCommand=bat`), and whether the menu route shows a missing-content prompt is not
+  tested. The bor session reported that it opened two of the load captures and saw no message box. Gate B17 (a
+  person opens all ten captures) stays open until that is done on bor.
+- **Created references are renumbered on load (keep-a).** make-a spawned the two actors as `FF020545` (vanilla base)
+  and `FF02054E` (own base); after the load in keep-a the same aliases hold `FF016F93` and `FF016F95`, and the old IDs
+  no longer resolve (`REC|Actor|tag=KEEP ... exists=0`). The actors are the saved ones: the stand-in's setup (the only
+  code that fills these aliases, and the aliases have no fill conditions: proto-dump.txt lines 1802-1811 and
+  1899-1903) did not run in keep-a (no `SKTR|P021|START` or `spawn-*` line), the stand-in's beat counter came back
+  from the save (`load|n=1 beats=12`, make-a's beats 13 and 14 came after the save request, keep-a's first beat is 13)
+  and all 60 stand-in beats of keep-a name the same two refs. The harness's `aliases-same` compares against the IDs
+  it stored before the save, so its FAIL (and keep-a's 5/1 in the Sessions table) is that comparison, not a lost
+  actor; check-sessions.mjs judges keep-a by `aliases-persist` instead (gate B8).
+- **Spawned actors after a load: the rows say nothing.** For the same reason, every row of the Spawned actors table
+  taken after a load (keep-a, removed-*, reload-*) looked up the pre-save FormID, so `exists no` there does not mean
+  the actor is gone. Whether the vanilla-base actor of save A outlives the removal is not measured by b12. WP-137 (or
+  a later harness) has to find it another way (for example by base object and position near the player).
+- **alias-probe (b11 question).** The line has all four fields in make-a and make-b (papyrus.log line 783 and 799):
+  `enc0=ProbeSecondAlias`, `enc1=None`, `enc2=None`, `slot0=StandInOwnBase`. So `GetAlias(0)` of the two-alias
+  generated quest returns the alias the SF1Edit dump lists as ID 1 (`ProbeSecondAlias`), and `GetAlias(1)` returns
+  None: the engine sees one alias where the plugin has two. The vanilla-base actor therefore sat in the alias named
+  ProbeSecondAlias. A one-alias generated quest works (slot0). This needs a look at how the records generator writes
+  a quest's alias list before WP-045/WP-048 build quests with several aliases (outside WP-021's files).
+- **Papyrus after removal.** removed-a: 15 missing types (the 13 SkTr scripts and the two stand-in types, one a
+  struct), removed-b: 14 (no struct type; probably because the stand-down sets the struct array to None before the save, not checked further); no stack or link
+  failure in any session.

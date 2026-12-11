@@ -20,6 +20,12 @@ const ROWS = [
   ["check-sessions.mjs", ["--evidence", F + "bad-profile/evidence", "--profile"], "E_PROFILE"],
   ["check-sessions.mjs", ["--evidence", F + "bad-lists/evidence", "--session", "removed-a"], "E_LISTS"],
   ["check-sessions.mjs", ["--evidence", F + "bad-hbafter/evidence", "--session", "make-b"], "E_HB_AFTER_STOP"],
+  // check-sessions: KEEP aliases-persist (bor b12: created refs get new FormIDs on load) and the alias-probe fields
+  ["check-sessions.mjs", ["--evidence", F + "bad-keep-respawn/evidence", "--session", "keep-a"], "E_RESPAWN,E_STATE_RESET,E_FAILCHECK"],
+  ["check-sessions.mjs", ["--evidence", F + "bad-keep-empty/evidence", "--session", "keep-a"], "E_ALIAS_EMPTY,E_FAILCHECK"],
+  ["check-sessions.mjs", ["--evidence", F + "bad-keep-drift/evidence", "--session", "keep-a"], "E_ALIAS_DRIFT,E_FAILCHECK"],
+  ["check-sessions.mjs", ["--evidence", F + "bad-probe/evidence", "--session", "make-a"], "E_PROBE"],
+  ["check-sessions.mjs", ["--evidence", F + "good/evidence", "--session", "keep-a"], "pass:SESSIONS OK keep-a"],
   // check-sessions: --measured
   ["check-sessions.mjs", ["--evidence", F + "bad-present/evidence", "--session", "removed-a", "--measured"], "E_REQUIRED"],
   ["check-sessions.mjs", ["--evidence", F + "bad-lists/evidence", "--session", "removed-a", "--measured"], "E_LISTS"],
@@ -40,8 +46,9 @@ const ROWS = [
   ["check-results.mjs", ["--answer", "--doc", F + "bad-results/gate-results.md", "--evidence", F + "good/evidence"], "E_ANSWER_RULE,E_BRANCH"],
   ["check-results.mjs", ["--answer", "--doc", F + "good/gate-results.md", "--evidence", F + "bad-crash/evidence"], "E_ANSWER_RULE"],
   ["check-results.mjs", ["--answer", "--doc", F + "bad-results/click-yes.md", "--evidence", F + "good/evidence"], "E_ANSWER_RULE"],
-  ["check-results.mjs", ["--answer", "--doc", "docs/parts/WP-021/gate-results.md", "--evidence", F + "good/evidence"], "E_ANSWER_MISSING,E_EVIDENCE"],
+  ["check-results.mjs", ["--answer", "--at", "0e07cd9", "--evidence", F + "good/evidence"], "E_ANSWER_MISSING,E_EVIDENCE"],
   ["check-results.mjs", ["--skeleton", "--doc", F + "good/gate-results.md"], "E_ROW_MISMATCH,E_ANSWER_SKELETON"],
+  ["check-results.mjs", ["--skeleton", "--at", "975eb30"], "E_ROW_MISMATCH"],
   // check-prep
   ["check-prep.mjs", ["--compile", "--deploy", "--evidence", F + "bad-prep/evidence"], "E_HARNESS_IMPORTS,E_ZIP,E_LOOSE"],
   ["check-prep.mjs", ["--dump", "--evidence", F + "good/evidence", "--proto", F + "bad-prep/proto"], "E_DUMP"],

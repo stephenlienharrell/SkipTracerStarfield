@@ -28,6 +28,21 @@ b11's ledger, evidence, stand-in dump and filled results are kept under `tests\g
 results doc is the skeleton again. **The stand-in plugin changed, so run everything from A0** (A2-A4 rebuild and
 redeploy it, X1 dumps it again). Same rules as before: report, do not work around.
 
+## After b12 (cloud, 2026-12-11)
+
+b12 ran the whole sheet; Part C stopped at the batch time limit and was finished in the cloud from the committed
+evidence. Two checker changes, no harness or stand-in change (so no game session has to run again):
+- keep-a's harness `aliases-same|FAIL` compares the alias refs' FormIDs with the ones stored before the save, but
+  created (FF) references get new runtime FormIDs on load (FF020545 became FF016F93). `check-sessions.mjs` now judges
+  KEEP by `aliases-persist` from the evidence (aliases hold created refs after the load and the stand-in's load line
+  names the same refs; the stand-in's setup did not run again; its beat counter came back from the save; every beat
+  of the hold names the same refs), with planted controls `bad-keep-respawn`, `bad-keep-empty`, `bad-keep-drift`.
+- the alias-probe line always held `slot0=`; a display cut at about 300 characters hid it. `check-sessions.mjs` now
+  requires all four fields (E_PROBE, control `bad-probe`) and prints them in a `PROBE` line.
+Left for bor: gate B17 only (a person opens the ten load captures under `E:\SkipTracerDev\evidence\E1\`, about 10
+min, no game launch). If the chain is ever re-run, `wp021_runs.py run --stop-on-fail` would stop at keep-a (its exit
+code is 1 while the harness logs that FAIL); the plain `run` of X2 is unaffected.
+
 Time: Part A about 15 min; Part B about 100 min (SF1Edit about 5 min, then the chain: two 30-minute holds, one
 5-minute control, two 2-minute reloads, two make sessions, plus loading); Part C about 20 min.
 

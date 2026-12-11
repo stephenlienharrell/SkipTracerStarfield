@@ -3,13 +3,13 @@
  "sessions": {
   "keep-a": {
    "exit": 10,
-   "finished_utc": "2026-12-11T10:17:02Z",
+   "finished_utc": "2026-12-11T12:21:22Z",
    "hold": 300.0,
    "mode": "KEEP",
    "outcome": "SKIPPED",
    "removed": false,
    "skipped": "session keep-a loads the save of make-a, which has no recorded save",
-   "started_utc": "2026-12-11T10:17:02Z"
+   "started_utc": "2026-12-11T12:21:22Z"
   },
   "make-a": {
    "bat": [
@@ -18,7 +18,7 @@
    "error": "no save written during the session",
    "exit": 8,
    "exit_reason": "SELF",
-   "finished_utc": "2026-12-11T10:17:02Z",
+   "finished_utc": "2026-12-11T12:21:22Z",
    "give_home_ship": true,
    "hold": 60.0,
    "lists": {
@@ -45,7 +45,7 @@
    "papyrus_copied": true,
    "removed": false,
    "save_stem": null,
-   "started_utc": "2026-12-11T10:17:02Z",
+   "started_utc": "2026-12-11T12:21:22Z",
    "variant_sha256": "6ff2b524713a7da44e1604d91b84bc16032439093ef8c5ee813603191f4f61c4",
    "watch": {
     "beats_seen": 0,
@@ -65,7 +65,7 @@
    ],
    "exit": 0,
    "exit_reason": "SELF",
-   "finished_utc": "2026-12-11T10:17:02Z",
+   "finished_utc": "2026-12-11T12:21:22Z",
    "give_home_ship": true,
    "hold": 60.0,
    "lists": {
@@ -92,7 +92,7 @@
    "papyrus_copied": true,
    "removed": false,
    "save_stem": "SkTr021_B",
-   "started_utc": "2026-12-11T10:17:02Z",
+   "started_utc": "2026-12-11T12:21:22Z",
    "variant_sha256": "467e04018f58d98d39bea99062e617ed7428db0ab25ab483f3769767c09f5b65",
    "watch": {
     "beats_seen": 0,
@@ -108,13 +108,13 @@
   },
   "reload-a": {
    "exit": 10,
-   "finished_utc": "2026-12-11T10:17:02Z",
+   "finished_utc": "2026-12-11T12:21:22Z",
    "hold": 120.0,
    "mode": "RELOAD",
    "outcome": "SKIPPED",
    "removed": true,
    "skipped": "session reload-a loads the save of removed-a, which has no recorded save",
-   "started_utc": "2026-12-11T10:17:02Z"
+   "started_utc": "2026-12-11T12:21:22Z"
   },
   "reload-b": {
    "bat": [
@@ -122,7 +122,7 @@
    ],
    "exit": 0,
    "exit_reason": "SELF",
-   "finished_utc": "2026-12-11T10:17:02Z",
+   "finished_utc": "2026-12-11T12:21:23Z",
    "give_home_ship": false,
    "hold": 120.0,
    "lists": {
@@ -143,7 +143,7 @@
    "outcome": "DONE_SELF",
    "papyrus_copied": true,
    "removed": true,
-   "started_utc": "2026-12-11T10:17:02Z",
+   "started_utc": "2026-12-11T12:21:22Z",
    "variant_sha256": "97ed724a96ea5bc88476fbfeae74397156242d88f0522f362712260f2ede66f1",
    "watch": {
     "beats_seen": 4,
@@ -159,13 +159,13 @@
   },
   "removed-a": {
    "exit": 10,
-   "finished_utc": "2026-12-11T10:17:02Z",
+   "finished_utc": "2026-12-11T12:21:22Z",
    "hold": 1800.0,
    "mode": "REMOVED",
    "outcome": "SKIPPED",
    "removed": true,
    "skipped": "session removed-a loads the save of make-a, which has no recorded save",
-   "started_utc": "2026-12-11T10:17:02Z"
+   "started_utc": "2026-12-11T12:21:22Z"
   },
   "removed-b": {
    "bat": [
@@ -173,7 +173,7 @@
    ],
    "exit": 0,
    "exit_reason": "SELF",
-   "finished_utc": "2026-12-11T10:17:02Z",
+   "finished_utc": "2026-12-11T12:21:22Z",
    "give_home_ship": false,
    "hold": 1800.0,
    "lists": {
@@ -195,7 +195,7 @@
    "papyrus_copied": true,
    "removed": true,
    "save_stem": "SkTr021_B_after",
-   "started_utc": "2026-12-11T10:17:02Z",
+   "started_utc": "2026-12-11T12:21:22Z",
    "variant_sha256": "6c9d248de7c9702eda8bdaf0c884abd325b1f3a1a175d1107011d3bef3be8f22",
    "watch": {
     "beats_seen": 60,

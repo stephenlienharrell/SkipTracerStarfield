@@ -6,10 +6,11 @@ function, LockGuard with one guard, with two guards and in the parenthesised for
 Guard CountGuard
 Guard ListGuard
 Guard LogicGuard ProtectsFunctionLogic
+Guard BusyGuard
 
 Int iCount = 0 RequiresGuard(CountGuard)
-Int[] iValues
-Bool bBusy = False RequiresGuard(LogicGuard)
+Int[] iValues RequiresGuard(ListGuard)
+Bool bBusy = False RequiresGuard(BusyGuard)
 Int Property Total = 0 Auto Hidden RequiresGuard(CountGuard)
 
 Function Bump() RequiresGuard(CountGuard)
@@ -39,7 +40,7 @@ EndFunction
 
 Bool Function TryBegin()
 	Bool began = False
-	TryLockGuard LogicGuard
+	TryLockGuard BusyGuard
 		If !bBusy
 			bBusy = True
 			began = True
@@ -49,10 +50,22 @@ Bool Function TryBegin()
 EndFunction
 
 Bool Function TryEnd()
-	TryLockGuard LogicGuard
+	TryLockGuard BusyGuard
 		bBusy = False
 		Return True
 	Else
 		Return False
 	EndTryLockGuard
+EndFunction
+
+Function GuardedLogic()
+	LockGuard LogicGuard
+		Bump2()
+	EndLockGuard
+EndFunction
+
+Function Bump2()
+	LockGuard CountGuard
+		iCount += 1
+	EndLockGuard
 EndFunction

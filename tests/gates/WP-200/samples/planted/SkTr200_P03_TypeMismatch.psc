@@ -3,7 +3,7 @@ Scriptname SkTr200_P03_TypeMismatch extends Quest
 
 Int iCount
 
-Function Reset()
+Function ResetCount()
 	Int iStart = "three" ; PLANTED: type mismatch (String to Int)
 	iCount = iStart
 EndFunction

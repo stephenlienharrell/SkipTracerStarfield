@@ -4,7 +4,7 @@ Flags:
 - IsInteriorCell
 LightingTemplate: 0300E2:Starfield.esm
 NavigationMeshes:
-- FormKey: 000A25:SkipTracer.esm
+- FormKey: 000A35:SkipTracer.esm
   IsCompressed: True
   MajorRecordFlagsRaw: 262144
   FormVersion: 582
@@ -153,3 +153,12 @@ Temporary:
   EditorID: SkTr_HoldingCell_Floor01
   Base: 042591:Starfield.esm
   Scale: 0.75
+- MutagenObjectType: PlacedObject
+  FormKey: 000A2D:SkipTracer.esm
+  EditorID: SkTr_HoldingCell_NavSeed
+  Base: 0001F8:Starfield.esm
+- MutagenObjectType: PlacedObject
+  FormKey: 000A2E:SkipTracer.esm
+  EditorID: SkTr_HoldingCell_Light01
+  Base: 011F23:Starfield.esm
+  Position: 0, 0, 4

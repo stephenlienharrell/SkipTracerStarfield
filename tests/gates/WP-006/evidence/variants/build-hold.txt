@@ -1,10 +1,10 @@
 COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\repo\tests\gates\WP-006\bor\harness\records.config.json build --frozen --specs E:\SkipTracerDev\scratch\WP006\variants\hold\specs --out E:\SkipTracerDev\scratch\WP006\variants\hold\out --data none
 EXIT=0
 PLAN OK records=1 masters=Starfield.esm lockChanged=false Quest=1
-WRITE OK E:\SkipTracerDev\scratch\WP006\variants\hold\out\SkTr_Harness006.esp records=1 bytes=586
+WRITE OK E:\SkipTracerDev\scratch\WP006\variants\hold\out\SkTr_Harness006.esp records=1 bytes=611
 DUMP OK E:\SkipTracerDev\scratch\WP006\variants\hold\out\dump.json records=1
 VERIFY OK records=1
-ESM OK E:\SkipTracerDev\scratch\WP006\variants\hold\out\SkTr_Harness006.esm records=1 own=1 ownPrefix=FD00 bytes=586
+ESM OK E:\SkipTracerDev\scratch\WP006\variants\hold\out\SkTr_Harness006.esm records=1 own=1 ownPrefix=FD00 bytes=611
 REENCODE OK {"records": 1, "own": 1, "ownPrefix": "FD00xxxx", "reencodedHeaders": 1, "reencodedGroupLabels": 0, "reencodedFieldIds": 0, "flagsAfter": "0x401"}
 DUMP OK E:\SkipTracerDev\scratch\WP006\variants\hold\out\dump-esm.json records=1
 VERIFY OK records=1

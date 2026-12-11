@@ -2,8 +2,8 @@ SKTR_DUMP v1
 @@FILE NAME=SkipTracer.esm MASTERS=Starfield.esm,SFBGS003.esm FLAGS=0x00000401
 @@HEADER
 CNAM - Author = Skip Tracer: Settled Systems (records generator)
-HEDR - Header\Next Object ID = $00000A27
-HEDR - Header\Number of Records = 87
+HEDR - Header\Next Object ID = $00000A37
+HEDR - Header\Number of Records = 95
 HEDR - Header\Version = 0.960000
 INCC - Interior Cell Count = 0
 Master Files\Master File[0000]\MAST - FileName = Starfield.esm
@@ -1294,7 +1294,95 @@ VMAD - Virtual Machine Adapter\Scripts\Script[0003]\Properties\Property\Value\Ob
 VMAD - Virtual Machine Adapter\Scripts\Script[0003]\Properties\Property\Value\Object Union\Object v2\Unused = 00 00
 VMAD - Virtual Machine Adapter\Scripts\Script[0003]\ScriptName = SkTr:Test:Sequences
 VMAD - Virtual Machine Adapter\Version = 6
-@@RECORD SIG=NAVM OBJ=010A25 FID=FD010A25 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=
+@@RECORD SIG=REFR OBJ=010A27 FID=FD010A27 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_TestCell_NavSeed
+Cell = @REF CELL:SkipTracer.esm:010A02 SkTr_TestCell
+DATA - Position/Rotation\Position\X = 0.000000
+DATA - Position/Rotation\Position\Y = 0.000000
+DATA - Position/Rotation\Position\Z = 0.000000
+DATA - Position/Rotation\Rotation\X = 0.0000
+DATA - Position/Rotation\Rotation\Y = 0.0000
+DATA - Position/Rotation\Rotation\Z = 0.0000
+EDID - Editor ID = SkTr_TestCell_NavSeed
+NAME - Base = @REF STAT:Starfield.esm:0001F8 NavMeshSeedMarker
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+@@RECORD SIG=REFR OBJ=010A28 FID=FD010A28 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_TestCell_Light01
+Cell = @REF CELL:SkipTracer.esm:010A02 SkTr_TestCell
+DATA - Position/Rotation\Position\X = 0.000000
+DATA - Position/Rotation\Position\Y = 2.000000
+DATA - Position/Rotation\Position\Z = 4.000000
+DATA - Position/Rotation\Rotation\X = 0.0000
+DATA - Position/Rotation\Rotation\Y = 0.0000
+DATA - Position/Rotation\Rotation\Z = 0.0000
+EDID - Editor ID = SkTr_TestCell_Light01
+NAME - Base = @REF LIGH:Starfield.esm:011F23 GenLight1_Shadow
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+@@RECORD SIG=REFR OBJ=010A29 FID=FD010A29 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_TestCell_Light02
+Cell = @REF CELL:SkipTracer.esm:010A02 SkTr_TestCell
+DATA - Position/Rotation\Position\X = -8.000000
+DATA - Position/Rotation\Position\Y = -8.000000
+DATA - Position/Rotation\Position\Z = 4.000000
+DATA - Position/Rotation\Rotation\X = 0.0000
+DATA - Position/Rotation\Rotation\Y = 0.0000
+DATA - Position/Rotation\Rotation\Z = 0.0000
+EDID - Editor ID = SkTr_TestCell_Light02
+NAME - Base = @REF LIGH:Starfield.esm:011F23 GenLight1_Shadow
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+@@RECORD SIG=REFR OBJ=010A2A FID=FD010A2A OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_TestCell_Light03
+Cell = @REF CELL:SkipTracer.esm:010A02 SkTr_TestCell
+DATA - Position/Rotation\Position\X = 8.000000
+DATA - Position/Rotation\Position\Y = -8.000000
+DATA - Position/Rotation\Position\Z = 4.000000
+DATA - Position/Rotation\Rotation\X = 0.0000
+DATA - Position/Rotation\Rotation\Y = 0.0000
+DATA - Position/Rotation\Rotation\Z = 0.0000
+EDID - Editor ID = SkTr_TestCell_Light03
+NAME - Base = @REF LIGH:Starfield.esm:011F23 GenLight1_Shadow
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+@@RECORD SIG=REFR OBJ=010A2B FID=FD010A2B OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_TestCell_Light04
+Cell = @REF CELL:SkipTracer.esm:010A02 SkTr_TestCell
+DATA - Position/Rotation\Position\X = -8.000000
+DATA - Position/Rotation\Position\Y = 8.000000
+DATA - Position/Rotation\Position\Z = 4.000000
+DATA - Position/Rotation\Rotation\X = 0.0000
+DATA - Position/Rotation\Rotation\Y = 0.0000
+DATA - Position/Rotation\Rotation\Z = 0.0000
+EDID - Editor ID = SkTr_TestCell_Light04
+NAME - Base = @REF LIGH:Starfield.esm:011F23 GenLight1_Shadow
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+@@RECORD SIG=REFR OBJ=010A2C FID=FD010A2C OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_TestCell_Light05
+Cell = @REF CELL:SkipTracer.esm:010A02 SkTr_TestCell
+DATA - Position/Rotation\Position\X = 8.000000
+DATA - Position/Rotation\Position\Y = 8.000000
+DATA - Position/Rotation\Position\Z = 4.000000
+DATA - Position/Rotation\Rotation\X = 0.0000
+DATA - Position/Rotation\Rotation\Y = 0.0000
+DATA - Position/Rotation\Rotation\Z = 0.0000
+EDID - Editor ID = SkTr_TestCell_Light05
+NAME - Base = @REF LIGH:Starfield.esm:011F23 GenLight1_Shadow
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+@@RECORD SIG=REFR OBJ=010A2D FID=FD010A2D OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_HoldingCell_NavSeed
+Cell = @REF CELL:SkipTracer.esm:010A0D SkTr_HoldingCell
+DATA - Position/Rotation\Position\X = 0.000000
+DATA - Position/Rotation\Position\Y = 0.000000
+DATA - Position/Rotation\Position\Z = 0.000000
+DATA - Position/Rotation\Rotation\X = 0.0000
+DATA - Position/Rotation\Rotation\Y = 0.0000
+DATA - Position/Rotation\Rotation\Z = 0.0000
+EDID - Editor ID = SkTr_HoldingCell_NavSeed
+NAME - Base = @REF STAT:Starfield.esm:0001F8 NavMeshSeedMarker
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+@@RECORD SIG=REFR OBJ=010A2E FID=FD010A2E OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_HoldingCell_Light01
+Cell = @REF CELL:SkipTracer.esm:010A0D SkTr_HoldingCell
+DATA - Position/Rotation\Position\X = 0.000000
+DATA - Position/Rotation\Position\Y = 0.000000
+DATA - Position/Rotation\Position\Z = 4.000000
+DATA - Position/Rotation\Rotation\X = 0.0000
+DATA - Position/Rotation\Rotation\Y = 0.0000
+DATA - Position/Rotation\Rotation\Z = 0.0000
+EDID - Editor ID = SkTr_HoldingCell_Light01
+NAME - Base = @REF LIGH:Starfield.esm:011F23 GenLight1_Shadow
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+@@RECORD SIG=NAVM OBJ=010A35 FID=FD010A35 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=
 Cell = @REF CELL:SkipTracer.esm:010A0D SkTr_HoldingCell
 MNAM - Unknown = 
 NVNM - Navmesh Geometry\Cover Array\Cover #0 = 00 00 03 00 01 06 00 80 00 00 00 00
@@ -1353,7 +1441,7 @@ NVNM - Navmesh Geometry\Vertices\Vertex #7 = 00 CD CC BC A9 99 BD C0 B4 55 AB 3D
 NVNM - Navmesh Geometry\Vertices\Vertex #8 = 00 CD CC BC 00 00 F0 B6 B4 55 AB 3D 00 00 00 00
 NVNM - Navmesh Geometry\Waypoints = 
 Record Flags = 0000000000000000001
-@@RECORD SIG=NAVM OBJ=010A26 FID=FD010A26 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=
+@@RECORD SIG=NAVM OBJ=010A36 FID=FD010A36 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=
 Cell = @REF CELL:SkipTracer.esm:010A02 SkTr_TestCell
 MNAM - Unknown = 
 NVNM - Navmesh Geometry\Cover Array\Cover #0 = 07 00 01 00 01 06 00 80 00 00 00 00
@@ -1638,5 +1726,5 @@ NVNM - Navmesh Geometry\Vertices\Vertex #8 = CE CC 7E 41 C4 CC 1E 41 C0 44 70 3D
 NVNM - Navmesh Geometry\Vertices\Vertex #9 = 34 33 FF 40 C4 CC 7E 41 C0 44 70 3D 01 00 00 00
 NVNM - Navmesh Geometry\Waypoints = 
 Record Flags = 0000000000000000001
-@@ENDFILE RECORDS=57
+@@ENDFILE RECORDS=65
 SKTR_DUMP_END files=1

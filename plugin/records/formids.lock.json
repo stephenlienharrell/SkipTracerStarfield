@@ -122,6 +122,14 @@
    "formId": "000A0E",
    "kind": "PlacedObject"
   },
+  "SkTr_HoldingCell_Light01": {
+   "formId": "000A2E",
+   "kind": "PlacedObject"
+  },
+  "SkTr_HoldingCell_NavSeed": {
+   "formId": "000A2D",
+   "kind": "PlacedObject"
+  },
   "SkTr_KW_Spawned": {
    "formId": "000A14",
    "kind": "Keyword"
@@ -206,6 +214,30 @@
    "formId": "000A06",
    "kind": "PlacedObject"
   },
+  "SkTr_TestCell_Light01": {
+   "formId": "000A28",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_Light02": {
+   "formId": "000A29",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_Light03": {
+   "formId": "000A2A",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_Light04": {
+   "formId": "000A2B",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_Light05": {
+   "formId": "000A2C",
+   "kind": "PlacedObject"
+  },
+  "SkTr_TestCell_NavSeed": {
+   "formId": "000A27",
+   "kind": "PlacedObject"
+  },
   "SkTr_TestCell_Spawn01": {
    "formId": "000A09",
    "kind": "PlacedObject"
@@ -226,6 +258,8 @@
  "retired": {},
  "reserved": {
   "000A25": "NavigationMesh of SkTr_HoldingCell",
-  "000A26": "NavigationMesh of SkTr_TestCell"
+  "000A26": "NavigationMesh of SkTr_TestCell",
+  "000A35": "NavigationMesh of SkTr_HoldingCell",
+  "000A36": "NavigationMesh of SkTr_TestCell"
  }
 }

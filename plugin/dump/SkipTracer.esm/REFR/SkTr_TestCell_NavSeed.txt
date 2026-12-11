@@ -1,0 +1,11 @@
+@@RECORD SIG=REFR OBJ=010A27 FID=FD010A27 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_TestCell_NavSeed
+Cell = @REF CELL:SkipTracer.esm:010A02 SkTr_TestCell
+DATA - Position/Rotation\Position\X = 0.000000
+DATA - Position/Rotation\Position\Y = 0.000000
+DATA - Position/Rotation\Position\Z = 0.000000
+DATA - Position/Rotation\Rotation\X = 0.0000
+DATA - Position/Rotation\Rotation\Y = 0.0000
+DATA - Position/Rotation\Rotation\Z = 0.0000
+EDID - Editor ID = SkTr_TestCell_NavSeed
+NAME - Base = @REF STAT:Starfield.esm:0001F8 NavMeshSeedMarker
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000

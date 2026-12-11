@@ -9,12 +9,16 @@ import { existsSync, readdirSync, statSync, readFileSync, writeFileSync, rmSync 
 import { finish, tmpDir, REPO_ROOT } from "./lib.mjs";
 
 const WORD = ["sis", "eme", "N"].join("").split("").reverse().join("").toLowerCase();
+// leaf-wp-007.1 G35: the OWNS set of leaf-wp-007.1 and leaf-wp-007.2 (plus the earlier draft folders it grew from).
 const OWNED = ["tools/xedit", "tools/gates/wp-004", "tools/gates/wp-007", "tools/build.ps1", "tools/build.config.example.json",
-  "tools/build", "tools/lint", "tests/patch-watch.md", "tests/gates/PREP-B1", "docs/parts/WP-004", "docs/parts/WP-007"];
+  "tools/build", "tools/lint", "packaging", "tests/patch-watch.md", "tests/gates/PREP-B1", "tests/gates/WP-007",
+  "tools/pc/xedit/SkTr_Report.pas", "tools/records/recordslib/esp.py", "tools/records/sktr_records.py",
+  "tools/records/records.config.json", "tools/records/tests", ".unlazy/m0/gates/leaf-wp-007.1.md",
+  "docs/parts/WP-004", "docs/parts/WP-007"];
 
 function walk(p, out) {
   if (!existsSync(p)) return;
-  if (statSync(p).isDirectory()) for (const e of readdirSync(p)) walk(path.join(p, e), out);
+  if (statSync(p).isDirectory()) { if (path.basename(p) !== "__pycache__") for (const e of readdirSync(p)) walk(path.join(p, e), out); }
   else out.push(p);
 }
 

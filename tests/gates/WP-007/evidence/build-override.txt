@@ -1,0 +1,18 @@
+COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -SkipXEdit -Config E:\SkipTracerDev\scratch\WP007\override\build.override.json
+STARTED_UTC=2026-12-10T23:41:35.279Z
+config: key "archives" is obsolete and ignored (the archive layout is packaging\archive2-manifest.json)
+config: key "voiceArchive" is obsolete and ignored (the archive layout is packaging\archive2-manifest.json)
+Skip Tracer build dev-59500fc commit=59500fc497e25f0785cb9fde10df9739233e5a75 esmFrom=folder work=E:\SkipTracerDev\build\dev-59500fc
+== generator plan (frozen lock; input of the closure and the debug records gate)
+PLAN OK records=28 masters=Starfield.esm,SFBGS003.esm lockChanged=false Global=15 Message=2 Quest=11
+== input hashes
+INPUTS OK files=1
+plugin SkipTracer.esm sha256=df4b7a1b789cf462049353e1a9187978663300c3428cc3ec5fb6d936c8aedec2 from=folder
+== compile 17 script(s)
+== ESM header check (Node) SkipTracer.esm
+ESM: override of Starfield.esm record GLOB 00000035 at offset 1033
+records=29 own=28 masters=Starfield.esm,SFBGS003.esm flags=0x00000401 maxobj=81B sigs=GLOB:16;MESG:2;QUST:11
+work folder (kept for evidence): E:\SkipTracerDev\build\dev-59500fc
+BUILD STOPPED: ESM header check (Node) SkipTracer.esm failed (exit 1)
+FINISHED_UTC=2026-12-10T23:41:45.605Z
+EXIT=6

@@ -1,8 +1,11 @@
 {
-  "comment": "Example config for tools/build.ps1 (WP-007). Copy to E:\\SkipTracerDev\\build.config.json on bor (the default -Config path, outside the repo so it is never committed) and fill every path from docs/toolchain.md (WP-002 records where the pinned CK put PapyrusCompiler.exe, its flags file, Archive2.exe and the vanilla script sources). Paths below are the expected layout of plan/03 section 3.1 [Unverified until WP-002]. compilerExtraArgs may never hold -release or -final (build.ps1 refuses). voiceArchive is Main or Voices_en, as WP-023 decides; the Voices_en archive then gets compression None if WP-023 says so.",
+  "comment": "Example config for tools/build.ps1 (WP-007). Copy to E:\\SkipTracerDev\\build.config.json on bor (the default -Config path, outside the repo so it is never committed) and fill every path from docs/toolchain.md (WP-002 records where the pinned CK put PapyrusCompiler.exe, its flags file, Archive2.exe and the vanilla script sources). python is the repo venv (never a bare python3). esmFrom: generator (the records generator builds SkipTracer.esm from plugin/records with the frozen lock; its hash must equal plugin/harvest-manifest.json) or folder (the plugin is taken from esmSource). esmSource is the MO2 work mod SkipTracer-work: the plugin SF1Edit reads; a generator build copies the plugin it built there before the SF1Edit step. harvestManifest: empty = plugin/harvest-manifest.json of the tree being built (set only for a deliberate test build, leaf-wp-007.2). compilerExtraArgs may never hold the optimising flags (build.ps1 refuses). The archive layout (names, formats, compression, folders, the voice archive WP-023 picks) is packaging/archive2-manifest.json, versioned with the code; the old keys archives and voiceArchive are ignored. sf1editCheck true runs the SF1Edit report gate (an SF1Edit window: PC free only; -SkipXEdit leaves it out).",
   "plugin": "SkipTracer.esm",
   "node": "node",
+  "python": "E:\\SkipTracerDev\\repo\\.venv\\Scripts\\python.exe",
+  "esmFrom": "generator",
   "esmSource": "E:\\SkipTracerDev\\MO2\\mods\\SkipTracer-work",
+  "harvestManifest": "",
   "assetRoot": "E:\\SkipTracerDev\\assets",
   "papyrusCompiler": "E:\\SkipTracerDev\\Stock Game\\Tools\\Papyrus Compiler\\PapyrusCompiler.exe",
   "papyrusFlags": "E:\\SkipTracerDev\\Stock Game\\Data\\Scripts\\Source\\Starfield_Papyrus_Flags.flg",
@@ -10,12 +13,6 @@
   "compilerExtraArgs": [],
   "archive2": "E:\\SkipTracerDev\\Stock Game\\Tools\\Archive2\\Archive2.exe",
   "archive2ExtraArgs": [],
-  "archives": {
-    "Main": { "format": "General", "compression": "Default", "folders": ["Scripts", "Meshes", "Geometries", "Materials", "Sound", "Interface"] },
-    "Textures": { "format": "DDS", "compression": "Default", "folders": ["Textures"] },
-    "Voices_en": { "format": "General", "compression": "None", "folders": [] }
-  },
-  "voiceArchive": "Main",
   "sf1editCheck": true,
   "xeditProfile": "SkTr-ck",
   "referenceMediumMaster": "E:\\SkipTracerDev\\Stock Game\\Data\\SFBGS003.esm",

@@ -117,7 +117,8 @@ def cmd_verify(a, cfg):
 
 def cmd_convert(a, cfg):
     try:
-        rep = esp.convert(repo_path(a.input), repo_path(a.out), list(cfg["allowedMasters"]))
+        rep = esp.convert(repo_path(a.input), repo_path(a.out), list(cfg["allowedMasters"]),
+                          exact=bool(cfg.get("mastersExact")))
     except esp.HeaderError as e:
         fail([str(e)])
     print("CONVERT OK " + json.dumps(rep))
@@ -141,7 +142,8 @@ def cmd_header(a, cfg):
     p = repo_path(a.plugin)
     try:
         info = esp.read_header(p.read_bytes())
-        esp.check_header(info, list(cfg["allowedMasters"]), expect_esm=p.suffix.lower() == ".esm")
+        esp.check_header(info, list(cfg["allowedMasters"]), expect_esm=p.suffix.lower() == ".esm",
+                         exact=bool(cfg.get("mastersExact")))
     except esp.HeaderError as e:
         fail([str(e)])
     print("HEADER OK " + json.dumps(info))

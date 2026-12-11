@@ -1,0 +1,31 @@
+{
+ "format": "sktr-wp007-fresh-run/1",
+ "started_utc": "2026-12-10T23:01:00Z",
+ "profile": "SkTr-fresh",
+ "variant_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+ "harness_pex_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+ "cmd": [
+  "tools/pc/sktr_game.py",
+  "run",
+  "--id",
+  "wp007-fresh",
+  "--profile",
+  "SkTr-fresh",
+  "--user-log",
+  "SkTr_Harness005",
+  "--timeout",
+  "900",
+  "--out",
+  "session",
+  "--bat-line",
+  "coc NewAtlantisSpaceport",
+  "--mod",
+  "SkTr-Harness005",
+  "--plugin",
+  "SkTr_Harness005.esm"
+ ],
+ "exit": 0,
+ "lists_restored": true,
+ "papyrus_copied": true,
+ "finished_utc": "2026-12-10T23:03:00Z"
+}

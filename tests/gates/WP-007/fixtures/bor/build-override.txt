@@ -1,0 +1,16 @@
+COMMAND=powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -SkipXEdit -Config E:\SkipTracerDev\build.override.json
+STARTED_UTC=2026-12-10T22:00:00.000Z
+Skip Tracer build dev-e07e2a9 commit=e07e2a917b1970c980375c46082e12e1a68a1e23 esmFrom=folder work=E:/SkipTracerDev/fake/build/dev-e07e2a9
+== generator plan (frozen lock; input of the closure and the debug records gate)
+PLAN OK records=28 masters=Starfield.esm,SFBGS003.esm lockChanged=false Global=15 Message=2 Quest=11
+== input hashes
+INPUTS OK files=3
+plugin SkipTracer.esm sha256=1175161cc672b5986594744ac5b7ea940099f725c35ab0af2e01dd0780252b99 from=folder
+== compile 17 script(s)
+== ESM header check (Node) SkipTracer.esm
+ESM: override of Starfield.esm record GLOB 00012345 at offset 167
+records=2 own=1 masters=Starfield.esm,SFBGS003.esm flags=0x00000401 maxobj=800 sigs=GLOB:2
+work folder (kept for evidence): E:/SkipTracerDev/fake/build/dev-e07e2a9
+BUILD STOPPED: ESM header check (Node) SkipTracer.esm failed (exit 1)
+FINISHED_UTC=2026-12-10T22:05:00.000Z
+EXIT=6

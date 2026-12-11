@@ -1,0 +1,223 @@
+﻿APPROVAL REQUIRED leaf-wp-021.2:B0
+    CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/WP-021/leaf-wp-021.2.md --manual B17
+    EXPECT: LEDGER LINT OK manual=1
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\994b9a7e57ab97b973a20c574d3f26c5da21ea257f5a4321d525f74847e04d4c.json
+APPROVAL REQUIRED leaf-wp-021.2:B1
+    CHECK: node tools/gates/wp-021/check-v0.mjs
+    EXPECT: /^V0 IS BASE [0-9a-f]{7} [0-9a-f]{12}/m
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\73276d90ad7f8f815ee9c1d73e66ff8b4debd1daa21093f64ebf48f2af49c9c1.json
+APPROVAL REQUIRED leaf-wp-021.2:B2
+    CHECK: node tools/gates/wp-021/check-prep.mjs --compile
+    EXPECT: PREP OK compile
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\f5bb884cdc72ce3aec2037765b6c7d0db363a3d5517051fd3bd7e99b72a778ed.json
+APPROVAL REQUIRED leaf-wp-021.2:B3
+    CHECK: node tools/gates/wp-021/check-prep.mjs --builds
+    EXPECT: PREP OK builds
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\9de4cf7f26be2135531af15828694ac5022c36e0d62b29ec24be132aab287a99.json
+APPROVAL REQUIRED leaf-wp-021.2:B4
+    CHECK: node tools/gates/wp-021/check-prep.mjs --deploy
+    EXPECT: PREP OK deploy
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\9d3a51194e0cfcacca188372bd8df5ee3235818712cab578a00afef09c754991.json
+APPROVAL REQUIRED leaf-wp-021.2:B5
+    CHECK: node tools/gates/wp-021/check-prep.mjs --dump
+    EXPECT: PREP OK dump
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\d00e3de557b52ccab1e7158b643970e60465b4db0cad2acc6c7c27a5a2922d21.json
+APPROVAL REQUIRED leaf-wp-021.2:B6
+    CHECK: node tools/gates/wp-004/check-no-overrides.mjs tests/gates/WP-021/evidence/proto-dump.txt --file SkTr_Proto_WP021.esm
+    EXPECT: NO VANILLA OVERRIDES
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\745a0b13eac8a0815ce361c1913cbf602b131c3588aa091c2a7bb793548e7b96.json
+APPROVAL REQUIRED leaf-wp-021.2:B7
+    CHECK: node tools/gates/wp-021/check-sessions.mjs --session make-a
+    EXPECT: SESSIONS OK make-a
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\2baec44cec25bc56c641ceba88246c1365df02a575b26940796e45900fecdc52.json
+APPROVAL REQUIRED leaf-wp-021.2:B8
+    CHECK: node tools/gates/wp-021/check-sessions.mjs --session keep-a
+    EXPECT: SESSIONS OK keep-a
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\db0bab12c77c839209182d767d8cd6e3d32000d7035a75db6c0efb7f401a87aa.json
+APPROVAL REQUIRED leaf-wp-021.2:B9
+    CHECK: node tools/gates/wp-021/check-sessions.mjs --session removed-a --measured
+    EXPECT: SESSIONS MEASURED removed-a
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\781ccf397e4107ca2e9015a8f8c9fcd5c9bce49844a7b89247433e67980ee7e1.json
+APPROVAL REQUIRED leaf-wp-021.2:B10
+    CHECK: node tools/gates/wp-021/check-stability.mjs --session removed-a --min-seconds 1800 --measured
+    EXPECT: STABILITY MEASURED removed-a min=1800
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\18ef3d0786f0bea14508e1720513765658f4b26e93be6945916a91d6e6fe7330.json
+APPROVAL REQUIRED leaf-wp-021.2:B11
+    CHECK: node tools/gates/wp-021/check-sessions.mjs --session reload-a --measured
+    EXPECT: SESSIONS MEASURED reload-a
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\5f5b3edd471c1617786197aed399782d1034176e1997cbfb814eb6bfd0f77df7.json
+APPROVAL REQUIRED leaf-wp-021.2:B12
+    CHECK: node tools/gates/wp-021/check-sessions.mjs --session make-b
+    EXPECT: SESSIONS OK make-b
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\8b64d0980e45a8ed195ca62f0b1aa2f2b0f4f683d132a5837698544df2b940ae.json
+APPROVAL REQUIRED leaf-wp-021.2:B13
+    CHECK: node tools/gates/wp-021/check-sessions.mjs --session removed-b --measured
+    EXPECT: SESSIONS MEASURED removed-b
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\1752ef0d7ed3e71aa0a6c9b7ebbcdc8d3b72640b564d5131b0842a42ac12c816.json
+APPROVAL REQUIRED leaf-wp-021.2:B14
+    CHECK: node tools/gates/wp-021/check-stability.mjs --session removed-b --min-seconds 1800 --measured
+    EXPECT: STABILITY MEASURED removed-b min=1800
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\32bf1c01910e4304444d9fdfe1184a56d2902b7dbe6e6556010dc40cb3b44880.json
+APPROVAL REQUIRED leaf-wp-021.2:B15
+    CHECK: node tools/gates/wp-021/check-sessions.mjs --session reload-b --measured
+    EXPECT: SESSIONS MEASURED reload-b
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\02e8ad60d5f4b5a793ba959844c44066cdfbbb3de7c1058d6a5a0c9ad89427e6.json
+APPROVAL REQUIRED leaf-wp-021.2:B16
+    CHECK: node tools/gates/wp-021/check-sessions.mjs --profile
+    EXPECT: PROFILE RESTORED
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\1f6cbb809c2232bde9128eecd65a3c31bd70f255ddcce16e4636a27760282f75.json
+APPROVAL REQUIRED leaf-wp-021.2:B18
+    CHECK: node tools/gates/wp-021/check-results.mjs --check
+    EXPECT: RESULTS MATCH EVIDENCE
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\c2a78c97356728e9c5e2c8c1dc2c8ebab7bc0ef6fd4f40967a8863d53b6f5d63.json
+APPROVAL REQUIRED leaf-wp-021.2:B19
+    CHECK: node tools/gates/wp-021/check-results.mjs --answer
+    EXPECT: /^G15 ANSWER RECORDED (Yes|No|Partial)/m
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\6597b58bc79a0078865c08ef391c72576517ca253a8623c29bebb6a2f1bd587c.json
+APPROVAL REQUIRED leaf-wp-021.2:B20
+    CHECK: node tools/gates/wp-021/check-gap.mjs
+    EXPECT: /^CLEANUP GAP RECORDED/m
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\fd88abc3ef6084e6e9203f67127ad27edfcf9069362c92d207002aef8a5e93b0.json
+APPROVAL REQUIRED leaf-wp-021.2:B21
+    CHECK: node tools/gates/wp-004/check-hygiene.mjs --paths tests/gates/WP-021,tools/gates/wp-021,docs/parts/WP-021
+    EXPECT: WP004 HYGIENE OK
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\49ae4e61ed240f8e5513fb2de81556eb060cf65b53382e816e772a8a3281b12d.json
+APPROVAL REQUIRED leaf-wp-021.2:B22
+    CHECK: node tools/gates/wp-021/check-owns.mjs
+    EXPECT: /^OWNS OK/m
+    CWD: E:\SkipTracerDev\repo
+    SHELL: C:\WINDOWS\system32\cmd.exe
+    PATH: E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+    APPROVED: C:\Users\USER\.unlazy\approved\c72407b96401f4f62e30a494fbedd6d53579c792fc9ec2db77185a89e49ba0e3.json
+  RUN  leaf-wp-021.2:B0 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B1 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B2 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B3 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B4 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B5 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B6 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B7 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B8 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B9 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B10 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B11 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B12 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B13 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B14 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B15 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B16 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B18 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B19 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B20 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B21 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  RUN  leaf-wp-021.2:B22 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\repo PATH=E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\WindowsPowerShell\v1.0\
+  PASS leaf-wp-021.2:B0: (windowless) this ledger passes strict lint with no error and no warning except the manual-gate warning of B17 (bor-run A0)
+       exit=0; EXPECT=matched; output=sha256=955236fc6942146a3d7021742c91b255e69ea67ba9964a04629acb9a7d59a7bd; bytes=24
+  PASS leaf-wp-021.2:B1: (windowless) acceptance "with the v0 build": the stored WP-007 tag build's plugin hash equals plugin/SkipTracer.esm.sha256 and no script, record or packaging file changed since its commit (bor-run A1)
+       exit=0; EXPECT=matched; output=sha256=431a927d1095cdf1ce958f00ee737d4b10e3504135eaf43ca7320277d218e4e6; bytes=32
+  PASS leaf-wp-021.2:B2: (windowless) the harness compiled against vanilla sources only and the stand-in against scripts/Source, both without -release, exit 0 (bor-run A2)
+       exit=0; EXPECT=matched; output=sha256=22fc8a2a80174eb93b13caef061232f0f9fb9e031269479ca5a8d89c860bb754; bytes=16
+  PASS leaf-wp-021.2:B3: (windowless) the stand-in plugin and one harness variant per session were built from the frozen locks, each with the mode, save name and hold of wp021_runs.py's session table (bor-run A3)
+       exit=0; EXPECT=matched; output=sha256=15134bab24b1b7c67d4f967db29c3a7022a28f91949f290bbcfc9964c5c781e1; bytes=15
+  PASS leaf-wp-021.2:B4: (windowless) acceptance "with the v0 build": the installed zip's SHA-256 equals the WP-007 summary, the installed SkipTracer.esm equals the committed hash, the v0 mod holds no loose script, and the deployed stand-in and harness equal the builds (bor-run A4)
+       exit=0; EXPECT=matched; output=sha256=df9e95335231f3e062b2484ba8bebda228670db4fbcdc6a40843d7a9abf13b0a; bytes=15
+  PASS leaf-wp-021.2:B5: (PC free) the SF1Edit text dump of the stand-in plugin is split under tests/gates/WP-021/proto/dump with every record of its lock, and its hash file equals the build (MASTER-PLAN section 1.1 rule 4) (bor-run X1)
+       exit=0; EXPECT=matched; output=sha256=ce184ec8129e0f71d05bcd03e9565ea2186e041cb1e02c293a8ec2effc0d6b0f; bytes=13
+  PASS leaf-wp-021.2:B6: (PC free) the stand-in plugin overrides no vanilla record (bor-run X1)
+       exit=0; EXPECT=matched; output=sha256=58171d05a42c2c5cbb8138a4f28f9785456e1d97d022bdd8a8a0a2e89a2272b9; bytes=27
+  FAIL leaf-wp-021.2:B7: (PC free) acceptance "plus a running test encounter: save": make-a came up (home ship, Skip Tracer's quests running, the stand-in live with both actors in its aliases, SkTr:Debug's timer beating), saved SkTr021_A and quit by itself (bor-run X2)
+       exit=1; EXPECT=not matched; output=FAIL: E_FAILCHECK make-a: FAIL encounter-live,aliases-filled | FAIL: E_REQUIRED make-a: encounter-live not PASS | FAIL: E_REQUIRED make-a: aliases-filled not PASS | FAIL: E_STANDIN make-a: stand-in live not PASS in the Papyrus log | FAIL: E_STANDIN make-a: stand-in spawn-1 not PASS in the Papyrus log | FAIL: E_SAVE make-a: no save found
+  FAIL leaf-wp-021.2:B8: (PC free) the control keep-a loaded SkTr021_A with everything still installed: the encounter still live, the same actors, the stand-in's load registration fired, 5 minutes held (bor-run X2)
+       exit=1; EXPECT=not matched; output=FAIL: E_NOT_RUN keep-a: skipped (session keep-a loads the save of make-a, which has no recorded save)
+  FAIL leaf-wp-021.2:B9: (PC free) acceptance "remove plugin, load": removed-a loaded SkTr021_A with SkipTracer.esm and the stand-in off in the profile and gone in game (core-absent, proto-absent, forms gone), logs kept, and the game ended in a classified way (bor-run X2)
+       exit=1; EXPECT=not matched; output=FAIL: E_NOT_RUN removed-a: skipped (session removed-a loads the save of make-a, which has no recorded save)
+  FAIL leaf-wp-021.2:B10: (PC free) acceptance "30 minutes of stability" (no cleanup): removed-a's hold was 1800 s or more and its heartbeat, gaps and exit were measured (stable=yes or no in the output) (bor-run X2)
+       exit=1; EXPECT=not matched; output=FAIL: E_NOT_RUN removed-a: not run
+  FAIL leaf-wp-021.2:B11: (PC free) the save made after removal (SkTr021_A_after) was loaded again with the plugin still removed (reload-a), or is unreachable because removed-a left no save (bor-run X2)
+       exit=1; EXPECT=not matched; output=FAIL: E_NOT_RUN reload-a: skipped (session reload-a loads the save of removed-a, which has no recorded save)
+  FAIL leaf-wp-021.2:B12: (PC free) acceptance "repeat with the cleanup routine run first": make-b came up as make-a, then the stand-in's stand-down ran (StopSystems, timers, events, actors, every SkTr quest stopped, no SkTr timer after it) before the save SkTr021_B (bor-run X2)
+       exit=1; EXPECT=not matched; output=FAIL: E_FAILCHECK make-b: FAIL encounter-live,aliases-filled,cleanup-done,cleanup-proto-stopped,cleanup-sktr-quests-stopped,cleanup-actors-gone | FAIL: E_REQUIRED make-b: encounter-live not PASS | FAIL: E_REQUIRED make-b: aliases-filled not PASS | FAIL: E_REQUIRED make-b: cleanup-done not PASS | FAIL: E_REQUIRED make-b: cleanup-proto-stopped not PASS | FAIL: E_REQUIRED make-b: cleanup-sktr-quests-stopped not PASS | ... | FAIL: E_SAVE make-b: no save found | FAIL: E_CLEANUP ma
+  FAIL leaf-wp-021.2:B13: (PC free) removed-b loaded SkTr021_B with the plugin and the stand-in removed, logs kept, and ended in a classified way (bor-run X2)
+       exit=1; EXPECT=not matched; output=FAIL: E_NOT_RUN removed-b: skipped (session removed-b loads the save of make-b, which has no recorded save)
+  FAIL leaf-wp-021.2:B14: (PC free) acceptance "30 minutes of stability" (after the cleanup routine): removed-b's hold was 1800 s or more and was measured (bor-run X2)
+       exit=1; EXPECT=not matched; output=FAIL: E_NOT_RUN removed-b: not run
+  FAIL leaf-wp-021.2:B15: (PC free) SkTr021_B_after was loaded again with the plugin still removed (reload-b), or is unreachable because removed-b left no save (bor-run X2)
+       exit=1; EXPECT=not matched; output=FAIL: E_NOT_RUN reload-b: skipped (session reload-b loads the save of removed-b, which has no recorded save)
+  PASS leaf-wp-021.2:B16: (PC free) the dev profile's lists and INIs were put back after the chain (hashes before equal after) (bor-run X2)
+       exit=0; EXPECT=matched; output=sha256=45e140835ab7be549ebe23a781eedfc2fb86d165235bbfa26a1a1f580ff473ab; bytes=17
+  FAIL leaf-wp-021.2:B18: (windowless) acceptance "record ... Papyrus log errors and 30 minutes of stability": every measured table of gate-results.md equals what the evidence gives and every load message cell is written (bor-run C1)
+       exit=1; EXPECT=not matched; output=FAIL: E_MESSAGE_EMPTY Load message: keep-a message not written ("TO WRITE") | FAIL: E_MESSAGE_EMPTY Load message: removed-a message not written ("TO WRITE") | FAIL: E_MESSAGE_EMPTY Load message: reload-a message not written ("TO WRITE") | FAIL: E_MESSAGE_EMPTY Load message: removed-b message not written ("TO WRITE") | FAIL: E_MESSAGE_EMPTY Load message: reload-b message not written ("TO WRITE")
+  FAIL leaf-wp-021.2:B19: (windowless) "Output feeds WP-030 (decision) and WP-137": G-15's answer is recorded Yes, No or Partial as the evidence rule gives it, with the branch (documented uninstall path or revert to a pre-install save) and the evidence named (bor-run C1)
+       exit=1; EXPECT=not matched; output=FAIL: E_ANSWER_MISSING G15-ANSWER is "not recorded" | FAIL: E_EVIDENCE G15-EVIDENCE is not written
+  PASS leaf-wp-021.2:B20: (windowless) the cleanup gap is still current (no Prepare to uninstall or Go to ground routine merged) and recorded in gate-results.md (bor-run C2)
+       exit=0; EXPECT=matched; output=sha256=6eb0d99226250393e5490b5c24046b9ecf7d0e3ac012e9948f13fc03f712caf8; bytes=42
+  PASS leaf-wp-021.2:B21: (windowless) no WP-021 file holds the banned word, a user folder other than C:\Users\USER, a Steam ID or an e-mail address (bor-run C2)
+       exit=0; EXPECT=matched; output=sha256=ab1f4029bf0819fb35e7b112a31db49d8d1ca690d36503a786a369b5d8c15db7; bytes=27
+  FAIL leaf-wp-021.2:B22: (windowless) every file the branch changes lies under tests/gates/WP-021, tools/gates/wp-021 or docs/parts/WP-021 (bor-run C2)
+       exit=1; EXPECT=not matched; output=FAIL: E_OUTSIDE tests/gates/WP-002/evidence/fh/raw/fh04-yaml/Quests/SkTr_Proto_FH02 - 000807_SkTr_Proto_WP002.esm/RecordData.yaml | FAIL: E_OUTSIDE tests/gates/WP-002/evidence/fh/raw/fh04-yaml/Quests/SkTr_Proto_FH03B - 000800_SkTr_Proto_WP002.esm/RecordData.yaml | FAIL: E_OUTSIDE tests/gates/WP-002/evidence/fh/raw/fh08b-yaml/Quests/SkTr_Proto_FH08BQuest - 000800_SkTr_Proto_FH08B.esm/DialogTopics/000801_SkTr_Proto_FH08B.esm/RecordData.yaml | FAIL: E_OUTSIDE tests/gates/WP-002/
+leaf-wp-021.2.md: 23 gates
+UNMET: 13 (met: 10, reran: 22, previously met reverified: 0)
+  leaf-wp-021.2:B7, leaf-wp-021.2:B8, leaf-wp-021.2:B9, leaf-wp-021.2:B10, leaf-wp-021.2:B11, leaf-wp-021.2:B12, leaf-wp-021.2:B13, leaf-wp-021.2:B14, leaf-wp-021.2:B15, leaf-wp-021.2:B17, leaf-wp-021.2:B18, leaf-wp-021.2:B19, +1 more

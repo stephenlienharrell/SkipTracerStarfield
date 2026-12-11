@@ -28,7 +28,9 @@ Leaf 010.1 (cloud, 2026-12-11). Scripts: `tools/xedit/SkTr_WP010Records.pas`, `S
 | `ElementType` | xEdit function | tells group elements from records | Confident |
 | `etGroupRecord` | xEdit constant | value of `ElementType` for a GRUP | Confident |
 | `GroupBySignature` | xEdit function | the top group of one signature in a file | Confident |
-| `ChildGroup` | xEdit function | a cell's child group (its references) | Confident |
+| `ChildGroup` | xEdit function | a cell's child group (its references); a quest's child group (kind `childof`, probe) | Confident; READ in the xEdit 4.1.5 source: `TwbMainRecord.GetChildGroup` finds group type 10 for QUST when `wbVWDAsQuestChildren` is set, and `xeInit.pas` sets it for gmSF1 |
+| `RecordByFormID` | xEdit function | probe: a placed reference of Starfield.esm by its FormID (`CellOf` fallback check) | Confident; READ: registered in `xejviScriptAdapter.pas` with (file, integer, boolean) |
+| `GetIsPersistent` | xEdit function | probe: whether that reference is persistent | Confident; READ: registered in `xejviScriptAdapter.pas` |
 | `Name` | xEdit function | element names in dump paths; header flag names | WP-004 |
 | `Signature` | xEdit function | record signature | WP-037 |
 | `FormID` | xEdit function | load-order FormID (PROVEN on bor: the form the load order gives) | WP-037 |
@@ -82,6 +84,7 @@ Leaf 010.1 (cloud, 2026-12-11). Scripts: `tools/xedit/SkTr_WP010Records.pas`, `S
 ## Data-shape assumptions [Unverified, bor]
 
 1. Starfield QUST groups hold child groups (DIAL, SCEN, INFO, DLBR). For those signatures, `ScanGroup` walks into the QUST group's subgroups via `ElementType = etGroupRecord`. If HAIL-SCENES finds nothing while the quest exists, this assumption failed.
+   - bor 2026-12-11 (first run): HAIL-SCENES, then kind `prefix` with target `SE_Player_KT_Trait_Wanted`, found 0 SCEN. READ in the xEdit 4.1.5 source: a quest's child group is the next element of the QUST top group (`TwbMainRecord.GetChildGroup` looks for group type 10 among the siblings), and SF1Edit allows DLBR, DIAL and SCEN in it (`wbImplementation.pas`), so the walk itself looks right. The cloud dialogue export (`research/xedit-lookups/7_script_sources.md`) names the quest's scenes `SE_Player_Trait_Wanted_HailStart` and `HailCombat`, without the `KT_`, so the prefix could not match. Fix (leaf 010.2, cloud): HAIL-SCENES is now kind `childof`. It takes the scenes from `ChildGroup` of the quest whose whole EditorID is the target, so their names no longer matter. The probe `tools/xedit/SkTr_WP010ProbeScen.pas` lists the quest's child group, so both causes can be told apart on bor (run sheet Part D).
 2. VMAD script names appear in leaf values whose display text is the script name, as in the first pass (`ScriptName = SFBGS003:...`). `HasValue` compares leaf values under VMAD with the target parts.
 3. Keywords of a location are under `KWDA` and `LinksTo` each entry gives the KYWD.
 4. A reference's base object is the `NAME` subrecord.
@@ -90,6 +93,6 @@ Leaf 010.1 (cloud, 2026-12-11). Scripts: `tools/xedit/SkTr_WP010Records.pas`, `S
 
 The run sheet is `docs/parts/WP-010/bor-run.md`. After the three runs:
 - every report ends in `SKTR_WP010_END` (parse-report fails otherwise);
-- for an [Unverified] row, the related item must give a result that can be checked: `KEY-SHINYA-CHAIR` and `KIOSK-TRACKERS-REFS` show cell columns (`ElementByName` held), `KEY-BOARD-WRITERS` lists BY lines (`ReferencedBy*` held), HAIL-SCENES finds SCEN records (assumption 1), and the counters in the DONE lines are not all 0 or 1 (`Delete` / `Insert` held).
+- for an [Unverified] row, the related item must give a result that can be checked: `KEY-SHINYA-CHAIR` and `KIOSK-TRACKERS-REFS` show cell columns (`ElementByName` held), `KEY-BOARD-WRITERS` lists BY lines (`ReferencedBy*` held), HAIL-SCENES finds SCEN records (assumption 1; after the fix it is kind `childof`, and the Part D probe report shows the child group it reads), and the counters in the DONE lines are not all 0 or 1 (`Delete` / `Insert` held).
 
 When a row holds, the 010.2 leaf re-marks it "bor <date>". When a row fails, it is fixed in the generator, and the run is done again.

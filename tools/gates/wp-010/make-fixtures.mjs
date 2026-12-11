@@ -9,13 +9,16 @@
 //   clause-map-bad.md                          the clause map minus one line, plus a quote not in the block
 //   listing-before.txt / listing-after-changed.txt   sktr-listing v1 snapshots that differ (check-unchanged control)
 //   banned-control.txt                         the banned word, stored reversed (check-banned control)
+//   api-confirm-bad.md                         an api-confirm table with a missing row, an unheld row, a held row
+//                                              without a citation and a false citation (check-api-confirm control,
+//                                              cites reports/records.txt)
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { FIXTURES, GATE_DIR, LIST_CSV, loadList, readText, toCsv } from "./lib.mjs";
 import { RESULT_HEAD } from "./results-lib.mjs";
 
-const SCRIPT_OF = { edid: "records", prefix: "records", contains: "records", has: "records", haskw: "records", hasvalue: "records", refs: "refs", cellrefs: "refs", refby: "refby" };
+const SCRIPT_OF = { edid: "records", prefix: "records", contains: "records", has: "records", haskw: "records", hasvalue: "records", childof: "records", refs: "refs", cellrefs: "refs", refby: "refby" };
 const NAME = { records: "SkTr_WP010Records", refs: "SkTr_WP010Refs", refby: "SkTr_WP010RefBy" };
 const FILES = [
   "FILE\tStarfield.esm\t0x00000081\tESM;Localized\t",
@@ -106,6 +109,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   writeFileSync(path.join(FIXTURES, "listing-before.txt"), listing.join("\n") + "\n");
   writeFileSync(path.join(FIXTURES, "listing-after-changed.txt"), [listing[0], listing[1], "F\tSFBGS003.esm\t201\t2026-01-02T00:00:00Z\t" + "c".repeat(64), "F\tSkTr_WP010Records.esp\t10\t2026-01-02T00:00:00Z\t" + "d".repeat(64)].join("\n") + "\n");
   writeFileSync(path.join(FIXTURES, "banned-control.txt"), ["sisemen", "a line that names the patent system: " + "metsys sisemen"].join("\n") + "\n");
+  writeFileSync(path.join(FIXTURES, "api-confirm-bad.md"), [
+    "# api-confirm fixture (check-api-confirm control; cites tests/gates/WP-010/fixtures/reports)", "",
+    "| Row | Result | Report line that shows it |", "|---|---|---|",
+    "| `ElementByName` (Cell of a REFR / ACHR) | held | `records.txt:1` `SKTR_WP010 v1 SkTr_WP010Refs` |",
+    "| `ChildrenOf` (persistent-reference fallback of `CellOf`) | not exercised | none |",
+    "| `ReferencedByCount` | held | as for the others |",
+    "| `ReferencedByIndex` | held | `records.txt:1` `SKTR_WP010 v1 ... SkTr_WP010Records` |",
+    "| Data-shape assumption 1 (QUST child groups) | failed | `records.txt:1` `SKTR_WP010 v1` |",
+  ].join("\n") + "\n");
   const bad = path.join(FIXTURES, "project-bad", "research");
   mkdirSync(path.join(bad, "xedit-lookups"), { recursive: true });
   writeFileSync(path.join(bad, "INDEX.md"), "| File | Topic | Status | Updated | Summary |\n|---|---|---|---|---|\n| `xedit-lookups/README.md` (+ CSVs, dumps) | first pass only | data v1 | 2026-12-08 | no second pass |\n");

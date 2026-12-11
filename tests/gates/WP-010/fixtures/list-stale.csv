@@ -1,7 +1,8 @@
 # WP-010 lookup list (leaf-wp-010.1). One row per lookup item of the WP-010 Outputs and Added outputs lines; the
 # clause column names the clause in tests/gates/WP-010/clause-map.md that the item answers. tools/xedit/make-wp010-lookups.mjs
 # turns this list into the read-only SF1Edit scripts SkTr_WP010Records.pas (kinds edid, prefix, contains, has, haskw,
-# hasvalue), SkTr_WP010Refs.pas (refs, cellrefs) and SkTr_WP010RefBy.pas (refby; run with --build-refs).
+# hasvalue, childof), SkTr_WP010Refs.pas (refs, cellrefs) and SkTr_WP010RefBy.pas (refby; run with --build-refs).
+# childof: records of sig in the child group of the quest(s) whose whole EditorID is the target, whatever their names.
 # Matching is case-insensitive. target: "a/b" = a or b; "a+b" = a and b (each part may hold "/" alternatives);
 # edid matches the whole EditorID, prefix its start, contains a substring. sig "A/B" searches several signatures.
 # dump: ";"-separated top-level elements of the winning override written under each match ("*" = whole record).
@@ -123,6 +124,6 @@ LOCKW-STATION,location-keywords,3 locations with a station keyword,haskw,LCTN,Lo
 LOCKW-ORBIT,location-keywords,3 locations with LocTypeOrbit,haskw,LCTN,LocTypeOrbit,,,3,
 LOCKW-SYSTEM,location-keywords,3 star-system locations (system ownership),haskw,LCTN,LocTypeStarSystem,,*,3,ownership is read from the LCTN dump
 HAIL-STAGES,wanted-hail,SE_Player_KT_Trait_Wanted stages,edid,QUST,SE_Player_KT_Trait_Wanted,,Stages;Objectives;VMAD,1,
-HAIL-SCENES,wanted-hail,scenes of SE_Player_KT_Trait_Wanted,prefix,SCEN,SE_Player_KT_Trait_Wanted,,*,10,
+HAIL-SCENES,wanted-hail,scenes of SE_Player_KT_Trait_Wanted,childof,SCEN,SE_Player_KT_Trait_Wanted,,*,10,by quest child group; the first bor run (prefix) found 0; the cloud dialogue export names the scenes SE_Player_Trait_Wanted_HailStart and HailCombat (no KT_)
 OE-KMK-HOSTILE,oe-kmk-hostile,structure of OE_KMK_HostileHumans_Ship,prefix,QUST,OE_KMK_HostileHumans,,*,5,
 FIX-STALE,artifact-list,fixture row,edid,QUST,FixtureStale,,,1,control only

@@ -108,7 +108,7 @@ Q	LOCKW-STATION	haskw	LCTN	LocTypeStarStation/LocTypeStarstationInterior			3
 Q	LOCKW-ORBIT	haskw	LCTN	LocTypeOrbit			3
 Q	LOCKW-SYSTEM	haskw	LCTN	LocTypeStarSystem		*	3
 Q	HAIL-STAGES	edid	QUST	SE_Player_KT_Trait_Wanted		Stages;Objectives;VMAD	1
-Q	HAIL-SCENES	prefix	SCEN	SE_Player_KT_Trait_Wanted		*	10
+Q	HAIL-SCENES	childof	SCEN	SE_Player_KT_Trait_Wanted		*	10
 Q	OE-KMK-HOSTILE	prefix	QUST	OE_KMK_HostileHumans		*	5
 HIT	CRIME-FACTIONS	FACT	00100000	Starfield.esm	Starfield.esm	Fix_CRIME_FACTIONS	Fixture CRIME-FACTIONS
 HIT	CRIME-FACTIONS-NAMED	FACT	FD001001	SFBGS003.esm	SFBGS003.esm	Fix_CRIME_FACTIONS_NAMED	Fixture CRIME-FACTIONS-NAMED

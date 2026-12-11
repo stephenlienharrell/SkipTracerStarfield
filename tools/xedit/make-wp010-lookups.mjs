@@ -2,8 +2,9 @@
 //   node tools/xedit/make-wp010-lookups.mjs [--check]
 // Reads tools/xedit/wp010-lookups.csv and writes, with CRLF line ends (SF1Edit on Windows; .gitattributes keeps
 // *.pas CRLF):
-//   tools/xedit/SkTr_WP010Records.pas  kinds edid, prefix, contains, has, haskw, hasvalue (records by EditorID,
-//                                       element, keyword or script name; dumps of the named elements)
+//   tools/xedit/SkTr_WP010Records.pas  kinds edid, prefix, contains, has, haskw, hasvalue, childof (records by
+//                                       EditorID, element, keyword, script name or parent quest; dumps of the named
+//                                       elements)
 //   tools/xedit/SkTr_WP010Refs.pas     kinds refs, cellrefs (placed references; walks every record of every file)
 //   tools/xedit/SkTr_WP010RefBy.pas    kind refby (what references a record; needs SF1Edit's reference build,
 //                                       so it runs with sktr_xedit.py --build-refs)
@@ -36,7 +37,7 @@ function parseCsv(text) {
 }
 
 const SCRIPTS = {
-  SkTr_WP010Records: ["edid", "prefix", "contains", "has", "haskw", "hasvalue"],
+  SkTr_WP010Records: ["edid", "prefix", "contains", "has", "haskw", "hasvalue", "childof"],
   SkTr_WP010Refs: ["refs", "cellrefs"],
   SkTr_WP010RefBy: ["refby"],
 };
@@ -448,6 +449,7 @@ begin
   else if k = 'has' then Result := HasPath(WinningOverride(r), t)
   else if k = 'haskw' then Result := HasKeyword(WinningOverride(r), t)
   else if k = 'hasvalue' then Result := HasValue(ElementBySignature(WinningOverride(r), 'VMAD'), t, 0)
+  else if k = 'childof' then Result := True
   else Result := False;
 end;
 
@@ -487,6 +489,28 @@ begin
   Result := SameText(sig, 'SCEN') or SameText(sig, 'DIAL') or SameText(sig, 'DLBR') or SameText(sig, 'INFO');
 end;
 
+{ Kind childof: records of signature sig in the child group of every quest whose EditorID is one of the target
+  names. Any version of the quest counts (a DLC file that adds scenes to a vanilla quest holds an override of the
+  quest with its own child group); the records themselves must be new in their file. Found by the group they sit
+  in, not by their names: the scenes of a quest need not start with the quest's EditorID (bor 2026-12-11,
+  SE_Player_KT_Trait_Wanted). }
+procedure ScanQuestChildren(f: IInterface; q: integer; sig: string);
+var
+  i: integer;
+  g, e: IInterface;
+begin
+  g := GroupBySignature(f, 'QUST');
+  if not Assigned(g) then Exit;
+  for i := 0 to ElementCount(g) - 1 do begin
+    if Full(q) then Exit;
+    e := ElementByIndex(g, i);
+    if ElementType(e) <> etGroupRecord then
+      if SameText(Signature(e), 'QUST') then
+        if MatchAlts(EditorID(e), QTarget[q], 0) then
+          ScanGroup(ChildGroup(e), q, sig, True);
+  end;
+end;
+
 procedure RunQuery(q: integer);
 var
   i, s: integer;
@@ -498,8 +522,12 @@ begin
     for i := 0 to FileCount - 1 do begin
       f := FileByIndex(i);
       if not IsOurFile(GetFileName(f)) then begin
-        ScanGroup(GroupBySignature(f, sig), q, sig, False);
-        if IsQuestChild(sig) then ScanGroup(GroupBySignature(f, 'QUST'), q, sig, True);
+        if QKind[q] = 'childof' then
+          ScanQuestChildren(f, q, sig)
+        else begin
+          ScanGroup(GroupBySignature(f, sig), q, sig, False);
+          if IsQuestChild(sig) then ScanGroup(GroupBySignature(f, 'QUST'), q, sig, True);
+        end;
       end;
     end;
   end;
@@ -693,7 +721,7 @@ end;
 
 const BODIES = { SkTr_WP010Records: RECORDS_BODY, SkTr_WP010Refs: REFS_BODY, SkTr_WP010RefBy: REFBY_BODY };
 const WHAT = {
-  SkTr_WP010Records: "Finds records by EditorID, element, keyword or attached script name and dumps the named elements.",
+  SkTr_WP010Records: "Finds records by EditorID, element, keyword, attached script name or parent quest and dumps the named elements.",
   SkTr_WP010Refs: "Walks every record of every loaded file once and reports the placed references the list asks for.",
   SkTr_WP010RefBy: "Lists what references each named record. Needs the reference build: run with sktr_xedit.py --build-refs.",
 };

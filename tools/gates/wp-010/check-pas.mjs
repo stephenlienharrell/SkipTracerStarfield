@@ -8,9 +8,10 @@
 //    ProgramPath + 'SkTr-reports\' + REPORT_NAME + '.txt' (the file sktr_xedit.py copies)           E_NAME, E_SAVE
 //  - every identifier that is not a keyword, a declared name or a literal is listed in the first column of
 //    docs/parts/WP-010/xedit-api.md                                                                 E_API
-//  - the three scripts are what tools/xedit/make-wp010-lookups.mjs makes from the lookup list now   E_STALE
+//  - the three generated scripts are what tools/xedit/make-wp010-lookups.mjs makes from the lookup list now;
+//    the folder holds exactly those three plus the hand-written probe SkTr_WP010ProbeScen.pas         E_STALE
 //  - tools/pc/sktr_xedit.py check-script (the check bor runs before every SF1Edit start) says READ-ONLY for each
-//    of the three (venv Python when there is one, else python3)                                        E_PYCHECK
+//    of the four (venv Python when there is one, else python3)                                        E_PYCHECK
 // Usage: node tools/gates/wp-010/check-pas.mjs [--dir <folder>] [--api <md>] [--list <csv>] [--must-flag CODE,...]
 //   --list  lookup list to generate from (default tools/xedit/wp010-lookups.csv); a changed list is the E_STALE control
 //   --dir   folder of .pas files to check (default tools/xedit, WP010 scripts only); a fixture folder checks every .pas in it
@@ -106,7 +107,8 @@ run("WP010 PAS OK", (args, problem) => {
   const fixture = Boolean(args.dir);
   const pas = existsSync(dir) ? readdirSync(dir).filter((f) => /\.pas$/i.test(f) && (fixture || /^SkTr_WP010/.test(f))).sort() : [];
   if (!fixture) {
-    const want = ["SkTr_WP010Records.pas", "SkTr_WP010RefBy.pas", "SkTr_WP010Refs.pas"].sort();
+    // the three generated scripts plus the hand-written Part D probe (same rules, no E_STALE comparison)
+    const want = ["SkTr_WP010Records.pas", "SkTr_WP010RefBy.pas", "SkTr_WP010Refs.pas", "SkTr_WP010ProbeScen.pas"].sort();
     if (pas.join() !== want.join()) throw new Fail("E_STALE", `expected exactly ${want.join(", ")}; found ${pas.join(", ")}`);
     const gen = generate(readText(args.list ? repoPath(args.list) : LIST_CSV));
     for (const [f, body] of Object.entries(gen)) {

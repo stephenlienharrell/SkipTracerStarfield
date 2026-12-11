@@ -10,7 +10,7 @@
 import path from "node:path";
 import { Fail, GATE_DIR, LIST_CSV, loadList, readText, repoPath, run } from "./lib.mjs";
 
-export const KINDS = ["edid", "prefix", "contains", "has", "haskw", "hasvalue", "refs", "cellrefs", "refby"];
+export const KINDS = ["edid", "prefix", "contains", "has", "haskw", "hasvalue", "childof", "refs", "cellrefs", "refby"];
 const STOP = new Set(["and", "the", "for", "of", "with"]);
 
 export function outputsText(block) {

@@ -78,3 +78,98 @@ git commit -m "WP-010 leaf 010.2: SF1Edit second-pass lookups on bor"
 git push -u origin wp-010-lookups
 ```
 The project-files research folder cannot be reached from bor. The orchestrator copies `7_second_pass.csv` and `7_second_pass_stages.csv` into `research/xedit-lookups/` and updates the README section 7 and the INDEX.md row.
+
+## Part D: SCEN probe and re-run of the Records script
+
+Added in the cloud on 2026-12-11, after the first bor run. It closes **leaf-wp-010.2 B7**, with the new gate B11 for its snapshots. B2, B3 and B5 are run again on the new Records report.
+
+Why: the first run found 0 SCEN for HAIL-SCENES (`DONE HAIL-SCENES 0 0`) while QUST `SE_Player_KT_Trait_Wanted` 000EA112 exists. The xEdit 4.1.5 source (READ) shows that a Starfield quest's child group is the next element of the QUST top group, so the old walk should have reached it. The cloud dialogue export names the scenes `SE_Player_Trait_Wanted_HailStart` / `HailCombat`, with no `KT_`, so the `prefix` search could not match them. The fixes:
+- HAIL-SCENES is now kind `childof`: the SCEN records in `ChildGroup` of the quest whose whole EditorID is `SE_Player_KT_Trait_Wanted`, whatever their names (`tools\xedit\wp010-lookups.csv`, `make-wp010-lookups.mjs`, regenerated `SkTr_WP010Records.pas`).
+- The hand-written read-only probe `tools\xedit\SkTr_WP010ProbeScen.pas` lists every version of that quest with:
+  - its child group and the element after it in the top group;
+  - every element under the group (groups included), and `ChildrenOf` of the group;
+  - for four placed references from the Refs report, the `Cell` element next to the `ChildrenOf(GetContainer(r))` fallback.
+
+  This marks the `ChildrenOf` row, which the first run never exercised.
+
+Only Records is run again: Refs and RefBy did not change. Part B's rules apply: windowless steps first, SF1Edit only after Stephen says "PC free", MO2 `overwrite` empty before, and close everything at the end.
+
+### D0 Branch
+```
+git fetch origin
+git checkout wp-010-lookups
+git pull --ff-only
+if not exist tests\gates\WP-010\evidence\try3 mkdir tests\gates\WP-010\evidence\try3
+```
+
+### D1 Static checks (windowless)
+```
+node tools\gates\wp-010\check-pas.mjs > tests\gates\WP-010\evidence\check-pas.txt 2>&1
+.venv\Scripts\python.exe tools\pc\sktr_xedit.py check-script tools\xedit\SkTr_WP010ProbeScen.pas > tests\gates\WP-010\evidence\check-script-probe.txt 2>&1
+.venv\Scripts\python.exe tools\pc\sktr_xedit.py check-script tools\xedit\SkTr_WP010Records.pas >> tests\gates\WP-010\evidence\check-script-probe.txt 2>&1
+```
+`check-pas.txt` must end `WP010 PAS OK`, and it must list four scripts including `SkTr_WP010ProbeScen.pas`. `check-script-probe.txt` must say `READ-ONLY` twice. If not, stop and report.
+
+### D2 Keep the first run's Records files (windowless)
+```
+copy /y tests\gates\WP-010\evidence\SkTr_WP010Records.txt tests\gates\WP-010\evidence\try3\SkTr_WP010Records.txt
+copy /y tests\gates\WP-010\evidence\run-records.txt tests\gates\WP-010\evidence\try3\run-records.txt
+copy /y tests\gates\WP-010\evidence\api-confirm.md tests\gates\WP-010\evidence\try3\api-confirm.md
+```
+
+### D3 Before snapshots (needs PC free from here to D5)
+```
+node tools\gates\wp-002\list-tree.mjs --root "E:\SkipTracerDev\MO2\overwrite" --out tests\gates\WP-010\evidence\before-overwrite-d.txt --hash
+node tools\gates\wp-002\list-tree.mjs --root "E:\SkipTracerDev\MO2\profiles" --out tests\gates\WP-010\evidence\before-profiles-d.txt --hash
+node tools\gates\wp-002\list-tree.mjs --root "E:\SkipTracerDev\MO2\mods" --out tests\gates\WP-010\evidence\before-mods-d.txt --hash
+node tools\gates\wp-002\list-tree.mjs --root "E:\SkipTracerDev\Stock Game\Data" --out tests\gates\WP-010\evidence\before-data-d.txt
+```
+
+### D4 The probe, then the Records script again
+```
+.venv\Scripts\python.exe tools\pc\sktr_xedit.py run tools\xedit\SkTr_WP010ProbeScen.pas --short --extra BlueprintShips-Starfield.esm --extra ShatteredSpace.esm --extra SFBGS00D.esm --extra sfta01.esm --extra sfta02.esm --extra sfta03.esm --extra sfta04.esm --extra sfta05.esm --extra sfta06.esm --timeout 1800 --out tests\gates\WP-010\evidence\SkTr_WP010ProbeScen.txt > tests\gates\WP-010\evidence\run-probe.txt 2>&1
+.venv\Scripts\python.exe tools\pc\sktr_xedit.py run tools\xedit\SkTr_WP010Records.pas --short --extra BlueprintShips-Starfield.esm --extra ShatteredSpace.esm --extra SFBGS00D.esm --extra sfta01.esm --extra sfta02.esm --extra sfta03.esm --extra sfta04.esm --extra sfta05.esm --extra sfta06.esm --timeout 3600 --out tests\gates\WP-010\evidence\SkTr_WP010Records.txt > tests\gates\WP-010\evidence\run-records.txt 2>&1
+```
+Each run must exit 0. The exit codes are as in B2. If the probe exits 5 (no report), read `run-probe.txt` for the SF1Edit script error, then stop and report it. Do not edit the probe on bor.
+
+### D5 After snapshots, then close everything
+```
+node tools\gates\wp-002\list-tree.mjs --root "E:\SkipTracerDev\MO2\overwrite" --out tests\gates\WP-010\evidence\after-overwrite-d.txt --hash
+node tools\gates\wp-002\list-tree.mjs --root "E:\SkipTracerDev\MO2\profiles" --out tests\gates\WP-010\evidence\after-profiles-d.txt --hash
+node tools\gates\wp-002\list-tree.mjs --root "E:\SkipTracerDev\MO2\mods" --out tests\gates\WP-010\evidence\after-mods-d.txt --hash
+node tools\gates\wp-002\list-tree.mjs --root "E:\SkipTracerDev\Stock Game\Data" --out tests\gates\WP-010\evidence\after-data-d.txt
+```
+
+### D6 Results, unchanged files (windowless)
+```
+node tools\gates\wp-010\parse-report.mjs --records tests\gates\WP-010\evidence\SkTr_WP010Records.txt --refs tests\gates\WP-010\evidence\SkTr_WP010Refs.txt --refby tests\gates\WP-010\evidence\SkTr_WP010RefBy.txt --cloud tests\gates\WP-010\cloud-answers.csv --out tests\gates\WP-010\evidence\7_second_pass.csv --stages-out tests\gates\WP-010\evidence\7_second_pass_stages.csv > tests\gates\WP-010\evidence\parse.txt 2>&1
+node tools\gates\wp-010\check-results.mjs tests\gates\WP-010\evidence\7_second_pass.csv --complete > tests\gates\WP-010\evidence\check-results.txt 2>&1
+node tools\gates\wp-010\check-unchanged.mjs --before tests\gates\WP-010\evidence\before-overwrite-d.txt --after tests\gates\WP-010\evidence\after-overwrite-d.txt --before tests\gates\WP-010\evidence\before-profiles-d.txt --after tests\gates\WP-010\evidence\after-profiles-d.txt --before tests\gates\WP-010\evidence\before-mods-d.txt --after tests\gates\WP-010\evidence\after-mods-d.txt --before tests\gates\WP-010\evidence\before-data-d.txt --after tests\gates\WP-010\evidence\after-data-d.txt > tests\gates\WP-010\evidence\check-unchanged-d.txt 2>&1
+```
+`parse.txt` must end `PARSED`, `check-results.txt` must end `RESULTS COMPLETE`, and `check-unchanged-d.txt` must end `SNAPSHOTS UNCHANGED`.
+
+### D7 api-confirm (read the reports; windowless)
+Open `tests\gates\WP-010\evidence\SkTr_WP010ProbeScen.txt` and the new `SkTr_WP010Records.txt` in a text editor, or search them with `findstr /n`. Rewrite `tests\gates\WP-010\evidence\api-confirm.md` from the copy in `try3\`. Keep one table row per [Unverified] row. The result column must start with `held`, `failed` or `not exercised`. Cite each line as `<file>:<line>` followed by the line's text in backticks; TABs may be written as spaces and ` ... ` may stand for a gap. B7's checker reads each cited line, so the numbers must be the new ones.
+- **`Insert`** (and `Delete`): cite a `DONE` line of the new Records report with a count above 1.
+- **Data-shape assumption 1**:
+  - `held` if the probe has a `QUEST ... 000EA112` line with child group `1` and `CHILD` lines under it. Cite the `QUEST` line, one `CHILD` line and, if there are any, a `HIT HAIL-SCENES SCEN` line of the new Records report.
+  - If the probe's `CHILD` lines include `REC SCEN` records but `DONE HAIL-SCENES` is still `0`, mark it `failed` and stop: the `childof` walk is wrong, and that needs a cloud fix.
+  - If the child group has no SCEN at all, HAIL-SCENES stays a correct not-found. Mark `held` (the walk reached the group) and say so.
+- **`ChildrenOf`**:
+  - `held` if the probe's `PARENT` line gives `000EA112 SE_Player_KT_Trait_Wanted`, and every found `CELLOF` line has same `1`. Cite the `PARENT` line and the `CELLOF` lines.
+  - Any `CELLOF` with same `0`, or an empty fallback FormID, is `failed`. Cite it and stop. The cloud fix is to drop the fallback from `CellOf`. It was never used in the 172 REF lines.
+- Rows that held in the first run keep their result. Bring their line numbers up to date only if they cite `SkTr_WP010Records.txt`.
+
+```
+node tools\gates\wp-010\check-api-confirm.mjs > tests\gates\WP-010\evidence\check-api-confirm.txt 2>&1
+```
+`check-api-confirm.txt` must end `API ROWS CONFIRMED`. If it does not, its `[E_...]` lines say which row or citation is wrong. Fix the citation, not the checker.
+
+### D8 Gate check, commit, push
+```
+node tools\unlazy\scripts\gate-check.mjs --root . --cwd . --reverify --approve tests\gates\WP-010\leaf-wp-010.2.md > tests\gates\WP-010\evidence\gate-check-leaf-wp-010.2.txt 2>&1
+git add tests\gates\WP-010\evidence tests\gates\WP-010\leaf-wp-010.2.md
+git commit -m "WP-010 leaf 010.2 Part D: SCEN probe and Records re-run on bor"
+git push origin wp-010-lookups
+```
+B8 reads the project files, which bor cannot reach, so B8 fails in the bor gate check; B10 reads a repo fixture and passes anywhere. After the push, the orchestrator copies the new `7_second_pass.csv` and `7_second_pass_stages.csv` into `research/xedit-lookups/` again. It updates the HAIL-SCENES line of README section 7 and runs `node tools/gates/wp-010/check-research.mjs --pc` (B8) in the cloud.

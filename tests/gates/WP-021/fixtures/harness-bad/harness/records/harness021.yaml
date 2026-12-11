@@ -7,7 +7,9 @@
 #   CoreFormId 2048 = SkTr_Core 000800 (plugin/records/formids.lock.json); the eleven section 2.10 quests are
 #   000800-00080A, so CoreQuestCount 11 (tools/gates/wp-021/check-harness.mjs keeps both equal to the lock);
 #   ProtoQuestId, ProtoStateId, ProtoCmdId = the stand-in's quest and two globals (bor/proto/formids.lock.json);
-#   ProtoAliasVanillaId, ProtoAliasOwnId = the stand-in quest's alias ids (bor/proto/records/proto021.yaml).
+#   ProtoOwnQuestId = the stand-in's slot quest SkTr_Proto021_Slot 000805 = 2053 (same lock);
+#   ProtoAliasVanillaId = the encounter quest's alias StandInVanillaBase, ProtoAliasOwnId = the slot quest's alias
+#   StandInOwnBase (bor/proto/records/proto021.yaml).
 # HomeShipQuestId is the vanilla SQ_PlayerShip quest, Starfield.esm QUST 000174A2 = 95394 (as WP-005's harness).
 # Properties in name order (PE-3).
 masters: [Starfield.esm]
@@ -29,9 +31,10 @@ records:
           - {name: HomeShipQuestId, type: int, value: 95394}
           - {name: LogName, type: string, value: SkTr_Harness021}
           - {name: Mode, type: string, value: MAKE}
-          - {name: ProtoAliasOwnId, type: int, value: 1}
+          - {name: ProtoAliasOwnId, type: int, value: 0}
           - {name: ProtoAliasVanillaId, type: int, value: 0}
           - {name: ProtoCmdId, type: int, value: 2049}
+          - {name: ProtoOwnQuestId, type: int, value: 2053}
           - {name: ProtoPlanted, type: int, value: 1}
           - {name: ProtoPlugin, type: string, value: SkTr_Proto_WP021.esm}
           - {name: ProtoQuestId, type: int, value: 2052}

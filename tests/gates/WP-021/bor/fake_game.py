@@ -75,8 +75,10 @@ def user_log(sid: str, mode: str, made_by: str, save: str, hold: float, flavour:
         P += ["SKTR|P021|START quest=[SkTr_Proto021_Enc <SkTr_Proto021_Enc (FD020804)>]", "SKTR|P021|reg-load|PASS ",
               "SKTR|P021|core-ready|PASS waited=4.000000", "SKTR|P021|sktr-debug-hb|PASS debugmode=[GlobalVariable <SkTr_G_DebugMode (FD01080B)>]",
               "SKTR|DBG|hb|ok|on",
+              "SKTR|P021|slot-start|PASS quest=[Quest <SkTr_Proto021_Slot (FD020805)>] started=True running=True",
+              "SKTR|P021|alias-probe| enc0=[ReferenceAlias <alias StandInVanillaBase on quest SkTr_Proto021_Enc (FD020804)>]/[ReferenceAlias <alias StandInVanillaBase on quest SkTr_Proto021_Enc (FD020804)>] enc1=None/None enc2=None/None slot0=[ReferenceAlias <alias StandInOwnBase on quest SkTr_Proto021_Slot (FD020805)>]/[ReferenceAlias <alias StandInOwnBase on quest SkTr_Proto021_Slot (FD020805)>]",
               "SKTR|P021|spawn-0|PASS ref=[Actor < (FF000814)>] id=%d base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>] alias=0 reg=True" % vid,
-              "SKTR|P021|spawn-1|PASS ref=[Actor < (FF000815)>] id=%d base=[ActorBase <SkTr_Proto021_Npc (FD020801)>] alias=1 reg=True" % oid,
+              "SKTR|P021|spawn-1|PASS ref=[Actor < (FF000815)>] id=%d base=[ActorBase <SkTr_Proto021_Npc (FD020801)>] alias=0 reg=True" % oid,
               "SKTR|P021|live|PASS v=[Actor < (FF000814)>] o=[Actor < (FF000815)>] slots=2 hb=5.000000 gt_hours=0.250000"]
         P += ["SKTR|HB|late_ms=%d" % (3 + k % 4) for k in range(12)]
         P += ["SKTR|P021|hb|n=%d state=1 v=[Actor < (FF000814)>] o=[Actor < (FF000815)>]" % k for k in range(1, 13)]
@@ -93,11 +95,12 @@ def user_log(sid: str, mode: str, made_by: str, save: str, hold: float, flavour:
                   "SKTR|P021|sd-unregister|PASS all remote events",
                   "SKTR|P021|sd-despawn-0|PASS id=%d ref=[Actor < (FF000814)>]" % vid,
                   "SKTR|P021|sd-despawn-1|%s id=%d ref=[Actor < (FF000815)>]" % ("FAIL" if bad else "PASS", oid),
+                  "SKTR|P021|sd-slot-stopped|PASS quest=[Quest <SkTr_Proto021_Slot (FD020805)>] waited=0.500000",
                   "SKTR|P021|sd-debugmode-off|PASS debugmode=[GlobalVariable <SkTr_G_DebugMode (FD01080B)>]",
                   "SKTR|P021|sd-sktr-quests-stopped|PASS not_stopped=0 waited=1.000000",
                   "SKTR|P021|stood-down|%s bad=%d" % ("FAIL" if bad else "PASS", 1 if bad else 0)]
             check("cleanup-done", not bad, "state=%d waited=5.000000" % (-2 if bad else 2), 5)
-            check("cleanup-proto-stopped", True, "running=False")
+            check("cleanup-proto-stopped", True, "running=False slot_running=False")
             check("cleanup-sktr-quests-stopped", True, "stopped=11 of=11")
             check("cleanup-actors-gone", not bad, "vanilla_id=%d own_id=%d" % (vid, oid))
             line("SKTR|H021|REC|actor|tag=after-cleanup role=vanilla-base id=%d known=1 exists=0" % vid)
@@ -111,7 +114,7 @@ def user_log(sid: str, mode: str, made_by: str, save: str, hold: float, flavour:
     if mode == "KEEP":
         check("core-present", True, "skiptracer.esm")
         check("proto-present", True, "sktr_proto_wp021.esm")
-        check("encounter-still-live", True, "running=True state=1")
+        check("encounter-still-live", True, "running=True slot_running=True state=1")
         check("aliases-same", True, "vanilla_id=%d own_id=%d made_by=%s" % (vid, oid, made_by))
         P += ["SKTR|P021|load|n=1 beats=12 state=1 v=[Actor < (FF000814)>] o=[Actor < (FF000815)>]"]
         P += ["SKTR|HB|late_ms=4"] * 20

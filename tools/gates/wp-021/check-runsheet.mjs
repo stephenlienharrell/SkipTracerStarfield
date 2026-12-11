@@ -5,6 +5,8 @@
 //   E_PATH      every repo script the sheet's command blocks or the ledger's CHECK lines call exists
 //               (tools\..., tests\gates\WP-021\bor\..., with \ or /).
 //   E_FLAG      every --flag the sheet or a CHECK passes to a tools/gates/wp-021 script appears in that script.
+//   E_RAW_GATECHECK  no command calls tools/unlazy/scripts/gate-check.mjs directly: it goes through
+//               gate-check-redacted.mjs, which writes C:\Users\USER for the user folder (the repo is public).
 //   E_SESSION   every session of the chain (lib.mjs SESSIONS, the same ids as wp021_runs.py) is named in the sheet.
 // Options: --runsheet FILE, --ledger FILE, --must-flag CODE,... (control). Token RUNSHEET OK gates=<n> commands=<n>.
 import path from "node:path";
@@ -43,10 +45,14 @@ for (const cmd of commands) {
     const p = path.join(REPO_ROOT, "tools", "gates", "wp-021", own[1]);
     if (existsSync(p)) {
       const src = readText(p);
-      for (const f of own[2].match(/--[\w-]+/g) || []) if (!src.includes(`"${f}"`)) add("E_FLAG", `${own[1]} has no ${f} (in: ${cmd})`);
+      // after a bare " -- " the arguments belong to the wrapped script (gate-check-redacted.mjs -- <gate-check args>)
+      for (const f of own[2].split(/\s--(?=\s|$)/)[0].match(/--[\w-]+/g) || []) if (!src.includes(`"${f}"`)) add("E_FLAG", `${own[1]} has no ${f} (in: ${cmd})`);
     }
   }
 }
+// gate-check prints the approval store under the Windows user folder: the sheet must run it through the redacting wrapper
+for (const cmd of commands) if (/tools[\\/]unlazy[\\/]scripts[\\/]gate-check\.mjs/.test(cmd) && !/gate-check-redacted\.mjs/.test(cmd))
+  add("E_RAW_GATECHECK", `gate-check without tools/gates/wp-021/gate-check-redacted.mjs (in: ${cmd})`);
 for (const sid of SESSIONS) if (!new RegExp("\\b" + sid + "\\b").test(sheet)) add("E_SESSION", `session ${sid} not in the sheet`);
 
 if (flags["--must-flag"]) finishControl(new Set(findings.map((f) => f.code)), flags["--must-flag"]);

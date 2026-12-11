@@ -14,7 +14,7 @@
 [20:00:13] SKTR|H021|REC|actor|tag=live role=own-base id=-16773099 known=1 exists=1 ref=[Actor < (FF000815)>] deleted=False disabled=False loaded3d=True dead=False cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase <SkTr_Proto021_Npc (FD020801)>]
 [20:01:13] SKTR|H021|REC|pre-save|state=1 enc_running=True core_running=True held=60.000000
 [20:01:18] SKTR|H021|cleanup-done|FAIL state=-2 waited=5.000000
-[20:01:18] SKTR|H021|cleanup-proto-stopped|PASS running=False
+[20:01:18] SKTR|H021|cleanup-proto-stopped|PASS running=False slot_running=False
 [20:01:18] SKTR|H021|cleanup-sktr-quests-stopped|PASS stopped=11 of=11
 [20:01:18] SKTR|H021|cleanup-actors-gone|FAIL vanilla_id=-16773100 own_id=-16773099
 [20:01:18] SKTR|H021|REC|actor|tag=after-cleanup role=vanilla-base id=-16773100 known=1 exists=0

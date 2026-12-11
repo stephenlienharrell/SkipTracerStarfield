@@ -45,11 +45,15 @@ Int Property HomeShipQuestId Auto Const
 String Property LogName = "SkTr_Harness021" Auto Const
 String Property Mode = "MAKE" Auto Const
 {MAKE | MAKE_CLEAN | KEEP | REMOVED | RELOAD}
-Int Property ProtoAliasOwnId = 1 Auto Const
+Int Property ProtoAliasOwnId = 0 Auto Const
+{alias ID of the own-base slot in the stand-in's slot quest ProtoOwnQuestId (b11: alias 1 of the encounter quest was
+not reachable through GetAlias, so the own-base actor sits in alias 0 of its own quest)}
 Int Property ProtoAliasVanillaId = 0 Auto Const
 Int Property ProtoCmdId Auto Const
 {local FormID of SkTr_Proto021_G_Cmd: the harness sets it to 1 to ask the stand-in to stand down}
 String Property ProtoPlugin = "SkTr_Proto_WP021.esm" Auto Const
+Int Property ProtoOwnQuestId Auto Const
+{local FormID of SkTr_Proto021_Slot, the stand-in quest whose alias ProtoAliasOwnId holds the own-base actor}
 Int Property ProtoQuestId Auto Const
 {local FormID of SkTr_Proto021_Enc, the stand-in encounter quest}
 Int Property ProtoStateId Auto Const
@@ -182,10 +186,11 @@ Function RunMake(String asSid)
 		GiveShip()
 	EndIf
 	Quest enc = Game.GetFormFromFile(ProtoQuestId, ProtoPlugin) as Quest
+	Quest slot = Game.GetFormFromFile(ProtoOwnQuestId, ProtoPlugin) as Quest
 	GlobalVariable st = Game.GetFormFromFile(ProtoStateId, ProtoPlugin) as GlobalVariable
 	GlobalVariable cmd = Game.GetFormFromFile(ProtoCmdId, ProtoPlugin) as GlobalVariable
-	Check("proto-forms", enc != None && st != None && cmd != None, "quest=" + enc + " state=" + st + " cmd=" + cmd)
-	If enc == None || st == None || cmd == None || core == None
+	Check("proto-forms", enc != None && slot != None && st != None && cmd != None, "quest=" + enc + " slot=" + slot + " state=" + st + " cmd=" + cmd)
+	If enc == None || slot == None || st == None || cmd == None || core == None
 		Return
 	EndIf
 	cmd.SetValue(0.0)
@@ -203,7 +208,7 @@ Function RunMake(String asSid)
 	Check("core-running", core.IsRunning(), "quest=" + core)
 	Check("encounter-live", st.GetValueInt() == STATE_LIVE, "state=" + st.GetValueInt() + " waited=" + waited)
 	iVanillaActorId = AliasActorId(enc, ProtoAliasVanillaId)
-	iOwnActorId = AliasActorId(enc, ProtoAliasOwnId)
+	iOwnActorId = AliasActorId(slot, ProtoAliasOwnId)
 	sMadeBy = asSid
 	Check("aliases-filled", iVanillaActorId != 0 && iOwnActorId != 0, "vanilla_id=" + iVanillaActorId + " own_id=" + iOwnActorId)
 	RecordActors("live")
@@ -218,13 +223,13 @@ Function RunMake(String asSid)
 	EndWhile
 	Rec("pre-save", "state=" + st.GetValueInt() + " enc_running=" + enc.IsRunning() + " core_running=" + core.IsRunning() + " held=" + waited)
 	If Mode == "MAKE_CLEAN"
-		StandDown(asSid, enc, st, cmd)
+		StandDown(asSid, enc, slot, st, cmd)
 	EndIf
 EndFunction
 
 ; The cleanup routine run first (MAKE_CLEAN): ask the stand-in to stand down through its command global; it runs the
 ; merged shutdown path and the stand-in steps (SkTr_Proto021_Enc.StandDown) and reports through its state global.
-Function StandDown(String asSid, Quest akEnc, GlobalVariable akState, GlobalVariable akCmd)
+Function StandDown(String asSid, Quest akEnc, Quest akSlot, GlobalVariable akState, GlobalVariable akCmd)
 	akCmd.SetValue(1.0)
 	Float waited = 0.0
 	While akState.GetValueInt() == STATE_LIVE && waited < StandDownTimeout
@@ -241,7 +246,7 @@ Function StandDown(String asSid, Quest akEnc, GlobalVariable akState, GlobalVari
 		Return
 	EndIf
 	Check("cleanup-done", akState.GetValueInt() == STATE_STOOD_DOWN, "state=" + akState.GetValueInt() + " waited=" + waited)
-	Check("cleanup-proto-stopped", akEnc.IsStopped(), "running=" + akEnc.IsRunning())
+	Check("cleanup-proto-stopped", akEnc.IsStopped() && akSlot.IsStopped(), "running=" + akEnc.IsRunning() + " slot_running=" + akSlot.IsRunning())
 	Int stopped = 0
 	Int i = 0
 	While i < CoreQuestCount
@@ -284,14 +289,15 @@ Function RunKeep()
 	Check("core-present", Game.IsPluginInstalled(CorePlugin), CorePlugin)
 	Check("proto-present", Game.IsPluginInstalled(ProtoPlugin), ProtoPlugin)
 	Quest enc = Game.GetFormFromFile(ProtoQuestId, ProtoPlugin) as Quest
+	Quest slot = Game.GetFormFromFile(ProtoOwnQuestId, ProtoPlugin) as Quest
 	GlobalVariable st = Game.GetFormFromFile(ProtoStateId, ProtoPlugin) as GlobalVariable
-	If enc == None || st == None
-		Check("encounter-still-live", False, "quest=" + enc + " state=" + st)
+	If enc == None || slot == None || st == None
+		Check("encounter-still-live", False, "quest=" + enc + " slot=" + slot + " state=" + st)
 		Return
 	EndIf
-	Check("encounter-still-live", enc.IsRunning() && st.GetValueInt() == STATE_LIVE, "running=" + enc.IsRunning() + " state=" + st.GetValueInt())
+	Check("encounter-still-live", enc.IsRunning() && slot.IsRunning() && st.GetValueInt() == STATE_LIVE, "running=" + enc.IsRunning() + " slot_running=" + slot.IsRunning() + " state=" + st.GetValueInt())
 	Int v = AliasActorId(enc, ProtoAliasVanillaId)
-	Int o = AliasActorId(enc, ProtoAliasOwnId)
+	Int o = AliasActorId(slot, ProtoAliasOwnId)
 	Check("aliases-same", v == iVanillaActorId && o == iOwnActorId && v != 0, "vanilla_id=" + v + " own_id=" + o + " made_by=" + sMadeBy)
 	RecordActors("keep")
 EndFunction

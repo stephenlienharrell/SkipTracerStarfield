@@ -77,10 +77,16 @@ class Helpers(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             plan = json.loads((tmp / "plan.json").read_text(encoding="utf-8"))
             kinds = sorted(r["kind"] for r in plan["records"])
-            self.assertEqual(kinds, ["Faction", "Global", "Global", "Npc", "Quest"])
-            q = [r for r in plan["records"] if r["kind"] == "Quest"][0]
-            self.assertEqual([a["id"] for a in q["aliases"]], [0, 1])
-            self.assertNotIn("StartGameEnabled", q["flags"])
+            self.assertEqual(kinds, ["Faction", "Global", "Global", "Npc", "Quest", "Quest"])
+            quests = {r["editorId"]: r for r in plan["records"] if r["kind"] == "Quest"}
+            # b11: the encounter's alias 0 holds the vanilla-base actor, its alias 1 is only the GetAlias probe; the
+            # own-base actor sits in alias 0 of the slot quest, which the encounter starts (not start-game enabled)
+            self.assertEqual([(a["id"], a["name"]) for a in quests["SkTr_Proto021_Enc"]["aliases"]], [(0, "StandInVanillaBase"), (1, "ProbeSecondAlias")])
+            self.assertEqual([(a["id"], a["name"]) for a in quests["SkTr_Proto021_Slot"]["aliases"]], [(0, "StandInOwnBase")])
+            for q in quests.values():
+                self.assertNotIn("StartGameEnabled", q["flags"])
+            props = {p["name"]: p["value"] for p in quests["SkTr_Proto021_Enc"]["scripts"][0]["properties"]}
+            self.assertEqual(props["OwnSlotQuest"], quests["SkTr_Proto021_Slot"]["formId"] + ":SkTr_Proto_WP021.esp")
         finally:
             shutil.rmtree(tmp)
 

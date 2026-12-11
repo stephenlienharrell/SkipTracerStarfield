@@ -1,18 +1,16 @@
 # WP-021 Gate G-15: plugin removal behaviour (early): results
 
-Status: NO RESULT (bor run 2026-12-11 batch b11, commit 4931c6f): the test setup did not come up. In make-a and
-make-b the stand-in could not place its own actor (`SKTR|P021|spawn-1|FAIL base=[ActorBase < (FD090801)>]
-alias=None`, Papyrus log of tests/gates/WP-021/evidence/sessions/make-a, 03:41:19), so `encounter-live` and
-`aliases-filled` failed, no save was made and the five load sessions were skipped. Per the run sheet this is reported,
-not worked around; G-15 is not answered.
-
-Status (cloud): SKELETON (cloud leaf-wp-021.1, 2026-12-11). Nothing here is a result yet: the bor run
+Status: SKELETON (cloud leaf-wp-021.1, 2026-12-11). Nothing here is a result yet: the bor run
 (`docs/parts/WP-021/bor-run.md`, ledger `tests/gates/WP-021/leaf-wp-021.2.md`) fills it. The tables under headings
 marked "measured" are written by `node tools/gates/wp-021/check-results.mjs --fill` from `tests/gates/WP-021/evidence/`
 and re-checked against the evidence by the bor gates, so they are never typed by hand; the answer lines, the load
 message column and the notes are written by whoever reads the evidence (the bor session, then the orchestrator).
 The orchestrator merges this file into `docs/gate-results.md`. It feeds WP-030 (uninstall decision) and WP-137
 (removal tests per item).
+
+Earlier batch: bor batch b11 (2026-12-11, commit 4931c6f) gave no result: make-a and make-b could not fill the
+stand-in's own-base alias slot (`spawn-1|FAIL ... alias=None`), so no save was made. Its results, ledger and evidence
+are kept in `tests/gates/WP-021/runs/b11/`; the stand-in was changed for b12 (bor-run.md, "Batch b12").
 
 Question (plan/01-technical-features.md, G-15 row): "Removing the plugin after cleanup leaves a stable save".
 Branch if yes: "Documented uninstall path". Fallback: "Readme: revert to a pre-install save".
@@ -76,13 +74,13 @@ the harness logged START, from the live watch).
 
 | session | mode | removed | outcome | checks pass/fail | save | START after s |
 |---|---|---|---|---|---|---|
-| make-a | MAKE | no | DONE_SELF | 9/2 | - | 50 |
-| keep-a | KEEP | no | SKIPPED | - | - | - |
-| removed-a | REMOVED | yes | SKIPPED | - | - | - |
-| reload-a | RELOAD | yes | SKIPPED | - | - | - |
-| make-b | MAKE_CLEAN | no | DONE_SELF | 9/6 | - | 50 |
-| removed-b | REMOVED | yes | SKIPPED | - | - | - |
-| reload-b | RELOAD | yes | SKIPPED | - | - | - |
+| make-a | not run | - | - | - | - | - |
+| keep-a | not run | - | - | - | - | - |
+| removed-a | not run | - | - | - | - | - |
+| reload-a | not run | - | - | - | - | - |
+| make-b | not run | - | - | - | - | - |
+| removed-b | not run | - | - | - | - | - |
+| reload-b | not run | - | - | - | - | - |
 
 ## Load message
 
@@ -92,11 +90,11 @@ message the load showed, whether it waited for a click, and who clicked (or "non
 
 | session | captures | message |
 |---|---|---|
-| keep-a | 0 | TO WRITE |
-| removed-a | 0 | TO WRITE |
-| reload-a | 0 | TO WRITE |
-| removed-b | 0 | TO WRITE |
-| reload-b | 0 | TO WRITE |
+| keep-a | not run | not run |
+| removed-a | not run | not run |
+| reload-a | not run | not run |
+| removed-b | not run | not run |
+| reload-b | not run | not run |
 
 ## Papyrus log after removal
 
@@ -120,11 +118,11 @@ over three beats, no hang, and the game quit by itself after DONE.
 
 | session | hold s | beats | span s | wall span s | max gap s | outcome | stable |
 |---|---|---|---|---|---|---|---|
-| keep-a | SKIPPED | - | - | - | - | - | - |
-| removed-a | SKIPPED | - | - | - | - | - | - |
-| reload-a | SKIPPED | - | - | - | - | - | - |
-| removed-b | SKIPPED | - | - | - | - | - | - |
-| reload-b | SKIPPED | - | - | - | - | - | - |
+| keep-a | not run | - | - | - | - | - | - |
+| removed-a | not run | - | - | - | - | - | - |
+| reload-a | not run | - | - | - | - | - | - |
+| removed-b | not run | - | - | - | - | - | - |
+| reload-b | not run | - | - | - | - | - | - |
 
 ## Spawned actors
 
@@ -133,12 +131,7 @@ reference of a Starfield.esm NPC; `own-base`: its base is the stand-in's NPC rec
 
 | session | tag | role | exists | deleted | disabled | loaded 3D | base |
 |---|---|---|---|---|---|---|---|
-| make-a | Live | vanilla-base | yes | false | false | true | [ActorBase < (0006631A)>] |
-| make-a | Live | own-base | unknown | - | - | - | - |
-| make-b | Live | vanilla-base | yes | false | false | true | [ActorBase < (0006631A)>] |
-| make-b | Live | own-base | unknown | - | - | - | - |
-| make-b | after-cleanup | vanilla-base | yes | false | false | true | [ActorBase < (0006631A)>] |
-| make-b | after-cleanup | own-base | unknown | - | - | - | - |
+| not run | - | - | - | - | - | - | - |
 
 ## Cleanup routine (make-b)
 
@@ -146,10 +139,7 @@ Measured from make-b's Papyrus log (the stand-in's `sd-*` and `stood-down` lines
 
 | step | result | detail |
 |---|---|---|
-| harness cleanup-done | FAIL | state=-1 waited=0.000000 |
-| harness cleanup-proto-stopped | FAIL | running=true |
-| harness cleanup-sktr-quests-stopped | FAIL | stopped=0 of=11 |
-| harness cleanup-actors-gone | FAIL | vanilla_id=-16644403 own_id=0 |
+| not run | - | - |
 
 ## Notes
 

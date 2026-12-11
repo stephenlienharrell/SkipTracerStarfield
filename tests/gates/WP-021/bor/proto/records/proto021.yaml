@@ -36,7 +36,7 @@ records:
     scripts:
       - name: SkTr_Proto021_Enc
         properties:
-          - {name: AliasOwnId, type: int, value: 1}
+          - {name: AliasOwnId, type: int, value: 0}
           - {name: AliasVanillaId, type: int, value: 0}
           - {name: CmdGlobal, type: object, value: SkTr_Proto021_G_Cmd}
           - {name: CoreFormId, type: int, value: 2048}
@@ -46,9 +46,23 @@ records:
           - {name: GameTimerHours, type: float, value: 0.25}
           - {name: HeartbeatSeconds, type: float, value: 5.0}
           - {name: OwnNpc, type: object, value: SkTr_Proto021_Npc}
+          - {name: OwnSlotQuest, type: object, value: SkTr_Proto021_Slot}
           - {name: ReadyTimeout, type: float, value: 300.0}
           - {name: StateGlobal, type: object, value: SkTr_Proto021_G_State}
           - {name: VanillaNpc, type: object, value: "06631A:Starfield.esm"}
+    # Alias 1 is a probe only (b11 finding): in bor batch b11 Quest.GetAlias(1) on this quest returned None while
+    # GetAlias(0) returned its alias, with both aliases present in the SF1Edit dump (ALST 0 and 1). The stand-in logs
+    # GetAlias(0..2) once per setup (alias-probe line) so the next run records whether a second generated alias is
+    # reachable at all; the own-base actor no longer depends on it (it lives in SkTr_Proto021_Slot alias 0).
     aliases:
       - {id: 0, name: StandInVanillaBase, flags: [Optional, AllowReuseInQuest]}
-      - {id: 1, name: StandInOwnBase, flags: [Optional, AllowReuseInQuest]}
+      - {id: 1, name: ProbeSecondAlias, flags: [Optional, AllowReuseInQuest]}
+  # The own-base actor's slot: alias ID 0 of its own quest, the one alias shape b11 proved reachable (spawn-0 PASS:
+  # GetAlias(0) on a generated quest, ForceRefTo, GetReference read back). Started by SkTr_Proto021_Enc.Setup,
+  # stopped by its StandDown; no script of its own.
+  - kind: Quest
+    editorId: SkTr_Proto021_Slot
+    name: SkTr WP-021 stand-in own-base slot (dev only)
+    priority: 50
+    aliases:
+      - {id: 0, name: StandInOwnBase, flags: [Optional, AllowReuseInQuest]}

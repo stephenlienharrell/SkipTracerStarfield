@@ -7,8 +7,8 @@
 //                  the session match its kind (removed: SkipTracer.esm and SkTr_Proto_WP021.esm not active, their mods
 //                  SkipTracer-v0 and SkTr-Proto-WP021 off; present: both active, both mods on; the harness active)
 //   MAKE           core-present, proto-present, homeship-given, proto-start, core-running, encounter-live,
-//                  aliases-filled PASS; the stand-in logged live, spawn-0 and spawn-1 PASS and at least two of its
-//                  heartbeats; SkTr:Debug's heartbeat (a merged SkTr timer) logged; the save was found
+//                  aliases-filled PASS; the stand-in logged slot-start, live, spawn-0 and spawn-1 PASS, its alias-probe
+//                  facts line and at least two of its heartbeats; SkTr:Debug's heartbeat (a merged SkTr timer) logged; the save was found
 //   MAKE_CLEAN     MAKE, plus cleanup-done, cleanup-proto-stopped, cleanup-sktr-quests-stopped, cleanup-actors-gone
 //                  PASS, the stand-in's stood-down PASS, and no SkTr:Debug heartbeat line later than 2 s after it
 //   KEEP           core-present, proto-present, encounter-still-live, aliases-same, hold-complete PASS; the stand-in's
@@ -78,7 +78,8 @@ function checkSession(sid) {
   const P = papyrusLines(s);
   const pHas = (re) => P.some((x) => re.test(x.text));
   if (mode === "MAKE" || mode === "MAKE_CLEAN") {
-    for (const it of ["live", "spawn-0", "spawn-1"]) if (!pHas(new RegExp("^SKTR\\|P021\\|" + it + "\\|PASS\\b", "i"))) add("E_STANDIN", `${sid}: stand-in ${it} not PASS in the Papyrus log`);
+    for (const it of ["slot-start", "live", "spawn-0", "spawn-1"]) if (!pHas(new RegExp("^SKTR\\|P021\\|" + it + "\\|PASS\\b", "i"))) add("E_STANDIN", `${sid}: stand-in ${it} not PASS in the Papyrus log`);
+    if (!pHas(/^SKTR\|P021\|alias-probe\|/i)) add("E_STANDIN", `${sid}: no stand-in alias-probe line (GetAlias facts, b11 finding)`);
     if (P.filter((x) => /^SKTR\|P021\|hb\|/i.test(x.text)).length < 2) add("E_STANDIN", `${sid}: fewer than two stand-in heartbeats`);
     if (!pHas(/^SKTR\|HB\|/i)) add("E_SKTR_TIMER", `${sid}: no SkTr:Debug heartbeat line (the merged SkTr timer)`);
     if (!s.rec.save_stem) add("E_SAVE", `${sid}: no save found`);

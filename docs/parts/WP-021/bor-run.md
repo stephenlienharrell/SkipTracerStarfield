@@ -9,6 +9,25 @@ once and the game seven times in a row, all through scripts with no window input
 "PC free"**, and everything it opens closes itself (or is closed) before it ends. Nothing here starts the Creation Kit.
 MO2 must be closed for every `sktr_mo2`, `sktr_xedit`, `wp021_runs.py deploy` and `wp021_runs.py run` call.
 
+## Batch b12: a clean full re-run after b11 (written 2026-12-11, cloud)
+
+b11 passed Part A and X1, but make-a and make-b stopped at setup: `SKTR|P021|spawn-1|FAIL base=[ActorBase < (FD090801)>]
+alias=None`. The check that failed runs **before** PlaceActorAtMe: `GetAlias(1) as ReferenceAlias` on the stand-in's
+encounter quest gave None, while `GetAlias(0)` on the same quest worked (spawn-0 PASS) and the SF1Edit dump shows both
+aliases (ALST 0 and ALST 1, ANAM 2). So the own NPC was never placed; nothing says PlaceActorAtMe of the templated
+NPC fails. What changed for b12:
+- the own-base actor now sits in alias 0 of a second stand-in quest `SkTr_Proto021_Slot` (local 000805, started by
+  the encounter's setup, stopped by its stand-down): alias 0 of a generated quest is the one shape b11 proved;
+- the stand-in logs one facts line `SKTR|P021|alias-probe| enc0=... enc1=... enc2=... slot0=...` (what GetAlias
+  returns for IDs 0, 1, 2 of the encounter quest and 0 of the slot quest), so this run also records whether a second
+  generated alias is reachable at all (alias 1 stays in the record as the probe `ProbeSecondAlias`);
+- the harness reads the own-base actor from the slot quest (`ProtoOwnQuestId` 2053, `ProtoAliasOwnId` 0);
+- check-owns (B22) lists untracked files outside the WP-021 paths instead of failing on them; gate-check output goes
+  through `tools\gates\wp-021\gate-check-redacted.mjs` (C3), which writes C:\Users\USER for the user folder.
+b11's ledger, evidence, stand-in dump and filled results are kept under `tests\gates\WP-021\runs\b11\`; the
+results doc is the skeleton again. **The stand-in plugin changed, so run everything from A0** (A2-A4 rebuild and
+redeploy it, X1 dumps it again). Same rules as before: report, do not work around.
+
 Time: Part A about 15 min; Part B about 100 min (SF1Edit about 5 min, then the chain: two 30-minute holds, one
 5-minute control, two 2-minute reloads, two make sessions, plus loading); Part C about 20 min.
 
@@ -96,7 +115,11 @@ Gates: B5, B6
 .venv\Scripts\python.exe tests\gates\WP-021\bor\wp021_runs.py run > tests\gates\WP-021\evidence\runs-console.txt 2>&1
 .venv\Scripts\python.exe tests\gates\WP-021\bor\wp021_runs.py status
 ```
-Nobody touches the PC while it runs. A crash, a hang or a skipped session is a **result**, not a reason to stop: the
+Nobody touches the PC while it runs. In make-a and make-b the Papyrus log must now show, in this order,
+`SKTR|P021|slot-start|PASS`, the `SKTR|P021|alias-probe|` line, `spawn-0|PASS` and `spawn-1|PASS ... alias=0`. If
+spawn-1 fails again, quote the alias-probe line and the spawn-1 line in the report: `alias=None` with `slot0=None`
+means GetAlias is not reaching generated aliases at all, `PlaceActorAtMe gave None` means the templated NPC cannot
+be placed (then the next step is a `copyFrom` NPC, not this sheet). A crash, a hang or a skipped session is a **result**, not a reason to stop: the
 chain goes on (the B chain does not depend on the A chain). Per session the driver keeps, under
 `tests\gates\WP-021\evidence\sessions\<id>\`: the harness user log, the full Papyrus log, exit.txt, watch.json (the
 heartbeat as it arrived), shots.txt (window captures; the PNGs stay under `E:\SkipTracerDev\evidence\E1\`),
@@ -166,6 +189,11 @@ node tools\gates\wp-021\check-gap.mjs
 node tools\gates\wp-004\check-hygiene.mjs --paths tests/gates/WP-021,tools/gates/wp-021,docs/parts/WP-021
 node tools\gates\wp-021\check-owns.mjs
 ```
+B22 and untracked files: on bor the working copy keeps old untracked output of other WPs (b11 failed B22 only on
+`tests\gates\WP-002\evidence\fh\raw\*-yaml\` folders). Those files are not in the branch and C3's `git add` names
+only the WP-021 paths, so check-owns lists them in a `NOTE ... untracked file(s) outside the OWNS paths ignored` line
+and passes; do not delete or stash them (they are WP-002's raw output). An untracked file **inside** the WP-021 paths
+still counts, and any committed or staged change outside them still fails (E_OUTSIDE).
 If `check-gap.mjs` fails with E_GAP_STALE, a real uninstall routine has been merged since this branch: report it (the
 B chain then tested the stand-in, not the routine; WP-137 repeats it with the real one).
 Gates: B20, B21, B22
@@ -174,11 +202,15 @@ Gates: B20, B21, B22
 Copy `tests\gates\WP-021\leaf-wp-021.2.md` to `.unlazy\m0\gates\leaf-wp-021.2.md`, record B17's EVIDENCE line by hand
 (`manual-review: <who> <date>, <png names>, <what they show>`), then:
 ```
-node tools\unlazy\scripts\gate-check.mjs --root . --cwd . --reverify --approve .unlazy\m0\gates\leaf-wp-021.2.md
+node tools\gates\wp-021\gate-check-redacted.mjs --out tests\gates\WP-021\evidence\gate-check-leaf-wp-021.2.txt -- --root . --cwd . --reverify --approve .unlazy\m0\gates\leaf-wp-021.2.md
 copy /Y .unlazy\m0\gates\leaf-wp-021.2.md tests\gates\WP-021\leaf-wp-021.2.md
 git add tests\gates\WP-021 docs\parts\WP-021
 git commit -m "WP-021: G-15 bor run (leaf-wp-021.2)"
 git push -u origin wp-021-removal
 ```
+The wrapper runs the vendored gate-check unchanged and writes its output (console and the --out file, and the
+ledger if gate-check wrote a user folder into it) with every `C:\Users\<name>` turned into `C:\Users\USER`
+(the repo is public; B21 fails on any other user folder). Its last line is `GATE-CHECK REDACTED exit=<n>`, n being
+gate-check's own exit code. Do not redirect gate-check's raw output into the repo.
 Never commit a save, a PNG, an .esm or a .pex (only their hashes and text dumps). Report the answer, the three counts
 and every unmet gate by id.

@@ -143,7 +143,8 @@ def harness_bad() -> None:
 
 def runsheet_bad() -> None:
     """runsheet-bad/: the bor run sheet and ledger with planted drift (control of check-runsheet.mjs): an untagged gate,
-    a gate in no Gates: line, a Gates: id the ledger lacks, a missing script and an unknown flag."""
+    a gate in no Gates: line, a Gates: id the ledger lacks, a missing script, an unknown flag and gate-check called
+    without the redacting wrapper."""
     root = HERE.parent.parent.parent.parent
     dst = HERE / "runsheet-bad"
     dst.mkdir(parents=True)
@@ -151,6 +152,8 @@ def runsheet_bad() -> None:
     sheet = sheet.replace("Gates: B5, B6", "Gates: B6, B99", 1)
     sheet = sheet.replace("node tools\\gates\\wp-021\\check-gap.mjs", "node tools\\gates\\wp-021\\check-gap-missing.mjs", 1)
     sheet = sheet.replace("check-results.mjs --check", "check-results.mjs --check --planted-flag", 1)
+    sheet = sheet.replace("node tools\\gates\\wp-021\\gate-check-redacted.mjs --out tests\\gates\\WP-021\\evidence\\gate-check-leaf-wp-021.2.txt -- ",
+                          "node tools\\unlazy\\scripts\\gate-check.mjs ", 1)
     (dst / "bor-run.md").write_text(sheet, encoding="utf-8", newline="\n")
     ledger = (root / "tests" / "gates" / "WP-021" / "leaf-wp-021.2.md").read_text(encoding="utf-8")
     ledger = ledger.replace("- [ ] B1: (windowless) ", "- [ ] B1: ", 1)

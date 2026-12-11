@@ -49,8 +49,11 @@ const ROWS = [
   ["check-harness.mjs", ["--root", F + "harness-bad"], "E_SKTR_TYPE,E_UI,E_PROTO_IDS,E_PROPS"],
   ["check-v0.mjs", ["--summary", F + "v0-bad/build-summary-tag.json"], "E_PLUGIN_HASH,E_CHANGED"],
   ["check-gap.mjs", ["--src", F + "gap-src", "--doc", F + "gap-src/results-no-gap.md"], "E_GAP_STALE,E_GAP_LINE"],
-  ["check-runsheet.mjs", ["--runsheet", F + "runsheet-bad/bor-run.md", "--ledger", F + "runsheet-bad/ledger-bad.md"], "E_TAG,E_UNMAPPED,E_UNKNOWN,E_PATH,E_FLAG"],
+  ["check-runsheet.mjs", ["--runsheet", F + "runsheet-bad/bor-run.md", "--ledger", F + "runsheet-bad/ledger-bad.md"], "E_TAG,E_UNMAPPED,E_UNKNOWN,E_PATH,E_FLAG,E_RAW_GATECHECK"],
   ["check-owns.mjs", ["--extra", "CHANGELOG.md"], "E_OUTSIDE"],
+  ["check-owns.mjs", ["--extra-untracked", "tests/gates/WP-002/evidence/fh/raw/planted-yaml/a.yaml", "--strict-untracked"], "E_UNTRACKED_OUTSIDE"],
+  // the redacting gate-check wrapper on a planted fake gate-check whose output holds user folders
+  ["gate-check-redacted.mjs", ["--control"], "E_REDACTED"],
   // the shared hygiene checker (WP-004) on its own planted temp files
   ["../wp-004/check-hygiene.mjs", ["--control"], "E_BANNED_WORD"],
   ["../wp-004/check-hygiene.mjs", ["--control"], "E_USER_FOLDER"],

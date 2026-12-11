@@ -10,8 +10,9 @@
 //   E_CORE_IDS     CoreFormId equals SkTr_Core in plugin/records/formids.lock.json; CoreQuestCount equals the number
 //                  of Quest records at the contiguous local IDs from SkTr_Core up; the stand-in's DebugModeFormId equals
 //                  SkTr_G_DebugMode.
-//   E_PROTO_IDS    the harness's ProtoQuestId / ProtoStateId / ProtoCmdId equal the stand-in lock, its alias ids equal
-//                  the stand-in spec's alias ids.
+//   E_PROTO_IDS    the harness's ProtoQuestId / ProtoOwnQuestId / ProtoStateId / ProtoCmdId equal the stand-in lock;
+//                  the vanilla-base alias id equals the encounter quest's StandInVanillaBase, the own-base alias id the
+//                  slot quest's StandInOwnBase, and the stand-in's OwnSlotQuest names SkTr_Proto021_Slot.
 //   E_VANILLA_IDS  every vanilla ID the specs use (NPC 06631A, race 2BBC09, quest 000174A2) appears with its EditorID in
 //                  the evidence file named for it (WP-205 P5 probe, WP-005 harness).
 //   E_LOCATION     no WP-021 script or spec sits under scripts/Source or plugin/records.
@@ -74,12 +75,16 @@ while (byId.has(core + n) && byId.get(core + n).kind === "Quest") n++;
 if (hProps.CoreQuestCount !== n) add("E_CORE_IDS", `CoreQuestCount ${hProps.CoreQuestCount} vs ${n} contiguous quests in the lock`);
 if (pProps.DebugModeFormId !== hex(coreLock.SkTr_G_DebugMode.formId)) add("E_CORE_IDS", `DebugModeFormId ${pProps.DebugModeFormId} vs SkTr_G_DebugMode ${hex(coreLock.SkTr_G_DebugMode.formId)}`);
 // 5. IDs against the stand-in lock and spec
-const want = { ProtoQuestId: "SkTr_Proto021_Enc", ProtoStateId: "SkTr_Proto021_G_State", ProtoCmdId: "SkTr_Proto021_G_Cmd" };
+const want = { ProtoQuestId: "SkTr_Proto021_Enc", ProtoOwnQuestId: "SkTr_Proto021_Slot", ProtoStateId: "SkTr_Proto021_G_State", ProtoCmdId: "SkTr_Proto021_G_Cmd" };
 for (const [prop, edid] of Object.entries(want))
   if (!protoLock[edid] || hProps[prop] !== hex(protoLock[edid].formId)) add("E_PROTO_IDS", `${prop} ${hProps[prop]} vs ${edid} ${protoLock[edid] && hex(protoLock[edid].formId)}`);
-const aliases = new Map((quest(pDoc, "SkTr_Proto021_Enc").aliases || []).map((a) => [a.name, a.id]));
-if (hProps.ProtoAliasVanillaId !== aliases.get("StandInVanillaBase") || pProps.AliasVanillaId !== aliases.get("StandInVanillaBase")) add("E_PROTO_IDS", "vanilla-base alias id");
-if (hProps.ProtoAliasOwnId !== aliases.get("StandInOwnBase") || pProps.AliasOwnId !== aliases.get("StandInOwnBase")) add("E_PROTO_IDS", "own-base alias id");
+// the vanilla-base slot is an alias of the encounter quest; the own-base slot an alias of the slot quest (b11: GetAlias(1)
+// of the encounter quest gave None, so each slot is alias 0 of its quest); the stand-in's OwnSlotQuest is that quest
+const aliasIds = (edid) => new Map(((quest(pDoc, edid) || {}).aliases || []).map((a) => [a.name, a.id]));
+const encAliases = aliasIds("SkTr_Proto021_Enc"), slotAliases = aliasIds("SkTr_Proto021_Slot");
+if (!encAliases.has("StandInVanillaBase") || hProps.ProtoAliasVanillaId !== encAliases.get("StandInVanillaBase") || pProps.AliasVanillaId !== encAliases.get("StandInVanillaBase")) add("E_PROTO_IDS", "vanilla-base alias id");
+if (!slotAliases.has("StandInOwnBase") || hProps.ProtoAliasOwnId !== slotAliases.get("StandInOwnBase") || pProps.AliasOwnId !== slotAliases.get("StandInOwnBase")) add("E_PROTO_IDS", "own-base alias id");
+if (pProps.OwnSlotQuest !== "SkTr_Proto021_Slot") add("E_PROTO_IDS", `stand-in OwnSlotQuest ${pProps.OwnSlotQuest} vs SkTr_Proto021_Slot`);
 // 6. vanilla IDs against the evidence files named for them
 const npc = pDoc.records.find((x) => x.kind === "Npc");
 const vanilla = [

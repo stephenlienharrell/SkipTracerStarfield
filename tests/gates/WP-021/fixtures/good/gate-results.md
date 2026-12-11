@@ -8,6 +8,10 @@ message column and the notes are written by whoever reads the evidence (the bor 
 The orchestrator merges this file into `docs/gate-results.md`. It feeds WP-030 (uninstall decision) and WP-137
 (removal tests per item).
 
+Earlier batch: bor batch b11 (2026-12-11, commit 4931c6f) gave no result: make-a and make-b could not fill the
+stand-in's own-base alias slot (`spawn-1|FAIL ... alias=None`), so no save was made. Its results, ledger and evidence
+are kept in `tests/gates/WP-021/runs/b11/`; the stand-in was changed for b12 (bor-run.md, "Batch b12").
+
 Question (plan/01-technical-features.md, G-15 row): "Removing the plugin after cleanup leaves a stable save".
 Branch if yes: "Documented uninstall path". Fallback: "Readme: revert to a pre-install save".
 
@@ -157,11 +161,12 @@ Measured from make-b's Papyrus log (the stand-in's `sd-*` and `stood-down` lines
 | stand-in sd-unregister | PASS | all remote events |
 | stand-in sd-despawn-0 | PASS | id=-16773100 ref=[Actor < (FF000814)>] |
 | stand-in sd-despawn-1 | PASS | id=-16773099 ref=[Actor < (FF000815)>] |
+| stand-in sd-slot-stopped | PASS | quest=[Quest <SkTr_Proto021_Slot (FD020805)>] waited=0.500000 |
 | stand-in sd-debugmode-off | PASS | debugmode=[GlobalVariable <SkTr_G_DebugMode (FD01080B)>] |
 | stand-in sd-sktr-quests-stopped | PASS | not_stopped=0 waited=1.000000 |
 | stand-in stood-down | PASS | bad=0 |
 | harness cleanup-done | PASS | state=2 waited=5.000000 |
-| harness cleanup-proto-stopped | PASS | running=False |
+| harness cleanup-proto-stopped | PASS | running=False slot_running=False |
 | harness cleanup-sktr-quests-stopped | PASS | stopped=11 of=11 |
 | harness cleanup-actors-gone | PASS | vanilla_id=-16773100 own_id=-16773099 |
 

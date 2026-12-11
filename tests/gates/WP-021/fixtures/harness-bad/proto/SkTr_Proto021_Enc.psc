@@ -9,8 +9,14 @@ WP-048 build them), so this quest holds what a real encounter would leave in a s
   and SkTr:Debug's heartbeat verb running (a SkTr quest with a live 1-second timer, SkTr:Debug TIMER_HB);
 - this quest: a real-time heartbeat timer, a game-time timer, remote-event registrations (the player's
   OnPlayerLoadGame, each spawned actor's OnDeath), two reference alias slots each holding a spawned actor (one from a
-  vanilla NPC base, one from this plugin's NPC record), runtime membership in this plugin's faction, and a struct
-  array with the actors' FormIDs (encounter scripts hold refs only in aliases, RT-34).
+  vanilla NPC base in this quest's alias 0, one from this plugin's NPC record in alias 0 of SkTr_Proto021_Slot, a
+  second quest of this plugin that this quest starts and stops), runtime membership in this plugin's faction, and a
+  struct array with the actors' FormIDs (encounter scripts hold refs only in aliases, RT-34).
+Why the own-base slot is in a second quest (bor batch b11): GetAlias(1) on this quest returned None although the
+  SF1Edit dump shows its alias ID 1, while GetAlias(0) worked; the generator cannot yet write VMAD alias properties
+  (tools/records/README.md, unsupported alias-scripts), so the reachable shape, alias 0 of a generated quest, is
+  used for both slots. Setup logs GetAlias(0..2) of this quest and GetAlias(0) of the slot quest (alias-probe line)
+  so the next run records what the engine returns.
 Stand-down (the cleanup routine run first): there is no "Prepare to uninstall" routine yet (F-72, WP-061) and no
 Go to ground (F-58), so StandDown() runs (1) the one merged shutdown path, SkTr:CoreQuest.StopSystems(), which calls
 every manager's Shutdown() in reverse order (SkTr:Core:ManagerQuest says WP-061 reuses it), and (2) stand-ins for the
@@ -26,7 +32,8 @@ Struct EncSlot
 	Bool DeathSeen = False
 EndStruct
 
-Int Property AliasOwnId = 1 Auto Const
+Int Property AliasOwnId = 0 Auto Const
+{alias ID of the own-base slot in OwnSlotQuest}
 Int Property AliasVanillaId = 0 Auto Const
 GlobalVariable Property CmdGlobal Auto Const Mandatory
 Int Property CoreFormId Auto Const
@@ -39,6 +46,8 @@ Float Property GameTimerHours = 0.25 Auto Const
 Float Property HeartbeatSeconds = 5.0 Auto Const
 ActorBase Property OwnNpc Auto Const Mandatory
 {SkTr_Proto021_Npc: this plugin's NPC record (template Crowd_NA_Man_Coffee), like a hunter grunt record of ours}
+Quest Property OwnSlotQuest Auto Const Mandatory
+{SkTr_Proto021_Slot: holds the own-base actor in its alias AliasOwnId; started in Setup, stopped in StandDown}
 Float Property ReadyTimeout = 300.0 Auto Const
 GlobalVariable Property StateGlobal Auto Const Mandatory
 ActorBase Property VanillaNpc Auto Const Mandatory
@@ -98,7 +107,7 @@ EndEvent
 
 Event Actor.OnPlayerLoadGame(Actor akSender)
 	iLoads += 1
-	Line("load|n=" + iLoads + " beats=" + iBeats + " state=" + StateGlobal.GetValueInt() + " v=" + AliasRef(AliasVanillaId) + " o=" + AliasRef(AliasOwnId))
+	Line("load|n=" + iLoads + " beats=" + iBeats + " state=" + StateGlobal.GetValueInt() + " v=" + AliasRef(Self, AliasVanillaId) + " o=" + AliasRef(OwnSlotQuest, AliasOwnId))
 EndEvent
 
 Event Actor.OnDeath(Actor akSender, ObjectReference akKiller)
@@ -140,9 +149,13 @@ Function Setup()
 		SkTr:Debug.Run("hb", "1")
 	EndIf
 	Check("sktr-debug-hb", dbg != None, "debugmode=" + dbg)
+	; the own-base slot quest must run before its alias can take a reference
+	Bool slotStarted = OwnSlotQuest.Start()
+	Check("slot-start", slotStarted || OwnSlotQuest.IsRunning(), "quest=" + OwnSlotQuest + " started=" + slotStarted + " running=" + OwnSlotQuest.IsRunning())
+	ProbeAliases()
 	Slots = new EncSlot[0]
-	Actor v = SpawnInto(VanillaNpc, AliasVanillaId, 0)
-	Actor o = SpawnInto(OwnNpc, AliasOwnId, 1)
+	Actor v = SpawnInto(VanillaNpc, Self, AliasVanillaId, 0)
+	Actor o = SpawnInto(OwnNpc, OwnSlotQuest, AliasOwnId, 1)
 	StartTimer(HeartbeatSeconds, TIMER_HB)
 	StartTimerGameTime(GameTimerHours, TIMER_GT)
 	If v != None && o != None
@@ -154,11 +167,25 @@ Function Setup()
 	EndIf
 EndFunction
 
+; Facts only (no PASS/FAIL): what GetAlias returns for this quest's IDs 0..2 (0 and 1 exist in the record, 2 does not)
+; and for the slot quest's ID 0, as the Alias and as the ReferenceAlias cast.
+Function ProbeAliases()
+	String s = ""
+	Int i = 0
+	While i < 3
+		Alias a = GetAlias(i)
+		s += " enc" + i + "=" + a + "/" + (a as ReferenceAlias)
+		i += 1
+	EndWhile
+	Alias b = OwnSlotQuest.GetAlias(AliasOwnId)
+	Line("alias-probe|" + s + " slot" + AliasOwnId + "=" + b + "/" + (b as ReferenceAlias))
+EndFunction
+
 ; A grunt-style spawn: placed disabled, put in its alias slot and our faction, registered, then enabled.
-Actor Function SpawnInto(ActorBase akBase, Int aiAliasId, Int aiRole)
-	ReferenceAlias ra = GetAlias(aiAliasId) as ReferenceAlias
+Actor Function SpawnInto(ActorBase akBase, Quest akQuest, Int aiAliasId, Int aiRole)
+	ReferenceAlias ra = akQuest.GetAlias(aiAliasId) as ReferenceAlias
 	If akBase == None || ra == None
-		Check("spawn-" + aiRole, False, "base=" + akBase + " alias=" + ra)
+		Check("spawn-" + aiRole, False, "base=" + akBase + " quest=" + akQuest + " alias_id=" + aiAliasId + " alias=" + ra)
 		Return None
 	EndIf
 	Actor a = Game.GetPlayer().PlaceActorAtMe(akBase, 4, None, False, True)
@@ -178,8 +205,8 @@ Actor Function SpawnInto(ActorBase akBase, Int aiAliasId, Int aiRole)
 	Return a
 EndFunction
 
-ObjectReference Function AliasRef(Int aiAliasId)
-	ReferenceAlias ra = GetAlias(aiAliasId) as ReferenceAlias
+ObjectReference Function AliasRef(Quest akQuest, Int aiAliasId)
+	ReferenceAlias ra = akQuest.GetAlias(aiAliasId) as ReferenceAlias
 	If ra == None
 		Return None
 	EndIf
@@ -193,7 +220,7 @@ Function Beat()
 		Return
 	EndIf
 	iBeats += 1
-	Line("hb|n=" + iBeats + " state=" + StateGlobal.GetValueInt() + " v=" + AliasRef(AliasVanillaId) + " o=" + AliasRef(AliasOwnId))
+	Line("hb|n=" + iBeats + " state=" + StateGlobal.GetValueInt() + " v=" + AliasRef(Self, AliasVanillaId) + " o=" + AliasRef(OwnSlotQuest, AliasOwnId))
 	If CmdGlobal.GetValueInt() == 1 && StateGlobal.GetValueInt() == 1
 		StandDown()
 		Return
@@ -227,10 +254,19 @@ Function StandDown()
 	Check("sd-timers", True, "hb gt setup cancelled")
 	UnregisterForAllRemoteEvents()
 	Check("sd-unregister", True, "all remote events")
-	If !Despawn(AliasVanillaId, 0)
+	If !Despawn(Self, AliasVanillaId, 0)
 		bad += 1
 	EndIf
-	If !Despawn(AliasOwnId, 1)
+	If !Despawn(OwnSlotQuest, AliasOwnId, 1)
+		bad += 1
+	EndIf
+	OwnSlotQuest.Stop()
+	Float slotWait = 0.0
+	While !OwnSlotQuest.IsStopped() && slotWait < 10.0
+		Utility.Wait(0.5)
+		slotWait += 0.5
+	EndWhile
+	If !Check("sd-slot-stopped", OwnSlotQuest.IsStopped(), "quest=" + OwnSlotQuest + " waited=" + slotWait)
 		bad += 1
 	EndIf
 	Slots = None
@@ -270,10 +306,10 @@ Function StandDown()
 	Stop()
 EndFunction
 
-Bool Function Despawn(Int aiAliasId, Int aiRole)
-	ReferenceAlias ra = GetAlias(aiAliasId) as ReferenceAlias
+Bool Function Despawn(Quest akQuest, Int aiAliasId, Int aiRole)
+	ReferenceAlias ra = akQuest.GetAlias(aiAliasId) as ReferenceAlias
 	If ra == None
-		Return Check("sd-despawn-" + aiRole, False, "no alias " + aiAliasId)
+		Return Check("sd-despawn-" + aiRole, False, "no alias " + aiAliasId + " on " + akQuest)
 	EndIf
 	Actor a = ra.GetActorReference()
 	If a == None

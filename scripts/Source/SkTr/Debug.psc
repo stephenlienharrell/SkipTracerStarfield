@@ -4,7 +4,10 @@ Entry points, all through one code path (Submit -> queue -> OnTimer -> RunVerb -
 - console:   cgf "SkTr:Debug.Run" "<verb>" "<arg1>" "<arg2>" "<arg3>"   (global function Run)
 - terminal:  SkTr_TERM_Debug in SkTr_TestCell; this script registers for the placed terminal's OnTerminalMenuItemRun
              (remote event) and maps the item ID (= the code of the cheat sheet) to a verb; arguments from SkTr_G_DbgArg1..3
-- fallback:  set SkTr_G_DbgArg1 to <n> ... then setstage SkTr_DebugCmd <code * 10> (SkTr:Test:DebugCmd calls RunCode)
+- fallback:  set SkTr_G_DbgArg1 to <n> ... then setstage <SkTr_DebugCmd's runtime FormID> <code * 10> (SkTr:Test:DebugCmd
+             calls RunCode with abFromCmd; the console keeps no EditorIDs at runtime, so it takes FD<slot>0A1A, not the
+             name). A verb from the fallback is marked in the queue; when it has run, SkTr:Test:DebugCmd.VerbDone logs
+             SKTR|CMD|ready (so ready always follows the verb's own lines).
 FH-9 (plan/03 §8.1): Run is not latent. It stores the verb on this quest (Submit), starts a short timer and returns; the
 verb runs in OnTimer, where waits and latent calls work. Run never waits and never starts a quest.
 Every verb refuses, changes nothing and logs one SKTR|DBG|refused line unless SkTr_G_DebugMode is 1 (P-01, TP-35).
@@ -47,6 +50,8 @@ Float Property RUN_DELAY = 0.1 AutoReadOnly
 Int Property CMD_MAX_POLLS = 40 AutoReadOnly
 Int Property PROBE_MARKER_ID = 0x0000003B AutoReadOnly
 {XMarker in Starfield.esm: vanilla ObjectReference.psc gets it the same way (Game.GetFormFromFile(0x0000003B, "Starfield.esm"))}
+Float Property WAIT_SLACK_H = 0.05 AutoReadOnly
+{game hours a wait may fall short of <hours> before SkTr:Test:Sequences tops it up}
 
 ; TryLockGuard for anything a menu or terminal calls (§2.4 rule d); the guards cover only these flags and arrays (rule a).
 Guard VerbGuard ProtectsFunctionLogic
@@ -66,6 +71,7 @@ String[] qVerb
 String[] qArg1
 String[] qArg2
 String[] qArg3
+Bool[] qFromCmd
 Int iQueued = 0
 
 ; ---------------------------------------------------------------- console entry (cgf)
@@ -95,7 +101,9 @@ EndFunction
 
 ; Every entry point (cgf, terminal, fallback) hands its verb here. Refuses at once while debug mode is off (one line, no
 ; change); else queues the verb and starts TIMER_RUN. Not latent: it only reads a global, writes the queue and starts a timer.
-Function Submit(String asVerb, String asArg1 = "", String asArg2 = "", String asArg3 = "")
+; abFromCmd (the SkTr_DebugCmd fallback only): SKTR|CMD|ready is logged once the queued verb is done (DrainQueue ->
+; CmdDone), never before; a refusal here is answered by SkTr:Test:DebugCmd.RunStage itself (Submit stays non-latent, FH-9).
+Function Submit(String asVerb, String asArg1 = "", String asArg2 = "", String asArg3 = "", Bool abFromCmd = False)
 	If SkTr_G_DebugMode.GetValueInt() != 1
 		Log.DbgRefused(asVerb)
 		Return
@@ -108,11 +116,15 @@ Function Submit(String asVerb, String asArg1 = "", String asArg2 = "", String as
 			qArg2 = new String[QUEUE_MAX]
 			qArg3 = new String[QUEUE_MAX]
 		EndIf
+		If qFromCmd == None
+			qFromCmd = new Bool[QUEUE_MAX]
+		EndIf
 		If iQueued < QUEUE_MAX
 			qVerb[iQueued] = asVerb
 			qArg1[iQueued] = asArg1
 			qArg2[iQueued] = asArg2
 			qArg3[iQueued] = asArg3
+			qFromCmd[iQueued] = abFromCmd
 			iQueued += 1
 			queued = True
 		EndIf
@@ -124,6 +136,20 @@ Function Submit(String asVerb, String asArg1 = "", String asArg2 = "", String as
 	StartTimer(RUN_DELAY, TIMER_RUN)
 EndFunction
 
+; The fallback's hand-back, called by DrainQueue after a queued fallback verb ran (from the timer event only):
+; SkTr:Test:DebugCmd logs SKTR|CMD|ready (or restarts itself, RestartAfterRun).
+Function CmdDone(Bool abFromCmd)
+	If !abFromCmd
+		Return
+	EndIf
+	SkTr:Test:DebugCmd cmd = SkTr_DebugCmd as SkTr:Test:DebugCmd
+	If cmd != None
+		cmd.VerbDone()
+	Else
+		Log.CmdReady()
+	EndIf
+EndFunction
+
 ; OnTimer(TIMER_RUN): runs every queued verb in the order it came (two bat lines in one frame both run, FH-9).
 Function DrainQueue()
 	Bool more = True
@@ -131,6 +157,7 @@ Function DrainQueue()
 	String a1 = ""
 	String a2 = ""
 	String a3 = ""
+	Bool fromCmd = False
 	Int i = 0
 	While more
 		LockGuard QueueGuard
@@ -139,12 +166,14 @@ Function DrainQueue()
 				a1 = qArg1[0]
 				a2 = qArg2[0]
 				a3 = qArg3[0]
+				fromCmd = qFromCmd[0]
 				i = 1
 				While i < iQueued
 					qVerb[i - 1] = qVerb[i]
 					qArg1[i - 1] = qArg1[i]
 					qArg2[i - 1] = qArg2[i]
 					qArg3[i - 1] = qArg3[i]
+					qFromCmd[i - 1] = qFromCmd[i]
 					i += 1
 				EndWhile
 				iQueued -= 1
@@ -154,6 +183,7 @@ Function DrainQueue()
 		EndLockGuard
 		If more
 			RunVerb(verb, a1, a2, a3)
+			CmdDone(fromCmd)
 		EndIf
 	EndWhile
 EndFunction
@@ -286,69 +316,71 @@ Int Function ArgValue(GlobalVariable akArg)
 EndFunction
 
 ; Number table (docs/parts/WP-006/console-cheatsheet.md "Codes"): code -> verb and string arguments, then Submit.
-Function RunCode(Int aiCode, Int aiArg1, Int aiArg2, Int aiArg3)
+; abFromCmd: called by SkTr:Test:DebugCmd (the setstage fallback), which wants SKTR|CMD|ready after the verb.
+Function RunCode(Int aiCode, Int aiArg1, Int aiArg2, Int aiArg3, Bool abFromCmd = False)
 	String a1 = "" + aiArg1
 	String a2 = "" + aiArg2
+	Bool c = abFromCmd
 	If aiCode == 1
-		Submit("dump")
+		Submit("dump", "", "", "", c)
 	ElseIf aiCode == 2
-		Submit("audit")
+		Submit("audit", "", "", "", c)
 	ElseIf aiCode == 3
-		Submit("dump-refs")
+		Submit("dump-refs", "", "", "", c)
 	ElseIf aiCode == 4
-		Submit("probe")
+		Submit("probe", "", "", "", c)
 	ElseIf aiCode == 5
-		Submit("band", a1)
+		Submit("band", a1, "", "", c)
 	ElseIf aiCode == 6
-		Submit("price", "fleet", a1)
+		Submit("price", "fleet", a1, "", c)
 	ElseIf aiCode == 7
-		Submit("price", "tracker", a1)
+		Submit("price", "tracker", a1, "", c)
 	ElseIf aiCode == 8
-		Submit("crime", "uc", a1)
+		Submit("crime", "uc", a1, "", c)
 	ElseIf aiCode == 9
-		Submit("side", SideName(aiArg1))
+		Submit("side", SideName(aiArg1), "", "", c)
 	ElseIf aiCode == 10
-		Submit("flag", a1, a2)
+		Submit("flag", a1, a2, "", c)
 	ElseIf aiCode == 11
-		Submit("leader", a1)
+		Submit("leader", a1, "", "", c)
 	ElseIf aiCode == 12
-		Submit("spawn", a1)
+		Submit("spawn", a1, "", "", c)
 	ElseIf aiCode == 13
-		Submit("force", "strike")
+		Submit("force", "strike", "", "", c)
 	ElseIf aiCode == 14
-		Submit("force", "capture")
+		Submit("force", "capture", "", "", c)
 	ElseIf aiCode == 15
-		Submit("openseason")
+		Submit("openseason", "", "", "", c)
 	ElseIf aiCode == 16
-		Submit("tell", a1)
+		Submit("tell", a1, "", "", c)
 	ElseIf aiCode == 17
-		Submit("stage", a1, a2)
+		Submit("stage", a1, a2, "", c)
 	ElseIf aiCode == 18
-		Submit("contracts_done", a1)
+		Submit("contracts_done", a1, "", "", c)
 	ElseIf aiCode == 19
-		Submit("say", a1)
+		Submit("say", a1, "", "", c)
 	ElseIf aiCode == 20
 		If Sequences == None
-			Submit("seq", "")
+			Submit("seq", "", "", "", c)
 		Else
-			Submit("seq", Sequences.NameFor(aiArg1))
+			Submit("seq", Sequences.NameFor(aiArg1), "", "", c)
 		EndIf
 	ElseIf aiCode == 21
-		Submit("verify-mirrors")
+		Submit("verify-mirrors", "", "", "", c)
 	ElseIf aiCode == 22
-		Submit("phase", a1)
+		Submit("phase", a1, "", "", c)
 	ElseIf aiCode == 23
-		Submit("audit-control")
+		Submit("audit-control", "", "", "", c)
 	ElseIf aiCode == 24
-		Submit("audit-clear")
+		Submit("audit-clear", "", "", "", c)
 	ElseIf aiCode == 25
-		Submit("hb", a1)
+		Submit("hb", a1, "", "", c)
 	ElseIf aiCode == 26
-		Submit("loglevel")
+		Submit("loglevel", "", "", "", c)
 	ElseIf aiCode == 27
-		Submit("wait", a1)
+		Submit("wait", a1, "", "", c)
 	Else
-		Submit("code-" + aiCode)
+		Submit("code-" + aiCode, "", "", "", c)
 	EndIf
 EndFunction
 
@@ -466,7 +498,13 @@ Function DoProbe()
 	Log.Probe(hex)
 EndFunction
 
-; "dbg wait <hours>" (plan/03 §8.1, FH-12): Game.PassTime from this quest's timer event, never from the cgf global.
+; "dbg wait <hours>" (plan/03 §8.1, FH-12): <hours> of game time as GetCurrentGameTime counts it (universal hours, the
+; unit of game_days= in every dump). Game.PassTime from this quest's timer event first, never from the cgf global. On bor
+; (WP-006 verbs session, 2026-12-11) PassTime(2) moved GetCurrentGameTime by 1.5 h, not 2: PassTime counts some other
+; hour (local planet hours, plan/03 §8.3, or a timescale ratio; that cell ran at about 15 game s per real s). So the verb
+; tops up the shortfall with the GameHour global (P2d) through SkTr:Test:Sequences.TopUpGameHour, which may wait for the
+; engine to apply it (Utility.Wait lives only in SkTr:Test). SKTR|DBG|wait|ok carries passtime_h= (what PassTime alone
+; moved: the FH-12 figure WP-008 records) and gamehour_h= (the top-up); |short| names why a top-up stopped.
 Function DoWait(String asHours)
 	Int hours = asHours as Int
 	If hours <= 0 || hours > 720
@@ -475,8 +513,25 @@ Function DoWait(String asHours)
 	EndIf
 	Float before = Utility.GetCurrentGameTime()
 	Game.PassTime(hours)
+	Float mid = Utility.GetCurrentGameTime()
+	String why = ""
+	If (hours as Float) - (mid - before) * 24.0 > WAIT_SLACK_H
+		If Sequences == None
+			why = "not_built"
+		Else
+			why = Sequences.TopUpGameHour(before, hours as Float, WAIT_SLACK_H)
+		EndIf
+	EndIf
 	Float after = Utility.GetCurrentGameTime()
 	Log.TimePassed(hours, before, after)
+	If Log.MachineOn()
+		String detail = "passtime_h=" + ((mid - before) * 24.0) + " gamehour_h=" + ((after - mid) * 24.0)
+		If why == ""
+			Log.DbgResult("wait", "ok", detail)
+		Else
+			Log.DbgResult("wait", "short", detail + " stop=" + why)
+		EndIf
+	EndIf
 EndFunction
 
 Function DoSay(String asLine)

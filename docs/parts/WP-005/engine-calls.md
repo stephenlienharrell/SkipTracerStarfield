@@ -27,6 +27,8 @@ Gates: `node tools/gates/wp-005/check-engine-calls.mjs` (offline: every call the
 | GetValue | GlobalVariable.psc | 4 | `float Function GetValue() native` | 0 | 0 | settings multipliers |
 | GetValueInt | GlobalVariable.psc | 10 | `int Function GetValueInt()` | 0 | 0 | every global read |
 | SetValueInt | GlobalVariable.psc | 15 | `Function SetValueInt(int aiNewValue)` | 1 | 1 | layer flags (dbg flag), SkTr_G_DebugSay |
+| SetValue | GlobalVariable.psc | 7 | `Function SetValue(float afNewValue) native` | 1 | 1 | WP-006 dbg wait: SkTr:Test:Sequences.TopUpGameHour adds to the vanilla GameHour global (WP-205 P2d) |
+| Wait | Utility.psc | 59 | `Function Wait(float afSeconds) native global` | 1 | 1 | WP-006 dbg wait: SkTr:Test:Sequences.TopUpGameHour waits once (0.5 s) for a GameHour change to show; only in SkTr:Test (PAP-WAIT), from the timer event (FH-9) |
 | Show | Message.psc | 5 | `int Function Show(float afArg1 = 0.0, float afArg2 = 0.0, float afArg3 = 0.0, float afArg4 = 0.0, float afArg5 = 0.0, float afArg6 = 0.0, float afArg7 = 0.0, float afArg8 = 0.0, float afArg9 = 0.0) native` | 0 | 9 | debug Message on load, version-mismatch Message |
 | GetFormID | Form.psc | 4 | `Int Function GetFormID() native` | 0 | 0 | probe, dump-refs |
 | PlaceAtMe | ObjectReference.psc | 841 | `ObjectReference Function PlaceAtMe(Form akFormToPlace, int aiCount = 1, bool abForcePersist = false, bool abInitiallyDisabled = false, bool abDeleteWhenAble = true, float[] akOffsetValues = none, Alias akAliasToFill = None, bool abSnapOffsetToNavmesh = true) native` | 1 | 8 | probe marker, audit control probe (never persistent, delete when able: E-10) |

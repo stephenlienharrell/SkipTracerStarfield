@@ -48,3 +48,31 @@ game by WP-006 yet. The bor ledger leaf-wp-006.2 names the gate that proves or r
   [READ: vanilla Game.psc line 393; INFERRED that it passes time from a quest timer event, leaf-wp-006.2 B31]
 - Placed-reference positions in Starfield are in metres, not Skyrim/Fallout units, so "8 units from the start
   marker" is 8 m. [REPORTED: WP-205 P8 notes; INFERRED for OBND boxes until the bor lookup shows real floor sizes]
+- Starfield CK (1.16.244) navmesh: NavMesh > Generate Current Cell (Recast) refuses a cell with `ERROR: Missing
+  NavMeshSeedMarker in the following cells: ...` until the cell holds a ref of the vanilla STAT `NavMeshSeedMarker`.
+  A records-as-code generator should place one seed ref on the walkable floor of every cell it wants navmeshed
+  (at the player start is a safe spot), so the CK step is only Generate + Finalize. Look the STAT up by EditorID
+  in SF1Edit; never type its FormID from memory. [PROVEN: WP-006 bor run b10 X3, CK error text and the hand-placed
+  fix; the generator route is INFERRED until the b11 run]
+- The Starfield console keeps no EditorIDs at runtime for plugin records: `setstage MyQuest 20` answers `Item
+  'MyQuest' not found for parameter Quest.`; `setstage FD080A1A 20` (the load-order FormID) works. A medium master's
+  runtime ID is `FD` + its medium slot (2 hex) + the 4-hex local ID. Get it from the game (a script logs
+  `Utility.IntToHex(q.GetFormID())`, or any log line that prints the form, e.g. `[Cell <Name (FD080A02)>]`) or derive
+  the slot by counting the medium-flagged plugins (TES4 header flag 0x400, not 0x100) before yours in the engine's
+  load order. [PROVEN: WP-006 b10 X7 console; the derivation is INFERRED, cross-checked against the logged ID in b11]
+- Papyrus timers (`StartTimer`) do not run while the console is open: a verb that a console command queues for a
+  timer runs only when the console closes, so two commands typed in one console session run back to back after it
+  closes. Close the console after each command that hands work to a timer. Script code called directly by the
+  command (a stage fragment, a `cgf` global) does run with the console open. [PROVEN: WP-006 b10 X7 log timestamps]
+- A "ready" line for a command interface must be written where the work finishes, not where it is queued: if the
+  command only queues work for a timer, have the timer side log ready after the work's own lines. [PROVEN: WP-006
+  b10 B27, the ready line came before the dump lines]
+- `Game.PassTime(2)` called from a quest timer event moved `Utility.GetCurrentGameTime()` by exactly 1.5 hours in a
+  coc-started interior test cell (timescale there about 15 game s per real s); the cause (local planet hours or a
+  timescale factor) is not settled. Measure what a time skip really moved and top up with the `GameHour` global
+  (Starfield.esm 0x38, +2 moved game time +2.0 h in WP-205 P2d) when a test needs exact game hours. [PROVEN: the
+  1.5 h, WP-006 b10 verbs log; the cause UNKNOWN; the top-up INFERRED until b11]
+- An unlit generated interior with no walls draws as a white void over a black floor, and small objects in it are
+  hard to find on a screenshot. Place light refs (a vanilla omni LIGH) above the floor and start the player facing
+  the object a screen-driven test needs, at a known distance. [PROVEN: the void, WP-006 b10 X7 notes; the fix
+  INFERRED until b11]

@@ -10,7 +10,10 @@ docs/parts/WP-006/bor-run.md). Each session runs one Mode (a Const property set 
   VERBS   debug mode 1: every verb through Run, the mark, two dumps, the audit control, a 50-step sequence, the fallback
           stage set twice, "wait", then debug mode 0 again (hand-off rule)
   CELL    the start cell check only (coc SkTr_HoldingCell)
-  HOLD    debug mode 1 and SkTr_G_DbgArg1 = 1, then hold HoldSeconds for the computer-use block, then quit
+  HOLD    debug mode 1 and SkTr_G_DbgArg1 = 1; the player is moved TerminalStandOff m in front of the debug terminal
+          (on the line from the start to the terminal) and turned to face it; the console FormID of SkTr_DebugCmd is
+          logged (the console keeps no EditorIDs: "setstage <that ID> 20"); then hold HoldSeconds for the computer-use
+          block, then quit
 Every session first checks the coc start: the player is in the cell the bat named (TargetCellFormId), 3D loaded, and stands
 on the floor (height steady over 5 s). Lines go to the user log LogName: SKTR|H006|<item>|PASS or FAIL <detail>, then
 SKTR|DONE|H006|..., then the game quits itself (Debug.QuitGame, WP-205 P2). Console commands are not available to a
@@ -34,10 +37,14 @@ String Property LogName = "SkTr_Harness006" Auto Const
 String Property Mode = "VERBS" Auto Const
 Float Property ReadyTimeout = 300.0 Auto Const
 String Property SessionId = "" Auto Const
+Float Property TerminalStandOff = 1.5 Auto Const
+{metres between the player and the debug terminal at hold-now}
 Float Property SettleSeconds = 5.0 Auto Const
 {seconds after each group of verbs, so their timer events run before the next group}
 Int Property TargetCellFormId Auto Const
 {local FormID of the cell the startup bat cocs to (SkTr_TestCell or SkTr_HoldingCell)}
+Int Property TerminalRefFormId Auto Const
+{local FormID of SkTr_TestCell_DebugTerminalRef (the placed debug terminal)}
 
 Int passCount = 0
 Int failCount = 0
@@ -232,9 +239,45 @@ Function RunHold()
 	If a1 != None
 		a1.SetValue(1.0)
 	EndIf
+	FaceTerminal()
+	ConsoleIds()
 	Line("SKTR|H006|hold-now seconds=" + HoldSeconds)
 	Utility.Wait(HoldSeconds)
 	SetDebugMode(0)
+EndFunction
+
+; Puts the player TerminalStandOff m from the debug terminal, on the terminal's side of the start, and turns the player to
+; face it (GetHeadingAngle is the turn from the current facing to the target), so the computer-use block sees the
+; terminal straight ahead in the first screenshot and only has to press the activate key (WP-006 b10 X7: the terminal
+; could not be found on screen).
+Function FaceTerminal()
+	Actor p = Game.GetPlayer()
+	ObjectReference term = Game.GetFormFromFile(TerminalRefFormId, CorePlugin) as ObjectReference
+	Check("terminal-ref", term != None, "id=" + TerminalRefFormId)
+	If term == None
+		Return
+	EndIf
+	Float dx = p.GetPositionX() - term.GetPositionX()
+	Float dy = p.GetPositionY() - term.GetPositionY()
+	Float d = Math.Sqrt(dx * dx + dy * dy)
+	If d > 0.01
+		p.MoveTo(term, dx / d * TerminalStandOff, dy / d * TerminalStandOff, 0.0, False)
+		Utility.Wait(1.0)
+	EndIf
+	p.SetAngle(0.0, 0.0, p.GetAngleZ() + p.GetHeadingAngle(term))
+	Utility.Wait(1.0)
+	Line("SKTR|H006|NOTE terminal dist=" + p.GetDistance(term) + " heading=" + p.GetHeadingAngle(term) + " player=" + p.GetPositionX() + "," + p.GetPositionY() + "," + p.GetPositionZ() + " angle=" + p.GetAngleZ() + " terminal=" + term.GetPositionX() + "," + term.GetPositionY() + "," + term.GetPositionZ() + " terminal_angle=" + term.GetAngleZ())
+EndFunction
+
+; The console takes a quest by its load-order FormID (FD<medium slot><local ID>), never by EditorID at runtime (b10 X7:
+; "Item 'SkTr_DebugCmd' not found"). Logs the ID the game itself gives the quest; wp006_runs.py console-id derives the
+; same from the profile and compares.
+Function ConsoleIds()
+	Quest cmd = Game.GetFormFromFile(DebugCmdFormId, CorePlugin) as Quest
+	Check("debugcmd-console-id", cmd != None, "id=" + DebugCmdFormId)
+	If cmd != None
+		Line("SKTR|H006|NOTE console setstage " + Utility.IntToHex(cmd.GetFormID()) + " 20 quest=" + cmd)
+	EndIf
 EndFunction
 
 ; Give the player a home ship on a coc start, the way the game itself does it. Evidence level READ until a PC run

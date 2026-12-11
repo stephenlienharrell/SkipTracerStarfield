@@ -1,6 +1,6 @@
 {
   "format": "sktr-wp006-cells-template/1",
-  "note": "WP-006 cells as a template: tools/gates/wp-006/render-cells.mjs fills the @pick slots (markers, floor tile, terminal model, lighting, and the race and template of the dbg audit probe NPC) from picks.json (made on bor from the read-only SF1Edit lookup tests/gates/WP-006/bor/SkTr_Lookup006.pas) and writes plugin/records/wp006-cells.json. Units are the game's position units (metres, WP-205 P8 side finding); a floor tile's size is its OBND box. The set of refs and their EditorIDs never depends on the picks, so their FormIDs stay put when a pick changes. No door, teleport, map marker or location anywhere: both cells are reached only by coc (D26, WP-006 acceptance). The holding cell holds no debug record.",
+  "note": "WP-006 cells as a template: tools/gates/wp-006/render-cells.mjs fills the @pick slots (markers, floor tile, terminal model, lighting, and the race and template of the dbg audit probe NPC) from picks.json (made on bor from the read-only SF1Edit lookup tests/gates/WP-006/bor/SkTr_Lookup006.pas) and writes plugin/records/wp006-cells.json. Units are the game's position units (metres, WP-205 P8 side finding); a floor tile's size is its OBND box. The set of refs and their EditorIDs never depends on the picks, so their FormIDs stay put when a pick changes. No door, teleport, map marker or location anywhere: both cells are reached only by coc (D26, WP-006 acceptance). The holding cell holds no debug record. Each cell also holds one NavMeshSeedMarker ref at the player start (seed: the Starfield CK refuses navmesh generation without one, WP-006 bor run b10 X3) and light refs (lights: positions with height; WP-006 b10 X7 saw the unlit test cell as a white void); both bases come from the bor lookup (@seed, @light), so a lookup without them renders neither. The player starts at the COC marker facing +Y; the debug terminal stands 4 m ahead at (0, 4), turned to face the start.",
   "cells": [
     {
       "editorId": "SkTr_TestCell",
@@ -98,7 +98,44 @@
           ],
           "persistent": true
         }
-      ]
+      ],
+      "seed": {
+        "editorId": "SkTr_TestCell_NavSeed",
+        "at": [
+          0,
+          0
+        ]
+      },
+      "lights": {
+        "editorIdPrefix": "SkTr_TestCell_Light",
+        "at": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            -8,
+            -8,
+            4
+          ],
+          [
+            8,
+            -8,
+            4
+          ],
+          [
+            -8,
+            8,
+            4
+          ],
+          [
+            8,
+            8,
+            4
+          ]
+        ]
+      }
     },
     {
       "editorId": "SkTr_HoldingCell",
@@ -126,7 +163,24 @@
           ],
           "persistent": true
         }
-      ]
+      ],
+      "seed": {
+        "editorId": "SkTr_HoldingCell_NavSeed",
+        "at": [
+          0,
+          0
+        ]
+      },
+      "lights": {
+        "editorIdPrefix": "SkTr_HoldingCell_Light",
+        "at": [
+          [
+            0,
+            0,
+            4
+          ]
+        ]
+      }
     }
   ],
   "terminal": {

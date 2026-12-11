@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // leaf-wp-006.1: the dev-only WP-006 harness (tests/gates/WP-006/bor/harness) matches what the bor gates read.
 //  - harness006.yaml's *FormId values are the decimal local IDs of plugin/records/formids.lock.json (SkTr_Core,
-//    SkTr_G_DbgArg1, SkTr_DebugCmd, SkTr_G_DebugMode; TargetCellFormId the default SkTr_TestCell), HomeShipQuestId is
+//    SkTr_G_DbgArg1, SkTr_DebugCmd, SkTr_G_DebugMode, SkTr_TestCell_DebugTerminalRef; TargetCellFormId the default
+//    SkTr_TestCell), HomeShipQuestId is
 //    SQ_PlayerShip 000174A2, and the plugin's only master is Starfield.esm;
 //  - AllVerbs (the REFUSE session) calls SkTr:Debug.Run once for each verb of the cheat sheet, and RunVerbs (VERBS) calls
 //    every verb at least once, so check-debug-log.mjs verbs/refused can pass on its log;
@@ -19,7 +20,7 @@ const spec = readText(path.join(H, "records", "harness006.yaml"));
 const psc = readText(path.join(H, "SkTr_Harness006.psc"));
 const lock = JSON.parse(readText(fromRoot("plugin", "records", "formids.lock.json"))).ids;
 const prop = (n) => { const m = spec.match(new RegExp(`\\{name: ${n}, type: \\w+, value: ([^}]*)\\}`)); return m ? m[1].trim() : null; };
-const want = { CoreFormId: "SkTr_Core", DbgArg1FormId: "SkTr_G_DbgArg1", DebugCmdFormId: "SkTr_DebugCmd", DebugModeFormId: "SkTr_G_DebugMode", TargetCellFormId: "SkTr_TestCell" };
+const want = { CoreFormId: "SkTr_Core", DbgArg1FormId: "SkTr_G_DbgArg1", DebugCmdFormId: "SkTr_DebugCmd", DebugModeFormId: "SkTr_G_DebugMode", TargetCellFormId: "SkTr_TestCell", TerminalRefFormId: "SkTr_TestCell_DebugTerminalRef" };
 for (const [p, e] of Object.entries(want)) {
   const v = Number(prop(p));
   if (!lock[e] || v !== parseInt(lock[e].formId, 16)) problems.push(`${p}=${prop(p)} but ${e} is ${lock[e] ? parseInt(lock[e].formId, 16) : "not locked"}`);

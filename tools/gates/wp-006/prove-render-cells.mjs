@@ -3,10 +3,13 @@
 //  1. render-cells.mjs pick on tests/gates/WP-006/fixtures/lookup/lookup-good.txt picks exactly the expected bases (the
 //     rules skip ship, tall, oversized and excluded records);
 //  1b. pick --check accepts the picks it just wrote and flags an edited copy (positive control);
-//  2. pick refuses lookup-nofloor.txt (no usable floor tile, no HumanRace) and lookup-cut.txt (no END line: the SF1Edit
-//     run did not finish) (positive controls: a bad report never yields picks);
-//  3. render with the good picks into a temp copy of plugin/records, then check-cells.mjs on that copy passes and the
-//     whole copy plans (records generator planner, fresh lock) with every new FormID inside the WP-006 block.
+//  2. pick refuses lookup-nofloor.txt (no usable floor tile, no HumanRace), lookup-noseed.txt (no NavMeshSeedMarker, no
+//     usable light) and lookup-cut.txt (no END line: the SF1Edit run did not finish) (positive controls: a bad report
+//     never yields picks);
+//  3. render with the good picks into a temp copy of plugin/records, then check-cells.mjs --final on that copy passes
+//     (one NavMeshSeedMarker ref at each cell's COC marker, light refs above the test cell's floor) and the whole copy
+//     plans (records generator planner, fresh lock) with every new FormID, the seed and light refs included, inside the
+//     WP-006 block 000A00..000AFF.
 // Prints RENDER CELLS PROVEN.
 import path from "node:path";
 import { readdirSync, copyFileSync, writeFileSync, readFileSync, mkdirSync } from "node:fs";
@@ -15,7 +18,7 @@ import { node, tmpDir, rmTree, fromRoot, finish } from "../wp-005/lib.mjs";
 const R = fromRoot("tools", "gates", "wp-006", "render-cells.mjs");
 const FX = fromRoot("tests", "gates", "WP-006", "fixtures", "lookup");
 const failures = [];
-const WANT = "PICKS OK coc=0F0032:Starfield.esm spawn=0F0034:Starfield.esm floor=FxFloorTile4x4 terminal=FxTerminalWall01 lighting=FxInteriorOffice race=HumanRace npc=CrowdCitizen";
+const WANT = "PICKS OK coc=0F0032:Starfield.esm spawn=0F0034:Starfield.esm seed=0F0040:Starfield.esm light=FxLightOmniWhite floor=FxFloorTile4x4 terminal=FxTerminalWall01 lighting=FxInteriorOffice race=HumanRace npc=CrowdCitizen";
 const tmp = tmpDir("sktr-wp006-cells-");
 try {
   const picks = path.join(tmp, "picks.json");
@@ -35,6 +38,10 @@ try {
   const nf = r.code !== 0 && /E_PICK: floor/.test(r.all) && /E_PICK: race/.test(r.all);
   console.log(`nofloor: refused=${nf}`);
   if (!nf) failures.push("lookup-nofloor.txt was not refused for floor and race: " + r.all.trim());
+  r = node([R, "pick", "--lookup", path.join(FX, "lookup-noseed.txt")]);
+  const ns = r.code !== 0 && /E_PICK: seed/.test(r.all) && /E_PICK: light/.test(r.all);
+  console.log(`noseed: refused=${ns}`);
+  if (!ns) failures.push("lookup-noseed.txt was not refused for seed and light: " + r.all.trim());
   r = node([R, "pick", "--lookup", path.join(FX, "lookup-cut.txt")]);
   const cut = r.code !== 0 && /E_LOOKUP/.test(r.all);
   console.log(`cut: refused=${cut}`);
@@ -49,9 +56,13 @@ try {
   const spec = JSON.parse(readFileSync(path.join(specs, "wp006-cells.json"), "utf8"));
   const term = spec.records.find((x) => x.editorId === "SkTr_TERM_Debug");
   if (!term || term.copyFrom !== "0F2002:Starfield.esm") failures.push("the rendered terminal does not copy the picked vanilla terminal");
-  r = node([fromRoot("tools", "gates", "wp-006", "check-cells.mjs"), "--specs", specs, "--fixture", "--picks", picks]);
+  const seedRefs = spec.records.filter((x) => x.kind === "Cell").map((c) => c.refs.filter((x) => x.base === "0F0040:Starfield.esm").length);
+  const lightRefs = spec.records.filter((x) => x.kind === "Cell").map((c) => c.refs.filter((x) => x.base === "0F6004:Starfield.esm").length);
+  console.log(`seed refs per cell=${seedRefs.join(",")} light refs per cell=${lightRefs.join(",")}`);
+  if (seedRefs.join(",") !== "1,1" || lightRefs.some((n) => n < 1)) failures.push(`rendered seed refs ${seedRefs} / light refs ${lightRefs} (want one seed and at least one light per cell)`);
+  r = node([fromRoot("tools", "gates", "wp-006", "check-cells.mjs"), "--specs", specs, "--fixture", "--picks", picks, "--final", path.join(FX, "lookup-good.txt")]);
   console.log(r.out.trim().split("\n").slice(-2).join(" | "));
-  if (r.code !== 0 || !/CELLS OK/.test(r.out)) failures.push("check-cells on the rendered copy: " + r.all.trim());
+  if (r.code !== 0 || !/CELLS OK FINAL/.test(r.out)) failures.push("check-cells --final on the rendered copy: " + r.all.trim());
   // plan the copy with a fresh lock and check the block
   const lock = path.join(tmp, "lock.json");
   writeFileSync(lock, readFileSync(fromRoot("plugin", "records", "formids.lock.json")));

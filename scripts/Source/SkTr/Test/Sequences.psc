@@ -5,6 +5,10 @@ Number table (fallback and terminal): 1 = selftest50. Later WPs add their sequen
 
 GlobalVariable Property SkTr_G_DebugMode Auto Const Mandatory
 
+Int Property GAMEHOUR_ID = 0x00000038 AutoReadOnly
+{GameHour global in Starfield.esm (WP-205 P2d, bor: GameHour +2 from Papyrus moved GetCurrentGameTime by +2.0 h)}
+Int Property TOPUP_MAX_STEPS = 4 AutoReadOnly
+
 Float fLastStepTime = 0.0
 
 Int Function StepCount(String asName)
@@ -49,4 +53,44 @@ Bool Function SelfTestStep(Int aiStep)
 	EndIf
 	fLastStepTime = now
 	Return True
+EndFunction
+
+; "dbg wait" settle helper (SkTr:Debug.DoWait, FH-12): adds to the GameHour global until GetCurrentGameTime is afHours
+; past afDaysBefore (within afSlack hours). Each step is the remaining shortfall scaled by what the previous step really
+; moved; when a step shows no movement at once it waits 0.5 s once for the engine to apply it. Never steps over midnight
+; (a GameHour above 24 is not proven). Returns "" when done, else why it stopped (midnight, no_gamehour,
+; gamehour_no_effect, steps). Runs in SkTr_Debug's timer event, never under a cgf global (FH-9).
+String Function TopUpGameHour(Float afDaysBefore, Float afHours, Float afSlack)
+	GlobalVariable gh = Game.GetFormFromFile(GAMEHOUR_ID, "Starfield.esm") as GlobalVariable
+	If gh == None
+		Return "no_gamehour"
+	EndIf
+	Float scale = 1.0
+	Int step = 0
+	Float shortH = afHours - (Utility.GetCurrentGameTime() - afDaysBefore) * 24.0
+	While shortH > afSlack && step < TOPUP_MAX_STEPS
+		Float add = shortH * scale
+		Float h = gh.GetValue()
+		If h + add >= 24.0
+			Return "midnight"
+		EndIf
+		Float t0 = Utility.GetCurrentGameTime()
+		gh.SetValue(h + add)
+		Float t1 = Utility.GetCurrentGameTime()
+		If (t1 - t0) * 24.0 < 0.001
+			Utility.Wait(0.5)
+			t1 = Utility.GetCurrentGameTime()
+		EndIf
+		Float got = (t1 - t0) * 24.0
+		If got < 0.001
+			Return "gamehour_no_effect"
+		EndIf
+		scale = add / got
+		shortH = afHours - (t1 - afDaysBefore) * 24.0
+		step += 1
+	EndWhile
+	If shortH > afSlack
+		Return "steps"
+	EndIf
+	Return ""
 EndFunction

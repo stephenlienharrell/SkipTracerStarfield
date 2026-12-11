@@ -2,6 +2,7 @@
 Run: python -m unittest discover -s tests/gates/WP-006/bor -t tests/gates/WP-006/bor"""
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -102,6 +103,64 @@ class HarnessLines(unittest.TestCase):
             self.assertEqual(wp.main(["check", "cell", "--log", str(log)]), 0)
             self.assertEqual(wp.main(["check", "verbs", "--log", str(log)]), 1)
         finally:
+            shutil.rmtree(tmp)
+
+
+def _plugin(path, flags):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(b"TES4" + (100).to_bytes(4, "little") + flags.to_bytes(4, "little") + b"\0" * 12)
+
+
+class ConsoleId(unittest.TestCase):
+    """setstage needs SkTr_DebugCmd's load-order FormID (WP-006 b10 X7: no runtime EditorIDs)."""
+
+    def test_medium_slot_counts_only_existing_medium_plugins(self):
+        flags = {"Starfield.esm": 0x1, "A.esm": 0x401, "Gone.esm": None, "S.esm": 0x101, "B.esm": 0x401,
+                 "SkipTracer.esm": 0x401, "After.esm": 0x401}
+        order = ["Starfield.esm", "A.esm", "Gone.esm", "S.esm", "B.esm", "SkipTracer.esm", "After.esm"]
+        slot, skipped = wp.medium_slot(order, "SkipTracer.esm", flags.get)
+        self.assertEqual((slot, skipped), (2, ["Gone.esm"]))
+        self.assertEqual(wp.console_id(slot, 0x0A1A), "FD020A1A")
+        self.assertEqual(wp.console_id(8, 0x0A1A), "FD080A1A")  # the b10 X7 run's working ID
+        with self.assertRaises(ValueError):
+            wp.medium_slot(order, "Missing.esm", flags.get)
+        with self.assertRaises(ValueError):
+            wp.medium_slot(["S.esm"], "S.esm", flags.get)  # a small plugin has no FD ID
+
+    def test_logged_id(self):
+        text = ("[01:31:25] SkTr_Harness006 SKTR|H006|NOTE console setstage FD080A1A 20 quest=[SkTr:Test:DebugCmd "
+                "<SkTr_DebugCmd (FD080A1A)>]\n")
+        self.assertEqual(wp.logged_console_id(text), "FD080A1A")
+        self.assertIsNone(wp.logged_console_id("nothing"))
+
+    def test_console_id_command_from_a_profile(self):
+        tmp = Path(tempfile.mkdtemp())
+        old = os.environ.get("SKTR_DEV_ROOT")
+        os.environ["SKTR_DEV_ROOT"] = str(tmp)
+        try:
+            prof = tmp / "MO2" / "profiles" / "SkTr-dev"
+            prof.mkdir(parents=True)
+            (prof / "modlist.txt").write_text("# header\n+SkipTracer-work\n+Other\n-Off\n", encoding="utf-8")
+            (prof / "plugins.txt").write_text("# header\n*Other.esm\nSkipTracer.esm\n", encoding="utf-8")
+            data = tmp / "Stock Game" / "Data"
+            _plugin(data / "Starfield.esm", 0x1)
+            _plugin(data / "SFBGS003.esm", 0x401)
+            _plugin(data / "SFBGS004.esm", 0x401)
+            _plugin(data / "BlueprintShips-Starfield.esm", 0x401)
+            _plugin(tmp / "MO2" / "mods" / "Other" / "Other.esm", 0x401)
+            _plugin(tmp / "MO2" / "mods" / "SkipTracer-work" / "SkipTracer.esm", 0x401)
+            _plugin(tmp / "MO2" / "mods" / "Off" / "Hidden.esm", 0x401)
+            log = tmp / "user.log"
+            want = "FD03%04X" % wp.lock_ids()["DebugCmdFormId"]
+            log.write_text("SKTR|H006|NOTE console setstage %s 20 quest=x\n" % want, encoding="utf-8")
+            self.assertEqual(wp.main(["console-id", "--profile", "SkTr-dev", "--log", str(log)]), 0)
+            log.write_text("SKTR|H006|NOTE console setstage FD090A1A 20 quest=x\n", encoding="utf-8")
+            self.assertEqual(wp.main(["console-id", "--profile", "SkTr-dev", "--log", str(log)]), 3)
+        finally:
+            if old is None:
+                os.environ.pop("SKTR_DEV_ROOT", None)
+            else:
+                os.environ["SKTR_DEV_ROOT"] = old
             shutil.rmtree(tmp)
 
 

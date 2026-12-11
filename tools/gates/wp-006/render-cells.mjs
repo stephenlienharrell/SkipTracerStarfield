@@ -10,6 +10,13 @@
 //          kind with refs, Terminal SkTr_TERM_Debug). --check compares with the file on disk: CELLS RENDER CURRENT.
 // Pick rules (the lookup lists Starfield.esm records only):
 //   marker.coc   STAT EditorID COCMarkerHeading; marker.spawn  STAT EditorID XMarkerHeading           (required)
+//   seed         STAT EditorID NavMeshSeedMarker, else the shortest EditorID holding "NavMeshSeed" (required: the
+//                Starfield CK's Recast navmesh generation refuses a cell without one; WP-006 bor run b10, X3)
+//   light        LIT line (LIGH) that is omnidirectional, not off by default, not carried, not externally
+//                controlled, has no flicker amplitude and no EditorID word of LIGHT_REF_EXCLUDE; white first (the lowest
+//                of R, G, B at least 200; below that, the higher lowest first), then no model, then the radius closest to LIGHT_RADIUS_TARGET (an
+//                unreadable radius last), then EditorID (required: the cells are lit by these refs; WP-006 bor run
+//                b10 X7 saw the unlit test cell as a white void)
 //   floor        STAT whose EditorID holds "Floor", flat (OBND z extent <= 1), each side 2..16, EditorID without
 //                any of FLOOR_EXCLUDE; most square first, then the larger short side, then EditorID   (required)
 //   terminal     TERM whose EditorID has none of TERM_EXCLUDE; "Desk" or "Wall" first, then the shorter EditorID,
@@ -35,6 +42,10 @@ export const FLOOR_EXCLUDE = /(Ship|Debris|Broken|Damage|Dirt|Rug|Decal|Trim|Edg
 export const TERM_EXCLUDE = /(Ship|Kiosk|Vendor|Outpost|Test|Debug|Trap|Alarm|Door|Container|Robot|Dynamic|Elevator|Display|Turret|Security|Lock|Bounty|Music|Slate)/i;
 export const NPC_EXCLUDE = /(Child|Kid|Robot|Creature|Test|Debug|Unique|Ship|Vendor|Guard|Captain|Dead|Corpse|Ghost|Template)/i;
 export const LIGHT_EXCLUDE = /(Cave|Ship|Space|Dark|Test|Debug|Exterior)/i;
+export const LIGHT_REF_EXCLUDE = /(Flicker|Fire|Flame|Candle|Torch|Lantern|Flashlight|Helmet|Alarm|Emergency|Warning|Red|Blue|Green|Orange|Purple|Pink|Yellow|Amber|Cyan|Neon|Spot|Test|Debug|Pulse|Strobe|Water|Space|Exterior|Sun|Moon|Sky|Muzzle|Explosion|Laser|Beam|Screen|Monitor|Holo|Ship|Cockpit|Dark)/i;
+export const LIGHT_RADIUS_TARGET = 16;
+// DAT2 Flags bits (wbDefinitionsSF1 LIGH): 1 Can be Carried, 4 Off by Default, 12 Externally Controlled
+const LIGHT_BAD_FLAGS = [[1, /Can be Carried/i], [4, /Off by Default/i], [12, /Externally Controlled/i]];
 
 export function parseLookup(text) {
   const recs = [];
@@ -48,6 +59,13 @@ export function parseLookup(text) {
       if (box.some((v) => !Number.isFinite(v))) throw new Error(`E_LOOKUP: bad OBND numbers: ${line}`);
       if (!/^[0-9A-F]{6}$/i.test(p[3])) throw new Error(`E_LOOKUP: bad local FormID: ${line}`);
       recs.push({ slot: p[1], sig: p[2], id: p[3].toUpperCase(), edid: p[4], box });
+    } else if (line.startsWith("LIT|")) {
+      const p = line.split("|");
+      if (p.length !== 11) throw new Error(`E_LOOKUP: bad LIT line (want 11 fields): ${line}`);
+      if (!/^[0-9A-F]{6}$/i.test(p[1])) throw new Error(`E_LOOKUP: bad local FormID: ${line}`);
+      const n = (v) => (Number.isFinite(Number(v)) && v.trim() !== "" ? Number(v) : NaN);
+      recs.push({ slot: "light", sig: "LIGH", id: p[1].toUpperCase(), edid: p[2], type: p[3].trim(), radius: n(p[4]),
+        rgb: [n(p[5]), n(p[6]), n(p[7])], flags: p[8].trim(), flicker: n(p[9]), model: p[10].trim() });
     } else if (line.startsWith("LOOKUP006 END")) end = line;
   }
   if (!end) throw new Error("E_LOOKUP: no 'LOOKUP006 END' line (the SF1Edit run did not finish)");
@@ -63,6 +81,12 @@ export function pick(recs) {
   const coc = one("STAT", "COCMarkerHeading"), spawn = one("STAT", "XMarkerHeading");
   if (!coc) errors.push("E_PICK: marker.coc: no STAT COCMarkerHeading in the lookup");
   if (!spawn) errors.push("E_PICK: marker.spawn: no STAT XMarkerHeading in the lookup");
+  const seeds = recs.filter((r) => r.sig === "STAT" && r.slot === "seed" && /NavMeshSeed/i.test(r.edid))
+    .sort((a, b) => (/^NavMeshSeedMarker$/i.test(a.edid) ? 0 : 1) - (/^NavMeshSeedMarker$/i.test(b.edid) ? 0 : 1)
+      || a.edid.length - b.edid.length || cmp(a.edid, b.edid));
+  if (!seeds.length) errors.push("E_PICK: seed: no STAT 'NavMeshSeed...' in the lookup (the CK refuses navmesh generation without one)");
+  const lits = recs.filter((r) => r.sig === "LIGH" && lightUsable(r)).sort(lightOrder);
+  if (!lits.length) errors.push("E_PICK: light: no usable LIGH (omni, on by default, steady, no excluded word) in the lookup");
   const floors = recs.filter((r) => r.sig === "STAT" && r.slot === "floor" && /Floor/i.test(r.edid) && !FLOOR_EXCLUDE.test(r.edid))
     .map((r) => ({ r, dx: r.box[3] - r.box[0], dy: r.box[4] - r.box[1], dz: r.box[5] - r.box[2] }))
     .filter((f) => f.dz <= 1 && f.dx >= 2 && f.dy >= 2 && f.dx <= 16 && f.dy <= 16)
@@ -88,6 +112,8 @@ export function pick(recs) {
       note: "Made by tools/gates/wp-006/render-cells.mjs pick from the SF1Edit lookup report (read-only); do not edit by hand.",
       lookupSha256: null,
       marker: { coc: fk(coc), spawn: fk(spawn) },
+      seed: { formKey: fk(seeds[0]), editorId: seeds[0].edid },
+      light: { formKey: fk(lits[0]), editorId: lits[0].edid, radius: lits[0].radius, rgb: lits[0].rgb },
       floor: { formKey: fk(f), editorId: f.edid, box: f.box },
       terminal: { formKey: fk(terms[0]), editorId: terms[0].edid },
       lighting: lights.length ? { formKey: fk(lights[0]), editorId: lights[0].edid } : null,
@@ -95,6 +121,33 @@ export function pick(recs) {
       npc: { formKey: fk(npcs[0]), editorId: npcs[0].edid },
     },
   };
+}
+
+function flagBits(text) {
+  if (/^[01]+$/.test(text)) return (bit) => text[bit] === "1";
+  return null;
+}
+
+export function lightUsable(r) {
+  if (LIGHT_REF_EXCLUDE.test(r.edid)) return false;
+  if (r.type && !/^(Omni|0$)/i.test(r.type)) return false;
+  const bits = flagBits(r.flags);
+  for (const [bit, name] of LIGHT_BAD_FLAGS) if (bits ? bits(bit) : name.test(r.flags)) return false;
+  if (Number.isFinite(r.flicker) && r.flicker !== 0) return false;
+  return true;
+}
+
+const whiteness = (r) => (r.rgb.every(Number.isFinite) ? Math.min(...r.rgb) : -1);
+const radiusMiss = (r) => (Number.isFinite(r.radius) && r.radius > 0 ? Math.abs(Math.log(r.radius / LIGHT_RADIUS_TARGET)) : Infinity);
+export function lightOrder(a, b) {
+  const wa = whiteness(a) >= 200 ? 0 : 1, wb = whiteness(b) >= 200 ? 0 : 1;
+  if (wa !== wb) return wa - wb;
+  if (wa === 1 && whiteness(a) !== whiteness(b)) return whiteness(b) - whiteness(a);
+  const ma = a.model ? 1 : 0, mb = b.model ? 1 : 0;
+  if (ma !== mb) return ma - mb;
+  const ra = radiusMiss(a), rb = radiusMiss(b);
+  if (ra !== rb) return ra === Infinity ? 1 : rb === Infinity ? -1 : ra - rb;
+  return cmp(a.edid, b.edid);
 }
 
 // Everything from the template except Keywords (the probe's own SkTr_KW_Spawned must stay) and Script (no vanilla script).
@@ -151,6 +204,11 @@ export function render(template, picks) {
       if (r.persistent) o.persistent = true;
       refs.push(o);
     }
+    // The NavMeshSeedMarker (the CK's navmesh generation starts from it) and the light refs come only from final picks
+    // that hold them (a lookup made before WP-006 b10 has neither): the CK step and the lit cell need the bor lookup.
+    if (c.seed && picks.seed) refs.push({ editorId: c.seed.editorId, base: picks.seed.formKey, position: [c.seed.at[0], c.seed.at[1], 0], rotation: [0, 0, 0] });
+    if (c.lights && picks.light) c.lights.at.forEach((p, i) => refs.push({ editorId: `${c.lights.editorIdPrefix}${String(i + 1).padStart(2, "0")}`,
+      base: picks.light.formKey, position: [p[0], p[1], p[2]], rotation: [0, 0, 0] }));
     const cell = { kind: "Cell", editorId: c.editorId };
     if (c.name) cell.name = c.name;
     const light = slot(c.lighting);
@@ -193,7 +251,7 @@ function main(argv) {
       return 0;
     }
     if (out) fs.writeFileSync(out, ptext);
-    console.log(`PICKS OK coc=${picks.marker.coc} spawn=${picks.marker.spawn} floor=${picks.floor.editorId} terminal=${picks.terminal.editorId} lighting=${picks.lighting ? picks.lighting.editorId : "none"} race=${picks.race.editorId} npc=${picks.npc.editorId}`);
+    console.log(`PICKS OK coc=${picks.marker.coc} spawn=${picks.marker.spawn} seed=${picks.seed.formKey} light=${picks.light.editorId} floor=${picks.floor.editorId} terminal=${picks.terminal.editorId} lighting=${picks.lighting ? picks.lighting.editorId : "none"} race=${picks.race.editorId} npc=${picks.npc.editorId}`);
     return 0;
   }
   if (cmd === "render") {

@@ -3,7 +3,8 @@
 # of this file per session with Mode, SessionId, TargetCellFormId (and HoldSeconds) replaced, and builds each copy
 # against the same frozen lock. The *FormId values are the decimal local IDs of plugin/records/formids.lock.json
 # (tools/gates/wp-006/check-harness006.mjs keeps them equal). HomeShipQuestId is the vanilla SQ_PlayerShip quest,
-# Starfield.esm QUST 000174A2 = 95394 (WP-005). Properties in name order (PE-3).
+# Starfield.esm QUST 000174A2 = 95394 (WP-005). TerminalRefFormId is SkTr_TestCell_DebugTerminalRef (HOLD faces it).
+# Properties in name order (PE-3).
 masters: [Starfield.esm]
 records:
   - kind: Quest
@@ -28,3 +29,4 @@ records:
           - {name: SessionId, type: string, value: ""}
           - {name: SettleSeconds, type: float, value: 5.0}
           - {name: TargetCellFormId, type: int, value: 2562}
+          - {name: TerminalRefFormId, type: int, value: 2568}

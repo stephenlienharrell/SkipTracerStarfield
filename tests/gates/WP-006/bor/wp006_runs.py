@@ -16,6 +16,12 @@ Commands ("variants", "compile", "deploy", "status" are windowless; "run" starts
              block). Each session is one tools\\pc\\sktr_game.py run (bat start "coc <cell>", harness log, self quit,
              restore); the full Papyrus.0.log is copied to evidence\\sessions\\<id>\\papyrus.log. evidence\\runs.json.
   status     runs.json as one line per session.
+  console-id [--profile SkTr-dev] [--log <harness user log or papyrus log>]
+             the console FormID of SkTr_DebugCmd ("setstage <ID> 20"; the console keeps no EditorIDs at runtime):
+             FD<medium slot><local ID>, the slot counted from the profile (plugins.txt with the session's two plugins
+             switched on, the engine order of sktr_mo2.effective_order, each plugin's header flags read from the
+             enabled MO2 mods or Stock Game\Data); with --log (or the live harness user log if it exists) it also reads
+             the ID the game logged at hold-now and prints MATCH or MISMATCH (the logged one wins). Windowless.
 
 Sessions (what the gates read: tools/gates/wp-006/check-debug-log.mjs on the copied logs, check-harness-log in this file):
   cell      coc SkTr_TestCell, CELL: the coc start lands in the test cell and the floor holds  (acceptance: coc works)
@@ -63,7 +69,9 @@ PAPYRUS_INI = ("Papyrus:bEnableLogging=1", "Papyrus:bEnableTrace=1", "Papyrus:bL
 MODES = ("CELL", "REFUSE", "VERBS", "HOLD")
 # the IDs the harness spec carries, by property name -> EditorID in plugin/records/formids.lock.json
 LOCK_PROPS = {"CoreFormId": "SkTr_Core", "DbgArg1FormId": "SkTr_G_DbgArg1", "DebugCmdFormId": "SkTr_DebugCmd",
-              "DebugModeFormId": "SkTr_G_DebugMode"}
+              "DebugModeFormId": "SkTr_G_DebugMode", "TerminalRefFormId": "SkTr_TestCell_DebugTerminalRef"}
+# TES4 header record flags (Starfield): 0x100 small ("light") plugin, 0x400 medium plugin (esm-check.mjs, WP-004)
+FLAG_SMALL, FLAG_MEDIUM = 0x100, 0x400
 
 
 class Session:
@@ -336,7 +344,7 @@ WANT_ITEMS = {
     "CELL": ["cell-form", "coc-cell", "coc-3d", "coc-floor"],
     "REFUSE": ["coc-cell", "coc-floor", "core-ready", "debugmode-0"],
     "VERBS": ["coc-cell", "coc-floor", "core-ready", "debugmode-1", "debugcmd-form", "debugcmd-not-running", "debugcmd-stage", "debugmode-0"],
-    "HOLD": ["coc-cell", "core-ready", "debugmode-1", "dbgarg1-form"],
+    "HOLD": ["coc-cell", "core-ready", "debugmode-1", "dbgarg1-form", "terminal-ref", "debugcmd-console-id"],
 }
 
 
@@ -354,6 +362,117 @@ def cmd_check(a) -> int:
         return 1
     print("HARNESS OK session=%s mode=%s" % (s.id, s.mode))
     return 0
+
+
+# ------------------------------------------------------------------ console FormIDs (setstage needs the runtime ID)
+
+def plugin_flags(path: Path):
+    """The TES4 header record flags of a plugin file, or None if it is not a plugin."""
+    with open(path, "rb") as f:
+        head = f.read(12)
+    if len(head) < 12 or head[:4] != b"TES4":
+        return None
+    return int.from_bytes(head[8:12], "little")
+
+
+def enabled_mods(profile: str) -> list:
+    """modlist.txt '+' mods, highest priority first (MO2 lists the top as the winner)."""
+    return [l[1:].strip() for l in sktr_mo2.read_list(sktr_mo2.profile_dir(profile) / "modlist.txt") if l.startswith("+")]
+
+
+def find_plugin(name: str, mods: list, data_dirs: list):
+    for m in mods:
+        p = mod_dir(m) / name
+        if p.is_file():
+            return p
+    for d in data_dirs:
+        p = Path(d) / name
+        if p.is_file():
+            return p
+    return None
+
+
+def session_order(profile: str) -> list:
+    """The engine load order of a hold session: the profile's plugins.txt with the harness and core plugins switched on
+    the way sktr_game.py does it (set_plugin, harness first), in sktr_mo2.effective_order (P10)."""
+    lines = sktr_mo2.read_list(sktr_mo2.profile_dir(profile) / "plugins.txt")
+    for p in (HARNESS_PLUGIN, CORE_PLUGIN):
+        lines = sktr_mo2.set_plugin(lines, p, True)
+    return sktr_mo2.effective_order(sktr_mo2.active_plugins(lines))
+
+
+def medium_slot(order: list, target: str, flags_of) -> tuple:
+    """(slot, skipped): the index of target among the medium plugins of order that exist (flags_of(name) is None for a
+    missing file, which the engine does not load)."""
+    slot, skipped = 0, []
+    for name in order:
+        fl = flags_of(name)
+        if fl is None:
+            skipped.append(name)
+            continue
+        if name.lower() == target.lower():
+            if not (fl & FLAG_MEDIUM) or (fl & FLAG_SMALL):
+                raise ValueError("%s is not a medium plugin (flags 0x%X)" % (target, fl))
+            return slot, skipped
+        if (fl & FLAG_MEDIUM) and not (fl & FLAG_SMALL):
+            slot += 1
+    raise ValueError("%s is not in the load order (or its file is missing)" % target)
+
+
+def console_id(slot: int, local_id: int) -> str:
+    if not 0 <= slot <= 0xFF or not 0 <= local_id <= 0xFFFF:
+        raise ValueError("slot %d / local ID %X out of the medium range" % (slot, local_id))
+    return "FD%02X%04X" % (slot, local_id)
+
+
+LOGGED_ID = re.compile(r"SKTR\|H006\|NOTE console setstage ([0-9A-Fa-f]{8}) 20")
+
+
+def logged_console_id(text: str):
+    m = None
+    for m in LOGGED_ID.finditer(text):
+        pass
+    return m.group(1).upper() if m else None
+
+
+def cmd_console_id(a) -> int:
+    mods = enabled_mods(a.profile)
+    data = [dev_path("Stock Game", "Data")]
+    cache = {}
+
+    def flags_of(name):
+        if name not in cache:
+            p = find_plugin(name, mods, data)
+            cache[name] = plugin_flags(p) if p else None
+        return cache[name]
+
+    order = session_order(a.profile)
+    try:
+        slot, skipped = medium_slot(order, CORE_PLUGIN, flags_of)
+    except ValueError as e:
+        print("FAIL: " + str(e))
+        return 1
+    local = lock_ids()["DebugCmdFormId"]
+    derived = console_id(slot, local)
+    print("profile=%s medium_slot=%d (0x%02X) plugins=%d not_found=%s" % (a.profile, slot, slot, len(order), ",".join(skipped) or "-"))
+    print("DERIVED setstage %s 20" % derived)
+    log = Path(a.log) if a.log else live_user_log()
+    if log and log.is_file():
+        got = logged_console_id(read_text(log))
+        if got:
+            print("LOGGED  setstage %s 20 (%s)" % (got, log.name))
+            print("MATCH" if got == derived else "MISMATCH: type the LOGGED ID (the game's own) and report the derivation")
+            return 0 if got == derived else 3
+    print("no logged ID yet (the hold session logs it at hold-now)")
+    return 0
+
+
+def live_user_log():
+    try:
+        import sktr_game
+        return sktr_game.mygames() / "Logs" / "Script" / "User" / (USER_LOG + ".0.log")
+    except Exception:  # noqa: BLE001 - the live log is optional
+        return None
 
 
 def cmd_status(a) -> int:
@@ -380,9 +499,12 @@ def main(argv=None, runner=None) -> int:
     k.add_argument("session", choices=sorted(BY_ID))
     k.add_argument("--log", default="")
     sub.add_parser("status")
+    ci = sub.add_parser("console-id")
+    ci.add_argument("--profile", default="SkTr-dev")
+    ci.add_argument("--log", default="")
     a = ap.parse_args(argv)
     return {"variants": cmd_variants, "compile": cmd_compile, "deploy": cmd_deploy, "check": cmd_check,
-            "status": cmd_status}.get(a.cmd, lambda x: cmd_run(x, runner))(a)
+            "status": cmd_status, "console-id": cmd_console_id}.get(a.cmd, lambda x: cmd_run(x, runner))(a)
 
 
 if __name__ == "__main__":

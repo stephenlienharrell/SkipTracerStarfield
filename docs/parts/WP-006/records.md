@@ -186,6 +186,7 @@ Terminal text is linted from this sheet (SF1Edit 4.1.5s cannot parse TMLM; RT-29
 | Map and fast travel | no map marker, no location with a map marker |
 | Refs | SkTr_TestCell_COC (COC marker heading, vanilla base, at the room centre); SkTr_TestCell_DebugTerminalRef (SkTr_TERM_Debug, against a wall near the COC marker); SkTr_TestCell_Spawn01..SkTr_TestCell_Spawn04 (XMarkerHeading, vanilla base, one per corner, at least 8 m from the COC marker); SkTr_TestCell_PadStandIn (a vanilla landing-pad static as the mock landing pad, F-06; the ship tests of WP-015 decide whether a stand-in in an interior is any use) |
 | Floor | a plain room built from vanilla static kit pieces, at least 30 m by 30 m, so a spawn at a corner is out of melee range [Proposed] |
+| Navmesh seed and lights (b10 fix, generator) | SkTr_TestCell_NavSeed (the vanilla NavMeshSeedMarker STAT from the bor lookup, at the COC marker: the Starfield CK's Recast navmesh generation refuses a cell without one) and SkTr_TestCell_Light01..05 (one vanilla omni LIGH picked from the lookup, 4 m above the floor at (0, 2) and the four quarter points: b10 saw the unlit cell as a white void); the cell's lighting template stays as picked (SF1Edit's Starfield definitions call LGTM legacy) |
 
 ### SkTr_HoldingCell (CELL)
 | Field | Value |
@@ -197,7 +198,7 @@ Terminal text is linted from this sheet (SF1Edit 4.1.5s cannot parse TMLM; RT-29
 | Doors | none; reached only by the console (WP-006 acceptance: unreachable without console) |
 | Map and fast travel | no map marker, no location with a map marker |
 | Reset | never resets: set the CK's no-reset setting on the cell if WP-012's reset test needs it [Unverified: control name; F-06 punch list, P-25] |
-| Refs | SkTr_HoldingCell_COC (COC marker heading, vanilla base); the parking markers for named hunters (WP-046) and signature ships (WP-054) are added by those WPs |
+| Refs | SkTr_HoldingCell_COC (COC marker heading, vanilla base); SkTr_HoldingCell_NavSeed (NavMeshSeedMarker at the COC marker, for the CK's navmesh generation) and SkTr_HoldingCell_Light01 (4 m above the centre), b10 fix; the parking markers for named hunters (WP-046) and signature ships (WP-054) are added by those WPs |
 
 ## 7. Open points for the orchestrator and the bor session
 

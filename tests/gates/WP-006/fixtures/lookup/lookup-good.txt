@@ -3,6 +3,8 @@ FILE=Starfield.esm
 REC|marker|STAT|0F0032|COCMarkerHeading|-1|-1|0|1|1|0
 REC|marker|STAT|0F0034|XMarkerHeading|-1|-1|0|1|1|0
 REC|marker|STAT|0F003B|XMarker|-1|-1|0|1|1|0
+REC|seed|STAT|0F0041|NavMeshSeedMarkerOld|-0.5|-0.5|0|0.5|0.5|1
+REC|seed|STAT|0F0040|NavMeshSeedMarker|-0.5|-0.5|0|0.5|0.5|1
 REC|floor|STAT|0F1001|FxFloorTile4x4|-2|-2|-0.25|2|2|0
 REC|floor|STAT|0F1002|FxFloorTile4x8|-2|-4|-0.25|2|4|0
 REC|floor|STAT|0F1003|FxShipFloor4x4|-2|-2|-0.25|2|2|0
@@ -20,4 +22,12 @@ REC|race|RACE|0F4001|HumanRace|0|0|0|0|0|0
 REC|npc|NPC_|0F5001|CrowdGuard01|0|0|0|0|0|0
 REC|npc|NPC_|0F5002|CrowdCitizenMale|0|0|0|0|0|0
 REC|npc|NPC_|0F5003|CrowdCitizen|0|0|0|0|0|0
-LOOKUP006 END marker=3 floor=6 terminal=4 lighting=3 race=1 npc=3
+LIT|0F6001|FxLightRedOmni|Omnidirectional|16|255|0|0|0000000000000|0|
+LIT|0F6002|FxLightShadowCast01|Shadow Spotlight|16|255|255|255|0000000000000|0|
+LIT|0F6003|FxLightOmniWarm|Omnidirectional|16|255|200|150|0000000000000|0|
+LIT|0F6004|FxLightOmniWhite|Omnidirectional|12|255|255|250|0000000000000|0|
+LIT|0F6005|FxLightOmniWhiteBig|Omnidirectional|200|255|255|255|0000000000000|0|
+LIT|0F6006|FxLightOmniLamp|Omnidirectional|16|255|255|255|0000000000000|0|Fx\FxLamp01.nif
+LIT|0F6007|FxLightOmniUnlit|Omnidirectional|16|255|255|255|0000100000000|0|
+LIT|0F6008|FxLightOmniWobble|Omnidirectional|16|255|255|255|0000000000000|0.3|
+LOOKUP006 END marker=3 floor=6 terminal=4 lighting=3 race=1 npc=3 seed=2 light=8

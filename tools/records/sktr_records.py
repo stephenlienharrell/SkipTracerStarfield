@@ -217,6 +217,14 @@ def spriggit_cli(a, cfg):
 
 def cmd_spriggit(a, cfg):
     sp = cfg["spriggit"]
+    if not a.cli and not os.environ.get("SKTR_SPRIGGIT"):
+        # Spriggit.CLI installs its translation package with "dotnet tool install", using the dotnet it finds through
+        # DOTNET_ROOT / PATH. Standalone (not after a build) neither pointed at the SDK, so it found the runtime-only
+        # system dotnet ("No .NET SDKs were found", bor b10). Point both at the configured SDK.
+        exe = Path(dotnet_exe(cfg))
+        if exe.is_file():
+            os.environ["DOTNET_ROOT"] = str(exe.parent)
+            os.environ["PATH"] = str(exe.parent) + os.pathsep + os.environ.get("PATH", "")
     try:
         rep = spriggit.run(spriggit_cli(a, cfg), repo_path(a.plugin), repo_path(a.work), a.data or cfg["bor"]["gameData"],
                            sp["version"], sp["package"], compare=repo_path(a.compare) if a.compare else None, update=a.update,

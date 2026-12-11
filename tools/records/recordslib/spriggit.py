@@ -89,11 +89,33 @@ def canonical_records(data: bytes, medium_masters=("SFBGS003.esm",)):
     return head, {k: sorted(((s, esp.canonical(f, enc)) for s, f in v), key=repr) for k, v in recs.items()}
 
 
+def plain_size(data: bytes) -> int:
+    """File size with every compressed record counted at its decompressed size (4-byte length + zlib stream replaced
+    by the data). Two writers may zlib the same NAVM data to a few bytes more or less (bor b10, WP-006: the CK's
+    navmeshes, 16704 vs 16701 bytes), so compressed records are compared by content, not by their packed size."""
+    import struct
+    pos, total = 0, 0
+    while pos + 24 <= len(data):
+        sig = data[pos:pos + 4]
+        size = struct.unpack_from("<I", data, pos + 4)[0]
+        if sig == b"GRUP":
+            total += 24
+            pos += 24
+            continue
+        flags = struct.unpack_from("<I", data, pos + 8)[0]
+        if flags & 0x00040000 and size >= 4:
+            total += 24 + struct.unpack_from("<I", data, pos + 24)[0]
+        else:
+            total += 24 + size
+        pos += 24 + size
+    return total + (len(data) - pos)
+
+
 def same_records(a: bytes, b: bytes, medium_masters=("SFBGS003.esm",)):
     """None when b holds the same records as a (order inside a group ignored, FormIDs by owner and object), else
     the reason."""
-    if len(a) != len(b):
-        return f"size {len(b)} != {len(a)}"
+    if len(a) != len(b) and plain_size(a) != plain_size(b):
+        return f"size {len(b)} != {len(a)} (uncompressed {plain_size(b)} != {plain_size(a)})"
     try:
         ha, ra = canonical_records(a, medium_masters)
         hb, rb = canonical_records(b, medium_masters)

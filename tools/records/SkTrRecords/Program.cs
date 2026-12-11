@@ -41,6 +41,11 @@ public static class Program
                             var carried = CellWriter.ImportNavmeshes(mod, plan, navFrom, Convert.ToUInt32(range[0], 16), Convert.ToUInt32(range[1], 16));
                             foreach (var (cell, ids) in carried)
                                 Console.WriteLine($"NAVMESH {cell} count={ids.Count} ids={string.Join(",", ids.Select(i => i.ToString("X6")))}");
+                            // The carried navmesh IDs lie above the planned records (the CK took them from the work
+                            // copy's NextObjectID), so the header must move past them as well; otherwise the .esp says
+                            // A1B while the "esm" re-encode writes max+1 and check_reencode fails on the TES4 header.
+                            var navMax = carried.SelectMany(c => c.Ids).DefaultIfEmpty(0u).Max();
+                            if (navMax + 1 > mod.ModHeader.Stats.NextFormID) mod.ModHeader.Stats.NextFormID = navMax + 1;
                         }
                         var next = Opt("--next-formid");
                         if (next != null) mod.ModHeader.Stats.NextFormID = Convert.ToUInt32(next, 16);

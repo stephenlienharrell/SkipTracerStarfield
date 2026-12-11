@@ -24,6 +24,7 @@ var
   Report: TStringList;
   HoldingCell: IInterface;
   Bad, Allowed: integer;
+  CellFoundText: string;
 
 function IsOurFile(name: string): boolean;
 begin
@@ -163,13 +164,15 @@ begin
   Bad := 0;
   Allowed := 0;
   FindCell;
+  // Ord(True) is -1 in JvInterpreter (WP-010 xedit-api notes), so the flag is written as text (bor b10 read CELL_FOUND=-1).
+  if Assigned(HoldingCell) then CellFoundText := '1' else CellFoundText := '0';
   if Assigned(HoldingCell) then
     for i := 0 to FileCount - 1 do begin
       f := FileByIndex(i);
       if IsOurFile(GetFileName(f)) then ScanFile(f);
     end;
   Report.Add('HOLDINGCELL_LINKS=' + IntToStr(Bad) + ' ALLOWED=' + IntToStr(Allowed) +
-    ' CELL_FOUND=' + IntToStr(Ord(Assigned(HoldingCell))));
+    ' CELL_FOUND=' + CellFoundText);
   Report.SaveToFile(ProgramPath + 'SkTr-reports\SkTr_ListHoldingCellLinks.txt');
   AddMessage('SkTr_ListHoldingCellLinks: ' + IntToStr(Bad) + ' link(s) outside debug records');
   Report.Free;

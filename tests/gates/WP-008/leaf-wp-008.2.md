@@ -21,20 +21,20 @@ Header notes: the WP-008 block is in tests/gates/WP-008/wp-008-block.md; the evi
   EXPECT: EVIDENCE SCRATCH SAVE OK
   EVIDENCE: pending
 
-- [ ] G4: acceptance TP-34: cgf against SkTrProto:Echo.Run with a hyphenated string and with the trailing arguments left out (and with all three) was tried in W08-MAIN and the cheat-sheet row cgf-namespaced records what the Papyrus log shows (needs PC free)
+- [x] G4: acceptance TP-34: cgf against SkTrProto:Echo.Run with a hyphenated string and with the trailing arguments left out (and with all three) was tried in W08-MAIN and the cheat-sheet row cgf-namespaced records what the Papyrus log shows (needs PC free)
   CHECK: node tools/gates/wp-008/check-evidence.mjs --mode cgf-echo
   EXPECT: EVIDENCE CGF ECHO RECORDED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=74e301c2a204e543d7609569a3fb6ab99f260cd9e95c86c0f9cda2b3a3a397b0; exit=0; EXPECT=matched; output-sha256=3302bd649739a48e69c458367a05e90904b3d0368349c7b9c5961cd6240f83ea; output-bytes=31; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [ ] G5: acceptance TP-17: whether a cgf call runs while the console is open or only after it closes is recorded (W08-C console visit 1, Stephen present; the order value in the Echo line decides it)
   CHECK: node tools/gates/wp-008/check-evidence.mjs --mode cgf-timing
   EXPECT: EVIDENCE CGF TIMING RECORDED
   EVIDENCE: pending
 
-- [ ] G6: acceptance TP-20: DumpPapyrusStacks and [Papyrus] bEnableProfiling were each tried in W08-MAIN and what each gives is recorded (dumpstacks.txt, script-logs.txt, profiling files; cheat-sheet rows agree) (needs PC free)
+- [x] G6: acceptance TP-20: DumpPapyrusStacks and [Papyrus] bEnableProfiling were each tried in W08-MAIN and what each gives is recorded (dumpstacks.txt, script-logs.txt, profiling files; cheat-sheet rows agree) (needs PC free)
   CHECK: node tools/gates/wp-008/check-evidence.mjs --mode stacks-prof
   EXPECT: EVIDENCE STACKS AND PROFILING RECORDED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=079e4f756aa256b16482972b0a4b27d8732271298b2abbd6228a18d3ea07f46e; exit=0; EXPECT=matched; output-sha256=f220b4f4ed10a688249a9b902b51ea898f2aecccba339c372e12534c80c9bf8b; output-bytes=62; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [ ] G7: acceptance FH-12 recheck (methods): Game.PassTime from OnTimer, set timescale over a timed wait, set GameHour and set GameDaysPassed by console, a bed sleep started by script and the wait menu by Stephen's keypress are each recorded with GameDaysPassed before and after and whether a StartTimerGameTime timer fired
   CHECK: node tools/gates/wp-008/check-evidence.mjs --mode time-tried
@@ -46,10 +46,10 @@ Header notes: the WP-008 block is in tests/gates/WP-008/wp-008-block.md; the evi
   EXPECT: CHEATSHEET TIME ROW OK
   EVIDENCE: pending
 
-- [ ] G9: acceptance (wait-place ratios): both wait places of tests/pc/travel-loop.md (W1 Lodge, W2 Akila bar) have their local-to-universal ratio from SkTr_FH12.Dump lines (runs W08-W1, W08-W2; needs PC free), and docs/parts/WP-008/travel-loop-ratios.md gives the same numbers
+- [x] G9: acceptance (wait-place ratios): both wait places of tests/pc/travel-loop.md (W1 Lodge, W2 Akila bar) have their local-to-universal ratio from SkTr_FH12.Dump lines (runs W08-W1, W08-W2; needs PC free), and docs/parts/WP-008/travel-loop-ratios.md gives the same numbers
   CHECK: node tools/gates/wp-008/check-evidence.mjs --mode ratio
   EXPECT: EVIDENCE RATIOS OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ae2fb39b6d6e6f8ba4504d12813b8e02643aa7a6beabe9e3526aa194307ce370; exit=0; EXPECT=matched; output-sha256=c99256cfaec147c3c4bdfca93759df4ca2ef001f918a21b4cba90c3b912edc23; output-bytes=43; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=2a4821f77b01/18 entries
 
 - [ ] G10: acceptance FH-10 (unattended start): a run with no computer-use action reached its state from the per-run sStartingConsoleCommand=bat sktr_<ID> (coc; and load in W08-LOAD), started the throwaway sequence, logged its steps and END, reached DONE, has its shell captures recorded with SHA-256 and ended by itself (needs PC free)
   CHECK: node tools/gates/wp-008/check-evidence.mjs --mode unattended

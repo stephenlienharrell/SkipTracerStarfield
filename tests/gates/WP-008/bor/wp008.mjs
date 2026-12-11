@@ -237,7 +237,7 @@ export function gameCommand(def, batFile, outDir, hook) {
   return { prog: "powershell", argv: ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", W.join(REPO_ROOT, "tools", "pc", "sktr_game.ps1"), ...ps] };
 }
 function shotCommand(id, name, hook) {
-  const a = [id, name, "--epoch", "WP008", "--window", "Starfield.exe"];
+  const a = [id, name, "--epoch", "E1", "--window", "Starfield.exe"];
   if (hook) {
     const h = splitCmd(hook);
     return { prog: h[0], argv: [...h.slice(1), ...a] };
@@ -432,7 +432,7 @@ export function libraryDoc(metas) {
   const head = [
     "# WP-008 save library rows (merged into tests/save-library.md by the orchestrator)",
     "",
-    "One row per WP-008 save. `NEW`, `TUT-1`, `TUT-2` (profile `SkTr-vanilla`) and `NEW-BASE` (profile `SkTr-base`) are made by Stephen at the PC by play (MASTER-PLAN §1.2 N25; plan/03 §7.3);",
+    "One row per WP-008 save. `NEW`, `TUT-1`, `TUT-2` (profile `SkTr-vanilla`) and `NEW-BASE` (profile `SkTr-base`) are made by Stephen at the PC by play (MASTER-PLAN Â§1.2 N25; plan/03 Â§7.3);",
     "until he has made one its row says `not made` and has no hash. No console-built save ever takes these names.",
     "Rows are written by `node tests/gates/WP-008/bor/wp008.mjs library-doc` from each folder's `meta.json`;",
     "`tools/gates/wp-008/check-save-index.mjs` compares every hash with a listing of `E:\\SkipTracerDev\\SaveLibrary\\`.",

@@ -43,31 +43,36 @@
  "shots": [
   {
    "name": "W08-MAIN-main-end",
-   "utc": "2026-12-10T20:54:12.312Z",
-   "exit": 2,
-   "path": null,
-   "sha256": null,
-   "out": "ERROR: bad epoch 'WP008' (E1, E2 ...)"
+   "utc": "2026-12-11T07:48:51.992Z",
+   "exit": 0,
+   "path": "E:\\SkipTracerDev\\evidence\\E1\\W08-W08-MAIN-main-end.png",
+   "sha256": "5c53a69956c4beff9dca778c7200866c92a07bf170de6e494eea488971375ff2",
+   "out": "SHOT E:\\SkipTracerDev\\evidence\\E1\\W08-W08-MAIN-main-end.png via=printwindow size=1302x776 nonblack=0.972 sha256=5c53a69956c4beff9dca778c7200866c92a07bf170de6e494eea488971375ff2"
   },
   {
    "name": "W08-MAIN-bed-after-activate",
-   "utc": "2026-12-10T20:54:18.349Z",
-   "exit": 2,
-   "path": null,
-   "sha256": null,
-   "out": "ERROR: bad epoch 'WP008' (E1, E2 ...)"
+   "utc": "2026-12-11T07:48:58.249Z",
+   "exit": 0,
+   "path": "E:\\SkipTracerDev\\evidence\\E1\\W08-W08-MAIN-bed-after-activate.png",
+   "sha256": "9100ba006e9829a1697d7082f34cd1f70e099307e4a37523030c2dcd277860c1",
+   "out": "SHOT E:\\SkipTracerDev\\evidence\\E1\\W08-W08-MAIN-bed-after-activate.png via=printwindow size=1302x776 nonblack=0.972 sha256=9100ba006e9829a1697d7082f34cd1f70e099307e4a37523030c2dcd277860c1"
   }
  ],
  "console_bats": [],
  "notes": [],
- "started_utc": "2026-12-10T20:53:03.641Z",
- "finished_utc": "2026-12-10T20:55:01.108Z",
- "elapsed_s": 117,
+ "started_utc": "2026-12-11T07:47:42.195Z",
+ "finished_utc": "2026-12-11T07:49:37.025Z",
+ "elapsed_s": 115,
  "exit_code": 7,
- "papyrus_lines": 3053,
+ "papyrus_lines": 3038,
  "profiling_files": [
   {
    "rel": "Profiling\\Script_SkTrProto_W08Main.0.log",
+   "size": 17513,
+   "sha256": "b17b53ceeea512c60c30ae1e721b3e7d87d86cf77c5f7cdb77d3f88906ea6dcd"
+  },
+  {
+   "rel": "Profiling\\Script_SkTrProto_W08Main.1.log",
    "size": 17513,
    "sha256": "2ca7dab3fe85ee81919feaaa6688f568a1a73c94fa6f9323853240bbdfe71adb"
   }
@@ -84,16 +89,16 @@
  },
  "new_saves": [
   {
-   "name": "Autosave1_00000000M506C61796572_000000_20261210205403_7_0_4.sfs",
-   "size": 947600,
-   "sha256": "fcb94df0e6df242824c70236c3e9516769850e6738ab6caea9347b1f3cdb5532"
+   "name": "Autosave1_00000000M506C61796572_000000_20261211074842_7_0_4.sfs",
+   "size": 936800,
+   "sha256": "2d77dc63f8f6e5daf4f49bcdb46023223c8cc590f64aec549ce3e97e36b5cee5"
   },
   {
-   "name": "Autosave2_00000000M506C61796572_000000_20261210205408_7_0_4.sfs",
-   "size": 946768,
-   "sha256": "c2f467e8b873d2cb836e0544bf0272a733d6829e057a389125c4f2b6c1598590"
+   "name": "Autosave2_00000000M506C61796572_000000_20261211074846_7_0_4.sfs",
+   "size": 936080,
+   "sha256": "95a0c39cf99787e260457d7961cc6e4a1fbf334eddd83ce67c5b13d9cd6d79a4"
   }
  ],
  "scratch_made": false,
- "done_line": "[14:54:15] SKTR|DONE|W08-Main|fail=0|loads=0"
+ "done_line": "[01:48:53] SKTR|DONE|W08-Main|fail=0|loads=0"
 }

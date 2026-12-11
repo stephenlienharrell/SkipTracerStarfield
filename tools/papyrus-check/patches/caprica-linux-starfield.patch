@@ -1,0 +1,701 @@
+diff --git a/Caprica/common/AsmUtils.h b/Caprica/common/AsmUtils.h
+index 8803c9e..e3c0724 100644
+--- a/Caprica/common/AsmUtils.h
++++ b/Caprica/common/AsmUtils.h
+@@ -6,7 +6,9 @@
+ 
+ #include <common/sse2neon.h>
+ 
+-#else
++#elif defined(_MSC_VER)
+ #include <intrin.h>
++#else
++#include <x86intrin.h>
+ #endif
+ 
+diff --git a/Caprica/common/CapricaInputFile.cpp b/Caprica/common/CapricaInputFile.cpp
+index ca8d0e8..48e9966 100644
+--- a/Caprica/common/CapricaInputFile.cpp
++++ b/Caprica/common/CapricaInputFile.cpp
+@@ -3,6 +3,7 @@
+ #include <common/CapricaConfig.h>
+ #include <common/FSUtils.h>
+ #include <common/parser/PapyrusProject.h>
++#include <algorithm>
+ #include <filesystem>
+ 
+ namespace caprica {
+diff --git a/Caprica/common/CapricaJobManager.cpp b/Caprica/common/CapricaJobManager.cpp
+index b2d346d..beeb7f3 100644
+--- a/Caprica/common/CapricaJobManager.cpp
++++ b/Caprica/common/CapricaJobManager.cpp
+@@ -75,6 +75,13 @@ bool CapricaJobManager::tryDeque(CapricaJob** retJob) {
+     *retJob = fron;
+     return true;
+   }
++  // linux port (Skip Tracer WP-200): a job that already ran through await() (the
++  // serial path runs read jobs that way) must not end the drain while later jobs
++  // are still queued; hand back a job that has run (tryRun is then a no-op).
++  if (next != nullptr) {
++    *retJob = fron;
++    return true;
++  }
+   return false;
+ }
+ 
+diff --git a/Caprica/common/FSUtils.cpp b/Caprica/common/FSUtils.cpp
+index 3ce777a..174e3c9 100644
+--- a/Caprica/common/FSUtils.cpp
++++ b/Caprica/common/FSUtils.cpp
+@@ -2,12 +2,15 @@
+ 
+ #include <fcntl.h>
+ 
+-#ifdef __APPLE__
++#if defined(__APPLE__)
+ #include <sys/uio.h>
+-#else
++#elif defined(_WIN32)
+ #include <io.h>
++#else
++#include <unistd.h>
+ #endif
+ 
++#include <algorithm>
+ #include <cstring>
+ #include <filesystem>
+ #include <future>
+diff --git a/Caprica/common/OSUtils.cpp b/Caprica/common/OSUtils.cpp
+index c994329..cb6a9b5 100644
+--- a/Caprica/common/OSUtils.cpp
++++ b/Caprica/common/OSUtils.cpp
+@@ -41,8 +41,7 @@ void debugBreak() {
+   if (IsDebuggerPresent())
+     __debugbreak();
+ #else
+-  if (ptrace(PTRACE_TRACEME, 0, reinterpret_cast<caddr_t>(1), 0) == -1)
+-    raise(SIGTRAP);
++  // linux port (Skip Tracer WP-200): no debugger probe; an internal error just continues to its throw.
+ #endif
+ }
+ 
+@@ -56,7 +55,7 @@ std::string getUserName() {
+ #else
+   char userNameBuf[256];
+   if (getlogin_r(userNameBuf, sizeof(userNameBuf)) != 0)
+-    throw std::runtime_error("Failed to get the user name!");
++    return {"user"}; // linux port (Skip Tracer WP-200): containers have no login name
+   return {userNameBuf};
+ #endif
+ }
+@@ -65,7 +64,7 @@ int openFile(const char *path, int flags, int mode) {
+ #ifdef _WIN32
+   return _open(path, _O_BINARY | _O_SEQUENTIAL | flags, mode);
+ #else
+-  return open(path, flags);
++  return open(path, flags, mode);
+ #endif
+ }
+ 
+diff --git a/Caprica/main.cpp b/Caprica/main.cpp
+index b9f0089..da6013d 100644
+--- a/Caprica/main.cpp
++++ b/Caprica/main.cpp
+@@ -380,7 +380,7 @@ int main(int argc, char *argv[]) {
+     caprica::CapricaReportingContext::breakIfDebugging();
+     return -1;
+   }
+-  if (conf::Papyrus::game == caprica::GameID::Starfield) {
++  if (false) { // WP-200 port: final Starfield syntax is implemented, no experimental banner
+     std::cout << "**** WARNING! ****" << std::endl;
+     std::cout << "The syntax for new features in Starfield (Guard, TryGuard, GetMatchingStructs) is experimental."
+               << std::endl;
+diff --git a/Caprica/papyrus/PapyrusCompilationContext.cpp b/Caprica/papyrus/PapyrusCompilationContext.cpp
+index 6cd92ba..5c4e963 100644
+--- a/Caprica/papyrus/PapyrusCompilationContext.cpp
++++ b/Caprica/papyrus/PapyrusCompilationContext.cpp
+@@ -130,10 +130,13 @@ std::string_view findScriptName(const std::string_view& data, const std::string_
+     if (next == std::string_view::npos)
+       next = data.size() - 1;
+     auto line = data.substr(last, next - last);
+-    auto begin = line.find_first_not_of(" \t");
+-    if (caselessEq(line.substr(begin, startstring.size()), startstring)) {
++    auto begin = line.find_first_not_of(" \t\r");
++    // linux port (Skip Tracer WP-200): skip blank lines (npos threw in substr) and stop names at '\r'
++    if (begin != std::string_view::npos && caselessEq(line.substr(begin, startstring.size()), startstring)) {
+       auto first = line.find_first_not_of(" \t", startstring.size() + begin);
+-      return line.substr(first, line.find_first_of(" \t", first) - first);
++      if (first == std::string_view::npos)
++        return {};
++      return line.substr(first, line.find_first_of(" \t\r", first) - first);
+     }
+     last = next + 1;
+   }
+@@ -618,6 +621,12 @@ bool PapyrusCompilationContext::tryFindType(const identifier_ref& baseNamespace,
+                                             const identifier_ref& typeName,
+                                             PapyrusCompilationNode** retNode,
+                                             identifier_ref* retStructName) {
++  // WP-200 port: the CK compiler (4.7.0.5) resolves an unqualified name in the root namespace
++  // before the script's own namespace: SkTr:Log calls Debug.Trace while SkTr:Debug exists, and the
++  // CK compiled it to the native Debug.Trace (Skip Tracer WP-005 bor evidence). Root first, then
++  // the script's namespace outwards, as before.
++  if (rootNamespace.tryFindType(typeName, retNode, retStructName))
++    return true;
+   const PapyrusNamespace* curNamespace = nullptr;
+   if (!rootNamespace.tryFindNamespace(baseNamespace, &curNamespace))
+     return false;
+diff --git a/Caprica/papyrus/PapyrusLockParameter.h b/Caprica/papyrus/PapyrusLockParameter.h
+index 686e2bb..561b452 100644
+--- a/Caprica/papyrus/PapyrusLockParameter.h
++++ b/Caprica/papyrus/PapyrusLockParameter.h
+@@ -30,7 +30,10 @@ struct PapyrusLockParameter final {
+ 
+   void semantic(PapyrusResolutionContext* ctx) {
+     auto id = ctx->resolveIdentifier(PapyrusIdentifier::Unresolved(location, name));
+-    assert(id.type == PapyrusIdentifierType::Guard);
++    if (id.type != PapyrusIdentifierType::Guard) {
++      ctx->reportingContext.error(location, "'{}' is not a guard!", name);
++      return;
++    }
+     guard = id.res.guard;
+     // guard = const_cast<PapyrusGuard*>(id.res.guard);
+   }
+diff --git a/Caprica/papyrus/PapyrusResolutionContext.cpp b/Caprica/papyrus/PapyrusResolutionContext.cpp
+index 2aba3ae..9938836 100644
+--- a/Caprica/papyrus/PapyrusResolutionContext.cpp
++++ b/Caprica/papyrus/PapyrusResolutionContext.cpp
+@@ -77,6 +77,10 @@ bool PapyrusResolutionContext::canExplicitlyCast(CapricaFileLocation loc,
+         return isObjectSomeParentOf(dest.resolved.obj, src.resolved.obj);
+       return false;
+     case PapyrusType::Kind::Array:
++      // WP-200 port: the CK compiler accepts an explicit cast of a Var[] to an array of any type
++      // (vanilla RQ_DeliverScript casts a custom event's akArgs to DefaultGroupSpawnQuestScript:SpawnEventArgs[]).
++      if (src.type == PapyrusType::Kind::Array && src.getElementType().type == PapyrusType::Kind::Var)
++        return true;
+       if (src.type == PapyrusType::Kind::Array && src.getElementType().type == PapyrusType::Kind::ResolvedObject &&
+           dest.getElementType().type == PapyrusType::Kind::ResolvedObject) {
+         // TODO: New in starfield, downcasting arrays of objects is allowed if explicit (VERIFY)
+@@ -669,9 +673,9 @@ PapyrusIdentifier PapyrusResolutionContext::tryResolveFunctionIdentifier(const P
+       fk = PapyrusBuiltinArrayFunctionKind::Remove;
+     } else if (idEq(ident.res.name, "removelast")) {
+       fk = PapyrusBuiltinArrayFunctionKind::RemoveLast;
+-    } else if (idEq(ident.res.name, "getmatchingstructs")) {
++    } else if (idEq(ident.res.name, "getallmatchingstructs")) {
++      // final Starfield name (WP-200 port; the experimental name GetMatchingStructs is not a CK function)
+       fk = PapyrusBuiltinArrayFunctionKind::GetMatchingStructs;
+-      reportingContext.warning_W6001_Experimental_Syntax_ArrayGetAllMatchingStructs(ident.location);
+     } else {
+       reportingContext.fatal(ident.location,
+                              "Unknown function '{}' called on an array expression!",
+diff --git a/Caprica/papyrus/PapyrusUserFlags.h b/Caprica/papyrus/PapyrusUserFlags.h
+index d10646e..46f12a1 100644
+--- a/Caprica/papyrus/PapyrusUserFlags.h
++++ b/Caprica/papyrus/PapyrusUserFlags.h
+@@ -21,6 +21,11 @@ struct PapyrusUserFlags final {
+   bool isDebugOnly { false };
+   bool isGlobal { false };
+   bool isNative { false };
++  // final Starfield access modifiers (WP-200 port)
++  bool isProtected { false };
++  bool isSelfOnly { false };
++  bool isPrivate { false };
++  bool isInternal { false };
+ 
+   explicit PapyrusUserFlags() = default;
+   PapyrusUserFlags(const PapyrusUserFlags&) = default;
+diff --git a/Caprica/papyrus/expressions/PapyrusExpression.h b/Caprica/papyrus/expressions/PapyrusExpression.h
+index 5fb4f34..31d1b83 100644
+--- a/Caprica/papyrus/expressions/PapyrusExpression.h
++++ b/Caprica/papyrus/expressions/PapyrusExpression.h
+@@ -19,6 +19,7 @@ struct PapyrusLiteralExpression;
+ struct PapyrusMemberAccessExpression;
+ struct PapyrusParentExpression;
+ struct PapyrusCastExpression;
++struct PapyrusSelfExpression;
+ 
+ struct PapyrusExpression abstract {
+   const CapricaFileLocation location;
+@@ -41,6 +42,7 @@ struct PapyrusExpression abstract {
+   virtual PapyrusMemberAccessExpression* asMemberAccessExpression() { return nullptr; }
+   virtual PapyrusParentExpression* asParentExpression() { return nullptr; }
+   virtual PapyrusCastExpression* asCastExpression() { return nullptr; }
++  virtual PapyrusSelfExpression* asSelfExpression() { return nullptr; }
+ };
+ 
+ }}}
+diff --git a/Caprica/papyrus/expressions/PapyrusFunctionCallExpression.cpp b/Caprica/papyrus/expressions/PapyrusFunctionCallExpression.cpp
+index c73e715..655856f 100644
+--- a/Caprica/papyrus/expressions/PapyrusFunctionCallExpression.cpp
++++ b/Caprica/papyrus/expressions/PapyrusFunctionCallExpression.cpp
+@@ -4,6 +4,7 @@
+ 
+ #include <papyrus/expressions/PapyrusLiteralExpression.h>
+ #include <papyrus/expressions/PapyrusParentExpression.h>
++#include <papyrus/expressions/PapyrusSelfExpression.h>
+ #include <papyrus/PapyrusFunction.h>
+ #include <papyrus/PapyrusObject.h>
+ 
+@@ -153,6 +154,30 @@ void PapyrusFunctionCallExpression::semantic(PapyrusResolutionContext* ctx, Papy
+   // TODO: Maybe pass baseExpression now that it's being passed to us?
+   function = ctx->resolveFunctionIdentifier(PapyrusType::None(location), function);
+ 
++  // final Starfield access modifiers (Skip Tracer WP-200 port; rules inferred from the vanilla
++  // declarations and checked against the whole vanilla corpus and the CK compiler on bor):
++  //   SelfOnly  - the call must be made on Self (no base, Self or Parent)
++  //   Protected - the caller must be the declaring script or a script that extends it
++  //   Private   - the caller must be the declaring script
++  if (function.type == PapyrusIdentifierType::Function && function.res.func && ctx->object) {
++    auto fn = function.res.func;
++    auto owner = fn->parentObject;
++    if (fn->userFlags.isSelfOnly && baseExpression && !baseExpression->asSelfExpression() &&
++        !baseExpression->asParentExpression()) {
++      ctx->reportingContext.error(location, "Function '{}' is SelfOnly and can only be called on Self!", fn->name);
++    }
++    if (owner && fn->userFlags.isPrivate && !idEq(ctx->object->name, owner->name)) {
++      ctx->reportingContext.error(location, "Function '{}' is Private to '{}'!", fn->name, owner->name);
++    } else if (owner && fn->userFlags.isProtected &&
++               !PapyrusResolutionContext::isObjectSomeParentOf(ctx->object, owner)) {
++      ctx->reportingContext.error(location,
++                                  "Function '{}' is Protected and can only be called from '{}' or a script that "
++                                  "extends it!",
++                                  fn->name,
++                                  owner->name);
++    }
++  }
++
+   if (function.type == PapyrusIdentifierType::BuiltinArrayFunction) {
+     for (auto a : arguments) {
+       a->value->semantic(ctx);
+@@ -336,7 +361,8 @@ void PapyrusFunctionCallExpression::semantic(PapyrusResolutionContext* ctx, Papy
+         getArgs("RemoveLast", 0);
+         return;
+       case PapyrusBuiltinArrayFunctionKind::GetMatchingStructs: {
+-        getArgs("GetMatchingStructs", 3, 4);
++        // GetAllMatchingStructs(asMemberName, aValue, aiStartIndex = 0, aiCount = -1) (WP-200 port)
++        getArgs("GetAllMatchingStructs", 2, 4);
+         if (args[0]->value->resultType().type != PapyrusType::Kind::String) {
+           ctx->reportingContext.fatal(location,
+                                       "Expected the literal name of the struct member as a string to compare against!");
+@@ -358,6 +384,12 @@ void PapyrusFunctionCallExpression::semantic(PapyrusResolutionContext* ctx, Papy
+         }
+         args[1]->value = ctx->coerceExpression(args[1]->value, elemType);
+ 
++        if (arguments.size() == 2) {
++          auto p = ctx->allocator->make<Parameter>();
++          p->value = ctx->allocator->make<PapyrusLiteralExpression>(location, PapyrusValue::Integer(location, 0));
++          arguments.push_back(p);
++          args[2] = p;
++        }
+         args[2]->value = ctx->coerceExpression(args[2]->value, PapyrusType::Int(args[2]->value->location));
+         if (arguments.size() == 3) {
+           auto p = ctx->allocator->make<Parameter>();
+@@ -400,6 +432,14 @@ void PapyrusFunctionCallExpression::semantic(PapyrusResolutionContext* ctx, Papy
+           return true;
+       return false;
+     };
++    // WP-200 port: too many arguments was not detected and crashed in lockstepIterate below.
++    if (arguments.size() > function.res.func->parameters.size()) {
++      ctx->reportingContext.fatal(location,
++                                  "Too many arguments passed to '{}': {} given, it takes {}!",
++                                  function.res.func->name,
++                                  arguments.size(),
++                                  function.res.func->parameters.size());
++    }
+     if (arguments.size() != function.res.func->parameters.size() || hasNamedArgs()) {
+       // We may have default args to fill in.
+       IntrusiveLinkedList<Parameter> newArgs;
+diff --git a/Caprica/papyrus/expressions/PapyrusSelfExpression.h b/Caprica/papyrus/expressions/PapyrusSelfExpression.h
+index 3c11b86..64203ff 100644
+--- a/Caprica/papyrus/expressions/PapyrusSelfExpression.h
++++ b/Caprica/papyrus/expressions/PapyrusSelfExpression.h
+@@ -31,6 +31,7 @@ struct PapyrusSelfExpression final : public PapyrusExpression {
+   }
+ 
+   virtual PapyrusType resultType() const override { return type; }
++  virtual PapyrusSelfExpression* asSelfExpression() override { return this; }
+ };
+ 
+ }}}
+diff --git a/Caprica/papyrus/parser/PapyrusLexer.cpp b/Caprica/papyrus/parser/PapyrusLexer.cpp
+index fd84c03..14c541c 100644
+--- a/Caprica/papyrus/parser/PapyrusLexer.cpp
++++ b/Caprica/papyrus/parser/PapyrusLexer.cpp
+@@ -103,6 +103,17 @@ static const std::unordered_map<TokenType, std::string_view> prettyTokenTypeName
+   { TokenType::kGuard,           "Guard"                },
+   { TokenType::kEndGuard,        "EndGuard"             },
+   { TokenType::kTryGuard,        "TryGuard"             },
++  { TokenType::kLockGuard, "LockGuard" },
++  { TokenType::kEndLockGuard, "EndLockGuard" },
++  { TokenType::kTryLockGuard, "TryLockGuard" },
++  { TokenType::kEndTryLockGuard, "EndTryLockGuard" },
++  { TokenType::kElseTryLockGuard, "ElseTryLockGuard" },
++  { TokenType::kProtectsFunctionLogic, "ProtectsFunctionLogic" },
++  { TokenType::kRequiresGuard, "RequiresGuard" },
++  { TokenType::kProtected, "Protected" },
++  { TokenType::kSelfOnly, "SelfOnly" },
++  { TokenType::kPrivate, "Private" },
++  { TokenType::kInternal, "Internal" },
+ 
+  // language extensions
+   { TokenType::kBreak,           "Break"                },
+@@ -213,8 +224,17 @@ static const caseless_unordered_identifier_ref_map<TokenType> keywordMap {
+  // Starfield
+   // TODO: Verify starfield syntax
+   { "guard",           TokenType::kGuard          },
+-  { "endguard",        TokenType::kEndGuard       },
+-  { "tryguard",        TokenType::kTryGuard       },
++  { "lockguard", TokenType::kLockGuard },
++  { "endlockguard", TokenType::kEndLockGuard },
++  { "trylockguard", TokenType::kTryLockGuard },
++  { "endtrylockguard", TokenType::kEndTryLockGuard },
++  { "elsetrylockguard", TokenType::kElseTryLockGuard },
++  { "protectsfunctionlogic", TokenType::kProtectsFunctionLogic },
++  { "requiresguard", TokenType::kRequiresGuard },
++  { "protected", TokenType::kProtected },
++  { "selfonly", TokenType::kSelfOnly },
++  { "private", TokenType::kPrivate },
++  { "internal", TokenType::kInternal },
+ };
+ 
+ // Language extension keywords
+diff --git a/Caprica/papyrus/parser/PapyrusLexer.h b/Caprica/papyrus/parser/PapyrusLexer.h
+index 222abe2..ef964b2 100644
+--- a/Caprica/papyrus/parser/PapyrusLexer.h
++++ b/Caprica/papyrus/parser/PapyrusLexer.h
+@@ -115,6 +115,18 @@ enum class TokenType : int32_t {
+   kGuard,
+   kEndGuard,
+   kTryGuard,
++  // final Starfield syntax (Creation Kit 1.16 compiler 4.7; Skip Tracer WP-200 port)
++  kLockGuard,
++  kEndLockGuard,
++  kTryLockGuard,
++  kEndTryLockGuard,
++  kElseTryLockGuard,
++  kProtectsFunctionLogic,
++  kRequiresGuard,
++  kProtected,
++  kSelfOnly,
++  kPrivate,
++  kInternal,
+ 
+   // Language extension keywords
+   kBreak,
+@@ -136,7 +148,7 @@ enum class TokenType : int32_t {
+ constexpr TokenType SKYRIM_MAX_KEYWORD = TokenType::kWhile;
+ constexpr TokenType FALLOUT4_MAX_KEYWORD = TokenType::kVar;
+ constexpr TokenType FALLOUT76_MAX_KEYWORD = FALLOUT4_MAX_KEYWORD;
+-constexpr TokenType STARFIELD_MAX_KEYWORD = TokenType::kTryGuard;
++constexpr TokenType STARFIELD_MAX_KEYWORD = TokenType::kInternal;
+ 
+ constexpr bool keywordIsLanguageExtension(TokenType tp) {
+   return tp >= TokenType::kBreak && tp <= TokenType::kTo;
+diff --git a/Caprica/papyrus/parser/PapyrusParser.cpp b/Caprica/papyrus/parser/PapyrusParser.cpp
+index 48874a0..c0569e7 100644
+--- a/Caprica/papyrus/parser/PapyrusParser.cpp
++++ b/Caprica/papyrus/parser/PapyrusParser.cpp
+@@ -205,6 +205,7 @@ PapyrusObject* PapyrusParser::parseObject(PapyrusScript* script) {
+         consume();
+         auto guard = alloc->make<PapyrusGuard>(cur.location, obj);
+         guard->name = expectConsumeIdentRef();
++        maybeConsume(TokenType::kProtectsFunctionLogic);
+         expectConsumeEOLs();
+         obj->guards.push_back(guard);
+         break;
+@@ -576,45 +577,33 @@ statements::PapyrusStatement* PapyrusParser::parseStatement(PapyrusFunction* fun
+       return ret;
+     }
+ 
+-    case TokenType::kGuard: {
+-      reportingContext.warning_W6002_Experimental_Syntax_Lock(cur.location);
+-
++    case TokenType::kGuard:
++      // final Starfield syntax (WP-200 port): guards are declared at script level only
++      reportingContext.fatal(cur.location, "Guard declarations are only allowed at script level!");
++    case TokenType::kLockGuard: {
++      // LockGuard <guard>[, <guard>...]  or  LockGuard(<guard>[, ...])  ...  EndLockGuard
+       auto ret = alloc->make<statements::PapyrusGuardStatement>(consumeLocation());
+-
+-      if (cur.type == TokenType::EOL)
+-        reportingContext.fatal(cur.location, "Syntax error: Guard statement with no guards specified!");
+-      else if (cur.type != TokenType::Identifier)
+-        reportingContext.fatal(cur.location, "Syntax error: Incorrect Guard Statement");
+-      size_t idx = 0;
+-      do {
+-        maybeConsume(TokenType::Comma);
+-        auto guard = alloc->make<PapyrusLockParameter>(cur.location, idx++);
+-        guard->name = expectConsumeIdentRef();
+-        ret->lockParams.push_back(guard);
+-      } while (cur.type == TokenType::Comma);
++      parseLockGuardList(ret->lockParams, "LockGuard");
+       expectConsumeEOLs();
+-      while (!maybeConsume(TokenType::kEndGuard))
++      while (!maybeConsume(TokenType::kEndLockGuard))
+         ret->body.push_back(parseStatement(func));
+       expectConsumeEOLs();
+       return ret;
+     }
+-    case TokenType::kTryGuard: {
+-      reportingContext.warning_W6003_Experimental_Syntax_TryLock(cur.location);
++    case TokenType::kTryLockGuard: {
++      // TryLockGuard <guard>[, ...]  ...  [Else  ...]  EndTryLockGuard
+       auto ret = alloc->make<statements::PapyrusTryGuardStatement>(consumeLocation());
+-      if (cur.type == TokenType::EOL)
+-        reportingContext.fatal(cur.location, "Syntax error: TryGuard statement with no guards specified!");
+-      else if (cur.type != TokenType::Identifier)
+-        reportingContext.fatal(cur.location, "Syntax error: Incorrect TryGuard Statement");
+-      size_t idx = 0;
+-      do {
+-        maybeConsume(TokenType::Comma);
+-        auto guard = alloc->make<PapyrusLockParameter>(cur.location, idx++);
+-        guard->name = expectConsumeIdentRef();
+-        ret->lockParams.push_back(guard);
+-      } while (cur.type == TokenType::Comma);
++      parseLockGuardList(ret->lockParams, "TryLockGuard");
+       expectConsumeEOLs();
+-      while (!maybeConsume(TokenType::kEndGuard))
++      while (cur.type != TokenType::kElse && cur.type != TokenType::kEndTryLockGuard)
+         ret->body.push_back(parseStatement(func));
++      if (maybeConsume(TokenType::kElse)) {
++        expectConsumeEOLs();
++        ret->hasElse = true;
++        while (cur.type != TokenType::kEndTryLockGuard)
++          ret->elseBody.push_back(parseStatement(func));
++      }
++      expectConsume(TokenType::kEndTryLockGuard);
+       expectConsumeEOLs();
+       return ret;
+     }
+@@ -1259,6 +1248,21 @@ PapyrusValue PapyrusParser::expectConsumePapyrusValue() {
+   }
+ }
+ 
++void PapyrusParser::parseLockGuardList(IntrusiveLinkedList<PapyrusLockParameter>& params, const char* what) {
++  bool paren = maybeConsume(TokenType::LParen);
++  if (cur.type != TokenType::Identifier)
++    reportingContext.fatal(cur.location, "Syntax error: {} statement with no guards specified!", what);
++  size_t idx = 0;
++  do {
++    maybeConsume(TokenType::Comma);
++    auto guard = alloc->make<PapyrusLockParameter>(cur.location, idx++);
++    guard->name = expectConsumeIdentRef();
++    params.push_back(guard);
++  } while (cur.type == TokenType::Comma);
++  if (paren)
++    expectConsume(TokenType::RParen);
++}
++
+ PapyrusUserFlags PapyrusParser::maybeConsumeUserFlags(CapricaUserFlagsDefinition::ValidLocations validLocs) {
+   PapyrusUserFlags flags;
+   while (cur.type != TokenType::END) {
+@@ -1292,6 +1296,33 @@ PapyrusUserFlags PapyrusParser::maybeConsumeUserFlags(CapricaUserFlagsDefinition
+         flags.isNative = true;
+         consume();
+         break;
++      case TokenType::kProtected:
++        flags.isProtected = true;
++        consume();
++        break;
++      case TokenType::kSelfOnly:
++        flags.isSelfOnly = true;
++        consume();
++        break;
++      case TokenType::kPrivate:
++        flags.isPrivate = true;
++        consume();
++        break;
++      case TokenType::kInternal:
++        flags.isInternal = true;
++        consume();
++        break;
++      case TokenType::kRequiresGuard: {
++        // RequiresGuard(<guard>[, <guard>...]) on a variable, property or function
++        consume();
++        expectConsume(TokenType::LParen);
++        do {
++          maybeConsume(TokenType::Comma);
++          expectConsumeIdentRef();
++        } while (cur.type == TokenType::Comma);
++        expectConsume(TokenType::RParen);
++        break;
++      }
+       case TokenType::Identifier:
+       case TokenType::kDefault: {
+         auto loc = cur.location;
+diff --git a/Caprica/papyrus/parser/PapyrusParser.h b/Caprica/papyrus/parser/PapyrusParser.h
+index deb021a..9f3da44 100644
+--- a/Caprica/papyrus/parser/PapyrusParser.h
++++ b/Caprica/papyrus/parser/PapyrusParser.h
+@@ -6,6 +6,7 @@
+ #include <common/CapricaUserFlagsDefinition.h>
+ 
+ #include <papyrus/expressions/PapyrusExpression.h>
++#include <papyrus/PapyrusLockParameter.h>
+ #include <papyrus/PapyrusScript.h>
+ #include <papyrus/parser/PapyrusLexer.h>
+ #include <papyrus/statements/PapyrusStatement.h>
+@@ -48,6 +49,7 @@ private:
+ 
+   PapyrusType expectConsumePapyrusType();
+   PapyrusValue expectConsumePapyrusValue();
++  void parseLockGuardList(IntrusiveLinkedList<PapyrusLockParameter>& params, const char* what);
+   PapyrusUserFlags maybeConsumeUserFlags(CapricaUserFlagsDefinition::ValidLocations location);
+ 
+   ALWAYS_INLINE
+diff --git a/Caprica/papyrus/statements/PapyrusGuardStatement.cpp b/Caprica/papyrus/statements/PapyrusGuardStatement.cpp
+index c1cce9c..2ce21b7 100644
+--- a/Caprica/papyrus/statements/PapyrusGuardStatement.cpp
++++ b/Caprica/papyrus/statements/PapyrusGuardStatement.cpp
+@@ -23,7 +23,7 @@ struct PapyrusGuardStatementBodyVisitor : public PapyrusSelectiveStatementVisito
+ 
+ void PapyrusGuardStatement::semantic(PapyrusResolutionContext* ctx) {
+   if (conf::Papyrus::game != GameID::Starfield)
+-    ctx->reportingContext.error(location, "Guard statements are illegal < Starfield!");
++    ctx->reportingContext.error(location, "LockGuard statements are illegal < Starfield!");
+   for (auto lockparam : lockParams)
+     lockparam->semantic(ctx);
+   ctx->pushLocalVariableScope();
+diff --git a/Caprica/papyrus/statements/PapyrusGuardStatement.h b/Caprica/papyrus/statements/PapyrusGuardStatement.h
+index d9d6f19..2f7d9ac 100644
+--- a/Caprica/papyrus/statements/PapyrusGuardStatement.h
++++ b/Caprica/papyrus/statements/PapyrusGuardStatement.h
+@@ -36,17 +36,20 @@ struct PapyrusGuardStatement final : public PapyrusStatement {
+ 
+   virtual void buildPex(pex::PexFile* file, pex::PexFunctionBuilder& bldr) const override {
+     namespace op = caprica::pex::op;
+-    IntrusiveLinkedList<pex::IntrusivePexValue> args;
+-    for (auto guard : lockParams)
+-      args.push_back(file->alloc->make<pex::IntrusivePexValue>(pex::PexValue(file->getString(guard->name))));
++    const auto guardArgs = [&]() {
++      IntrusiveLinkedList<pex::IntrusivePexValue> args;
++      for (auto guard : lockParams)
++        args.push_back(file->alloc->make<pex::IntrusivePexValue>(pex::PexValue(file->getString(guard->name))));
++      return args;
++    };
+     bldr << location;
+-    bldr << op::lockguards { std::move(args) };
+-    bldr.pushLockScope(std::move(args));
++    bldr << op::lockguards { guardArgs() };
++    bldr.pushLockScope(guardArgs());
+     for (auto s : body)
+       s->buildPex(file, bldr);
+     bldr.popLockScope();
+     bldr << location;
+-    bldr << op::unlockguards { std::move(args) };
++    bldr << op::unlockguards { guardArgs() };
+   }
+ 
+   virtual void semantic(PapyrusResolutionContext* ctx) override;
+diff --git a/Caprica/papyrus/statements/PapyrusTryGuardStatement.cpp b/Caprica/papyrus/statements/PapyrusTryGuardStatement.cpp
+index 3a5706b..cfabae0 100644
+--- a/Caprica/papyrus/statements/PapyrusTryGuardStatement.cpp
++++ b/Caprica/papyrus/statements/PapyrusTryGuardStatement.cpp
+@@ -9,7 +9,6 @@ struct PapyrusTryGuardStatementBodyVisitor : public PapyrusSelectiveStatementVis
+   PapyrusTryGuardStatementBodyVisitor(const PapyrusTryGuardStatement* thisLockStatement)
+       : m_ThisTryGuardStatement(thisLockStatement) { }
+   void visit(PapyrusTryGuardStatement* tls) override {
+-    m_InvalidNestedLocks = true;
+     // TODO: Starfield, verify: Scripts do in fact have nested lock guards; need to verify once CK comes out
+     for (auto s : tls->lockParams) {
+       assert(m_ThisTryGuardStatement);
+@@ -24,13 +23,17 @@ struct PapyrusTryGuardStatementBodyVisitor : public PapyrusSelectiveStatementVis
+ 
+ void PapyrusTryGuardStatement::semantic(PapyrusResolutionContext* ctx) {
+   if (conf::Papyrus::game != GameID::Starfield)
+-    ctx->reportingContext.error(location, "TryGuard statements are illegal < Starfield!");
++    ctx->reportingContext.error(location, "TryLockGuard statements are illegal < Starfield!");
+   for (auto lockparam : lockParams)
+     lockparam->semantic(ctx);
+   ctx->pushLocalVariableScope();
+   for (auto s : body)
+     s->semantic(ctx);
+   ctx->popLocalVariableScope();
++  ctx->pushLocalVariableScope();
++  for (auto s : elseBody)
++    s->semantic(ctx);
++  ctx->popLocalVariableScope();
+   auto visitor = PapyrusTryGuardStatementBodyVisitor(this);
+   for (auto s : body)
+     s->visit(visitor);
+diff --git a/Caprica/papyrus/statements/PapyrusTryGuardStatement.h b/Caprica/papyrus/statements/PapyrusTryGuardStatement.h
+index 8735825..4ed360c 100644
+--- a/Caprica/papyrus/statements/PapyrusTryGuardStatement.h
++++ b/Caprica/papyrus/statements/PapyrusTryGuardStatement.h
+@@ -15,16 +15,24 @@ namespace caprica { namespace papyrus { namespace statements {
+ struct PapyrusTryGuardStatement final : public PapyrusStatement {
+   IntrusiveLinkedList<PapyrusStatement> body {};
+   IntrusiveLinkedList<PapyrusLockParameter> lockParams {};
++  // final Starfield syntax: TryLockGuard ... Else ... EndTryLockGuard (WP-200 port)
++  IntrusiveLinkedList<PapyrusStatement> elseBody {};
++  bool hasElse { false };
+   explicit PapyrusTryGuardStatement(CapricaFileLocation loc) : PapyrusStatement(loc) { }
+   PapyrusTryGuardStatement(const PapyrusTryGuardStatement&) = delete;
+   virtual ~PapyrusTryGuardStatement() override = default;
+ 
+   virtual bool buildCFG(PapyrusCFG& cfg) const override {
++    // like an If with an optional Else: the body runs only when the lock is taken
+     bool isTerminal = true;
+-
+     cfg.addLeaf();
+     isTerminal = cfg.processStatements(body) && isTerminal;
+-
++    if (hasElse) {
++      cfg.addLeaf();
++      isTerminal = cfg.processStatements(elseBody) && isTerminal;
++    } else {
++      isTerminal = false;
++    }
+     if (isTerminal)
+       cfg.terminateNode(PapyrusControlFlowNodeEdgeType::Children);
+     else
+@@ -32,26 +40,33 @@ struct PapyrusTryGuardStatement final : public PapyrusStatement {
+     return isTerminal;
+   }
+ 
+-  // TODO: Not sure if this is at all correct
+-  virtual void buildPex(pex::PexFile* file, pex::PexFunctionBuilder& bldr) const override {
+-    namespace op = caprica::pex::op;
++  IntrusiveLinkedList<pex::IntrusivePexValue> guardArgs(pex::PexFile* file) const {
+     IntrusiveLinkedList<pex::IntrusivePexValue> args;
+     for (auto guard : lockParams)
+       args.push_back(file->alloc->make<pex::IntrusivePexValue>(pex::PexValue(file->getString(guard->name))));
++    return args;
++  }
++
++  virtual void buildPex(pex::PexFile* file, pex::PexFunctionBuilder& bldr) const override {
++    namespace op = caprica::pex::op;
+     pex::PexLabel* afterAll;
+     bldr >> afterAll;
+-
++    pex::PexLabel* elseLabel;
++    bldr >> elseLabel;
+     auto tlTemp = bldr.allocTemp(PapyrusType::Bool(location));
+     bldr << location;
+-    bldr << op::trylockguards { tlTemp, std::move(args) };
+-    bldr << op::jmpf(tlTemp, afterAll);
+-    bldr.pushLockScope(std::move(args));
++    bldr << op::trylockguards { tlTemp, guardArgs(file) };
++    bldr << op::jmpf(tlTemp, elseLabel);
++    bldr.pushLockScope(guardArgs(file));
+     for (auto s : body)
+       s->buildPex(file, bldr);
+     bldr.popLockScope();
+     bldr << location;
+-    bldr << op::unlockguards { std::move(args) };
++    bldr << op::unlockguards { guardArgs(file) };
+     bldr << op::jmp(afterAll);
++    bldr << elseLabel;
++    for (auto s : elseBody)
++      s->buildPex(file, bldr);
+     bldr << afterAll;
+   }
+ 
+@@ -61,6 +76,8 @@ struct PapyrusTryGuardStatement final : public PapyrusStatement {
+     visitor.visit(this);
+     for (auto s : body)
+       s->visit(visitor);
++    for (auto s : elseBody)
++      s->visit(visitor);
+   }
+ };
+ 

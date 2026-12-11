@@ -1,0 +1,29 @@
+{
+  "comment": "Pins of the cloud Papyrus checker (WP-200). Caprica is built from the commit below plus the committed patch; the vanilla Starfield script sources are fetched at check time from the public mirror into the ignored cache (.cache/, D220) and never committed. Change a pin only by a logged re-pin (MASTER-PLAN 2.11) and re-run the WP-200 gates.",
+  "caprica": {
+    "repo": "https://github.com/nikitalita/Caprica",
+    "branch": "os-independent",
+    "commit": "932705b74bd4380f2ead4f49455980856742b399",
+    "upstream": "https://github.com/Orvid/Caprica",
+    "upstreamMasterCommit": "e4dee0860914d75e770d3f9ab374f7aba474b701",
+    "license": "MIT",
+    "versionLine": "Caprica Papyrus Compiler v0.3.0"
+  },
+  "patch": {
+    "file": "patches/caprica-linux-starfield.patch",
+    "sha256": "a2b2211b9ff10924e6199fd20c125b3001b4c446650e5b2959beee9ed89b45b7"
+  },
+  "build": {
+    "compiler": "clang++",
+    "cxxFlags": "-msse4.2",
+    "buildType": "Release",
+    "aptPackages": ["libboost-filesystem-dev", "libboost-program-options-dev", "libboost-container-dev", "libfmt-dev", "libpugixml-dev"]
+  },
+  "vanilla": {
+    "repo": "https://github.com/rux616/modding-sf1-scripts-vanilla",
+    "commit": "35607bebe68411be3ac9e962df0254244490470d",
+    "matches": "Creation Kit and Starfield 1.16.244.0, Papyrus Compiler 4.7.0.5 (mirror README)",
+    "sourceDir": "Scripts/Source",
+    "flagsFile": "Scripts/Source/Starfield_Papyrus_Flags.flg"
+  }
+}

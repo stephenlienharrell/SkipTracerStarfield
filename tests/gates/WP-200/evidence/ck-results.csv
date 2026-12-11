@@ -1,0 +1,26 @@
+file,verdict,line,col,message
+scripts/Source/SkTr/CoreQuest.psc,PASS,,,
+scripts/Source/SkTr/Log.psc,PASS,,,
+scripts/Source/SkTr/Debug.psc,PASS,,,
+scripts/Source/SkTr/Core/ManagerQuest.psc,PASS,,,
+scripts/Source/SkTr/Test/DebugCmd.psc,PASS,,,
+scripts/Source/SkTr/Settings.psc,PASS,,,
+scripts/Source/SkTr/MemoryQuest.psc,PASS,,,
+tests/gates/WP-200/samples/clean/SkTr200_C08_Guards.psc,FAIL,7,6,guard ListGuard is not protecting any variables or auto properties
+tests/gates/WP-200/samples/clean/SkTr200_C09_Structs.psc,PASS,,,
+tests/gates/WP-200/samples/clean/SkTr200_C10_Expressions.psc,PASS,,,
+tests/gates/WP-200/samples/planted/SkTr200_P01_Syntax.psc,FAIL,7,63,missing RPAREN at '\\n'
+tests/gates/WP-200/samples/planted/SkTr200_P02_ReservedLength.psc,FAIL,8,5,no viable alternative at input 'Length'
+tests/gates/WP-200/samples/planted/SkTr200_P03_TypeMismatch.psc,FAIL,7,5,type mismatch while assigning to a int (cast missing or types unrelated)
+tests/gates/WP-200/samples/planted/SkTr200_P04_UndefinedVariable.psc,FAIL,8,1,variable iMissing is undefined
+tests/gates/WP-200/samples/planted/SkTr200_P05_UnknownFunction.psc,FAIL,6,8,AddCredits is not a function or does not exist
+tests/gates/WP-200/samples/planted/SkTr200_P06_ArgumentCount.psc,FAIL,7,1,too many arguments passed to function
+tests/gates/WP-200/samples/planted/SkTr200_P07_UndeclaredGuard.psc,FAIL,12,2,variable iCount requires guard countguard to be locked
+tests/gates/WP-200/samples/planted/SkTr200_P08_SelfOnlyCall.psc,FAIL,9,12,Cannot access self-only function StartTimer declared in scriptobject
+tests/gates/WP-200/samples/planted/SkTr200_P09_GlobalCallsInstance.psc,FAIL,11,1,cannot call member function Bump in global function BumpFromConsole without a variable to call it on
+tests/gates/WP-200/samples/planted/SkTr200_P10_ObjectTypeMismatch.psc,FAIL,6,10,type mismatch while assigning to a sktr:log (cast missing or types unrelated)
+tests/gates/WP-200/samples/probes/SkTr200Q/Q01_SiblingType.psc,PASS,,,
+tests/gates/WP-200/samples/probes/SkTr200Q/Q02_LatentInGuard.psc,PASS,,,
+tests/gates/WP-200/samples/probes/SkTr200Q/Q03_ProtectedCall.psc,FAIL,8,15,Cannot access Protected function Pacify declared in companioncrimeresponsescript
+tests/gates/WP-200/samples/probes/SkTr200Q/Q04_UnguardedAccess.psc,FAIL,10,1,variable iCount requires guard countguard to be locked
+tests/gates/WP-200/samples/probes/SkTr200Q/Helper.psc,PASS,,,

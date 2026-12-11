@@ -1,0 +1,14 @@
+COMMAND=PapyrusCompiler.exe SkTr200_C08_Guards.psc -f=E:\SkipTracerDev\MO2\mods\Vanilla-Script-Sources\Scripts\Source\Starfield_Papyrus_Flags.flg -i=E:\SkipTracerDev\repo\tests\gates\WP-200\samples\clean;E:\SkipTracerDev\repo\scripts\Source;E:\SkipTracerDev\MO2\mods\Vanilla-Script-Sources\Scripts\Source -o=E:\SkipTracerDev\scratch\WP200\pex
+CWD=E:\SkipTracerDev\repo\tests\gates\WP-200\samples\clean
+EXIT=4294967295
+Papyrus Compiler Version 4.7.0.5 for Starfield
+Copyright (C) ZeniMax Media. All rights reserved.
+Starting 1 compile threads for 1 files...
+Compiling "SkTr200_C08_Guards.psc"...
+No output generated for SkTr200_C08_Guards.psc, compilation failed.
+
+Batch compile of 1 files finished. 0 succeeded, 1 failed.
+Failed on SkTr200_C08_Guards.psc
+E:\SkipTracerDev\repo\tests\gates\WP-200\samples\clean\SkTr200_C08_Guards.psc(7,6): guard ListGuard is not protecting any variables or auto properties
+E:\SkipTracerDev\repo\tests\gates\WP-200\samples\clean\SkTr200_C08_Guards.psc(12,5): bBusy cannot require guard logicguard because the guard is flagged as protecting function logic only
+E:\SkipTracerDev\repo\tests\gates\WP-200\samples\clean\SkTr200_C08_Guards.psc(24,1): Guards were locked, but no members requiring them were used: countguard, listguard

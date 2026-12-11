@@ -1,0 +1,32 @@
+{
+  "comment": "WP-200 sample set: 10 clean scripts (7 of the repo's own scripts/Source/SkTr files, which the CK compiled clean in WP-005, and 3 written for this WP) and 10 scripts with one planted error each (marked '; PLANTED: <class>' on the error line). Probes are extra scripts whose CK behaviour is unknown; they are run on bor and reported, but they are not part of the 20 and do not decide the WP-200 answer. Paths are repo-relative. Each script is compiled on its own with its namespace root, the repo's scripts/Source and the vanilla sources as imports.",
+  "samples": [
+    { "id": "C01", "kind": "clean", "file": "scripts/Source/SkTr/CoreQuest.psc", "covers": "Guard ProtectsFunctionLogic, LockGuard, TryLockGuard, remote events, timers" },
+    { "id": "C02", "kind": "clean", "file": "scripts/Source/SkTr/Log.psc", "covers": "Debug.Trace from namespace SkTr while SkTr:Debug exists (root namespace wins), Global function" },
+    { "id": "C03", "kind": "clean", "file": "scripts/Source/SkTr/Debug.psc", "covers": "TryLockGuard, Game.GetFormFromFile, global entry point, timers" },
+    { "id": "C04", "kind": "clean", "file": "scripts/Source/SkTr/Core/ManagerQuest.psc", "covers": "script two namespace levels deep" },
+    { "id": "C05", "kind": "clean", "file": "scripts/Source/SkTr/Test/DebugCmd.psc", "covers": "Test namespace script" },
+    { "id": "C06", "kind": "clean", "file": "scripts/Source/SkTr/Settings.psc", "covers": "extends a namespaced parent, AutoReadOnly and Const Mandatory properties" },
+    { "id": "C07", "kind": "clean", "file": "scripts/Source/SkTr/MemoryQuest.psc", "covers": "String arrays, DataVersion and the memory quest API" },
+    { "id": "C08", "kind": "clean", "file": "tests/gates/WP-200/samples/clean/SkTr200_C08_Guards.psc", "covers": "every guard form: Guard, ProtectsFunctionLogic, RequiresGuard on variable, property and function, LockGuard single, multiple and parenthesised, TryLockGuard with and without Else" },
+    { "id": "C09", "kind": "clean", "file": "tests/gates/WP-200/samples/clean/SkTr200_C09_Structs.psc", "covers": "structs, FindStruct, GetAllMatchingStructs, custom event with Var[] cast, SelfOnly calls made implicitly and on Self" },
+    { "id": "C10", "kind": "clean", "file": "tests/gates/WP-200/samples/clean/SkTr200_C10_Expressions.psc", "covers": "string building, casts, None checks, Length, default and named arguments, Global helper, call into SkTr:Log" },
+    { "id": "P01", "kind": "planted", "file": "tests/gates/WP-200/samples/planted/SkTr200_P01_Syntax.psc", "class": "syntax (unclosed parenthesis)" },
+    { "id": "P02", "kind": "planted", "file": "tests/gates/WP-200/samples/planted/SkTr200_P02_ReservedLength.psc", "class": "reserved word Length as a variable name" },
+    { "id": "P03", "kind": "planted", "file": "tests/gates/WP-200/samples/planted/SkTr200_P03_TypeMismatch.psc", "class": "type mismatch (String to Int)" },
+    { "id": "P04", "kind": "planted", "file": "tests/gates/WP-200/samples/planted/SkTr200_P04_UndefinedVariable.psc", "class": "undefined variable" },
+    { "id": "P05", "kind": "planted", "file": "tests/gates/WP-200/samples/planted/SkTr200_P05_UnknownFunction.psc", "class": "unknown function on a vanilla type" },
+    { "id": "P06", "kind": "planted", "file": "tests/gates/WP-200/samples/planted/SkTr200_P06_ArgumentCount.psc", "class": "wrong argument count" },
+    { "id": "P07", "kind": "planted", "file": "tests/gates/WP-200/samples/planted/SkTr200_P07_UndeclaredGuard.psc", "class": "undeclared guard" },
+    { "id": "P08", "kind": "planted", "file": "tests/gates/WP-200/samples/planted/SkTr200_P08_SelfOnlyCall.psc", "class": "SelfOnly function called on another object" },
+    { "id": "P09", "kind": "planted", "file": "tests/gates/WP-200/samples/planted/SkTr200_P09_GlobalCallsInstance.psc", "class": "instance function called from a Global function" },
+    { "id": "P10", "kind": "planted", "file": "tests/gates/WP-200/samples/planted/SkTr200_P10_ObjectTypeMismatch.psc", "class": "object type mismatch (Actor to SkTr:Log)" }
+  ],
+  "probes": [
+    { "id": "Q01", "file": "tests/gates/WP-200/samples/probes/SkTr200Q/Q01_SiblingType.psc", "question": "does the CK resolve an unqualified sibling type in the script's own namespace?" },
+    { "id": "Q02", "file": "tests/gates/WP-200/samples/probes/SkTr200Q/Q02_LatentInGuard.psc", "question": "does the CK reject a latent call inside LockGuard?" },
+    { "id": "Q03", "file": "tests/gates/WP-200/samples/probes/SkTr200Q/Q03_ProtectedCall.psc", "question": "does the CK reject a Protected function called from an unrelated script?" },
+    { "id": "Q04", "file": "tests/gates/WP-200/samples/probes/SkTr200Q/Q04_UnguardedAccess.psc", "question": "does the CK reject a RequiresGuard variable written outside its guard?" },
+    { "id": "Q00", "file": "tests/gates/WP-200/samples/probes/SkTr200Q/Helper.psc", "question": "support script for Q01 (expected to compile in both)" }
+  ]
+}

@@ -1,0 +1,12 @@
+COMMAND=PapyrusCompiler.exe SkTr200_P08_SelfOnlyCall.psc -f=E:\SkipTracerDev\MO2\mods\Vanilla-Script-Sources\Scripts\Source\Starfield_Papyrus_Flags.flg -i=E:\SkipTracerDev\repo\tests\gates\WP-200\samples\planted;E:\SkipTracerDev\repo\scripts\Source;E:\SkipTracerDev\MO2\mods\Vanilla-Script-Sources\Scripts\Source -o=E:\SkipTracerDev\scratch\WP200\pex
+CWD=E:\SkipTracerDev\repo\tests\gates\WP-200\samples\planted
+EXIT=4294967295
+Papyrus Compiler Version 4.7.0.5 for Starfield
+Copyright (C) ZeniMax Media. All rights reserved.
+Starting 1 compile threads for 1 files...
+Compiling "SkTr200_P08_SelfOnlyCall.psc"...
+No output generated for SkTr200_P08_SelfOnlyCall.psc, compilation failed.
+
+Batch compile of 1 files finished. 0 succeeded, 1 failed.
+Failed on SkTr200_P08_SelfOnlyCall.psc
+E:\SkipTracerDev\repo\tests\gates\WP-200\samples\planted\SkTr200_P08_SelfOnlyCall.psc(9,12): Cannot access self-only function StartTimer declared in scriptobject

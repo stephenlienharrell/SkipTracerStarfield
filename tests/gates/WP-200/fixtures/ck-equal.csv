@@ -1,0 +1,21 @@
+file,verdict,line,col,message
+scripts/Source/SkTr/CoreQuest.psc,PASS,,,
+scripts/Source/SkTr/Log.psc,PASS,,,
+scripts/Source/SkTr/Debug.psc,PASS,,,
+scripts/Source/SkTr/Core/ManagerQuest.psc,PASS,,,
+scripts/Source/SkTr/Test/DebugCmd.psc,PASS,,,
+scripts/Source/SkTr/Settings.psc,PASS,,,
+scripts/Source/SkTr/MemoryQuest.psc,PASS,,,
+tests/gates/WP-200/samples/clean/SkTr200_C08_Guards.psc,PASS,,,
+tests/gates/WP-200/samples/clean/SkTr200_C09_Structs.psc,PASS,,,
+tests/gates/WP-200/samples/clean/SkTr200_C10_Expressions.psc,PASS,,,
+tests/gates/WP-200/samples/planted/SkTr200_P01_Syntax.psc,FAIL,7,62,(fixture) CK-style message for line 7
+tests/gates/WP-200/samples/planted/SkTr200_P02_ReservedLength.psc,FAIL,8,5,(fixture) CK-style message for line 8
+tests/gates/WP-200/samples/planted/SkTr200_P03_TypeMismatch.psc,FAIL,7,0,(fixture) CK-style message for line 7
+tests/gates/WP-200/samples/planted/SkTr200_P04_UndefinedVariable.psc,FAIL,8,1,(fixture) CK-style message for line 8
+tests/gates/WP-200/samples/planted/SkTr200_P05_UnknownFunction.psc,FAIL,6,8,(fixture) CK-style message for line 6
+tests/gates/WP-200/samples/planted/SkTr200_P06_ArgumentCount.psc,FAIL,7,1,(fixture) CK-style message for line 7
+tests/gates/WP-200/samples/planted/SkTr200_P07_UndeclaredGuard.psc,FAIL,11,11,(fixture) CK-style message for line 11
+tests/gates/WP-200/samples/planted/SkTr200_P08_SelfOnlyCall.psc,FAIL,9,12,(fixture) CK-style message for line 9
+tests/gates/WP-200/samples/planted/SkTr200_P09_GlobalCallsInstance.psc,FAIL,11,1,(fixture) CK-style message for line 11
+tests/gates/WP-200/samples/planted/SkTr200_P10_ObjectTypeMismatch.psc,FAIL,6,21,(fixture) CK-style message for line 6

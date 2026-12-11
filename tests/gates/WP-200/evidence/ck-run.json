@@ -1,0 +1,23 @@
+{
+ "format": "sktr-wp200-ck-run/1",
+ "started_utc": "2026-12-11T10:22:12.566Z",
+ "finished_utc": "2026-12-11T10:22:24.693Z",
+ "compiler": {
+  "path": "E:\\SkipTracerDev\\Stock Game\\Tools\\Papyrus Compiler\\PapyrusCompiler.exe",
+  "bytes": 34144,
+  "sha256": "a1b7faeef399ee76b49b81d0d05ba3cc47a7fa7ec47ea355430c7ea24f660a97",
+  "version": "Papyrus Compiler Version 4.7.0.5 for Starfield"
+ },
+ "flags": {
+  "path": "E:\\SkipTracerDev\\MO2\\mods\\Vanilla-Script-Sources\\Scripts\\Source\\Starfield_Papyrus_Flags.flg",
+  "sha256": "a823a5f11c248af5f1cbeffd2ce132f0729d771983b2df6dabe6f541abe9ceb7"
+ },
+ "imports": [
+  "<namespace root of each script>",
+  "scripts/Source",
+  "E:\\SkipTracerDev\\MO2\\mods\\Vanilla-Script-Sources\\Scripts\\Source"
+ ],
+ "options": "no -release, no -final",
+ "samples": 20,
+ "probes": 5
+}

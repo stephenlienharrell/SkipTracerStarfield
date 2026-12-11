@@ -1,0 +1,20 @@
+{
+ "comment": "WP-200: SHA-256 of vanilla Starfield script texts (BOM removed, CRLF as LF) from the public mirror at the pinned commit; hashes only, no vanilla text (D220). Written by tools/gates/wp-200/vanilla-headers.mjs --write.",
+ "mirror": "https://github.com/rux616/modding-sf1-scripts-vanilla",
+ "commit": "35607bebe68411be3ac9e962df0254244490470d",
+ "count": 5033,
+ "all": "335a08985385b705015e7ac7c32cde41604fa776fdf15622f88c95e530cabdd7",
+ "key": {
+  "ScriptObject.psc": "bf81de07056be03e22451f9e456fbdadcf2ea75974a9846ff35258a23d52f1d8",
+  "Form.psc": "7c0d718d4b7bcc900809693f6ddbee41cff2fa06808f919f9830c487e8bc424f",
+  "ObjectReference.psc": "501f0778c3e8c821ae5f0f77376db4b66e64de6ac0859948cc9a7279e53942c7",
+  "Actor.psc": "0c52cbaa3dfa8d641811272a1e055ef685ecc16c05000f96b56e332bda87f5e1",
+  "Quest.psc": "fa107b07c0ee84d9a517062f8147f54f468a9e675f513446aaa643b428c71d0c",
+  "Debug.psc": "675fde4808749995ec0690393634eeebaf01c1e8f65e705d5d52c2991fd26fed",
+  "Game.psc": "d3d37ad81a284b2b500d39593073f4f803388e6e69e4980e05a7f036e381f58b",
+  "Utility.psc": "97d11e16b1852150315ad2c20e86a297439f3d36b06eff5cda3ee6be96401bae",
+  "GlobalVariable.psc": "294ae52168803d3d9a06817e8eecb46c24494021fa5353becd8d50ac122b9a64",
+  "CompanionCrimeResponseScript.psc": "219fac45079bdd7e12057cdf2b49a7193b46923bd1427b27a0089ec79bbde827",
+  "Starfield_Papyrus_Flags.flg": "7c2484258e4d852860b247344b60f9507f4b3b7960d9e879cfe6087e816c922e"
+ }
+}

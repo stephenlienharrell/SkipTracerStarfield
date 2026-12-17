@@ -161,7 +161,7 @@ Acceptance clause -> gate: "our factions and LVLN lists exist with zero vanilla 
 - [x] G20: no file this leaf writes holds the banned word (D131), a Windows user folder, an e-mail address or a Steam ID, and none is a plugin, compiled script or archive
   CHECK: node tools/gates/wp-044/check-hygiene.mjs
   EXPECT: HYGIENE OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=87898e80d4263c6a6c3db1c0bd7a657e0d760a5e83735266ddf87365597c1e5a; exit=0; EXPECT=matched; output-sha256=1523b7e782a6530b14c17849c616ed71032af42b483dc02d40afeb835a6af084; output-bytes=20; shell=/bin/sh; cwd=/root/b044; path=e8a36354916d/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=87898e80d4263c6a6c3db1c0bd7a657e0d760a5e83735266ddf87365597c1e5a; exit=0; EXPECT=matched; output-sha256=5f9fc925c440d33ed37bea6d1fa53155e0e735b656a9298f714b5a00bd682193; output-bytes=21; shell=/bin/sh; cwd=/root/b044; path=e8a36354916d/17 entries
 
 - [x] G20c: positive control: temp files with the banned word, a .esp, a user folder and an e-mail address are flagged and a clean one is not
   CHECK: node tools/gates/wp-044/check-hygiene.mjs --control

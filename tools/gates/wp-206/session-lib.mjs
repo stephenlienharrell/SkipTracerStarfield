@@ -35,11 +35,15 @@ export function parseLog(text) {
   return ev;
 }
 
+// The game prints Papyrus Bools as "true"/"false" and the harness's own words as written ("Yes"), so every word
+// compare here ignores case (b13: the real log had started=true and same=Yes; the fixtures had True and yes).
+const is = (v, w) => typeof v === "string" && v.toLowerCase() === w.toLowerCase();
+
 export function judge(q, ev, aliasCount) {
   const notes = [];
   const qs = ev.quest[q.tag];
   if (!qs) notes.push("no quest line");
-  else if (qs.started !== "True") notes.push(`started=${qs.started}`);
+  else if (!is(qs.started, "true")) notes.push(`started=${qs.started}`);
   let resolved = 0;
   for (const a of q.aliases) {
     const g = ev.get[`${q.tag}#${a.id}`];
@@ -50,17 +54,17 @@ export function judge(q, ev, aliasCount) {
     else notes.push(`GetAlias(${a.id}) gave ${g.alias}`);
     if (a.type === "reference") {
       const r = ev.ref[`${q.tag}#${a.id}`];
-      if (own && cast && (!r || r.same !== "yes")) notes.push(`alias ${a.id} ForceRefTo/GetReference: ${r ? `forced=${r.forced} got=${r.got}` : "no ref line"}`);
+      if (own && cast && (!r || !is(r.same, "yes"))) notes.push(`alias ${a.id} ForceRefTo/GetReference: ${r ? `forced=${r.forced} got=${r.got}` : "no ref line"}`);
     } else {
       const l = ev.loc[`${q.tag}#${a.id}`];
-      if (own && cast && l && l.forced !== "None" && l.same !== "yes") notes.push(`alias ${a.id} ForceLocationTo/GetLocation: forced=${l.forced} got=${l.got}`);
+      if (own && cast && l && !is(l.forced, "None") && !is(l.same, "yes")) notes.push(`alias ${a.id} ForceLocationTo/GetLocation: forced=${l.forced} got=${l.got}`);
     }
   }
   const beyond = Math.max(...q.aliases.map((a) => a.id)) + 1;
   const gb = ev.get[`${q.tag}#${beyond}`];
   if (beyond !== aliasCount) notes.push(`spec IDs end at ${beyond - 1} but the harness AliasCount is ${aliasCount}`);
   if (!gb) notes.push(`no get line for the None control i=${beyond}`);
-  else if (gb.alias !== "None") notes.push(`GetAlias(${beyond}) (no such ID) gave ${gb.alias}`);
+  else if (!is(gb.alias, "None")) notes.push(`GetAlias(${beyond}) (no such ID) gave ${gb.alias}`);
   return { ok: notes.length === 0, resolved, n: q.aliases.length, notes };
 }
 

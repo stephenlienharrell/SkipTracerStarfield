@@ -84,6 +84,33 @@
    }
   },
   {
+   "id": "helmet-id",
+   "expect": "E_ARMOR",
+   "why": "the Fleet helmet id is not the outfit's second item",
+   "yamlEdit": {
+    "find": "{name: HelmetFleetId, type: int, value: 2019436}",
+    "replace": "{name: HelmetFleetId, type: int, value: 2019437}"
+   }
+  },
+  {
+   "id": "mortal",
+   "expect": "E_ALIVE",
+   "why": "bor run 1: grunts left mortal, so the D64 fight can kill one before the living-grunt cleanup",
+   "pscEdit": {
+    "find": "\t\t\ta.SetEssential(True)\n",
+    "replace": ""
+   }
+  },
+  {
+   "id": "gone-no-dead",
+   "expect": "E_ALIVE",
+   "why": "the gone line without IsDead (bor run 1 format: a dead grunt looks like a failed delete)",
+   "pscEdit": {
+    "find": " + \" deleted=\" + YesNo(del) + \" dead=\" + YesNo(spawned[i].IsDead()))",
+    "replace": " + \" deleted=\" + YesNo(del))"
+   }
+  },
+  {
    "id": "clean",
    "expect": "pass",
    "why": "negative control: a comment edit",

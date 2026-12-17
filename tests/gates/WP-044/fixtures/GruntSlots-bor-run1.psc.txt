@@ -1,0 +1,246 @@
+Scriptname SkTr:Encounters:GruntSlots extends Quest
+{Grunt alias slots (WP-044; F-22, F-30; D24; final audit P-21, P-29, RT-06, RT-34). Attached to a quest that owns a row of
+fixed reference alias slots (IDs FirstSlotAliasId .. FirstSlotAliasId + SlotCount - 1, each Optional): the WP-044 test
+quest SkTr_Test_GruntSlots and, from WP-048 on, every encounter quest that brings grunts.
+
+- Spawn: a fresh actor from one of the four fixed tier templates (SkTr_Grunt_T<tier>_<pool>, each templated on our own
+  leveled list SkTr_LL_Grunt_T<tier>_<pool>), placed not persistent, initially disabled and delete-when-able (E-10), put
+  into its faction suit (Actor.SetOutfit, the vanilla setOutfitForRefAlias pattern) while still disabled, forced into its
+  slot alias, then enabled. Every template carries SkTr_KW_Spawned (P-29), so "dbg audit" counts what this script made.
+- Patent rule D24: grunts are only ever fresh spawns from these fixed templates. A slot that holds a grunt is never
+  overwritten, nothing is promoted, and nothing here reads or changes any other actor.
+- Cleanup (F-22 as rewritten by P-21/RT-06): the slot alias is cleared first; a living grunt is then disabled and deleted;
+  a dead grunt is left to the engine (delete-when-able), so its body stays lootable while the player is near, unless the
+  caller is the watchdog path (abDeleteBodies). Whether cleanup may run at all (CanCleanup: player away, no scene, no
+  capture) is the encounter quest's decision (WP-048), not this script's.
+- No Actor or ObjectReference is kept in a script variable: the slot aliases are the only holders (RT-34). Counts come
+  from the slots themselves, never from RefCollectionAlias.GetCount.
+- The guard covers only this script's own reservation flags (MASTER-PLAN section 2.4 rule a): two callers can never fill one
+  slot, because a slot is reserved before the latent PlaceActorAtMe and released after ForceRefTo.}
+
+SkTr:Log Property Log Auto Const Mandatory
+Keyword Property SkTr_KW_Spawned Auto Const Mandatory
+{carried by every grunt template; checked on each spawn (a template without it is refused: P-29)}
+
+ActorBase Property Grunt_T1_Tracker Auto Const
+ActorBase Property Grunt_T1_Fleet Auto Const
+ActorBase Property Grunt_T2_Tracker Auto Const
+ActorBase Property Grunt_T2_Fleet Auto Const
+Outfit Property Outfit_Tracker Auto Const
+{faction suit of the Tracker-side pool; None keeps the template's own outfit}
+Outfit Property Outfit_Fleet Auto Const
+{faction suit of the Fleet-side pool; None keeps the template's own outfit}
+
+Int Property FirstSlotAliasId = 0 Auto Const
+{alias ID of slot 0; slots are this ID and the next SlotCount - 1 IDs}
+Int Property SlotCount = 4 Auto Const
+{number of fixed grunt slots on this quest (at most MAX_SLOTS)}
+
+Int Property TIER_1 = 1 AutoReadOnly
+Int Property TIER_2 = 2 AutoReadOnly
+Int Property POOL_TRACKER = 1 AutoReadOnly
+Int Property POOL_FLEET = 2 AutoReadOnly
+Int Property MAX_SLOTS = 30 AutoReadOnly
+; PlaceActorAtMe level modifier (ObjectReference.psc: 0 easy, 1 medium, 2 hard, 3 boss, 4 none) per tier [Proposed:
+; tier 1 easy, tier 2 medium; docs/parts/WP-044/grunts.md].
+Int Property LEVELMOD_T1 = 0 AutoReadOnly
+Int Property LEVELMOD_T2 = 1 AutoReadOnly
+
+Guard SlotGuard ProtectsFunctionLogic
+
+; bFilling[i]: slot i is being filled right now (between the reservation and ForceRefTo). Made in OnQuestInit (one-time
+; setup, E-01); made again under the guard if a save from before the quest started lacks it.
+Bool[] bFilling
+
+Event OnQuestInit()
+	MakeFillingFlags()
+EndEvent
+
+Function MakeFillingFlags()
+	LockGuard SlotGuard
+		If bFilling == None
+			bFilling = new Bool[MAX_SLOTS]
+		EndIf
+	EndLockGuard
+EndFunction
+
+; ---------------------------------------------------------------- lookups
+
+ActorBase Function TemplateFor(Int aiTier, Int aiPool)
+	If aiTier == TIER_1 && aiPool == POOL_TRACKER
+		Return Grunt_T1_Tracker
+	ElseIf aiTier == TIER_1 && aiPool == POOL_FLEET
+		Return Grunt_T1_Fleet
+	ElseIf aiTier == TIER_2 && aiPool == POOL_TRACKER
+		Return Grunt_T2_Tracker
+	ElseIf aiTier == TIER_2 && aiPool == POOL_FLEET
+		Return Grunt_T2_Fleet
+	EndIf
+	Return None
+EndFunction
+
+Outfit Function OutfitFor(Int aiPool)
+	If aiPool == POOL_TRACKER
+		Return Outfit_Tracker
+	ElseIf aiPool == POOL_FLEET
+		Return Outfit_Fleet
+	EndIf
+	Return None
+EndFunction
+
+Int Function LevelModFor(Int aiTier)
+	If aiTier == TIER_2
+		Return LEVELMOD_T2
+	EndIf
+	Return LEVELMOD_T1
+EndFunction
+
+Bool Function IsValidSlot(Int aiSlot)
+	Return aiSlot >= 0 && aiSlot < SlotCount && SlotCount <= MAX_SLOTS
+EndFunction
+
+ReferenceAlias Function SlotAlias(Int aiSlot)
+	If !IsValidSlot(aiSlot)
+		Return None
+	EndIf
+	Return GetAlias(FirstSlotAliasId + aiSlot) as ReferenceAlias
+EndFunction
+
+; ---------------------------------------------------------------- reservation (own variable only, section 2.4 rule a)
+
+Bool Function TryReserve(Int aiSlot)
+	If bFilling == None
+		MakeFillingFlags()
+	EndIf
+	Bool got = False
+	LockGuard SlotGuard
+		If !bFilling[aiSlot]
+			bFilling[aiSlot] = True
+			got = True
+		EndIf
+	EndLockGuard
+	Return got
+EndFunction
+
+Function Release(Int aiSlot)
+	LockGuard SlotGuard
+		bFilling[aiSlot] = False
+	EndLockGuard
+EndFunction
+
+; ---------------------------------------------------------------- spawn
+
+; Spawns one grunt of the given tier (TIER_1, TIER_2) and pool (POOL_TRACKER, POOL_FLEET) at akAt into slot aiSlot.
+; Returns the actor, or None (and logs why) when the slot is not valid, holds a grunt already or is being filled, the
+; template is not set or lacks SkTr_KW_Spawned, or the engine placed nothing. Never overwrites a filled slot (D24).
+Actor Function SpawnGrunt(Int aiSlot, Int aiTier, Int aiPool, ObjectReference akAt)
+	ReferenceAlias slot = SlotAlias(aiSlot)
+	If slot == None
+		If Log.ErrorOn()
+			Log.Error("Enc", "grunt spawn refused: no slot alias " + aiSlot + " on " + Self)
+		EndIf
+		Return None
+	EndIf
+	ActorBase base = TemplateFor(aiTier, aiPool)
+	If base == None || akAt == None
+		If Log.ErrorOn()
+			Log.Error("Enc", "grunt spawn refused: slot " + aiSlot + " tier " + aiTier + " pool " + aiPool + " template " + base + " at " + akAt)
+		EndIf
+		Return None
+	EndIf
+	If !base.HasKeyword(SkTr_KW_Spawned)
+		If Log.ErrorOn()
+			Log.Error("Enc", "grunt spawn refused: template " + base + " lacks SkTr_KW_Spawned (P-29)")
+		EndIf
+		Return None
+	EndIf
+	If slot.GetReference() != None
+		If Log.WarnOn()
+			Log.Warn("Enc", "grunt spawn refused: slot " + aiSlot + " already holds " + slot.GetReference())
+		EndIf
+		Return None
+	EndIf
+	If !TryReserve(aiSlot)
+		If Log.WarnOn()
+			Log.Warn("Enc", "grunt spawn refused: slot " + aiSlot + " is being filled")
+		EndIf
+		Return None
+	EndIf
+	; not persistent, initially disabled, delete when able (E-10); the alias keeps it while the slot holds it
+	Actor a = akAt.PlaceActorAtMe(base, LevelModFor(aiTier), None, False, True, True)
+	If a == None
+		Release(aiSlot)
+		If Log.ErrorOn()
+			Log.Error("Enc", "grunt spawn failed: PlaceActorAtMe gave None for " + base)
+		EndIf
+		Return None
+	EndIf
+	Outfit suit = OutfitFor(aiPool)
+	If suit != None
+		a.SetOutfit(suit)
+	EndIf
+	slot.ForceRefTo(a)
+	Release(aiSlot)
+	a.Enable()
+	If Log.InfoOn()
+		Log.Info("Enc", "grunt spawned slot=" + aiSlot + " tier=" + aiTier + " pool=" + aiPool + " ref=" + a + " base=" + base)
+	EndIf
+	Return a
+EndFunction
+
+; ---------------------------------------------------------------- cleanup
+
+; Empties one slot. Returns 1 when the slot held a reference, 0 when it was empty. A living grunt is disabled and
+; deleted; a dead one is left to the engine (delete-when-able) unless abDeleteBodies (the watchdog path, F-22).
+Int Function ClearSlot(Int aiSlot, Bool abDeleteBodies = False)
+	ReferenceAlias slot = SlotAlias(aiSlot)
+	If slot == None
+		Return 0
+	EndIf
+	ObjectReference ref = slot.GetReference()
+	slot.Clear()
+	If ref == None
+		Return 0
+	EndIf
+	Actor a = ref as Actor
+	If a != None && a.IsDead() && !abDeleteBodies
+		If Log.InfoOn()
+			Log.Info("Enc", "grunt slot " + aiSlot + " cleared; body " + ref + " left to the engine")
+		EndIf
+		Return 1
+	EndIf
+	ref.Disable()
+	ref.Delete()
+	If Log.InfoOn()
+		Log.Info("Enc", "grunt slot " + aiSlot + " cleared; " + ref + " disabled and deleted")
+	EndIf
+	Return 1
+EndFunction
+
+; Empties every slot; returns how many held a reference.
+Int Function CleanupAll(Bool abDeleteBodies = False)
+	Int n = 0
+	Int i = 0
+	While i < SlotCount && i < MAX_SLOTS
+		n += ClearSlot(i, abDeleteBodies)
+		i += 1
+	EndWhile
+	If Log.InfoOn()
+		Log.Info("Enc", "grunt cleanup on " + Self + ": " + n + " of " + SlotCount + " slots held a grunt")
+	EndIf
+	Return n
+EndFunction
+
+; Number of slots that hold a reference now (read from the aliases, never from a counter of ours).
+Int Function CountFilled()
+	Int n = 0
+	Int i = 0
+	While i < SlotCount && i < MAX_SLOTS
+		ReferenceAlias slot = SlotAlias(i)
+		If slot != None && slot.GetReference() != None
+			n += 1
+		EndIf
+		i += 1
+	EndWhile
+	Return n
+EndFunction

@@ -7,6 +7,31 @@ all by script, each closing itself; it runs **only after Stephen says "PC free"*
 Kit, and no step needs the screen or computer use. Time: Part A about 25 min (the first .NET restore may take longer),
 Part B about 15 min (SF1Edit 3 x 3 min, one game session about 5 min), Part C about 5 min.
 
+## Re-run 2 (after the bor run 1 fixes): what to run now
+
+Bor run 1 (commit 0a5a3b3) met 16/19; B11, B14 and B15 were unmet. The fixes (branch `wp-044-grunts`, see
+`docs/parts/WP-044/grunts.md` "Bor run 1 findings") change only the shipped slot script
+`scripts\Source\SkTr\Encounters\GruntSlots.psc` and the dev-only harness (its script and its plugin spec, which gains
+one property). `plugin\records\` is unchanged, so `SkipTracer.esm`, its recorded hash, the .NET evidence and the
+SF1Edit evidence of run 1 stay valid and A1, A2 and B1 are **not** run again (C3's gate-check re-verifies B1-B2 and
+B6-B8 from the committed evidence). Run, in this order, every command of:
+
+1. **A0** (fetch and fast-forward `wp-044-grunts`);
+2. **A3** (`tools\build.ps1 -SkipXEdit`: recompiles `GruntSlots.psc` into a new `SkipTracer - Main.ba2`);
+3. **A4** (harness plugin rebuilt with the new property, harness script recompiled);
+4. **A5** (deploy: the new archive and harness into the two MO2 mods);
+5. **B2** only of Part B, after Stephen says "PC free" (one game session, about 5 min);
+6. **C1, C2, C3** (C3's commit message: `WP-044 leaf-wp-044.2 (bor): re-run 2 after the suit and cleanup fixes`).
+
+Report C3's met/unmet line. Expected after the fixes: every grunt's look line `suit=yes`, every gone line
+`disabled=yes deleted=yes dead=no`, `audit phase=after count=0`. If B11 is still unmet, report the four look lines
+(their `helmet`, `p3d`, `combat` and `dead` fields say which engine state the grunt was in); if B14 is unmet, report
+the gone lines and the `[Enc] grunt slot <n> on [SkTr:Encounters:GruntSlots ...] cleared ...` lines of
+`tests\gates\WP-044\evidence\session\papyrus-sktr-lines.log` (since the fix every slot line names the quest, so the
+evidence filter keeps it; in run 1 they were dropped).
+
+## Full run (run 1; kept for a rebuild from scratch)
+
 The chain is the shell-only build of MASTER-PLAN section 2.5: records generator (A2) -> PapyrusCompiler and Archive2
 inside `tools\build.ps1` (A3) -> SF1Edit gates (B1) -> one harness session (B2).
 
@@ -23,10 +48,14 @@ the lists), so it is **not** active in `SkTr-dev` during the SF1Edit steps. Ever
   vanilla leveled actors (no vanilla list edited), four grunt templates `SkTr_Grunt_T<1|2>_<Tracker|Fleet>` templated
   on those lists that keep their own factions and keywords (`SkTr_KW_Spawned`, P-29, and a tier keyword), two outfits,
   and the test quest `SkTr_Test_GruntSlots` with four Optional alias slots and the shipped script
-  `SkTr:Encounters:GruntSlots`.
+  `SkTr:Encounters:GruntSlots`. Each grunt gets its pool suit as both its default and its space outfit
+  (`SetOutfit(suit)` and `SetOutfit(suit, True)`; run 1 set only the first, and the Crimson Fleet grunts kept their
+  vanilla space suit).
 - The session: the dev-only harness quest starts on a coc start, starts `SkTr_Test_GruntSlots`, spawns slot 0 tier 1
   Tracker, slot 1 tier 1 Fleet, slot 2 tier 2 Tracker, slot 3 tier 2 Fleet through `GruntSlots.SpawnGrunt`, logs what
-  each actor is, checks the suits, the "dbg audit" count by `SkTr_KW_Spawned`, that a filled slot refuses a second
+  each actor is, makes each grunt essential (the Tracker-side and Fleet-side grunts are enemies, D64, and fight at the
+  player; in run 1 one was killed, and a dead grunt is left to the engine by design, P-21, so the living-grunt cleanup
+  needs four living grunts), checks the suits, the "dbg audit" count by `SkTr_KW_Spawned`, that a filled slot refuses a second
   spawn, then `CleanupAll()` and logs that every slot is empty and every grunt disabled and deleted, then the audit
   count again. It quits the game by itself.
 
@@ -135,7 +164,7 @@ node tools\gates\wp-044\check-session.mjs --part cleanup
 node tools\gates\wp-044\check-session.mjs --part after
 ```
 Each prints its OK line or `FAIL` lines naming what the log shows. A FAIL is a finding to report, not a reason to edit
-anything: `suits` (SetOutfit while disabled), `audit` (FindAllReferencesWithKeyword sees keywords of the actor's base)
+anything: `suits` (SetOutfit of both outfits while disabled), `audit` (FindAllReferencesWithKeyword sees keywords of the actor's base)
 and `after` (deleted refs leave the loaded set within GoneTimeout) test engine behaviour the cloud could not read.
 Gates: B10, B11, B12, B13, B14, B15.
 

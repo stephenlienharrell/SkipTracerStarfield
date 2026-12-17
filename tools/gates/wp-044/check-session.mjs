@@ -18,7 +18,9 @@
 //   --must-flag        positive control: exit 0 + "SESSION CONTROL FLAGGED part=<p>" only when that part has findings
 //   --controls         runs every part on tests/gates/WP-044/fixtures/session/good.user.log (must pass) and on its
 //                      bad-<part>.user.log (must be flagged), plus incomplete.user.log (no DONE: every part flagged)
-//                      -> "SESSION CONTROLS FLAGGED <k>/<k> good=pass incomplete=flagged"
+//                      and the real log of bor run 1 (fixtures/session/bor-run1.user.log: the Fleet suits not worn, slot 3
+//                      left behind, audit after=1) must be flagged in exactly suits, cleanup and after
+//                      -> "SESSION CONTROLS FLAGGED <k>/<k> good=pass incomplete=flagged bor1=suits,cleanup,after"
 import path from "node:path";
 import { existsSync } from "node:fs";
 import { readText, fromRoot, opt, has, finish } from "./lib.mjs";
@@ -66,7 +68,11 @@ export function judge(ev, part) {
   }
   if (part === "suits") {
     let worn = 0;
-    for (let i = 0; i < 4; i++) { const l = ev.look[String(i)]; if (l && is(l.suit, "yes")) worn++; else f.push(`slot ${i} suit=${l ? l.suit : "no look line"}`); }
+    for (let i = 0; i < 4; i++) {
+      const l = ev.look[String(i)];
+      if (l && is(l.suit, "yes")) worn++;
+      else f.push(`slot ${i} suit=${l ? l.suit : "no look line"}${l && l.p3d !== undefined ? ` (helmet=${l.helmet} p3d=${l.p3d} combat=${l.combat} dead=${l.dead})` : ""}`);
+    }
     return { f, token: `SUITS OK worn=${worn}/4` };
   }
   if (part === "audit") {
@@ -88,7 +94,7 @@ export function judge(ev, part) {
     for (let i = 0; i < 4; i++) {
       const g = ev.gone[String(i)];
       if (g && is(g.aliasempty, "yes") && is(g.disabled, "yes") && is(g.deleted, "yes")) gone++;
-      else f.push(`slot ${i} gone: ${g ? `aliasempty=${g.aliasempty} disabled=${g.disabled} deleted=${g.deleted}` : "no gone line"}`);
+      else f.push(`slot ${i} gone: ${g ? `aliasempty=${g.aliasempty} disabled=${g.disabled} deleted=${g.deleted}${is(g.dead, "yes") ? " dead=yes (a dead grunt is left to the engine by design, P-21: the harness must keep its grunts alive)" : ""}` : "no gone line"}`);
     }
     if (!ev.stop || !is(ev.stop.running, "false")) f.push(`quest running after Stop: ${ev.stop ? ev.stop.running : "no stop line"}`);
     if (ev.done && (num(ev.done.slots) !== 4 || num(ev.done.spawned) !== 4 || num(ev.done.gone) !== 4)) f.push(`DONE slots=${ev.done.slots} spawned=${ev.done.spawned} gone=${ev.done.gone}`);
@@ -117,7 +123,11 @@ if (has("--controls")) {
     if (bad.f.length) flagged++; else fails.push(`bad-${p}.user.log passes ${p}`);
     if (!judge(inc, p).f.length) { incOk = false; fails.push(`incomplete.user.log passes ${p}`); }
   }
-  finish(fails, `SESSION CONTROLS FLAGGED ${flagged}/${PARTS.length} good=${goodOk ? "pass" : "flagged"} incomplete=${incOk ? "flagged" : "pass"}`);
+  const bor1 = parseLog(readText(FIX("bor-run1.user.log")));
+  const bor1Parts = PARTS.filter((p) => judge(bor1, p).f.length);
+  console.log(`CONTROL bor-run1 flagged=${bor1Parts.join(",") || "none"}`);
+  if (bor1Parts.join() !== "suits,cleanup,after") fails.push(`bor-run1.user.log flagged in ${bor1Parts.join(",") || "nothing"}, want suits,cleanup,after`);
+  finish(fails, `SESSION CONTROLS FLAGGED ${flagged}/${PARTS.length} good=${goodOk ? "pass" : "flagged"} incomplete=${incOk ? "flagged" : "pass"} bor1=${bor1Parts.join(",")}`);
 } else {
   const logFile = path.resolve(opt("--log", fromRoot("tests", "gates", "WP-044", "evidence", "session", "SkTr_Harness044.user.log")));
   if (!existsSync(logFile)) finish([`no user log at ${path.basename(logFile)}`], "");

@@ -19,8 +19,22 @@ there). No story, no personal paths. Evidence: PROVEN (run and seen), READ (read
   [READ: Starfield script sources; PROVEN: the compile check refused the bitwise call]
 - Spawn into a fixed alias slot without a race: reserve the slot in your own guarded flag, `PlaceActorAtMe(base,
   levelMod, None, False, True, True)` (not persistent, disabled, delete-when-able), `SetOutfit` while disabled,
-  `ForceRefTo`, release the flag, then `Enable()`; at cleanup clear the alias before `Disable()`/`Delete()`. Keep no
-  Actor in a script variable. [READ: vanilla setOutfitForRefAlias and PlaceActorAtMe usage; INFERRED order]
+  `ForceRefTo`, release the flag, then `Enable()`; at cleanup read the reference into a local, clear the alias, then
+  `Disable()`/`Delete()` the local and read back `IsDisabled()`/`IsDeleted()`. Keep no Actor in a script variable.
+  If Utility.Wait is off limits, settle a spawn/cleanup overlap with a per-slot clear counter taken at the reservation
+  and compared at the release (a changed count means: remove your own spawn, never enable it). [READ: vanilla
+  setOutfitForRefAlias and PlaceActorAtMe usage; PROVEN for the living path on 3 of 4 slots in a bor session]
+- Starfield NPCs have two outfits: the default outfit (DOFT) and the space outfit (SOFT; SF1Edit labels it "Space
+  Outfit", Skyrim's sleep-outfit slot). `Actor.SetOutfit(o, True)` sets the space outfit although the parameter is
+  still named abSleepOutfit. An NPC templated with Inventory from vanilla actors keeps their space outfit; to dress a
+  spawn reliably set both, `SetOutfit(o, False)` and `SetOutfit(o, True)`. [READ: SF1Edit NPC_ dumps; vanilla UC08,
+  SFBGS038 and MQStarbornEmissary scripts call SetOutfit(spacesuit outfit, true); PROVEN: setting only the default
+  outfit left two Crimson Fleet spawns out of the suit; the both-outfits fix awaits its bor re-run]
+- Spawning two mutually hostile factions on top of each other in a test makes them fight at once; a test that needs
+  living actors must make them essential (`Actor.SetEssential(True)`, reference only) and log `IsDead()`, otherwise a
+  death looks like a failed cleanup when the cleanup leaves bodies to the engine. Make every log line your evidence
+  filter must keep name your script (e.g. include `Self`). [PROVEN: one of four spawns died in 10 s in a bor session;
+  INFERRED that this caused the "not disabled" result]
 - Starfield's `PlayerFaction` is FACT `01C21C` in Starfield.esm. [READ: SF1Edit dump]
 - Positive-control fixtures as committed one-line edits of the real spec or script (find/replace, applied to a temp
   copy at check time) never drift from the file they guard, unlike hand-copied bad files. [PROVEN: 45 controls here]

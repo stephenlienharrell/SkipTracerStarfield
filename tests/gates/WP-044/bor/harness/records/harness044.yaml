@@ -9,7 +9,8 @@
 #   NpcT2TrackerId 2829 = 000B0D SkTr_Grunt_T2_Tracker   NpcT2FleetId  2830 = 000B0E SkTr_Grunt_T2_Fleet
 # and the first item of each outfit (plugin/records/wp044-grunts.yaml):
 #   ArmorTrackerId 21569 = 5441 in SFBGS003.esm (SkTr_Outfit_Grunt_Tracker), ArmorFleetId 2019437 = 1ED06D in
-#   Starfield.esm (SkTr_Outfit_Grunt_Fleet).
+#   Starfield.esm (SkTr_Outfit_Grunt_Fleet); and the Fleet outfit's second item, its helmet: HelmetFleetId 2019436 =
+#   1ED06C in Starfield.esm (a fact in the look line only).
 # Properties in name order (PE-3).
 masters: [Starfield.esm]
 records:
@@ -30,6 +31,7 @@ records:
           - {name: FacFleetId, type: int, value: 2819}
           - {name: FacTrackerId, type: int, value: 2818}
           - {name: GoneTimeout, type: float, value: 20.0}
+          - {name: HelmetFleetId, type: int, value: 2019436}
           - {name: KwSpawnedId, type: int, value: 2580}
           - {name: KwTier1Id, type: int, value: 2816}
           - {name: KwTier2Id, type: int, value: 2817}

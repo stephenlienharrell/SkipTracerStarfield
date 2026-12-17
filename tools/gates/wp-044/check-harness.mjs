@@ -3,7 +3,11 @@
 //   E_LOCK_ID     every *Id property of the harness spec equals the local FormID of its record in
 //                 plugin/records/formids.lock.json (the harness reaches SkipTracer.esm only through GetFormFromFile)
 //   E_ARMOR       ArmorTrackerId/Plugin and ArmorFleetId/Plugin are the first item of SkTr_Outfit_Grunt_Tracker / _Fleet
-//                 in the planned records
+//                 in the planned records; HelmetFleetId (with ArmorFleetPlugin) is the Fleet outfit's second item
+//   E_ALIVE       every spawned grunt is made essential right after its spawn (a.SetEssential(True) in the spawn
+//                 branch), and the look and gone lines log IsDead: bor run 1 lost one grunt in the Tracker/Fleet fight
+//                 (D64) before cleanup, and a dead grunt is left to the engine by design (P-21), so the living-grunt
+//                 cleanup is tested on four living grunts and a death is visible in the log
 //   E_PROPS       the spec's script properties are in name order (PE-3) and equal the script's declared properties
 //   E_PLUGIN      the harness config has Starfield.esm as its only master, its quest is start-game enabled, its lock
 //                 holds the quest, and the user log name equals tests/gates/WP-044/bor/wp044_runs.py USER_LOG
@@ -45,6 +49,9 @@ export function judgeHarness({ yaml, psc, cfg, hlock, lock, plan, runner }) {
     const m = /^([0-9A-F]{6}):(.+)$/i.exec(item);
     if (!m || Number((P["Armor" + t + "Id"] || {}).value) !== parseInt(m[1], 16) || (P["Armor" + t + "Plugin"] || {}).value !== m[2]) f.push(["E_ARMOR", `Armor${t}Id/Plugin ${(P["Armor" + t + "Id"] || {}).value}/${(P["Armor" + t + "Plugin"] || {}).value} is not the outfit's first item ${item}`]);
   }
+  const helm = ((E.SkTr_Outfit_Grunt_Fleet || {}).items || [])[1] || "";
+  const hm = /^([0-9A-F]{6}):(.+)$/i.exec(helm);
+  if (!hm || Number((P.HelmetFleetId || {}).value) !== parseInt(hm[1], 16) || (P.ArmorFleetPlugin || {}).value !== hm[2]) f.push(["E_ARMOR", `HelmetFleetId ${(P.HelmetFleetId || {}).value} is not the Fleet outfit's second item ${helm}`]);
   const names = props.map((p) => p.name);
   if (names.join() !== [...names].sort((a, b) => (a.toLowerCase() < b.toLowerCase() ? -1 : a.toLowerCase() > b.toLowerCase() ? 1 : 0)).join()) f.push(["E_PROPS", "spec properties are not in name order (PE-3)"]);
   const declared = properties(psc).filter((p) => p.kind === "auto").map((p) => p.name).sort();
@@ -61,6 +68,9 @@ export function judgeHarness({ yaml, psc, cfg, hlock, lock, plan, runner }) {
   if (!/Actor again = gs\.SpawnGrunt\(0,/.test(code)) f.push(["E_CALLS", "no refill control on filled slot 0"]);
   for (const [t, p] of [["TIER_1", "POOL_TRACKER"], ["TIER_1", "POOL_FLEET"], ["TIER_2", "POOL_TRACKER"], ["TIER_2", "POOL_FLEET"]])
     if (!new RegExp(`tiers\\[(\\d)\\] = gs\\.${t}\\s*\\n\\s*pools\\[\\1\\] = gs\\.${p}\\b`).test(code)) f.push(["E_CALLS", `no slot spawns ${t} ${p}`]);
+  if (!/If a != None\s*\n\s*a\.SetEssential\(True\)/.test(code)) f.push(["E_ALIVE", "a spawned grunt is not made essential right after its spawn"]);
+  if (!/SKTR\|H044\|gone\|slot=" \+ i \+ " aliasempty=" \+ YesNo\(aliasEmpty\) \+ " disabled=" \+ YesNo\(dis\) \+ " deleted=" \+ YesNo\(del\) \+ " dead=" \+ YesNo\(spawned\[i\]\.IsDead\(\)\)/.test(code)) f.push(["E_ALIVE", "the gone line does not log IsDead"]);
+  if (!/" dead=" \+ YesNo\(spawned\[i\]\.IsDead\(\)\)\)\s*\n\s*Else\s*\n\s*Line\("SKTR\|H044\|look/.test(code)) f.push(["E_ALIVE", "the look line does not log IsDead"]);
   if (/Debug\.(Notification|MessageBox)/.test(code)) f.push(["E_UI", "Debug.Notification or MessageBox"]);
   for (const s of psc.matchAll(/"([^"\n]*)"/g)) if (/\bFAIL\b/i.test(s[1])) f.push(["E_FAIL_WORD", `string literal holds FAIL: ${s[1]}`]);
   if (!psc.includes('Line("SKTR|DONE|H044|slots=" + SLOTS + " spawned=" + nSpawned + " gone=" + nGone)') || !/DONE_RE = r"SKTR\\\|DONE\\\|H044\\\|"/.test(runner)) f.push(["E_DONE", "DONE line or runner DONE_RE changed"]);

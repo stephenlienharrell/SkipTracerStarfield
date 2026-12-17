@@ -12,7 +12,12 @@ On the first start (coc start, startup bat) it waits for the player's 3D, then:
   2. audit before: the loaded references carrying SkTr_KW_Spawned near the player (dbg audit's count);
   3. spawns one grunt per slot through GruntSlots.SpawnGrunt: slot 0 tier 1 Tracker, 1 tier 1 Fleet, 2 tier 2
      Tracker, 3 tier 2 Fleet, at the player, and logs what each actor is (keyword, tier keyword, faction, base, slot);
-  4. after SettleSeconds: whether each grunt wears its pool's suit item, the audit count and the filled slot count;
+     each grunt is then made essential (Actor.SetEssential, on the reference only): the Tracker-side and Fleet-side
+     factions are enemies (D64), so the four grunts fight one another at the player, and in bor run 1 one of them was
+     killed before cleanup; a dead grunt is left to the engine by design (P-21/RT-06), so the test of the living-grunt
+     cleanup needs four living grunts. Essential grunts still fight (the suits are checked in combat) but cannot die;
+  4. after SettleSeconds: whether each grunt wears its pool's suit item (and, as facts for the reader: its helmet,
+     whether its 3D is loaded, whether it is in combat, whether it is dead), the audit count and the filled slot count;
   5. control: a second spawn into the filled slot 0 must be refused (fixed slots are never overwritten, D24);
   6. GruntSlots.CleanupAll(), then per slot: alias empty, reference disabled and deleted; the harness then lets go of
      its own references and polls the audit until it reads 0 (at most GoneTimeout seconds);
@@ -26,11 +31,11 @@ Debug.TraceUser, and the Papyrus log):
   SKTR|H044|quest|started=<bool> running=<bool> filled=<n>
   SKTR|H044|audit|phase=before count=<n>
   SKTR|H044|spawn|slot=<i> tier=<t> pool=<tracker|fleet> actor=<ref> got=<yes|no> inslot=<yes|no> kw=<yes|no> tierkw=<yes|no> otherkw=<yes|no> fac=<yes|no> enabled=<yes|no> base=<form> want=<form> lvlbase=<form>
-  SKTR|H044|look|slot=<i> suit=<yes|no> item=<armor>
+  SKTR|H044|look|slot=<i> suit=<yes|no> item=<armor> helmet=<yes|no> p3d=<yes|no> combat=<yes|no> dead=<yes|no>
   SKTR|H044|audit|phase=spawned count=<n> filled=<n>
   SKTR|H044|refill|slot=0 refused=<yes|no> filled=<n>
   SKTR|H044|cleanup|removed=<n> filled=<n>
-  SKTR|H044|gone|slot=<i> aliasempty=<yes|no> disabled=<yes|no> deleted=<yes|no>
+  SKTR|H044|gone|slot=<i> aliasempty=<yes|no> disabled=<yes|no> deleted=<yes|no> dead=<yes|no>
   SKTR|H044|audit|phase=after count=<n> waited=<s>
   SKTR|H044|stop|running=<bool>
   SKTR|DONE|H044|slots=<n> spawned=<n> gone=<n>}
@@ -57,6 +62,8 @@ String Property ArmorTrackerPlugin = "SFBGS003.esm" Auto Const
 Int Property ArmorFleetId = 0 Auto Const
 {the Fleet suit's ARMO (an item of SkTr_Outfit_Grunt_Fleet)}
 String Property ArmorFleetPlugin = "Starfield.esm" Auto Const
+Int Property HelmetFleetId = 0 Auto Const
+{the Fleet helmet's ARMO (the second item of SkTr_Outfit_Grunt_Fleet; a fact in the look line, not a decision)}
 Float Property AuditRadius = 100000.0 Auto Const
 {the dbg audit radius (SkTr:Test:Audit.AUDIT_RADIUS)}
 Float Property GoneTimeout = 20.0 Auto Const
@@ -171,6 +178,7 @@ Function Run(String asWhen)
 			want = Own(NpcT2TrackerId)
 		EndIf
 		If a != None
+			a.SetEssential(True)
 			nSpawned += 1
 			ObjectReference inSlot = (q.GetAlias(gs.FirstSlotAliasId + i) as ReferenceAlias).GetReference()
 			Line("SKTR|H044|spawn|slot=" + i + " tier=" + tiers[i] + " pool=" + pool + " actor=" + a + " got=yes inslot=" + YesNo(inSlot == a) + " kw=" + YesNo(a.HasKeyword(kw)) + " tierkw=" + YesNo(a.HasKeyword(tierKw)) + " otherkw=" + YesNo(a.HasKeyword(otherKw)) + " fac=" + YesNo(a.IsInFaction(fac)) + " enabled=" + YesNo(!a.IsDisabled()) + " base=" + a.GetBaseObject() + " want=" + want + " lvlbase=" + a.GetLeveledActorBase())
@@ -180,17 +188,22 @@ Function Run(String asWhen)
 		i += 1
 	EndWhile
 
+	Armor helmfl = Game.GetFormFromFile(HelmetFleetId, ArmorFleetPlugin) as Armor
 	Utility.Wait(SettleSeconds)
 	i = 0
 	While i < SLOTS
 		Armor item = armtr
+		String helm = "none"
 		If pools[i] == gs.POOL_FLEET
 			item = armfl
 		EndIf
 		If spawned[i] != None
-			Line("SKTR|H044|look|slot=" + i + " suit=" + YesNo(spawned[i].IsEquipped(item)) + " item=" + item)
+			If pools[i] == gs.POOL_FLEET
+				helm = YesNo(spawned[i].IsEquipped(helmfl))
+			EndIf
+			Line("SKTR|H044|look|slot=" + i + " suit=" + YesNo(spawned[i].IsEquipped(item)) + " item=" + item + " helmet=" + helm + " p3d=" + YesNo(spawned[i].Is3DLoaded()) + " combat=" + YesNo(spawned[i].IsInCombat()) + " dead=" + YesNo(spawned[i].IsDead()))
 		Else
-			Line("SKTR|H044|look|slot=" + i + " suit=no item=" + item)
+			Line("SKTR|H044|look|slot=" + i + " suit=no item=" + item + " helmet=none p3d=no combat=no dead=no")
 		EndIf
 		i += 1
 	EndWhile
@@ -217,9 +230,9 @@ Function Run(String asWhen)
 			If aliasEmpty && dis && del
 				nGone += 1
 			EndIf
-			Line("SKTR|H044|gone|slot=" + i + " aliasempty=" + YesNo(aliasEmpty) + " disabled=" + YesNo(dis) + " deleted=" + YesNo(del))
+			Line("SKTR|H044|gone|slot=" + i + " aliasempty=" + YesNo(aliasEmpty) + " disabled=" + YesNo(dis) + " deleted=" + YesNo(del) + " dead=" + YesNo(spawned[i].IsDead()))
 		Else
-			Line("SKTR|H044|gone|slot=" + i + " aliasempty=" + YesNo(aliasEmpty) + " disabled=no deleted=no")
+			Line("SKTR|H044|gone|slot=" + i + " aliasempty=" + YesNo(aliasEmpty) + " disabled=no deleted=no dead=no")
 		EndIf
 		spawned[i] = None
 		i += 1

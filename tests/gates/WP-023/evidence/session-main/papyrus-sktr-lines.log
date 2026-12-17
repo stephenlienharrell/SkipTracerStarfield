@@ -1,0 +1,329 @@
+[15:58:10] warning: Failed to load script order file - initial load time may be slow
+[15:58:10] error: Unable to bind script TestElectrifiedWaterTriggerScript to  (001E9B90) because their base types do not match
+[15:58:10] error: Unable to bind script JS_TestScript_DeleteThis to  (0020D270) because their base types do not match
+[15:58:13] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000007) because their base types do not match
+[15:58:13] error: Unable to bind script LC088_DefensiveBatteryScript to LvlShip_DefenseBattery_CF (000090F7) because their base types do not match
+[15:58:13] error: Unable to bind script LC088_DefensiveBatteryScript to LC088_LvlShip_DefenseBattery_Alpha (000090F9) because their base types do not match
+[15:58:13] error: Unable to bind script LC088_DefensiveBatteryScript to LC088_LvlShip_DefenseBattery_Beta (000090FD) because their base types do not match
+[15:58:13] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip02_Template (00219042) because their base types do not match
+[15:58:13] error: Unable to bind script LC088_DefensiveBatteryScript to DefensiveBattery_Laser_Template (002251EE) because their base types do not match
+[15:58:13] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip01_Template (00255CC6) because their base types do not match
+[15:58:15] error: Unable to bind script SQ_ENV_OnHit_Burns to SQ_ENV (00248D20) because their base types do not match
+[15:58:15] error: Unable to bind script City_NA_Well01_QuestScript to City_NA_Well01 (0027071C) because their base types do not match
+[15:58:19] error: Unable to bind script OutpostShipbuilderTerminalScript to  (00299418) because their base types do not match
+[15:58:20] error: Unable to bind script dlc001:SFBGS001_ZGField_HazardEffectScript to  (0112A286) because their base types do not match
+[15:58:20] error: Unable to bind script NewScript_MP_Test to  (0103B732) because their base types do not match
+[15:58:20] error: Unable to bind script dlc001:SFBGS001_VaruunWokButtonScript to  (01158076) because their base types do not match
+[15:58:20] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
+[15:58:20] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_LvlShip_ShieldAmplifier_Destroyed (030ABD4B) because their base types do not match
+[15:58:21] error: Unable to bind script SFTA03:SFTA03_MantisSpawnScript to  (FD045BDE) because their base types do not match
+[15:58:21] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip01_Template (00255CC6) because their base types do not match
+[15:58:21] error: Unable to bind script LC088_DefensiveBatteryScript to DefensiveBattery_Laser_Template (002251EE) because their base types do not match
+[15:58:21] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip02_Template (00219042) because their base types do not match
+[15:58:22] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
+[15:58:26] error: Unable to bind script SFTA06:SFTA06OpenRefOnActivate to  (FD07712C) because their base types do not match
+[15:58:30] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[15:58:31] error: Unable to bind script BQ01_BarrettSceneBackupScript to alias Barrett on quest COM_Quest_Barrett_Q02 (00002FAE) because their base types do not match
+[15:58:31] warning: Property RewardAmount on script COM_CoraBookRemovalScript attached to alias Cora on quest COM_Companion_SamCoe_CoraCoe_Handler (00187BF1) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property iStageToSet on script RI07_OperatingTableAliasScript attached to alias InternalNeuroampCase on quest RI07 (0018B718) cannot be initialized because the script no longer contains that property
+[15:58:31] error: Unable to bind script MQ305PlayerShipPilotSeatScript to alias PlayerShipPilotSeat on quest MQ305 (0024EF9C) because their base types do not match
+[15:58:31] error: Unable to bind script SQ_GenericCrewAliasScript to alias SpawnedGenericCrew on quest SQ_Crew (002A567D) because their base types do not match
+[15:58:31] error: Property StorageContainer on script dlc001:SFBGS001_Z03_HoarderScript attached to alias Trash on quest SFBGS001_VkaiZ03b (01040788) cannot be bound because  (0103E178) is not the right type
+[15:58:31] warning: Property SFBGS001LC60Int02 on script dlc001:SFBGS001_MQIN_FollowerWaitScript attached to alias Player on quest SFBGS001_MQIN (0110AAD5) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property JemisonOrbit on script SFBGS00D:SSFL_SE_EC07_PlayerAliasScript attached to alias Player on quest SFFL_SE_EC07 (0205CE32) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property iStageToSet on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property myQuest on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[15:58:31] error: Unable to bind script SFTA03:SFTA03_ZeroGDeathScript to alias Mantis on quest sfta03 (FD0421BE) because their base types do not match
+[15:58:31] error: Property CombatTargets on script bescript attached to SFFL_BE_RS03 (02070178) cannot be bound because <nullptr alias> (51) on quest SFFL_BE_RS03 (02070178) is not the right type
+[15:58:31] warning: Property MQ305Delay on script SFBGS00D:SQ_StarbornContainerScript attached to SQ_StarbornContainer (020522D4) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property MajorQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property AllQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property iResetStage on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to BarrettREF (00005788) cannot be initialized because the script no longer contains that property
+[15:58:31] error: Property HailingShip on script SEScript attached to SFFL_SE_RS03 (02080D2E) cannot be bound because <nullptr alias> (38) on quest SFFL_SE_RS03 (02080D2E) is not the right type
+[15:58:31] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to andrejaRef (000059A9) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to SarahMorganREF (00005986) cannot be initialized because the script no longer contains that property
+[15:58:31] error: Property StopFollowConditions on script DefaultFollowerToggleQuestScript attached to FFCydoniaZ05 (000D6927) cannot be bound because  (000E6F6F) is not the right type
+[15:58:31] warning: Property VendorContainerKeyword01 on script sq_groups_questscript attached to SQ_Groups (001A9565) cannot be initialized because the script no longer contains that property
+[15:58:31] error: Struct variable of property ChangeLocationStages on script defaultquestchangelocationscript attached to SFFL_SE_KT01_MoldBlobs (02063A89) cannot be bound because <nullptr alias> (97) on quest SFFL_SE_KT01_MoldBlobs (02063A89) is not the right type
+[15:58:31] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property PlayerAllyFaction on script SFBGS050:SecretDoorAutoTrigger attached to SecretDoor_AutomaticTrigger (03071FE3) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[15:58:31] error: Property SceneScientistMarker on script SFBGS050:SFTER_MS02QuestScript attached to SFTER_MS02 (03043828) cannot be bound because <nullptr form> (03061715) is not the right type
+[15:58:31] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[15:58:31] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_01 (010D262B) is not the right type
+[15:58:31] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr form> (0112A290) is not the right type
+[15:58:31] warning: Property SFFL_MS01_CrimeDialogue_Vote on script SFBGS00D:SFFL_MS01_QuestScript attached to SFFL_MS01_Quest (0202123F) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property CF03 on script CFSD01_QuestScript attached to CFSD01 (001E8E2A) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[15:58:31] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[15:58:31] error: Property SFBGS001MasterQuest_KillAtBlack on script dlc001:sfbgs001masterquestscript attached to SFBGS001MasterQuest (0100081B) cannot be bound because  (01001CD5) is not the right type
+[15:58:31] warning: Property SFBGS001_WwiseEvent_QST_MQ06_VortexGate_Burst on script dlc001:sfbgs001lc06questscript attached to SFBGS001LC06 (0101D3C6) cannot be initialized because the script no longer contains that property
+[15:58:31] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_00 (010D2626) is not the right type
+[15:58:31] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr form> (0112A294) is not the right type
+[15:58:31] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local (010D2623) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local (010D2623) is not the right type
+[15:58:44] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[15:58:44] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[15:58:44] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[15:58:44] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[15:58:44] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[15:58:44] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[15:58:44] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[15:58:44] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[15:58:44] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[15:58:44] error:  (00055F2D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F23): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F2C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F22): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F28): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F29): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F25): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F24): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F21): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F26): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F2E): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F20): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F30): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F1F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F27): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F31): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F2F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F32): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F2A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F33): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F2B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F0D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F0C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F1B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F13): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F0B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F17): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F0A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F1A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F12): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F0F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F16): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F0E): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F1D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F1C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F19): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F15): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F18): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F11): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F14): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error:  (00055F10): model was not loaded when we tried to play an animation on it (but it was disabled).
+[15:58:44] error: Cannot call Enable() on a None object, aborting function call
+[15:58:44] warning: Assigning None to a non-object variable named "::temp10"
+[15:58:44] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[15:58:44] error: Cannot call Enable() on a None object, aborting function call
+[15:58:44] warning: Assigning None to a non-object variable named "::temp10"
+[15:58:44] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[15:58:44] error: Cannot call Enable() on a None object, aborting function call
+[15:58:44] warning: Assigning None to a non-object variable named "::temp10"
+[15:58:44] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[15:58:44] error: Cannot call Enable() on a None object, aborting function call
+[15:58:44] warning: Assigning None to a non-object variable named "::temp10"
+[15:58:44] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[15:58:44] error: Cannot call Enable() on a None object, aborting function call
+[15:58:44] warning: Assigning None to a non-object variable named "::temp10"
+[15:58:44] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[15:58:44] error: Cannot call Enable() on a None object, aborting function call
+[15:58:44] warning: Assigning None to a non-object variable named "::temp26"
+[15:58:44] error: Cannot call SetForwardVelocity() on a None object, aborting function call
+[15:58:44] error: Cannot call GetValue() on a None object, aborting function call
+[15:58:44] warning: Assigning None to a non-object variable named "::temp28"
+[15:58:44] error: Cannot call DamageValue() on a None object, aborting function call
+[15:58:44] error: Cannot call Enable() on a None object, aborting function call
+[15:58:44] warning: Assigning None to a non-object variable named "::temp26"
+[15:58:44] error: Cannot call SetForwardVelocity() on a None object, aborting function call
+[15:58:44] error: Cannot call GetValue() on a None object, aborting function call
+[15:58:44] warning: Assigning None to a non-object variable named "::temp28"
+[15:58:44] error: Cannot call DamageValue() on a None object, aborting function call
+[15:58:44] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
+[15:58:44] error: Cannot call AssignButtonName() on a None object, aborting function call
+[15:58:44] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
+[15:58:44] error: Cannot call AssignButtonName() on a None object, aborting function call
+[15:58:44] error: Na_Terminal_SSNNRef (0025E05A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[15:58:46] error: Property Alias_Wilkes on script Fragments:Quests:QF_FFNewAtlantis03_000A47F2 attached to FFNewAtlantis03 (000A47F2) cannot be bound because <nullptr alias> (6) on quest FFNewAtlantis03 (000A47F2) is not the right type
+[15:58:46] error: Property Alias_Chisolm on script Fragments:Quests:QF_FFNewAtlantis03_000A47F2 attached to FFNewAtlantis03 (000A47F2) cannot be bound because <nullptr alias> (5) on quest FFNewAtlantis03 (000A47F2) is not the right type
+[15:58:46] error: Property Alias_UCSupportEnableMarker on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (116) on quest sfta05 (FD0618A0) is not the right type
+[15:58:46] error: Property RikuMansionIntercomIntro on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAD) is not the right type
+[15:58:46] error: Property VillaBasementOpen on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAE) is not the right type
+[15:58:46] error: Property MansionMinigunBoss on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB2) is not the right type
+[15:58:46] error: Property MansionTerrormorphDeadScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAF) is not the right type
+[15:58:46] error: Property MansionTerrormorphIntroScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB0) is not the right type
+[15:58:46] error: Property RikuMansionOfficeScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB1) is not the right type
+[15:58:46] error: Property Alias_DealerArrestFurniture on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (14) on quest sfta05 (FD0618A0) is not the right type
+[15:58:46] error: Property FECell on script SFTA04:Fragments:Quests:QF_SFTA04_FD010461 attached to sfta04 (FD050461) cannot be bound because <nullptr form> (FD050051) is not the right type
+[15:58:46] warning: Property Alias_ShipHatchDoor on script Fragments:Quests:QF_SE_AC01_EliteCrewEncounte_0005B4B0 attached to SE_AC01 (0005B4B0) cannot be initialized because the script no longer contains that property
+[15:58:46] warning: Property Player on script SFBGS050:Fragments:Quests:QF_SFBGS050_CommonWeaponPerk_0205E463 attached to SFBGS050_CommonWeaponPerk_Quest (0305E463) cannot be initialized because the script no longer contains that property
+[15:58:46] error: Cannot call Is3DLoaded() on a None object, aborting function call
+[15:58:46] warning: Assigning None to a non-object variable named "::temp1"
+[15:58:46] error: Cannot call GetBaseObject() on a None object, aborting function call
+[15:58:46] error: None: is not a valid inventory item.
+[15:58:46] error: Cannot call GetSize() on a None object, aborting function call
+[15:58:46] warning: Assigning None to a non-object variable named "::temp21"
+[15:58:46] error:  (FF01B44E): is not a map marker.
+[15:58:46] error: EminMacarREF (0029A5F6): cannot enable an object with an enable state parent.
+[15:58:46] error: None: is not a valid inventory item.
+[15:58:46] error:  (FF01B44E): is not a map marker.
+[15:58:46] error: None: is not a valid inventory item.
+[15:58:46] error:  (FF01B44E): is not a map marker.
+[15:58:46] error:  (FF01B44E): is not a map marker.
+[15:58:46] error: "LooksMenu" is not a valid menu name.
+[15:58:46] error: Cannot register for an event from a None object
+[15:58:46] error: Na_Terminal_SSNNRef (0025E05A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[15:58:47] error: Cannot calculate distance between and object and None
+[15:58:47] error:  (0024D02A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[15:58:47] error:  (0016E1D6): cannot be moved to a None object's location.
+[15:58:47] error: Cannot calculate distance between and object and None
+[15:58:47] error:  (000D87A3): cannot be moved to a None object's location.
+[15:58:47] error:  (0024D02F): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[15:58:47] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[15:58:47] error: Na_Terminal_SSNNRef (0025E05A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[15:58:47] warning: Assigning None to a non-object variable named "::temp30"
+[15:58:47] error: Cannot call IsInLocation() on a None object, aborting function call
+[15:58:47] warning: Assigning None to a non-object variable named "::temp84"
+[15:58:47] error: Cannot calculate distance between and object and None
+[15:58:47] SkTr_Harness023 SKTR|P023|START mode=7
+[15:58:47] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[15:58:47] error:  (0015CF3C): cannot be moved to a None object's location.
+[15:58:47] error: Cannot call AllowPCDialogue() on a None object, aborting function call
+[15:58:47] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[15:58:47] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[15:58:47] error:  (0024D02B): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[15:58:47] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[15:58:47] error:  (0024D02E): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[15:58:47] error: Na_Terminal_SSNNRef (0025E05A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[15:58:47] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[15:58:47] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[15:58:47] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[15:58:47] error: Cannot calculate distance between and object and None
+[15:58:47] error:  (0024D02D): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[15:58:47] error:  (00064EEA): cannot be moved to a None object's location.
+[15:58:47] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[15:58:47] error: Cannot calculate distance between and object and None
+[15:58:47] error: Na_Terminal_SSNNRef (0025E05A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[15:58:47] error:  (0024D02C): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[15:58:47] error: ShipServices_ClinicRef (0014A7FF): cannot be moved to a None object's location.
+[15:58:48] error: Cannot calculate distance between and object and None
+[15:58:48] error:  (001433E7): cannot be moved to a None object's location.
+[15:58:48] error: SFBGS003_BountyScannerQuest02 (FD0066B4): attempting to start event scoped quest outside of story manager.
+[15:58:48] error: Cannot register for an event from a None object
+[15:58:48] error: Cannot register for an event from a None object
+[15:58:48] error: Cannot register for an event from a None object
+[15:58:48] error: Cannot call SetValue() on a None object, aborting function call
+[15:58:48] error: Cannot call AddKeyword() on a None object, aborting function call
+[15:58:48] error: Cannot call HasKeyword() on a None object, aborting function call
+[15:58:48] warning: Assigning None to a non-object variable named "::temp92"
+[15:58:48] error: Cannot call HasKeyword() on a None object, aborting function call
+[15:58:48] warning: Assigning None to a non-object variable named "::temp93"
+[15:58:48] error: Cannot call SetValue() on a None object, aborting function call
+[15:58:48] error: Cannot call AddKeyword() on a None object, aborting function call
+[15:58:48] error: Cannot call AddKeyword() on a None object, aborting function call
+[15:58:48] error: Cannot call AddBountyCrime() on a None object, aborting function call
+[15:58:48] error: Cannot call AddBountyCrime() on a None object, aborting function call
+[15:58:48] error: Cannot call SetValue() on a None object, aborting function call
+[15:58:48] error: Cannot call Enable() on a None object, aborting function call
+[15:58:48] error: Cannot call AddKeyword() on a None object, aborting function call
+[15:58:48] warning: Assigning None to a non-object variable named "::temp21"
+[15:58:48] error: Cannot call AddKeyword() on a None object, aborting function call
+[15:58:48] error: Cannot call AddKeyword() on a None object, aborting function call
+[15:58:48] error: SFBGS003_BountyScannerQuest02 (FD0066B4): attempting to start event scoped quest outside of story manager.
+[15:58:57] SkTr_Harness023 SKTR|P023|ready|p3d=true waited=0.000000 mode=7
+[15:58:58] SkTr_Harness023 SKTR|P023|line|sec=L key=Mags_a1 v=splice wem=00230101 stage=10 speaker=[Actor < (FF01CD16)>] vt=[VoiceType <CrimsonFleetFemale01 (00010B2C)>] how=say
+[15:59:02] SkTr_Harness023 SKTR|P023|said|sec=L key=Mags_a1 v=splice talked=true secs=1.800000 said=true ended=true
+[15:59:05] SkTr_Harness023 SKTR|P023|line|sec=L key=Brask_k1 v=splice wem=00230201 stage=20 speaker=[Actor < (FF01CDEA)>] vt=[VoiceType <CrimsonFleetMale01 (00010B2A)>] how=say
+[15:59:09] SkTr_Harness023 SKTR|P023|said|sec=L key=Brask_k1 v=splice talked=true secs=1.900000 said=true ended=true
+[15:59:10] warning: LoadElevator_FloorMarkerDUPLICATE075 (000DFD61): Sound did not play because emitter is out of range.
+[15:59:12] SkTr_Harness023 SKTR|P023|line|sec=L key=Patience_e5 v=splice wem=00230301 stage=30 speaker=[Actor < (FF01CEC2)>] vt=[VoiceType <GenericFemale10 (002CD269)>] how=say
+[15:59:17] SkTr_Harness023 SKTR|P023|said|sec=L key=Patience_e5 v=splice talked=true secs=2.400000 said=true ended=true
+[15:59:19] SkTr_Harness023 SKTR|P023|line|sec=L key=Pell_p3 v=splice wem=00230401 stage=40 speaker=[Actor < (FF01CFA1)>] vt=[VoiceType <MarineMale01 (0026FDB9)>] how=say
+[15:59:24] SkTr_Harness023 SKTR|P023|said|sec=L key=Pell_p3 v=splice talked=true secs=2.200000 said=true ended=true
+[15:59:27] SkTr_Harness023 SKTR|P023|line|sec=L key=Harrow_p5 v=splice wem=00230501 stage=50 speaker=[Actor < (FF01D077)>] vt=[VoiceType <EclipticFemale01 (002BCA4D)>] how=say
+[15:59:29] SkTr_Harness023 SKTR|P023|said|sec=L key=Harrow_p5 v=splice talked=true secs=0.900000 said=true ended=true
+[15:59:31] SkTr_Harness023 SKTR|P023|line|sec=L key=Merriday_k1 v=splice wem=00230601 stage=60 speaker=[Actor < (FF01D10E)>] vt=[VoiceType <GenericMale03 (002BCA31)>] how=say
+[15:59:35] SkTr_Harness023 SKTR|P023|said|sec=L key=Merriday_k1 v=splice talked=true secs=1.800000 said=true ended=true
+[15:59:37] SkTr_Harness023 SKTR|P023|line|sec=L key=Brask_t5 v=splice wem=00230701 stage=70 speaker=[Actor < (FF01CDEA)>] vt=[VoiceType <CrimsonFleetMale01 (00010B2A)>] how=say
+[15:59:45] SkTr_Harness023 SKTR|P023|said|sec=L key=Brask_t5 v=splice talked=true secs=4.099998 said=true ended=true
+[15:59:48] SkTr_Harness023 SKTR|P023|line|sec=L key=Mags_h1 v=splice wem=00230801 stage=80 speaker=[Actor < (FF01CD16)>] vt=[VoiceType <CrimsonFleetFemale01 (00010B2C)>] how=say
+[15:59:53] SkTr_Harness023 SKTR|P023|said|sec=L key=Mags_h1 v=splice talked=true secs=2.500000 said=true ended=true
+[15:59:55] SkTr_Harness023 SKTR|P023|line|sec=L key=Plumb_s4 v=splice wem=00230901 stage=90 speaker=[Actor < (FF01D3F6)>] vt=[VoiceType <GenericMale02 (0027CBC6)>] how=say
+[16:00:00] SkTr_Harness023 SKTR|P023|said|sec=L key=Plumb_s4 v=splice talked=true secs=2.000000 said=true ended=true
+[16:00:02] SkTr_Harness023 SKTR|P023|line|sec=L key=Brask_s1 v=splice wem=00230a01 stage=100 speaker=[Actor < (FF01CDEA)>] vt=[VoiceType <CrimsonFleetMale01 (00010B2A)>] how=say
+[16:00:09] SkTr_Harness023 SKTR|P023|said|sec=L key=Brask_s1 v=splice talked=true secs=3.699999 said=true ended=true
+[16:00:12] SkTr_Harness023 SKTR|P023|line|sec=L key=Marrick_m2 v=splice wem=00230b01 stage=110 speaker=[Actor < (FF01D5EB)>] vt=[VoiceType <GenericMaleRough (0000002D)>] how=say
+[16:00:17] SkTr_Harness023 SKTR|P023|said|sec=L key=Marrick_m2 v=splice talked=true secs=2.500000 said=true ended=true
+[16:00:20] SkTr_Harness023 SKTR|P023|line|sec=L key=AgentNo1_a16 v=Trim wem=00230c01 stage=120 speaker=[Actor < (FF01D6D1)>] vt=[VoiceType <SFBGS003_NPCXAgentNo1 (FD000E92)>] how=say
+[16:00:27] SkTr_Harness023 SKTR|P023|said|sec=L key=AgentNo1_a16 v=Trim talked=true secs=3.299999 said=true ended=true
+[16:00:30] SkTr_Harness023 SKTR|P023|line|sec=L key=Delgado_d10 v=bytecopy wem=00230d01 stage=130 speaker=[Actor < (FF01D7FA)>] vt=[VoiceType <NPCMDelgado (00015394)>] how=say
+[16:00:41] SkTr_Harness023 SKTR|P023|said|sec=L key=Delgado_d10 v=bytecopy talked=true secs=5.299997 said=true ended=true
+[16:00:43] SkTr_Harness023 SKTR|P023|line|sec=L key=Harrow_p2 v=ref-dnam wem=00230e02 stage=170 speaker=[Actor < (FF01D077)>] vt=[VoiceType <EclipticFemale01 (002BCA4D)>] how=say
+[16:00:45] SkTr_Harness023 SKTR|P023|said|sec=L key=Harrow_p2 v=ref-dnam talked=true secs=1.100000 said=true ended=true
+[16:00:48] SkTr_Harness023 SKTR|P023|line|sec=L key=Inevitable_i1 v=filtered wem=00231001 stage=220 speaker=[Actor < (FF01DA31)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=say
+[16:00:51] SkTr_Harness023 SKTR|P023|said|sec=L key=Inevitable_i1 v=filtered talked=true secs=1.100000 said=true ended=true
+[16:00:53] SkTr_Harness023 SKTR|P023|line|sec=L key=Inevitable_i2 v=filtered wem=00231101 stage=260 speaker=[Actor < (FF01DA31)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=say
+[16:01:06] SkTr_Harness023 SKTR|P023|said|sec=L key=Inevitable_i2 v=filtered talked=true secs=6.299996 said=true ended=true
+[16:01:08] SkTr_Harness023 SKTR|P023|line|sec=L key=Inevitable_i3 v=filtered wem=00231201 stage=270 speaker=[Actor < (FF01DA31)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=say
+[16:01:12] SkTr_Harness023 SKTR|P023|said|sec=L key=Inevitable_i3 v=filtered talked=true secs=1.800000 said=true ended=true
+[16:01:14] SkTr_Harness023 SKTR|P023|line|sec=R key=Delgado_d10 v=ref-troi wem=0017f885 stage=140 speaker=[Actor < (FF01D7FA)>] vt=[VoiceType <NPCMDelgado (00015394)>] how=say
+[16:01:25] SkTr_Harness023 SKTR|P023|said|sec=R key=Delgado_d10 v=ref-troi talked=true secs=5.099998 said=true ended=true
+[16:01:27] SkTr_Harness023 SKTR|P023|line|sec=R key=Delgado_d10 v=ref-dnam wem=00230d03 stage=150 speaker=[Actor < (FF01D7FA)>] vt=[VoiceType <NPCMDelgado (00015394)>] how=say
+[16:01:31] SkTr_Harness023 SKTR|P023|said|sec=R key=Delgado_d10 v=ref-dnam talked=false secs=2.000000 said=false ended=false
+[16:01:34] SkTr_Harness023 SKTR|P023|line|sec=R key=Delgado_d10 v=ctl-nopath wem=0017f885 stage=160 speaker=[Actor < (FF01D7FA)>] vt=[VoiceType <NPCMDelgado (00015394)>] how=say
+[16:01:44] SkTr_Harness023 SKTR|P023|said|sec=R key=Delgado_d10 v=ctl-nopath talked=true secs=5.099998 said=true ended=true
+[16:01:46] SkTr_Harness023 SKTR|P023|line|sec=R key=Harrow_p2 v=ref-troi wem=00d52d27 stage=180 speaker=[Actor < (FF01D077)>] vt=[VoiceType <EclipticFemale01 (002BCA4D)>] how=say
+[16:01:51] SkTr_Harness023 SKTR|P023|said|sec=R key=Harrow_p2 v=ref-troi talked=true secs=2.300000 said=true ended=true
+[16:01:53] SkTr_Harness023 SKTR|P023|line|sec=R key=Harrow_p2 v=bytecopy wem=00230e04 stage=190 speaker=[Actor < (FF01D077)>] vt=[VoiceType <EclipticFemale01 (002BCA4D)>] how=say
+[16:01:56] SkTr_Harness023 SKTR|P023|said|sec=R key=Harrow_p2 v=bytecopy talked=true secs=1.100000 said=true ended=true
+[16:01:58] SkTr_Harness023 SKTR|P023|line|sec=R key=PLAYER_Harrow_p6 v=player-bytecopy wem=00230f01 stage=200 speaker=[Actor < (00000014)>] vt=[VoiceType <PlayerVoiceMale01 (00018DF4)>] how=playersay sex=0
+[16:02:03] SkTr_Harness023 SKTR|P023|said|sec=R key=PLAYER_Harrow_p6 v=player-bytecopy talked=true secs=2.700000 said=true ended=true
+[16:02:05] SkTr_Harness023 SKTR|P023|line|sec=R key=PLAYER_Harrow_p6 v=player-ref-dnam wem=00230f02 stage=210 speaker=[Actor < (00000014)>] vt=[VoiceType <PlayerVoiceMale01 (00018DF4)>] how=playersay sex=0
+[16:02:09] SkTr_Harness023 SKTR|P023|said|sec=R key=PLAYER_Harrow_p6 v=player-ref-dnam talked=false secs=2.000000 said=false ended=false
+[16:02:12] SkTr_Harness023 SKTR|P023|line|sec=R key=Inevitable_i1 v=ref-dnam wem=00231002 stage=230 speaker=[Actor < (FF01DA31)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=say
+[16:02:16] SkTr_Harness023 SKTR|P023|said|sec=R key=Inevitable_i1 v=ref-dnam talked=false secs=2.000000 said=false ended=false
+[16:02:18] SkTr_Harness023 SKTR|P023|line|sec=R key=Inevitable_i1 v=ref-troi wem=0054af04 stage=240 speaker=[Actor < (FF01DA31)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=say
+[16:02:22] SkTr_Harness023 SKTR|P023|said|sec=R key=Inevitable_i1 v=ref-troi talked=true secs=1.700000 said=true ended=true
+[16:02:24] SkTr_Harness023 SKTR|P023|line|sec=R key=Inevitable_i1 v=bytecopy wem=00231004 stage=250 speaker=[Actor < (FF01DA31)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=say
+[16:02:28] SkTr_Harness023 SKTR|P023|said|sec=R key=Inevitable_i1 v=bytecopy talked=true secs=1.900000 said=true ended=true
+[16:02:30] SkTr_Harness023 SKTR|P023|line|sec=S key=Mags_h1 v=splice wem=00230801 stage=80 speaker=[Actor < (FF01E657)>] vt=[VoiceType <CrimsonFleetFemale01 (00010B2C)>] how=near talker=[Actor < (FF01E657)>] dist=2.745518
+[16:02:36] SkTr_Harness023 SKTR|P023|said|sec=S key=Mags_h1 v=splice/near talked=true secs=2.500000 said=true ended=true
+[16:02:38] SkTr_Harness023 SKTR|P023|line|sec=S key=Mags_h1 v=splice wem=00230801 stage=80 speaker=[Actor < (FF01E742)>] vt=[VoiceType <CrimsonFleetFemale01 (00010B2C)>] how=inHead talker=[Actor < (FF01E742)>] dist=150.114975
+[16:02:42] SkTr_Harness023 SKTR|P023|said|sec=S key=Mags_h1 v=splice/inHead talked=false secs=2.000000 said=true ended=true
+[16:02:45] SkTr_Harness023 SKTR|P023|disabled|hunter=[Actor < (FF01E824)>] isdisabled=true
+[16:02:45] SkTr_Harness023 SKTR|P023|line|sec=S key=Mags_h1 v=splice wem=00230801 stage=80 speaker=[Actor < (FF01E80D)>] vt=[VoiceType <CrimsonFleetFemale01 (00010B2C)>] how=DISABLED talker=[Actor < (FF01E80D)>] dist=149.846832
+[16:02:50] SkTr_Harness023 SKTR|P023|said|sec=S key=Mags_h1 v=splice/DISABLED talked=false secs=2.000000 said=true ended=true
+[16:02:52] SkTr_Harness023 SKTR|P023|line|sec=S key=Mags_h1 v=splice wem=00230801 stage=80 speaker=[Actor < (FF01E8F1)>] vt=[VoiceType <CrimsonFleetFemale01 (00010B2C)>] how=pa talker=[ObjectReference < (FF01E8F9)>] dist=150.046463
+[16:03:00] SkTr_Harness023 SKTR|P023|said|sec=S key=Mags_h1 v=splice/pa talked=false secs=7.300000 said=true ended=true
+[16:03:03] SkTr_Harness023 SKTR|P023|line|sec=S key=Mags_h1 v=splice wem=00230801 stage=80 speaker=[Actor < (FF01EA27)>] vt=[VoiceType <CrimsonFleetFemale01 (00010B2C)>] how=selfdisabled talker=[Actor < (FF01EA27)>] dist=2.682321
+[16:03:07] SkTr_Harness023 SKTR|P023|said|sec=S key=Mags_h1 v=splice/selfdisabled talked=false secs=2.000000 said=true ended=true
+[16:03:09] SkTr_Harness023 SKTR|P023|line|sec=S key=Inevitable_i1 v=ref-dnam wem=00231002 stage=230 speaker=[Actor < (FF01EB00)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=near talker=[Actor < (FF01EB00)>] dist=2.806744
+[16:03:13] SkTr_Harness023 SKTR|P023|said|sec=S key=Inevitable_i1 v=ref-dnam/near talked=false secs=2.000000 said=false ended=false
+[16:03:16] SkTr_Harness023 SKTR|P023|line|sec=S key=Inevitable_i1 v=ref-dnam wem=00231002 stage=230 speaker=[Actor < (FF01EBCA)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=inHead talker=[Actor < (FF01EBCA)>] dist=150.401047
+[16:03:20] SkTr_Harness023 SKTR|P023|said|sec=S key=Inevitable_i1 v=ref-dnam/inHead talked=false secs=2.000000 said=false ended=false
+[16:03:22] SkTr_Harness023 SKTR|P023|disabled|hunter=[Actor < (FF01F0FE)>] isdisabled=true
+[16:03:23] SkTr_Harness023 SKTR|P023|line|sec=S key=Inevitable_i1 v=ref-dnam wem=00231002 stage=230 speaker=[Actor < (FF01F0F7)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=DISABLED talker=[Actor < (FF01F0F7)>] dist=150.163269
+[16:03:27] SkTr_Harness023 SKTR|P023|said|sec=S key=Inevitable_i1 v=ref-dnam/DISABLED talked=false secs=2.000000 said=false ended=false
+[16:03:29] SkTr_Harness023 SKTR|P023|line|sec=S key=Inevitable_i1 v=ref-dnam wem=00231002 stage=230 speaker=[Actor < (FF01F1CB)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=pa talker=[ObjectReference < (FF01F1D4)>] dist=150.112900
+[16:03:37] SkTr_Harness023 SKTR|P023|said|sec=S key=Inevitable_i1 v=ref-dnam/pa talked=false secs=7.200000 said=false ended=false
+[16:03:39] SkTr_Harness023 SKTR|P023|line|sec=S key=Inevitable_i1 v=ref-dnam wem=00231002 stage=230 speaker=[Actor < (FF01F304)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=selfdisabled talker=[Actor < (FF01F304)>] dist=2.297762
+[16:03:43] SkTr_Harness023 SKTR|P023|said|sec=S key=Inevitable_i1 v=ref-dnam/selfdisabled talked=false secs=2.000000 said=true ended=true
+[16:03:46] SkTr_Harness023 SKTR|P023|line|sec=S key=Inevitable_i1 v=bytecopy wem=00231004 stage=250 speaker=[Actor < (FF01F3CC)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=near talker=[Actor < (FF01F3CC)>] dist=2.882913
+[16:03:50] SkTr_Harness023 SKTR|P023|said|sec=S key=Inevitable_i1 v=bytecopy/near talked=true secs=1.900000 said=true ended=true
+[16:03:53] SkTr_Harness023 SKTR|P023|line|sec=S key=Inevitable_i1 v=bytecopy wem=00231004 stage=250 speaker=[Actor < (FF01F4A6)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=inHead talker=[Actor < (FF01F4A6)>] dist=150.117584
+[16:03:57] SkTr_Harness023 SKTR|P023|said|sec=S key=Inevitable_i1 v=bytecopy/inHead talked=false secs=2.000000 said=true ended=true
+[16:04:00] SkTr_Harness023 SKTR|P023|disabled|hunter=[Actor < (FF01F633)>] isdisabled=true
+[16:04:00] SkTr_Harness023 SKTR|P023|line|sec=S key=Inevitable_i1 v=bytecopy wem=00231004 stage=250 speaker=[Actor < (FF01F61C)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=DISABLED talker=[Actor < (FF01F61C)>] dist=150.197571
+[16:04:04] SkTr_Harness023 SKTR|P023|said|sec=S key=Inevitable_i1 v=bytecopy/DISABLED talked=false secs=2.000000 said=true ended=true
+[16:04:07] SkTr_Harness023 SKTR|P023|line|sec=S key=Inevitable_i1 v=bytecopy wem=00231004 stage=250 speaker=[Actor < (FF01F6FF)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=pa talker=[ObjectReference < (FF01F707)>] dist=150.137634
+[16:04:14] SkTr_Harness023 SKTR|P023|said|sec=S key=Inevitable_i1 v=bytecopy/pa talked=false secs=7.200000 said=true ended=true
+[16:04:17] SkTr_Harness023 SKTR|P023|line|sec=S key=Inevitable_i1 v=bytecopy wem=00231004 stage=250 speaker=[Actor < (FF01F833)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=selfdisabled talker=[Actor < (FF01F833)>] dist=2.868114
+[16:04:21] SkTr_Harness023 SKTR|P023|said|sec=S key=Inevitable_i1 v=bytecopy/selfdisabled talked=false secs=2.000000 said=true ended=true
+[16:04:23] SkTr_Harness023 SKTR|DONE|P023|lines=42

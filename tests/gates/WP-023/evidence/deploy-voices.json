@@ -1,0 +1,20 @@
+{
+ "archive2": [
+  "\"E:\\SkipTracerDev\\Stock Game\\Tools\\Archive2\\Archive2.exe\" E:\\SkipTracerDev\\scratch\\WP023\\pack-main \"-create=E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\SkTr_Proto_WP023 - Main.ba2\" -root=E:\\SkipTracerDev\\scratch\\WP023\\pack-main -format=General -compression=Default",
+  "# read back: version=2 method=0 files=1 packed=1",
+  "\"E:\\SkipTracerDev\\Stock Game\\Tools\\Archive2\\Archive2.exe\" E:\\SkipTracerDev\\scratch\\WP023\\pack-voices \"-create=E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\SkTr_Proto_WP023 - Voices_en.ba2\" -root=E:\\SkipTracerDev\\scratch\\WP023\\pack-voices -format=General -compression=None",
+  "# read back: version=2 method=0 files=40 packed=0"
+ ],
+ "files": {
+  "SkTr_Proto_WP023 - Main.ba2": "24bea3d1c7441f0cab5aad497111b58b992068f0fb175dd89d9716948da42ab6",
+  "SkTr_Proto_WP023 - Voices_en.ba2": "1d094befdfad746287c5131e80061a6f1f142aaf574097552d0f492f08a5aab8",
+  "SkTr_Proto_WP023.esm": "52646d136020c0ea13531a3aadd17fc3975e575ce42324d13c79f6c15671eb59"
+ },
+ "format": "sktr-wp023-deploy/1",
+ "loose_voice_files": 0,
+ "mod": "SkTr-Proto-WP023",
+ "pack": "voices",
+ "plugin_sha256": "52646d136020c0ea13531a3aadd17fc3975e575ce42324d13c79f6c15671eb59",
+ "recorded_utc": "2026-12-17T22:04:32Z",
+ "wav_files": 0
+}

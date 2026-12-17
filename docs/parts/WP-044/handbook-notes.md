@@ -28,13 +28,14 @@ there). No story, no personal paths. Evidence: PROVEN (run and seen), READ (read
   Outfit", Skyrim's sleep-outfit slot). `Actor.SetOutfit(o, True)` sets the space outfit although the parameter is
   still named abSleepOutfit. An NPC templated with Inventory from vanilla actors keeps their space outfit; to dress a
   spawn reliably set both, `SetOutfit(o, False)` and `SetOutfit(o, True)`. [READ: SF1Edit NPC_ dumps; vanilla UC08,
-  SFBGS038 and MQStarbornEmissary scripts call SetOutfit(spacesuit outfit, true); PROVEN: setting only the default
-  outfit left two Crimson Fleet spawns out of the suit; the both-outfits fix awaits its bor re-run]
+  SFBGS038 and MQStarbornEmissary scripts call SetOutfit(spacesuit outfit, true); PROVEN: with only the default
+  outfit set, two Crimson Fleet spawns were not in the suit; INFERRED: the space outfit is why; the both-outfits fix
+  awaits its bor re-run]
 - Spawning two mutually hostile factions on top of each other in a test makes them fight at once; a test that needs
   living actors must make them essential (`Actor.SetEssential(True)`, reference only) and log `IsDead()`, otherwise a
   death looks like a failed cleanup when the cleanup leaves bodies to the engine. Make every log line your evidence
-  filter must keep name your script (e.g. include `Self`). [PROVEN: one of four spawns died in 10 s in a bor session;
-  INFERRED that this caused the "not disabled" result]
+  filter must keep name your script (e.g. include `Self`). [INFERRED from a bor session: one of four spawns was left
+  undisabled after cleanup, which the cleanup code only does for a dead actor; that run did not log IsDead]
 - Starfield's `PlayerFaction` is FACT `01C21C` in Starfield.esm. [READ: SF1Edit dump]
 - Positive-control fixtures as committed one-line edits of the real spec or script (find/replace, applied to a temp
   copy at check time) never drift from the file they guard, unlike hand-copied bad files. [PROVEN: 45 controls here]

@@ -1,0 +1,65 @@
+[
+ {
+  "quest": "SkTr_Story_Betrayal",
+  "title": null,
+  "journal": false,
+  "giver": "the D177 confirmation Message at the confrontation (DR-3)",
+  "d": [
+   "D29",
+   "D100",
+   "D119",
+   "D188",
+   "D227"
+  ],
+  "src": "story/narrative/v1-narrative.md:490",
+  "quote": "### Bringing yourself in",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "Tracker to Fleet: W3",
+    "lines": [
+     "Delgado_d7",
+     "Delgado_d8"
+    ],
+    "texts": [
+     "SkTr_TXT_Warn_W3_BetrayToFleet"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "Fleet to Trackers: W4",
+    "lines": [
+     "AgentNo1_a10"
+    ],
+    "texts": [
+     "SkTr_TXT_Warn_W4_BetrayToTrackers"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "debtor: the Broker's debt slate names the Counting Room's orbit (D227)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_D227_DebtSlate"
+    ]
+   },
+   {
+    "stage": 31,
+    "beat": "payer: the Broker's receipt names the orbit (D227)",
+    "lines": [],
+    "texts": []
+   },
+   {
+    "stage": 40,
+    "beat": "debt clock (7 in-game days)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Warn_W9_1",
+     "SkTr_TXT_Warn_W9_2",
+     "SkTr_TXT_Warn_W9_3"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,1894 @@
+[
+ {
+  "quest": "SkTr_Story_Sworn",
+  "title": "SkTr_TXT_Story_Sworn_Title",
+  "journal": true,
+  "giver": "Plumb, in person at the Trackers office (G-17)",
+  "d": [
+   "D133",
+   "D141",
+   "D173",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:274",
+  "quote": "Quest 1: Sworn",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "offered at HQ after The Starjacker (or at mod start if done, G-15)",
+    "lines": [
+     "AgentNo1_a1",
+     "AgentNo1_a2",
+     "Roach_r1"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_Sworn_S010_Obj1",
+     "SkTr_TXT_Story_Sworn_S010_Log"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "accept: W1 (or W1-F on a Fleet-ending save) confirm; vanilla bounty under 15,000 cleared",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Warn_W1_Sworn",
+     "SkTr_TXT_Warn_W1_MantisLine",
+     "SkTr_TXT_Warn_W1F_SwornFleetEnding",
+     "SkTr_TXT_Warn_W1F_RoomLine"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "contract in progress: Plumb on comms, scanner deduction",
+    "lines": [
+     "Plumb_s1",
+     "Plumb_s2",
+     "Plumb_s3",
+     "Plumb_s4",
+     "Plumb_s5",
+     "Plumb_s6",
+     "PLAYER_Plumb_s9",
+     "PLAYER_Plumb_s10"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_Sworn_S030_Obj1"
+    ]
+   },
+   {
+    "stage": 40,
+    "beat": "target found in the crowd",
+    "lines": [
+     "Plumb_s7"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_Sworn_S040_Obj1",
+     "SkTr_TXT_Story_Sworn_S040_Log"
+    ]
+   },
+   {
+    "stage": 50,
+    "beat": "surrender scene for the alive bonus",
+    "lines": [
+     "Plumb_s8"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_Sworn_S050_Obj1",
+     "SkTr_TXT_Story_Sworn_S050_Obj2"
+    ]
+   },
+   {
+    "stage": 60,
+    "beat": "collection scored at HQ; rank 1 Sworn",
+    "lines": [
+     "Plumb_v1",
+     "Plumb_v2",
+     "Plumb_v3",
+     "Plumb_v4",
+     "TEXT_Plumb_v5",
+     "AgentNo1_a3",
+     "AgentNo1_a4"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_Sworn_S060_Obj1",
+     "SkTr_TXT_Story_Sworn_S060_Log",
+     "SkTr_TXT_RankUp_Trackers_1"
+    ]
+   },
+   {
+    "stage": 70,
+    "beat": "done: card in the ship",
+    "lines": [
+     "TEXT_Broker_B05_1"
+    ],
+    "texts": []
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_CounterContract",
+  "title": "SkTr_TXT_Story_CounterContract_Title",
+  "journal": true,
+  "giver": "none: starts on the 3rd board contract after Sworn (G-4)",
+  "d": [
+   "D114",
+   "D130",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:301",
+  "quote": "Quest 2: Counter-Contract",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "Brask's contract on the Key's board, copy on the pilot's seat",
+    "lines": [
+     "TEXT_Broker_B06_1"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_CounterContract_S010_Obj1",
+     "SkTr_TXT_Story_CounterContract_S010_Log"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "Brask strikes during a board contract (stacked, winnable, capture on loss)",
+    "lines": [
+     "Brask_c1",
+     "Brask_c2",
+     "Brask_c3",
+     "PLAYER_Brask_c4",
+     "PLAYER_Brask_c5",
+     "Brask_c6"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_CounterContract_S020_Obj1",
+     "SkTr_TXT_Story_CounterContract_S020_Log"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "lost: the Bad Penny brig; the escape runs SkTr_Story_Escape",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_CounterContract_S030_Obj1",
+     "SkTr_TXT_Story_CounterContract_S030_Log"
+    ]
+   },
+   {
+    "stage": 35,
+    "beat": "won: he reaches an escape pod (D145)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_CounterContract_S035_Log"
+    ]
+   },
+   {
+    "stage": 40,
+    "beat": "midpoint: the captor's books (any beaten boss or Dace Orrin also drop them, D157)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_CounterContract_S040_Obj1",
+     "SkTr_TXT_Story_CounterContract_S040_Log"
+    ]
+   },
+   {
+    "stage": 50,
+    "beat": "done: the midpoint card the same night",
+    "lines": [
+     "TEXT_Broker_B10_1"
+    ],
+    "texts": [
+     "SkTr_TXT_Warn_Heads_Betrayal"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_FollowTheMoney",
+  "title": "SkTr_TXT_Story_FollowTheMoney_Title",
+  "journal": true,
+  "giver": "none: starts on the 5th board contract after Counter-Contract (G-4)",
+  "d": [
+   "D114",
+   "D146",
+   "D213",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:325",
+  "quote": "Quest 3: Follow the Money",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 5,
+    "beat": "parley: courier slate after the 2nd contract of the wait; lapses after 7 in-game days (G-12)",
+    "lines": [
+     "Brask_w1",
+     "Brask_w2",
+     "TEXT_Brask_w3",
+     "Brask_w4",
+     "Brask_w5",
+     "Brask_w6",
+     "PLAYER_Brask_w7",
+     "Brask_w8",
+     "PLAYER_Brask_w9",
+     "Brask_w10",
+     "PLAYER_Brask_w11",
+     "Brask_w12",
+     "Brask_w13"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S005_Obj1",
+     "SkTr_TXT_Story_FollowTheMoney_S005_Log"
+    ]
+   },
+   {
+    "stage": 10,
+    "beat": "the bagman: Dace Orrin in Neon (waits while a capture or kidnap is active, G-10)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S010_Obj1",
+     "SkTr_TXT_Story_FollowTheMoney_S010_Log",
+     "SkTr_TXT_Arc3_Waiting"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "Orrin's slate",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S020_Obj1",
+     "SkTr_TXT_Story_FollowTheMoney_S020_Obj2"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "the meeting at Ridgeback Relay",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S030_Obj1",
+     "SkTr_TXT_Story_FollowTheMoney_S030_Log"
+    ]
+   },
+   {
+    "stage": 40,
+    "beat": "story Open Season (band-4 floor; cannot be cancelled)",
+    "lines": [
+     "TEXT_Broker_B09_1",
+     "Juno_j1"
+    ],
+    "texts": [
+     "SkTr_TXT_Juno_OpenSeasonCard",
+     "SkTr_TXT_Juno_HailCard",
+     "SkTr_TXT_Story_FollowTheMoney_S040_Obj1",
+     "SkTr_TXT_Story_FollowTheMoney_S040_Log"
+    ]
+   },
+   {
+    "stage": 50,
+    "beat": "set piece: Brask on the PA",
+    "lines": [
+     "Brask_s1",
+     "Brask_s2",
+     "Brask_s3",
+     "Brask_s4",
+     "Brask_s5",
+     "Brask_s5b",
+     "Brask_s6",
+     "Brask_s7",
+     "Brask_s8"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S050_Obj1",
+     "SkTr_TXT_Story_FollowTheMoney_S050_Log"
+    ]
+   },
+   {
+    "stage": 60,
+    "beat": "the last pressurised ring",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S060_Obj1"
+    ]
+   },
+   {
+    "stage": 70,
+    "beat": "Brask's ending: kill, break or convert",
+    "lines": [
+     "Brask_e1",
+     "PLAYER_Brask_e2",
+     "PLAYER_Brask_e3",
+     "PLAYER_Brask_e4",
+     "Brask_e5",
+     "Brask_e6",
+     "Brask_e7",
+     "Brask_e8",
+     "TEXT_Brask_e9"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S070_Obj1",
+     "SkTr_TXT_Warn_W6_HeadsUp"
+    ]
+   },
+   {
+    "stage": 80,
+    "beat": "ledger and docking code to Delgado's office (Key held)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S080_Obj1",
+     "SkTr_TXT_Story_FollowTheMoney_S080_Log"
+    ]
+   },
+   {
+    "stage": 81,
+    "beat": "Key hostile: Mags at the Ridgeback table (D221)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S081_Obj1"
+    ]
+   },
+   {
+    "stage": 82,
+    "beat": "SysDef save: Juno Sayle at the Ridgeback table (D212)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S082_Obj1"
+    ]
+   },
+   {
+    "stage": 90,
+    "beat": "the confrontation: SkTr_Story_TrackerFinale",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S090_Obj1"
+    ]
+   },
+   {
+    "stage": 91,
+    "beat": "walked away: floor lifts after 3 in-game days away (D213)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S091_Log"
+    ]
+   },
+   {
+    "stage": 100,
+    "beat": "the burst transmission",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S100_Obj1"
+    ]
+   },
+   {
+    "stage": 110,
+    "beat": "the Counting Room",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S110_Obj1",
+     "SkTr_TXT_Story_FollowTheMoney_S110_Log"
+    ]
+   },
+   {
+    "stage": 120,
+    "beat": "the Broker's last slate",
+    "lines": [
+     "TEXT_Broker_B14_1",
+     "TEXT_Broker_B14_2"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_FollowTheMoney_S120_Obj1",
+     "SkTr_TXT_Story_FollowTheMoney_S120_Log"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_TrackerFinale",
+  "title": null,
+  "journal": false,
+  "giver": "none: driven by FollowTheMoney stages 80-82",
+  "d": [
+   "D13",
+   "D152",
+   "D165",
+   "D169",
+   "D171",
+   "D212",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:345",
+  "quote": "**The confrontation** [D13, D96, D152",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 20,
+    "beat": "the invoice prints (and Juno's invoice on SysDef saves)",
+    "lines": [
+     "TEXT_Broker_B13_1",
+     "TEXT_Broker_B13_2",
+     "Juno_j2",
+     "Juno_j3"
+    ],
+    "texts": [
+     "SkTr_TXT_Juno_Invoice"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "Delgado: the invoice and the choice (Rook Meets King done)",
+    "lines": [
+     "Delgado_d1",
+     "PLAYER_Delgado_d2",
+     "Delgado_d13",
+     "Delgado_d14",
+     "PLAYER_Delgado_d15",
+     "Delgado_d16",
+     "Delgado_d5",
+     "Delgado_d6",
+     "Delgado_d17",
+     "Delgado_d3",
+     "Delgado_d18"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 40,
+    "beat": "DS-1 the Deal with Delgado",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Deal_DS1_Panel"
+    ]
+   },
+   {
+    "stage": 41,
+    "beat": "DS-1 counter-offer won",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Deal_DS1_CounterWin"
+    ]
+   },
+   {
+    "stage": 42,
+    "beat": "DS-1 counter-offer refused (text only)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Deal_DS1_CounterFail"
+    ]
+   },
+   {
+    "stage": 50,
+    "beat": "Mags in Delgado's seat (T2): opener and the Deal",
+    "lines": [
+     "Mags_m1",
+     "Mags_m2",
+     "PLAYER_Mags_m3",
+     "Mags_m4",
+     "Mags_m5",
+     "Mags_m6",
+     "Mags_m7"
+    ],
+    "texts": [
+     "SkTr_TXT_Deal_DS2_Panel"
+    ]
+   },
+   {
+    "stage": 51,
+    "beat": "Mags in Delgado's seat (T5): the player's contract",
+    "lines": [
+     "Mags_m10",
+     "Mags_m11"
+    ],
+    "texts": [
+     "SkTr_TXT_Deal_DS2_PanelT5"
+    ]
+   },
+   {
+    "stage": 52,
+    "beat": "Mags in Delgado's seat (T3 Mercy): her only line",
+    "lines": [
+     "Mags_m9"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 60,
+    "beat": "Delgado kill (questline resolved): W5-D",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Warn_W5D_KillDelgado"
+    ]
+   },
+   {
+    "stage": 61,
+    "beat": "Juno kill: W5-J",
+    "lines": [
+     "PLAYER_Juno_jc1",
+     "Juno_j4",
+     "Juno_j5"
+    ],
+    "texts": [
+     "SkTr_TXT_Warn_W5J_KillJuno"
+    ]
+   },
+   {
+    "stage": 62,
+    "beat": "Juno spared",
+    "lines": [
+     "Juno_j6"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 63,
+    "beat": "Juno arrested (no persuasion check)",
+    "lines": [
+     "Juno_j7",
+     "Juno_j8"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 70,
+    "beat": "T4 Brought In: Agent No. 1 files the collection",
+    "lines": [
+     "AgentNo1_a14"
+    ],
+    "texts": []
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_BuyIn",
+  "title": "SkTr_TXT_Story_BuyIn_Title",
+  "journal": true,
+  "giver": "Mags Coyle (the Fleet door hail, D159, D175, D220)",
+  "d": [
+   "D10",
+   "D159",
+   "D175",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:396",
+  "quote": "Quest 1: Buy-In",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "the hail and the dead moon",
+    "lines": [
+     "Mags_g1",
+     "PLAYER_Mags_g2",
+     "PLAYER_Mags_g3"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_BuyIn_S010_Obj1",
+     "SkTr_TXT_Story_BuyIn_S010_Log"
+    ]
+   },
+   {
+    "stage": 15,
+    "beat": "callsign pick when there is no vanilla Starjacker callsign (G-3)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Callsign_Pick"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "the terms slate (or the captain's slate); W2 confirm",
+    "lines": [
+     "Mags_g4",
+     "TEXT_Mags_g5",
+     "Mags_g6",
+     "Mags_g7",
+     "TEXT_Mags_g8"
+    ],
+    "texts": [
+     "SkTr_TXT_Mags_CaptainSlate",
+     "SkTr_TXT_Warn_W2_BuyIn",
+     "SkTr_TXT_Warn_W2_MantisLine",
+     "SkTr_TXT_Warn_W2_EarlyKeyLine",
+     "SkTr_TXT_Story_BuyIn_S020_Obj1"
+    ]
+   },
+   {
+    "stage": 25,
+    "beat": "Mantis loyalty test (D48)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_BuyIn_S025_Obj1"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "the Due Process heist",
+    "lines": [
+     "Mags_h1",
+     "Mags_h2"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_BuyIn_S030_Obj1",
+     "SkTr_TXT_Story_BuyIn_S030_Log"
+    ]
+   },
+   {
+    "stage": 40,
+    "beat": "aboard",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_BuyIn_S040_Obj1"
+    ]
+   },
+   {
+    "stage": 50,
+    "beat": "the hold",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_BuyIn_S050_Obj1"
+    ]
+   },
+   {
+    "stage": 60,
+    "beat": "the customs cutter",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_BuyIn_S060_Obj1"
+    ]
+   },
+   {
+    "stage": 70,
+    "beat": "done: rank 1 Rook; card on the seat",
+    "lines": [
+     "Mags_h3",
+     "TEXT_Broker_B05_2"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_BuyIn_S070_Obj1",
+     "SkTr_TXT_Story_BuyIn_S070_Log",
+     "SkTr_TXT_RankUp_Fleet_1"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_BigScore",
+  "title": "SkTr_TXT_Story_BigScore_Title",
+  "journal": true,
+  "giver": "Delgado after Rook Meets King, Mags at the dock before (D147)",
+  "d": [
+   "D114",
+   "D147",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:414",
+  "quote": "Quest 2: Big Score",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "the briefing",
+    "lines": [
+     "Mags_j4",
+     "Delgado_d19"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_BigScore_S010_Obj1",
+     "SkTr_TXT_Story_BigScore_S010_Log"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "the staging moon",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_BigScore_S020_Obj1"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "Patience waits",
+    "lines": [
+     "Patience_f1",
+     "Patience_f2",
+     "PLAYER_Patience_f3",
+     "PLAYER_Patience_f4",
+     "Patience_f5",
+     "Patience_f6"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_BigScore_S030_Obj1",
+     "SkTr_TXT_Story_BigScore_S030_Log"
+    ]
+   },
+   {
+    "stage": 35,
+    "beat": "lost: Tracker holding cell; the escape runs SkTr_Story_Escape",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_BigScore_S035_Obj1"
+    ]
+   },
+   {
+    "stage": 40,
+    "beat": "the convoy",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_BigScore_S040_Obj1"
+    ]
+   },
+   {
+    "stage": 50,
+    "beat": "the vault",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_BigScore_S050_Obj1",
+     "SkTr_TXT_Story_BigScore_S050_Obj2"
+    ]
+   },
+   {
+    "stage": 60,
+    "beat": "midpoint: the escort captain's slate",
+    "lines": [
+     "TEXT_Broker_B10_2"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_BigScore_S060_Obj1",
+     "SkTr_TXT_Story_BigScore_S060_Log",
+     "SkTr_TXT_Warn_Heads_Betrayal"
+    ]
+   },
+   {
+    "stage": 70,
+    "beat": "done: 5 Astra",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_BigScore_S070_Log"
+    ]
+   },
+   {
+    "stage": 80,
+    "beat": "parley, ship to ship",
+    "lines": [
+     "Patience_q1",
+     "Patience_q2",
+     "Patience_q3",
+     "PLAYER_Patience_q4",
+     "PLAYER_Patience_q5",
+     "PLAYER_Patience_q6",
+     "Patience_q7",
+     "Patience_q8",
+     "Patience_q9",
+     "Patience_q10",
+     "Patience_q11"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_BigScore_S080_Obj1"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "title": "SkTr_TXT_Story_TopOfTheBoard_Title",
+  "journal": true,
+  "giver": "Delgado after Rook Meets King, Mags at the dock before (D147)",
+  "d": [
+   "D115",
+   "D147",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:431",
+  "quote": "Quest 3: Top of the Board",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "the order",
+    "lines": [
+     "Mags_j5",
+     "Mags_j6",
+     "Delgado_d20"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S010_Obj1",
+     "SkTr_TXT_Story_TopOfTheBoard_S010_Log"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "the forged credential (Bart Quist, 5,000)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S020_Obj1"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "cargo run",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S030_Obj1"
+    ]
+   },
+   {
+    "stage": 40,
+    "beat": "power fault",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S040_Obj1"
+    ]
+   },
+   {
+    "stage": 50,
+    "beat": "copy the records; the vanilla board stays untouched (D220)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S050_Obj1",
+     "SkTr_TXT_Story_TopOfTheBoard_S050_Obj2"
+    ]
+   },
+   {
+    "stage": 60,
+    "beat": "story Open Season",
+    "lines": [
+     "TEXT_Broker_B09_1"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S060_Obj1",
+     "SkTr_TXT_Story_TopOfTheBoard_S060_Log"
+    ]
+   },
+   {
+    "stage": 70,
+    "beat": "Stillwater",
+    "lines": [
+     "Patience_s1",
+     "Patience_s2",
+     "Patience_s3",
+     "Patience_s4",
+     "Patience_s5",
+     "Patience_s6",
+     "Patience_s7"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S070_Obj1",
+     "SkTr_TXT_Story_TopOfTheBoard_S070_Log"
+    ]
+   },
+   {
+    "stage": 80,
+    "beat": "the relay hall",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S080_Obj1"
+    ]
+   },
+   {
+    "stage": 90,
+    "beat": "Patience's ending",
+    "lines": [
+     "Patience_e1",
+     "PLAYER_Patience_e2",
+     "PLAYER_Patience_e3",
+     "PLAYER_Patience_e4",
+     "Patience_e5",
+     "TEXT_Patience_e6",
+     "Patience_e7",
+     "Patience_e8",
+     "Patience_e9"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S090_Obj1",
+     "SkTr_TXT_Warn_W6_HeadsUp"
+    ]
+   },
+   {
+    "stage": 100,
+    "beat": "records to Agent No. 1 (one safe entry)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S100_Obj1",
+     "SkTr_TXT_Story_TopOfTheBoard_S100_Log"
+    ]
+   },
+   {
+    "stage": 110,
+    "beat": "the confrontation: SkTr_Story_FleetFinale",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S110_Obj1"
+    ]
+   },
+   {
+    "stage": 111,
+    "beat": "walked away (D213)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S111_Log"
+    ]
+   },
+   {
+    "stage": 120,
+    "beat": "the Counting Room",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S120_Obj1"
+    ]
+   },
+   {
+    "stage": 130,
+    "beat": "the Broker's last slate",
+    "lines": [
+     "TEXT_Broker_B14_1",
+     "TEXT_Broker_B14_2"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_TopOfTheBoard_S130_Obj1",
+     "SkTr_TXT_Story_TopOfTheBoard_S130_Log"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_FleetFinale",
+  "title": null,
+  "journal": false,
+  "giver": "none: driven by TopOfTheBoard stage 100",
+  "d": [
+   "D153",
+   "D165",
+   "D169",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:455",
+  "quote": "**The confrontation** [D13, D153",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 20,
+    "beat": "the invoice prints; the opener (a5 only after The Starjacker)",
+    "lines": [
+     "TEXT_Broker_B13_1",
+     "TEXT_Broker_B13_2",
+     "AgentNo1_a5",
+     "AgentNo1_a5b",
+     "AgentNo1_a6"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 30,
+    "beat": "the choice",
+    "lines": [
+     "PLAYER_AgentNo1_a7",
+     "AgentNo1_a9",
+     "AgentNo1_a15",
+     "AgentNo1_a16",
+     "AgentNo1_a17",
+     "AgentNo1_a18",
+     "AgentNo1_a8"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 40,
+    "beat": "DS-3 the Deal",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Deal_DS3_Panel"
+    ]
+   },
+   {
+    "stage": 60,
+    "beat": "kill (questline resolved): W5-A",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Warn_W5A_KillAgentNo1"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_FleetJobs",
+  "title": null,
+  "journal": false,
+  "giver": "Mags at the dock before Rook Meets King, the kiosk and Delgado after (D142, D147)",
+  "d": [
+   "D142",
+   "D147"
+  ],
+  "src": "story/dialogue/plumb-and-mags.md:219",
+  "quote": "## Mags 8.",
+  "notes": "Job slates for the small dock jobs and the arc briefings are not drafted (Q-04).",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "dock job offers and turn-ins",
+    "lines": [
+     "Mags_j1",
+     "Mags_j2",
+     "Mags_j3"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 20,
+    "beat": "Delivery opener for a pre-RMK betrayer and pass",
+    "lines": [
+     "Mags_j7",
+     "Mags_j8"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 30,
+    "beat": "after Rook Meets King: Delgado's briefings",
+    "lines": [
+     "Delgado_d21"
+    ],
+    "texts": []
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_KeyAccess",
+  "title": null,
+  "journal": false,
+  "giver": "none (D132)",
+  "d": [
+   "D132"
+  ],
+  "src": "story/dialogue/plumb-and-mags.md:163",
+  "quote": "## Mags 3.",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "locked Key door before Rook Meets King",
+    "lines": [
+     "Mags_a1",
+     "Mags_a2",
+     "Mags_a3"
+    ],
+    "texts": [
+     "SkTr_TXT_Warn_W2_EarlyKeyLine"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_Betrayal",
+  "title": null,
+  "journal": false,
+  "giver": "the D177 confirmation Message at the confrontation (DR-3)",
+  "d": [
+   "D29",
+   "D100",
+   "D119",
+   "D188",
+   "D227"
+  ],
+  "src": "story/narrative/v1-narrative.md:490",
+  "quote": "### Bringing yourself in",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "Tracker to Fleet: W3",
+    "lines": [
+     "Delgado_d7",
+     "Delgado_d8"
+    ],
+    "texts": [
+     "SkTr_TXT_Warn_W3_BetrayToFleet"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "Fleet to Trackers: W4",
+    "lines": [
+     "AgentNo1_a10"
+    ],
+    "texts": [
+     "SkTr_TXT_Warn_W4_BetrayToTrackers"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "debtor: the Broker's debt slate names the Counting Room's orbit (D227)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_D227_DebtSlate"
+    ]
+   },
+   {
+    "stage": 31,
+    "beat": "payer: the Broker's receipt names the orbit (D227)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_D227_Receipt"
+    ]
+   },
+   {
+    "stage": 40,
+    "beat": "debt clock (7 in-game days)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Warn_W9_1",
+     "SkTr_TXT_Warn_W9_2",
+     "SkTr_TXT_Warn_W9_3"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_ProbationDelivery",
+  "title": "SkTr_TXT_Story_ProbationDelivery_Title",
+  "journal": true,
+  "giver": "Delgado (RMK done) or Mags at the dock (D147, D149)",
+  "d": [
+   "D124",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:504",
+  "quote": "Tracker turned pirate: \"Delivery.\"",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "briefing",
+    "lines": [
+     "Delgado_d9",
+     "Delgado_d10",
+     "Mags_j7"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_ProbationDelivery_S010_Obj1",
+     "SkTr_TXT_Story_ProbationDelivery_S010_Log"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "pick-up",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_ProbationDelivery_S020_Obj1"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "delivery",
+    "lines": [
+     "Delgado_d11"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_ProbationDelivery_S030_Obj1"
+    ]
+   },
+   {
+    "stage": 50,
+    "beat": "failed once",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_ProbationDelivery_S050_Log"
+    ]
+   },
+   {
+    "stage": 60,
+    "beat": "retry slate from the handler",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Probation_Retry"
+    ]
+   },
+   {
+    "stage": 61,
+    "beat": "retry target",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_ProbationDelivery_S061_Obj1"
+    ]
+   },
+   {
+    "stage": 70,
+    "beat": "pass: rank 3",
+    "lines": [
+     "Delgado_d12",
+     "Mags_j8"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_ProbationDelivery_S070_Log",
+     "SkTr_TXT_RankUp_Fleet_3"
+    ]
+   },
+   {
+    "stage": 80,
+    "beat": "failed twice: expelled; Burned plays",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_ProbationDelivery_S080_Log"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_ProbationCache",
+  "title": "SkTr_TXT_Story_ProbationCache_Title",
+  "journal": true,
+  "giver": "Agent No. 1 (D124)",
+  "d": [
+   "D124",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:505",
+  "quote": "Pirate turned Tracker: \"Cache.\"",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "briefing",
+    "lines": [
+     "AgentNo1_a11",
+     "AgentNo1_a12"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_ProbationCache_S010_Obj1",
+     "SkTr_TXT_Story_ProbationCache_S010_Log"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "the raid",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_ProbationCache_S020_Obj1"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "the ledger",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_ProbationCache_S030_Obj1",
+     "SkTr_TXT_Story_ProbationCache_S030_Obj2"
+    ]
+   },
+   {
+    "stage": 50,
+    "beat": "failed once",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_ProbationCache_S050_Log"
+    ]
+   },
+   {
+    "stage": 60,
+    "beat": "retry slate from the handler",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Probation_Retry"
+    ]
+   },
+   {
+    "stage": 61,
+    "beat": "the second cache",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_ProbationCache_S061_Obj1"
+    ]
+   },
+   {
+    "stage": 70,
+    "beat": "pass: rank 3",
+    "lines": [
+     "AgentNo1_a13"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_ProbationCache_S070_Log",
+     "SkTr_TXT_RankUp_Trackers_3"
+    ]
+   },
+   {
+    "stage": 80,
+    "beat": "failed twice: expelled; Burned plays",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_ProbationCache_S080_Log"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_Burned",
+  "title": null,
+  "journal": false,
+  "giver": "side transitions (D92, D100, D101, D148)",
+  "d": [
+   "D111",
+   "D174",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:534",
+  "quote": "### Burned",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "the Broker first",
+    "lines": [
+     "TEXT_Broker_B11_1"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 20,
+    "beat": "way back = Trackers: Inevitable",
+    "lines": [
+     "Inevitable_i1",
+     "Inevitable_i2",
+     "Inevitable_i3"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 21,
+    "beat": "way back = Fleet: Shinya Voss",
+    "lines": [
+     "Shinya_s1",
+     "Shinya_s2"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 25,
+    "beat": "no way back, Shinya available (The Key hostile): his only line",
+    "lines": [
+     "Shinya_s4"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 30,
+    "beat": "no way back, Shinya not available: the Broker-only card",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Burned_NoWayBack"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_SysDefOffer",
+  "title": null,
+  "journal": false,
+  "giver": "Legacy's End sided with SysDef while on our Fleet side (D92)",
+  "d": [
+   "D92",
+   "D150",
+   "D172",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:556",
+  "quote": "### SysDef mid-arc",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "the one-time Tracker offer",
+    "lines": [
+     "Inevitable_i4",
+     "Inevitable_i5",
+     "Inevitable_i6"
+    ],
+    "texts": [
+     "SkTr_TXT_Warn_H8_1_MagsSlate",
+     "SkTr_TXT_Warn_H8_2_Device"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_DeadLetter",
+  "title": "SkTr_TXT_Story_DeadLetter_Title",
+  "journal": true,
+  "giver": "Abram Lusk at The Well (G-2)",
+  "d": [
+   "D80",
+   "D189",
+   "D220"
+  ],
+  "src": "story/content/misc-gaps.md:27",
+  "quote": "## G-2 *Dead Letter*",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "the body (blocked in arc step 3 and during a capture or kidnap)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S010_Obj1",
+     "SkTr_TXT_Story_DeadLetter_S010_Log",
+     "SkTr_TXT_DeadLetter_BodyPrice",
+     "SkTr_TXT_GoToGround_TooLate",
+     "SkTr_TXT_GoToGround_Blocked"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "the junk ship",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S020_Obj1"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "registration",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S030_Obj1",
+     "SkTr_TXT_DeadLetter_Register"
+    ]
+   },
+   {
+    "stage": 40,
+    "beat": "Kryx",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S040_Obj1"
+    ]
+   },
+   {
+    "stage": 50,
+    "beat": "body and reactor",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S050_Obj1",
+     "SkTr_TXT_Story_DeadLetter_S050_Obj2"
+    ]
+   },
+   {
+    "stage": 60,
+    "beat": "get clear",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S060_Obj1"
+    ]
+   },
+   {
+    "stage": 70,
+    "beat": "the decoy blows",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S070_Log"
+    ]
+   },
+   {
+    "stage": 80,
+    "beat": "next day: the Broker card",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_DeadLetter_BrokerCard"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_Escape",
+  "title": null,
+  "journal": true,
+  "giver": "a loss at tiers 1-3 (D17)",
+  "d": [
+   "D17",
+   "D185",
+   "D204"
+  ],
+  "src": "story/narrative/v1-narrative.md:166",
+  "quote": "### Capture and escape",
+  "notes": "Journal title: Q-03.",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "the cell",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_Escape_S010_Obj1",
+     "SkTr_TXT_Story_Escape_S010_Log"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "the gear",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_Escape_S020_Obj1"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "one thing to take",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_Escape_S030_Obj1",
+     "SkTr_TXT_Escape_ChoiceMenu"
+    ]
+   },
+   {
+    "stage": 40,
+    "beat": "clear",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_Escape_S040_Obj1"
+    ]
+   },
+   {
+    "stage": 50,
+    "beat": "failed escape: fine and release",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_Escape_S050_Log"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_Kidnap",
+  "title": null,
+  "journal": true,
+  "giver": "a tier-3+ strike on a companion (D120)",
+  "d": [
+   "D107",
+   "D120",
+   "D231"
+  ],
+  "src": "story/narrative/v1-narrative.md:185",
+  "quote": "### Kidnapping and Constellation",
+  "notes": "Journal title: Q-03.",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "the ransom slate",
+    "lines": [
+     "TEXT_Broker_B08_1",
+     "TEXT_Broker_B08_2",
+     "Sarah_c1",
+     "PLAYER_Companions_c2",
+     "Walter_c3"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_Kidnap_S010_Obj1",
+     "SkTr_TXT_Story_Kidnap_S010_Log"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "pay, trade or track",
+    "lines": [
+     "PLAYER_Companions_c9",
+     "Kidnapper_c10",
+     "Kidnapper_c11",
+     "Sarah_c4",
+     "Andreja_c5",
+     "Sam_c6",
+     "Barrett_c7"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_Kidnap_S020_Obj1",
+     "SkTr_TXT_Story_Kidnap_S020_Obj2",
+     "SkTr_TXT_Story_Kidnap_S020_Obj3"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "freed by the player (D231)",
+    "lines": [
+     "Barrett_c8"
+    ],
+    "texts": [
+     "SkTr_TXT_Story_Kidnap_S030_Obj1"
+    ]
+   },
+   {
+    "stage": 40,
+    "beat": "ignored too long: released, affinity drops (D94)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_Kidnap_S040_Log"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_ClosingRaid",
+  "title": null,
+  "journal": true,
+  "giver": "a boss's books after the 2nd escape; a minor's after the 2nd defeat (Q-C1, Q-M2)",
+  "d": [
+   "D156",
+   "D220"
+  ],
+  "src": "story/content/closing-beats.md:16",
+  "quote": "**When the closing beat opens (bosses).**",
+  "notes": "Journal title: Q-03.",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "track",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_ClosingRaid_S010_Obj1",
+     "SkTr_TXT_Story_ClosingRaid_S010_Log"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "the raid: dead, broken or converted",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_ClosingRaid_S020_Obj1"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "the closing slate in their books",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Closing_Tick",
+     "SkTr_TXT_Closing_Harrow",
+     "SkTr_TXT_Closing_Pell",
+     "SkTr_TXT_Closing_Rhee",
+     "SkTr_TXT_Closing_Merriday",
+     "SkTr_TXT_Closing_Plumb",
+     "SkTr_TXT_Closing_MagsPaid",
+     "SkTr_TXT_Closing_MagsBroken",
+     "SkTr_TXT_Marrick_LastMessage",
+     "SkTr_TXT_Minor_M01_Callow_Closing",
+     "SkTr_TXT_Minor_M02_Marsh_Closing",
+     "SkTr_TXT_Minor_M03_Pruett_Closing",
+     "SkTr_TXT_Minor_M04_Lund_Closing",
+     "SkTr_TXT_Minor_M05_Quell_Closing",
+     "SkTr_TXT_Minor_M06_Vey_Closing",
+     "SkTr_TXT_Minor_M07_Sato_Closing",
+     "SkTr_TXT_Minor_M08_Adebayo_Closing",
+     "SkTr_TXT_Minor_M09_Doss_Closing",
+     "SkTr_TXT_Minor_M10_Ilves_Closing",
+     "SkTr_TXT_Minor_M11_Ardanza_Closing",
+     "SkTr_TXT_Minor_M12_Sorel_Closing",
+     "SkTr_TXT_Minor_M13_Hale_Closing",
+     "SkTr_TXT_Minor_M14_Achterberg_Closing",
+     "SkTr_TXT_Minor_M15_Kael_Closing",
+     "SkTr_TXT_Minor_M16_Grey_Closing"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Contract_Eleos",
+  "title": null,
+  "journal": true,
+  "giver": "the Trackers board (D65)",
+  "d": [
+   "D65",
+   "D163"
+  ],
+  "src": "story/narrative/v1-narrative.md:296",
+  "quote": "**The Eleos contract.**",
+  "notes": "Journal title: Q-03.",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "the warrant",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Contract_Eleos",
+     "SkTr_TXT_Contract_Eleos_S010_Obj1",
+     "SkTr_TXT_Contract_Eleos_S010_Log"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "the choice",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Contract_Eleos_S020_Obj1"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Contract_HollowWake",
+  "title": null,
+  "journal": true,
+  "giver": "the Trackers board, Mantis players only (D47)",
+  "d": [
+   "D47",
+   "D138",
+   "D160"
+  ],
+  "src": "story/narrative/v1-narrative.md:297",
+  "quote": "**The Mantis contract**",
+  "notes": "Journal title: Q-03.",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "the target slate",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Contract_HollowWake",
+     "SkTr_TXT_Contract_HollowWake_S010_Obj1",
+     "SkTr_TXT_Contract_HollowWake_S010_Log"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "the manifest",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Contract_HollowWake_S020_Obj1"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_Epilogue",
+  "title": null,
+  "journal": false,
+  "giver": "the confrontation resolves (G-13)",
+  "d": [
+   "D112",
+   "D187",
+   "D203"
+  ],
+  "src": "story/narrative/v1-narrative.md:579",
+  "quote": "## 10. Endings map",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 110,
+    "beat": "T1 Collected",
+    "lines": [
+     "TEXT_Broker_B15_1"
+    ],
+    "texts": [
+     "SkTr_TXT_Epilogue_T1",
+     "SkTr_TXT_RankUp_Trackers_4"
+    ]
+   },
+   {
+    "stage": 120,
+    "beat": "T2 The Deal (Delgado)",
+    "lines": [
+     "TEXT_Broker_B15_2"
+    ],
+    "texts": [
+     "SkTr_TXT_Deal_DS1_BrokerCard",
+     "SkTr_TXT_Epilogue_T2"
+    ]
+   },
+   {
+    "stage": 121,
+    "beat": "T2 The Deal (Mags in Delgado's seat)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Deal_DS2_BrokerCard",
+     "SkTr_TXT_Epilogue_T2M"
+    ]
+   },
+   {
+    "stage": 130,
+    "beat": "T3 Mercy",
+    "lines": [
+     "TEXT_Broker_B15_4"
+    ],
+    "texts": [
+     "SkTr_TXT_Epilogue_T3"
+    ]
+   },
+   {
+    "stage": 131,
+    "beat": "T3 Mercy (Mags in Delgado's seat)",
+    "lines": [
+     "TEXT_Broker_B15_4"
+    ],
+    "texts": [
+     "SkTr_TXT_Epilogue_T3M"
+    ]
+   },
+   {
+    "stage": 140,
+    "beat": "T4 Brought In",
+    "lines": [
+     "TEXT_Broker_B15_5",
+     "AgentNo1_a14"
+    ],
+    "texts": [
+     "SkTr_TXT_Epilogue_T4"
+    ]
+   },
+   {
+    "stage": 150,
+    "beat": "T5 Turned",
+    "lines": [
+     "TEXT_Broker_B15_6"
+    ],
+    "texts": [
+     "SkTr_TXT_Epilogue_T5"
+    ]
+   },
+   {
+    "stage": 210,
+    "beat": "S1",
+    "lines": [
+     "TEXT_Broker_B15_7"
+    ],
+    "texts": [
+     "SkTr_TXT_Juno_KillLine",
+     "SkTr_TXT_Epilogue_S1"
+    ]
+   },
+   {
+    "stage": 220,
+    "beat": "S2",
+    "lines": [
+     "TEXT_Broker_B15_7"
+    ],
+    "texts": [
+     "SkTr_TXT_Juno_Mercy",
+     "SkTr_TXT_Epilogue_S2"
+    ]
+   },
+   {
+    "stage": 230,
+    "beat": "S3",
+    "lines": [
+     "TEXT_Broker_B15_7",
+     "AgentNo1_a14"
+    ],
+    "texts": [
+     "SkTr_TXT_Juno_ArrestLine",
+     "SkTr_TXT_Epilogue_S3"
+    ]
+   },
+   {
+    "stage": 310,
+    "beat": "F1 Records Burned",
+    "lines": [
+     "TEXT_Broker_B15_8"
+    ],
+    "texts": [
+     "SkTr_TXT_Epilogue_F1",
+     "SkTr_TXT_RankUp_Fleet_4"
+    ]
+   },
+   {
+    "stage": 320,
+    "beat": "F2 The Deal",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Deal_DS3_BrokerCard",
+     "SkTr_TXT_Epilogue_F2"
+    ]
+   },
+   {
+    "stage": 330,
+    "beat": "F3 Leverage",
+    "lines": [
+     "TEXT_Broker_B15_10"
+    ],
+    "texts": [
+     "SkTr_TXT_Epilogue_F3"
+    ]
+   },
+   {
+    "stage": 340,
+    "beat": "F4 Turned",
+    "lines": [
+     "TEXT_Broker_B15_6"
+    ],
+    "texts": [
+     "SkTr_TXT_Epilogue_F4"
+    ]
+   }
+  ]
+ }
+]

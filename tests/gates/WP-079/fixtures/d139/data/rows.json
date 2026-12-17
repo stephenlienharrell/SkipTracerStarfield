@@ -1,0 +1,114 @@
+[
+ {
+  "id": "SkTr_TXT_Named_Tick_Log1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Welded the new turret on. Crooked. Shoots fine. Tolliver doesn't come off.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:38"
+  ],
+  "quote": "Welded the new turret on. Crooked. Shoots fine. Tolliver doesn't come off.",
+  "basis": "verbatim",
+  "speaker": "Tick",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver",
+  "when": "personal log: in his books",
+  "edid": "SkTr_BOOK_Log_Tick_1"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M01_Callow_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Salvager out of the Narion asteroid belt. Twenty years stripping wrecks; started stripping people when someone told him a warrant pays better than copper. Not cruel, not careful. Brings more hardware than sense. Has never once landed second.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:52"
+  ],
+  "quote": "Salvager out of the Narion asteroid belt. Twenty years stripping wrecks; started stripping people when someone told him a warrant pays better than copper. Not cruel, not careful. Brings more hardware than sense. Has never once landed second.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T1_M01_Callow",
+  "title": "Hob Callow, \"Scrapjack\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M01_Callow"
+ },
+ {
+  "id": "SkTr_TXT_FX_OwnedNamesOther",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Marsh still owes me for the turrets.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture",
+  "hunter": "SkTr_Slot_T1_M01_Callow"
+ },
+ {
+  "id": "SkTr_TXT_FX_SpeakerNamesOther",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Saw Harrow's ship at the depot.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "Tick",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_Promoted",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Tinder was promoted to the top of the board.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_Replaced",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Scrapjack has been replaced on the board.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ }
+]

@@ -1,0 +1,66 @@
+[
+ {
+  "id": "SkTr_TXT_Merriday_ClientDefault",
+  "cat": "merriday",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Private survey firm",
+  "d": [
+   "D168",
+   "D69",
+   "D220",
+   "D230"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:612"
+  ],
+  "quote": "CLIENT: Private survey firm",
+  "basis": "verbatim",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_Starborn_Merriday",
+  "when": "run 1 contract slate CLIENT line where the save cannot key Hephaestus (Q-D3)",
+  "edid": "SkTr_BOOK_Slate_Client_Merriday_Default"
+ },
+ {
+  "id": "SkTr_TXT_Merriday_ClientHephaestus",
+  "cat": "merriday",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Hephaestus (private)",
+  "d": [
+   "D168",
+   "D69",
+   "D220",
+   "D230"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:617"
+  ],
+  "quote": "Hephaestus (private)",
+  "basis": "adapted",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_Starborn_Merriday",
+  "when": "run 1 contract slate CLIENT line where D69 keys Hephaestus from the save",
+  "edid": "SkTr_BOOK_Slate_Client_Merriday_Hephaestus"
+ },
+ {
+  "id": "SkTr_TXT_Merriday_Slate",
+  "cat": "merriday",
+  "record": "BOOK.DESC",
+  "text": "BROKER: Lot 3006\nHUNTER: Hollis Merriday\nREASON: Interference with a survey contract.",
+  "d": [
+   "D168",
+   "D117"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:613"
+  ],
+  "quote": "BROKER: Lot 3006",
+  "basis": "verbatim",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_Starborn_Merriday",
+  "when": "run 1 contract slate body under the CLIENT line",
+  "edid": "SkTr_BOOK_Slate_Merriday",
+  "lines_exact": true
+ }
+]

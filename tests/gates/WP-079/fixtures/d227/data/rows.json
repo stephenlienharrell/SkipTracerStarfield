@@ -1,0 +1,53 @@
+[
+ {
+  "id": "SkTr_TXT_D227_DebtSlate",
+  "cat": "betrayal",
+  "record": "BOOK.DESC",
+  "text": "Your debt is paid in full. I buy my own paper back. - B.",
+  "d": [
+   "D227",
+   "D155",
+   "D100",
+   "D135",
+   "D217"
+  ],
+  "src": [
+   "story/decisions.md:242",
+   "story/narrative/v1-narrative.md:526"
+  ],
+  "quote": "For a debtor it reads as the debt slate",
+  "basis": "drafted",
+  "speaker": "Broker",
+  "quest": "SkTr_Story_Betrayal",
+  "stage": 30,
+  "status": "for-review",
+  "when": "every betrayer who carries the betrayal price as a debt, when the betrayal applies (D227); [orbit] = the Counting Room orbit of the arc the player was on",
+  "edid": "SkTr_BOOK_Broker_BetrayerDebt",
+  "notes": "Drafted by WP-079 under D217/D227 for Stephen to approve (Q-01). Carries the D155 route (\"buys my own paper back\"); first person, so no pronoun for the Broker (D135)."
+ },
+ {
+  "id": "SkTr_TXT_D227_Receipt",
+  "cat": "betrayal",
+  "record": "BOOK.DESC",
+  "text": "RECEIPT - LOT [lot]\nAccount: [codename]\nSettled at list price, at once. Stamped COLLECTED.\nCurious where it went? [orbit]. The room's open. - B.",
+  "d": [
+   "D227",
+   "D155",
+   "D119",
+   "D135",
+   "D217"
+  ],
+  "src": [
+   "story/decisions.md:242"
+  ],
+  "quote": "for a payer it reads as the Broker's receipt",
+  "basis": "drafted",
+  "speaker": "Broker",
+  "quest": "SkTr_Story_Betrayal",
+  "stage": 31,
+  "status": "for-review",
+  "when": "every betrayer who pays the betrayal price at once, when the betrayal applies (D227); [orbit] = the Counting Room orbit of the arc the player was on; never the words of Mags's closing beat",
+  "edid": "SkTr_BOOK_Broker_BetrayerReceipt",
+  "notes": "Drafted by WP-079 under D217/D227 for Stephen to approve (Q-01). \"COLLECTED\" is the D119 stamp."
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "SkTr_TXT_Deal_DS1_BrokerCard",
+  "cat": "deal",
+  "record": "BOOK.DESC",
+  "text": "He paid with my money. I'll take it out of his. - B.",
+  "d": [
+   "D165",
+   "D108",
+   "D135"
+  ],
+  "src": [
+   "story/content/deal-scenes.md:60"
+  ],
+  "quote": "He paid with my money. I'll take it out of his. - B.",
+  "basis": "verbatim",
+  "speaker": "Broker",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 120,
+  "status": "question:Q-07",
+  "when": "DS-1 D-7: next day, by courier",
+  "edid": "SkTr_BOOK_Broker_DealCard_Delgado",
+  "notes": "Differs from the T2 card in broker.md B-15 and narrative section 10 (\"He paid. You took it. Everyone owes someone.\"); which one ships is Q-07."
+ },
+ {
+  "id": "SkTr_TXT_Burned_NoWayBack",
+  "cat": "burned",
+  "record": "BOOK.DESC",
+  "text": "No one's holding a door for you. Work for yourself now. I'll still buy. - B.",
+  "d": [
+   "D174",
+   "D111",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:178"
+  ],
+  "quote": "No one's holding a door for you. Work for yourself now. I'll still buy. - B.",
+  "basis": "verbatim",
+  "speaker": "Broker",
+  "quest": "SkTr_Story_Burned",
+  "stage": 30,
+  "when": "Trackers door shut and Shinya Voss not available (G-22): Broker-only no-way-back card",
+  "edid": "SkTr_BOOK_Broker_NoWayBack",
+  "supersedes": "TEXT_Broker_B11_2",
+  "notes": "broker.md B-11 says its own copy is a draft and the final copy is in story/content/ (G-22)."
+ },
+ {
+  "id": "SkTr_TXT_FX_BrokerHe",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Sold before the ink dried. He never misses a sale. - B.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_BrokerBeside",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "The Broker keeps her ledger closed.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_BrokerTitle",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "A card.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture",
+  "title": "The Broker, a quiet man"
+ }
+]

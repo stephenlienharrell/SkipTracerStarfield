@@ -1,0 +1,24 @@
+[
+ {
+  "id": "SkTr_TXT_Mags_CaptainSlate",
+  "cat": "mags",
+  "record": "BOOK.DESC",
+  "text": "BUY-IN. Captain: [callsign]. No sponsor. No cut.",
+  "d": [
+   "D220",
+   "D159",
+   "D160"
+  ],
+  "src": [
+   "story/dialogue/plumb-and-mags.md:152"
+  ],
+  "quote": "BUY-IN. Captain: [callsign]. No sponsor. No cut.",
+  "basis": "verbatim",
+  "speaker": "Mags",
+  "hunter": "SkTr_Slot_Betrayed_Coyle",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 20,
+  "when": "captain's variant of the Buy-In slate (Rook Meets King done)",
+  "edid": "SkTr_BOOK_Mags_BuyInCaptain"
+ }
+]

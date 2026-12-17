@@ -1,0 +1,147 @@
+[
+ {
+  "id": "SkTr_TXT_Juno_ClientLine",
+  "cat": "juno",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Crimson Fleet (regrouped). Paid from the red book.",
+  "d": [
+   "D212",
+   "D117",
+   "D217",
+   "D230"
+  ],
+  "src": [
+   "story/content/juno-sayle.md:68"
+  ],
+  "quote": "CLIENT: Crimson Fleet (regrouped). Paid from the red book.",
+  "basis": "verbatim",
+  "speaker": "Broker",
+  "when": "every contract slate on a SysDef-ending save; only the CLIENT line changes (T-J1)",
+  "save_keyed": true,
+  "edid": "SkTr_BOOK_Slate_Client_RegroupedFleet"
+ },
+ {
+  "id": "SkTr_TXT_Juno_OpenSeasonCard",
+  "cat": "juno",
+  "record": "BOOK.DESC",
+  "text": "Every seat paid for. The Fleet's last good credits, spent on you. Don't make it a waste. - J.S., Unpaid Debt",
+  "d": [
+   "D212",
+   "D63",
+   "D217"
+  ],
+  "src": [
+   "story/content/juno-sayle.md:76"
+  ],
+  "quote": "Every seat paid for. The Fleet's last good credits, spent on you. Don't make it a waste. - J.S., Unpaid Debt",
+  "basis": "verbatim",
+  "speaker": "Juno",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 40,
+  "when": "SysDef save: lands with the Broker's 24-hour Open Season card (T-J2, SJ-1)",
+  "edid": "SkTr_BOOK_Juno_OpenSeasonCard"
+ },
+ {
+  "id": "SkTr_TXT_Juno_HailCard",
+  "cat": "juno",
+  "record": "MESG.FULL",
+  "text": "UNPAID DEBT - J. SAYLE",
+  "d": [
+   "D212"
+  ],
+  "src": [
+   "story/content/juno-sayle.md:104"
+  ],
+  "quote": "UNPAID DEBT - J. SAYLE",
+  "basis": "verbatim",
+  "speaker": "Juno",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 40,
+  "when": "hail card title while j1 plays on comms (SJ-1 step 3)",
+  "edid": "SkTr_MESG_Juno_HailCard"
+ },
+ {
+  "id": "SkTr_TXT_Juno_Invoice",
+  "cat": "juno",
+  "record": "BOOK.DESC",
+  "text": "ACCOUNT: [codename]\nOWED TO: The Crimson Fleet\n  One station (The Key) ........... see SysDef\n  Ships lost ...................... 41 (from the red book)\n  Crews lost ...................... more than I like to count\n  Interest ........................ accruing\nPAYABLE: now\n- J. Sayle, collections",
+  "d": [
+   "D212",
+   "D62",
+   "D24",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/juno-sayle.md:80"
+  ],
+  "quote": "ACCOUNT: [codename]",
+  "basis": "verbatim",
+  "speaker": "Juno",
+  "quest": "SkTr_Story_TrackerFinale",
+  "stage": 20,
+  "when": "laid next to the Broker's invoice at Ridgeback (T-J3; 41 is a fixed authored number)",
+  "edid": "SkTr_BOOK_Juno_Invoice",
+  "lines_exact": true
+ },
+ {
+  "id": "SkTr_TXT_Juno_Mercy",
+  "cat": "juno",
+  "record": "BOOK.DESC",
+  "text": "Account still open. Interest still accruing. I'm a patient woman. - J.S.",
+  "d": [
+   "D212",
+   "D217"
+  ],
+  "src": [
+   "story/content/juno-sayle.md:95"
+  ],
+  "quote": "Account still open. Interest still accruing. I'm a patient woman. - J.S.",
+  "basis": "verbatim",
+  "speaker": "Juno",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 220,
+  "when": "S2 (spared): arrives some weeks later (T-J5)",
+  "edid": "SkTr_BOOK_Juno_MercySlate"
+ },
+ {
+  "id": "SkTr_TXT_Juno_ArrestLine",
+  "cat": "juno",
+  "record": "TMLM.BODY",
+  "text": "Collected: J. Sayle. Regrouped Fleet scattered.",
+  "d": [
+   "D212",
+   "D217"
+  ],
+  "src": [
+   "story/content/juno-sayle.md:97"
+  ],
+  "quote": "Collected: J. Sayle. Regrouped Fleet scattered.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 230,
+  "when": "S3 (arrest) epilogue device line (T-J6)",
+  "edid": "SkTr_TMLM_Device_Epilogue_S3"
+ },
+ {
+  "id": "SkTr_TXT_Juno_KillLine",
+  "cat": "juno",
+  "record": "TMLM.BODY",
+  "text": "Regrouped Fleet scattered.",
+  "d": [
+   "D212",
+   "D217"
+  ],
+  "src": [
+   "story/content/juno-sayle.md:110"
+  ],
+  "quote": "device line `Regrouped Fleet scattered.`",
+  "basis": "verbatim",
+  "speaker": "device",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 210,
+  "when": "S1 (kill) epilogue device line (SJ-2 step 4)",
+  "edid": "SkTr_TMLM_Device_Epilogue_S1"
+ }
+]

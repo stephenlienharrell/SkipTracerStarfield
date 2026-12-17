@@ -1,0 +1,176 @@
+[
+ {
+  "id": "SkTr_TXT_Help_Ledger",
+  "cat": "help",
+  "record": "TMLM.BODY",
+  "text": "Three numbers live on your ledger: your highest vanilla bounty, the Fleet's price on you, and the Trackers' price on you.",
+  "d": [
+   "D102",
+   "D128"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:69"
+  ],
+  "quote": "Three numbers live on the ledger",
+  "basis": "derived",
+  "speaker": "device",
+  "title": "Ledger",
+  "edid": "SkTr_TMLM_Help_Ledger",
+  "when": "device help page"
+ },
+ {
+  "id": "SkTr_TXT_Help_Band",
+  "cat": "help",
+  "record": "TMLM.BODY",
+  "text": "Your band (0-4) is your price. While you are neutral or independent it counts your vanilla bounty plus the higher of the two prices.",
+  "d": [
+   "D128",
+   "D226"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:69"
+  ],
+  "quote": "your band is your vanilla bounty plus whichever of the two prices is higher",
+  "basis": "derived",
+  "speaker": "device",
+  "title": "Band",
+  "edid": "SkTr_TMLM_Help_Band",
+  "when": "device help page"
+ },
+ {
+  "id": "SkTr_TXT_Help_Tier",
+  "cat": "help",
+  "record": "TMLM.BODY",
+  "text": "Your tier is how far hunters can reach right now. Mantis gear, an unregistered ship, a spoofed registration, a jammer or a scrubbed beacon push it down. Lethality follows the tier, not the band.",
+  "d": [
+   "D45",
+   "D57",
+   "D99"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:164"
+  ],
+  "quote": "Your band is your price. Your tier is how far they can reach right now.",
+  "basis": "derived",
+  "speaker": "device",
+  "title": "Tier",
+  "edid": "SkTr_TMLM_Help_Tier",
+  "when": "device help page"
+ },
+ {
+  "id": "SkTr_TXT_Help_Capture",
+  "cat": "help",
+  "record": "TMLM.BODY",
+  "text": "Lose at tiers 1 to 3 and you wake up captured. Escape, get your gear back, and take one thing with you. At tier 4, losing can kill you.",
+  "d": [
+   "D17",
+   "D185",
+   "D204"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:168"
+  ],
+  "quote": "When you lose in tiers 1 to 3, you don't reload. You wake up",
+  "basis": "derived",
+  "speaker": "device",
+  "title": "Capture",
+  "edid": "SkTr_TMLM_Help_Capture",
+  "when": "device help page"
+ },
+ {
+  "id": "SkTr_TXT_Help_Kiosk",
+  "cat": "help",
+  "record": "TMLM.BODY",
+  "text": "Our activator stands beside every Trackers-branded kiosk. Sync your dossier there and pay down any of your three numbers.",
+  "d": [
+   "D72",
+   "D93"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:213"
+  ],
+  "quote": "Every Trackers-branded kiosk has our activator beside it",
+  "basis": "derived",
+  "speaker": "device",
+  "title": "Kiosk",
+  "edid": "SkTr_TMLM_Help_Kiosk",
+  "when": "device help page"
+ },
+ {
+  "id": "SkTr_TXT_Help_OpenSeason",
+  "cat": "help",
+  "record": "TMLM.BODY",
+  "text": "At band 3 and up the Broker can open the book on you: 24 hours of warning, then waves of hunters. Outside the story, paying your price below band 3 cancels it.",
+  "d": [
+   "D40",
+   "D63"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:201"
+  ],
+  "quote": "You get twenty-four hours of warning",
+  "basis": "derived",
+  "speaker": "device",
+  "title": "OpenSeason",
+  "edid": "SkTr_TMLM_Help_OpenSeason",
+  "when": "device help page"
+ },
+ {
+  "id": "SkTr_TXT_Help_TalkDown",
+  "cat": "help",
+  "record": "TMLM.BODY",
+  "text": "Any hunter can be talked down or paid off mid-fight. That hunter remembers, and only that hunter.",
+  "d": [
+   "D19",
+   "D61"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:183"
+  ],
+  "quote": "Mid-fight, any hunter can be talked down or paid off",
+  "basis": "derived",
+  "speaker": "device",
+  "title": "TalkDown",
+  "edid": "SkTr_TMLM_Help_TalkDown",
+  "when": "device help page"
+ },
+ {
+  "id": "SkTr_TXT_Help_GoToGround",
+  "cat": "help",
+  "record": "TMLM.BODY",
+  "text": "Go to ground: pay a fixer 25% of your price (at least 10,000), or run Dead Letter. Hunts pause, and you come back at a lower band.",
+  "d": [
+   "D80",
+   "D189"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:217"
+  ],
+  "quote": "Pay a fixer 25% of your price (at least 10,000)",
+  "basis": "derived",
+  "speaker": "device",
+  "title": "GoToGround",
+  "edid": "SkTr_TMLM_Help_GoToGround",
+  "when": "device help page"
+ },
+ {
+  "id": "SkTr_TXT_Help_Sides",
+  "cat": "help",
+  "record": "TMLM.BODY",
+  "text": "Pick a side to get a story. The choice holds for this playthrough. There is one way across, late, at the confrontation, and it costs.",
+  "d": [
+   "D28",
+   "D12",
+   "D13"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:229"
+  ],
+  "quote": "To get a story, you have to pick a side",
+  "basis": "derived",
+  "speaker": "device",
+  "title": "Sides",
+  "edid": "SkTr_TMLM_Help_Sides",
+  "when": "device help page"
+ }
+]

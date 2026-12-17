@@ -1,0 +1,46 @@
+[
+ {
+  "id": "SkTr_TXT_Contract_HollowWake",
+  "cat": "board",
+  "record": "BOOK.DESC",
+  "text": "Spacer crew holed up in a dead freighter. They've been selling salvage that isn't theirs. Bring back the manifest.",
+  "d": [
+   "D47",
+   "D138",
+   "D139",
+   "D160",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:156"
+  ],
+  "quote": "Spacer crew holed up in a dead freighter.",
+  "basis": "verbatim",
+  "speaker": "board",
+  "quest": "SkTr_Contract_HollowWake",
+  "stage": 10,
+  "when": "Mantis contract target slate (G-20); never mentions Marrick",
+  "edid": "SkTr_BOOK_Contract_HollowWake"
+ },
+ {
+  "id": "SkTr_TXT_Contract_Eleos",
+  "cat": "board",
+  "record": "BOOK.DESC",
+  "text": "Lio Barras. Walked out of Eleos with a sentence still running. Family's paying for him to come back breathing.",
+  "d": [
+   "D65",
+   "D163",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:157"
+  ],
+  "quote": "Lio Barras. Walked out of Eleos",
+  "basis": "verbatim",
+  "speaker": "board",
+  "quest": "SkTr_Contract_Eleos",
+  "stage": 10,
+  "when": "Eleos contract target slate (G-20)",
+  "edid": "SkTr_BOOK_Contract_Eleos"
+ }
+]

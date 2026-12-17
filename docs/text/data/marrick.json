@@ -1,0 +1,65 @@
+[
+ {
+  "id": "SkTr_TXT_Marrick_LastMessage",
+  "cat": "marrick",
+  "record": "BOOK.DESC",
+  "text": "Name's yours. Wear it or don't. I'm off the trail. If someone else comes for it, you'll hear from me first. - J.M.",
+  "d": [
+   "D166",
+   "D156",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/closing-beats.md:90"
+  ],
+  "quote": "Name's yours. Wear it or don't. I'm off the trail. If someone else comes for it, you'll hear from me first. - J.M.",
+  "basis": "verbatim",
+  "speaker": "Marrick",
+  "hunter": "SkTr_Slot_Mantis_Marrick",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "spared: a slate he leaves in your ship (his closing beat)",
+  "edid": "SkTr_BOOK_Marrick_LastMessage"
+ },
+ {
+  "id": "SkTr_TXT_Marrick_TipProbe",
+  "cat": "marrick",
+  "record": "MESG.DESC",
+  "text": "Probe in your system. Two hours, maybe less. - J.M.",
+  "d": [
+   "D166",
+   "D61",
+   "D220"
+  ],
+  "src": [
+   "story/content/closing-beats.md:96"
+  ],
+  "quote": "Probe in your system. Two hours, maybe less. - J.M.",
+  "basis": "verbatim",
+  "speaker": "Marrick",
+  "hunter": "SkTr_Slot_Mantis_Marrick",
+  "when": "tip-off card after x0 \"Watch yourself.\" (player state only: before a tier-2+ strike in a non-aligned system, at most once per band, after the spare)",
+  "edid": "SkTr_MESG_Marrick_TipProbe"
+ },
+ {
+  "id": "SkTr_TXT_Marrick_TipLanding",
+  "cat": "marrick",
+  "record": "MESG.DESC",
+  "text": "Someone bought your landing at [spaceport]. - J.M.",
+  "d": [
+   "D166",
+   "D61",
+   "D220"
+  ],
+  "src": [
+   "story/content/closing-beats.md:96"
+  ],
+  "quote": "Someone bought your landing at [spaceport]. - J.M.",
+  "basis": "verbatim",
+  "speaker": "Marrick",
+  "hunter": "SkTr_Slot_Mantis_Marrick",
+  "when": "tip-off card, informant tell variant (same rules)",
+  "edid": "SkTr_MESG_Marrick_TipLanding"
+ }
+]

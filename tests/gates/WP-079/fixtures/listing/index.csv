@@ -1,0 +1,19 @@
+line_key,speaker,voice_type,tag,cuts,text,staging,speaker_source,source_infos,route,quest,stage,scene,record_kind,topic,shared_topic,info_editorid,info_responses,conditions,phase_conditions,debug_say_id,once_control,rate_cap,engine_say_once,build_hash,audio_key,audio_master,audio_files,emotion,emotion_source,qa_status,source_ref
+Mags_m9,Mags,crimsonfleetfemale01,WHOLE,,Don't come back.,in-person,own ref,001AC9BF,reference (G-26b); fallback byte copy,SkTr_Story_TrackerFinale,"save without Rook Meets King: Mags at Delgado's desk (D152, D171, D220)",SkTr_SCN_Mags_DeskFinale,scene,SkTr_TOP_Mags_m9,no,SkTr_INFO_Mags_m9,1,Speaker(Mags),-,1528480,-,-,off,vanilla:001AC9BF,vanilla:001AC9BF@in-person,vanilla:001AC9BF,vanilla:001AC9BF,Stern,script: source response,vanilla take; reference check pending (G-26b),story/dialogue/plumb-and-mags.md:245
+FX_idx_replacement,Broker,,TEXT,,"INVOICE - LOT 0001
+Account: [codename]
+Period: from first listing to present
+
+Item                          Qty   Margin
+Hunters spared                [n]    4%  (resold)
+Hunters bought off            [n]   11%  (your money, my float)
+Hunters killed                [n]    9%  (replacement fees)
+Contracts collected alive     [n]    3%  (resale of warrant copies)      [Tracker]
+Heists flown                  [n]    7%  (routes sold twice)              [Fleet]
+Companions ransomed           [n]   15%  (insurance is a lovely thing)
+Open Seasons survived         [n]   22%  (seats sold)
+
+Total listed against you this season: [sum] credits.
+My share: see attached.
+
+Your price moved my whole market. Thank you for your business. - B.",prop,-,,prop (text),SkTr_Ledger,"B-13. The invoice (D62, D109)",-,prop,-,-,-,-,-,-,,-,-,-,,,,,,,-,story/dialogue/broker.md:130

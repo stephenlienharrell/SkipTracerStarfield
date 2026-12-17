@@ -1,0 +1,118 @@
+[
+ {
+  "id": "SkTr_TXT_Tell_Informant",
+  "cat": "tells",
+  "record": "TMLM.BODY",
+  "text": "An informant sold your last landing.",
+  "d": [
+   "D36",
+   "D57",
+   "D56"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:135"
+  ],
+  "quote": "an informant sold your last landing",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Tell_Informant",
+  "when": "device alert when the tell fires (player state only)",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Tell_Beacon",
+  "cat": "tells",
+  "record": "TMLM.BODY",
+  "text": "Tell: a beacon on your hull. Counter: scrub it.",
+  "d": [
+   "D57",
+   "D56"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:131"
+  ],
+  "quote": "A beacon on your hull.",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Tell_Beacon",
+  "when": "device alert when the tell fires (player state only)",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Tell_HackedDoor",
+  "cat": "tells",
+  "record": "TMLM.BODY",
+  "text": "Tell: a door was hacked ahead of you.",
+  "d": [
+   "D57",
+   "D56"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:131"
+  ],
+  "quote": "A door someone hacked ahead of you.",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Tell_HackedDoor",
+  "when": "device alert when the tell fires (player state only)",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Tell_Probe",
+  "cat": "tells",
+  "record": "TMLM.BODY",
+  "text": "Probe in system. Land, dock, grav-jump, run silent, or trust your jammer.",
+  "d": [
+   "D58",
+   "D56"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:139"
+  ],
+  "quote": "land on the nearest moon, or dock;",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Tell_Probe",
+  "when": "device alert when the tell fires (player state only)",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Tell_Shadow",
+  "cat": "tells",
+  "record": "TMLM.BODY",
+  "text": "Someone is following you. Sweep the crowd with your scanner.",
+  "d": [
+   "D59",
+   "D56"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:146"
+  ],
+  "quote": "If you sweep the crowd with the bounty scanner",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Tell_Shadow",
+  "when": "device alert when the tell fires (player state only)",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Tell_AskedAboutShip",
+  "cat": "tells",
+  "record": "TMLM.BODY",
+  "text": "Someone was asking about your ship.",
+  "d": [
+   "D35",
+   "D36",
+   "D56"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:104"
+  ],
+  "quote": "A bartender mentions that someone was asking about your ship.",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Tell_AskedAboutShip",
+  "when": "device alert when the tell fires (player state only)",
+  "notes": "Device text form; a spoken bartender version needs a vanilla line (Q-06)."
+ }
+]

@@ -1,0 +1,217 @@
+[
+ {
+  "id": "SkTr_TXT_Deal_DS1_Panel",
+  "cat": "deal",
+  "record": "MESG.DESC",
+  "text": "+50,000 credits; the Fleet's price on you stops climbing for 30 days.",
+  "d": [
+   "D165",
+   "D169",
+   "D220"
+  ],
+  "src": [
+   "story/content/deal-scenes.md:55"
+  ],
+  "quote": "+50,000 credits; the Fleet's price on you stops climbing for 30 days.",
+  "basis": "adapted",
+  "title": "The Deal",
+  "buttons": [
+   "[Take the deal]",
+   "[Refuse]",
+   "[Push for more]"
+  ],
+  "speaker": "system",
+  "quest": "SkTr_Story_TrackerFinale",
+  "stage": 40,
+  "when": "DS-1 beat D-4: Delgado opens the case; terms before the choice",
+  "edid": "SkTr_MESG_Deal_Delgado_Terms",
+  "notes": "Button labels are build wording for the DS-1 beats D-5a/D-5b/D-5c; [Push for more] shows only once (Persuasion, one try) and is the first cut if scope is tight (Q-DS1)."
+ },
+ {
+  "id": "SkTr_TXT_Deal_DS1_CounterWin",
+  "cat": "deal",
+  "record": "MESG.DESC",
+  "text": "+15,000 more. 65,000 total. The truce terms stand.",
+  "d": [
+   "D220",
+   "D165"
+  ],
+  "src": [
+   "story/content/deal-scenes.md:58"
+  ],
+  "quote": "Success: +15,000 (65,000 total).",
+  "basis": "derived",
+  "speaker": "system",
+  "quest": "SkTr_Story_TrackerFinale",
+  "stage": 41,
+  "when": "DS-1 D-5c: Persuasion succeeds",
+  "edid": "SkTr_MESG_Deal_Delgado_CounterWin"
+ },
+ {
+  "id": "SkTr_TXT_Deal_DS1_CounterFail",
+  "cat": "deal",
+  "record": "MESG.DESC",
+  "text": "He doesn't move on the price.",
+  "d": [
+   "D220",
+   "D165"
+  ],
+  "src": [
+   "story/content/deal-scenes.md:133"
+  ],
+  "quote": "TEXT \"He doesn't move on the price.\"",
+  "basis": "verbatim",
+  "speaker": "system",
+  "quest": "SkTr_Story_TrackerFinale",
+  "stage": 42,
+  "when": "DS-1 D-5c: Persuasion fails; no voice (LI-1); the 50,000 offer stands, no second try",
+  "edid": "SkTr_MESG_Deal_Delgado_CounterFail"
+ },
+ {
+  "id": "SkTr_TXT_Deal_DS1_BrokerCard",
+  "cat": "deal",
+  "record": "BOOK.DESC",
+  "text": "He paid with my money. I'll take it out of his. - B.",
+  "d": [
+   "D165",
+   "D108",
+   "D135"
+  ],
+  "src": [
+   "story/content/deal-scenes.md:60"
+  ],
+  "quote": "He paid with my money. I'll take it out of his. - B.",
+  "basis": "verbatim",
+  "speaker": "Broker",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 120,
+  "status": "question:Q-07",
+  "when": "DS-1 D-7: next day, by courier",
+  "edid": "SkTr_BOOK_Broker_DealCard_Delgado",
+  "notes": "Differs from the T2 card in broker.md B-15 and narrative section 10 (\"He paid. You took it. Everyone owes someone.\"); which one ships is Q-07."
+ },
+ {
+  "id": "SkTr_TXT_Deal_DS2_Panel",
+  "cat": "deal",
+  "record": "MESG.DESC",
+  "text": "+50,000 credits; the Fleet's price on you stops climbing for 30 days. This doesn't square you with Mags.",
+  "d": [
+   "D171",
+   "D165",
+   "D169",
+   "D220"
+  ],
+  "src": [
+   "story/content/deal-scenes.md:99"
+  ],
+  "quote": "This doesn't square you with Mags.",
+  "basis": "adapted",
+  "title": "The Deal",
+  "buttons": [
+   "[Take the deal]",
+   "[Refuse]"
+  ],
+  "speaker": "system",
+  "quest": "SkTr_Story_TrackerFinale",
+  "stage": 50,
+  "when": "DS-2 beat M-2: Mags offers the Deal in Delgado's name (T2/T3)",
+  "edid": "SkTr_MESG_Deal_Mags_Terms",
+  "notes": "Same terms as DS-1 (DS-2 M-2) plus the Q-DS4 sentence."
+ },
+ {
+  "id": "SkTr_TXT_Deal_DS2_PanelT5",
+  "cat": "deal",
+  "record": "MESG.DESC",
+  "text": "+50,000 credits; the Fleet stops listing you for 30 days. This doesn't square you with Mags.",
+  "d": [
+   "D171",
+   "D165",
+   "D220"
+  ],
+  "src": [
+   "story/content/deal-scenes.md:96"
+  ],
+  "quote": "the Fleet stops listing you for 30 days",
+  "basis": "adapted",
+  "title": "The Deal",
+  "buttons": [
+   "[Take the deal]",
+   "[Refuse]"
+  ],
+  "speaker": "system",
+  "quest": "SkTr_Story_TrackerFinale",
+  "stage": 51,
+  "when": "DS-2, T5 variant (Fleet player): truce wording changes",
+  "edid": "SkTr_MESG_Deal_Mags_TermsT5"
+ },
+ {
+  "id": "SkTr_TXT_Deal_DS2_BrokerCard",
+  "cat": "deal",
+  "record": "BOOK.DESC",
+  "text": "She paid. He owes. You took it. Everyone owes someone. - B.",
+  "d": [
+   "D171",
+   "D135"
+  ],
+  "src": [
+   "story/content/deal-scenes.md:91"
+  ],
+  "quote": "She paid. He owes. You took it. Everyone owes someone. - B.",
+  "basis": "verbatim",
+  "speaker": "Broker",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 121,
+  "when": "DS-2 M-6: next day, by courier",
+  "edid": "SkTr_BOOK_Broker_DealCard_Mags",
+  "supersedes": "TEXT_Broker_B15_3",
+  "notes": "Final copy (deal-scenes.md is the decided draft; broker.md B-15 marks its own row a draft)."
+ },
+ {
+  "id": "SkTr_TXT_Deal_DS3_Panel",
+  "cat": "deal",
+  "record": "MESG.DESC",
+  "text": "+50,000 credits from an Alliance fund; no new Alliance warrants for 30 days.",
+  "d": [
+   "D165",
+   "D169",
+   "D220"
+  ],
+  "src": [
+   "story/content/deal-scenes.md:119"
+  ],
+  "quote": "+50,000 credits from an Alliance fund; no new Alliance warrants for 30 days.",
+  "basis": "adapted",
+  "title": "The Deal",
+  "buttons": [
+   "[Hand over the records]",
+   "[Refuse]"
+  ],
+  "speaker": "system",
+  "quest": "SkTr_Story_FleetFinale",
+  "stage": 40,
+  "when": "DS-3 beat A-4",
+  "edid": "SkTr_MESG_Deal_AgentNo1_Terms"
+ },
+ {
+  "id": "SkTr_TXT_Deal_DS3_BrokerCard",
+  "cat": "deal",
+  "record": "BOOK.DESC",
+  "text": "Bought back their own paper. Paid list price. - B.",
+  "d": [
+   "D165",
+   "D135"
+  ],
+  "src": [
+   "story/content/deal-scenes.md:122"
+  ],
+  "quote": "Bought back their own paper. Paid list price. - B.",
+  "basis": "verbatim",
+  "speaker": "Broker",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 320,
+  "when": "DS-3 A-6 / F2: next day, by courier",
+  "edid": "SkTr_BOOK_Broker_DealCard_AgentNo1",
+  "supersedes": "TEXT_Broker_B15_9",
+  "notes": "Final copy for F2 (narrative section 10 points F2 at the Deal scenes; broker.md B-15 marks its F2 row a draft)."
+ }
+]

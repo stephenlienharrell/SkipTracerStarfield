@@ -29,3 +29,5 @@ Run 2026-12-17 17:23-17:32Z on wp-206-aliases (f2eec80 + the b13 A1 notes).
   layout fails (GetAlias(0) gave P206_B12_A3, GetAlias(1..3) None), which reproduces the b12 symptom.
 - Per the runbook ("report the line, do not change the checker") I did not edit the checker or the evidence, and did
   not run the C2 gate-check. answer.json as committed says No; it should be re-recorded after a checker fix.
+
+Update 2026-12-17 17:3xZ: the cloud fixed the checker in 7fe85b8 (session-lib compares words without regard to case). C1 re-run on the same session log (no new game session): `ALIASES RESOLVE OK quests=3 aliases=12 refs_forced=11`, `B12 CONTROL REPRODUCED resolved=0/4`, `ANSWER RECORDED Yes noVtck=resolves noAlfg=resolves b12=broken`; answer.json rewritten. C2 gate-check run after that.

@@ -1,32 +1,32 @@
 {
  "format": "sktr-wp206-answer/1",
- "answer": "No",
- "branch": "fallback: quests with several aliases authored in the CK and harvested (WP-205 route)",
+ "answer": "Yes",
+ "branch": "generator writes multi-alias quests (vanilla alias layout)",
  "quests": {
   "Fixed": {
    "layout": "vanilla",
    "resolved": "4/4",
-   "ok": false
+   "ok": true
   },
   "Order": {
    "layout": "vanilla",
    "resolved": "4/4",
-   "ok": false
+   "ok": true
   },
   "Mixed": {
    "layout": "vanilla",
    "resolved": "4/4",
-   "ok": false
+   "ok": true
   },
   "NoVtck": {
    "layout": "noVtck",
    "resolved": "4/4",
-   "ok": false
+   "ok": true
   },
   "NoAlfg": {
    "layout": "noAlfg",
    "resolved": "4/4",
-   "ok": false
+   "ok": true
   },
   "B12": {
    "layout": "b12",
@@ -35,8 +35,8 @@
   }
  },
  "probes": {
-  "noVtck": "broken",
-  "noAlfg": "broken",
+  "noVtck": "resolves",
+  "noAlfg": "resolves",
   "b12": "broken"
  },
  "log_sha_note": "computed from tests/gates/WP-206/evidence/session/SkTr_Harness206.user.log"

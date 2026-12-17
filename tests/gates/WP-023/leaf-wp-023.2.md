@@ -53,77 +53,95 @@ Positive controls:
   previous session's before-run copy (b16 measured it)
 - B17: the null control: no expected WAV matches the ambience alone (the detector can tell a line from the background)
 
-- [ ] B0: this ledger passes strict lint with only the listed manual gates
+- [x] B0: this ledger passes strict lint with only the listed manual gates
   CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/WP-023/leaf-wp-023.2.md --manual B30,B31,B32,B33,B34,B35
   EXPECT: LEDGER LINT OK manual=6
+  EVIDENCE: automatic-evidence=v1; definition-sha256=c54d7890a6f6a663ef15b1a974f5d0db54a7f36b1340cfc55aab91f862cd821f; exit=0; EXPECT=matched; output-sha256=255b83cc22665d83b41fcf840711928e96d473ed5a5d00cfa5f5825effd007eb; output-bytes=24; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B1: every source .wem of the cut spec is in an allowed vanilla archive (base game or SFBGS003, English or language-neutral voice, face-animation or Main archives only, never a paid Creation or DLC archive, D22), read in place, and every source without a vanilla lip had its plugin's face-animation or Main archive read
+- [x] B1: every source .wem of the cut spec is in an allowed vanilla archive (base game or SFBGS003, English or language-neutral voice, face-animation or Main archives only, never a paid Creation or DLC archive, D22), read in place, and every source without a vanilla lip had its plugin's face-animation or Main archive read
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step index
   EXPECT: INDEX EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=c18a8f642633c80e8fe29bbe185fcf7a984c76fdd60665397f62915d81683dd5; exit=0; EXPECT=matched; output-sha256=bb4f485de1688b59e965189afbc698ee06db46b2f7fa28659fc44f5c7d7acd3f; output-bytes=283; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B2: every indexed .wem and .ffxanim was extracted under E:\SFVoiceWork\ (never inside a Wabbajack folder), each .wem a RIFF file
+- [x] B2: every indexed .wem and .ffxanim was extracted under E:\SFVoiceWork\ (never inside a Wabbajack folder), each .wem a RIFF file
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step extract
   EXPECT: EXTRACT EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=0e98461e27af4ac8be7688991b9fd96a86b616a0021dad907cc69008c66f9137; exit=0; EXPECT=matched; output-sha256=03eed3ac6841755acef1270c1f6bf857911d679b40ed426d6bb9e367aa9c7240; output-bytes=29; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B3: every source decodes with vgmstream to the length the timing transcript gives (within 50 ms), so the cut times fit the files
+- [x] B3: every source decodes with vgmstream to the length the timing transcript gives (within 50 ms), so the cut times fit the files
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step decode
   EXPECT: DECODE EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=670aecb0360f35f84ce404c09f85d2e6cf546e4498b4e6a70131f47768944a16; exit=0; EXPECT=matched; output-sha256=35076d61b304efe3a1855e2f3ee5a2521fd6717ead34d532f2e151e3e8492de2; output-bytes=28; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B4: G-26c pre-check: the vanilla player line was decoded for both body types and its verdict recorded (AUDIBLE, SILENT or MIXED; SILENT on both means every player choice is a text prompt, N20 e)
+- [x] B4: G-26c pre-check: the vanilla player line was decoded for both body types and its verdict recorded (AUDIBLE, SILENT or MIXED; SILENT on both means every player choice is a text prompt, N20 e)
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step player
   EXPECT: PLAYER EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ab9724ba1e287607c7622a2009f2e739036fdaab4059c7912b6ca54b927d48b6; exit=0; EXPECT=matched; output-sha256=c9d47c31baa8789de7a667f270805c4ec1d52efed0b7247edc793f7308ed0ff8; output-bytes=35; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B5: a master WAV exists for every spliced, trimmed and encoded line, with cuts minus one joins, every edge moved only inside its search window and pad, and the peak at or below -0.9 dBFS
+- [x] B5: a master WAV exists for every spliced, trimmed and encoded line, with cuts minus one joins, every edge moved only inside its search window and pad, and the peak at or below -0.9 dBFS
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step cut
   EXPECT: CUT EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=bcd9bc74e06db05fbb09756b6a55ef9759dfba27093d902ed2d30497b34a2fbb; exit=0; EXPECT=matched; output-sha256=ec582767e38226a83f2dd5165296f39b2cd960c4bcae04ac2b9c80119c1c3cac; output-bytes=27; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B6: the three named filter chains (SkTr-Comms-v1, SkTr-PA-v1, SkTr-Helmet-v1, baked into the audio) were applied to their sample lines and to every filtered line, each narrowing the band
+- [x] B6: the three named filter chains (SkTr-Comms-v1, SkTr-PA-v1, SkTr-Helmet-v1, baked into the audio) were applied to their sample lines and to every filtered line, each narrowing the band
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step filter
   EXPECT: FILTER EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=fe9733c9a172700ebd976c4cb0a0dc137853a3119b6f77ebaf60ab1600dba2f6; exit=0; EXPECT=matched; output-sha256=26e5a8b13946f145e3cdc56d91646d09e0fda7174d77658b0512a84fe34ed4a3; output-bytes=74; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B7: the A/B clip of a vanilla line against the same line decoded, re-encoded and decoded again was made and measured
+- [x] B7: the A/B clip of a vanilla line against the same line decoded, re-encoded and decoded again was made and measured
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step abclip
   EXPECT: ABCLIP EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=868f5d9db63420e7d94dc606ffd1f0017019f4cf64c9e5eeb9a15db17c860c77; exit=0; EXPECT=matched; output-sha256=66eb7cd8e888161031f3808b1607f30e3e3b1b49f9994dad3c9f52ee7b4f0dd4; output-bytes=53; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B8: every master was converted to .wem by WwiseConsole in one unattended command-line run, with the time per file recorded
+- [x] B8: every master was converted to .wem by WwiseConsole in one unattended command-line run, with the time per file recorded
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step convert
   EXPECT: CONVERT EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=98410151b286a6e438b6f7a7adb7ca8af1dd07cfc9b1feae44005c05d6452367; exit=0; EXPECT=matched; output-sha256=df6064a19381f4c3982c54175f3e60d097d0e2047312e4e1dd1f0bb53b8c5874; output-bytes=57; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B9: the test plugin was built by the records generator from tests/gates/WP-023/bor/proto with the frozen lock and no game data (BUILD OK, VERIFY OK)
+- [x] B9: the test plugin was built by the records generator from tests/gates/WP-023/bor/proto with the frozen lock and no game data (BUILD OK, VERIFY OK)
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step build
   EXPECT: BUILD EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ce08d42ec9cc7501dfaa37f0a1d67b25c29c81a2278c4de6fa6d848e6c6ee9; exit=0; EXPECT=matched; output-sha256=ead5e0f2f5650431246f8a61f8c0decefa4064fac6504973de1a67bdc6cfc17c; output-bytes=90; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B10: the committed patches.json was applied to that build (the DNAM and TROI of every reference variant visible in patched-infos.txt) and the patched file's hash recorded in tests/gates/WP-023/proto/SkTr_Proto_WP023.esm.sha256
+- [x] B10: the committed patches.json was applied to that build (the DNAM and TROI of every reference variant visible in patched-infos.txt) and the patched file's hash recorded in tests/gates/WP-023/proto/SkTr_Proto_WP023.esm.sha256
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step patch
   EXPECT: PATCH EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=d9d6b0c9ded81cf216a626f2bf40c142885d7f6a55a2f0bac269bf6d1afbe9ba; exit=0; EXPECT=matched; output-sha256=417af5700e8583a87059a21e49bf6326e0aeeb36429974819d5d63a88792c5db; output-bytes=97; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B11: the committed harness source was compiled by the build's Papyrus compiler, not -release
+- [x] B11: the committed harness source was compiled by the build's Papyrus compiler, not -release
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step compile
   EXPECT: COMPILE EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=7daa6a40bdb941e757ffff3a01a78bb30a9cdf21b4376c37535544087ddb0d41; exit=0; EXPECT=matched; output-sha256=945b52901d667d945fc6cd4473a1810e39c8fac874aaede1835207bcd2bffaf4; output-bytes=89; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B12: G-26b step one: the SF1Edit read of every INFO in Starfield.esm and SFBGS003.esm counted DNAM and TROI use and dumped every wanted vanilla INFO with its WEM File numbers
+- [x] B12: G-26b step one: the SF1Edit read of every INFO in Starfield.esm and SFBGS003.esm counted DNAM and TROI use and dumped every wanted vanilla INFO with its WEM File numbers
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step g26b
   EXPECT: G26B EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=27821b7b5b97c079326a28a2b406a516246392729385a7e0f11fbb3c830990e3; exit=0; EXPECT=matched; output-sha256=b6484be351023f85b5afd2217e269ef68b55e13f35eedd1b0b259ab1bcc0dbbd; output-bytes=145; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B13: one CK lip run made at least 12 new lip files (every ck row of voice-files.csv), each fallback lip from the generic folder of the speaker's sex, the time per file is recorded, and the empty-WAV control was found failed (rejected in the compiler log with no lip file, or its lip flat: the smallest real lip at least twice its size), with no real lip flat
+- [x] B13: one CK lip run made at least 12 new lip files (every ck row of voice-files.csv), each fallback lip from the generic folder of the speaker's sex, the time per file is recorded, and the empty-WAV control was found failed (rejected in the compiler log with no lip file, or its lip flat: the smallest real lip at least twice its size), with no real lip flat
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step lips
   EXPECT: LIPS EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=94d76fa46c1d6d2d13beb504833d2007e90a015cf365cfadccd267fe72536c1e; exit=0; EXPECT=matched; output-sha256=f32af29ac634e6e61e8d20a79ce8b29130143a1aa0ad7b37c759c39e25afb0ec; output-bytes=80; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B14: every voice file of proto/voice-files.csv is staged with its lip file (lipless only as B27 allows), only under our own plugin's voice folder (FH-8), with no .wav and no CK lip missing
+- [x] B14: every voice file of proto/voice-files.csv is staged with its lip file (lipless only as B27 allows), only under our own plugin's voice folder (FH-8), with no .wav and no CK lip missing
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step stage
   EXPECT: STAGE EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=fef0b0e5fae650747fdebddba19df00f502ff02766b197eb40e963c0dfd89386; exit=0; EXPECT=matched; output-sha256=ce0d276eb3c13d78aefd390fe884c347a9df10e332fb9fc032050f4d187eafd1; output-bytes=63; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B27: A6, before the CK lip run: every voice file of proto/voice-files.csv is staged under our own voice folder; only CK rows may lack their lip; a vanilla-lip row may be lipless only for a WHOLE comms/PA line whose plugin's face-animation or Main archive the index read and found no lip in
+- [x] B27: A6, before the CK lip run: every voice file of proto/voice-files.csv is staged under our own voice folder; only CK rows may lack their lip; a vanilla-lip row may be lipless only for a WHOLE comms/PA line whose plugin's face-animation or Main archive the index read and found no lip in
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step stage --before-lips
   EXPECT: STAGE EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=2e6f84fc23161a10c6c7eaf5ceb529fe5183bb42353d58c4301bcfda344bb06a; exit=0; EXPECT=matched; output-sha256=0fb04851055f8ef7a06d3601380ed231e086946050e32d48fe8254bd68bdc808; output-bytes=87; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B15: the loose deploy holds the recorded patched plugin and every voice file under our own voice folder, with no .wav
+- [x] B15: the loose deploy holds the recorded patched plugin and every voice file under our own voice folder, with no .wav
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step deploy --pack loose
   EXPECT: DEPLOY LOOSE EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=cf13734f17ba8f793357a431c648970a20f7b8456a265a1981861fed7cf89f2d; exit=0; EXPECT=matched; output-sha256=25507fdd24d9ed4d7624edf4e6f04a521aa8967da98ff8d4af93a082aad5df03; output-bytes=60; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B16: session lines (mode 7) ran to DONE in mode 7 (START mode = the requested mode, read from this session's log, the plugin restored after) with the player's 3D loaded and an ambience window before the first line, logged every line, reference, player line and speaker-model call the harness holds, each with a speaker, and has a loopback recording
+- [x] B16: session lines (mode 7) ran to DONE in mode 7 (START mode = the requested mode, read from this session's log, the plugin restored after) with the player's 3D loaded and an ambience window before the first line, logged every line, reference, player line and speaker-model call the harness holds, each with a speaker, and has a loopback recording
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step session --tag lines
   EXPECT: SESSION EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f109bbb6bb07a842d606741086c3505840f6a9ce656f9f55da61b489b04f354f; exit=0; EXPECT=matched; output-sha256=7d243645ea538baef4f83ef1aee297cd806d267901b9a5dfaad020ea7d8d1056; output-bytes=217; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
 - [ ] B17: positive controls for session lines: measured from this session's log with the expected-WAV detector; the game ambience in the window before the first line (at least 3 s) is above the floor (the loopback hears the game); no expected WAV matches that ambience (null control); and every logged line was measured
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step measure --tag lines
@@ -133,29 +151,34 @@ Positive controls:
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step heard --tag lines
   EXPECT: HEARD EVIDENCE OK
 
-- [ ] B19: G-26b, G-26c and G-38 measured: every reference, copy and player variant and every speaker-model call has a played or silent result, and the no-file control stayed silent (the answer table is the output; a well-evidenced No is a result)
+- [x] B19: G-26b, G-26c and G-38 measured: every reference, copy and player variant and every speaker-model call has a played or silent result, and the no-file control stayed silent (the answer table is the output; a well-evidenced No is a result)
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step answers --tag lines
   EXPECT: ANSWERS EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=be3a08276ab13bb0c5883214d48d755fbd97ed4f3a8bff6d6771e9ba7a59b644; exit=0; EXPECT=matched; output-sha256=0125d7f925ac317eae618ab48c15c5b660cb59d64c03256db8717369e7bdf227; output-bytes=549; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B20: packing (a): the Main archive with default compression holds the voice files, with no loose voice file and no .wav in the mod
+- [x] B20: packing (a): the Main archive with default compression holds the voice files, with no loose voice file and no .wav in the mod
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step deploy --pack main
   EXPECT: DEPLOY MAIN EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=acaf46882ec6e76ead3aba37eef2a311db2dfdf40c942602f89d41a0853a04e5; exit=0; EXPECT=matched; output-sha256=f61567d232c69b0079f9afd0f879cb2a22aac1103ae3004ff4e2e554586f78c2; output-bytes=56; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B21: session main ran to DONE in mode 1 (START mode = the requested mode, from this session's log) and logged every test line
+- [x] B21: session main ran to DONE in mode 1 (START mode = the requested mode, from this session's log) and logged every test line
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step session --tag main
   EXPECT: SESSION EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f2b11b5958a33dbd16c410649594b6437a11c52a8cbe6aa64eeb0f2b5b2b4201; exit=0; EXPECT=matched; output-sha256=ccb3869ce952b382115556a900a7a1a9206255639ba72647da829735a9dd7838; output-bytes=216; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
 - [ ] B22: packing (a) heard: every test line played from the Main archive (expected-WAV detector), the ambience and null controls holding
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step heard --tag main
   EXPECT: HEARD EVIDENCE OK
 
-- [ ] B23: packing (b): a separate Voices_en archive written with compression None (read back unpacked) holds the voice files, with no loose voice file
+- [x] B23: packing (b): a separate Voices_en archive written with compression None (read back unpacked) holds the voice files, with no loose voice file
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step deploy --pack voices
   EXPECT: DEPLOY VOICES EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f7f4affc2100010eb5861105c35893e1e2d3c47e6f253101a8fa214ba5b9a53d; exit=0; EXPECT=matched; output-sha256=ccc4c0bcbe0212f32598a02ac670c032e41c46f853141fb09c37c55a5d15ff55; output-bytes=60; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B24: session voices ran to DONE in mode 1 (START mode = the requested mode, from this session's log) and logged every test line
+- [x] B24: session voices ran to DONE in mode 1 (START mode = the requested mode, from this session's log) and logged every test line
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step session --tag voices
   EXPECT: SESSION EVIDENCE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=b24dafbf5c94e4148048850f0df47f551f66ed223b659f7653d1ab952a587759; exit=0; EXPECT=matched; output-sha256=62134e0b5bc333621e498a31d003037397cf6c3a21c1d44b490c3c73433acbda; output-bytes=218; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
 - [ ] B25: packing (b) heard: every test line played from the uncompressed Voices_en archive (expected-WAV detector), the ambience and null controls holding
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step heard --tag voices

@@ -1,0 +1,43 @@
+{
+ "format": "sktr-wp206-answer/1",
+ "answer": "No",
+ "branch": "fallback: quests with several aliases authored in the CK and harvested (WP-205 route)",
+ "quests": {
+  "Fixed": {
+   "layout": "vanilla",
+   "resolved": "0/4",
+   "ok": false
+  },
+  "Order": {
+   "layout": "vanilla",
+   "resolved": "4/4",
+   "ok": true
+  },
+  "Mixed": {
+   "layout": "vanilla",
+   "resolved": "4/4",
+   "ok": true
+  },
+  "NoVtck": {
+   "layout": "noVtck",
+   "resolved": "0/4",
+   "ok": false
+  },
+  "NoAlfg": {
+   "layout": "noAlfg",
+   "resolved": "4/4",
+   "ok": true
+  },
+  "B12": {
+   "layout": "b12",
+   "resolved": "0/4",
+   "ok": false
+  }
+ },
+ "probes": {
+  "noVtck": "broken",
+  "noAlfg": "resolves",
+  "b12": "broken"
+ },
+ "log_sha_note": "computed from tests/gates/WP-206/fixtures/session-bad.user.log"
+}

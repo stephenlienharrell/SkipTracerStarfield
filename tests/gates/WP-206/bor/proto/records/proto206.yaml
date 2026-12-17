@@ -1,0 +1,93 @@
+# Dev-only record spec for SkTr_Proto_WP206.esm (leaf-wp-206.2; WP-206 "generated quests with several reference
+# aliases"). MASTER-PLAN section 1.1 rule 4: a throwaway test plugin of a verify WP, built only on bor with
+# tests/gates/WP-206/bor/proto/records.config.json, in its own MO2 mod SkTr-Proto-WP206, enabled only for the WP-206
+# session, never in the committed load order or the package; the repo keeps this spec, its lock and the built file's
+# hash.
+# Test quests (not start-game enabled; the harness starts and stops each). Alias names carry the quest tag and the
+# alias ID, so a log line names which alias GetAlias(i) returned. Every alias is Optional (nothing fills at start).
+#   SkTr_Proto206_Fixed   4 reference aliases, IDs 0..3 in order, the generator's layout (vanilla: ALFG + VTCK)
+#   SkTr_Proto206_Order   the same, written in the order 3, 1, 0, 2 (GetAlias takes the ID, not the position)
+#   SkTr_Proto206_Mixed   reference 0, location 1, reference 2, reference 3 (vanilla layout)
+#   SkTr_Proto206_NoVtck  4 reference aliases with ALFG and no VTCK            (layoutProbe: which subrecord matters)
+#   SkTr_Proto206_NoAlfg  4 reference aliases with VTCK and no ALFG
+#   SkTr_Proto206_B12     4 reference aliases with neither: the WP-021 b12 layout (the in-game positive control)
+# Vanilla FormID (never from memory): 00003B:Starfield.esm XMarker (STAT), the marker MS04's placed refs use
+#   (research/xedit-lookups/2_ms04_full_dump.txt: "Places XMarker [STAT:0000003B]"); the harness places one per
+#   reference alias for ForceRefTo and deletes them after.
+# Properties in name order (PE-3).
+masters: [Starfield.esm]
+records:
+  - kind: Quest
+    editorId: SkTr_Proto206_Fixed
+    name: SkTr WP-206 four aliases, vanilla layout (dev only)
+    priority: 50
+    aliases:
+      - {id: 0, name: P206_Fixed_A0, flags: [Optional]}
+      - {id: 1, name: P206_Fixed_A1, flags: [Optional]}
+      - {id: 2, name: P206_Fixed_A2, flags: [Optional]}
+      - {id: 3, name: P206_Fixed_A3, flags: [Optional]}
+  - kind: Quest
+    editorId: SkTr_Proto206_Order
+    name: SkTr WP-206 four aliases, written out of ID order (dev only)
+    priority: 50
+    aliases:
+      - {id: 3, name: P206_Order_A3, flags: [Optional]}
+      - {id: 1, name: P206_Order_A1, flags: [Optional]}
+      - {id: 0, name: P206_Order_A0, flags: [Optional]}
+      - {id: 2, name: P206_Order_A2, flags: [Optional]}
+  - kind: Quest
+    editorId: SkTr_Proto206_Mixed
+    name: SkTr WP-206 reference and location aliases (dev only)
+    priority: 50
+    aliases:
+      - {id: 0, name: P206_Mixed_A0, flags: [Optional]}
+      - {id: 1, name: P206_Mixed_L1, type: location, flags: [Optional]}
+      - {id: 2, name: P206_Mixed_A2, flags: [Optional]}
+      - {id: 3, name: P206_Mixed_A3, flags: [Optional]}
+  - kind: Quest
+    editorId: SkTr_Proto206_NoVtck
+    name: SkTr WP-206 probe, no VTCK (dev only)
+    priority: 50
+    aliases:
+      - {id: 0, name: P206_NoVtck_A0, flags: [Optional], layoutProbe: noVtck}
+      - {id: 1, name: P206_NoVtck_A1, flags: [Optional], layoutProbe: noVtck}
+      - {id: 2, name: P206_NoVtck_A2, flags: [Optional], layoutProbe: noVtck}
+      - {id: 3, name: P206_NoVtck_A3, flags: [Optional], layoutProbe: noVtck}
+  - kind: Quest
+    editorId: SkTr_Proto206_NoAlfg
+    name: SkTr WP-206 probe, no ALFG (dev only)
+    priority: 50
+    aliases:
+      - {id: 0, name: P206_NoAlfg_A0, flags: [Optional], layoutProbe: noAlfg}
+      - {id: 1, name: P206_NoAlfg_A1, flags: [Optional], layoutProbe: noAlfg}
+      - {id: 2, name: P206_NoAlfg_A2, flags: [Optional], layoutProbe: noAlfg}
+      - {id: 3, name: P206_NoAlfg_A3, flags: [Optional], layoutProbe: noAlfg}
+  - kind: Quest
+    editorId: SkTr_Proto206_B12
+    name: SkTr WP-206 control, the b12 layout (dev only)
+    priority: 50
+    aliases:
+      - {id: 0, name: P206_B12_A0, flags: [Optional], layoutProbe: b12}
+      - {id: 1, name: P206_B12_A1, flags: [Optional], layoutProbe: b12}
+      - {id: 2, name: P206_B12_A2, flags: [Optional], layoutProbe: b12}
+      - {id: 3, name: P206_B12_A3, flags: [Optional], layoutProbe: b12}
+  - kind: Quest
+    editorId: SkTr_Proto206_Harness
+    name: SkTr WP-206 harness (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    scripts:
+      - name: SkTr_Proto206_Harness
+        properties:
+          - {name: AliasCount, type: int, value: 4}
+          - {name: LogName, type: string, value: SkTr_Harness206}
+          - {name: Marker, type: object, value: "00003B:Starfield.esm"}
+          - {name: QB12, type: object, value: SkTr_Proto206_B12}
+          - {name: QFixed, type: object, value: SkTr_Proto206_Fixed}
+          - {name: QMixed, type: object, value: SkTr_Proto206_Mixed}
+          - {name: QNoAlfg, type: object, value: SkTr_Proto206_NoAlfg}
+          - {name: QNoVtck, type: object, value: SkTr_Proto206_NoVtck}
+          - {name: QOrder, type: object, value: SkTr_Proto206_Order}
+          - {name: QuitWhenDone, type: bool, value: true}
+          - {name: ReadyTimeout, type: float, value: 300.0}
+          - {name: SettleSeconds, type: float, value: 10.0}

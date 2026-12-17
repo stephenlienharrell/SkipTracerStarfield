@@ -1,0 +1,67 @@
+[11:28:27] SkTr_Harness206 log opened (PC-64)
+[11:28:27] SKTR|H206|START when=Start
+[11:28:27] SKTR|H206|ready|p3d=true waited=0.000000
+[11:28:38] SKTR|H206|quest|tag=Fixed quest=[Quest <SkTr_Proto206_Fixed (FD080800)>] started=true running=true
+[11:28:38] SKTR|H206|get|tag=Fixed i=0 alias=[Alias <alias P206_Fixed_A0 on quest SkTr_Proto206_Fixed (FD080800)>] ref=[ReferenceAlias <alias P206_Fixed_A0 on quest SkTr_Proto206_Fixed (FD080800)>] loc=None
+[11:28:38] SKTR|H206|get|tag=Fixed i=1 alias=[Alias <alias P206_Fixed_A1 on quest SkTr_Proto206_Fixed (FD080800)>] ref=[ReferenceAlias <alias P206_Fixed_A1 on quest SkTr_Proto206_Fixed (FD080800)>] loc=None
+[11:28:38] SKTR|H206|get|tag=Fixed i=2 alias=[Alias <alias P206_Fixed_A2 on quest SkTr_Proto206_Fixed (FD080800)>] ref=[ReferenceAlias <alias P206_Fixed_A2 on quest SkTr_Proto206_Fixed (FD080800)>] loc=None
+[11:28:38] SKTR|H206|get|tag=Fixed i=3 alias=[Alias <alias P206_Fixed_A3 on quest SkTr_Proto206_Fixed (FD080800)>] ref=[ReferenceAlias <alias P206_Fixed_A3 on quest SkTr_Proto206_Fixed (FD080800)>] loc=None
+[11:28:38] SKTR|H206|get|tag=Fixed i=4 alias=None ref=None loc=None
+[11:28:38] SKTR|H206|ref|tag=Fixed i=0 forced=[ObjectReference < (FF01ECB6)>] got=[ObjectReference < (FF01ECB6)>] same=Yes
+[11:28:38] SKTR|H206|ref|tag=Fixed i=1 forced=[ObjectReference < (FF01ECB8)>] got=[ObjectReference < (FF01ECB8)>] same=Yes
+[11:28:38] SKTR|H206|ref|tag=Fixed i=2 forced=[ObjectReference < (FF01ECBA)>] got=[ObjectReference < (FF01ECBA)>] same=Yes
+[11:28:38] SKTR|H206|ref|tag=Fixed i=3 forced=[ObjectReference < (FF01ECBC)>] got=[ObjectReference < (FF01ECBC)>] same=Yes
+[11:28:38] SKTR|H206|stop|tag=Fixed running=false
+[11:28:38] SKTR|H206|quest|tag=Order quest=[Quest <SkTr_Proto206_Order (FD080801)>] started=true running=true
+[11:28:38] SKTR|H206|get|tag=Order i=0 alias=[Alias <alias P206_Order_A0 on quest SkTr_Proto206_Order (FD080801)>] ref=[ReferenceAlias <alias P206_Order_A0 on quest SkTr_Proto206_Order (FD080801)>] loc=None
+[11:28:38] SKTR|H206|get|tag=Order i=1 alias=[Alias <alias P206_Order_A1 on quest SkTr_Proto206_Order (FD080801)>] ref=[ReferenceAlias <alias P206_Order_A1 on quest SkTr_Proto206_Order (FD080801)>] loc=None
+[11:28:38] SKTR|H206|get|tag=Order i=2 alias=[Alias <alias P206_Order_A2 on quest SkTr_Proto206_Order (FD080801)>] ref=[ReferenceAlias <alias P206_Order_A2 on quest SkTr_Proto206_Order (FD080801)>] loc=None
+[11:28:38] SKTR|H206|get|tag=Order i=3 alias=[Alias <alias P206_Order_A3 on quest SkTr_Proto206_Order (FD080801)>] ref=[ReferenceAlias <alias P206_Order_A3 on quest SkTr_Proto206_Order (FD080801)>] loc=None
+[11:28:38] SKTR|H206|get|tag=Order i=4 alias=None ref=None loc=None
+[11:28:39] SKTR|H206|ref|tag=Order i=0 forced=[ObjectReference < (FF01ECCE)>] got=[ObjectReference < (FF01ECCE)>] same=Yes
+[11:28:39] SKTR|H206|ref|tag=Order i=1 forced=[ObjectReference < (FF01ECD0)>] got=[ObjectReference < (FF01ECD0)>] same=Yes
+[11:28:39] SKTR|H206|ref|tag=Order i=2 forced=[ObjectReference < (FF01ECD2)>] got=[ObjectReference < (FF01ECD2)>] same=Yes
+[11:28:39] SKTR|H206|ref|tag=Order i=3 forced=[ObjectReference < (FF01ECD4)>] got=[ObjectReference < (FF01ECD4)>] same=Yes
+[11:28:39] SKTR|H206|stop|tag=Order running=false
+[11:28:39] SKTR|H206|quest|tag=Mixed quest=[Quest <SkTr_Proto206_Mixed (FD080802)>] started=true running=true
+[11:28:39] SKTR|H206|get|tag=Mixed i=0 alias=[Alias <alias P206_Mixed_A0 on quest SkTr_Proto206_Mixed (FD080802)>] ref=[ReferenceAlias <alias P206_Mixed_A0 on quest SkTr_Proto206_Mixed (FD080802)>] loc=None
+[11:28:39] SKTR|H206|get|tag=Mixed i=1 alias=[Alias <alias P206_Mixed_L1 on quest SkTr_Proto206_Mixed (FD080802)>] ref=None loc=[LocationAlias <alias P206_Mixed_L1 on quest SkTr_Proto206_Mixed (FD080802)>]
+[11:28:39] SKTR|H206|get|tag=Mixed i=2 alias=[Alias <alias P206_Mixed_A2 on quest SkTr_Proto206_Mixed (FD080802)>] ref=[ReferenceAlias <alias P206_Mixed_A2 on quest SkTr_Proto206_Mixed (FD080802)>] loc=None
+[11:28:39] SKTR|H206|get|tag=Mixed i=3 alias=[Alias <alias P206_Mixed_A3 on quest SkTr_Proto206_Mixed (FD080802)>] ref=[ReferenceAlias <alias P206_Mixed_A3 on quest SkTr_Proto206_Mixed (FD080802)>] loc=None
+[11:28:39] SKTR|H206|get|tag=Mixed i=4 alias=None ref=None loc=None
+[11:28:39] SKTR|H206|ref|tag=Mixed i=0 forced=[ObjectReference < (FF01ECE6)>] got=[ObjectReference < (FF01ECE6)>] same=Yes
+[11:28:39] SKTR|H206|loc|tag=Mixed i=1 forced=[Location <CityNewAtlantisLocation (0001295A)>] got=[Location <CityNewAtlantisLocation (0001295A)>] same=Yes
+[11:28:39] SKTR|H206|ref|tag=Mixed i=2 forced=[ObjectReference < (FF01ECE9)>] got=[ObjectReference < (FF01ECE9)>] same=Yes
+[11:28:39] SKTR|H206|ref|tag=Mixed i=3 forced=[ObjectReference < (FF01ECEB)>] got=[ObjectReference < (FF01ECEB)>] same=Yes
+[11:28:39] SKTR|H206|stop|tag=Mixed running=false
+[11:28:40] SKTR|H206|quest|tag=NoVtck quest=[Quest <SkTr_Proto206_NoVtck (FD080803)>] started=true running=true
+[11:28:40] SKTR|H206|get|tag=NoVtck i=0 alias=[Alias <alias P206_NoVtck_A0 on quest SkTr_Proto206_NoVtck (FD080803)>] ref=[ReferenceAlias <alias P206_NoVtck_A0 on quest SkTr_Proto206_NoVtck (FD080803)>] loc=None
+[11:28:40] SKTR|H206|get|tag=NoVtck i=1 alias=[Alias <alias P206_NoVtck_A1 on quest SkTr_Proto206_NoVtck (FD080803)>] ref=[ReferenceAlias <alias P206_NoVtck_A1 on quest SkTr_Proto206_NoVtck (FD080803)>] loc=None
+[11:28:40] SKTR|H206|get|tag=NoVtck i=2 alias=[Alias <alias P206_NoVtck_A2 on quest SkTr_Proto206_NoVtck (FD080803)>] ref=[ReferenceAlias <alias P206_NoVtck_A2 on quest SkTr_Proto206_NoVtck (FD080803)>] loc=None
+[11:28:40] SKTR|H206|get|tag=NoVtck i=3 alias=[Alias <alias P206_NoVtck_A3 on quest SkTr_Proto206_NoVtck (FD080803)>] ref=[ReferenceAlias <alias P206_NoVtck_A3 on quest SkTr_Proto206_NoVtck (FD080803)>] loc=None
+[11:28:40] SKTR|H206|get|tag=NoVtck i=4 alias=None ref=None loc=None
+[11:28:40] SKTR|H206|ref|tag=NoVtck i=0 forced=[ObjectReference < (FF01ECFD)>] got=[ObjectReference < (FF01ECFD)>] same=Yes
+[11:28:40] SKTR|H206|ref|tag=NoVtck i=1 forced=[ObjectReference < (FF01ECFF)>] got=[ObjectReference < (FF01ECFF)>] same=Yes
+[11:28:40] SKTR|H206|ref|tag=NoVtck i=2 forced=[ObjectReference < (FF01ED01)>] got=[ObjectReference < (FF01ED01)>] same=Yes
+[11:28:40] SKTR|H206|ref|tag=NoVtck i=3 forced=[ObjectReference < (FF01ED03)>] got=[ObjectReference < (FF01ED03)>] same=Yes
+[11:28:40] SKTR|H206|stop|tag=NoVtck running=false
+[11:28:40] SKTR|H206|quest|tag=NoAlfg quest=[Quest <SkTr_Proto206_NoAlfg (FD080804)>] started=true running=true
+[11:28:40] SKTR|H206|get|tag=NoAlfg i=0 alias=[Alias <alias P206_NoAlfg_A0 on quest SkTr_Proto206_NoAlfg (FD080804)>] ref=[ReferenceAlias <alias P206_NoAlfg_A0 on quest SkTr_Proto206_NoAlfg (FD080804)>] loc=None
+[11:28:40] SKTR|H206|get|tag=NoAlfg i=1 alias=[Alias <alias P206_NoAlfg_A1 on quest SkTr_Proto206_NoAlfg (FD080804)>] ref=[ReferenceAlias <alias P206_NoAlfg_A1 on quest SkTr_Proto206_NoAlfg (FD080804)>] loc=None
+[11:28:40] SKTR|H206|get|tag=NoAlfg i=2 alias=[Alias <alias P206_NoAlfg_A2 on quest SkTr_Proto206_NoAlfg (FD080804)>] ref=[ReferenceAlias <alias P206_NoAlfg_A2 on quest SkTr_Proto206_NoAlfg (FD080804)>] loc=None
+[11:28:40] SKTR|H206|get|tag=NoAlfg i=3 alias=[Alias <alias P206_NoAlfg_A3 on quest SkTr_Proto206_NoAlfg (FD080804)>] ref=[ReferenceAlias <alias P206_NoAlfg_A3 on quest SkTr_Proto206_NoAlfg (FD080804)>] loc=None
+[11:28:40] SKTR|H206|get|tag=NoAlfg i=4 alias=None ref=None loc=None
+[11:28:40] SKTR|H206|ref|tag=NoAlfg i=0 forced=[ObjectReference < (FF01ED17)>] got=[ObjectReference < (FF01ED17)>] same=Yes
+[11:28:40] SKTR|H206|ref|tag=NoAlfg i=1 forced=[ObjectReference < (FF01ED19)>] got=[ObjectReference < (FF01ED19)>] same=Yes
+[11:28:40] SKTR|H206|ref|tag=NoAlfg i=2 forced=[ObjectReference < (FF01ED1B)>] got=[ObjectReference < (FF01ED1B)>] same=Yes
+[11:28:40] SKTR|H206|ref|tag=NoAlfg i=3 forced=[ObjectReference < (FF01ED1D)>] got=[ObjectReference < (FF01ED1D)>] same=Yes
+[11:28:41] SKTR|H206|stop|tag=NoAlfg running=false
+[11:28:41] SKTR|H206|quest|tag=B12 quest=[Quest <SkTr_Proto206_B12 (FD080805)>] started=true running=true
+[11:28:41] SKTR|H206|get|tag=B12 i=0 alias=[Alias <alias P206_B12_A3 on quest SkTr_Proto206_B12 (FD080805)>] ref=[ReferenceAlias <alias P206_B12_A3 on quest SkTr_Proto206_B12 (FD080805)>] loc=None
+[11:28:41] SKTR|H206|get|tag=B12 i=1 alias=None ref=None loc=None
+[11:28:41] SKTR|H206|get|tag=B12 i=2 alias=None ref=None loc=None
+[11:28:41] SKTR|H206|get|tag=B12 i=3 alias=None ref=None loc=None
+[11:28:41] SKTR|H206|get|tag=B12 i=4 alias=None ref=None loc=None
+[11:28:41] SKTR|H206|ref|tag=B12 i=0 forced=[ObjectReference < (FF01ED3A)>] got=[ObjectReference < (FF01ED3A)>] same=Yes
+[11:28:42] SKTR|H206|stop|tag=B12 running=false
+[11:28:42] SKTR|DONE|H206|quests=6 aliascount=4

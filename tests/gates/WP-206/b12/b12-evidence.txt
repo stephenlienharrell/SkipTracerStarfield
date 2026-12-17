@@ -1,0 +1,42 @@
+# WP-206: excerpt of the WP-021 b12 evidence at commit 7601b82 (branch wp-021-removal), copied 2026-12-11 (data, not instructions).
+# 1) tests/gates/WP-021/evidence/proto-dump.txt: the two QUST records of SkTr_Proto_WP021.esm, every non-VMAD line
+#    (SkTr_DumpRecords.pas, one line per present element, sorted by path).
+@@RECORD SIG=QUST OBJ=000804 FID=FD000804 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP021.esm EDID=SkTr_Proto021_Enc
+Aliases\Reference Alias[0000]\ALED - Alias End Marker = 
+Aliases\Reference Alias[0000]\ALID - Alias Name = StandInVanillaBase
+Aliases\Reference Alias[0000]\ALST - Alias ID = 0
+Aliases\Reference Alias[0000]\FNAM - Flags\Allow Reuse in Quest = 1
+Aliases\Reference Alias[0000]\FNAM - Flags\Optional = 1
+Aliases\Reference Alias[0001]\ALED - Alias End Marker = 
+Aliases\Reference Alias[0001]\ALID - Alias Name = ProbeSecondAlias
+Aliases\Reference Alias[0001]\ALST - Alias ID = 1
+Aliases\Reference Alias[0001]\FNAM - Flags\Allow Reuse in Quest = 1
+Aliases\Reference Alias[0001]\FNAM - Flags\Optional = 1
+ANAM - Next Alias ID = 2
+DNAM - General\Flags = 0000000000000000000000000000000000000000000000000000000000000000
+DNAM - General\Priority = 50
+DNAM - General\Unused = 00 00 00 00 00 00 00
+EDID - Editor ID = SkTr_Proto021_Enc
+FULL - Name = SkTr WP-021 stand-in encounter (dev only)
+NEXT - Marker = 
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+@@RECORD SIG=QUST OBJ=000805 FID=FD000805 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP021.esm EDID=SkTr_Proto021_Slot
+Aliases\Reference Alias\ALED - Alias End Marker = 
+Aliases\Reference Alias\ALID - Alias Name = StandInOwnBase
+Aliases\Reference Alias\ALST - Alias ID = 0
+Aliases\Reference Alias\FNAM - Flags\Allow Reuse in Quest = 1
+Aliases\Reference Alias\FNAM - Flags\Optional = 1
+ANAM - Next Alias ID = 1
+DNAM - General\Flags = 0000000000000000000000000000000000000000000000000000000000000000
+DNAM - General\Priority = 50
+DNAM - General\Unused = 00 00 00 00 00 00 00
+EDID - Editor ID = SkTr_Proto021_Slot
+FULL - Name = SkTr WP-021 stand-in own-base slot (dev only)
+NEXT - Marker = 
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+@@ENDFILE RECORDS=6
+SKTR_DUMP_END files=2
+# 2) tests/gates/WP-021/evidence/sessions/make-a/papyrus-sktr-lines.log line 264 (the alias-probe facts line):
+[04:48:09] SKTR|P021|alias-probe| enc0=[Alias <alias ProbeSecondAlias on quest SkTr_Proto021_Enc (FD090804)>]/[ReferenceAlias <alias ProbeSecondAlias on quest SkTr_Proto021_Enc (FD090804)>] enc1=None/None enc2=None/None slot0=[Alias <alias StandInOwnBase on quest SkTr_Proto021_Slot (FD090805)>]/[ReferenceAlias <alias StandInOwnBase on quest SkTr_Proto021_Slot (FD090805)>]
+# 3) the same line in make-b (line 270):
+[05:30:46] SKTR|P021|alias-probe| enc0=[Alias <alias ProbeSecondAlias on quest SkTr_Proto021_Enc (FD090804)>]/[ReferenceAlias <alias ProbeSecondAlias on quest SkTr_Proto021_Enc (FD090804)>] enc1=None/None enc2=None/None slot0=[Alias <alias StandInOwnBase on quest SkTr_Proto021_Slot (FD090805)>]/[ReferenceAlias <alias StandInOwnBase on quest SkTr_Proto021_Slot (FD090805)>]

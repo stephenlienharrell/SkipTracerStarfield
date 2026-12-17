@@ -13,9 +13,29 @@ public static class Plan
 
     public static bool HasValue(JsonObject o, string k) => o[k] is JsonValue;
 
-    public static double Num(JsonObject o, string k) => o[k] is JsonValue v ? v.GetValue<double>() : 0.0;
+    public static double Num(JsonObject o, string k) => o[k] is JsonValue v ? AsDouble(v, k) : 0.0;
 
-    public static long Int(JsonObject o, string k) => o[k] is JsonValue v ? v.GetValue<long>() : 0;
+    public static long Int(JsonObject o, string k) => o[k] is JsonValue v ? AsLong(v, k) : 0;
+
+    // A parsed plan holds JsonElement numbers; a plan built in code (the tests) holds the CLR type it was given
+    // (an int literal is Int32). GetValue<T> converts only between equal types, so read either form here.
+    static long AsLong(JsonValue v, string k)
+    {
+        if (v.TryGetValue<long>(out var l)) return l;
+        if (v.TryGetValue<int>(out var i)) return i;
+        if (v.TryGetValue<uint>(out var u)) return u;
+        if (v.TryGetValue<short>(out var s)) return s;
+        if (v.TryGetValue<byte>(out var b)) return b;
+        throw new InvalidDataException($"E_TYPE: {k} is not an integer");
+    }
+
+    static double AsDouble(JsonValue v, string k)
+    {
+        if (v.TryGetValue<double>(out var d)) return d;
+        if (v.TryGetValue<float>(out var f)) return f;
+        if (v.TryGetValue<decimal>(out var m)) return (double)m;
+        return AsLong(v, k);
+    }
 
     public static bool Bool(JsonObject o, string k) => o[k] is JsonValue v && v.GetValue<bool>();
 

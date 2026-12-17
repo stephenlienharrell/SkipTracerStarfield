@@ -18,7 +18,7 @@ Branch if yes: "Documented uninstall path". Fallback: "Readme: revert to a pre-i
 
 G15-ANSWER: Yes (synthetic: stand-in encounter, coc-built saves, loads by the console `load` command of the startup bat; "pass (synthetic)" of plan/03 section 7.3 until WP-137 repeats it with the real encounter and Prepare to uninstall)
 G15-BRANCH: documented uninstall path
-G15-EVIDENCE: tests/gates/WP-021/evidence/sessions/ removed-a and removed-b (Stability rows: hold 1800 s, 60 beats, span 1826 s, max gap 30.6 s, DONE_SELF, stable=yes; harness 6/0 checks: core-absent, proto-absent, core-form-gone, proto-form-gone, hold-complete), reload-a and reload-b (the saves made after removal loaded: DONE_SELF, 6/0 checks, 4 beats over 120 s); Papyrus table (missing types are only the removed SkTr and stand-in scripts; 0 stack mismatches, 0 link failures); Load message table (no load waited for a click, from the START timing; captures not opened by a person, see Notes); rule of check-results.mjs --answer
+G15-EVIDENCE: tests/gates/WP-021/evidence/sessions/ removed-a and removed-b (Stability rows: hold 1800 s, 60 beats, span 1826 s, max gap 30.6 s, DONE_SELF, stable=yes; harness 6/0 checks: core-absent, proto-absent, core-form-gone, proto-form-gone, hold-complete), reload-a and reload-b (the saves made after removal loaded: DONE_SELF, 6/0 checks, 4 beats over 120 s); Papyrus table (missing types are only the removed SkTr and stand-in scripts; 0 stack mismatches, 0 link failures); Load message table (no load waited for a click, from the START timing; captures opened by the orchestrator on 2026-12-17: no message on any, see Notes); rule of check-results.mjs --answer
 
 Rule the bor gate applies (`check-results.mjs --answer`): **Yes** when both removals (without and with the cleanup
 routine run first) held 30 minutes stable and both saves made after removal loaded cleanly; **No** when the removal
@@ -89,11 +89,11 @@ message the load showed, whether it waited for a click, and who clicked (or "non
 
 | session | captures | message |
 |---|---|---|
-| keep-a | 2 | none seen (keep-a-before-start-00, keep-a-after-start): the control; did not wait for a click (START 45.3 s after launch, unattended) |
-| removed-a | 2 | none seen (removed-a-before-start-00, removed-a-after-start): did not wait for a click (START 45.3 s after launch, as the control keep-a, unattended); the 20 s capture is byte-identical to keep-a's |
-| reload-a | 2 | none seen (reload-a-before-start-00, reload-a-after-start): did not wait for a click (START 45.3 s after launch, as the control keep-a, unattended); the 20 s capture is byte-identical to keep-a's |
-| removed-b | 2 | none seen (removed-b-before-start-00, removed-b-after-start): did not wait for a click (START 45.3 s after launch, as the control keep-a, unattended); the 20 s capture is byte-identical to keep-a's |
-| reload-b | 2 | none seen (reload-b-before-start-00, reload-b-after-start): did not wait for a click (START 45.3 s after launch, as the control keep-a, unattended); the 20 s capture is byte-identical to keep-a's |
+| keep-a | 2 | none seen (keep-a-before-start-00, keep-a-after-start): the control; did not wait for a click (START 45.3 s after launch, unattended) Opened 2026-12-17 by the orchestrator (bor b13 copy, hashes equal): the 20 s capture is the title screen "PRESS ANY BUTTON TO START"; the after-start capture is the loaded game in New Atlantis with the HUD and no message box. |
+| removed-a | 2 | none seen (removed-a-before-start-00, removed-a-after-start): did not wait for a click (START 45.3 s after launch, as the control keep-a, unattended); the 20 s capture is byte-identical to keep-a's Opened 2026-12-17 by the orchestrator (bor b13 copy, hashes equal): the 20 s capture is the title screen "PRESS ANY BUTTON TO START"; the after-start capture is the loaded game in New Atlantis with the HUD and no message box. |
+| reload-a | 2 | none seen (reload-a-before-start-00, reload-a-after-start): did not wait for a click (START 45.3 s after launch, as the control keep-a, unattended); the 20 s capture is byte-identical to keep-a's Opened 2026-12-17 by the orchestrator (bor b13 copy, hashes equal): the 20 s capture is the title screen "PRESS ANY BUTTON TO START"; the after-start capture is the loaded game in New Atlantis with the HUD and no message box. |
+| removed-b | 2 | none seen (removed-b-before-start-00, removed-b-after-start): did not wait for a click (START 45.3 s after launch, as the control keep-a, unattended); the 20 s capture is byte-identical to keep-a's Opened 2026-12-17 by the orchestrator (bor b13 copy, hashes equal): the 20 s capture is the title screen "PRESS ANY BUTTON TO START"; the after-start capture is the loaded game in New Atlantis with the HUD and no message box. |
+| reload-b | 2 | none seen (reload-b-before-start-00, reload-b-after-start): did not wait for a click (START 45.3 s after launch, as the control keep-a, unattended); the 20 s capture is byte-identical to keep-a's Opened 2026-12-17 by the orchestrator (bor b13 copy, hashes equal): the 20 s capture is the title screen "PRESS ANY BUTTON TO START"; the after-start capture is the loaded game in New Atlantis with the HUD and no message box. |
 
 ## Papyrus log after removal
 
@@ -174,7 +174,9 @@ Measured from make-b's Papyrus log (the stand-in's `sd-*` and `stood-down` lines
 ## Notes
 
 Written in the cloud on 2026-12-11 from the committed b12 evidence (the PNG captures stay on bor and were not opened
-here).
+here). On 2026-12-17 bor b13 copied all 14 captures (hashes equal to the source) and the orchestrator opened them: every
+20 s capture is the title screen ("PRESS ANY BUTTON TO START"), every after-start capture (including make-a and make-b
+and their extra -after-start-2) is the loaded game in New Atlantis with the HUD; no message box on any (B17).
 
 - **Load message, what the files show.** Each load session has two captures (`shots.txt`): `<id>-before-start-00`
   at the 20 s mark and `<id>-after-start` 10 s after the harness logged START. The five 20 s captures are the same

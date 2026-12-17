@@ -1,5 +1,11 @@
 {
  "archives": {
+  "SFBGS003 - Main.ba2": {
+   "files": 5296,
+   "method": 0,
+   "packed": 0,
+   "version": 2
+  },
   "SFBGS003 - Voices_en.ba2": {
    "files": 4462,
    "method": 0,
@@ -57,20 +63,40 @@
  },
  "data": "E:\\SkipTracerDev\\Stock Game\\Data",
  "entries": {
+  "sound\\voice\\sfbgs003.esm\\sfbgs003_npcfinevitable\\0031c914.ffxanim": {
+   "archive": "SFBGS003 - Main.ba2",
+   "packed": 0,
+   "size": 47628
+  },
   "sound\\voice\\sfbgs003.esm\\sfbgs003_npcfinevitable\\0031c914.wem": {
    "archive": "SFBGS003 - Voices_en.ba2",
    "packed": 0,
    "size": 11627
+  },
+  "sound\\voice\\sfbgs003.esm\\sfbgs003_npcfinevitable\\00547519.ffxanim": {
+   "archive": "SFBGS003 - Main.ba2",
+   "packed": 0,
+   "size": 140148
   },
   "sound\\voice\\sfbgs003.esm\\sfbgs003_npcfinevitable\\00547519.wem": {
    "archive": "SFBGS003 - Voices_en.ba2",
    "packed": 0,
    "size": 42227
   },
+  "sound\\voice\\sfbgs003.esm\\sfbgs003_npcfinevitable\\0054af04.ffxanim": {
+   "archive": "SFBGS003 - Main.ba2",
+   "packed": 0,
+   "size": 42660
+  },
   "sound\\voice\\sfbgs003.esm\\sfbgs003_npcfinevitable\\0054af04.wem": {
    "archive": "SFBGS003 - Voices_en.ba2",
    "packed": 0,
    "size": 9693
+  },
+  "sound\\voice\\sfbgs003.esm\\sfbgs003_npcxagentno1\\0083ce7a.ffxanim": {
+   "archive": "SFBGS003 - Main.ba2",
+   "packed": 0,
+   "size": 54036
   },
   "sound\\voice\\sfbgs003.esm\\sfbgs003_npcxagentno1\\0083ce7a.wem": {
    "archive": "SFBGS003 - Voices_en.ba2",
@@ -428,9 +454,22 @@
    "size": 17104
   }
  },
- "format": "sktr-wp023-index/1",
- "lips_found": 35,
+ "format": "sktr-wp023-index/2",
+ "lip_archives": {
+  "sfbgs003.esm": [
+   "SFBGS003 - Main.ba2"
+  ],
+  "starfield.esm": [
+   "Starfield - FaceAnimation01.ba2",
+   "Starfield - FaceAnimation02.ba2",
+   "Starfield - FaceAnimation03.ba2",
+   "Starfield - FaceAnimation04.ba2",
+   "Starfield - FaceAnimationPatch.ba2"
+  ]
+ },
+ "lips_found": 39,
+ "no_vanilla_lip": [],
  "problems": [],
- "recorded_utc": "2026-12-17T20:28:54Z",
+ "recorded_utc": "2026-12-17T21:10:34Z",
  "sources": 39
 }

@@ -90,17 +90,33 @@
    "bytes": 17104,
    "sha256": "88f1e4f63878b17f55a592022c7a5aee804629531dfaf15ac2aabe3978615056"
   },
+  "Sound/Voice/SkTr_Proto_WP023.esm/sfbgs003_npcfinevitable/00231001.ffxanim": {
+   "bytes": 42660,
+   "sha256": "a2c0c1b7a1ef53aa0c45dba07070349e7344ec8da1aec1173c20714f2d9d17ae"
+  },
   "Sound/Voice/SkTr_Proto_WP023.esm/sfbgs003_npcfinevitable/00231001.wem": {
    "bytes": 10544,
    "sha256": "91e675a7406cbaa7981392f4071b4c9670ae60f9615a2fcfdd158af3279ba72e"
+  },
+  "Sound/Voice/SkTr_Proto_WP023.esm/sfbgs003_npcfinevitable/00231004.ffxanim": {
+   "bytes": 42660,
+   "sha256": "a2c0c1b7a1ef53aa0c45dba07070349e7344ec8da1aec1173c20714f2d9d17ae"
   },
   "Sound/Voice/SkTr_Proto_WP023.esm/sfbgs003_npcfinevitable/00231004.wem": {
    "bytes": 9693,
    "sha256": "451623367e58b2ead41d8493797bfb426332a2b7abf0a247f06048369d9d5b95"
   },
+  "Sound/Voice/SkTr_Proto_WP023.esm/sfbgs003_npcfinevitable/00231101.ffxanim": {
+   "bytes": 140148,
+   "sha256": "38dae5343ca9dfb5ca613e6f52250c1763058e544c7ea270d76b57ca89c25c61"
+  },
   "Sound/Voice/SkTr_Proto_WP023.esm/sfbgs003_npcfinevitable/00231101.wem": {
    "bytes": 45270,
    "sha256": "a08da96d291cf5a0acd8c533ad2d9216e38893b520ab946da364a2bdf33e2d83"
+  },
+  "Sound/Voice/SkTr_Proto_WP023.esm/sfbgs003_npcfinevitable/00231201.ffxanim": {
+   "bytes": 47628,
+   "sha256": "81c714ab0e4d9ce1d0bf0e808b16deba5fff4c30e7db3b089987fb9015523e51"
   },
   "Sound/Voice/SkTr_Proto_WP023.esm/sfbgs003_npcfinevitable/00231201.wem": {
    "bytes": 11774,
@@ -111,12 +127,8 @@
    "sha256": "3acbec22dd57c469dc149115cb92e243045f16cedc23742451aac244646f110b"
   }
  },
- "format": "sktr-wp023-stage/1",
- "problems": [
-  "no vanilla .ffxanim for sound\\voice\\sfbgs003.esm\\sfbgs003_npcfinevitable\\0054af04.wem (index found none)",
-  "no vanilla .ffxanim for sound\\voice\\sfbgs003.esm\\sfbgs003_npcfinevitable\\0054af04.wem (index found none)",
-  "no vanilla .ffxanim for sound\\voice\\sfbgs003.esm\\sfbgs003_npcfinevitable\\00547519.wem (index found none)",
-  "no vanilla .ffxanim for sound\\voice\\sfbgs003.esm\\sfbgs003_npcfinevitable\\0031c914.wem (index found none)"
- ],
- "recorded_utc": "2026-12-17T20:33:09Z"
+ "format": "sktr-wp023-stage/2",
+ "lipless_vanilla": [],
+ "problems": [],
+ "recorded_utc": "2026-12-17T21:10:40Z"
 }

@@ -1,39 +1,39 @@
-[16:55:01] SkTr_Harness023 log opened (PC-64)
-[16:55:01] SKTR|P023|START mode=1
-[16:55:11] SKTR|P023|ready|p3d=true waited=0.000000 mode=1
-[16:55:19] SKTR|P023|ambience|secs=8.000000
-[16:55:21] SKTR|P023|line|sec=L key=Mags_a1 v=splice wem=00230101 stage=10 speaker=[Actor < (FF01F6AD)>] vt=[VoiceType <CrimsonFleetFemale01 (00010B2C)>] how=say
-[16:55:24] SKTR|P023|said|sec=L key=Mags_a1 v=splice talked=true secs=1.500000 said=true ended=true
-[16:55:27] SKTR|P023|line|sec=L key=Brask_k1 v=splice wem=00230201 stage=20 speaker=[Actor < (FF01F76C)>] vt=[VoiceType <CrimsonFleetMale01 (00010B2A)>] how=say
-[16:55:31] SKTR|P023|said|sec=L key=Brask_k1 v=splice talked=true secs=1.700000 said=true ended=true
-[16:55:34] SKTR|P023|line|sec=L key=Patience_e5 v=splice wem=00230301 stage=30 speaker=[Actor < (FF01F836)>] vt=[VoiceType <GenericFemale10 (002CD269)>] how=say
-[16:55:38] SKTR|P023|said|sec=L key=Patience_e5 v=splice talked=true secs=2.200000 said=true ended=true
-[16:55:41] SKTR|P023|line|sec=L key=Pell_p3 v=splice wem=00230401 stage=40 speaker=[Actor < (FF01F922)>] vt=[VoiceType <MarineMale01 (0026FDB9)>] how=say
-[16:55:47] SKTR|P023|said|sec=L key=Pell_p3 v=splice talked=true secs=2.999999 said=true ended=true
-[16:55:49] SKTR|P023|line|sec=L key=Harrow_p5 v=splice wem=00230501 stage=50 speaker=[Actor < (FF01FAD6)>] vt=[VoiceType <EclipticFemale01 (002BCA4D)>] how=say
-[16:55:53] SKTR|P023|said|sec=L key=Harrow_p5 v=splice talked=true secs=1.900000 said=true ended=true
-[16:55:56] SKTR|P023|line|sec=L key=Merriday_k1 v=splice wem=00230601 stage=60 speaker=[Actor < (FF01FB97)>] vt=[VoiceType <GenericMale03 (002BCA31)>] how=say
-[16:55:59] SKTR|P023|said|sec=L key=Merriday_k1 v=splice talked=true secs=1.500000 said=true ended=true
-[16:56:02] SKTR|P023|line|sec=L key=Brask_t5 v=splice wem=00230701 stage=70 speaker=[Actor < (FF01F76C)>] vt=[VoiceType <CrimsonFleetMale01 (00010B2A)>] how=say
-[16:56:10] SKTR|P023|said|sec=L key=Brask_t5 v=splice talked=true secs=3.899998 said=true ended=true
-[16:56:12] SKTR|P023|line|sec=L key=Mags_h1 v=splice wem=00230801 stage=80 speaker=[Actor < (FF01F6AD)>] vt=[VoiceType <CrimsonFleetFemale01 (00010B2C)>] how=say
-[16:56:21] SKTR|P023|said|sec=L key=Mags_h1 v=splice talked=true secs=4.499998 said=true ended=true
-[16:56:24] SKTR|P023|line|sec=L key=Plumb_s4 v=splice wem=00230901 stage=90 speaker=[Actor < (FF01FEEB)>] vt=[VoiceType <GenericMale02 (0027CBC6)>] how=say
-[16:56:28] SKTR|P023|said|sec=L key=Plumb_s4 v=splice talked=true secs=2.300000 said=true ended=true
-[16:56:31] SKTR|P023|line|sec=L key=Brask_s1 v=splice wem=00230a01 stage=100 speaker=[Actor < (FF01F76C)>] vt=[VoiceType <CrimsonFleetMale01 (00010B2A)>] how=say
-[16:56:36] SKTR|P023|said|sec=L key=Brask_s1 v=splice talked=true secs=2.300000 said=true ended=true
-[16:56:38] SKTR|P023|line|sec=L key=Marrick_m2 v=splice wem=00230b01 stage=110 speaker=[Actor < (FF02009E)>] vt=[VoiceType <GenericMaleRough (0000002D)>] how=say
-[16:56:42] SKTR|P023|said|sec=L key=Marrick_m2 v=splice talked=true secs=1.900000 said=true ended=true
-[16:56:45] SKTR|P023|line|sec=L key=AgentNo1_a16 v=Trim wem=00230c01 stage=120 speaker=[Actor < (FF020171)>] vt=[VoiceType <SFBGS003_NPCXAgentNo1 (FD000E92)>] how=say
-[16:56:52] SKTR|P023|said|sec=L key=AgentNo1_a16 v=Trim talked=true secs=3.299999 said=true ended=true
-[16:56:54] SKTR|P023|line|sec=L key=Delgado_d10 v=bytecopy wem=00230d01 stage=130 speaker=[Actor < (FF020287)>] vt=[VoiceType <NPCMDelgado (00015394)>] how=say
-[16:57:04] SKTR|P023|said|sec=L key=Delgado_d10 v=bytecopy talked=true secs=5.099998 said=true ended=true
-[16:57:07] SKTR|P023|line|sec=L key=Harrow_p2 v=ref-dnam wem=00230e02 stage=170 speaker=[Actor < (FF01FAD6)>] vt=[VoiceType <EclipticFemale01 (002BCA4D)>] how=say
-[16:57:12] SKTR|P023|said|sec=L key=Harrow_p2 v=ref-dnam talked=true secs=2.300000 said=true ended=true
-[16:57:15] SKTR|P023|line|sec=L key=Inevitable_i1 v=filtered wem=00231001 stage=220 speaker=[Actor < (FF0204E9)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=say
-[16:57:18] SKTR|P023|said|sec=L key=Inevitable_i1 v=filtered talked=true secs=1.700000 said=true ended=true
-[16:57:21] SKTR|P023|line|sec=L key=Inevitable_i2 v=filtered wem=00231101 stage=260 speaker=[Actor < (FF0204E9)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=say
-[16:57:33] SKTR|P023|said|sec=L key=Inevitable_i2 v=filtered talked=true secs=6.199996 said=true ended=true
-[16:57:35] SKTR|P023|line|sec=L key=Inevitable_i3 v=filtered wem=00231201 stage=270 speaker=[Actor < (FF0204E9)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=say
-[16:57:39] SKTR|P023|said|sec=L key=Inevitable_i3 v=filtered talked=true secs=1.600000 said=true ended=true
-[16:57:40] SKTR|DONE|P023|lines=17
+[17:52:14] SkTr_Harness023 log opened (PC-64)
+[17:52:14] SKTR|P023|START mode=1
+[17:52:24] SKTR|P023|ready|p3d=true waited=0.000000 mode=1
+[17:52:32] SKTR|P023|ambience|secs=8.000000
+[17:52:33] SKTR|P023|line|sec=L key=Mags_a1 v=splice wem=00230101 stage=10 speaker=[Actor < (FF01E941)>] vt=[VoiceType <CrimsonFleetFemale01 (00010B2C)>] how=say sex=1 dist=1.926967
+[17:52:37] SKTR|P023|said|sec=L key=Mags_a1 v=splice talked=true secs=1.900000 said=true ended=true
+[17:52:40] SKTR|P023|line|sec=L key=Brask_k1 v=splice wem=00230201 stage=20 speaker=[Actor < (FF01EA1C)>] vt=[VoiceType <CrimsonFleetMale01 (00010B2A)>] how=say sex=0 dist=2.259169
+[17:52:44] SKTR|P023|said|sec=L key=Brask_k1 v=splice talked=true secs=1.900000 said=true ended=true
+[17:52:46] SKTR|P023|line|sec=L key=Patience_e5 v=splice wem=00230301 stage=30 speaker=[Actor < (FF01EAE1)>] vt=[VoiceType <GenericFemale10 (002CD269)>] how=say sex=1 dist=1.899842
+[17:52:51] SKTR|P023|said|sec=L key=Patience_e5 v=splice talked=true secs=2.400000 said=true ended=true
+[17:52:54] SKTR|P023|line|sec=L key=Pell_p3 v=splice wem=00230401 stage=40 speaker=[Actor < (FF01EBC4)>] vt=[VoiceType <MarineMale01 (0026FDB9)>] how=say sex=0 dist=2.140662
+[17:52:58] SKTR|P023|said|sec=L key=Pell_p3 v=splice talked=true secs=2.200000 said=true ended=true
+[17:53:01] SKTR|P023|line|sec=L key=Harrow_p5 v=splice wem=00230501 stage=50 speaker=[Actor < (FF01ED4A)>] vt=[VoiceType <EclipticFemale01 (002BCA4D)>] how=say sex=1 dist=1.804382
+[17:53:03] SKTR|P023|said|sec=L key=Harrow_p5 v=splice talked=true secs=0.900000 said=true ended=true
+[17:53:05] SKTR|P023|line|sec=L key=Merriday_k1 v=splice wem=00230601 stage=60 speaker=[Actor < (FF01EDD6)>] vt=[VoiceType <GenericMale03 (002BCA31)>] how=say sex=0 dist=2.078747
+[17:53:09] SKTR|P023|said|sec=L key=Merriday_k1 v=splice talked=true secs=1.800000 said=true ended=true
+[17:53:12] SKTR|P023|line|sec=L key=Brask_t5 v=splice wem=00230701 stage=70 speaker=[Actor < (FF01EA1C)>] vt=[VoiceType <CrimsonFleetMale01 (00010B2A)>] how=say sex=0 dist=1.926465
+[17:53:20] SKTR|P023|said|sec=L key=Brask_t5 v=splice talked=true secs=4.099998 said=true ended=true
+[17:53:23] SKTR|P023|line|sec=L key=Mags_h1 v=splice wem=00230801 stage=80 speaker=[Actor < (FF01E941)>] vt=[VoiceType <CrimsonFleetFemale01 (00010B2C)>] how=say sex=1 dist=1.993972
+[17:53:28] SKTR|P023|said|sec=L key=Mags_h1 v=splice talked=true secs=2.500000 said=true ended=true
+[17:53:30] SKTR|P023|line|sec=L key=Plumb_s4 v=splice wem=00230901 stage=90 speaker=[Actor < (FF01F0D0)>] vt=[VoiceType <GenericMale02 (0027CBC6)>] how=say sex=0 dist=2.158514
+[17:53:32] SKTR|P023|said|sec=L key=Plumb_s4 v=splice talked=true secs=0.900000 said=true ended=true
+[17:53:35] SKTR|P023|line|sec=L key=Brask_s1 v=splice wem=00230a01 stage=100 speaker=[Actor < (FF01EA1C)>] vt=[VoiceType <CrimsonFleetMale01 (00010B2A)>] how=say sex=0 dist=2.001670
+[17:53:38] SKTR|P023|said|sec=L key=Brask_s1 v=splice talked=true secs=1.500000 said=true ended=true
+[17:53:41] SKTR|P023|line|sec=L key=Marrick_m2 v=splice wem=00230b01 stage=110 speaker=[Actor < (FF01F206)>] vt=[VoiceType <GenericMaleRough (0000002D)>] how=say sex=0 dist=2.207761
+[17:53:45] SKTR|P023|said|sec=L key=Marrick_m2 v=splice talked=true secs=1.900000 said=true ended=true
+[17:53:47] SKTR|P023|line|sec=L key=AgentNo1_a16 v=Trim wem=00230c01 stage=120 speaker=[Actor < (FF01F2E1)>] vt=[VoiceType <SFBGS003_NPCXAgentNo1 (FD000E92)>] how=say sex=0 dist=1.920259
+[17:53:54] SKTR|P023|said|sec=L key=AgentNo1_a16 v=Trim talked=true secs=3.299999 said=true ended=true
+[17:53:57] SKTR|P023|line|sec=L key=Delgado_d10 v=bytecopy wem=00230d01 stage=130 speaker=[Actor < (FF01F3FF)>] vt=[VoiceType <NPCMDelgado (00015394)>] how=say sex=0 dist=2.350783
+[17:54:07] SKTR|P023|said|sec=L key=Delgado_d10 v=bytecopy talked=true secs=5.299997 said=true ended=true
+[17:54:10] SKTR|P023|line|sec=L key=Harrow_p2 v=ref-dnam wem=00230e02 stage=170 speaker=[Actor < (FF01ED4A)>] vt=[VoiceType <EclipticFemale01 (002BCA4D)>] how=say sex=1 dist=1.957406
+[17:54:12] SKTR|P023|said|sec=L key=Harrow_p2 v=ref-dnam talked=true secs=1.100000 said=true ended=true
+[17:54:15] SKTR|P023|line|sec=L key=Inevitable_i1 v=filtered wem=00231001 stage=220 speaker=[Actor < (FF01F627)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=say sex=1 dist=2.386779
+[17:54:17] SKTR|P023|said|sec=L key=Inevitable_i1 v=filtered talked=true secs=1.100000 said=true ended=true
+[17:54:20] SKTR|P023|line|sec=L key=Inevitable_i2 v=filtered wem=00231101 stage=260 speaker=[Actor < (FF01F627)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=say sex=1 dist=1.883718
+[17:54:32] SKTR|P023|said|sec=L key=Inevitable_i2 v=filtered talked=true secs=6.299996 said=true ended=true
+[17:54:35] SKTR|P023|line|sec=L key=Inevitable_i3 v=filtered wem=00231201 stage=270 speaker=[Actor < (FF01F627)>] vt=[VoiceType <SFBGS003_NPCFInevitable (FD000E95)>] how=say sex=1 dist=1.999959
+[17:54:39] SKTR|P023|said|sec=L key=Inevitable_i3 v=filtered talked=true secs=1.800000 said=true ended=true
+[17:54:40] SKTR|DONE|P023|lines=17

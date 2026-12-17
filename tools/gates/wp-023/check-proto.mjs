@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // WP-023: the throwaway test plugin builds from its committed spec with the frozen lock (tools/records, no game data),
 // the INFO patches of the G-26b reference variants apply (tests/gates/WP-023/bor/wp023_esm.py), the patched bytes hold
-// every DNAM/TROI/strip and every WEM File number of proto/voice-files.csv, and Mutagen still reads the patched file.
+// every DNAM/TROI/strip and every WEM File number of proto/voice-files.csv, every NPC INFO names its speaker (ANAM), the
+// harness mode Global can be set in a copy (what a session does), and Mutagen still reads the patched file.
 // Nothing is written into the repo: the plugin goes to a temp folder and is deleted (never committed, MASTER-PLAN 1.1 rule 4).
 //   [--control]  positive control: the unpatched build must be flagged for E_NO_DNAM, E_NO_TROI and E_RESPONSE_LEFT
 // Prints PROTO PLUGIN OK records=<n> (or PROTO CONTROL FLAGGED).
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync, copyFileSync } from "node:fs";
 import { REPO_ROOT, fromRoot, parseArgs, finish, tmpDir, rmTree, python } from "./lib.mjs";
 
 const { flags } = parseArgs();
@@ -43,6 +44,14 @@ try {
     const v = py([ESM, "verify", "--plugin", patched]);
     if (v.code !== 0 || !/PATCHED PLUGIN OK/.test(v.out)) fails.push("patched plugin check: " + last(v.out, 20));
     else notes.push(v.out.trim());
+    // the session mode (b16 finding 6): wp023_voice.py run writes it into the deployed plugin's Global; prove the
+    // patched build holds the Global and that a copy takes mode 1 and reads back
+    const mcopy = path.join(tmp, "mode", PLUGIN);
+    mkdirSync(path.dirname(mcopy), { recursive: true });
+    copyFileSync(patched, mcopy);
+    const ms = py([ESM, "setmode", "--plugin", mcopy, "--value", "1"]);
+    if (ms.code !== 0 || !/MODE SET 7\.0 -> 1\.0/.test(ms.out)) fails.push("the mode Global could not be set in a copy: " + last(ms.out));
+    else notes.push(ms.out.trim());
     const planFile = existsSync(path.join(out, "plan.json")) ? path.join(out, "plan.json") : null;
     if (!planFile) fails.push("the build wrote no plan.json for the Mutagen read-back");
     else {

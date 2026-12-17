@@ -46,7 +46,12 @@ Positive controls:
 - the evidence checker's self-test (leaf-wp-023.1)
 - B17, the ambience above the floor before any "silent" counts
 - B19, the no-file control must stay silent
-- B13, the empty-WAV lip control must fail in the CK log
+- B13, the empty-WAV lip control must be found failed: rejected in the compiler log, or (revised 2026-12-17 after
+  bor b16 PROVED the FaceFX compiler compiles an empty WAV) its lip flat by the size rule, the floor every real lip
+  must clear by twice
+- B16, B21, B24: the harness ran the requested mode (b16: every session ran mode 7) from this session's log, never the
+  previous session's before-run copy (b16 measured it)
+- B17: the null control: no expected WAV matches the ambience alone (the detector can tell a line from the background)
 
 - [ ] B0: this ledger passes strict lint with only the listed manual gates
   CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/WP-023/leaf-wp-023.2.md --manual B30,B31,B32,B33,B34,B35
@@ -100,7 +105,7 @@ Positive controls:
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step g26b
   EXPECT: G26B EVIDENCE OK
 
-- [ ] B13: one CK lip run made at least 12 new lip files (every ck row of voice-files.csv), the time per file is recorded, and the empty-WAV control was found failing in the CK log with no lip file
+- [ ] B13: one CK lip run made at least 12 new lip files (every ck row of voice-files.csv), each fallback lip from the generic folder of the speaker's sex, the time per file is recorded, and the empty-WAV control was found failed (rejected in the compiler log with no lip file, or its lip flat: the smallest real lip at least twice its size), with no real lip flat
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step lips
   EXPECT: LIPS EVIDENCE OK
 
@@ -116,11 +121,11 @@ Positive controls:
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step deploy --pack loose
   EXPECT: DEPLOY LOOSE EVIDENCE OK
 
-- [ ] B16: session lines (mode 7) ran to DONE with the player's 3D loaded, logged every line, reference, player line and speaker-model call the harness holds, each with a speaker, and has a loopback recording
+- [ ] B16: session lines (mode 7) ran to DONE in mode 7 (START mode = the requested mode, read from this session's log, the plugin restored after) with the player's 3D loaded and an ambience window before the first line, logged every line, reference, player line and speaker-model call the harness holds, each with a speaker, and has a loopback recording
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step session --tag lines
   EXPECT: SESSION EVIDENCE OK
 
-- [ ] B17: positive control for session lines: the game ambience before the first line is above the floor (the loopback hears the game), and every logged line was measured
+- [ ] B17: positive controls for session lines: measured from this session's log with the expected-WAV detector; the game ambience in the window before the first line (at least 3 s) is above the floor (the loopback hears the game); no expected WAV matches that ambience (null control); and every logged line was measured
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step measure --tag lines
   EXPECT: MEASURE EVIDENCE OK
 
@@ -136,11 +141,11 @@ Positive controls:
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step deploy --pack main
   EXPECT: DEPLOY MAIN EVIDENCE OK
 
-- [ ] B21: session main (mode 1) ran to DONE and logged every test line
+- [ ] B21: session main ran to DONE in mode 1 (START mode = the requested mode, from this session's log) and logged every test line
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step session --tag main
   EXPECT: SESSION EVIDENCE OK
 
-- [ ] B22: packing (a) heard: every test line played from the Main archive, the ambience control above the floor
+- [ ] B22: packing (a) heard: every test line played from the Main archive (expected-WAV detector), the ambience and null controls holding
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step heard --tag main
   EXPECT: HEARD EVIDENCE OK
 
@@ -148,11 +153,11 @@ Positive controls:
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step deploy --pack voices
   EXPECT: DEPLOY VOICES EVIDENCE OK
 
-- [ ] B24: session voices (mode 1) ran to DONE and logged every test line
+- [ ] B24: session voices ran to DONE in mode 1 (START mode = the requested mode, from this session's log) and logged every test line
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step session --tag voices
   EXPECT: SESSION EVIDENCE OK
 
-- [ ] B25: packing (b) heard: every test line played from the uncompressed Voices_en archive, the ambience control above the floor
+- [ ] B25: packing (b) heard: every test line played from the uncompressed Voices_en archive (expected-WAV detector), the ambience and null controls holding
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step heard --tag voices
   EXPECT: HEARD EVIDENCE OK
 

@@ -28,4 +28,4 @@ n,line_key,variant,voice_type,wem_file,source,lip,note
 16,Inevitable_i1,bytecopy,sfbgs003_npcfinevitable,00231004,bytecopy:sound\voice\sfbgs003.esm\sfbgs003_npcfinevitable\0054af04.wem,vanilla-renamed,"vanilla .wem and .ffxanim copied under our number, no re-encode"
 17,Inevitable_i2,filtered,sfbgs003_npcfinevitable,00231101,master:Inevitable_i2.comms,vanilla-renamed,WAV master -> WwiseConsole; filter comms
 18,Inevitable_i3,filtered,sfbgs003_npcfinevitable,00231201,master:Inevitable_i3.comms,vanilla-renamed,WAV master -> WwiseConsole; filter comms
-99,LIPFAIL_control,lipfail,crimsonfleetmale01,00239901,lipfail-wav,ck-fail-expected,"lip-run positive control: an empty WAV the FaceFX compiler must reject; never played, never converted"
+99,LIPFAIL_control,lipfail,crimsonfleetmale01,00239901,lipfail-wav,ck-fail-expected,"lip-run positive control: an empty WAV; its lip must be flat (the size floor of a failed lip); never played, never converted"

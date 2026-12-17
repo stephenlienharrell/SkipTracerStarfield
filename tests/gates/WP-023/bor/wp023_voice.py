@@ -23,9 +23,13 @@ Windowless commands (Stephen may use the PC):
               byte copies, renamed vanilla lip files); a WHOLE comms/PA line whose vanilla source has no lip in any
               lip-capable archive is staged lipless and listed (lipless_vanilla); any other missing vanilla lip is a
               problem (exit 1); CK lips missing before the CK lip run are listed, not a problem; evidence\\stage.json
-  lipstage    (MO2 closed) the WAVs the CK lip run needs, plus the empty control WAV, into the MO2 mod SkTr-Proto-WP023
-  lipharvest  (after the CK lip run) the .ffxanim files the CK wrote, time per file, failures from the CK log; the WAVs
-              are removed from the mod again; evidence\\lips.json
+  lipstage    (MO2 closed) the WAVs the CK lip run needs, plus the empty control WAV, into the MO2 mod SkTr-Proto-WP023,
+              in the speaker's voice folder and (unless --no-generic) the GenericMale/FemaleEvenToned fallback folder of
+              the speaker's sex, where b16's 'Run FaceFX Compiler' looked; evidence\\lipstage.json
+  lipharvest  (after the CK lip run) each lip from the speaker folder, else from the fallback folder of its sex (renamed
+              into the speaker folder), time per file (FaceFX logs given with --ck-log), the flat-lip rule (the empty
+              control's lip is the size floor); WAVs leave the mod and the CK output leaves MO2 overwrite for
+              <work>\\ck-out\\; evidence\\lips.json
   build       the plugin from proto\\records (records generator, frozen lock, no game data); evidence\\build.json
   patch       proto\\patches.json applied to the built plugin (DNAM, TROI; wp023_esm.py); evidence\\patch.json and
               evidence\\patched-infos.txt
@@ -34,10 +38,14 @@ Windowless commands (Stephen may use the PC):
               main (one '<plugin> - Main.ba2', Archive2 compression Default) or voices ('- Main.ba2' for scripts and
               '- Voices_en.ba2' with compression None); evidence\\deploy-<pack>.json
 Window commands (only after Stephen says "PC free"):
-  run         one game session (tools\\pc\\sktr_game.py, quits itself): bat 'coc <cell>' and 'set SkTr_P023_G_Mode to
-              <mode>'; while it runs, the loopback is recorded to <work>\\sessions\\<tag>.wav and a window capture is taken
-              1.5 s after every 'line' log line; evidence\\session-<tag>\\
-  measure     per-line sound from the session recording and the user log; evidence\\measure-<tag>.json
+  run         one game session (tools\\pc\\sktr_game.py, quits itself): the session's --mode is written into the deployed
+              plugin's Global SkTr_P023_G_Mode for the run and the plugin restored after (b16: a 'set' after 'coc' in the
+              bat never reached the harness); bat 'coc <cell>'; while it runs, the loopback is recorded to
+              <work>\\sessions\\<tag>.wav and (--shots on) a window capture is taken 1.5 s after every 'line' log line;
+              evidence\\session-<tag>\\
+  measure     per-line detection from the session recording and THIS session's user log (never the before-run copy):
+              the expected WAV's speech-band cross-correlation with the recording against every other test line; the ambience
+              and null controls from the window between 'ready' and 'ambience'; evidence\\measure-<tag>.json
   status      the evidence JSON files
 
 Paths: --data (default <dev root>\\Stock Game\\Data, read-only), --work (default E:\\SFVoiceWork\\WP023, env
@@ -547,11 +555,24 @@ def require_mo2_closed():
     sktr_mo2.require_closed(None)
 
 
+def generic_vt(vt: str) -> str:
+    """The FaceFX fallback folder for a speaker voice type: GenericMaleEvenToned or GenericFemaleEvenToned by the
+    speaker's sex (bor b16: the CK's 'Run FaceFX Compiler' looked only there for INFOs whose voice type it could not
+    resolve)."""
+    sex = spec.voice_sex(cutspec()).get(vt)
+    if sex not in spec.GENERIC_LIP_VT:
+        raise SystemExit("ERROR: no sex for voice type %s in the cut spec" % vt)
+    return spec.GENERIC_LIP_VT[sex]
+
+
 def cmd_lipstage(a) -> int:
+    """The WAVs of the CK lip run, put where the FaceFX compiler looks: the speaker's own voice folder (the INFOs name
+    their speaker NPC, so the CK should resolve the voice type) and, unless --no-generic, the fallback folder of the
+    speaker's sex (GenericMaleEvenToned / GenericFemaleEvenToned), where b16's compiler found them."""
     require_mo2_closed()
     work = work_dir(a)
     mod = mod_dir()
-    staged = {}
+    staged, fallback = {}, {}
     for row in variant_rows():
         if row["lip"] not in ("ck", "ck-fail-expected"):
             continue
@@ -559,55 +580,133 @@ def cmd_lipstage(a) -> int:
         dst.mkdir(parents=True, exist_ok=True)
         wav = dst / (row["wem_file"] + ".wav")
         if row["lip"] == "ck-fail-expected":
-            dsp.write_wav(wav, [], 44100)  # a valid header with no samples: the control the FaceFX compiler must reject
+            dsp.write_wav(wav, [], 44100)  # a valid header with no samples: its lip is the flat-lip size floor
         else:
             key = row["source"][7:].partition(".")[0]
             shutil.copy2(master_path(work, key), wav)  # the unfiltered master: same timing, clearer phonemes
-        staged[wav.relative_to(mod).as_posix()] = {"line_key": row["line_key"], "variant": row["variant"], "sha256": sha256_file(wav)}
-    save_json("lipstage.json", {"format": "sktr-wp023-lipstage/1", "recorded_utc": utc(), "mod": MOD, "wavs": staged,
+        staged[wav.relative_to(mod).as_posix()] = {"line_key": row["line_key"], "variant": row["variant"], "sha256": sha256_file(wav),
+                                                   "voice_type": row["voice_type"]}
+        if not a.no_generic:
+            g = voice_dir(mod, generic_vt(row["voice_type"])) / wav.name
+            g.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(wav, g)
+            fallback[g.relative_to(mod).as_posix()] = wav.relative_to(mod).as_posix()
+    save_json("lipstage.json", {"format": "sktr-wp023-lipstage/2", "recorded_utc": utc(), "mod": MOD, "wavs": staged,
+                                "generic_fallback": fallback,
                                 "control": "%s.wav (empty)" % spec.LIPFAIL["wem_file"]})
-    print("LIPSTAGE OK wavs=%d (CK lip run next: bor-run.md step C1, a window)" % len(staged))
+    print("LIPSTAGE OK wavs=%d generic_fallback=%d (CK lip run next: bor-run.md Part W2, a window)" % (len(staged), len(fallback)))
     return 0
 
 
+FFXC_TIME = re.compile(r"compiling (\d+) animations .*|\*\*\* build time: (\d+):(\d+):([\d.]+)")
+
+
+def ffxc_seconds(texts: list):
+    """(animations, seconds) summed over the FaceFX compiler logs (Intermediate\\ffxc_NN.log: 'compiling N animations',
+    '*** build time: hh:mm:ss.fff'); None when no log gives both."""
+    n, secs = 0, 0.0
+    for t in texts:
+        for m in FFXC_TIME.finditer(t):
+            if m.group(1):
+                n += int(m.group(1))
+            else:
+                secs += int(m.group(2)) * 3600 + int(m.group(3)) * 60 + float(m.group(4))
+    return (n, round(secs, 3)) if n and secs else None
+
+
+def flat_lips(found: dict, control: str, ratio: float = 2.0) -> dict:
+    """The flat-lip rule (bor b16: an empty WAV compiled to a 2220-byte lip, the real lines to 9168-24000 bytes). The
+    control's lip is the size of a lip with no phoneme curves; a real line's lip under ratio x that size is flat
+    (failed). Returns the control's size, the flat real lips, and whether the control is itself flat against the
+    smallest real lip (the positive control: the rule can tell a failed lip from a real one)."""
+    c = found.get(control, {}).get("bytes")
+    real = {k: v["bytes"] for k, v in found.items() if k != control}
+    if c is None or not real:
+        return {"control_bytes": c, "min_real_bytes": min(real.values()) if real else None, "ratio": ratio,
+                "flat": [], "control_flat": False}
+    return {"control_bytes": c, "min_real_bytes": min(real.values()), "ratio": ratio,
+            "flat": sorted(k for k, b in real.items() if b < ratio * c), "control_flat": min(real.values()) >= ratio * c}
+
+
+def find_ci(folder: Path, name: str):
+    """The file of that name in folder, letter case ignored (the FaceFX compiler writes 00230A01, voice-files.csv
+    says 00230a01; Windows does not care, a test on Linux does)."""
+    if not folder.is_dir():
+        return None
+    return next((p for p in sorted(folder.iterdir()) if p.is_file() and p.name.lower() == name.lower()), None)
+
+
 def cmd_lipharvest(a) -> int:
+    """After the CK lip run: each staged WAV's lip from the speaker's own folder (route 'speaker'), else from the
+    fallback folder of the speaker's sex (route 'generic', renamed into the speaker folder), copied to <work>\\lips\\<vt>\\.
+    The WAVs leave the mod, and every CK output under our plugin's voice folder in MO2 overwrite and the mod's generic
+    folders moves to <work>\\ck-out\\<stamp>\\ (overwrite must be empty for the sessions)."""
     require_mo2_closed()
     mod, work = mod_dir(), work_dir(a)
     st = load_json("lipstage.json")
-    roots = [mod, dev_path("MO2", "overwrite")] + ([Path(a.extra_root)] if a.extra_root else [])
-    started = None
+    over = dev_path("MO2", "overwrite")
+    roots = [mod, over] + ([Path(a.extra_root)] if a.extra_root else [])
     found, problems = {}, []
     for rel, info in st["wavs"].items():
-        stem = Path(rel).stem
-        hits = [p for r in roots if r.exists() for p in r.rglob(stem + ".ffxanim")]
-        if hits:
-            p = max(hits, key=lambda q: q.stat().st_mtime)
-            found[stem] = {"line_key": info["line_key"], "from": str(p), "bytes": p.stat().st_size, "mtime": p.stat().st_mtime,
-                           "sha256": sha256_file(p)}
-            dst = work / "lips" / Path(rel).parent.name
-            dst.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(p, dst / (stem + ".ffxanim"))
+        stem, vt = Path(rel).stem, Path(rel).parent.name
+        cands = []
+        for route, folder in (("speaker", vt), ("generic", generic_vt(vt))):
+            for r in roots:
+                p = find_ci(voice_dir(r, folder), stem + ".ffxanim")
+                if p is not None:
+                    cands.append((route, folder, p))
+            if cands:
+                break
+        if not cands:
+            continue
+        route, folder, p = max(cands, key=lambda c: c[2].stat().st_mtime)
+        found[stem] = {"line_key": info["line_key"], "voice_type": vt, "route": route, "from_folder": folder, "from": redact(str(p)),
+                       "bytes": p.stat().st_size, "mtime": p.stat().st_mtime, "sha256": sha256_file(p)}
+        dst = work / "lips" / vt
+        dst.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(p, dst / (stem + ".ffxanim"))
     times = sorted(v["mtime"] for v in found.values())
     per_file = round((times[-1] - times[0]) / max(1, len(times) - 1), 2) if len(times) > 1 else None
-    log_hits = []
-    if a.ck_log:
-        for lp in a.ck_log:
-            p = Path(lp)
-            if p.is_file():
-                for line in read_text(p).splitlines():
-                    if any(Path(r).stem in line for r in st["wavs"]):
-                        log_hits.append(redact(line.strip())[:300])
-    failed_from_log = sorted({Path(r).stem for r in st["wavs"] for l in log_hits if Path(r).stem in l and re.search(r"(?i)fail|error|could not|unable", l)})
-    for rel in st["wavs"]:  # the WAVs never stay in the mod (no .wav in any package, MASTER-PLAN 2.5 step 4b)
+    log_hits, texts = [], []
+    for lp in a.ck_log or []:
+        p = Path(lp)
+        if p.is_file():
+            t = read_text(p)
+            texts.append(t)
+            for line in t.splitlines():
+                if any(Path(r).stem.lower() in line.lower() for r in st["wavs"]):
+                    log_hits.append(redact(line.strip())[:300])
+    ff = ffxc_seconds(texts)
+    failed_from_log = sorted({Path(r).stem for r in st["wavs"] for l in log_hits if Path(r).stem.lower() in l.lower() and re.search(r"(?i)fail|error|could not|unable", l)})
+    flat = flat_lips(found, spec.LIPFAIL["wem_file"])
+    # the WAVs never stay in the mod (no .wav in any package, MASTER-PLAN 2.5 step 4b)
+    for rel in list(st["wavs"]) + list(st.get("generic_fallback", {})):
         w = mod / rel
         if w.is_file():
             w.unlink()
-    rec = {"format": "sktr-wp023-lips/1", "recorded_utc": utc(), "staged": len(st["wavs"]), "generated": len(found),
-           "seconds_per_file_from_mtimes": per_file, "files": found, "ck_log_lines": log_hits, "failed_from_log": failed_from_log,
-           "control": spec.LIPFAIL["wem_file"], "control_failed_in_log": spec.LIPFAIL["wem_file"] in failed_from_log,
-           "control_has_lip": spec.LIPFAIL["wem_file"] in found, "problems": problems}
+    moved = []
+    out = work / "ck-out" / _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    sources = [(over, voice_dir(over, "x").parent)] + [(mod, voice_dir(mod, spec.GENERIC_LIP_VT[k])) for k in sorted(spec.GENERIC_LIP_VT)]
+    for root, d in sources:
+        if d.is_dir():
+            for p in sorted(x for x in d.rglob("*") if x.is_file()):
+                dst = out / root.name / p.relative_to(root)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(p), str(dst))
+                moved.append(p.relative_to(root).as_posix())
+    routes = sorted({v["route"] for v in found.values()})
+    rec = {"format": "sktr-wp023-lips/2", "recorded_utc": utc(), "staged": len(st["wavs"]), "generated": len(found),
+           "routes": {r: sorted(k for k, v in found.items() if v["route"] == r) for r in routes},
+           "seconds_per_file_from_mtimes": per_file,
+           "ffxc": {"animations": ff[0], "seconds": ff[1], "seconds_per_file": round(ff[1] / ff[0], 3)} if ff else None,
+           "files": found, "ck_log_lines": log_hits, "failed_from_log": failed_from_log,
+           "control": spec.LIPFAIL["wem_file"], "control_has_lip": spec.LIPFAIL["wem_file"] in found,
+           "control_failed_in_log": spec.LIPFAIL["wem_file"] in failed_from_log, "flat_lip_rule": flat,
+           "moved_out": len(moved), "moved_to": redact(str(out)) if moved else None, "problems": problems}
     save_json("lips.json", rec)
-    print("LIPHARVEST generated=%d of %d control_failed_in_log=%s" % (len(found), len(st["wavs"]), rec["control_failed_in_log"]))
+    print("LIPHARVEST generated=%d of %d routes=%s control_bytes=%s min_real_bytes=%s control_flat=%s flat=%s moved_out=%d" % (
+        len(found), len(st["wavs"]), ",".join("%s:%d" % (r, len(rec["routes"][r])) for r in routes) or "none",
+        flat["control_bytes"], flat["min_real_bytes"], flat["control_flat"], ",".join(flat["flat"]) or "none", len(moved)))
     return 0
 
 
@@ -766,12 +865,19 @@ class Recorder(threading.Thread):
             self.error = repr(e)
 
 
-class Watcher(threading.Thread):
-    """Polls the harness user log; 1.5 s after each 'line' line, takes a window capture (tools/pc/sktr_shot.py)."""
+SHOT_EPOCH = "E23"  # sktr_shot.py takes an epoch E<n> (b16: the session tag 'lines' was refused with exit 2 every time)
+SHOT_GIVE_UP = 3    # after this many failed captures in a row the watcher stops trying and records why
 
-    def __init__(self, log: Path, out_root: Path, tag: str):
+
+class Watcher(threading.Thread):
+    """Polls the harness user log; 1.5 s after each 'line' line, takes a window capture (tools/pc/sktr_shot.py).
+    Captures are optional evidence (B31 can use the game itself): with shots off, or after SHOT_GIVE_UP failures in a
+    row, it stops and records the reason; the session goes on."""
+
+    def __init__(self, log: Path, out_root: Path, tag: str, enabled: bool = True):
         super().__init__(daemon=True)
         self.log, self.out_root, self.tag, self.stop_ev, self.shots = log, out_root, tag, threading.Event(), []
+        self.enabled, self.reason, self.fails = enabled, None if enabled else "off (--shots off)", 0
 
     def run(self):
         seen = 0
@@ -781,15 +887,22 @@ class Watcher(threading.Thread):
                 lines = self.log.read_text(encoding="utf-8", errors="replace").splitlines() if self.log.is_file() else []
             except OSError:
                 continue
+            if len(lines) < seen:  # the game started a fresh log
+                seen = 0
             for line in lines[seen:]:
                 m = re.search(r"SKTR\|P023\|line\|sec=(\w) key=(\S+) v=(\S+)", line)
-                if m:
+                if m and self.enabled:
                     time.sleep(1.5)
-                    name = "%s-%s-%s-%d" % (m.group(1), m.group(2), m.group(3).replace("/", "_"), len(self.shots))
-                    r = subprocess.run([sys.executable, str(REPO / "tools" / "pc" / "sktr_shot.py"), "WP023", name, "--epoch", self.tag,
+                    name = "%s-%s-%s-%d" % (m.group(1), m.group(2), m.group(3).replace("/", "_").lower(), len(self.shots))
+                    r = subprocess.run([sys.executable, str(REPO / "tools" / "pc" / "sktr_shot.py"), "WP023", name, "--epoch", SHOT_EPOCH,
                                         "--out-root", str(self.out_root), "--window", "Starfield.exe"],
                                        capture_output=True, text=True, encoding="utf-8", errors="replace")
-                    self.shots.append({"name": name, "exit": r.returncode, "out": redact(r.stdout.strip()[-200:])})
+                    out = (r.stdout.strip() + " " + r.stderr.strip()).strip()
+                    self.shots.append({"name": name, "exit": r.returncode, "out": redact(out[-240:])})
+                    self.fails = 0 if r.returncode == 0 else self.fails + 1
+                    if self.fails >= SHOT_GIVE_UP:
+                        self.enabled = False
+                        self.reason = "stopped after %d failed captures in a row (last exit %d: %s)" % (self.fails, r.returncode, redact(out[-200:]))
             seen = len(lines)
 
 
@@ -798,7 +911,34 @@ def user_log_path() -> Path:
     return Path(sktr_game.mygames()) / "Logs" / "Script" / "User" / (USER_LOG + ".0.log")
 
 
+def set_plugin_mode(plugin: Path, mode: int) -> dict:
+    """Write the session's harness mode into the deployed plugin (GLOB SkTr_P023_G_Mode). b16: the startup bat's
+    'set SkTr_P023_G_Mode to 1' after 'coc' never reached the harness (all three sessions logged mode=7), as the
+    handbook warns for commands after coc. Returns the hashes; restore_plugin puts the original back."""
+    if not plugin.is_file():
+        raise SystemExit("ERROR: no deployed plugin %s (run deploy first)" % plugin)
+    orig = plugin.read_bytes()
+    recorded = read_text(HASH_RECORD).split()[0] if HASH_RECORD.is_file() else ""
+    import hashlib
+    deployed = hashlib.sha256(orig).hexdigest()
+    if deployed != recorded:
+        raise SystemExit("ERROR: the deployed plugin is not the recorded patched build (deploy again)")
+    items = esm.load(plugin)
+    old = esm.set_global(items, "SkTr_P023_G_Mode", float(mode))
+    esm.save(items, plugin)
+    got = esm.get_global(esm.load(plugin), "SkTr_P023_G_Mode")
+    return {"global": "SkTr_P023_G_Mode", "built_value": old, "session_value": got, "deployed_sha256": deployed,
+            "session_sha256": sha256_file(plugin), "_orig": orig}
+
+
+def restore_plugin(plugin: Path, pm: dict) -> None:
+    plugin.write_bytes(pm.pop("_orig"))
+    pm["restored_sha256"] = sha256_file(plugin)
+    pm["restored"] = pm["restored_sha256"] == pm["deployed_sha256"]
+
+
 def cmd_run(a) -> int:
+    require_mo2_closed()
     work = work_dir(a)
     out = EVIDENCE / ("session-" + a.tag)
     if out.exists():
@@ -808,32 +948,41 @@ def cmd_run(a) -> int:
     sess.mkdir(parents=True, exist_ok=True)
     wav = sess / (a.tag + ".wav")
     shots = sess / ("shots-" + a.tag)
-    rec = Recorder(wav)
-    watch = Watcher(user_log_path(), shots, a.tag)
-    rec.start()
-    watch.start()
-    time.sleep(1.0)
-    cmd = [sys.executable, str(REPO / "tools" / "pc" / "sktr_game.py"), "run", "--id", "wp023-" + a.tag, "--profile", a.profile,
-           "--user-log", USER_LOG, "--done", DONE_RE, "--timeout", str(a.timeout), "--out", str(out),
-           "--bat-line", "coc " + a.cell, "--bat-line", "set SkTr_P023_G_Mode to %d" % a.mode, "--mod", MOD, "--plugin", PLUGIN]
-    for kv in INI:
-        cmd += ["--ini", kv]
-    r = subprocess.run(cmd, cwd=str(REPO), capture_output=True, text=True, encoding="utf-8", errors="replace")
-    watch.stop_ev.set()
-    rec.stop_ev.set()
-    rec.join(30)
-    watch.join(10)
+    plugin = mod_dir() / PLUGIN
+    pm = set_plugin_mode(plugin, a.mode)
+    try:
+        rec = Recorder(wav)
+        watch = Watcher(user_log_path(), shots, a.tag, enabled=a.shots == "on")
+        rec.start()
+        watch.start()
+        time.sleep(1.0)
+        cmd = [sys.executable, str(REPO / "tools" / "pc" / "sktr_game.py"), "run", "--id", "wp023-" + a.tag, "--profile", a.profile,
+               "--user-log", USER_LOG, "--done", DONE_RE, "--timeout", str(a.timeout), "--out", str(out),
+               "--bat-line", "coc " + a.cell, "--mod", MOD, "--plugin", PLUGIN]
+        for kv in INI:
+            cmd += ["--ini", kv]
+        r = subprocess.run(cmd, cwd=str(REPO), capture_output=True, text=True, encoding="utf-8", errors="replace")
+        watch.stop_ev.set()
+        rec.stop_ev.set()
+        rec.join(30)
+        watch.join(10)
+    finally:
+        restore_plugin(plugin, pm)
     write_text_lf(EVIDENCE / ("run-console-%s.txt" % a.tag), redact("COMMAND=%s\nEXIT=%d\n%s%s" % (subprocess.list2cmdline(cmd), r.returncode, r.stdout, r.stderr)))
     for p in out.rglob("*"):
         if p.is_file() and p.suffix.lower() in (".log", ".txt", ".md", ".json"):
             write_text_lf(p, redact(read_text(p)))
-    meta = {"format": "sktr-wp023-session/1", "recorded_utc": utc(), "tag": a.tag, "mode": a.mode, "exit": r.returncode,
+    meta = {"format": "sktr-wp023-session/2", "recorded_utc": utc(), "tag": a.tag, "mode": a.mode, "cell": a.cell, "exit": r.returncode,
+            "plugin_mode": pm,
             "recording": {"wav": str(wav), "started_local": rec.started_local, "error": rec.error,
                           "sha256": sha256_file(wav) if wav.is_file() else None},
-            "shots": watch.shots, "shots_dir": str(shots)}
+            "shots": watch.shots, "shots_dir": str(shots), "shots_status": watch.reason or "on"}
     save_json("session-%s/meta.json" % a.tag, meta)
-    print("RUN EXIT %d tag=%s recording=%s shots=%d" % (r.returncode, a.tag, "yes" if wav.is_file() else "NO (" + str(rec.error) + ")", len(watch.shots)))
-    return r.returncode
+    ok_shots = sum(1 for x in watch.shots if x["exit"] == 0)
+    print("RUN EXIT %d tag=%s mode=%d (plugin global %s, restored=%s) recording=%s shots=%d/%d%s" % (
+        r.returncode, a.tag, a.mode, pm["session_value"], pm["restored"], "yes" if wav.is_file() else "NO (" + str(rec.error) + ")",
+        ok_shots, len(watch.shots), "" if not watch.reason else " (" + watch.reason + ")"))
+    return r.returncode if pm["restored"] else 8
 
 
 def parse_user_log(path: Path) -> list:
@@ -845,48 +994,151 @@ def parse_user_log(path: Path) -> list:
     return out
 
 
+def clock_s(local: str) -> float:
+    t0 = _dt.datetime.strptime(local, "%Y-%m-%d %H:%M:%S.%f")
+    return t0.hour * 3600 + t0.minute * 60 + t0.second + t0.microsecond / 1e6
+
+
+def session_log(folder: Path, started_local) -> Path:
+    """The harness log of THIS session. sktr_game.py copies the log it watched as <name>.user.log and the one it found
+    before the run as <name>.before-run.log (the previous session's, b16: sorted first and measured). Never the
+    before-run copy; of the rest, the one whose START comes at or after the recording start (within 12 h, so a run
+    across midnight still counts), the earliest such START."""
+    best = None
+    for p in sorted(folder.rglob(USER_LOG + "*.log")):
+        if "before-run" in p.name.lower():
+            continue
+        start = next((t for t, m in parse_user_log(p) if "|START " in m or m.endswith("|START")), None)
+        if start is None:
+            continue
+        if started_local:
+            d = (start - int(clock_s(started_local))) % 86400
+            if d > 12 * 3600:
+                continue
+        else:
+            d = 0
+        if best is None or d < best[0]:
+            best = (d, p)
+    if best is None:
+        raise SystemExit("ERROR: no %s log of this session under %s (a START at or after the recording start)" % (USER_LOG, folder))
+    return best[1]
+
+
+def expected_wavs(work: Path, s: dict) -> dict:
+    """(line key, variant lower case) -> the WAVs the game should play for it: the master (filtered as staged) for an
+    encoded variant, the decoded vanilla source for a byte copy, a reference and the no-file control (whose 'played'
+    would be that vanilla audio), both body types for a player line."""
+    by_key = {ln["line_key"]: ln for ln in s["lines"]}
+    out = {}
+    for row in variant_rows():
+        if row["lip"] == "ck-fail-expected":
+            continue
+        ln = by_key[row["line_key"]]
+        src = row["source"]
+        if src.startswith("master:"):
+            key, _, chain = src[7:].partition(".")
+            p = master_path(work, key, chain or None)
+        else:
+            path_ = src[9:] if src.startswith("bytecopy:") else None
+            f = next((x for x in ln["fragments"] if x["path"] == path_), None) if path_ else \
+                next((x for x in ln["fragments"] if x["voice_type"] == row["voice_type"]), ln["fragments"][0])
+            p = wav_file(work, f)
+        out.setdefault((row["line_key"], row["variant"].lower()), [])
+        if p not in out[(row["line_key"], row["variant"].lower())]:
+            out[(row["line_key"], row["variant"].lower())].append(p)
+    return out
+
+
 def cmd_measure(a) -> int:
     meta = load_json("session-%s/meta.json" % a.tag)
-    logp = next(iter(sorted((EVIDENCE / ("session-" + a.tag)).rglob(USER_LOG + "*.log"))), None)
-    if logp is None:
-        raise SystemExit("ERROR: no %s user log in the session evidence" % USER_LOG)
-    wav = Path(a.wav or meta["recording"]["wav"])
     started = meta["recording"]["started_local"]
+    logp = session_log(EVIDENCE / ("session-" + a.tag), started)
+    wav = Path(a.wav or meta["recording"]["wav"])
     if not wav.is_file() or not started:
         raise SystemExit("ERROR: no session recording (%s)" % meta["recording"].get("error"))
     x, sr = dsp.read_wav(wav)
-    t0 = _dt.datetime.strptime(started, "%Y-%m-%d %H:%M:%S.%f")
-    base_s = t0.hour * 3600 + t0.minute * 60 + t0.second + t0.microsecond / 1e6
+    base_s = clock_s(started)
     ev = parse_user_log(logp)
+    work = work_dir(a)
+    exp = expected_wavs(work, cutspec())
+    refs8, envs = {}, {}
+    for paths in exp.values():
+        for p in paths:
+            if p not in refs8:
+                if not p.is_file():
+                    raise SystemExit("ERROR: the detector needs %s (run cut, filter and decode first)" % p)
+                y, r_ = dsp.read_wav(p)
+                refs8[p], envs[p] = dsp.band8k(y, r_), dsp.band_envelope(y, r_)
 
     def seg(a_s, b_s):
         i, j = int(max(0, (a_s - base_s) * sr)), int(max(0, (b_s - base_s) * sr))
         return x[i:j]
 
-    lines, ready, first = [], None, None
+    def refs_for(key, v):
+        return exp.get((key, v.lower()), [])
+
+    def decoys_for(key):
+        seen, out = set(), []
+        for (k2, _v2), paths in sorted(exp.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+            if k2 == key:
+                continue
+            for p in paths:
+                if p not in seen:
+                    seen.add(p)
+                    out.append(refs8[p])
+        return out
+
+    lines, ready, amb_end, first, mode_logged = [], None, None, None, None
     for k, (t, msg) in enumerate(ev):
+        mm = re.search(r"\|START mode=(-?\d+)", msg)
+        if mm:
+            mode_logged = int(mm.group(1))
         if "|ready|" in msg:
             ready = t
+        if "|ambience|" in msg:
+            amb_end = t
         if "|line|" in msg:
             first = first if first is not None else t
             end = next((t2 for t2, m2 in ev[k + 1:] if "|said|" in m2), t + 10)
             m = re.search(r"sec=(\w) key=(\S+) v=(\S+)", msg)
-            s_ = seg(t - 0.5, end + 1.5)
-            pre = seg(t - 1.5, t - 0.5)
-            lv, bl = dsp.levels(s_), dsp.levels(pre)
-            lines.append({"sec": m.group(1), "key": m.group(2), "v": m.group(3), "t": t, "end": end, **lv,
-                          "baseline_rms_db": bl["rms_db"], "rise_db": round(lv["rms_db"] - bl["rms_db"], 2),
-                          "played": lv["peak_db"] > -45.0 and lv["rms_db"] - bl["rms_db"] >= 6.0})
-    amb = dsp.levels(seg(ready + 1, first - 1)) if ready is not None and first is not None and first - ready > 3 else {"peak_db": None, "rms_db": None}
+            key, v = m.group(2), m.group(3)
+            lv, bl = dsp.levels(seg(t - 0.5, end + 1.5)), dsp.levels(seg(t - 1.5, t - 0.5))
+            refs = refs_for(key, v)
+            if not refs:
+                raise SystemExit("ERROR: no expected WAV for %s %s (voice-files.csv)" % (key, v))
+            w = seg(t - 1.0, end + 2.0)
+            det = dsp.detect(dsp.band8k(w, sr), [refs8[p] for p in refs], decoys_for(key))
+            env = max(dsp.envelope_score(envs[p], dsp.band_envelope(w, sr)) for p in refs) if len(w) else 0.0
+            lines.append({"sec": m.group(1), "key": key, "v": v.lower(), "v_logged": v, "t": t, "end": end, **lv,
+                          "baseline_rms_db": bl["rms_db"], "rise_db": round(lv["rms_db"] - bl["rms_db"], 2), **det,
+                          "envelope_score": env})
+    amb_from = ready + 1 if ready is not None else None
+    amb_to = (amb_end - 0.5) if amb_end is not None else (first - 1 if first is not None else None)
+    have_amb = amb_from is not None and amb_to is not None and amb_to - amb_from >= 3
+    amb = dsp.levels(seg(amb_from, amb_to)) if have_amb else {"peak_db": None, "rms_db": None}
     control = amb.get("rms_db") is not None and amb["rms_db"] > -70.0
-    rec = {"format": "sktr-wp023-measure/1", "recorded_utc": utc(), "tag": a.tag, "ambience": amb,
-           "ambience_above_floor": control, "floor_rms_db": -70.0,
-           "rule": "played = peak above -45 dBFS and the line's RMS at least 6 dB above the second before it; the "
-                   "ambience between 'ready' and the first line must be above -70 dBFS RMS first (positive control, "
-                   "docs/parts/WP-023/carried-gates.md), else every 'not played' is untrustworthy",
+    # null control: no expected WAV may 'match' the ambience window (nothing of ours is said there)
+    null = None
+    if have_amb:
+        w8 = dsp.band8k(seg(amb_from, amb_to), sr)
+        scores = [dsp.ncc_score(r8, w8)["score"] for r8 in refs8.values()]
+        null = {"max_score": round(max(scores), 4), "ncc_min": dsp.NCC_MIN, "ok": max(scores) < dsp.NCC_MIN}
+    rec = {"format": "sktr-wp023-measure/2", "recorded_utc": utc(), "tag": a.tag, "log": logp.name, "mode_logged": mode_logged,
+           "ambience": amb, "ambience_window_s": round(amb_to - amb_from, 2) if have_amb else None,
+           "ambience_above_floor": control, "floor_rms_db": -70.0, "null_control": null,
+           "detector": {"name": "normalised cross-correlation of the expected WAV with the recording, speech band, 8 kHz, "
+                                "against every other test line (decoys)",
+                        "band_hz": list(dsp.DET_BAND), "rate": dsp.DET_RATE, "ncc_min": dsp.NCC_MIN, "ratio": dsp.NCC_RATIO},
+           "rule": "played = the expected WAV (300-3400 Hz, 8 kHz) cross-correlates at least ncc_min with the recording "
+                   "from 1 s before the line's log stamp to 2 s after its 'said' stamp, and at least ratio times the best "
+                   "other test line (decoy). Positive controls first: the ambience between 'ready' and 'ambience' is above "
+                   "-70 dBFS RMS (the loopback hears the game) and no expected WAV reaches ncc_min on that ambience (null "
+                   "control). rise_db and envelope_score are diagnostics only (b16: a ~-27 dBFS crowd ambience left 0-4 dB "
+                   "of rise).",
            "lines": lines}
     save_json("measure-%s.json" % a.tag, rec)
-    print("MEASURE tag=%s ambience=%s lines=%d played=%d" % (a.tag, amb.get("rms_db"), len(lines), sum(1 for l in lines if l["played"])))
+    print("MEASURE tag=%s log=%s mode=%s ambience=%s null_max=%s lines=%d played=%d" % (
+        a.tag, logp.name, mode_logged, amb.get("rms_db"), null and null["max_score"], len(lines), sum(1 for l in lines if l["played"])))
     return 0
 
 
@@ -909,9 +1161,11 @@ def main(argv=None) -> int:
     ap.add_argument("--project")
     ap.add_argument("--config", help="build config (default <dev root>\\build.config.json)")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("index", "extract", "decode", "playercheck", "cut", "filter", "abclip", "convert", "stage", "lipstage",
+    for name in ("index", "extract", "decode", "playercheck", "cut", "filter", "abclip", "convert", "stage",
                  "build", "patch", "compile", "status"):
         sub.add_parser(name)
+    ls_ = sub.add_parser("lipstage")
+    ls_.add_argument("--no-generic", action="store_true", help="only the speaker folders (once the CK is shown to resolve them)")
     h = sub.add_parser("lipharvest")
     h.add_argument("--ck-log", action="append", help="a CK log file to search for our file names (repeatable)")
     h.add_argument("--extra-root", help="one more folder to search for the .ffxanim files")
@@ -923,6 +1177,7 @@ def main(argv=None) -> int:
     r.add_argument("--profile", default="SkTr-dev")
     r.add_argument("--cell", default=COC_CELL)
     r.add_argument("--timeout", type=float, default=1500.0)
+    r.add_argument("--shots", choices=("on", "off"), default="on", help="window captures (optional evidence; off records the reason)")
     m = sub.add_parser("measure")
     m.add_argument("--tag", required=True)
     m.add_argument("--wav")

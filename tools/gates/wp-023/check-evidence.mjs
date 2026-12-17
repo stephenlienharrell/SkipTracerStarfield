@@ -17,8 +17,10 @@
 //              line, each narrowing the band (less energy outside it than the raw master)                    E_FILTER
 //   abclip     the A/B clip of a vanilla line against itself decoded, re-encoded and decoded again exists     E_ABCLIP
 //   convert    every master converted unattended by WwiseConsole in one run, time per file recorded          E_CONVERT
-//   lips       at least 12 new lip files from one CK run, time per file, and the empty-WAV control failed in
-//              the compiler log with no lip file                                                             E_LIPS
+//   lips       at least 12 new lip files from one CK run, time per file, every fallback lip from the generic
+//              folder of the speaker's sex, and the empty-WAV control found failed: rejected in the compiler log
+//              with no lip, or (bor b16: ffxc compiles silence) its lip flat by the size rule while no real lip is
+//              flat (a real lip under 2x the control's size is a failed lip)                                E_LIPS
 //   stage      every voice file of proto/voice-files.csv staged with its lip, only under our own plugin's
 //              voice folder (FH-8), no .wav; a lipless_vanilla row only for a WHOLE comms/PA line whose source the
 //              index searched and found no vanilla lip for                                                   E_STAGE, E_PATH, E_LIPLESS
@@ -28,10 +30,14 @@
 //   compile    the current harness source compiled, not -release                                             E_COMPILE
 //   deploy     --pack loose: the recorded plugin and loose voice files under our folder; main / voices: no
 //              loose voice file and no .wav, the BA2s read back (voices: Voices_en with compression None)   E_DEPLOY, E_PATH
-//   session    --tag: the harness ran to DONE, every line it should log for the session's mode was logged
-//              with a speaker (none 'missing'), and a loopback recording exists                              E_SESSION
-//   measure    --tag: the ambience positive control is above the floor (the loopback hears the game) and
-//              every logged line was measured                                                                E_MEASURE
+//   session    --tag: THIS session's harness log (never the before-run copy; START at or after the recording
+//              start) ran to DONE in the session's mode (START mode = the requested mode, written into the
+//              plugin and the plugin restored), every line it should log for the mode was logged (variants
+//              compared without letter case: Papyrus logged 'trim' as 'Trim', b16) with a speaker (none
+//              'missing'), and a loopback recording exists                                                   E_SESSION
+//   measure    --tag: measured from this session's log with the expected-WAV detector (format /2); the ambience
+//              window (ready to ambience) at least 3 s and above the floor (the loopback hears the game); the
+//              null control (no expected WAV matches that ambience) holds; every logged line was measured    E_MEASURE
 //   heard      --tag: every G-26a line (section L) played                                                     E_HEARD
 //   answers    --tag: every G-26b/G-26c reference and copy variant and every G-38 speaker-model call measured, and the
 //              no-file control silent (else a 'played' reference proves nothing); prints the answer table   E_ANSWERS
@@ -68,13 +74,32 @@ export function allowedArchive(name) {
   return n.startsWith("starfield - ") || n.startsWith("sfbgs003 - ");
 }
 
-function userLog(dir, tag) {
+const clock = (hms) => { const m = /(\d{1,2}):(\d{2}):(\d{2})/.exec(hms || ""); return m ? +m[1] * 3600 + +m[2] * 60 + +m[3] : null; };
+const startOf = (text) => { const m = /^\[(\d{1,2}:\d{2}:\d{2})\].*SKTR\|P023\|START\b/m.exec(text); return m ? clock(m[1]) : null; };
+// THIS session's harness log: never the before-run copy sktr_game.py keeps (b16 measured it), and its START at or
+// after the recording start (within 12 h). Returns { path, why }.
+function userLog(dir, tag, started) {
   const root = path.join(dir, "session-" + tag);
-  const out = [];
-  const walk = (d) => { if (!existsSync(d)) return; for (const n of readdirSync(d)) { const p = path.join(d, n); if (statSync(p).isDirectory()) walk(p); else if (/^SkTr_Harness023.*\.log$/i.test(n)) out.push(p); } };
+  const all = [];
+  const walk = (d) => { if (!existsSync(d)) return; for (const n of readdirSync(d)) { const p = path.join(d, n); if (statSync(p).isDirectory()) walk(p); else if (/^SkTr_Harness023.*\.log$/i.test(n)) all.push(p); } };
   walk(root);
-  return out.sort()[0];
+  const rec = clock(String(started || "").split(" ")[1]);
+  let best = null;
+  for (const p of all.sort()) {
+    if (/before-run/i.test(path.basename(p))) continue;
+    const st = startOf(readText(p));
+    if (st == null) continue;
+    const d = rec == null ? 0 : (((st - rec) % 86400) + 86400) % 86400;
+    if (d > 12 * 3600) continue;
+    if (!best || d < best.d) best = { d, path: p };
+  }
+  if (best) return { path: best.path };
+  return { path: null, why: all.length ? `no harness log of this session under session-${tag} (${all.map((p) => path.basename(p)).join(", ")}: before-run copies or a START before the recording)` : `no SkTr_Harness023 user log under session-${tag}` };
 }
+const lc = (v) => String(v || "").toLowerCase();
+const SEX = Object.fromEntries(SPEC.lines.filter((l) => l.sex).map((l) => [l.voice_type, l.sex]));
+SEX[ROWS.find((r) => r.lip === "ck-fail-expected")?.voice_type || "crimsonfleetmale01"] ??= "M";
+const GENERIC = { M: "GenericMaleEvenToned", F: "GenericFemaleEvenToned" };
 
 export function checkStep(step, dir, o = {}) {
   const P = []; // [code, text]
@@ -182,10 +207,19 @@ export function checkStep(step, dir, o = {}) {
       const made = Object.keys(e.files || {}).filter((k) => k !== LIPFAIL);
       if (made.length < 12) add("E_LIPS", `${made.length} new lip files, want at least 12`);
       for (const r of CK_LIPS) if (!e.files?.[r.wem_file]) add("E_LIPS", `no lip file for ${r.wem_file} (${r.line_key})`);
-      if (e.control_failed_in_log !== true) add("E_LIPS", "the empty-WAV control was not found failing in the CK log");
-      if (e.control_has_lip !== false) add("E_LIPS", "the empty-WAV control has a lip file");
-      if (e.seconds_per_file_from_mtimes == null) add("E_LIPS", "no time per file");
-      note = `generated=${made.length} per_file=${e.seconds_per_file_from_mtimes} failed_from_log=${(e.failed_from_log || []).join(",")}`;
+      // the fallback route (b16): a lip from GenericMale/FemaleEvenToned must come from the folder of the speaker's sex
+      for (const [k, f] of Object.entries(e.files || {})) {
+        if (f.route === "generic" && f.from_folder !== GENERIC[SEX[f.voice_type]]) add("E_LIPS", `${k} (${f.voice_type}) took the fallback lip from ${f.from_folder}, the speaker is ${SEX[f.voice_type] || "?"}`);
+      }
+      // the control (acceptance: a failed file found from the log). b16 PROVED ffxc compiles an empty WAV, so a lip
+      // for it is allowed only when the flat-lip rule finds it flat and no real lip flat; else the rejection in the log
+      const fr = e.flat_lip_rule || null;
+      const rejected = e.control_failed_in_log === true && e.control_has_lip === false;
+      const flatOk = !!fr && fr.control_flat === true && Array.isArray(fr.flat);
+      if (!rejected && !flatOk) add("E_LIPS", `the empty-WAV control was neither rejected in the log nor found flat (control ${fr?.control_bytes ?? "?"} bytes, smallest real ${fr?.min_real_bytes ?? "?"}, ratio ${fr?.ratio ?? "?"})`);
+      for (const k of fr?.flat || []) add("E_LIPS", `${k}: a flat lip (under ${fr.ratio}x the empty control's ${fr.control_bytes} bytes): the compiler failed on it`);
+      if (e.seconds_per_file_from_mtimes == null && !(e.ffxc?.seconds_per_file > 0)) add("E_LIPS", "no time per file");
+      note = `generated=${made.length} routes=${Object.entries(e.routes || {}).map(([r, v]) => `${r}:${v.length}`).join(",") || "?"} per_file=${e.ffxc?.seconds_per_file ?? e.seconds_per_file_from_mtimes} control=${rejected ? "rejected" : `flat ${fr?.control_bytes}/${fr?.min_real_bytes} bytes`}`;
       break;
     }
     case "stage": {
@@ -293,16 +327,22 @@ export function checkStep(step, dir, o = {}) {
       if (e.mode % 2 === 1) want.push(...exp.L.map((x) => ["L", x]));
       if (Math.floor(e.mode / 2) % 2 === 1) want.push(...exp.R.map((x) => ["R", x]));
       if (Math.floor(e.mode / 4) % 2 === 1) for (const x of exp.S) for (let k = 0; k < exp.sHows; k++) want.push(["S", x]);
-      const lp = userLog(dir, tag);
-      if (!lp) { add("E_SESSION", `no SkTr_Harness023 user log under session-${tag}`); break; }
+      const ul = userLog(dir, tag, e.recording?.started_local);
+      if (!ul.path) { add("E_SESSION", ul.why); break; }
+      const lp = ul.path;
       const log = readText(lp);
-      if (!/SKTR\|P023\|START mode=/.test(log)) add("E_SESSION", "no START line");
+      const sm = /SKTR\|P023\|START mode=(-?\d+)/.exec(log);
+      if (!sm) add("E_SESSION", "no START line");
+      else if (+sm[1] !== e.mode) add("E_SESSION", `the harness ran mode ${sm[1]}, the session asked for mode ${e.mode} (b16: the bat's 'set' never arrived)`);
+      if (e.plugin_mode && e.plugin_mode.restored !== true) add("E_SESSION", "the plugin was not restored to the deployed build after the session");
+      if (e.plugin_mode && e.plugin_mode.session_value !== e.mode) add("E_SESSION", `the plugin's mode global was ${e.plugin_mode.session_value}, not ${e.mode}`);
+      if (!/SKTR\|P023\|ambience\|/.test(log)) add("E_SESSION", "no 'ambience' line: the harness did not leave its ambience window before the first line");
       if (!/SKTR\|P023\|ready\|p3d=TRUE/i.test(log)) add("E_SESSION", "the player's 3D never loaded (no ready p3d=TRUE)");
       const done = /SKTR\|DONE\|P023\|lines=(\d+)/.exec(log);
       if (!done) add("E_SESSION", "no DONE line (the session did not finish)");
-      const lines = [...log.matchAll(/SKTR\|P023\|line\|sec=(\w) key=(\S+) v=(\S+) .*?how=(\w+)/g)].map((m) => ({ sec: m[1], key: m[2], v: m[3], how: m[4] }));
+      const lines = [...log.matchAll(/SKTR\|P023\|line\|sec=(\w) key=(\S+) v=(\S+) .*?how=(\w+)/g)].map((m) => ({ sec: m[1], key: m[2], v: lc(m[3]), how: m[4] }));
       for (const l of lines) if (l.how === "missing") add("E_SESSION", `${l.sec} ${l.key} ${l.v}: speaker or topic missing`);
-      const count = (sec, x) => lines.filter((l) => l.sec === sec && l.key === x.key && l.v === x.v).length;
+      const count = (sec, x) => lines.filter((l) => l.sec === sec && l.key === x.key && l.v === lc(x.v)).length;
       const seen = new Map();
       for (const [sec, x] of want) {
         const id = `${sec} ${x.key} ${x.v}`;
@@ -312,25 +352,32 @@ export function checkStep(step, dir, o = {}) {
       const said = (log.match(/SKTR\|P023\|said\|/g) || []).length;
       if (said < want.length) add("E_SESSION", `${said} 'said' lines for ${want.length} lines`);
       if (!e.recording?.sha256) add("E_SESSION", `no loopback recording (${e.recording?.error})`);
-      note = `tag=${tag} mode=${e.mode} lines=${lines.length} want=${want.length} shots=${(e.shots || []).length}`;
+      note = `tag=${tag} mode=${e.mode} log=${path.basename(lp)} lines=${lines.length} want=${want.length} shots=${(e.shots || []).filter((x) => x.exit === 0).length}/${(e.shots || []).length}${e.shots_status && e.shots_status !== "on" ? " (" + e.shots_status + ")" : ""}`;
       break;
     }
     case "measure":
     case "heard": {
       const tag = o.tag; const e = j(`measure-${tag}.json`); if (!e) break;
       if (e.ambience_above_floor !== true) add("E_MEASURE", `ambience ${e.ambience?.rms_db} dBFS RMS is not above ${e.floor_rms_db}: the loopback did not hear the game, so 'not played' means nothing`);
-      const lp = userLog(dir, tag);
+      if (e.format !== "sktr-wp023-measure/2" || !e.detector) add("E_MEASURE", "not measured with the expected-WAV detector (format /2): b16's level-rise rule cannot hear a line over loud ambience; re-run measure");
+      if (!(e.ambience_window_s >= 3)) add("E_MEASURE", `ambience window ${e.ambience_window_s} s, want at least 3 s between 'ready' and 'ambience'`);
+      if (e.null_control?.ok !== true) add("E_MEASURE", `null control failed: an expected WAV scored ${e.null_control?.max_score} on the ambience alone (ncc_min ${e.null_control?.ncc_min}): the detector cannot tell a line from the background`);
+      if (/before-run/i.test(e.log || "")) add("E_MEASURE", `measured the previous session's log (${e.log})`);
+      const meta = existsSync(path.join(dir, `session-${tag}`, "meta.json")) ? JSON.parse(readText(path.join(dir, `session-${tag}`, "meta.json"))) : {};
+      const ul = userLog(dir, tag, meta.recording?.started_local);
+      if (ul.path && e.log && path.basename(ul.path) !== e.log) add("E_MEASURE", `measured ${e.log}, this session's log is ${path.basename(ul.path)}`);
+      const lp = ul.path;
       const logged = lp ? (readText(lp).match(/SKTR\|P023\|line\|/g) || []).length : -1;
       if ((e.lines || []).length !== logged) add("E_MEASURE", `${(e.lines || []).length} lines measured, ${logged} logged`);
       if (step === "heard") {
         // reference variants in section L (the WHOLE line by reference) are G-26b findings, not splice quality:
         // they are reported by the answers step, and the line's byte copy (section R) stands in for G-26a
-        const L = (e.lines || []).filter((l) => l.sec === "L" && !/^ref-/.test(l.v));
+        const L = (e.lines || []).filter((l) => l.sec === "L" && !/^ref-/.test(lc(l.v)));
         const exp = expectedLines().L.filter((x) => !/^ref-/.test(x.v));
         if (L.length !== exp.length) add("E_HEARD", `${L.length} G-26a lines measured, the harness has ${exp.length}`);
-        for (const l of L) if (!l.played) add("E_HEARD", `${l.key} ${l.v} did not play (peak ${l.peak_db}, rise ${l.rise_db} dB)`);
+        for (const l of L) if (!l.played) add("E_HEARD", `${l.key} ${l.v} did not play (score ${l.score}, best decoy ${l.decoy_max}, rise ${l.rise_db} dB)`);
         note = `tag=${tag} played=${L.filter((l) => l.played).length}/${L.length}`;
-      } else note = `tag=${tag} ambience=${e.ambience?.rms_db} lines=${(e.lines || []).length} played=${(e.lines || []).filter((l) => l.played).length}`;
+      } else note = `tag=${tag} ambience=${e.ambience?.rms_db} null_max=${e.null_control?.max_score} lines=${(e.lines || []).length} played=${(e.lines || []).filter((l) => l.played).length}`;
       break;
     }
     case "answers": {
@@ -340,14 +387,14 @@ export function checkStep(step, dir, o = {}) {
       const exp = expectedLines();
       const rows = [];
       for (const x of [...exp.L.filter((y) => /^ref-/.test(y.v)), ...exp.R]) {
-        const m = ls.filter((l) => l.key === x.key && l.v === x.v && l.sec !== "S");
+        const m = ls.filter((l) => l.key === x.key && lc(l.v) === lc(x.v) && l.sec !== "S");
         if (!m.length) add("E_ANSWERS", `${x.key} ${x.v} not measured`);
         else rows.push(`${x.key} ${x.v}: ${m[0].played ? "PLAYED" : "silent"}`);
       }
-      const ctl = ls.find((l) => /^ctl-/.test(l.v));
+      const ctl = ls.find((l) => /^ctl-/.test(lc(l.v)));
       if (ctl && ctl.played) add("E_ANSWERS", `the no-file control ${ctl.key} ${ctl.v} played: the engine found audio we did not stage (a vanilla-path fallback, contradicting FH-8a): every 'played' reference result is in doubt`);
       for (const x of exp.S) {
-        const m = ls.filter((l) => l.sec === "S" && l.key === x.key && l.v === x.v);
+        const m = ls.filter((l) => l.sec === "S" && l.key === x.key && lc(l.v) === lc(x.v));
         if (m.length < exp.sHows) add("E_ANSWERS", `${x.key} ${x.v}: ${m.length} of ${exp.sHows} speaker-model calls measured`);
         rows.push(`G-38 ${x.key} ${x.v}: ${m.map((l) => (l.played ? "PLAYED" : "silent")).join(" ")}`);
       }
@@ -394,7 +441,11 @@ function goodEvidence(dir) {
   writeJ(dir, "filter.json", { chains: { comms: "SkTr-Comms-v1", PA: "SkTr-PA-v1", helmet: "SkTr-Helmet-v1" }, files: Object.fromEntries(FILTERED.map((k) => [k, { outside_band_share: 0.01, outside_band_share_raw: 0.2 }])), problems: [] });
   writeJ(dir, "abclip.json", { line: "Harrow_p2", correlation: 0.97, listen: "E:\\SFVoiceWork\\WP023\\abclip\\A-then-B.wav", a_sha256: H, b_sha256: H2, problems: [] });
   writeJ(dir, "convert.json", { files: ENCODED.length, seconds: 3, seconds_per_file: 0.2, unattended: true, wem: Object.fromEntries(ENCODED.map((r) => [r.wem_file, { sha256: H }])), problems: [] });
-  writeJ(dir, "lips.json", { files: Object.fromEntries(CK_LIPS.map((r) => [r.wem_file, { sha256: H }])), control_failed_in_log: true, control_has_lip: false, seconds_per_file_from_mtimes: 2.5, failed_from_log: [LIPFAIL], problems: [] });
+  // lips as the b16 fix expects them: the generic fallback route by sex, the control compiled but flat
+  const lipFiles = Object.fromEntries(CK_LIPS.map((r, k) => [r.wem_file, { sha256: H, voice_type: r.voice_type, route: "generic", from_folder: GENERIC[SEX[r.voice_type]], bytes: 9000 + k }]));
+  lipFiles[LIPFAIL] = { sha256: H, voice_type: "crimsonfleetmale01", route: "generic", from_folder: "GenericMaleEvenToned", bytes: 2220 };
+  writeJ(dir, "lips.json", { format: "sktr-wp023-lips/2", files: lipFiles, routes: { generic: Object.keys(lipFiles) }, control_failed_in_log: false, control_has_lip: true,
+    flat_lip_rule: { control_bytes: 2220, min_real_bytes: 9000, ratio: 2, flat: [], control_flat: true }, seconds_per_file_from_mtimes: 0, ffxc: { animations: 26, seconds: 10.5, seconds_per_file: 0.404 }, failed_from_log: [], problems: [] });
   const staged = {}, lipless = [];
   for (const r of FILES) {
     staged[voicePath(r.voice_type, r.wem_file, ".wem")] = {};
@@ -419,19 +470,23 @@ function goodEvidence(dir) {
     archive2: [`Archive2.exe s -create=${stem} - Main.ba2 -compression=Default`, "# read back: version=2 method=0 files=1 packed=1", `Archive2.exe v -create=${stem} - Voices_en.ba2 -compression=None`, "# read back: version=2 method=0 files=40 packed=0"] });
   // session: mode 7, every expected line logged and said, measured and played
   const exp = expectedLines();
-  const log = ["[10:00:00] SKTR|P023|START mode=7", "[10:00:20] SKTR|P023|ready|p3d=TRUE waited=3.0 mode=7"];
+  const log = ["[10:00:00] SKTR|P023|START mode=7", "[10:00:20] SKTR|P023|ready|p3d=TRUE waited=3.0 mode=7", "[10:00:28] SKTR|P023|ambience|secs=8.000000"];
   const ml = [];
   let t = 36000 + 30;
   const stamp = (s) => `[${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}]`;
-  const emit = (sec, x, how) => { log.push(`${stamp(t)} SKTR|P023|line|sec=${sec} key=${x.key} v=${x.v} wem=0 stage=${x.stage} speaker=[Actor <x>] vt=[VoiceType <y>] how=${how}`); log.push(`${stamp(t + 5)} SKTR|P023|said|sec=${sec} key=${x.key} v=${x.v} talked=TRUE secs=4.0 said=TRUE ended=TRUE`); ml.push({ sec, key: x.key, v: x.v, played: !/^ctl-/.test(x.v), peak_db: -12, rise_db: 20 }); t += 8; };
+  const emit = (sec, x, how) => { log.push(`${stamp(t)} SKTR|P023|line|sec=${sec} key=${x.key} v=${x.v} wem=0 stage=${x.stage} speaker=[Actor <x>] vt=[VoiceType <y>] how=${how}`); log.push(`${stamp(t + 5)} SKTR|P023|said|sec=${sec} key=${x.key} v=${x.v} talked=TRUE secs=4.0 said=TRUE ended=TRUE`); ml.push({ sec, key: x.key, v: x.v, played: !/^ctl-/.test(x.v), peak_db: -12, rise_db: 2, score: /^ctl-/.test(x.v) ? 0.04 : 0.4, decoy_max: 0.05 }); t += 8; };
   for (const x of exp.L) emit("L", x, "say");
   for (const x of exp.R) emit("R", x, x.call === "PlayerLine" ? "playersay" : "say");
   for (const x of exp.S) for (let k = 0; k < exp.sHows; k++) emit("S", x, ["near", "inhead", "disabled", "pa", "selfdisabled"][k] || "near");
   log.push(`${stamp(t)} SKTR|DONE|P023|lines=${ml.length}`);
   mkdirSync(path.join(dir, "session-all", "Logs"), { recursive: true });
   writeFileSync(path.join(dir, "session-all", "Logs", "SkTr_Harness023.0.log"), log.join("\n") + "\n");
-  writeJ(dir, "session-all/meta.json", { tag: "all", mode: 7, exit: 0, recording: { sha256: H, error: null }, shots: [] });
-  writeJ(dir, "measure-all.json", { tag: "all", ambience: { rms_db: -40 }, ambience_above_floor: true, floor_rms_db: -70, lines: ml });
+  // the previous session's log, as sktr_game.py keeps it (b16 measured this one): complete, but an hour older
+  writeFileSync(path.join(dir, "session-all", "SkTr_Harness023.before-run.log"), log.map((l) => l.replace(/^\[10:/, "[09:")).join("\n") + "\n");
+  writeJ(dir, "session-all/meta.json", { format: "sktr-wp023-session/2", tag: "all", mode: 7, exit: 0, recording: { sha256: H, error: null, started_local: "2026-12-17 09:59:50.000000" },
+    plugin_mode: { global: "SkTr_P023_G_Mode", built_value: 7, session_value: 7, restored: true }, shots: [], shots_status: "on" });
+  writeJ(dir, "measure-all.json", { format: "sktr-wp023-measure/2", tag: "all", log: "SkTr_Harness023.0.log", ambience: { rms_db: -27 }, ambience_window_s: 7, ambience_above_floor: true, floor_rms_db: -70,
+    null_control: { max_score: 0.05, ncc_min: 0.1, ok: true }, detector: { name: "ncc", ncc_min: 0.1, ratio: 2 }, lines: ml });
   const g = ["SKTR_WP023_SHAREDINFO v1", "@@FILE NAME=Starfield.esm INFOS=100 DNAM=3 DNAM_NORESP=2 DNAM_WITHRESP=1 TROI=4 TROI_SAMEWEM=4 TROI_OTHERWEM=0",
     "@@FILE NAME=SFBGS003.esm INFOS=10 DNAM=0 DNAM_NORESP=0 DNAM_WITHRESP=0 TROI=0 TROI_SAMEWEM=0 TROI_OTHERWEM=0"];
   for (const w of ["0024EB0F", "0028B75F", "0024F993", "FD00E2DB", "FD00E29B", "FD000E4F", "FD000E0A"]) g.push(`@@WANTED KEY=${w} FOUND=1 FILE=x EDID=y`, "Responses\\Response\\TRDA\\WEM File = 0017F885");
@@ -445,7 +500,14 @@ const edit = (dir, name, fn) => { const p = path.join(dir, name); const o = JSON
 // the A6 state before the CK lip run: every CK row's lip missing (and not staged)
 const beforeLips = (o) => { o.ck_lips_missing = CK_LIPS.map((r) => `${r.line_key} ${r.variant}`); for (const r of CK_LIPS) delete o.files[voicePath(r.voice_type, r.wem_file, ".ffxanim")]; };
 // evidence states that must pass (beyond the plain good evidence)
-const PASSES = [["stage", { beforeLips: true }, (d) => edit(d, "stage.json", beforeLips)]];
+const LOG = (d) => path.join(d, "session-all", "Logs", "SkTr_Harness023.0.log");
+const editLog = (d, fn) => writeFileSync(LOG(d), fn(readText(LOG(d))));
+const PASSES = [["stage", { beforeLips: true }, (d) => edit(d, "stage.json", beforeLips)],
+  // b16 finding 7: Papyrus interns strings without case and logged the variant 'trim' as 'Trim': still the trim line
+  ["session", { tag: "all" }, (d) => editLog(d, (t) => t.replace(/ v=trim /g, " v=Trim "))],
+  ["heard", { tag: "all" }, (d) => edit(d, "measure-all.json", (o) => { for (const l of o.lines) if (l.v === "trim") l.v = "Trim"; })],
+  // the compiler rejecting the control (no lip, failed in the log) is still a found failed file
+  ["lips", {}, (d) => edit(d, "lips.json", (o) => { delete o.files[LIPFAIL]; o.control_has_lip = false; o.control_failed_in_log = true; o.flat_lip_rule = null; })]];
 const CONTROLS = [
   ["index", {}, "E_INDEX", (d) => edit(d, "index.json", (o) => { const k = Object.keys(o.entries)[0]; o.entries[k].archive = "SFTA01 - Voices.ba2"; })],
   ["index", {}, "E_INDEX", (d) => edit(d, "index.json", (o) => { delete o.entries[Object.keys(o.entries)[0]]; })],
@@ -459,7 +521,13 @@ const CONTROLS = [
   ["abclip", {}, "E_ABCLIP", (d) => edit(d, "abclip.json", (o) => { delete o.correlation; })],
   ["convert", {}, "E_CONVERT", (d) => edit(d, "convert.json", (o) => { o.unattended = false; })],
   ["convert", {}, "E_CONVERT", (d) => edit(d, "convert.json", (o) => { delete o.wem[ENCODED[0].wem_file]; })],
-  ["lips", {}, "E_LIPS", (d) => edit(d, "lips.json", (o) => { o.control_failed_in_log = false; })],
+  ["lips", {}, "E_LIPS", (d) => edit(d, "lips.json", (o) => { o.control_failed_in_log = false; o.flat_lip_rule = null; })],
+  // b16 finding 2 exactly: the old format, the control compiled to a lip and nothing failed in the log
+  ["lips", {}, "E_LIPS", (d) => edit(d, "lips.json", (o) => { o.format = "sktr-wp023-lips/1"; delete o.flat_lip_rule; o.control_has_lip = true; o.control_failed_in_log = false; })],
+  ["lips", {}, "E_LIPS", (d) => edit(d, "lips.json", (o) => { o.flat_lip_rule.flat = [CK_LIPS[0].wem_file]; })],
+  ["lips", {}, "E_LIPS", (d) => edit(d, "lips.json", (o) => { o.flat_lip_rule.control_flat = false; o.flat_lip_rule.min_real_bytes = 3000; })],
+  // b16 finding 1: a fallback lip from the other sex's generic folder
+  ["lips", {}, "E_LIPS", (d) => edit(d, "lips.json", (o) => { const k = CK_LIPS.find((r) => SEX[r.voice_type] === "F").wem_file; o.files[k].from_folder = "GenericMaleEvenToned"; })],
   ["lips", {}, "E_LIPS", (d) => edit(d, "lips.json", (o) => { for (const k of Object.keys(o.files).slice(0, 3)) delete o.files[k]; })],
   ["stage", {}, "E_PATH", (d) => edit(d, "stage.json", (o) => { o.files["Sound/Voice/Starfield.esm/npcmdelgado/0017f885.wem"] = {}; })],
   ["stage", {}, "E_STAGE", (d) => edit(d, "stage.json", (o) => { o.ck_lips_missing = ["Mags_a1 splice"]; })],
@@ -483,6 +551,19 @@ const CONTROLS = [
   ["session", { tag: "all" }, "E_SESSION", (d) => { const p = path.join(d, "session-all", "Logs", "SkTr_Harness023.0.log"); writeFileSync(p, readText(p).replace(/^.*SKTR\|DONE.*$/m, "")); }],
   ["session", { tag: "all" }, "E_SESSION", (d) => { const p = path.join(d, "session-all", "Logs", "SkTr_Harness023.0.log"); writeFileSync(p, readText(p).replace(/^.*\|line\|sec=R key=Harrow_p2 v=bytecopy.*$/m, "")); }],
   ["measure", { tag: "all" }, "E_MEASURE", (d) => edit(d, "measure-all.json", (o) => { o.ambience_above_floor = false; o.ambience.rms_db = -95; })],
+  // b16 finding 3: only the previous session's log left (sorted first and measured on bor)
+  ["session", { tag: "all" }, "E_SESSION", (d) => rmTree(path.join(d, "session-all", "Logs"))],
+  ["measure", { tag: "all" }, "E_MEASURE", (d) => edit(d, "measure-all.json", (o) => { o.log = "SkTr_Harness023.before-run.log"; })],
+  ["session", { tag: "all" }, "E_SESSION", (d) => edit(d, "session-all/meta.json", (o) => { o.recording.started_local = "2026-12-17 10:00:30.000000"; })],
+  // b16 finding 6: asked for mode 1, the harness ran mode 7
+  ["session", { tag: "all" }, "E_SESSION", (d) => edit(d, "session-all/meta.json", (o) => { o.mode = 1; o.plugin_mode.session_value = 1; })],
+  ["session", { tag: "all" }, "E_SESSION", (d) => edit(d, "session-all/meta.json", (o) => { o.plugin_mode.restored = false; })],
+  // b16 finding 4: no ambience window before the first line
+  ["session", { tag: "all" }, "E_SESSION", (d) => editLog(d, (t) => t.replace(/^.*\|ambience\|.*$/m, ""))],
+  ["measure", { tag: "all" }, "E_MEASURE", (d) => edit(d, "measure-all.json", (o) => { o.ambience_window_s = 1; })],
+  // b16 finding 5: the level-rise rule (format /1, no detector), and a detector that matches the ambience alone
+  ["measure", { tag: "all" }, "E_MEASURE", (d) => edit(d, "measure-all.json", (o) => { delete o.format; delete o.detector; delete o.null_control; })],
+  ["measure", { tag: "all" }, "E_MEASURE", (d) => edit(d, "measure-all.json", (o) => { o.null_control = { max_score: 0.3, ncc_min: 0.1, ok: false }; })],
   ["heard", { tag: "all" }, "E_HEARD", (d) => edit(d, "measure-all.json", (o) => { o.lines[0].played = false; })],
   ["answers", { tag: "all" }, "E_ANSWERS", (d) => edit(d, "measure-all.json", (o) => { o.lines = o.lines.filter((l) => !(l.sec === "S" && l.v === "bytecopy")); })],
   ["answers", { tag: "all" }, "E_ANSWERS", (d) => edit(d, "measure-all.json", (o) => { for (const l of o.lines) if (/^ctl-/.test(l.v)) l.played = true; })],

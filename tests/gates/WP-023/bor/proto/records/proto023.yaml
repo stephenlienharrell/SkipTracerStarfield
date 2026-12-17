@@ -9,7 +9,7 @@ records:
   - kind: Global
     editorId: SkTr_P023_G_Mode
     value: 7
-    notes: harness sections to run, a bit mask (1 lines, 2 references and player, 4 speaker model); the bat may set it
+    notes: harness sections to run, a bit mask (1 lines, 2 references and player, 4 speaker model); wp023_voice.py run writes the session's mode into the deployed copy
   - kind: Npc
     editorId: SkTr_P023_Npc_Crimsonfleetfemale01
     name: "Mags"
@@ -112,6 +112,7 @@ records:
           - {name: QuitWhenDone, type: bool, value: true}
           - {name: ReadyTimeout, type: float, value: 300.0}
           - {name: SettleSeconds, type: float, value: 10.0}
+          - {name: AmbienceSeconds, type: float, value: 8.0}
     stages:
       - {index: 0, log: Started}
       - {index: 10, log: "Mags_a1 splice ended"}
@@ -148,6 +149,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I01_Splice
+            speaker: SkTr_P023_Npc_Crimsonfleetfemale01
             lines:
               - text: "You're not crew yet."
                 wemFile: 0x00230101
@@ -158,6 +160,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I02_Splice
+            speaker: SkTr_P023_Npc_Crimsonfleetmale01
             lines:
               - text: "Make yourself at home."
                 wemFile: 0x00230201
@@ -168,6 +171,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I03_Splice
+            speaker: SkTr_P023_Npc_Genericfemale10
             lines:
               - text: "Take it. I'm done with this."
                 wemFile: 0x00230301
@@ -178,6 +182,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I04_Splice
+            speaker: SkTr_P023_Npc_Marinemale01
             lines:
               - text: "I don't want your credits."
                 wemFile: 0x00230401
@@ -188,6 +193,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I05_Splice
+            speaker: SkTr_P023_Npc_Eclipticfemale01
             lines:
               - text: "Stand down. You're done."
                 wemFile: 0x00230501
@@ -198,6 +204,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I06_Splice
+            speaker: SkTr_P023_Npc_Genericmale03
             lines:
               - text: "Nothing personal."
                 wemFile: 0x00230601
@@ -208,6 +215,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I07_Splice
+            speaker: SkTr_P023_Npc_Crimsonfleetmale01
             lines:
               - text: "You don't cross the Fleet without paying the price."
                 wemFile: 0x00230701
@@ -218,6 +226,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I08_Splice
+            speaker: SkTr_P023_Npc_Crimsonfleetfemale01
             lines:
               - text: "Get in, get the cargo, get out."
                 wemFile: 0x00230801
@@ -228,6 +237,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I09_Splice
+            speaker: SkTr_P023_Npc_Genericmale02
             lines:
               - text: "Dead pays faster."
                 wemFile: 0x00230901
@@ -238,6 +248,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I10_Splice
+            speaker: SkTr_P023_Npc_Crimsonfleetmale01
             lines:
               - text: "The last one made it this far."
                 wemFile: 0x00230A01
@@ -248,6 +259,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I11_Splice
+            speaker: SkTr_P023_Npc_Genericmalerough
             lines:
               - text: "You're wearing her name."
                 wemFile: 0x00230B01
@@ -258,6 +270,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I12_Trim
+            speaker: SkTr_P023_Npc_Sfbgs003Npcxagentno1
             lines:
               - text: "Our partnership can be mutually beneficial."
                 wemFile: 0x00230C01
@@ -268,6 +281,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I13_Bytecopy
+            speaker: SkTr_P023_Npc_Npcmdelgado
             lines:
               - text: "When you're on a job, you do exactly what I say, no questions asked."
                 wemFile: 0x00230D01
@@ -278,6 +292,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I13_RefTroi
+            speaker: SkTr_P023_Npc_Npcmdelgado
             lines:
               - text: "When you're on a job, you do exactly what I say, no questions asked."
                 wemFile: 0x0017F885
@@ -288,6 +303,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I13_RefDnam
+            speaker: SkTr_P023_Npc_Npcmdelgado
             lines:
               - text: "[reference] When you're on a job, you do exactly what I say, no questions asked."
                 wemFile: 0x00230D03
@@ -298,6 +314,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I13_CtlNopath
+            speaker: SkTr_P023_Npc_Npcmdelgado
             lines:
               - text: "When you're on a job, you do exactly what I say, no questions asked."
                 wemFile: 0x0017F885
@@ -308,6 +325,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I14_RefDnam
+            speaker: SkTr_P023_Npc_Eclipticfemale01
             lines:
               - text: "[reference] I'm not here to start a fight."
                 wemFile: 0x00230E02
@@ -318,6 +336,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I14_RefTroi
+            speaker: SkTr_P023_Npc_Eclipticfemale01
             lines:
               - text: "I'm not here to start a fight."
                 wemFile: 0x00D52D27
@@ -328,6 +347,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I14_Bytecopy
+            speaker: SkTr_P023_Npc_Eclipticfemale01
             lines:
               - text: "I'm not here to start a fight."
                 wemFile: 0x00230E04
@@ -358,6 +378,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I16_Filtered
+            speaker: SkTr_P023_Npc_Sfbgs003Npcfinevitable
             lines:
               - text: "Good to see you again."
                 wemFile: 0x00231001
@@ -368,6 +389,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I16_RefDnam
+            speaker: SkTr_P023_Npc_Sfbgs003Npcfinevitable
             lines:
               - text: "[reference] Good to see you again."
                 wemFile: 0x00231002
@@ -378,6 +400,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I16_RefTroi
+            speaker: SkTr_P023_Npc_Sfbgs003Npcfinevitable
             lines:
               - text: "Good to see you again."
                 wemFile: 0x0054AF04
@@ -388,6 +411,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I16_Bytecopy
+            speaker: SkTr_P023_Npc_Sfbgs003Npcfinevitable
             lines:
               - text: "Good to see you again."
                 wemFile: 0x00231004
@@ -398,6 +422,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I17_Filtered
+            speaker: SkTr_P023_Npc_Sfbgs003Npcfinevitable
             lines:
               - text: "Then don't come. Or, come when you are ready. No one's forcing you to do anything."
                 wemFile: 0x00231101
@@ -408,6 +433,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I18_Filtered
+            speaker: SkTr_P023_Npc_Sfbgs003Npcfinevitable
             lines:
               - text: "Until we speak again."
                 wemFile: 0x00231201
@@ -418,6 +444,7 @@ records:
         subtypeName: CustomScene
         responses:
           - editorId: SkTr_P023_I99_LipFail
+            speaker: SkTr_P023_Npc_Crimsonfleetmale01
             lines:
               - text: "Lip generation control line."
                 wemFile: 0x00239901

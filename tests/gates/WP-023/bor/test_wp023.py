@@ -352,5 +352,236 @@ class LiplessRuleTests(unittest.TestCase):
         self.assertIn("re-run extract", self.v.lipless_reason(ln, self.f, found))
 
 
+def glob_record(edid: str, fid: int, value: float) -> bytes:
+    return record(b"GLOB", fid, sub(b"EDID", edid.encode() + b"\0") + sub(b"FNAM", b"f") + sub(b"FLTV", struct.pack("<f", value)))
+
+
+def speech(seconds: float, seed: int, rate: int = 48000):
+    """A speech-like stand-in: band-limited noise under a random syllable envelope (deterministic)."""
+    r = np.random.default_rng(seed)
+    n = int(seconds * rate)
+    env, t = np.zeros(n), 0
+    while t < n:
+        ln, gap = int(r.uniform(0.08, 0.3) * rate), int(r.uniform(0.02, 0.2) * rate)
+        env[t:t + ln] = np.hanning(min(ln, n - t)) * r.uniform(0.3, 1.0)
+        t += ln + gap
+    X = np.fft.rfft(r.standard_normal(n))
+    f = np.fft.rfftfreq(n, 1.0 / rate)
+    X[(f < 200) | (f > 4000)] = 0
+    return np.fft.irfft(X, n) * env
+
+
+class B16FixTests(unittest.TestCase):
+    """The bor b16 findings (docs/parts/WP-023/bor-run.md 'Re-run 2'): each fix on synthetic data or the b16 evidence."""
+
+    B16 = HERE.parent / "fixtures" / "b16"  # copies of the b16 evidence (the re-run replaces tests/gates/WP-023/evidence)
+    F = json.loads((HERE.parent / "fixtures" / "b16" / "b16.json").read_text())
+
+    def test_mode_global_written_into_the_plugin(self):  # finding 6
+        raw = tiny_plugin() + group(b"GLOB", 0, glob_record("SkTr_P023_G_Mode", 0xFD010900, 7.0))
+        items = esm.parse_items(raw, 0, len(raw))
+        self.assertEqual(esm.set_global(items, "SkTr_P023_G_Mode", 1.0), 7.0)
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "x.esm"
+            esm.save(items, p)
+            self.assertEqual(esm.get_global(esm.load(p), "SkTr_P023_G_Mode"), 1.0)
+            self.assertEqual(p.stat().st_size, len(raw))  # same size: only the 4-byte value changed
+        with self.assertRaises(esm.EsmError):
+            esm.set_global(items, "SkTr_Missing", 1.0)
+
+    def test_speaker_check_flags_an_info_without_anam(self):  # finding 1
+        items = esm.parse_items(tiny_plugin(), 0, len(tiny_plugin()))
+        bad = esm.verify(items, [], {}, ["SkTr_A"])
+        self.assertEqual([c for c, _t in bad], ["E_NO_SPEAKER"])
+        a = esm.find_info(items, "SkTr_A")
+        subs = a.subs()
+        subs.append([b"ANAM", struct.pack("<I", 0xFD010801)])
+        a.set_subs(subs)
+        self.assertEqual(esm.verify(items, [], {}, ["SkTr_A"]), [])
+
+    def test_generator_names_a_speaker_on_every_npc_info(self):  # finding 1
+        y = spec.RECORDS.read_text(encoding="utf-8")
+        infos = y.count("          - editorId: SkTr_P023_I")
+        speakers = y.count("            speaker: SkTr_P023_Npc_")
+        players = len([r for r in csv_rows() if r["voice_type"].startswith("playervoice")]) // 2
+        self.assertEqual(speakers, infos - players)
+        self.assertIn("AmbienceSeconds", spec.HARNESS.read_text(encoding="utf-8"))  # finding 4
+
+    def test_generic_fallback_folder_by_sex(self):  # finding 1
+        import wp023_voice as v
+        self.assertEqual(v.generic_vt("crimsonfleetfemale01"), "GenericFemaleEvenToned")
+        self.assertEqual(v.generic_vt("sfbgs003_npcxagentno1"), "GenericMaleEvenToned")
+        self.assertEqual(v.generic_vt(spec.LIPFAIL["voice_type"]), "GenericMaleEvenToned")
+
+    def test_lipharvest_speaker_first_then_generic_renamed(self):  # finding 1 (scripted fallback)
+        import wp023_voice as v
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            mod, over, work, ev = d / "mod", d / "overwrite", d / "work", d / "ev"
+            ev.mkdir()
+            saved = (v.require_mo2_closed, v.mod_dir, v.dev_path, v.EVIDENCE)
+            try:
+                v.require_mo2_closed, v.mod_dir, v.EVIDENCE = (lambda: None), (lambda: mod), ev
+                v.dev_path = lambda *a: over if a == ("MO2", "overwrite") else d / "x"
+                rows = [r for r in v.variant_rows() if r["lip"] in ("ck", "ck-fail-expected")]
+                wavs = {}
+                for r in rows:
+                    rel = v.voice_dir(Path(""), r["voice_type"]) / (r["wem_file"] + ".wav")
+                    wavs[rel.as_posix()] = {"line_key": r["line_key"], "variant": r["variant"], "voice_type": r["voice_type"]}
+                    (mod / rel).parent.mkdir(parents=True, exist_ok=True)
+                    (mod / rel).write_bytes(b"RIFF")
+                    g = v.voice_dir(over, v.generic_vt(r["voice_type"])) / (r["wem_file"].upper() + ".ffxanim")
+                    other = v.voice_dir(over, "GenericFemaleEvenToned" if "Male" in g.parent.name else "GenericMaleEvenToned") / g.name
+                    for p, size in ((g, 2220 if r["lip"] == "ck-fail-expected" else 9000 + len(wavs)), (other, 5)):
+                        p.parent.mkdir(parents=True, exist_ok=True)
+                        p.write_bytes(b"F" * size)
+                first = rows[0]
+                own = v.voice_dir(over, first["voice_type"]) / (first["wem_file"] + ".ffxanim")
+                own.parent.mkdir(parents=True, exist_ok=True)
+                own.write_bytes(b"S" * 12345)
+                (ev / "lipstage.json").write_text(json.dumps({"wavs": wavs, "generic_fallback": {}}))
+                self.assertEqual(v.main(["--work", str(work), "lipharvest"]), 0)
+                rec = json.loads((ev / "lips.json").read_text())
+            finally:
+                v.require_mo2_closed, v.mod_dir, v.dev_path, v.EVIDENCE = saved
+            self.assertEqual(rec["generated"], len(rows))
+            self.assertEqual(rec["routes"]["speaker"], [first["wem_file"]])
+            self.assertEqual(len(rec["routes"]["generic"]), len(rows) - 1)
+            for r in rows:  # the sex-matched file, never the other sex's (5 bytes), renamed into the speaker folder
+                lip = work / "lips" / r["voice_type"] / (r["wem_file"] + ".ffxanim")
+                self.assertTrue(lip.is_file(), lip)
+                self.assertGreater(lip.stat().st_size, 5)
+            self.assertTrue(rec["flat_lip_rule"]["control_flat"])
+            self.assertEqual(rec["flat_lip_rule"]["flat"], [])
+            self.assertFalse(any(p.is_file() for p in (over / "Sound").rglob("*")))  # overwrite emptied (moved out)
+            self.assertFalse(any(p.suffix == ".wav" for p in mod.rglob("*")))
+
+    def test_flat_lip_rule(self):  # finding 2: the b16 sizes, and a flat real lip flagged
+        found = {k: {"bytes": b} for k, b in self.F["lip_bytes"].items()}
+        import wp023_voice as v
+        r = v.flat_lips(found, "00239901")
+        self.assertTrue(r["control_flat"])
+        self.assertEqual(r["flat"], [])
+        found["00230101"]["bytes"] = 2300
+        r = v.flat_lips(found, "00239901")
+        self.assertEqual(r["flat"], ["00230101"])
+        self.assertFalse(r["control_flat"])
+
+    def test_ffxc_time_from_the_b16_log(self):  # finding 2 (time per file from the compiler's own log)
+        import wp023_voice as v
+        t = (self.B16 / "ffxc_00.log").read_text(encoding="utf-8")
+        self.assertEqual(v.ffxc_seconds([t]), (13, 5.279))
+
+    def test_session_log_is_this_sessions(self):  # finding 3, on the b16 'main' session's two log copies
+        import wp023_voice as v
+        started = self.F["main_recording_started_local"]
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            shutil.copy2(self.B16 / "main.before-run.log", d / "SkTr_Harness023.before-run.log")
+            with self.assertRaises(SystemExit):  # only the previous session's copy: refused
+                v.session_log(d, started)
+            shutil.copy2(self.B16 / "main.before-run.log", d / "SkTr_Harness023.0.log")  # START 15:52, recording 15:57
+            with self.assertRaises(SystemExit):
+                v.session_log(d, started)
+            (d / "SkTr_Harness023.0.log").unlink()
+            shutil.copy2(self.B16 / "main.user.log", d / "SkTr_Harness023.user.log")
+            self.assertEqual(v.session_log(d, started).name, "SkTr_Harness023.user.log")
+
+    def test_variant_case_and_expected_wavs(self):  # finding 7: Papyrus logged 'trim' as 'Trim'
+        import wp023_voice as v
+        exp = v.expected_wavs(Path("W"), spec.spec())
+        self.assertIn(("AgentNo1_a16", "trim"), exp)
+        self.assertIn(("Delgado_d10", "ctl-nopath"), exp)
+        self.assertEqual(len(exp[("PLAYER_Harrow_p6", "player-bytecopy")]), 2)
+
+    def test_detector_finds_the_line_in_loud_babble(self):  # finding 5
+        rate = 48000
+        refs = [0.5 * speech(2.0 + 0.1 * k, 1000 + k, 44100) for k in range(8)]
+        r8 = [dsp.band8k(r, 44100) for r in refs]
+        babble = sum(speech(20, 500 + k, rate) for k in range(6))
+        rec = babble / np.std(babble) * 0.05
+        y = np.interp(np.arange(int(len(refs[0]) * rate / 44100)) * 44100 / rate, np.arange(len(refs[0])), refs[0])
+        rng = np.random.default_rng(3)
+        tail = np.exp(-np.arange(rate // 2) / (0.1 * rate)) * rng.standard_normal(rate // 2)
+        tail[0] = 0.0
+        tail *= np.sqrt(1.0 / np.sum(tail ** 2))  # reverb as loud as the direct sound
+        tail[0] = 1.0
+        y = np.convolve(y, tail)[:len(y) + rate // 4]
+        y = 0.5 * (y + np.concatenate([np.zeros(29), y[:-29]]))  # two speakers 0.6 ms apart, summed to mono
+        y = y / np.std(y[np.abs(y) > 1e-9]) * 0.05  # the line as loud as the six-voice babble (b16: 0-4 dB rise)
+        rec[8 * rate:8 * rate + len(y)] += y
+        hit = dsp.detect(dsp.band8k(rec[7 * rate:12 * rate], rate), [r8[0]], r8[1:])
+        self.assertTrue(hit["played"], hit)
+        self.assertGreater(hit["score"], 0.2)
+        miss = dsp.detect(dsp.band8k(rec[13 * rate:18 * rate], rate), [r8[0]], r8[1:])  # babble alone
+        self.assertFalse(miss["played"], miss)
+        self.assertLess(miss["score"], dsp.NCC_MIN)
+        decoy = dsp.detect(dsp.band8k(rec[7 * rate:12 * rate], rate), [r8[3]], [r8[k] for k in range(8) if k != 3])
+        self.assertFalse(decoy["played"], decoy)  # another line's WAV over the same window
+
+    def test_measure_end_to_end(self):  # findings 3, 4, 5, 7 together, on a synthetic session
+        import zlib
+        import wp023_voice as v
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            work, ev = d / "work", d / "ev"
+            exp = v.expected_wavs(work, spec.spec())
+            for paths in exp.values():
+                for p in paths:
+                    if not p.is_file():
+                        dsp.write_wav(p, 0.5 * speech(2.0, zlib.crc32(p.relative_to(work).as_posix().encode()), 44100), 44100)
+            rate = 48000
+            babble = sum(speech(40, 900 + k, rate) for k in range(6))
+            rec = babble / np.std(babble) * 0.05
+            for key, v_, at in (("Mags_a1", "splice", 20.4), ("AgentNo1_a16", "trim", 26.3)):
+                y, r_ = dsp.read_wav(exp[(key, v_)][0])
+                y = np.interp(np.arange(int(len(y) * rate / r_)) * r_ / rate, np.arange(len(y)), y)
+                y = y / np.std(y[np.abs(y) > 0]) * 0.05
+                rec[int(at * rate):int(at * rate) + len(y)] += y
+            wav = d / "t.wav"
+            dsp.write_wav(wav, rec / np.max(np.abs(rec)) * 0.5, rate)
+            sess = ev / "session-t"
+            sess.mkdir(parents=True)
+            log = ["[10:00:05] SKTR|P023|START mode=7", "[10:00:10] SKTR|P023|ready|p3d=true waited=0 mode=7",
+                   "[10:00:18] SKTR|P023|ambience|secs=8.000000",
+                   "[10:00:20] SKTR|P023|line|sec=L key=Mags_a1 v=splice wem=00230101 stage=10 speaker=x vt=y how=say",
+                   "[10:00:24] SKTR|P023|said|sec=L key=Mags_a1 v=splice talked=true secs=2 said=true ended=true",
+                   "[10:00:26] SKTR|P023|line|sec=L key=AgentNo1_a16 v=Trim wem=00230c01 stage=120 speaker=x vt=y how=say",
+                   "[10:00:30] SKTR|P023|said|sec=L key=AgentNo1_a16 v=Trim talked=true secs=2 said=true ended=true",
+                   "[10:00:32] SKTR|P023|line|sec=R key=Delgado_d10 v=ctl-nopath wem=0017f885 stage=160 speaker=x vt=y how=say",
+                   "[10:00:36] SKTR|P023|said|sec=R key=Delgado_d10 v=ctl-nopath talked=false secs=2 said=false ended=false",
+                   "[10:00:38] SKTR|DONE|P023|lines=3"]
+            (sess / "SkTr_Harness023.user.log").write_text("\n".join(log) + "\n")
+            (sess / "SkTr_Harness023.before-run.log").write_text("\n".join(l.replace("[10:", "[09:") for l in log) + "\n")
+            (sess / "meta.json").write_text(json.dumps({"tag": "t", "mode": 7, "recording": {"wav": str(wav), "started_local": "2026-12-17 10:00:00.000000", "error": None}}))
+            saved = v.EVIDENCE
+            try:
+                v.EVIDENCE = ev
+                self.assertEqual(v.main(["--work", str(work), "measure", "--tag", "t"]), 0)
+            finally:
+                v.EVIDENCE = saved
+            m = json.loads((ev / "measure-t.json").read_text())
+            self.assertEqual(m["log"], "SkTr_Harness023.user.log")
+            self.assertEqual(m["mode_logged"], 7)
+            self.assertGreaterEqual(m["ambience_window_s"], 3)
+            self.assertTrue(m["null_control"]["ok"], m["null_control"])
+            got = {(l["key"], l["v"]): l for l in m["lines"]}
+            self.assertTrue(got[("Mags_a1", "splice")]["played"], got[("Mags_a1", "splice")])
+            self.assertTrue(got[("AgentNo1_a16", "trim")]["played"], got[("AgentNo1_a16", "trim")])
+            self.assertEqual(got[("AgentNo1_a16", "trim")]["v_logged"], "Trim")
+            self.assertFalse(got[("Delgado_d10", "ctl-nopath")]["played"], got[("Delgado_d10", "ctl-nopath")])
+
+    def test_shot_epoch_is_valid(self):  # finding 8
+        import re
+        import wp023_voice as v
+        self.assertRegex(v.SHOT_EPOCH, re.compile(r"^E\d+$"))
+
+
+def csv_rows():
+    import csv
+    with open(spec.VOICE_FILES, "r", encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
 if __name__ == "__main__":
     unittest.main()

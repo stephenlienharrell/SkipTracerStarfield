@@ -4,14 +4,16 @@ never edit by hand. Dev-only test driver for WP-023 (G-26a/b/c, G-38). Never shi
 tests/gates/WP-023/bor/proto/, not scripts/Source/, so tools/build.ps1 never compiles or packs it; its quest is in the
 throwaway plugin SkTr_Proto_WP023.esm that only the WP-023 sessions enable. Vanilla script types only.
 
-On the first load of a session it waits for the player's 3D and SettleSeconds more, then runs the sections the global
-Mode selects (bit 1 lines: every test line's first variant in order, G-26a; bit 2 references and player lines, G-26b,
+On the first load of a session it waits for the player's 3D and SettleSeconds more, logs 'ready', waits AmbienceSeconds
+with nothing said (the shell's ambience window: its positive control and the detector's null scores), logs 'ambience',
+then runs the sections the global Mode selects (written into the session's plugin copy by wp023_voice.py run) (bit 1 lines: every test line's first variant in order, G-26a; bit 2 references and player lines, G-26b,
 G-26c; bit 4 speaker model, G-38). Each line: a speaker actor of the line's voice type is placed 2 m in front of the
 player (one per voice type, reused), SetOverrideVoiceType sets the line's voice type, the actor Says the line's topic
 to the player, and the harness waits until IsTalking goes true and back to false (or the line's limit). It logs facts
-only (the shell measures sound and takes captures from these lines; tools/gates/wp-023/check-session.mjs decides):
+only (the shell measures sound and takes captures from these lines; tools/gates/wp-023/check-evidence.mjs decides):
   SKTR|P023|START mode=<n>
-  SKTR|P023|ready|p3d=<bool> waited=<s>
+  SKTR|P023|ready|p3d=<bool> waited=<s> mode=<n>
+  SKTR|P023|ambience|secs=<s>
   SKTR|P023|line|sec=<L|R|S> key=<line key> v=<variant> wem=<hex> stage=<n> speaker=<ref> vt=<voice type> how=<call>
   SKTR|P023|said|sec=<..> key=<..> v=<..> talked=<bool> secs=<s> said=<HasBeenSaid> ended=<GetStageDone>
   SKTR|DONE|P023|lines=<n>
@@ -24,6 +26,7 @@ GlobalVariable Property Mode Auto Const
 Bool Property QuitWhenDone = True Auto Const
 Float Property ReadyTimeout = 300.0 Auto Const
 Float Property SettleSeconds = 10.0 Auto Const
+Float Property AmbienceSeconds = 8.0 Auto Const
 
 String Property PluginName = "SkTr_Proto_WP023.esm" AutoReadOnly
 Float Property GapSeconds = 1.5 AutoReadOnly
@@ -204,6 +207,8 @@ Event OnQuestInit()
     Utility.Wait(SettleSeconds)
     m = Mode.GetValueInt()
     Log("SKTR|P023|ready|p3d=" + p.Is3DLoaded() + " waited=" + waited + " mode=" + m)
+    Utility.Wait(AmbienceSeconds)
+    Log("SKTR|P023|ambience|secs=" + AmbienceSeconds)
     If m % 2 == 1
         section = "L"
         RunLines()

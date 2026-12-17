@@ -12,6 +12,12 @@ that a line ran to its end. One templated speaker NPC per voice type (crowd body
 also calls SetOverrideVoiceType with the line's voice type on the placed actor, because a template's Traits may carry
 the template's own voice type [Inferred, not tested: the WP-141 H7 NPC had the template's voice anyway].
 FormIDs of our records come from the lock (proto/formids.lock.json), vanilla ones from the cut spec (VTYP export).
+
+Every NPC INFO (and the lip control) names its speaker NPC in the INFO's Speaker field (ANAM), so the Creation Kit can
+resolve the response's voice type for the FaceFX compiler (bor b16: with no speaker the CK's 'Run FaceFX Compiler'
+looked only under GenericMaleEvenToned / GenericFemaleEvenToned) [Inferred until the W2 re-run shows the speaker
+folder in the compiler log]. The Global SkTr_P023_G_Mode is written by `wp023_voice.py run` into the deployed plugin's
+copy for the session (bor b16: a 'set' after 'coc' in the startup bat never reached the harness).
 """
 
 from __future__ import annotations
@@ -37,14 +43,28 @@ MARKER = "00003B:Starfield.esm"  # XMarker STAT, as WP-206 (research/xedit-looku
 RACE = "2BBC09:Starfield.esm"    # HumanCrowdRace (WP-205 P5 evidence; tools/records/examples)
 TEMPLATE_ACTORS = ["Stats", "AiData", "AiPackages", "ModelOrAnimation", "Inventory", "DefPackList", "AttackData", "Traits"]
 GAP_S = 1.5
+# seconds of game ambience the harness leaves after 'ready' before the first line: measure reads its ambience positive
+# control and the detector's null scores from that window (bor b16: 'ready' came 1 s before the first line)
+AMBIENCE_S = 8.0
+# the sex of each speaker's voice: the FaceFX fallback lip (GenericMale/FemaleEvenToned) must match it
+GENERIC_LIP_VT = {"M": "GenericMaleEvenToned", "F": "GenericFemaleEvenToned"}
 # Positive control for the CK lip run (acceptance: "a failed file found from the log"): one INFO never played, whose
-# staged WAV is deliberately unusable (a PCM header with no samples), so the FaceFX compiler must fail on it.
+# staged WAV holds no samples. bor b16 PROVED the FaceFX compiler does not reject it (it compiled a 2.2 KB lip), so the
+# control's criterion is now the flat lip: the lip made from silence is the size floor every real lip must clear by
+# far (wp023_voice.py lipharvest, check-evidence --step lips), which is how a failed (flat) lip is found.
 LIPFAIL = {"line_key": "LIPFAIL_control", "variant": "lipfail", "voice_type": "crimsonfleetmale01", "wem_file": "00239901",
            "text": "Lip generation control line."}
 
 
 def spec() -> dict:
     return json.loads(CUTSPEC.read_text(encoding="utf-8"))
+
+
+def voice_sex(s: dict) -> dict:
+    """voice type -> 'M' or 'F' (the cut spec's speaker sex; the lip control speaks as crimsonfleetmale01)."""
+    out = {ln["voice_type"]: ln["sex"] for ln in s["lines"] if ln["kind"] != "PLAYER" and ln.get("sex") in ("M", "F")}
+    out.setdefault(LIPFAIL["voice_type"], "M")
+    return out
 
 
 def tag(v: str) -> str:
@@ -106,7 +126,7 @@ def records_yaml(s: dict) -> str:
         "  - kind: Global",
         "    editorId: SkTr_P023_G_Mode",
         "    value: 7",
-        "    notes: harness sections to run, a bit mask (1 lines, 2 references and player, 4 speaker model); the bat may set it",
+        "    notes: harness sections to run, a bit mask (1 lines, 2 references and player, 4 speaker model); wp023_voice.py run writes the session's mode into the deployed copy",
     ]
     for ln in vts:
         t = s["templates"][ln["sex"]]
@@ -136,6 +156,7 @@ def records_yaml(s: dict) -> str:
         "          - {name: QuitWhenDone, type: bool, value: true}",
         "          - {name: ReadyTimeout, type: float, value: 300.0}",
         "          - {name: SettleSeconds, type: float, value: 10.0}",
+        "          - {name: AmbienceSeconds, type: float, value: %.1f}" % AMBIENCE_S,
         "    stages:",
         "      - {index: 0, log: Started}",
     ]
@@ -145,6 +166,7 @@ def records_yaml(s: dict) -> str:
     for k, e in enumerate(es):
         ln, v = e["line"], e["v"]
         wem = int(v["wem_file"], 16)
+        speaker = [] if ln["kind"] == "PLAYER" else ["            speaker: %s" % npc_edid(ln["voice_type"])]
         out += [
             "      - editorId: %s" % topic_edid(ln["n"], v["v"]),
             "        category: Scene",
@@ -152,6 +174,7 @@ def records_yaml(s: dict) -> str:
             "        subtypeName: CustomScene",
             "        responses:",
             "          - editorId: %s" % info_edid(ln["n"], v["v"]),
+        ] + speaker + [
             "            lines:",
             "              - text: %s" % yq(ln["text"] if v["v"] not in ("ref-dnam", "player-ref-dnam") else "[reference] " + ln["text"]),
             "                wemFile: 0x%08X" % wem,
@@ -164,6 +187,7 @@ def records_yaml(s: dict) -> str:
         "        subtypeName: CustomScene",
         "        responses:",
         "          - editorId: SkTr_P023_I99_LipFail",
+        "            speaker: %s" % npc_edid(LIPFAIL["voice_type"]),
         "            lines:",
         "              - text: %s" % yq(LIPFAIL["text"]),
         "                wemFile: 0x%s" % LIPFAIL["wem_file"].upper(),
@@ -225,7 +249,7 @@ def voice_files(s: dict) -> str:
                 src, lip, note = "bytecopy:%s" % frag["path"], "vanilla-renamed", "vanilla .wem and .ffxanim copied under our number, no re-encode"
             w.writerow([ln["n"], ln["line_key"], v["v"], vt, v["wem_file"], src, lip, note])
     w.writerow([99, LIPFAIL["line_key"], LIPFAIL["variant"], LIPFAIL["voice_type"], LIPFAIL["wem_file"], "lipfail-wav",
-                "ck-fail-expected", "lip-run positive control: an empty WAV the FaceFX compiler must reject; never played, never converted"])
+                "ck-fail-expected", "lip-run positive control: an empty WAV; its lip must be flat (the size floor of a failed lip); never played, never converted"])
     return buf.getvalue()
 
 
@@ -279,14 +303,16 @@ never edit by hand. Dev-only test driver for WP-023 (G-26a/b/c, G-38). Never shi
 tests/gates/WP-023/bor/proto/, not scripts/Source/, so tools/build.ps1 never compiles or packs it; its quest is in the
 throwaway plugin SkTr_Proto_WP023.esm that only the WP-023 sessions enable. Vanilla script types only.
 
-On the first load of a session it waits for the player's 3D and SettleSeconds more, then runs the sections the global
-Mode selects (bit 1 lines: every test line's first variant in order, G-26a; bit 2 references and player lines, G-26b,
+On the first load of a session it waits for the player's 3D and SettleSeconds more, logs 'ready', waits AmbienceSeconds
+with nothing said (the shell's ambience window: its positive control and the detector's null scores), logs 'ambience',
+then runs the sections the global Mode selects (written into the session's plugin copy by wp023_voice.py run) (bit 1 lines: every test line's first variant in order, G-26a; bit 2 references and player lines, G-26b,
 G-26c; bit 4 speaker model, G-38). Each line: a speaker actor of the line's voice type is placed 2 m in front of the
 player (one per voice type, reused), SetOverrideVoiceType sets the line's voice type, the actor Says the line's topic
 to the player, and the harness waits until IsTalking goes true and back to false (or the line's limit). It logs facts
-only (the shell measures sound and takes captures from these lines; tools/gates/wp-023/check-session.mjs decides):
+only (the shell measures sound and takes captures from these lines; tools/gates/wp-023/check-evidence.mjs decides):
   SKTR|P023|START mode=<n>
-  SKTR|P023|ready|p3d=<bool> waited=<s>
+  SKTR|P023|ready|p3d=<bool> waited=<s> mode=<n>
+  SKTR|P023|ambience|secs=<s>
   SKTR|P023|line|sec=<L|R|S> key=<line key> v=<variant> wem=<hex> stage=<n> speaker=<ref> vt=<voice type> how=<call>
   SKTR|P023|said|sec=<..> key=<..> v=<..> talked=<bool> secs=<s> said=<HasBeenSaid> ended=<GetStageDone>
   SKTR|DONE|P023|lines=<n>
@@ -299,6 +325,7 @@ GlobalVariable Property Mode Auto Const
 Bool Property QuitWhenDone = True Auto Const
 Float Property ReadyTimeout = 300.0 Auto Const
 Float Property SettleSeconds = 10.0 Auto Const
+Float Property AmbienceSeconds = 8.0 Auto Const
 
 String Property PluginName = "@PLUGIN@" AutoReadOnly
 Float Property GapSeconds = @GAP@ AutoReadOnly
@@ -479,6 +506,8 @@ Event OnQuestInit()
     Utility.Wait(SettleSeconds)
     m = Mode.GetValueInt()
     Log("SKTR|P023|ready|p3d=" + p.Is3DLoaded() + " waited=" + waited + " mode=" + m)
+    Utility.Wait(AmbienceSeconds)
+    Log("SKTR|P023|ambience|secs=" + AmbienceSeconds)
     If m % 2 == 1
         section = "L"
         RunLines()

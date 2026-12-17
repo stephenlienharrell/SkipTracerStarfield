@@ -252,10 +252,38 @@ def patch_file(src, dst, patches_json) -> list:
     return done
 
 
-def verify(items, patches: list, wem_of: dict) -> list:
+def set_global(items, edid: str, value: float) -> float:
+    """Set the value (FLTV, a float32) of the GLOB record named edid; returns the old value. Used by wp023_voice.py run
+    on the session's copy of the deployed plugin (the harness mode: a 'set' after 'coc' in the startup bat never reached
+    the harness on bor b16)."""
+    hits = [r for r in walk(items) if r.sig == b"GLOB" and r.edid() == edid]
+    if len(hits) != 1:
+        raise EsmError("%d GLOB records named %s" % (len(hits), edid))
+    subs = hits[0].subs()
+    k = [i for i, (t, _v) in enumerate(subs) if t == b"FLTV"]
+    if len(k) != 1 or len(subs[k[0]][1]) != 4:
+        raise EsmError("GLOB %s has no single 4-byte FLTV" % edid)
+    old = struct.unpack("<f", subs[k[0]][1])[0]
+    subs[k[0]][1] = struct.pack("<f", float(value))
+    hits[0].set_subs(subs)
+    return old
+
+
+def get_global(items, edid: str) -> float:
+    for r in walk(items):
+        if r.sig == b"GLOB" and r.edid() == edid:
+            for t, v in r.subs():
+                if t == b"FLTV" and len(v) == 4:
+                    return struct.unpack("<f", v)[0]
+    raise EsmError("no GLOB %s with a FLTV" % edid)
+
+
+def verify(items, patches: list, wem_of: dict, speaker_infos=()) -> list:
     """Problems (code, text) of a built-and-patched test plugin: every dnam patch left a DNAM to its target ahead of
     the responses (E_NO_DNAM), every strip left no response (E_RESPONSE_LEFT), every troi left a TROI to its target in
-    the response (E_NO_TROI), and every other INFO's first TRDA holds the WEM File number of voice-files.csv (E_WEM)."""
+    the response (E_NO_TROI), every other INFO's first TRDA holds the WEM File number of voice-files.csv (E_WEM), and
+    every INFO of speaker_infos names a speaker NPC in its ANAM (E_NO_SPEAKER: the CK resolves a response's voice type
+    for the FaceFX compiler from it)."""
     out = []
     stripped = {p["info"] for p in patches if p["op"] == "strip"}
     for p in patches:
@@ -292,6 +320,14 @@ def verify(items, patches: list, wem_of: dict) -> list:
         got = "%08x" % struct.unpack_from("<I", trda[0], 4)[0] if trda and len(trda[0]) >= 8 else None
         if got != wem.lower():
             out.append(("E_WEM", "%s TRDA WEM File %s, voice-files.csv says %s" % (edid, got, wem)))
+    for edid in sorted(set(speaker_infos)):
+        try:
+            rec = find_info(items, edid)
+        except EsmError as e:
+            out.append(("E_MISSING", str(e)))
+            continue
+        if not any(t == b"ANAM" and len(v) == 4 and v != b"\0\0\0\0" for t, v in rec.subs()):
+            out.append(("E_NO_SPEAKER", "%s names no speaker NPC (ANAM)" % edid))
     return out
 
 
@@ -311,7 +347,15 @@ def main(argv=None) -> int:
     v.add_argument("--must-flag", help="positive control: these codes (comma list) must all be reported")
     d = sub.add_parser("dump")
     d.add_argument("--plugin", required=True)
+    m = sub.add_parser("setmode", help="write the harness mode Global into a copy (what wp023_voice.py run does)")
+    m.add_argument("--plugin", required=True), m.add_argument("--value", type=float, required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "setmode":
+        items = load(a.plugin)
+        old = set_global(items, "SkTr_P023_G_Mode", a.value)
+        save(items, a.plugin)
+        print("MODE SET %s -> %s" % (old, get_global(load(a.plugin), "SkTr_P023_G_Mode")))
+        return 0
     if a.cmd == "patch":
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         done = patch_file(a.src, a.out, a.patches)
@@ -323,9 +367,11 @@ def main(argv=None) -> int:
         return 0
     patches = json.loads(Path(a.patches).read_text(encoding="utf-8"))["patches"]
     with open(spec.VOICE_FILES, "r", encoding="utf-8", newline="") as fh:
-        wem_of = {("SkTr_P023_I99_LipFail" if r["line_key"] == spec.LIPFAIL["line_key"] else spec.info_edid(int(r["n"]), r["variant"])):
-                  r["wem_file"] for r in csv.DictReader(fh)}
-    probs = verify(items, patches, wem_of)
+        rows = list(csv.DictReader(fh))
+    name = lambda r: "SkTr_P023_I99_LipFail" if r["line_key"] == spec.LIPFAIL["line_key"] else spec.info_edid(int(r["n"]), r["variant"])
+    wem_of = {name(r): r["wem_file"] for r in rows}
+    speaker_infos = [name(r) for r in rows if not r["voice_type"].startswith("playervoice")]
+    probs = verify(items, patches, wem_of, speaker_infos)
     for c, t in probs:
         print("%s %s" % (c, t))
     if a.must_flag:
@@ -338,7 +384,7 @@ def main(argv=None) -> int:
         return 0
     if probs:
         return 1
-    print("PATCHED PLUGIN OK infos=%d patches=%d" % (len(wem_of), len(patches)))
+    print("PATCHED PLUGIN OK infos=%d patches=%d speakers=%d" % (len(wem_of), len(patches), len(speaker_infos)))
     return 0
 
 

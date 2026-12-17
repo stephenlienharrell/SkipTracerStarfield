@@ -81,6 +81,55 @@ spawn clean up after itself instead).
 Open for WP-048: a grunt killed in a fight stays (as a lootable body) until the engine unloads it; `dbg audit` counts it
 meanwhile. The F-22/P-21 acceptance already says this; the encounter's audit check must allow for bodies.
 
+## Bor run 2 finding (leaf-wp-044.2, 2026-12-17, 18/19; harness fixed, re-run 3 pending)
+
+**B15, `audit phase=after count=1 waited=20` although all four grunts logged `disabled=yes deleted=yes dead=no` and
+the four `[Enc] grunt slot <n> ... disabled and deleted` lines are in the Papyrus log.** The log did not say which
+reference the audit found. Cause hypothesis [INFERRED, with READ support; not PROVEN until re-run 3 lists the refs]:
+**the harness itself still held slot 3's grunt.** In `Run()` the spawn loop's `Actor a` and `ObjectReference inSlot`
+were last set to slot 3's actor, and the gone loop left that actor in a compiler temp (`ARRAYGETELEMENT ::temp19 spawned
+i` for `spawned[i].IsDead()`); setting `spawned[i]` and `spawned` to None did not clear them. [READ: Caprica
+`--dump-asm` of the run-2 harness (commit 899817f): `Run`'s `.localTable` holds `a actor`, `inSlot objectReference`,
+`::temp19 actor`, `::temp15`/`::temp20 objectReference` as function-level locals, so a variable declared inside a
+`While` or `If` block, and every temp, keeps its value until the function returns. The CK's PapyrusCompiler output was
+not dumped; that it allocates locals the same way is INFERRED.] A deleted reference is only removed once nothing
+persists it [REPORTED: the Skyrim/Fallout 4 CK wiki page for `ObjectReference.Delete` says a reference flagged for
+delete is deleted once it is no longer persisted; recalled, not re-read here (the wiki host is not reachable from the
+cloud); READ: plan/01 E-10 "clear every alias, array slot, variable and registration before Delete()"], so a reference held by a running function
+stays in the loaded set and `FindAllReferencesWithKeyword` keeps returning it. One held reference matches `count=1`.
+The other three grunts, held by nothing, were gone within 20 s. Other causes considered and not excluded by run 2's
+log: the engine keeping a deleted reference until the cell detaches, a reference in a combat target list, or the audit
+matching something other than a grunt (the keyword is on the four NPC templates only; no grunt died, so no body or
+dropped item; the quests and base forms are not references). Re-run 3 tells them apart.
+
+Changes (harness only; the shipped `GruntSlots.psc` already holds no reference in a script variable, and its
+`ClearSlot` locals and temps go when it returns):
+- the spawn-to-gone work moved into `Exercise()`, which sets `a`, `inSlot`, `again`, every `spawned[i]` and `spawned`
+  to None and returns before the after audit; `Run()` holds no reference but the player (checked: its `.localTable`
+  has only `p` and one temp of `Game.GetPlayer()`; gate E_RELEASE in `check-harness.mjs`);
+- every audit (before, spawned, after, late) goes through `AuditReport`, which logs one `auditref` line per reference
+  found (FormID, base, `IsDisabled`, `IsDeleted`, `IsDead` for an actor, distance to the player) and splits the raw
+  count into `live` (neither disabled nor deleted), `pending` (deleted, waiting for the engine) and `kept` (disabled
+  only); gate E_AUDIT;
+- the after audit waits up to 60 s (`GoneTimeout`, was 20 s), the figure plan/02 E2 gives for `dbg audit` after an
+  encounter ends; if the raw count is still above the before count, a late audit follows after at most `LateTimeout`
+  = 120 s more, logged as a fact for the next diagnosis (not a gate). No cell change: the session stays windowless and
+  self-quitting with no new travel step.
+
+**Acceptance decision for B15 (not loosened).** The brief allowed B15 to accept `live=0` with the rest `pending`
+(deleted, waiting for the engine) if the design showed that `dbg audit` should count only live leftovers. It does not:
+plan/02 E2 expects "within 60 s of every `[Enc] end`, `dbg audit` reads `spawned_loaded=0`", plan/02 describes `dbg
+audit` as counting "what is really loaded", WP-015's G-13 wants `dbg audit` to find "no ref of ours in any alias or
+variable", and `SkTr:Test:Audit.CountSpawnedLoaded` (WP-006) returns the raw `FindAllReferencesWithKeyword` length. A
+deleted grunt that stays loaded is exactly what those later checks would count. So B15 still requires the raw count
+back to the before count (now within 60 s), and adds: the before and after lines carry the live/pending/kept split,
+one `auditref` line per counted reference, a split that agrees with them, and `live` back to the before value. A
+pending reference is reported by FormID and flagged. If re-run 3 shows deleted grunts still loaded after 60 s with
+nothing of ours holding them, that is an engine fact the plan must answer (a verify package, MASTER-PLAN section 1
+"When a package hits an unknown", or Stephen choosing to count only live refs in `dbg audit`), not something this
+leaf may decide. Handoff, not done here (`scripts/Source/SkTr/Test/Audit.psc` is WP-006's file and `GruntSlots.psc`
+has no audit code): if that decision comes, `CountSpawnedLoaded` should get the same live/pending split.
+
 ## [Proposed] picks (for Stephen)
 
 - **Tier/pool templates.** Tier 1 "Opportunist" (D07): Tracker pool = vanilla Spacer recruit/charger/assault

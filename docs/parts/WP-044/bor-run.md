@@ -7,6 +7,28 @@ all by script, each closing itself; it runs **only after Stephen says "PC free"*
 Kit, and no step needs the screen or computer use. Time: Part A about 25 min (the first .NET restore may take longer),
 Part B about 15 min (SF1Edit 3 x 3 min, one game session about 5 min), Part C about 5 min.
 
+## Re-run 3 (after the bor run 2 audit fix): what to run now
+
+Bor run 2 (commit 899817f) met 18/19; only B15 was unmet (`audit phase=after count=1`, no detail). The fix (see
+`docs/parts/WP-044/grunts.md` "Bor run 2 finding" and `gate-decisions.md`) changes only the dev-only harness: its
+script (the grunts are handled in `Exercise()`, which releases every reference before the after audit; every audit
+lists what it finds) and its plugin spec (`GoneTimeout` 60, new `LateTimeout`). The shipped `GruntSlots.psc` and
+`plugin\records\` are unchanged, so `SkipTracer.esm`, `SkipTracer - Main.ba2` of run 2 and all A1-A3 and B1 evidence
+stay valid: A1, A2, **A3** (`tools\build.ps1 -SkipXEdit`) and B1 are **not** run again. Run, in this order, every
+command of:
+
+1. **A0** (fetch and fast-forward `wp-044-grunts`);
+2. **A4** (harness plugin rebuilt with the new property, harness script recompiled);
+3. **A5** (deploy: the run-2 package again, and the new harness into `SkTr-Harness044`);
+4. **B2** only of Part B, after Stephen says "PC free" (one game session, about 6 min; up to 3 min more only if the
+   after audit still counts something);
+5. **C1, C2, C3** (C3's commit message: `WP-044 leaf-wp-044.2 (bor): re-run 3 after the audit fix`).
+
+Report C3's met/unmet line. Expected: `audit phase=after count=0 live=0 pending=0 kept=0` with no `auditref|phase=after`
+line. If B15 is still unmet, report every `SKTR|H044|auditref|phase=after` and `phase=late` line and the `audit`
+lines of `tests\gates\WP-044\evidence\session\SkTr_Harness044.user.log` (they name each reference still found, its
+base, whether it is disabled, deleted or dead, and its distance; compare its FormID with the four spawn lines).
+
 ## Re-run 2 (after the bor run 1 fixes): what to run now
 
 Bor run 1 (commit 0a5a3b3) met 16/19; B11, B14 and B15 were unmet. The fixes (branch `wp-044-grunts`, see
@@ -56,8 +78,9 @@ the lists), so it is **not** active in `SkTr-dev` during the SF1Edit steps. Ever
   each actor is, makes each grunt essential (the Tracker-side and Fleet-side grunts are enemies, D64, and fight at the
   player; in run 1 one was killed, and a dead grunt is left to the engine by design, P-21, so the living-grunt cleanup
   needs four living grunts), checks the suits, the "dbg audit" count by `SkTr_KW_Spawned`, that a filled slot refuses a second
-  spawn, then `CleanupAll()` and logs that every slot is empty and every grunt disabled and deleted, then the audit
-  count again. It quits the game by itself.
+  spawn, then `CleanupAll()` and logs that every slot is empty and every grunt disabled and deleted, then (holding no
+  grunt any more) the audit again, with every reference it finds listed (`auditref`) and split into live, pending
+  (deleted) and kept (disabled). It quits the game by itself.
 
 ## Part A: windowless, about 25 min
 
@@ -165,7 +188,8 @@ node tools\gates\wp-044\check-session.mjs --part after
 ```
 Each prints its OK line or `FAIL` lines naming what the log shows. A FAIL is a finding to report, not a reason to edit
 anything: `suits` (SetOutfit of both outfits while disabled), `audit` (FindAllReferencesWithKeyword sees keywords of the actor's base)
-and `after` (deleted refs leave the loaded set within GoneTimeout) test engine behaviour the cloud could not read.
+and `after` (deleted refs leave the loaded set within GoneTimeout, 60 s, once nothing holds them; the after audit lists
+every reference it still finds) test engine behaviour the cloud could not read.
 Gates: B10, B11, B12, B13, B14, B15.
 
 ### C2 Hygiene of the evidence (public repo) and the record rules on bor's planner

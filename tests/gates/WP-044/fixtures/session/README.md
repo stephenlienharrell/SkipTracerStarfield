@@ -10,3 +10,9 @@ every part must be flagged. `node tools/gates/wp-044/check-session.mjs --control
 it must be flagged in exactly `suits` (the Crimson Fleet grunts did not wear their suit), `cleanup` (slot 3 left
 behind) and `after` (audit count 1). The look and gone lines of the other fixtures carry the fields the harness added
 after that run (helmet, p3d, combat, dead); the checker decides on the same fields as before.
+
+Since bor run 2 every audit lists what it finds (`auditref` lines) and its line carries `live`, `pending` and `kept`;
+the hand-written logs carry them. `bad-after.user.log` keeps one grunt live after cleanup (flagged), and
+`after-pending.user.log` has live=0 with one deleted grunt still counted, which is flagged too (B15 is not loosened to
+live=0: `docs/parts/WP-044/gate-decisions.md`). `bor-run2.user.log` is the real harness log of the second bor session
+(commit 899817f), flagged in exactly `after` (count 1, no detail).

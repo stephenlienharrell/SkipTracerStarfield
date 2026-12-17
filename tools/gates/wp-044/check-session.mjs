@@ -13,14 +13,22 @@
 //     refill   refill slot=0 refused=yes filled=4 (a filled slot is never overwritten, D24) -> "REFILL REFUSED OK"
 //     cleanup  cleanup removed=4 filled=0; four gone lines aliasempty=yes disabled=yes deleted=yes; quest stopped
 //              (running=false); DONE slots=4 spawned=4 gone=4                  -> "CLEANUP GONE OK removed=4 gone=4"
-//     after    audit phase=after count == count(before) (nothing of ours is left loaded)
-//              -> "AUDIT AFTER OK before=<n> after=<n> waited=<s>"
+//     after    the after audit (taken once the harness holds no grunt, at most GoneTimeout = 60 s after cleanup) lists
+//              what it finds: before and after carry count, live, pending and kept, there is one auditref line per
+//              counted reference and the split agrees with their disabled/deleted fields; then live == live(before)
+//              (no grunt of ours is still in the world) AND the raw count == count(before): a deleted reference that is
+//              still loaded is counted by dbg audit (plan/02 E2: within 60 s of an encounter's end dbg audit reads 0),
+//              so pending refs are reported by FormID and flagged, not accepted (docs/parts/WP-044/grunts.md "Bor run
+//              2 finding"); a late audit line, when present, is quoted in the finding
+//              -> "AUDIT AFTER OK before=<n> after=<n> live=<n> pending=<n> kept=<n> waited=<s>"
 //   --must-flag        positive control: exit 0 + "SESSION CONTROL FLAGGED part=<p>" only when that part has findings
 //   --controls         runs every part on tests/gates/WP-044/fixtures/session/good.user.log (must pass) and on its
 //                      bad-<part>.user.log (must be flagged), plus incomplete.user.log (no DONE: every part flagged)
 //                      and the real log of bor run 1 (fixtures/session/bor-run1.user.log: the Fleet suits not worn, slot 3
-//                      left behind, audit after=1) must be flagged in exactly suits, cleanup and after
-//                      -> "SESSION CONTROLS FLAGGED <k>/<k> good=pass incomplete=flagged bor1=suits,cleanup,after"
+//                      left behind, audit after=1) must be flagged in exactly suits, cleanup and after; the real log
+//                      of bor run 2 (fixtures/session/bor-run2.user.log: audit after=1 with no detail) and
+//                      after-pending.user.log (live=0 but one deleted grunt still counted) in exactly after
+//                      -> "SESSION CONTROLS FLAGGED <k>/<k> good=pass incomplete=flagged bor1=suits,cleanup,after bor2=after pending=after"
 import path from "node:path";
 import { existsSync } from "node:fs";
 import { readText, fromRoot, opt, has, finish } from "./lib.mjs";
@@ -30,7 +38,7 @@ const is = (v, w) => typeof v === "string" && v.toLowerCase() === w.toLowerCase(
 const kv = (s) => Object.fromEntries([...s.matchAll(/(\w+)=((?:\[[^\]]*\])|\S+)/g)].map((m) => [m[1], m[2]]));
 
 export function parseLog(text) {
-  const ev = { start: false, done: null, ready: null, forms: null, quest: null, audit: {}, spawn: {}, look: {}, refill: null, cleanup: null, gone: {}, stop: null };
+  const ev = { start: false, done: null, ready: null, forms: null, quest: null, audit: {}, auditref: {}, spawn: {}, look: {}, refill: null, cleanup: null, gone: {}, stop: null };
   for (const line of text.split(/\r?\n/)) {
     if (/SKTR\|H044\|START\b/.test(line)) ev.start = true;
     const d = /SKTR\|DONE\|H044\|(.*)$/.exec(line);
@@ -40,6 +48,7 @@ export function parseLog(text) {
     const f = kv(m[2]);
     if (["spawn", "look", "gone"].includes(m[1])) ev[m[1]][f.slot] = f;
     else if (m[1] === "audit") ev.audit[f.phase] = f;
+    else if (m[1] === "auditref") (ev.auditref[f.phase] = ev.auditref[f.phase] || []).push(f);
     else if (m[1] in ev) ev[m[1]] = f;
   }
   return ev;
@@ -102,9 +111,27 @@ export function judge(ev, part) {
   }
   if (part === "after") {
     const b = ev.audit.before, a = ev.audit.after;
+    const SPLIT = ["count", "live", "pending", "kept"];
     if (!b || !a) f.push("no audit before/after line");
-    else if (num(a.count) !== num(b.count)) f.push(`audit after=${a.count}, before=${b.count}: refs with SkTr_KW_Spawned are still loaded after ${a.waited}s`);
-    return { f, token: `AUDIT AFTER OK before=${b ? b.count : "?"} after=${a ? a.count : "?"} waited=${a ? a.waited : "?"}` };
+    else {
+      for (const [ph, l] of [["before", b], ["after", a]]) {
+        const miss = SPLIT.filter((k) => !Number.isInteger(num(l[k])));
+        if (miss.length) f.push(`audit ${ph} count=${l.count} has no ${miss.join("/")}: the audit must split live/pending/kept and list what it finds`);
+      }
+      const refs = ev.auditref.after || [];
+      const st = (r) => (is(r.deleted, "yes") ? "pending" : is(r.disabled, "yes") ? "kept" : "live");
+      if (refs.length !== num(a.count)) f.push(`audit after count=${a.count} but ${refs.length} auditref lines`);
+      for (const k of ["live", "pending", "kept"]) {
+        const n = refs.filter((r) => st(r) === k).length;
+        if (a[k] !== undefined && n !== num(a[k])) f.push(`audit after ${k}=${a[k]} but ${n} auditref lines say ${k}`);
+      }
+      if (a.live !== undefined && num(a.count) !== num(a.live) + num(a.pending) + num(a.kept)) f.push(`audit after count=${a.count} != live+pending+kept`);
+      const show = (k) => refs.filter((r) => st(r) === k).map((r) => `${r.ref} base=${r.base} dist=${r.dist}`).join("; ");
+      const late = ev.audit.late ? ` (late audit after ${ev.audit.late.waited}s: count=${ev.audit.late.count} live=${ev.audit.late.live} pending=${ev.audit.late.pending})` : "";
+      if (a.live !== undefined && b.live !== undefined && num(a.live) !== num(b.live)) f.push(`audit after live=${a.live}, before=${b.live}: a ref with SkTr_KW_Spawned is still in the world, neither disabled nor deleted: ${show("live")}${late}`);
+      if (num(a.count) !== num(b.count)) f.push(`audit after count=${a.count}, before=${b.count} after ${a.waited}s (live=${a.live ?? "?"} pending=${a.pending ?? "?"} kept=${a.kept ?? "?"}): dbg audit still counts ${show("pending") || show("kept") || "refs it did not list"}${late}; a deleted ref still loaded is not accepted (plan/02 E2: dbg audit reads 0 within 60 s)`);
+    }
+    return { f, token: `AUDIT AFTER OK before=${b ? b.count : "?"} after=${a ? a.count : "?"} live=${a ? a.live : "?"} pending=${a ? a.pending : "?"} kept=${a ? a.kept : "?"} waited=${a ? a.waited : "?"}` };
   }
   throw new Error("unknown part " + part);
 }
@@ -127,7 +154,14 @@ if (has("--controls")) {
   const bor1Parts = PARTS.filter((p) => judge(bor1, p).f.length);
   console.log(`CONTROL bor-run1 flagged=${bor1Parts.join(",") || "none"}`);
   if (bor1Parts.join() !== "suits,cleanup,after") fails.push(`bor-run1.user.log flagged in ${bor1Parts.join(",") || "nothing"}, want suits,cleanup,after`);
-  finish(fails, `SESSION CONTROLS FLAGGED ${flagged}/${PARTS.length} good=${goodOk ? "pass" : "flagged"} incomplete=${incOk ? "flagged" : "pass"} bor1=${bor1Parts.join(",")}`);
+  const only = {};
+  for (const [k, n] of [["bor2", "bor-run2.user.log"], ["pending", "after-pending.user.log"]]) {
+    const ev = parseLog(readText(FIX(n)));
+    only[k] = PARTS.filter((p) => judge(ev, p).f.length).join(",");
+    console.log(`CONTROL ${n} flagged=${only[k] || "none"}${only[k] ? ": " + judge(ev, "after").f.join("; ") : ""}`);
+    if (only[k] !== "after") fails.push(`${n} flagged in ${only[k] || "nothing"}, want after`);
+  }
+  finish(fails, `SESSION CONTROLS FLAGGED ${flagged}/${PARTS.length} good=${goodOk ? "pass" : "flagged"} incomplete=${incOk ? "flagged" : "pass"} bor1=${bor1Parts.join(",")} bor2=${only.bor2} pending=${only.pending}`);
 } else {
   const logFile = path.resolve(opt("--log", fromRoot("tests", "gates", "WP-044", "evidence", "session", "SkTr_Harness044.user.log")));
   if (!existsSync(logFile)) finish([`no user log at ${path.basename(logFile)}`], "");

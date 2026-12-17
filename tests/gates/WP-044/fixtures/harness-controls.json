@@ -1,6 +1,6 @@
 {
  "format": "sktr-wp044-harness-controls/1",
- "note": "Positive controls of tools/gates/wp-044/check-harness.mjs --controls: one committed edit each of the harness spec (yamlEdit) or script (pscEdit), first occurrence. Each must be flagged with its expect code; 'clean' must pass.",
+ "note": "Positive controls of tools/gates/wp-044/check-harness.mjs --controls: one committed edit each of the harness spec (yamlEdit) or script (pscEdit), first occurrence. Each must be flagged with its expect code; 'clean' must pass. A fixture may give pscFile (a whole script) instead of pscEdit, and a list of codes that must all be flagged.",
  "fixtures": [
   {
    "id": "lock-id",
@@ -109,6 +109,60 @@
     "find": " + \" deleted=\" + YesNo(del) + \" dead=\" + YesNo(spawned[i].IsDead()))",
     "replace": " + \" deleted=\" + YesNo(del))"
    }
+  },
+  {
+   "id": "audit-no-deleted",
+   "expect": "E_AUDIT",
+   "why": "the auditref line does not say whether the reference is deleted",
+   "pscEdit": {
+    "find": "\" deleted=\" + YesNo(del) + \" dead=\" + dead",
+    "replace": "\" dead=\" + dead"
+   }
+  },
+  {
+   "id": "audit-no-split",
+   "expect": "E_AUDIT",
+   "why": "the audit line logs only the raw count (no live/pending/kept)",
+   "pscEdit": {
+    "find": "\" count=\" + n + \" live=\" + live + \" pending=\" + pending + \" kept=\" + kept + asExtra)",
+    "replace": "\" count=\" + n + asExtra)"
+   }
+  },
+  {
+   "id": "held-in-run",
+   "expect": "E_RELEASE",
+   "why": "Run() keeps a grunt in a variable of its own across the after audit (the bor run 2 shape)",
+   "pscEdit": {
+    "find": "\tInt nGone = Exercise(",
+    "replace": "\tActor held = gs.SpawnGrunt(0, gs.TIER_1, gs.POOL_TRACKER, p)\n\tInt nGone = Exercise("
+   }
+  },
+  {
+   "id": "no-release-array",
+   "expect": "E_RELEASE",
+   "why": "Exercise() leaves the grunts in spawned[]",
+   "pscEdit": {
+    "find": "\t\tspawned[i] = None\n",
+    "replace": ""
+   }
+  },
+  {
+   "id": "no-release-local",
+   "expect": "E_RELEASE",
+   "why": "Exercise() leaves the last grunt in the loop-local a",
+   "pscEdit": {
+    "find": "\t\ta = None\n",
+    "replace": ""
+   }
+  },
+  {
+   "id": "bor-run2-harness",
+   "expect": [
+    "E_AUDIT",
+    "E_RELEASE"
+   ],
+   "why": "the harness exactly as bor run 2 ran it (commit 899817f): the after audit counted while Run() held slot 3's grunt, and it logged no detail",
+   "pscFile": "tests/gates/WP-044/fixtures/SkTr_Harness044-bor-run2.psc.txt"
   },
   {
    "id": "clean",

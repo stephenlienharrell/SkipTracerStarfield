@@ -2,7 +2,7 @@
 [12/17/2026 - 10:00:01 AM] SKTR|H044|ready|p3d=true waited=6.500000
 [12/17/2026 - 10:00:02 AM] SKTR|H044|forms|quest=[SkTr:Encounters:GruntSlots <SkTr_Test_GruntSlots (FD010B11)>] slots=[SkTr:Encounters:GruntSlots <SkTr_Test_GruntSlots (FD010B11)>] kw=[Keyword <SkTr_KW_Spawned (FD010A14)>] kwt1=[Keyword <SkTr_KW_GruntTier1 (FD010B00)>] kwt2=[Keyword <SkTr_KW_GruntTier2 (FD010B01)>] factr=[Faction <SkTr_Fac_TrackerHunters (FD010B02)>] facfl=[Faction <SkTr_Fac_FleetHunters (FD010B03)>] armtr=[Armor <(FD005441)>] armfl=[Armor <(001ED06D)>]
 [12/17/2026 - 10:00:03 AM] SKTR|H044|quest|started=true running=true filled=0
-[12/17/2026 - 10:00:04 AM] SKTR|H044|audit|phase=before count=0
+[12/17/2026 - 10:00:04 AM] SKTR|H044|audit|phase=before count=0 live=0 pending=0 kept=0
 [12/17/2026 - 10:00:05 AM] SKTR|H044|spawn|slot=0 tier=1 pool=tracker actor=[Actor < (FF000000)>] got=yes inslot=yes kw=yes tierkw=yes otherkw=no fac=yes enabled=yes base=[ActorBase <SkTr_Grunt_T1_Tracker (FD010B0B)>] want=[ActorBase <SkTr_Grunt_T1_Tracker (FD010B0B)>] lvlbase=[ActorBase < (FF000010)>]
 [12/17/2026 - 10:00:06 AM] SKTR|H044|spawn|slot=1 tier=1 pool=fleet actor=[Actor < (FF000001)>] got=yes inslot=yes kw=yes tierkw=yes otherkw=no fac=yes enabled=yes base=[ActorBase <SkTr_Grunt_T1_Fleet (FD010B0C)>] want=[ActorBase <SkTr_Grunt_T1_Fleet (FD010B0C)>] lvlbase=[ActorBase < (FF000011)>]
 [12/17/2026 - 10:00:07 AM] SKTR|H044|spawn|slot=2 tier=2 pool=tracker actor=[Actor < (FF000002)>] got=yes inslot=yes kw=yes tierkw=yes otherkw=no fac=yes enabled=yes base=[ActorBase <SkTr_Grunt_T2_Tracker (FD010B0D)>] want=[ActorBase <SkTr_Grunt_T2_Tracker (FD010B0D)>] lvlbase=[ActorBase < (FF000012)>]
@@ -11,13 +11,20 @@
 [12/17/2026 - 10:00:10 AM] SKTR|H044|look|slot=1 suit=yes item=[Armor <(001ED06D)>] helmet=yes p3d=yes combat=yes dead=no
 [12/17/2026 - 10:00:11 AM] SKTR|H044|look|slot=2 suit=yes item=[Armor <(FD005441)>] helmet=none p3d=yes combat=yes dead=no
 [12/17/2026 - 10:00:12 AM] SKTR|H044|look|slot=3 suit=yes item=[Armor <(001ED06D)>] helmet=yes p3d=yes combat=yes dead=no
-[12/17/2026 - 10:00:13 AM] SKTR|H044|audit|phase=spawned count=4 filled=4
+[12/17/2026 - 10:00:13 AM] SKTR|H044|auditref|phase=spawned i=0 ref=[Actor < (FF000000)>] base=[ActorBase <SkTr_Grunt_T1_Tracker (FD010B0B)>] disabled=no deleted=no dead=no dist=100.000000
+[12/17/2026 - 10:00:13 AM] SKTR|H044|auditref|phase=spawned i=1 ref=[Actor < (FF000001)>] base=[ActorBase <SkTr_Grunt_T1_Fleet (FD010B0C)>] disabled=no deleted=no dead=no dist=120.000000
+[12/17/2026 - 10:00:13 AM] SKTR|H044|auditref|phase=spawned i=2 ref=[Actor < (FF000002)>] base=[ActorBase <SkTr_Grunt_T2_Tracker (FD010B0D)>] disabled=no deleted=no dead=no dist=140.000000
+[12/17/2026 - 10:00:13 AM] SKTR|H044|auditref|phase=spawned i=3 ref=[Actor < (FF000003)>] base=[ActorBase <SkTr_Grunt_T2_Fleet (FD010B0E)>] disabled=no deleted=no dead=no dist=160.000000
+[12/17/2026 - 10:00:13 AM] SKTR|H044|audit|phase=spawned count=4 live=4 pending=0 kept=0 filled=4
 [12/17/2026 - 10:00:14 AM] SKTR|H044|refill|slot=0 refused=yes filled=4
 [12/17/2026 - 10:00:15 AM] SKTR|H044|cleanup|removed=4 filled=0
 [12/17/2026 - 10:00:16 AM] SKTR|H044|gone|slot=0 aliasempty=yes disabled=yes deleted=yes dead=no
 [12/17/2026 - 10:00:17 AM] SKTR|H044|gone|slot=1 aliasempty=yes disabled=yes deleted=yes dead=no
 [12/17/2026 - 10:00:18 AM] SKTR|H044|gone|slot=2 aliasempty=yes disabled=yes deleted=yes dead=no
 [12/17/2026 - 10:00:19 AM] SKTR|H044|gone|slot=3 aliasempty=yes disabled=yes deleted=yes dead=no
-[12/17/2026 - 10:00:20 AM] SKTR|H044|audit|phase=after count=2 waited=2.000000
+[12/17/2026 - 10:00:20 AM] SKTR|H044|auditref|phase=after i=0 ref=[Actor < (FF000003)>] base=[ActorBase <SkTr_Grunt_T2_Fleet (FD010B0E)>] disabled=no deleted=no dead=no dist=140.000000
+[12/17/2026 - 10:00:20 AM] SKTR|H044|audit|phase=after count=1 live=1 pending=0 kept=0 waited=60.000000
+[12/17/2026 - 10:00:20 AM] SKTR|H044|auditref|phase=late i=0 ref=[Actor < (FF000003)>] base=[ActorBase <SkTr_Grunt_T2_Fleet (FD010B0E)>] disabled=no deleted=no dead=no dist=140.000000
+[12/17/2026 - 10:00:20 AM] SKTR|H044|audit|phase=late count=1 live=1 pending=0 kept=0 waited=180.000000
 [12/17/2026 - 10:00:21 AM] SKTR|H044|stop|running=false
 [12/17/2026 - 10:00:22 AM] SKTR|DONE|H044|slots=4 spawned=4 gone=4

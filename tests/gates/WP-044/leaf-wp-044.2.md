@@ -86,7 +86,7 @@ WP-044 acceptance -> gate (MASTER-PLAN WP-044 block, copied whole into leaf-wp-0
   EXPECT: CLEANUP GONE OK removed=4 gone=4
   EVIDENCE: automatic-evidence=v1; definition-sha256=af849e1f6b28c53f67421eed65a4f4d52565a969855a5c35cdf1b195dc123021; exit=0; EXPECT=matched; output-sha256=8dbcd35aa739970328f4ade073d22e14d97df3ce8d944c25017cff022b6642b3; output-bytes=33; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\repo; path=a361084ff693/19 entries
 
-- [ ] B15: after cleanup the audit count of SkTr_KW_Spawned references is back to the count before the spawns (nothing of ours left loaded)
+- [ ] B15: after cleanup, with no harness variable holding a grunt, the after audit lists every SkTr_KW_Spawned reference it finds (auditref: FormID, base, disabled, deleted, dead, distance) with a live/pending/kept split that agrees with them, live is back to the before value, and within 60 s the raw count is back to the count before the spawns (nothing of ours left loaded; a deleted ref still loaded is flagged, not accepted: docs/parts/WP-044/gate-decisions.md)
   CHECK: node tools/gates/wp-044/check-session.mjs --part after
   EXPECT: AUDIT AFTER OK
   EVIDENCE: pending

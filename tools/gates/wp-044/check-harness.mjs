@@ -14,12 +14,22 @@
 //   E_CALLS       the script spawns through GruntSlots.SpawnGrunt for tier 1 and tier 2 of both pools, checks
 //                 HasKeyword, IsInFaction, IsEquipped, the alias reference, a refill of a filled slot, CleanupAll,
 //                 IsDisabled, IsDeleted, the keyword audit (FindAllReferencesWithKeyword), and quits (Debug.QuitGame)
+//   E_AUDIT       the audit lists what it finds (bor run 2 logged only a count): AuditReport logs one auditref line per
+//                 reference (ref, base, IsDisabled, IsDeleted, IsDead, distance to the player) and the audit line splits
+//                 the raw count into live/pending/kept; the before, spawned and after audits go through it
+//   E_RELEASE     no harness variable holds a grunt at the after audit (bor run 2: Run() still held slot 3's grunt in
+//                 the loop-local a, inSlot and a compiler temp, which live until the function returns): Run() declares
+//                 no Actor/ObjectReference variable but the player p and never spawns; the spawn-to-gone work is in
+//                 Exercise(), called before the after audit, which sets a, inSlot, again, spawned[i] and spawned to None;
+//                 AuditReport clears r and found
 //   E_UI          no Debug.Notification or Debug.MessageBox (console-safe UI)
 //   E_FAIL_WORD   no string literal holds the word FAIL (tools/pc/sktr_game.py reads it as a harness failure)
 //   E_DONE        the DONE line is SKTR|DONE|H044|slots=..spawned=..gone=.. (wp044_runs.py DONE_RE)
 // (default) -> "HARNESS STATIC OK ids=<n> props=<n> slots=4"
 // --controls: tests/gates/WP-044/fixtures/harness-controls.json, one committed edit each of the spec or the script;
-//             each must be flagged with its code, the clean one must pass -> "HARNESS CONTROLS FLAGGED <k>/<k> clean=pass"
+//             each must be flagged with its code, the clean one must pass; a fixture may instead give pscFile, a whole
+//             script (the harness exactly as bor run 2 ran it must be flagged E_AUDIT and E_RELEASE)
+//             -> "HARNESS CONTROLS FLAGGED <k>/<k> clean=pass"
 import { makePlan, byEdid, readText, fromRoot, loadJson, has, finish, properties, HARNESS_DIR } from "./lib.mjs";
 
 const H = (...p) => fromRoot(...HARNESS_DIR.split("/"), ...p);
@@ -71,6 +81,23 @@ export function judgeHarness({ yaml, psc, cfg, hlock, lock, plan, runner }) {
   if (!/If a != None\s*\n\s*a\.SetEssential\(True\)/.test(code)) f.push(["E_ALIVE", "a spawned grunt is not made essential right after its spawn"]);
   if (!/SKTR\|H044\|gone\|slot=" \+ i \+ " aliasempty=" \+ YesNo\(aliasEmpty\) \+ " disabled=" \+ YesNo\(dis\) \+ " deleted=" \+ YesNo\(del\) \+ " dead=" \+ YesNo\(spawned\[i\]\.IsDead\(\)\)/.test(code)) f.push(["E_ALIVE", "the gone line does not log IsDead"]);
   if (!/" dead=" \+ YesNo\(spawned\[i\]\.IsDead\(\)\)\)\s*\n\s*Else\s*\n\s*Line\("SKTR\|H044\|look/.test(code)) f.push(["E_ALIVE", "the look line does not log IsDead"]);
+  const fn = Object.fromEntries([...code.matchAll(/^[ \t]*(?:[\w:]+(?:\[\])?[ \t]+)?Function[ \t]+(\w+)\(([\s\S]*?)^[ \t]*EndFunction/gm)].map((m) => [m[1], m[2]]));
+  const rep = fn.AuditReport || "";
+  for (const [re, what] of [
+    [/"SKTR\|H044\|auditref\|phase=" \+ asPhase \+ " i=" \+ j \+ " ref=" \+ r \+ " base=" \+ r\.GetBaseObject\(\) \+ " disabled=" \+ YesNo\(dis\) \+ " deleted=" \+ YesNo\(del\) \+ " dead=" \+ dead \+ " dist=" \+ p\.GetDistance\(r\)\)/, "an auditref line with ref, base, disabled, deleted, dead and distance"],
+    [/Bool dis = r\.IsDisabled\(\)\s*\n\s*Bool del = r\.IsDeleted\(\)/, "IsDisabled/IsDeleted read on each found reference"],
+    [/dead = YesNo\(ra\.IsDead\(\)\)/, "IsDead on each found actor"],
+    [/"SKTR\|H044\|audit\|phase=" \+ asPhase \+ " count=" \+ n \+ " live=" \+ live \+ " pending=" \+ pending \+ " kept=" \+ kept \+ asExtra\)/, "the audit line with count, live, pending and kept"],
+    [/FindAllReferencesWithKeyword\(akKw, AuditRadius\)/, "the keyword audit"],
+  ]) if (!re.test(rep)) f.push(["E_AUDIT", `AuditReport lacks ${what}`]);
+  for (const ph of ["before", "spawned", "after"]) if (!new RegExp(`AuditReport\\(kw, "${ph}"`).test(code)) f.push(["E_AUDIT", `the ${ph} audit does not go through AuditReport`]);
+  const run = fn.Run || "", ex = fn.Exercise || "";
+  for (const m of run.matchAll(/\b(?:Actor|ObjectReference)(?:\[\])?[ \t]+(\w+)/g)) if (m[1] !== "p" || !/Actor p = Game\.GetPlayer\(\)/.test(run)) f.push(["E_RELEASE", `Run() declares the reference variable ${m[1]}`]);
+  if (/SpawnGrunt\(|spawned\[/.test(run)) f.push(["E_RELEASE", "Run() spawns or reads spawned[]: the grunts must be handled in Exercise()"]);
+  const ix = run.indexOf("= Exercise("), ia = run.indexOf('AuditReport(kw, "after"');
+  if (ix < 0 || ia < 0 || ix > ia) f.push(["E_RELEASE", "Run() does not call Exercise() before the after audit"]);
+  for (const r of [/\n\s*a = None\n/, /\n\s*inSlot = None\n/, /\n\s*again = None\n/, /\n\s*spawned\[i\] = None\n/, /\n\s*spawned = None\n/]) if (!r.test(ex)) f.push(["E_RELEASE", `Exercise() never sets ${r.source.replace(/\\[ns]\*?|\\/g, "").trim()}`]);
+  for (const r of [/\n\s*r = None\n/, /\n\s*found = None\n/]) if (!r.test(rep)) f.push(["E_RELEASE", `AuditReport never sets ${r.source.replace(/\\[ns]\*?|\\/g, "").trim()}`]);
   if (/Debug\.(Notification|MessageBox)/.test(code)) f.push(["E_UI", "Debug.Notification or MessageBox"]);
   for (const s of psc.matchAll(/"([^"\n]*)"/g)) if (/\bFAIL\b/i.test(s[1])) f.push(["E_FAIL_WORD", `string literal holds FAIL: ${s[1]}`]);
   if (!psc.includes('Line("SKTR|DONE|H044|slots=" + SLOTS + " spawned=" + nSpawned + " gone=" + nGone)') || !/DONE_RE = r"SKTR\\\|DONE\\\|H044\\\|"/.test(runner)) f.push(["E_DONE", "DONE line or runner DONE_RE changed"]);
@@ -83,7 +110,7 @@ function inputs(edit = {}) {
   if (p.error) throw new Error(p.error);
   return {
     yaml: apply(readText(H("records", "harness044.yaml")), edit.yamlEdit, "yaml"),
-    psc: apply(readText(H("SkTr_Harness044.psc")).replace(/\r\n/g, "\n"), edit.pscEdit, "psc"), // .psc is CRLF in a checkout
+    psc: apply(readText(edit.pscFile ? fromRoot(...edit.pscFile.split("/")) : H("SkTr_Harness044.psc")).replace(/\r\n/g, "\n"), edit.pscEdit, "psc"), // .psc is CRLF in a checkout
     cfg: loadJson(`${HARNESS_DIR}/records.config.json`), hlock: loadJson(`${HARNESS_DIR}/formids.lock.json`),
     lock: loadJson("plugin/records/formids.lock.json"), plan: p.plan,
     runner: readText(fromRoot("tests", "gates", "WP-044", "bor", "wp044_runs.py")),
@@ -104,6 +131,8 @@ if (!has("--controls")) {
     try {
       const codes = judgeHarness(inputs(m)).findings.map((x) => x[0]);
       console.log(`CONTROL ${m.id} expect=${m.expect} got=${[...new Set(codes)].join(",") || "pass"}`);
+      const want = [].concat(m.expect);
+      if (want.length > 1) { n++; if (want.every((c) => codes.includes(c))) flagged++; else fails.push(`${m.id}: expected ${want}, got ${codes.join(",") || "nothing"}`); continue; }
       if (m.expect === "pass") { clean = codes.length ? "flagged" : "pass"; if (codes.length) fails.push(`${m.id} flagged ${codes}`); }
       else { n++; if (codes.includes(m.expect)) flagged++; else fails.push(`${m.id}: expected ${m.expect}, got ${codes.join(",") || "nothing"}`); }
     } catch (e) { fails.push(`${m.id}: ${e.message}`); }

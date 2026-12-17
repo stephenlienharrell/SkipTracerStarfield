@@ -1,0 +1,25 @@
+{
+ "commit": "18bfb95aacf4e977c1373a88ec31c74c51d0d670",
+ "format": "sktr-wp021-deploy/1",
+ "harness_mod": "SkTr-Harness021",
+ "harness_pex_sha256": "aaa9402664f1a41f40ebbc52c9993eb66aeb366602958fdfaa283b71e64db123",
+ "profile": "SkTr-dev",
+ "profile_after": "-",
+ "proto_esm_sha256": "08fa5432fedd9b2bc2325334afdae2ab5df7771d743c1b36711e552d78ac7dd4",
+ "proto_mod": "SkTr-Proto-WP021",
+ "proto_pex_sha256": "148de9c5a7a44d19e56cd9ae1a554bf67847afb0c58f6e12fa29ac7ddfca9940",
+ "recorded_utc": "2026-12-11T00:00:00Z",
+ "summary": "build-summary-tag.json",
+ "summary_zip_sha256": "0540d5ea65c0a6c762c4bfbe7379e8d1aa491a2827f53a2c0e9b1eed072c0472",
+ "tag": "wp007-build-test-1",
+ "v0_esm_sha256": "f5b0482b14761df90f48794a4c0a7a04810f2e880174c9cfa0e58be8e9099acd",
+ "v0_files": [
+  "SkipTracer - Main.ba2  1234  a16370a54feb9f4668fcb16e7edb54b0582b28110d90a276d710996ad3866d4d",
+  "SkipTracer.esm  2000  f5b0482b14761df90f48794a4c0a7a04810f2e880174c9cfa0e58be8e9099acd",
+  "PLUGINS_ENABLED=SkipTracer.esm"
+ ],
+ "v0_loose_pex": [],
+ "v0_mod": "SkipTracer-v0",
+ "zip": "SkipTracer-wp007-build-test-1.zip",
+ "zip_sha256": "0540d5ea65c0a6c762c4bfbe7379e8d1aa491a2827f53a2c0e9b1eed072c0472"
+}

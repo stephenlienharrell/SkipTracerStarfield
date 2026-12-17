@@ -1,0 +1,24 @@
+[05:30:38] SkTr_Harness021 log opened (PC-64)
+[05:30:38] SKTR|H021|START session=make-b mode=MAKE_CLEAN when=Start made_by= save=SkTr021_B method=byname
+[05:30:38] SKTR|H021|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:30:38] SKTR|H021|core-present|PASS skiptracer.esm
+[05:30:38] SKTR|H021|proto-present|PASS sktr_proto_wp021.esm
+[05:30:38] SKTR|H021|core-form|PASS id=2048
+[05:30:38] SKTR|H021|homeship-quest|PASS id=95394
+[05:30:44] SKTR|H021|homeship-given|PASS ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>]
+[05:30:44] SKTR|H021|proto-forms|PASS quest=[SkTr_Proto021_Enc <SkTr_Proto021_Enc (FD090804)>] slot=[Quest <SkTr_Proto021_Slot (FD090805)>] state=[GlobalVariable <SkTr_Proto021_G_State (FD090803)>] cmd=[GlobalVariable <SkTr_Proto021_G_Cmd (FD090802)>]
+[05:30:45] SKTR|H021|proto-start|PASS started=true running=true
+[05:30:47] SKTR|H021|core-running|PASS quest=[SkTr:CoreQuest <SkTr_Core (FD080800)>]
+[05:30:47] SKTR|H021|encounter-live|PASS state=1 waited=2.000000
+[05:30:47] SKTR|H021|aliases-filled|PASS vanilla_id=-16645038 own_id=-16645029
+[05:30:47] SKTR|H021|REC|Actor|tag=Live role=vanilla-base id=-16645038 known=1 exists=1 ref=[Actor < (FF020452)>] deleted=false disabled=false loaded3d=true dead=false cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase < (0006631A)>]
+[05:30:47] SKTR|H021|REC|Actor|tag=Live role=own-base id=-16645029 known=1 exists=1 ref=[Actor < (FF02045B)>] deleted=false disabled=false loaded3d=true dead=false cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase < (FD090801)>]
+[05:31:48] SKTR|H021|REC|pre-save|state=1 enc_running=true core_running=true held=60.000000
+[05:31:55] SKTR|H021|cleanup-done|PASS state=2 waited=6.000000
+[05:31:55] SKTR|H021|cleanup-proto-stopped|PASS running=false slot_running=false
+[05:31:55] SKTR|H021|cleanup-sktr-quests-stopped|PASS stopped=11 of=11
+[05:31:55] SKTR|H021|cleanup-actors-gone|PASS vanilla_id=-16645038 own_id=-16645029
+[05:31:55] SKTR|H021|REC|Actor|tag=after-cleanup role=vanilla-base id=-16645038 known=1 exists=0
+[05:31:55] SKTR|H021|REC|Actor|tag=after-cleanup role=own-base id=-16645029 known=1 exists=0
+[05:32:04] SKTR|H021|NOTE save requested name=SkTr021_B method=byname
+[05:32:04] SKTR|DONE|H021|mode=MAKE_CLEAN when=Start pass=15 fail=0

@@ -1,0 +1,24 @@
+[04:50:12] SkTr_Harness021 log opened (PC-64)
+[04:50:12] SKTR|H021|START session=keep-a mode=KEEP when=load made_by=make-a save= method=byname
+[04:50:13] SKTR|H021|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:50:13] SKTR|H021|core-present|PASS skiptracer.esm
+[04:50:13] SKTR|H021|proto-present|PASS sktr_proto_wp021.esm
+[04:50:13] SKTR|H021|encounter-still-live|PASS running=true slot_running=true state=1
+[04:50:13] SKTR|H021|aliases-same|FAIL vanilla_id=-16683117 own_id=-16683115 made_by=make-a
+[04:50:13] SKTR|H021|REC|Actor|tag=KEEP role=vanilla-base id=-16644795 known=1 exists=0
+[04:50:13] SKTR|H021|REC|Actor|tag=KEEP role=own-base id=-16644786 known=1 exists=0
+[04:50:13] SKTR|H021|hold|BEGIN seconds=300.000000 every=30.000000
+[04:50:21] SKTR|H021|NOTE save requested name= method=byname
+[04:50:21] SKTR|H021|NOTE run of session make-a resumed from the save and ended (now keep-a)
+[04:50:43] SKTR|H021|hb|n=1 t=30.365002 gap=30.365002 gt=0.351258 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:51:14] SKTR|H021|hb|n=2 t=60.798000 gap=30.432999 gt=0.356545 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:51:44] SKTR|H021|hb|n=3 t=91.231003 gap=30.433006 gt=0.361833 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:52:15] SKTR|H021|hb|n=4 t=121.662994 gap=30.431992 gt=0.367122 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:52:45] SKTR|H021|hb|n=5 t=152.096008 gap=30.433014 gt=0.372410 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:53:16] SKTR|H021|hb|n=6 t=182.529999 gap=30.433990 gt=0.377696 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:53:46] SKTR|H021|hb|n=7 t=212.962997 gap=30.432999 gt=0.382984 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:54:16] SKTR|H021|hb|n=8 t=243.396011 gap=30.433014 gt=0.388271 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:54:47] SKTR|H021|hb|n=9 t=273.829010 gap=30.432983 gt=0.393559 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:55:17] SKTR|H021|hb|n=10 t=304.362030 gap=30.533020 gt=0.398863 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:55:17] SKTR|H021|hold-complete|PASS beats=10 seconds=304.362030 maxgap=30.533020
+[04:55:17] SKTR|DONE|H021|mode=KEEP when=load pass=5 fail=1

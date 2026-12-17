@@ -1,0 +1,41 @@
+[20:00:00] SkTr_Harness021 log opened (PC-64)
+[20:00:00] SKTR|H021|START session=removed-b mode=REMOVED when=load made_by=make-b save=SkTr021_B_after method=byname
+[20:00:01] SKTR|H021|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:00:01] SKTR|H021|core-absent|PASS skiptracer.esm
+[20:00:01] SKTR|H021|proto-absent|PASS sktr_proto_wp021.esm
+[20:00:01] SKTR|H021|core-form-gone|PASS id=2048
+[20:00:01] SKTR|H021|proto-form-gone|PASS id=2052
+[20:00:01] SKTR|H021|REC|save|made_by=make-b vanilla_id=-16773100 own_id=-16773099
+[20:00:01] SKTR|H021|REC|actor|tag=load role=vanilla-base id=-16773100 known=1 exists=0
+[20:00:01] SKTR|H021|REC|actor|tag=load role=own-base id=-16773099 known=1 exists=0
+[20:00:01] SKTR|H021|hold|BEGIN seconds=1800.000000 every=30.000000
+[20:00:31] SKTR|H021|hb|n=1 t=30.000000 gap=30.000000 gt=1.600001 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:01:01] SKTR|H021|hb|n=2 t=60.000000 gap=30.000000 gt=1.600002 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:01:31] SKTR|H021|hb|n=3 t=90.000000 gap=30.000000 gt=1.600003 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:02:01] SKTR|H021|hb|n=4 t=120.000000 gap=30.000000 gt=1.600004 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:02:31] SKTR|H021|hb|n=5 t=150.000000 gap=30.000000 gt=1.600005 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:03:01] SKTR|H021|hb|n=6 t=180.000000 gap=30.000000 gt=1.600006 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:03:31] SKTR|H021|hb|n=7 t=210.000000 gap=30.000000 gt=1.600007 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:04:01] SKTR|H021|hb|n=8 t=240.000000 gap=30.000000 gt=1.600008 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:04:31] SKTR|H021|hb|n=9 t=270.000000 gap=30.000000 gt=1.600009 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:05:01] SKTR|H021|hb|n=10 t=300.000000 gap=30.000000 gt=1.600010 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:05:31] SKTR|H021|hb|n=11 t=330.000000 gap=30.000000 gt=1.600011 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:06:01] SKTR|H021|hb|n=12 t=360.000000 gap=30.000000 gt=1.600012 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:06:31] SKTR|H021|hb|n=13 t=390.000000 gap=30.000000 gt=1.600013 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:07:01] SKTR|H021|hb|n=14 t=420.000000 gap=30.000000 gt=1.600014 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:07:31] SKTR|H021|hb|n=15 t=450.000000 gap=30.000000 gt=1.600015 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:08:01] SKTR|H021|hb|n=16 t=480.000000 gap=30.000000 gt=1.600016 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:08:31] SKTR|H021|hb|n=17 t=510.000000 gap=30.000000 gt=1.600017 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:09:01] SKTR|H021|hb|n=18 t=540.000000 gap=30.000000 gt=1.600018 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:09:31] SKTR|H021|hb|n=19 t=570.000000 gap=30.000000 gt=1.600019 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:10:01] SKTR|H021|hb|n=20 t=600.000000 gap=30.000000 gt=1.600020 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:10:31] SKTR|H021|hb|n=21 t=630.000000 gap=30.000000 gt=1.600021 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:11:01] SKTR|H021|hb|n=22 t=660.000000 gap=30.000000 gt=1.600022 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:11:31] SKTR|H021|hb|n=23 t=690.000000 gap=30.000000 gt=1.600023 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:12:01] SKTR|H021|hb|n=24 t=720.000000 gap=30.000000 gt=1.600024 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:12:31] SKTR|H021|hb|n=25 t=750.000000 gap=30.000000 gt=1.600025 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:13:01] SKTR|H021|hb|n=26 t=780.000000 gap=30.000000 gt=1.600026 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:13:31] SKTR|H021|hb|n=27 t=810.000000 gap=30.000000 gt=1.600027 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:14:01] SKTR|H021|hb|n=28 t=840.000000 gap=30.000000 gt=1.600028 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:14:31] SKTR|H021|hb|n=29 t=870.000000 gap=30.000000 gt=1.600029 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[20:15:01] SKTR|H021|hb|n=30 t=900.000000 gap=30.000000 gt=1.600030 cell=[Cell <NewAtlantisSpaceport (000125B6)>]

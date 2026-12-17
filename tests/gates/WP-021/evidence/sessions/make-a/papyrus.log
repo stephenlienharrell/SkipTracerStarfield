@@ -1,0 +1,906 @@
+[04:47:23] Papyrus log opened (PC-64)
+[04:47:23] Update budget: 1.200000ms (Extra tasklet budget: 1.200000ms, Load screen budget: 500.000000ms)
+[04:47:23] Memory page: 128 (min) 512 (max) 153600 (max total)
+[04:47:23] Maximum stack depth: 100
+[04:47:23] This is a script log only and does not contain information on any other part of the game, including crashes.
+[04:47:23] warning: Failed to load script order file - initial load time may be slow
+[04:47:24] Cannot open store for class "TestElectrifiedWaterTriggerScript", missing file?
+[04:47:24] error: Unable to bind script TestElectrifiedWaterTriggerScript to  (001E9B90) because their base types do not match
+[04:47:24] Cannot open store for class "JS_TestScript_DeleteThis", missing file?
+[04:47:24] error: Unable to bind script JS_TestScript_DeleteThis to  (0020D270) because their base types do not match
+[04:47:26] Cannot open store for class "ENV_Temp_SetPlayerGravityScaleScript", missing file?
+[04:47:26] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000007) because their base types do not match
+[04:47:26] error: Unable to bind script LC088_DefensiveBatteryScript to LC088_LvlShip_DefenseBattery_Gamma (00046F61) because their base types do not match
+[04:47:26] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip02_Template (00219042) because their base types do not match
+[04:47:26] error: Unable to bind script LC088_DefensiveBatteryScript to DefensiveBattery_Laser_Template (002251EE) because their base types do not match
+[04:47:29] Cannot open store for class "BQ01_BarrettSceneBackupScript", missing file?
+[04:47:29] Cannot open store for class "SQ_ENV_OnHit_Burns", missing file?
+[04:47:29] error: Unable to bind script SQ_ENV_OnHit_Burns to SQ_ENV (00248D20) because their base types do not match
+[04:47:29] Cannot open store for class "MQ305PlayerShipPilotSeatScript", missing file?
+[04:47:29] Cannot open store for class "City_NA_Well01_QuestScript", missing file?
+[04:47:29] error: Unable to bind script City_NA_Well01_QuestScript to City_NA_Well01 (0027071C) because their base types do not match
+[04:47:29] Cannot open store for class "SQ_GenericCrewAliasScript", missing file?
+[04:47:33] Cannot open store for class "OutpostShipbuilderTerminalScript", missing file?
+[04:47:33] error: Unable to bind script OutpostShipbuilderTerminalScript to  (00299418) because their base types do not match
+[04:47:33] Cannot open store for class "dlc001:SFBGS001_ZGField_HazardEffectScript", missing file?
+[04:47:33] error: Unable to bind script dlc001:SFBGS001_ZGField_HazardEffectScript to  (0112A286) because their base types do not match
+[04:47:33] Cannot open store for class "NewScript_MP_Test", missing file?
+[04:47:33] error: Unable to bind script NewScript_MP_Test to  (0103B732) because their base types do not match
+[04:47:33] Cannot open store for class "dlc001:SFBGS001_VaruunWokButtonScript", missing file?
+[04:47:33] error: Unable to bind script dlc001:SFBGS001_VaruunWokButtonScript to  (01158076) because their base types do not match
+[04:47:34] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
+[04:47:34] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_LvlShip_ShieldAmplifier_Destroyed (030ABD4B) because their base types do not match
+[04:47:35] Cannot open store for class "SFTA03:SFTA03_MantisSpawnScript", missing file?
+[04:47:35] error: Unable to bind script SFTA03:SFTA03_MantisSpawnScript to  (FD045BDE) because their base types do not match
+[04:47:35] Cannot open store for class "SFTA03:SFTA03_ZeroGDeathScript", missing file?
+[04:47:35] error: Unable to bind script LC088_DefensiveBatteryScript to DefensiveBattery_Laser_Template (002251EE) because their base types do not match
+[04:47:35] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
+[04:47:39] Cannot open store for class "SFTA06:SFTA06OpenRefOnActivate", missing file?
+[04:47:39] error: Unable to bind script SFTA06:SFTA06OpenRefOnActivate to  (FD07712C) because their base types do not match
+[04:47:44] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[04:47:44] error: Unable to bind script BQ01_BarrettSceneBackupScript to alias Barrett on quest COM_Quest_Barrett_Q02 (00002FAE) because their base types do not match
+[04:47:44] warning: Property RewardAmount on script COM_CoraBookRemovalScript attached to alias Cora on quest COM_Companion_SamCoe_CoraCoe_Handler (00187BF1) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property iStageToSet on script RI07_OperatingTableAliasScript attached to alias InternalNeuroampCase on quest RI07 (0018B718) cannot be initialized because the script no longer contains that property
+[04:47:44] error: Unable to bind script MQ305PlayerShipPilotSeatScript to alias PlayerShipPilotSeat on quest MQ305 (0024EF9C) because their base types do not match
+[04:47:44] error: Unable to bind script SQ_GenericCrewAliasScript to alias SpawnedGenericCrew on quest SQ_Crew (002A567D) because their base types do not match
+[04:47:44] error: Property StorageContainer on script dlc001:SFBGS001_Z03_HoarderScript attached to alias Trash on quest SFBGS001_VkaiZ03b (01040788) cannot be bound because  (0103E178) is not the right type
+[04:47:44] warning: Property SFBGS001LC60Int02 on script dlc001:SFBGS001_MQIN_FollowerWaitScript attached to alias Player on quest SFBGS001_MQIN (0110AAD5) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property JemisonOrbit on script SFBGS00D:SSFL_SE_EC07_PlayerAliasScript attached to alias Player on quest SFFL_SE_EC07 (0205CE32) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property iStageToSet on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property myQuest on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[04:47:44] error: Unable to bind script SFTA03:SFTA03_ZeroGDeathScript to alias Mantis on quest sfta03 (FD0421BE) because their base types do not match
+[04:47:44] error: Property CombatTargets on script bescript attached to SFFL_BE_RS03 (02070178) cannot be bound because <nullptr alias> (51) on quest SFFL_BE_RS03 (02070178) is not the right type
+[04:47:44] warning: Property MQ305Delay on script SFBGS00D:SQ_StarbornContainerScript attached to SQ_StarbornContainer (020522D4) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property MajorQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property AllQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property iResetStage on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to SarahMorganREF (00005986) cannot be initialized because the script no longer contains that property
+[04:47:44] error: Property HailingShip on script SEScript attached to SFFL_SE_RS03 (02080D2E) cannot be bound because <nullptr alias> (38) on quest SFFL_SE_RS03 (02080D2E) is not the right type
+[04:47:44] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to andrejaRef (000059A9) cannot be initialized because the script no longer contains that property
+[04:47:44] error: Property StopFollowConditions on script DefaultFollowerToggleQuestScript attached to FFCydoniaZ05 (000D6927) cannot be bound because  (000E6F6F) is not the right type
+[04:47:44] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to BarrettREF (00005788) cannot be initialized because the script no longer contains that property
+[04:47:44] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local (010D2623) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local (010D2623) is not the right type
+[04:47:44] warning: Property VendorContainerKeyword01 on script sq_groups_questscript attached to SQ_Groups (001A9565) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[04:47:44] error: Property SceneScientistMarker on script SFBGS050:SFTER_MS02QuestScript attached to SFTER_MS02 (03043828) cannot be bound because <nullptr form> (03061715) is not the right type
+[04:47:44] error: Struct variable of property ChangeLocationStages on script defaultquestchangelocationscript attached to SFFL_SE_KT01_MoldBlobs (02063A89) cannot be bound because <nullptr alias> (97) on quest SFFL_SE_KT01_MoldBlobs (02063A89) is not the right type
+[04:47:44] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property PlayerAllyFaction on script SFBGS050:SecretDoorAutoTrigger attached to SecretDoor_AutomaticTrigger (03071FE3) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[04:47:44] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_01 (010D262B) is not the right type
+[04:47:44] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr form> (0112A290) is not the right type
+[04:47:44] The type of property StatsAchievements on object Achievements_TrackedStatsScript does not match the passed-in type at creation, property skipped.
+[04:47:44] warning: Property SFFL_MS01_CrimeDialogue_Vote on script SFBGS00D:SFFL_MS01_QuestScript attached to SFFL_MS01_Quest (0202123F) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property CF03 on script CFSD01_QuestScript attached to CFSD01 (001E8E2A) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[04:47:44] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[04:47:44] error: Property SFBGS001MasterQuest_KillAtBlack on script dlc001:sfbgs001masterquestscript attached to SFBGS001MasterQuest (0100081B) cannot be bound because  (01001CD5) is not the right type
+[04:47:44] warning: Property SFBGS001_WwiseEvent_QST_MQ06_VortexGate_Burst on script dlc001:sfbgs001lc06questscript attached to SFBGS001LC06 (0101D3C6) cannot be initialized because the script no longer contains that property
+[04:47:44] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_00 (010D2626) is not the right type
+[04:47:44] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr form> (0112A294) is not the right type
+[04:47:58] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+stack:
+	[alias DerelictShips on quest SFFL_SE_EC08 (02058CDB)].RefCollectionAlias.addRef() - "<native>" Line ?
+	[alias DerelictShip01 on quest SFFL_SE_EC08 (02058CDB)].SFBGS00D:EC08RegisterDerelictShip.OnInit() - "EC08RegisterDerelictShip.psc" Line 8
+[04:47:58] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+stack:
+	[alias DerelictShips on quest SFFL_SE_EC08 (02058CDB)].RefCollectionAlias.addRef() - "<native>" Line ?
+	[alias DerelictShip02 on quest SFFL_SE_EC08 (02058CDB)].SFBGS00D:EC08RegisterDerelictShip.OnInit() - "EC08RegisterDerelictShip.psc" Line 8
+[04:47:58] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+stack:
+	[alias DerelictShips on quest SFFL_SE_EC08 (02058CDB)].RefCollectionAlias.addRef() - "<native>" Line ?
+	[alias DerelictShip03 on quest SFFL_SE_EC08 (02058CDB)].SFBGS00D:EC08RegisterDerelictShip.OnInit() - "EC08RegisterDerelictShip.psc" Line 8
+[04:47:58] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+stack:
+	[alias DerelictShips on quest SFFL_SE_EC08 (02058CDB)].RefCollectionAlias.addRef() - "<native>" Line ?
+	[alias DerelictShip04 on quest SFFL_SE_EC08 (02058CDB)].SFBGS00D:EC08RegisterDerelictShip.OnInit() - "EC08RegisterDerelictShip.psc" Line 8
+[04:47:58] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+stack:
+	[alias DerelictShips on quest SFFL_SE_EC08 (02058CDB)].RefCollectionAlias.addRef() - "<native>" Line ?
+	[alias DerelictShip05 on quest SFFL_SE_EC08 (02058CDB)].SFBGS00D:EC08RegisterDerelictShip.OnInit() - "EC08RegisterDerelictShip.psc" Line 8
+[04:47:58] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+stack:
+	[alias DerelictShips on quest SFFL_SE_EC08 (02058CDB)].RefCollectionAlias.addRef() - "<native>" Line ?
+	[alias DerelictShip06 on quest SFFL_SE_EC08 (02058CDB)].SFBGS00D:EC08RegisterDerelictShip.OnInit() - "EC08RegisterDerelictShip.psc" Line 8
+[04:47:58] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+stack:
+	[alias DerelictShips on quest SFFL_SE_EC08 (02058CDB)].RefCollectionAlias.addRef() - "<native>" Line ?
+	[alias DerelictShip07 on quest SFFL_SE_EC08 (02058CDB)].SFBGS00D:EC08RegisterDerelictShip.OnInit() - "EC08RegisterDerelictShip.psc" Line 8
+[04:47:58] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+stack:
+	[alias DerelictShips on quest SFFL_SE_EC08 (02058CDB)].RefCollectionAlias.addRef() - "<native>" Line ?
+	[alias DerelictShip08 on quest SFFL_SE_EC08 (02058CDB)].SFBGS00D:EC08RegisterDerelictShip.OnInit() - "EC08RegisterDerelictShip.psc" Line 8
+[04:47:58] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+stack:
+	[Item 1 in container  (0109BD9D)].defaultrefoncontainerchangedto.OnContainerChanged() - "DefaultRefOnContainerChangedTo.psc" Line 9
+[04:47:58] error:  (00055F2D): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F2D)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F2D)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F2C): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F2C)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F2C)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F22): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F22)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F22)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F23): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F23)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F23)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F28): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F28)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F28)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F20): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F20)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F20)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F21): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F21)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F21)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F24): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F24)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F24)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F25): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F25)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F25)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F27): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F27)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F27)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F29): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F29)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F29)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F2F): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F2F)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F2F)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F2E): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F2E)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F2E)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F26): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F26)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F26)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F33): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F33)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F33)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F32): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F32)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F32)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F1F): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F1F)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F1F)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F2B): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F2B)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F2B)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F2A): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F2A)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F2A)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F31): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F31)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F31)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F30): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F30)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F30)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F0D): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F0D)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F0D)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F0C): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F0C)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F0C)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F1A): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F1A)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F1A)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F1B): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F1B)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F1B)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F12): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F12)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F12)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F13): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F13)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F13)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F17): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F17)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F17)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F0B): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F0B)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F0B)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F0A): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F0A)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F0A)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F16): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F16)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F16)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F0F): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F0F)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F0F)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F0E): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F0E)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F0E)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F1D): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F1D)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F1D)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F19): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F19)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F19)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F1C): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F1C)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F1C)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F15): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F15)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F15)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F14): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F14)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F14)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F11): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F11)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F11)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F18): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F18)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F18)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error:  (00055F10): model was not loaded when we tried to play an animation on it (but it was disabled).
+stack:
+	[ (00055F10)].UC04_EmergencyLightRefScript.PlayAnimation() - "<native>" Line ?
+	[ (00055F10)].UC04_EmergencyLightRefScript.OnLoad() - "UC04_EmergencyLightRefScript.psc" Line 8
+[04:47:58] error: Cannot call Enable() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 52
+[04:47:58] warning: Assigning None to a non-object variable named "::temp10"
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 52
+[04:47:58] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+stack:
+	[alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A)].defaultcollectionaliasondeath.addRef() - "<native>" Line ?
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 53
+[04:47:58] error: Cannot call Enable() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 52
+[04:47:58] warning: Assigning None to a non-object variable named "::temp10"
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 52
+[04:47:58] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+stack:
+	[alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A)].defaultcollectionaliasondeath.addRef() - "<native>" Line ?
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 53
+[04:47:58] error: Cannot call Enable() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 52
+[04:47:58] warning: Assigning None to a non-object variable named "::temp10"
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 52
+[04:47:58] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+stack:
+	[alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A)].defaultcollectionaliasondeath.addRef() - "<native>" Line ?
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 53
+[04:47:58] error: Cannot call Enable() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 52
+[04:47:58] warning: Assigning None to a non-object variable named "::temp10"
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 52
+[04:47:58] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+stack:
+	[alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A)].defaultcollectionaliasondeath.addRef() - "<native>" Line ?
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 53
+[04:47:58] error: Cannot call Enable() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 52
+[04:47:58] warning: Assigning None to a non-object variable named "::temp10"
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 52
+[04:47:58] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+stack:
+	[alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A)].defaultcollectionaliasondeath.addRef() - "<native>" Line ?
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 53
+[04:47:58] error: Cannot call Enable() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 83
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] warning: Assigning None to a non-object variable named "::temp26"
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 83
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] error: Cannot call SetForwardVelocity() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 84
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] error: Cannot call GetValue() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 86
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] warning: Assigning None to a non-object variable named "::temp28"
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 86
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] error: Cannot call DamageValue() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 86
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] error: Cannot call Enable() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 83
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] warning: Assigning None to a non-object variable named "::temp26"
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 83
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] error: Cannot call SetForwardVelocity() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 84
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] error: Cannot call GetValue() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 86
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] warning: Assigning None to a non-object variable named "::temp28"
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 86
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] error: Cannot call DamageValue() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 86
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] error: Cannot call Enable() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 83
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] warning: Assigning None to a non-object variable named "::temp26"
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 83
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] error: Cannot call SetForwardVelocity() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 84
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
+stack:
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE001 (000B2B2C)].loadelevatorfloorscript.OnLoad() - "LoadElevatorFloorScript.psc" Line 69
+[04:47:58] error: Cannot call AssignButtonName() on a None object, aborting function call
+stack:
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE001 (000B2B2C)].loadelevatorfloorscript.OnLoad() - "LoadElevatorFloorScript.psc" Line 70
+[04:47:58] error: Cannot call GetValue() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 86
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] warning: Assigning None to a non-object variable named "::temp28"
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 86
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] error: Cannot call DamageValue() on a None object, aborting function call
+stack:
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.SetUpDefenders() - "SFTER_INC_SPP_QuestScript.psc" Line 86
+	[SFTER_INC_SE_SpacePatrol01 (030A9B2A)].SFBGS050:SFTER_INC_SPP_QuestScript.OnInit() - "SFTER_INC_SPP_QuestScript.psc" Line 65
+[04:47:58] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
+stack:
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE002 (000B2B26)].loadelevatorfloorscript.OnLoad() - "LoadElevatorFloorScript.psc" Line 69
+[04:47:58] error: Cannot call AssignButtonName() on a None object, aborting function call
+stack:
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE002 (000B2B26)].loadelevatorfloorscript.OnLoad() - "LoadElevatorFloorScript.psc" Line 70
+[04:47:58] error:  (001D9D7B): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+stack:
+	[ (001D9D7B)].TerminalScript.PlayAnimationAndWait() - "<native>" Line ?
+	[ (001D9D7B)].TerminalScript.CheckOpenState() - "TerminalScript.psc" Line 155
+	[ (001D9D7B)].TerminalScript.OnActivate() - "TerminalScript.psc" Line 197
+[04:47:59] error: Property Alias_Wilkes on script Fragments:Quests:QF_FFNewAtlantis03_000A47F2 attached to FFNewAtlantis03 (000A47F2) cannot be bound because <nullptr alias> (6) on quest FFNewAtlantis03 (000A47F2) is not the right type
+[04:47:59] error: Property Alias_Chisolm on script Fragments:Quests:QF_FFNewAtlantis03_000A47F2 attached to FFNewAtlantis03 (000A47F2) cannot be bound because <nullptr alias> (5) on quest FFNewAtlantis03 (000A47F2) is not the right type
+[04:47:59] Cannot open store for class "Fragments:Quests:QF_MQ207C_Support_Fix01_0003DBA8", missing file?
+[04:47:59] error: Property Alias_DealerArrestFurniture on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (14) on quest sfta05 (FD0618A0) is not the right type
+[04:47:59] error: Property MansionTerrormorphIntroScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB0) is not the right type
+[04:47:59] error: Property Alias_UCSupportEnableMarker on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (116) on quest sfta05 (FD0618A0) is not the right type
+[04:47:59] error: Property MansionTerrormorphDeadScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAF) is not the right type
+[04:47:59] error: Property VillaBasementOpen on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAE) is not the right type
+[04:47:59] error: Property MansionMinigunBoss on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB2) is not the right type
+[04:47:59] error: Property RikuMansionOfficeScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB1) is not the right type
+[04:47:59] error: Property RikuMansionIntercomIntro on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAD) is not the right type
+[04:47:59] error: Property FECell on script SFTA04:Fragments:Quests:QF_SFTA04_FD010461 attached to sfta04 (FD050461) cannot be bound because <nullptr form> (FD050051) is not the right type
+[04:47:59] warning: Property Alias_ShipHatchDoor on script Fragments:Quests:QF_SE_AC01_EliteCrewEncounte_0005B4B0 attached to SE_AC01 (0005B4B0) cannot be initialized because the script no longer contains that property
+[04:47:59] warning: Property Player on script SFBGS050:Fragments:Quests:QF_SFBGS050_CommonWeaponPerk_0205E463 attached to SFBGS050_CommonWeaponPerk_Quest (0305E463) cannot be initialized because the script no longer contains that property
+[04:48:00] error: Cannot call Is3DLoaded() on a None object, aborting function call
+stack:
+	[alias OwenFlores on quest SFTA02_AudioLogsQuest (FD030807)].DefaultAliasOnCombatStateChanged.OnAliasInit() - "DefaultAliasOnCombatStateChanged.psc" Line 23
+[04:48:00] warning: Assigning None to a non-object variable named "::temp1"
+stack:
+	[alias OwenFlores on quest SFTA02_AudioLogsQuest (FD030807)].DefaultAliasOnCombatStateChanged.OnAliasInit() - "DefaultAliasOnCombatStateChanged.psc" Line 23
+[04:48:00] error: Cannot call GetBaseObject() on a None object, aborting function call
+stack:
+	[SFTA03_MiscSupport (FD0421BD)].DefaultAttachModToAlias.AttachMods() - "DefaultAttachModToAlias.psc" Line 19
+	[SFTA03_MiscSupport (FD0421BD)].DefaultAttachModToAlias.OnQuestInit() - "DefaultAttachModToAlias.psc" Line 14
+[04:48:00] error:  (FF01D1F4): is not a map marker.
+stack:
+	[ (FF01D1F4)].ObjectReference.SetMarkerAllowGravJump() - "<native>" Line ?
+	[alias SpaceMapMarker on quest RAD05 (002AD3D5)].DefaultAliasMapMarkerScript.UpdateMapMarkerFlags() - "DefaultAliasMapMarkerScript.psc" Line 50
+	[alias SpaceMapMarker on quest RAD05 (002AD3D5)].DefaultAliasMapMarkerScript.OnAliasInit() - "DefaultAliasMapMarkerScript.psc" Line 38
+[04:48:00] error: None: is not a valid inventory item.
+stack:
+	[ (FD04232D)].ObjectReference.AttachModToInventoryItem() - "<native>" Line ?
+	[SFTA03_MiscSupport (FD0421BD)].DefaultAttachModToAlias.AttachMods() - "DefaultAttachModToAlias.psc" Line 25
+	[SFTA03_MiscSupport (FD0421BD)].DefaultAttachModToAlias.OnQuestInit() - "DefaultAttachModToAlias.psc" Line 14
+[04:48:00] error: Cannot call GetSize() on a None object, aborting function call
+stack:
+	[alias Cephas on quest sfta01 (FD0239A7)].sfbgs003:sfbgs003_addbountyscannercrimes.SetBountyCrimes() - "SFBGS003_AddBountyScannerCrimes.psc" Line 61
+	[alias Cephas on quest sfta01 (FD0239A7)].sfbgs003:sfbgs003_addbountyscannercrimes.OnAliasInit() - "SFBGS003_AddBountyScannerCrimes.psc" Line 32
+[04:48:00] warning: Assigning None to a non-object variable named "::temp21"
+stack:
+	[alias Cephas on quest sfta01 (FD0239A7)].sfbgs003:sfbgs003_addbountyscannercrimes.SetBountyCrimes() - "SFBGS003_AddBountyScannerCrimes.psc" Line 61
+	[alias Cephas on quest sfta01 (FD0239A7)].sfbgs003:sfbgs003_addbountyscannercrimes.OnAliasInit() - "SFBGS003_AddBountyScannerCrimes.psc" Line 32
+[04:48:00] error: EminMacarREF (0029A5F6): cannot enable an object with an enable state parent.
+stack:
+	[EminMacarREF (0029A5F6)].ObjectReference.Enable() - "<native>" Line ?
+	[City_NA_Viewport01 (002926D2)].Fragments:Quests:QF_City_NA_Viewport01_002926D2.Fragment_Stage_0001_Item_00() - "QF_City_NA_Viewport01_002926D2.psc" Line 19
+[04:48:00] error: None: is not a valid inventory item.
+stack:
+	[ (FD04232D)].ObjectReference.AttachModToInventoryItem() - "<native>" Line ?
+	[SFTA03_MiscSupport (FD0421BD)].DefaultAttachModToAlias.AttachMods() - "DefaultAttachModToAlias.psc" Line 25
+	[SFTA03_MiscSupport (FD0421BD)].DefaultAttachModToAlias.OnQuestInit() - "DefaultAttachModToAlias.psc" Line 14
+[04:48:00] error:  (FF01D1F4): is not a map marker.
+stack:
+	[ (FF01D1F4)].ObjectReference.SetMarkerVisibleOnStarMap() - "<native>" Line ?
+	[alias SpaceMapMarker on quest RAD05 (002AD3D5)].DefaultAliasMapMarkerScript.UpdateMapMarkerFlags() - "DefaultAliasMapMarkerScript.psc" Line 52
+	[alias SpaceMapMarker on quest RAD05 (002AD3D5)].DefaultAliasMapMarkerScript.OnAliasInit() - "DefaultAliasMapMarkerScript.psc" Line 38
+[04:48:00] error: "LooksMenu" is not a valid menu name.
+stack:
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.RegisterForMenuOpenCloseEvent() - "<native>" Line ?
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.OnQuestStarted() - "CompanionAffinityEventsScript.psc" Line 264
+[04:48:00] error: None: is not a valid inventory item.
+stack:
+	[ (FD04232D)].ObjectReference.AttachModToInventoryItem() - "<native>" Line ?
+	[SFTA03_MiscSupport (FD0421BD)].DefaultAttachModToAlias.AttachMods() - "DefaultAttachModToAlias.psc" Line 25
+	[SFTA03_MiscSupport (FD0421BD)].DefaultAttachModToAlias.OnQuestInit() - "DefaultAttachModToAlias.psc" Line 14
+[04:48:00] error:  (FF01D1F4): is not a map marker.
+stack:
+	[ (FF01D1F4)].ObjectReference.SetMapMarkerCategory() - "<native>" Line ?
+	[alias SpaceMapMarker on quest RAD05 (002AD3D5)].DefaultAliasMapMarkerScript.UpdateMapMarkerFlags() - "DefaultAliasMapMarkerScript.psc" Line 63
+	[alias SpaceMapMarker on quest RAD05 (002AD3D5)].DefaultAliasMapMarkerScript.OnAliasInit() - "DefaultAliasMapMarkerScript.psc" Line 38
+[04:48:00] error:  (FF01D1F4): is not a map marker.
+stack:
+	[ (FF01D1F4)].ObjectReference.SetMapMarkerUnexploredName() - "<native>" Line ?
+	[alias SpaceMapMarker on quest RAD05 (002AD3D5)].DefaultAliasMapMarkerScript.UpdateMapMarkerFlags() - "DefaultAliasMapMarkerScript.psc" Line 67
+	[alias SpaceMapMarker on quest RAD05 (002AD3D5)].DefaultAliasMapMarkerScript.OnAliasInit() - "DefaultAliasMapMarkerScript.psc" Line 38
+[04:48:00] error: Cannot register for an event from a None object
+stack:
+	[SFBGS00D_CruiseMode_Tutorial (0207DCFA)].SFBGS00D:SFBGS00D_CruiseMode_Tutorial_Script.RegisterForRemoteEvent() - "<native>" Line ?
+	[SFBGS00D_CruiseMode_Tutorial (0207DCFA)].SFBGS00D:SFBGS00D_CruiseMode_Tutorial_Script.OnQuestStarted() - "SFBGS00D_CruiseMode_Tutorial_Script.psc" Line 59
+[04:48:01] error: Cannot calculate distance between and object and None
+stack:
+	[ (0016E1D6)].sq_shipservicesactorscript.getDistance() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 18
+[04:48:01] error:  (0024D02A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+stack:
+	[ (0024D02A)].ObjectReference.PlayAnimation() - "<native>" Line ?
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShield() - "LandingPadBlastShields.psc" Line 107
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShields() - "LandingPadBlastShields.psc" Line 97
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.OnCellLoad() - "LandingPadBlastShields.psc" Line 33
+[04:48:01] error:  (0016E1D6): cannot be moved to a None object's location.
+stack:
+	[ (0016E1D6)].sq_shipservicesactorscript.MoveTo() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 19
+[04:48:01] error: Cannot calculate distance between and object and None
+stack:
+	[ (000D87A3)].sq_shipservicesactorscript.getDistance() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 26
+[04:48:01] error:  (0024D02F): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+stack:
+	[ (0024D02F)].ObjectReference.PlayAnimation() - "<native>" Line ?
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShield() - "LandingPadBlastShields.psc" Line 107
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShields() - "LandingPadBlastShields.psc" Line 97
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.OnCellLoad() - "LandingPadBlastShields.psc" Line 33
+[04:48:01] error:  (000D87A3): cannot be moved to a None object's location.
+stack:
+	[ (000D87A3)].sq_shipservicesactorscript.MoveTo() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 27
+[04:48:01] error: Cannot call IsInLocation() on a None object, aborting function call
+stack:
+	[SE_AC01 (0005B4B0)].SEScript.CheckLocation() - "SEScript.psc" Line 227
+	[SE_AC01 (0005B4B0)].SEScript.OnQuestStarted() - "SEScript.psc" Line 77
+[04:48:01] warning: Assigning None to a non-object variable named "::temp84"
+stack:
+	[SE_AC01 (0005B4B0)].SEScript.CheckLocation() - "SEScript.psc" Line 227
+	[SE_AC01 (0005B4B0)].SEScript.OnQuestStarted() - "SEScript.psc" Line 77
+[04:48:01] error: Cannot call AllowPCDialogue() on a None object, aborting function call
+stack:
+	[sfta03 (FD0421BE)].SFTA03:SFTA03QuestScript.OlegTalk() - "SFTA03QuestScript.psc" Line 389
+	[SFTA03_MiscSupport (FD0421BD)].SFTA03:Fragments:Quests:QF_SFTA03_MiscSupport_FD0121BD.Fragment_Stage_0150_Item_00() - "QF_SFTA03_MiscSupport_FD0121BD.psc" Line 96
+[04:48:01] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+stack:
+	[<nullptr form> (0029F28C)].Scene.IsPlaying() - "<native>" Line ?
+	[Patch_Update02 (0020D241)].Fragments:Quests:QF_Patch_Update02_0020D241.Fragment_Stage_0000_Item_00() - "QF_Patch_Update02_0020D241.psc" Line 88
+[04:48:01] warning: Assigning None to a non-object variable named "::temp30"
+stack:
+	[Patch_Update02 (0020D241)].Fragments:Quests:QF_Patch_Update02_0020D241.Fragment_Stage_0000_Item_00() - "QF_Patch_Update02_0020D241.psc" Line 88
+[04:48:01] [Core] init SkTr_Core
+[04:48:01] error: Cannot calculate distance between and object and None
+stack:
+	[ (0015CF3C)].sq_shipservicesactorscript.getDistance() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 35
+[04:48:01] error:  (0015CF3C): cannot be moved to a None object's location.
+stack:
+	[ (0015CF3C)].sq_shipservicesactorscript.MoveTo() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 36
+[04:48:01] SkTr_Harness021 SKTR|H021|START session=make-a mode=MAKE when=Start made_by= save=SkTr021_A method=byname
+[04:48:01] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+stack:
+	[<nullptr form> (001C71BC)].Scene.IsPlaying() - "<native>" Line ?
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.IsNearImportantScene() - "CompanionAffinityEventsScript.psc" Line 850
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.SendAffinityEvent() - "CompanionAffinityEventsScript.psc" Line 832
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.OnMagicEffectApply() - "CompanionAffinityEventsScript.psc" Line 458
+[04:48:01] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+stack:
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.IsNearImportantScene() - "CompanionAffinityEventsScript.psc" Line 850
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.SendAffinityEvent() - "CompanionAffinityEventsScript.psc" Line 832
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.OnMagicEffectApply() - "CompanionAffinityEventsScript.psc" Line 458
+[04:48:01] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+stack:
+	[<nullptr form> (002A3959)].Scene.IsPlaying() - "<native>" Line ?
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.IsNearImportantScene() - "CompanionAffinityEventsScript.psc" Line 850
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.SendAffinityEvent() - "CompanionAffinityEventsScript.psc" Line 832
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.OnMagicEffectApply() - "CompanionAffinityEventsScript.psc" Line 458
+[04:48:01] error:  (0024D02B): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+stack:
+	[ (0024D02B)].ObjectReference.PlayAnimation() - "<native>" Line ?
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShield() - "LandingPadBlastShields.psc" Line 107
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShields() - "LandingPadBlastShields.psc" Line 97
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.OnCellLoad() - "LandingPadBlastShields.psc" Line 33
+[04:48:01] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+stack:
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.IsNearImportantScene() - "CompanionAffinityEventsScript.psc" Line 850
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.SendAffinityEvent() - "CompanionAffinityEventsScript.psc" Line 832
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.OnMagicEffectApply() - "CompanionAffinityEventsScript.psc" Line 458
+[04:48:01] SkTr_Harness021 SKTR|H021|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:48:01] SkTr_Harness021 SKTR|H021|core-present|PASS skiptracer.esm
+[04:48:01] SkTr_Harness021 SKTR|H021|proto-present|PASS sktr_proto_wp021.esm
+[04:48:01] SkTr_Harness021 SKTR|H021|core-form|PASS id=2048
+[04:48:01] SkTr_Harness021 SKTR|H021|homeship-quest|PASS id=95394
+[04:48:01] error:  (0024D02E): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+stack:
+	[ (0024D02E)].ObjectReference.PlayAnimation() - "<native>" Line ?
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShield() - "LandingPadBlastShields.psc" Line 107
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShields() - "LandingPadBlastShields.psc" Line 97
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.OnCellLoad() - "LandingPadBlastShields.psc" Line 33
+[04:48:01] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+stack:
+	[<nullptr form> (001C71BC)].Scene.IsPlaying() - "<native>" Line ?
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.IsNearImportantScene() - "CompanionAffinityEventsScript.psc" Line 850
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.SendAffinityEvent() - "CompanionAffinityEventsScript.psc" Line 832
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.OnMagicEffectApply() - "CompanionAffinityEventsScript.psc" Line 452
+[04:48:01] error: Cannot calculate distance between and object and None
+stack:
+	[ (00064EEA)].sq_shipservicesactorscript.getDistance() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 83
+[04:48:01] error: Cannot register for an event from a None object
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.RegisterForRemoteEvent() - "<native>" Line ?
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestInit() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 97
+[04:48:01] error: Cannot register for an event from a None object
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.RegisterForRemoteEvent() - "<native>" Line ?
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestInit() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 98
+[04:48:01] error: Cannot register for an event from a None object
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.RegisterForRemoteEvent() - "<native>" Line ?
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestInit() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 99
+[04:48:01] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+stack:
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.IsNearImportantScene() - "CompanionAffinityEventsScript.psc" Line 850
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.SendAffinityEvent() - "CompanionAffinityEventsScript.psc" Line 832
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.OnMagicEffectApply() - "CompanionAffinityEventsScript.psc" Line 452
+[04:48:01] error:  (00064EEA): cannot be moved to a None object's location.
+stack:
+	[ (00064EEA)].sq_shipservicesactorscript.MoveTo() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 84
+[04:48:01] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+stack:
+	[<nullptr form> (002A3959)].Scene.IsPlaying() - "<native>" Line ?
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.IsNearImportantScene() - "CompanionAffinityEventsScript.psc" Line 850
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.SendAffinityEvent() - "CompanionAffinityEventsScript.psc" Line 832
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.OnMagicEffectApply() - "CompanionAffinityEventsScript.psc" Line 452
+[04:48:01] error: Cannot call SetValue() on a None object, aborting function call
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.SetBountyWantedAV() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 166
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestStarted() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 104
+[04:48:01] error: Cannot call AddKeyword() on a None object, aborting function call
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.SetBountyWantedAV() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 169
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestStarted() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 104
+[04:48:01] error: Cannot call AddKeyword() on a None object, aborting function call
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.SetBountyWantedAV() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 174
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestStarted() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 104
+[04:48:01] [Core] waiting for the player's home ship before init
+[04:48:01] error:  (0024D02D): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+stack:
+	[ (0024D02D)].ObjectReference.PlayAnimation() - "<native>" Line ?
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShield() - "LandingPadBlastShields.psc" Line 107
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShields() - "LandingPadBlastShields.psc" Line 97
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.OnCellLoad() - "LandingPadBlastShields.psc" Line 33
+[04:48:01] error: Cannot calculate distance between and object and None
+stack:
+	[ShipServices_ClinicRef (0014A7FF)].sq_shipservicesactorscript.getDistance() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 92
+[04:48:01] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+stack:
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.IsNearImportantScene() - "CompanionAffinityEventsScript.psc" Line 850
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.SendAffinityEvent() - "CompanionAffinityEventsScript.psc" Line 832
+	[SQ_Companions (002A567C)].companionaffinityeventsscript.OnMagicEffectApply() - "CompanionAffinityEventsScript.psc" Line 452
+[04:48:01] error: ShipServices_ClinicRef (0014A7FF): cannot be moved to a None object's location.
+stack:
+	[ShipServices_ClinicRef (0014A7FF)].sq_shipservicesactorscript.MoveTo() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 93
+[04:48:01] error: Cannot call Enable() on a None object, aborting function call
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnStageSet() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 114
+[04:48:01] warning: Assigning None to a non-object variable named "::temp21"
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnStageSet() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 114
+[04:48:02] error: Cannot calculate distance between and object and None
+stack:
+	[ (001433E7)].sq_shipservicesactorscript.getDistance() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 99
+[04:48:02] error:  (001433E7): cannot be moved to a None object's location.
+stack:
+	[ (001433E7)].sq_shipservicesactorscript.MoveTo() - "<native>" Line ?
+	[Patch_Update04 (0020D381)].Fragments:Quests:QF_Patch_Update04_0020D381.Fragment_Stage_0000_Item_01() - "QF_Patch_Update04_0020D381.psc" Line 100
+[04:48:02] error:  (0024D02C): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+stack:
+	[ (0024D02C)].ObjectReference.PlayAnimation() - "<native>" Line ?
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShield() - "LandingPadBlastShields.psc" Line 107
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.AnimateBlastShields() - "LandingPadBlastShields.psc" Line 97
+	[NewAtlantisShipLandingMarker (00023605)].LandingPadBlastShields.OnCellLoad() - "LandingPadBlastShields.psc" Line 33
+[04:48:02] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+stack:
+	[SFBGS003_MiscPointer (FD000CF2)].SFBGS003MiscPointerQuestScript.MoveChecks() - "SFBGS003MiscPointerQuestScript.psc" Line 51
+	[SFBGS003_MiscPointer (FD000CF2)].SFBGS003MiscPointerQuestScript.::remote_ReferenceAlias_OnLocationChange() - "SFBGS003MiscPointerQuestScript.psc" Line 93
+[04:48:02] error: Cannot call IsSameLocation() on a None object, aborting function call
+stack:
+	[SFBGS003_MiscPointer (FD000CF2)].SFBGS003MiscPointerQuestScript.MoveChecks() - "SFBGS003MiscPointerQuestScript.psc" Line 51
+	[SFBGS003_MiscPointer (FD000CF2)].SFBGS003MiscPointerQuestScript.::remote_ReferenceAlias_OnLocationChange() - "SFBGS003MiscPointerQuestScript.psc" Line 93
+[04:48:02] warning: Assigning None to a non-object variable named "::temp20"
+stack:
+	[SFBGS003_MiscPointer (FD000CF2)].SFBGS003MiscPointerQuestScript.MoveChecks() - "SFBGS003MiscPointerQuestScript.psc" Line 51
+	[SFBGS003_MiscPointer (FD000CF2)].SFBGS003MiscPointerQuestScript.::remote_ReferenceAlias_OnLocationChange() - "SFBGS003MiscPointerQuestScript.psc" Line 93
+[04:48:03] error: alias SourceCollection on quest MB_Cargo01Far00 (000E87A9): Index 0 for GetAt is outside max range (0).
+stack:
+	[alias SourceCollection on quest MB_Cargo01Far00 (000E87A9)].RefCollectionAlias.GetAt() - "<native>" Line ?
+	[MB_Cargo01Far00 (000E87A9)].missioncargoquestscript.InitializeCargo() - "MissionCargoQuestScript.psc" Line 98
+	[MB_Cargo01Far00 (000E87A9)].missioncargoquestscript.OnTimer() - "MissionCargoQuestScript.psc" Line 59
+[04:48:05] error: MB_SurveyPlanet04_LIST (00137578): attempting to start event scoped quest outside of story manager.
+stack:
+	[MB_SurveyPlanet04_LIST (00137578)].missionsurveyquestscript.SetCurrentStageID() - "<native>" Line ?
+	[MB_SurveyPlanet04_LIST (00137578)].missionsurveyquestscript.setStage() - "Quest.psc" Line 218
+	[MB_SurveyPlanet04_LIST (00137578)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 130
+	[MB_SurveyPlanet04_LIST (00137578)].missionsurveyquestscript.OnQuestStarted() - "MissionSurveyQuestScript.psc" Line 41
+[04:48:05] error: MB_SurveyTrait23 (001953F5): attempting to start event scoped quest outside of story manager.
+stack:
+	[MB_SurveyTrait23 (001953F5)].missionsurveytraitscript.SetCurrentStageID() - "<native>" Line ?
+	[MB_SurveyTrait23 (001953F5)].missionsurveytraitscript.setStage() - "Quest.psc" Line 218
+	[MB_SurveyTrait23 (001953F5)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 130
+	[MB_SurveyTrait23 (001953F5)].missionsurveytraitscript.OnQuestStarted() - "MissionSurveyTraitScript.psc" Line 31
+[04:48:06] error: MB_SurveyTrait12 (001953FF): attempting to start event scoped quest outside of story manager.
+stack:
+	[MB_SurveyTrait12 (001953FF)].missionsurveytraitscript.SetCurrentStageID() - "<native>" Line ?
+	[MB_SurveyTrait12 (001953FF)].missionsurveytraitscript.setStage() - "Quest.psc" Line 218
+	[MB_SurveyTrait12 (001953FF)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 130
+	[MB_SurveyTrait12 (001953FF)].missionsurveytraitscript.OnQuestStarted() - "MissionSurveyTraitScript.psc" Line 31
+[04:48:06] error: MB_SurveyTrait06 (00195405): attempting to start event scoped quest outside of story manager.
+stack:
+	[MB_SurveyTrait06 (00195405)].missionsurveytraitscript.SetCurrentStageID() - "<native>" Line ?
+	[MB_SurveyTrait06 (00195405)].missionsurveytraitscript.setStage() - "Quest.psc" Line 218
+	[MB_SurveyTrait06 (00195405)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 130
+	[MB_SurveyTrait06 (00195405)].missionsurveytraitscript.OnQuestStarted() - "MissionSurveyTraitScript.psc" Line 31
+[04:48:07] [Core] init SkTr_Settings
+[04:48:07] [Core] init SkTr_Compat
+[04:48:07] [Core] init SkTr_Ledger
+[04:48:07] [Core] init SkTr_Memory
+[04:48:07] [Core] init SkTr_Roster
+[04:48:07] error: Cannot register for an event from a None object
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.RegisterForRemoteEvent() - "<native>" Line ?
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestInit() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 97
+[04:48:07] error: Cannot register for an event from a None object
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.RegisterForRemoteEvent() - "<native>" Line ?
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestInit() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 98
+[04:48:07] error: Cannot register for an event from a None object
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.RegisterForRemoteEvent() - "<native>" Line ?
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestInit() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 99
+[04:48:07] [Core] init SkTr_Sides
+[04:48:07] error: Cannot call SetValue() on a None object, aborting function call
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.SetBountyWantedAV() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 166
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestStarted() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 104
+[04:48:07] [Core] init SkTr_Director
+[04:48:07] error: Cannot call AddKeyword() on a None object, aborting function call
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.SetBountyWantedAV() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 169
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestStarted() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 104
+[04:48:07] error: Cannot call AddKeyword() on a None object, aborting function call
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.SetBountyWantedAV() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 174
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnQuestStarted() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 104
+[04:48:07] [Core] init SkTr_Device
+[04:48:07] [Core] init SkTr_Alerts
+[04:48:07] error: Cannot call Enable() on a None object, aborting function call
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnStageSet() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 114
+[04:48:07] warning: Assigning None to a non-object variable named "::temp21"
+stack:
+	[SFBGS003_MB_EliteBountySpace01_TA (FD000051)].SFBGS003_SQ_Bounty_QuestScript.OnStageSet() - "SFBGS003_SQ_Bounty_QuestScript.psc" Line 114
+[04:48:07] [Core] init SkTr_Debug
+[04:48:07] [Core] all systems initialised
+[04:48:07] [Core] migrate 0->1
+[04:48:07] [Core] version check when=Init data=0 target=1 plugin=1 action=migrated
+[04:48:07] SkTr_Harness021 SKTR|H021|homeship-given|PASS ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>]
+[04:48:07] SkTr_Harness021 SKTR|H021|proto-forms|PASS quest=[SkTr_Proto021_Enc <SkTr_Proto021_Enc (FD090804)>] slot=[Quest <SkTr_Proto021_Slot (FD090805)>] state=[GlobalVariable <SkTr_Proto021_G_State (FD090803)>] cmd=[GlobalVariable <SkTr_Proto021_G_Cmd (FD090802)>]
+[04:48:08] SKTR|P021|START quest=[SkTr_Proto021_Enc <SkTr_Proto021_Enc (FD090804)>]
+[04:48:08] SKTR|P021|reg-load|PASS 
+[04:48:08] SkTr_Harness021 SKTR|H021|proto-start|PASS started=true running=true
+[04:48:09] SKTR|P021|core-ready|PASS waited=0.000000
+[04:48:09] SKTR|DBG|hb|OK|On
+[04:48:09] SKTR|P021|sktr-debug-hb|PASS debugmode=[GlobalVariable <SkTr_G_DebugMode (FD08080B)>]
+[04:48:09] SKTR|P021|slot-start|PASS quest=[Quest <SkTr_Proto021_Slot (FD090805)>] started=true running=true
+[04:48:09] SKTR|P021|alias-probe| enc0=[Alias <alias ProbeSecondAlias on quest SkTr_Proto021_Enc (FD090804)>]/[ReferenceAlias <alias ProbeSecondAlias on quest SkTr_Proto021_Enc (FD090804)>] enc1=None/None enc2=None/None slot0=[Alias <alias StandInOwnBase on quest SkTr_Proto021_Slot (FD090805)>]/[ReferenceAlias <alias StandInOwnBase on quest SkTr_Proto021_Slot (FD090805)>]
+[04:48:10] SKTR|P021|spawn-0|PASS ref=[Actor < (FF020545)>] id=-16644795 base=[ActorBase < (0006631A)>] alias=0 reg=true
+[04:48:10] SKTR|HB|late_ms=65
+[04:48:10] SKTR|P021|spawn-1|PASS ref=[Actor < (FF02054E)>] id=-16644786 base=[ActorBase < (FD090801)>] alias=0 reg=true
+[04:48:10] SKTR|P021|Live|PASS v=[Actor < (FF020545)>] o=[Actor < (FF02054E)>] slots=2 hb=5.000000 gt_hours=0.250000
+[04:48:10] SkTr_Harness021 SKTR|H021|core-running|PASS quest=[SkTr:CoreQuest <SkTr_Core (FD080800)>]
+[04:48:10] SkTr_Harness021 SKTR|H021|encounter-live|PASS state=1 waited=2.000000
+[04:48:10] SkTr_Harness021 SKTR|H021|aliases-filled|PASS vanilla_id=-16644795 own_id=-16644786
+[04:48:10] SkTr_Harness021 SKTR|H021|REC|Actor|tag=Live role=vanilla-base id=-16644795 known=1 exists=1 ref=[Actor < (FF020545)>] deleted=false disabled=false loaded3d=true dead=false cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase < (0006631A)>]
+[04:48:11] SkTr_Harness021 SKTR|H021|REC|Actor|tag=Live role=own-base id=-16644786 known=1 exists=1 ref=[Actor < (FF02054E)>] deleted=false disabled=false loaded3d=true dead=false cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase < (FD090801)>]
+[04:48:11] SKTR|HB|late_ms=66
+[04:48:12] SKTR|HB|late_ms=68
+[04:48:13] SKTR|HB|late_ms=64
+[04:48:14] SKTR|HB|late_ms=68
+[04:48:15] SKTR|P021|hb|n=1 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:48:15] SKTR|HB|late_ms=65
+[04:48:16] SKTR|HB|late_ms=66
+[04:48:17] SKTR|HB|late_ms=66
+[04:48:18] SKTR|HB|late_ms=67
+[04:48:20] SKTR|HB|late_ms=67
+[04:48:20] SKTR|P021|hb|n=2 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:48:21] SKTR|HB|late_ms=67
+[04:48:22] SKTR|HB|late_ms=65
+[04:48:23] SKTR|HB|late_ms=66
+[04:48:24] SKTR|HB|late_ms=67
+[04:48:25] SKTR|HB|late_ms=67
+[04:48:25] SKTR|P021|hb|n=3 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:48:26] SKTR|HB|late_ms=66
+[04:48:27] SKTR|HB|late_ms=68
+[04:48:28] warning: LoadElevator_FloorMarkerDUPLICATE075 (000DFD61): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE075 (000DFD61)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE075 (000DFD61)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[04:48:28] SKTR|HB|late_ms=65
+[04:48:29] SKTR|HB|late_ms=67
+[04:48:30] SKTR|HB|late_ms=66
+[04:48:30] SKTR|P021|hb|n=4 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:48:31] SKTR|HB|late_ms=67
+[04:48:32] SKTR|HB|late_ms=66
+[04:48:33] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[04:48:33] SKTR|HB|late_ms=66
+[04:48:34] SKTR|HB|late_ms=66
+[04:48:36] SKTR|HB|late_ms=67
+[04:48:36] SKTR|P021|hb|n=5 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:48:37] SKTR|HB|late_ms=67
+[04:48:38] SKTR|HB|late_ms=66
+[04:48:39] SKTR|HB|late_ms=66
+[04:48:40] SKTR|HB|late_ms=67
+[04:48:41] SKTR|P021|hb|n=6 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:48:41] SKTR|HB|late_ms=67
+[04:48:41] warning: LoadElevator_FloorMarkerDUPLICATE075 (000DFD61): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE075 (000DFD61)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE075 (000DFD61)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[04:48:42] SKTR|HB|late_ms=66
+[04:48:43] SKTR|HB|late_ms=66
+[04:48:44] SKTR|HB|late_ms=66
+[04:48:45] SKTR|HB|late_ms=67
+[04:48:46] SKTR|P021|hb|n=7 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:48:46] SKTR|HB|late_ms=67
+[04:48:47] SKTR|HB|late_ms=66
+[04:48:48] SKTR|HB|late_ms=67
+[04:48:49] SKTR|HB|late_ms=65
+[04:48:50] SKTR|HB|late_ms=67
+[04:48:51] SKTR|P021|hb|n=8 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:48:52] SKTR|HB|late_ms=67
+[04:48:53] SKTR|HB|late_ms=66
+[04:48:54] SKTR|HB|late_ms=67
+[04:48:55] SKTR|HB|late_ms=66
+[04:48:56] SKTR|HB|late_ms=66
+[04:48:56] SKTR|P021|hb|n=9 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:48:57] SKTR|HB|late_ms=67
+[04:48:57] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[04:48:58] SKTR|HB|late_ms=66
+[04:48:59] SKTR|HB|late_ms=67
+[04:49:00] SKTR|HB|late_ms=66
+[04:49:01] SKTR|HB|late_ms=67
+[04:49:01] SKTR|P021|hb|n=10 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:49:02] SKTR|HB|late_ms=67
+[04:49:03] SKTR|HB|late_ms=66
+[04:49:04] SKTR|HB|late_ms=67
+[04:49:05] SKTR|HB|late_ms=65
+[04:49:06] SKTR|P021|hb|n=11 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:49:06] SKTR|HB|late_ms=67
+[04:49:07] SKTR|P021|gt|n=1 gt=0.345017
+[04:49:08] SKTR|HB|late_ms=67
+[04:49:09] SKTR|HB|late_ms=66
+[04:49:10] SKTR|HB|late_ms=67
+[04:49:11] SKTR|HB|late_ms=65
+[04:49:12] SKTR|P021|hb|n=12 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:49:12] SkTr_Harness021 SKTR|H021|REC|pre-save|state=1 enc_running=true core_running=true held=60.000000
+[04:49:12] SKTR|HB|late_ms=67
+[04:49:12] VM is freezing...
+[04:49:12] VM is frozen
+[04:49:12] Saving game...
+[04:49:12] VM is thawing...
+[04:49:13] SKTR|HB|late_ms=122
+[04:49:14] SKTR|HB|late_ms=67
+[04:49:15] SKTR|HB|late_ms=66
+[04:49:16] SKTR|HB|late_ms=65
+[04:49:17] SKTR|P021|hb|n=13 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:49:17] SKTR|HB|late_ms=67
+[04:49:18] SKTR|HB|late_ms=67
+[04:49:19] SKTR|HB|late_ms=67
+[04:49:20] SkTr_Harness021 SKTR|H021|NOTE save requested name=SkTr021_A method=byname
+[04:49:20] SkTr_Harness021 SKTR|DONE|H021|mode=MAKE when=Start pass=11 fail=0
+[04:49:20] SKTR|HB|late_ms=67
+[04:49:21] SKTR|HB|late_ms=66
+[04:49:22] SKTR|P021|hb|n=14 state=1 v=[ObjectReference < (FF020545)>] o=[ObjectReference < (FF02054E)>]
+[04:49:23] SKTR|HB|late_ms=67

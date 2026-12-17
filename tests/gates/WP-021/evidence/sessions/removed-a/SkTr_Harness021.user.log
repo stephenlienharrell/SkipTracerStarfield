@@ -1,0 +1,78 @@
+[04:56:10] SkTr_Harness021 log opened (PC-64)
+[04:56:10] SKTR|H021|START session=removed-a mode=removed when=load made_by=make-a save=SkTr021_A_after method=byname
+[04:56:10] SKTR|H021|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:56:10] SKTR|H021|core-absent|PASS SkipTracer.esm
+[04:56:10] SKTR|H021|proto-absent|PASS SkTr_Proto_WP021.esm
+[04:56:10] SKTR|H021|core-form-gone|PASS id=2048
+[04:56:10] SKTR|H021|proto-form-gone|PASS id=2052
+[04:56:10] SKTR|H021|REC|save|made_by=make-a vanilla_id=-16644795 own_id=-16644786
+[04:56:10] SKTR|H021|REC|Actor|tag=load role=vanilla-base id=-16644795 known=1 exists=0
+[04:56:10] SKTR|H021|REC|Actor|tag=load role=own-base id=-16644786 known=1 exists=0
+[04:56:10] SKTR|H021|hold|BEGIN seconds=1800.000000 every=30.000000
+[04:56:18] SKTR|H021|NOTE save requested name=SkTr021_A_after method=byname
+[04:56:18] SKTR|H021|NOTE run of session make-a resumed from the save and ended (now removed-a)
+[04:56:40] SKTR|H021|hb|n=1 t=30.331005 gap=30.331005 gt=0.351217 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:57:11] SKTR|H021|hb|n=2 t=60.764004 gap=30.432999 gt=0.356505 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:57:41] SKTR|H021|hb|n=3 t=91.330002 gap=30.566002 gt=0.361815 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:58:12] SKTR|H021|hb|n=4 t=121.763000 gap=30.432999 gt=0.367102 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:58:42] SKTR|H021|hb|n=5 t=152.195999 gap=30.432999 gt=0.372389 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:59:13] SKTR|H021|hb|n=6 t=182.631012 gap=30.435013 gt=0.377675 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:59:43] SKTR|H021|hb|n=7 t=213.063019 gap=30.432007 gt=0.382961 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:00:14] SKTR|H021|hb|n=8 t=243.496002 gap=30.432983 gt=0.388248 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:00:44] SKTR|H021|hb|n=9 t=273.929016 gap=30.433014 gt=0.393536 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:01:14] SKTR|H021|hb|n=10 t=304.361023 gap=30.432007 gt=0.398822 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:01:45] SKTR|H021|hb|n=11 t=334.795013 gap=30.433990 gt=0.404110 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:02:15] SKTR|H021|hb|n=12 t=365.228027 gap=30.433014 gt=0.409397 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:02:46] SKTR|H021|hb|n=13 t=395.660004 gap=30.431976 gt=0.414683 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:03:16] SKTR|H021|hb|n=14 t=426.093018 gap=30.433014 gt=0.419970 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:03:47] SKTR|H021|hb|n=15 t=456.526031 gap=30.433014 gt=0.425257 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:04:17] SKTR|H021|hb|n=16 t=487.093018 gap=30.566986 gt=0.430568 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:04:48] SKTR|H021|hb|n=17 t=517.526001 gap=30.432983 gt=0.435854 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:05:18] SKTR|H021|hb|n=18 t=547.959045 gap=30.433044 gt=0.441142 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:05:48] SKTR|H021|hb|n=19 t=578.392029 gap=30.432983 gt=0.446430 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:06:19] SKTR|H021|hb|n=20 t=608.826050 gap=30.434021 gt=0.451718 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:06:49] SKTR|H021|hb|n=21 t=639.259033 gap=30.432983 gt=0.457005 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:07:20] SKTR|H021|hb|n=22 t=669.691040 gap=30.432007 gt=0.462292 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:07:50] SKTR|H021|hb|n=23 t=700.125000 gap=30.433960 gt=0.467580 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:08:21] SKTR|H021|hb|n=24 t=730.557007 gap=30.432007 gt=0.472866 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:08:51] SKTR|H021|hb|n=25 t=760.990051 gap=30.433044 gt=0.478153 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:09:21] SKTR|H021|hb|n=26 t=791.423035 gap=30.432983 gt=0.483441 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:09:52] SKTR|H021|hb|n=27 t=821.857056 gap=30.434021 gt=0.488728 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:10:22] SKTR|H021|hb|n=28 t=852.290039 gap=30.432983 gt=0.494015 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:10:53] SKTR|H021|hb|n=29 t=882.723022 gap=30.432983 gt=0.499302 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:11:23] SKTR|H021|hb|n=30 t=913.156067 gap=30.433044 gt=0.504590 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:11:54] SKTR|H021|hb|n=31 t=943.589050 gap=30.432983 gt=0.509878 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:12:24] SKTR|H021|hb|n=32 t=974.022034 gap=30.432983 gt=0.515166 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:12:55] SKTR|H021|hb|n=33 t=1004.455017 gap=30.432983 gt=0.520453 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:13:25] SKTR|H021|hb|n=34 t=1034.888062 gap=30.432983 gt=0.525742 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:13:55] SKTR|H021|hb|n=35 t=1065.321167 gap=30.433105 gt=0.531031 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:14:26] SKTR|H021|hb|n=36 t=1095.755127 gap=30.433960 gt=0.536319 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:14:56] SKTR|H021|hb|n=37 t=1126.189087 gap=30.433960 gt=0.541606 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:15:27] SKTR|H021|hb|n=38 t=1156.622070 gap=30.432983 gt=0.546895 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:15:57] SKTR|H021|hb|n=39 t=1187.055054 gap=30.432983 gt=0.552182 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:16:28] SKTR|H021|hb|n=40 t=1217.488159 gap=30.433105 gt=0.557471 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:16:58] SKTR|H021|hb|n=41 t=1247.921143 gap=30.432983 gt=0.562759 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:17:28] SKTR|H021|hb|n=42 t=1278.355103 gap=30.433960 gt=0.568046 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:17:59] SKTR|H021|hb|n=43 t=1308.787109 gap=30.432007 gt=0.573333 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:18:29] SKTR|H021|hb|n=44 t=1339.220093 gap=30.432983 gt=0.578620 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:19:00] SKTR|H021|hb|n=45 t=1369.654175 gap=30.434082 gt=0.583907 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:19:30] SKTR|H021|hb|n=46 t=1400.086182 gap=30.432007 gt=0.589195 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:20:01] SKTR|H021|hb|n=47 t=1430.519165 gap=30.432983 gt=0.594481 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:20:31] SKTR|H021|hb|n=48 t=1460.952148 gap=30.432983 gt=0.599768 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:21:02] SKTR|H021|hb|n=49 t=1491.385132 gap=30.432983 gt=0.605056 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:21:32] SKTR|H021|hb|n=50 t=1521.919189 gap=30.534058 gt=0.610361 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:22:02] SKTR|H021|hb|n=51 t=1552.351074 gap=30.431885 gt=0.615649 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:22:33] SKTR|H021|hb|n=52 t=1582.752075 gap=30.401001 gt=0.620930 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:23:03] SKTR|H021|hb|n=53 t=1613.184082 gap=30.432007 gt=0.626217 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:23:34] SKTR|H021|hb|n=54 t=1643.617188 gap=30.433105 gt=0.631505 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:24:04] SKTR|H021|hb|n=55 t=1674.055176 gap=30.437988 gt=0.636793 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:24:35] SKTR|H021|hb|n=56 t=1704.483154 gap=30.427979 gt=0.642080 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:25:05] SKTR|H021|hb|n=57 t=1734.918091 gap=30.434937 gt=0.647367 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:25:35] SKTR|H021|hb|n=58 t=1765.350098 gap=30.432007 gt=0.652654 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:26:06] SKTR|H021|hb|n=59 t=1795.783203 gap=30.433105 gt=0.657941 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:26:36] SKTR|H021|hb|n=60 t=1826.216187 gap=30.432983 gt=0.663229 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:26:36] SKTR|H021|hold-complete|PASS beats=60 seconds=1826.216187 maxgap=30.566986
+[05:26:36] SKTR|H021|REC|Actor|tag=after-hold role=vanilla-base id=-16644795 known=1 exists=0
+[05:26:36] SKTR|H021|REC|Actor|tag=after-hold role=own-base id=-16644786 known=1 exists=0
+[05:26:45] SKTR|H021|NOTE save requested name=SkTr021_A_after method=byname
+[05:26:45] SKTR|DONE|H021|mode=removed when=load pass=6 fail=0

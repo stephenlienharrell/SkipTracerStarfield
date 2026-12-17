@@ -1,0 +1,47 @@
+mod organizer done
+bat=coc NewAtlantisSpaceport
+command=E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run -e "Starfield (dev)"
+started_utc=2026-12-11T09:40:22.016Z
+game_started_s=2.3
+done_seen_s=120.4
+game_exit_s=125.2
+finished_utc=2026-12-11T09:42:28.209Z
+exit_reason=SELF
+log_done=1
+log_pass=9
+log_fail=2
+restored_utc=2026-12-11T09:42:28.284Z
+restore_ok=yes
+overwrite_after=EMPTY
+EXIT_REASON=SELF
+mod organizer done
+bat=coc NewAtlantisSpaceport
+command=E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run -e "Starfield (dev)"
+started_utc=2026-12-11T09:42:29.738Z
+game_started_s=2.3
+done_seen_s=152.4
+game_exit_s=157.2
+finished_utc=2026-12-11T09:45:07.969Z
+exit_reason=SELF
+log_done=1
+log_pass=9
+log_fail=6
+restored_utc=2026-12-11T09:45:08.047Z
+restore_ok=yes
+overwrite_after=EMPTY
+EXIT_REASON=SELF
+== session make-a (MAKE, start coc)
+   exit=1 outcome=DONE_SELF save=None
+== session keep-a (KEEP, start load:make-a)
+   exit=10 outcome=SKIPPED save=None
+== session removed-a (REMOVED, start load:make-a, removed)
+   exit=10 outcome=SKIPPED save=None
+== session reload-a (RELOAD, start load:removed-a, removed)
+   exit=10 outcome=SKIPPED save=None
+== session make-b (MAKE_CLEAN, start coc)
+   exit=1 outcome=DONE_SELF save=None
+== session removed-b (REMOVED, start load:make-b, removed)
+   exit=10 outcome=SKIPPED save=None
+== session reload-b (RELOAD, start load:removed-b, removed)
+   exit=10 outcome=SKIPPED save=None
+RUNS DONE WITH FAILURES make-a keep-a removed-a reload-a make-b removed-b reload-b

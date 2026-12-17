@@ -1,0 +1,36 @@
+warning: Property Foo on script VanillaThing attached to (0001A2B3) cannot be initialized because the script no longer contains that property
+SKTR|P021|START quest=[SkTr_Proto021_Enc <SkTr_Proto021_Enc (FD020804)>]
+SKTR|P021|reg-load|PASS 
+SKTR|P021|core-ready|PASS waited=4.000000
+SKTR|P021|sktr-debug-hb|PASS debugmode=[GlobalVariable <SkTr_G_DebugMode (FD01080B)>]
+SKTR|DBG|hb|ok|on
+SKTR|P021|slot-start|PASS quest=[Quest <SkTr_Proto021_Slot (FD020805)>] started=True running=True
+SKTR|P021|alias-probe| enc0=[ReferenceAlias <alias StandInVanillaBase on quest SkTr_Proto021_Enc (FD020804)>]/[ReferenceAlias <alias StandInVanillaBase on quest SkTr_Proto021_Enc (FD020804)>] enc1=None/None enc2=None/None slot0=[ReferenceAlias <alias StandInOwnBase on quest SkTr_Proto021_Slot (FD020805)>]/[ReferenceAlias <alias StandInOwnBase on quest SkTr_Proto021_Slot (FD020805)>]
+SKTR|P021|spawn-0|PASS ref=[Actor < (FF001014)>] id=-16773100 base=[ActorBase <Crowd_NA_Man_Coffee (0006631A)>] alias=0 reg=True
+SKTR|P021|spawn-1|PASS ref=[Actor < (FF001015)>] id=-16773099 base=[ActorBase <SkTr_Proto021_Npc (FD020801)>] alias=0 reg=True
+SKTR|P021|live|PASS v=[Actor < (FF001014)>] o=[Actor < (FF001015)>] slots=2 hb=5.000000 gt_hours=0.250000
+SKTR|HB|late_ms=3
+SKTR|HB|late_ms=4
+SKTR|HB|late_ms=5
+SKTR|HB|late_ms=6
+SKTR|HB|late_ms=3
+SKTR|HB|late_ms=4
+SKTR|HB|late_ms=5
+SKTR|HB|late_ms=6
+SKTR|HB|late_ms=3
+SKTR|HB|late_ms=4
+SKTR|HB|late_ms=5
+SKTR|HB|late_ms=6
+SKTR|P021|hb|n=1 state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]
+SKTR|P021|hb|n=2 state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]
+SKTR|P021|hb|n=3 state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]
+SKTR|P021|hb|n=4 state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]
+SKTR|P021|hb|n=5 state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]
+SKTR|P021|hb|n=6 state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]
+SKTR|P021|hb|n=7 state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]
+SKTR|P021|hb|n=8 state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]
+SKTR|P021|hb|n=9 state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]
+SKTR|P021|hb|n=10 state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]
+SKTR|P021|hb|n=11 state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]
+SKTR|P021|hb|n=12 state=1 v=[Actor < (FF001014)>] o=[Actor < (FF001015)>]
+SKTR|P021|gt|n=1 gt=1.512000

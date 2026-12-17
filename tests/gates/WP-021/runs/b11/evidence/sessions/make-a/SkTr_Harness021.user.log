@@ -1,0 +1,18 @@
+[03:41:10] SkTr_Harness021 log opened (PC-64)
+[03:41:10] SKTR|H021|START session=make-a mode=MAKE when=Start made_by= save=SkTr021_A method=byname
+[03:41:10] SKTR|H021|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[03:41:10] SKTR|H021|core-present|PASS skiptracer.esm
+[03:41:10] SKTR|H021|proto-present|PASS sktr_proto_wp021.esm
+[03:41:10] SKTR|H021|core-form|PASS id=2048
+[03:41:10] SKTR|H021|homeship-quest|PASS id=95394
+[03:41:17] SKTR|H021|homeship-given|PASS ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>]
+[03:41:17] SKTR|H021|proto-forms|PASS quest=[SkTr_Proto021_Enc <SkTr_Proto021_Enc (FD090804)>] state=[GlobalVariable <SkTr_Proto021_G_State (FD090803)>] cmd=[GlobalVariable <SkTr_Proto021_G_Cmd (FD090802)>]
+[03:41:17] SKTR|H021|proto-start|PASS started=true running=true
+[03:41:20] SKTR|H021|core-running|PASS quest=[SkTr:CoreQuest <SkTr_Core (FD080800)>]
+[03:41:20] SKTR|H021|encounter-live|FAIL state=-1 waited=2.000000
+[03:41:20] SKTR|H021|aliases-filled|FAIL vanilla_id=-16628829 own_id=0
+[03:41:20] SKTR|H021|REC|Actor|tag=Live role=vanilla-base id=-16628829 known=1 exists=1 ref=[Actor < (FF0243A3)>] deleted=false disabled=false loaded3d=true dead=false cell=[Cell <NewAtlantisSpaceport (000125B6)>] base=[ActorBase < (0006631A)>]
+[03:41:20] SKTR|H021|REC|Actor|tag=Live role=own-base id=0 known=0
+[03:42:21] SKTR|H021|REC|pre-save|state=-1 enc_running=true core_running=true held=60.000000
+[03:42:21] SKTR|H021|NOTE no save: every check above must pass first
+[03:42:21] SKTR|DONE|H021|mode=MAKE when=Start pass=9 fail=2

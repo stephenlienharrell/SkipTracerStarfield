@@ -1,0 +1,495 @@
+[04:55:37] Papyrus log opened (PC-64)
+[04:55:37] Update budget: 1.200000ms (Extra tasklet budget: 1.200000ms, Load screen budget: 500.000000ms)
+[04:55:37] Memory page: 128 (min) 512 (max) 153600 (max total)
+[04:55:37] Maximum stack depth: 100
+[04:55:37] This is a script log only and does not contain information on any other part of the game, including crashes.
+[04:55:37] warning: Failed to load script order file - initial load time may be slow
+[04:55:37] Cannot open store for class "TestElectrifiedWaterTriggerScript", missing file?
+[04:55:37] error: Unable to bind script TestElectrifiedWaterTriggerScript to  (001E9B90) because their base types do not match
+[04:55:37] Cannot open store for class "JS_TestScript_DeleteThis", missing file?
+[04:55:37] error: Unable to bind script JS_TestScript_DeleteThis to  (0020D270) because their base types do not match
+[04:55:40] Cannot open store for class "ENV_Temp_SetPlayerGravityScaleScript", missing file?
+[04:55:40] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000007) because their base types do not match
+[04:55:40] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip02_Template (00219042) because their base types do not match
+[04:55:40] error: Unable to bind script LC088_DefensiveBatteryScript to DefensiveBattery_Laser_Template (002251EE) because their base types do not match
+[04:55:42] Cannot open store for class "BQ01_BarrettSceneBackupScript", missing file?
+[04:55:42] Cannot open store for class "SQ_ENV_OnHit_Burns", missing file?
+[04:55:42] error: Unable to bind script SQ_ENV_OnHit_Burns to SQ_ENV (00248D20) because their base types do not match
+[04:55:42] Cannot open store for class "MQ305PlayerShipPilotSeatScript", missing file?
+[04:55:42] Cannot open store for class "City_NA_Well01_QuestScript", missing file?
+[04:55:42] error: Unable to bind script City_NA_Well01_QuestScript to City_NA_Well01 (0027071C) because their base types do not match
+[04:55:42] Cannot open store for class "SQ_GenericCrewAliasScript", missing file?
+[04:55:46] Cannot open store for class "OutpostShipbuilderTerminalScript", missing file?
+[04:55:46] error: Unable to bind script OutpostShipbuilderTerminalScript to  (00299418) because their base types do not match
+[04:55:46] Cannot open store for class "dlc001:SFBGS001_ZGField_HazardEffectScript", missing file?
+[04:55:46] error: Unable to bind script dlc001:SFBGS001_ZGField_HazardEffectScript to  (0112A286) because their base types do not match
+[04:55:46] Cannot open store for class "NewScript_MP_Test", missing file?
+[04:55:46] error: Unable to bind script NewScript_MP_Test to  (0103B732) because their base types do not match
+[04:55:46] Cannot open store for class "dlc001:SFBGS001_VaruunWokButtonScript", missing file?
+[04:55:46] error: Unable to bind script dlc001:SFBGS001_VaruunWokButtonScript to  (01158076) because their base types do not match
+[04:55:47] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
+[04:55:47] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_LvlShip_ShieldAmplifier_Destroyed (030ABD4B) because their base types do not match
+[04:55:48] Cannot open store for class "SFTA03:SFTA03_MantisSpawnScript", missing file?
+[04:55:48] error: Unable to bind script SFTA03:SFTA03_MantisSpawnScript to  (FD045BDE) because their base types do not match
+[04:55:48] Cannot open store for class "SFTA03:SFTA03_ZeroGDeathScript", missing file?
+[04:55:48] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip01_Template (00255CC6) because their base types do not match
+[04:55:48] error: Unable to bind script LC088_DefensiveBatteryScript to DefensiveBattery_Laser_Template (002251EE) because their base types do not match
+[04:55:48] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip02_Template (00219042) because their base types do not match
+[04:55:52] Cannot open store for class "SFTA06:SFTA06OpenRefOnActivate", missing file?
+[04:55:52] error: Unable to bind script SFTA06:SFTA06OpenRefOnActivate to  (FD07712C) because their base types do not match
+[04:55:57] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[04:55:57] error: Unable to bind script BQ01_BarrettSceneBackupScript to alias Barrett on quest COM_Quest_Barrett_Q02 (00002FAE) because their base types do not match
+[04:55:57] warning: Property RewardAmount on script COM_CoraBookRemovalScript attached to alias Cora on quest COM_Companion_SamCoe_CoraCoe_Handler (00187BF1) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property iStageToSet on script RI07_OperatingTableAliasScript attached to alias InternalNeuroampCase on quest RI07 (0018B718) cannot be initialized because the script no longer contains that property
+[04:55:57] error: Unable to bind script MQ305PlayerShipPilotSeatScript to alias PlayerShipPilotSeat on quest MQ305 (0024EF9C) because their base types do not match
+[04:55:57] error: Unable to bind script SQ_GenericCrewAliasScript to alias SpawnedGenericCrew on quest SQ_Crew (002A567D) because their base types do not match
+[04:55:57] error: Property StorageContainer on script dlc001:SFBGS001_Z03_HoarderScript attached to alias Trash on quest SFBGS001_VkaiZ03b (01040788) cannot be bound because  (0103E178) is not the right type
+[04:55:57] warning: Property SFBGS001LC60Int02 on script dlc001:SFBGS001_MQIN_FollowerWaitScript attached to alias Player on quest SFBGS001_MQIN (0110AAD5) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property JemisonOrbit on script SFBGS00D:SSFL_SE_EC07_PlayerAliasScript attached to alias Player on quest SFFL_SE_EC07 (0205CE32) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property iStageToSet on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property myQuest on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[04:55:57] error: Unable to bind script SFTA03:SFTA03_ZeroGDeathScript to alias Mantis on quest sfta03 (FD0421BE) because their base types do not match
+[04:55:57] error: Property CombatTargets on script bescript attached to SFFL_BE_RS03 (02070178) cannot be bound because <nullptr alias> (51) on quest SFFL_BE_RS03 (02070178) is not the right type
+[04:55:57] warning: Property MQ305Delay on script SFBGS00D:SQ_StarbornContainerScript attached to SQ_StarbornContainer (020522D4) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to BarrettREF (00005788) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to SarahMorganREF (00005986) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property iResetStage on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property MajorQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property AllQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[04:55:57] error: Property HailingShip on script SEScript attached to SFFL_SE_RS03 (02080D2E) cannot be bound because <nullptr alias> (38) on quest SFFL_SE_RS03 (02080D2E) is not the right type
+[04:55:57] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to andrejaRef (000059A9) cannot be initialized because the script no longer contains that property
+[04:55:57] error: Property StopFollowConditions on script DefaultFollowerToggleQuestScript attached to FFCydoniaZ05 (000D6927) cannot be bound because  (000E6F6F) is not the right type
+[04:55:57] warning: Property VendorContainerKeyword01 on script sq_groups_questscript attached to SQ_Groups (001A9565) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[04:55:57] error: Struct variable of property ChangeLocationStages on script defaultquestchangelocationscript attached to SFFL_SE_KT01_MoldBlobs (02063A89) cannot be bound because <nullptr alias> (97) on quest SFFL_SE_KT01_MoldBlobs (02063A89) is not the right type
+[04:55:57] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property PlayerAllyFaction on script SFBGS050:SecretDoorAutoTrigger attached to SecretDoor_AutomaticTrigger (03071FE3) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[04:55:57] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr form> (0112A290) is not the right type
+[04:55:57] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_01 (010D262B) is not the right type
+[04:55:57] The type of property StatsAchievements on object Achievements_TrackedStatsScript does not match the passed-in type at creation, property skipped.
+[04:55:57] warning: Property SFBGS001_WwiseEvent_QST_MQ06_VortexGate_Burst on script dlc001:sfbgs001lc06questscript attached to SFBGS001LC06 (0101D3C6) cannot be initialized because the script no longer contains that property
+[04:55:57] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local (010D2623) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local (010D2623) is not the right type
+[04:55:57] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property CF03 on script CFSD01_QuestScript attached to CFSD01 (001E8E2A) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[04:55:57] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[04:55:57] error: Property SFBGS001MasterQuest_KillAtBlack on script dlc001:sfbgs001masterquestscript attached to SFBGS001MasterQuest (0100081B) cannot be bound because  (01001CD5) is not the right type
+[04:55:57] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr form> (0112A294) is not the right type
+[04:55:57] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_00 (010D2626) is not the right type
+[04:55:57] warning: Property SFFL_MS01_CrimeDialogue_Vote on script SFBGS00D:SFFL_MS01_QuestScript attached to SFFL_MS01_Quest (0202123F) cannot be initialized because the script no longer contains that property
+[04:55:57] error: Property SceneScientistMarker on script SFBGS050:SFTER_MS02QuestScript attached to SFTER_MS02 (03043828) cannot be bound because <nullptr form> (03061715) is not the right type
+[04:55:57] VM is freezing...
+[04:55:57] VM is frozen
+[04:55:57] Reverting game...
+[04:55:57] error: Unable to bind script NewScript_MP_Test to  (0103B732) because their base types do not match
+[04:55:57] error: Unable to bind script SQ_ENV_OnHit_Burns to SQ_ENV (00248D20) because their base types do not match
+[04:55:57] error: Unable to bind script City_NA_Well01_QuestScript to City_NA_Well01 (0027071C) because their base types do not match
+[04:55:57] error: Unable to bind script OutpostShipbuilderTerminalScript to  (00299418) because their base types do not match
+[04:55:57] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[04:55:57] error: Unable to bind script dlc001:SFBGS001_VaruunWokButtonScript to  (01158076) because their base types do not match
+[04:55:57] error: Unable to bind script JS_TestScript_DeleteThis to  (0020D270) because their base types do not match
+[04:55:57] error: Unable to bind script dlc001:SFBGS001_ZGField_HazardEffectScript to  (0112A286) because their base types do not match
+[04:55:57] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000007) because their base types do not match
+[04:55:57] error: Unable to bind script TestElectrifiedWaterTriggerScript to  (001E9B90) because their base types do not match
+[04:55:57] error: Unable to bind script SFTA06:SFTA06OpenRefOnActivate to  (FD07712C) because their base types do not match
+[04:55:57] error: Unable to bind script SFTA03:SFTA03_MantisSpawnScript to  (FD045BDE) because their base types do not match
+[04:56:07] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[04:56:07] Loading game...
+[04:56:07] error: Unable to bind script SQ_GenericCrewAliasScript to alias SpawnedGenericCrew on quest SQ_Crew (002A567D) because their base types do not match
+[04:56:07] error: Unable to bind script BQ01_BarrettSceneBackupScript to alias Barrett on quest COM_Quest_Barrett_Q02 (00002FAE) because their base types do not match
+[04:56:07] error: Unable to bind script MQ305PlayerShipPilotSeatScript to alias PlayerShipPilotSeat on quest MQ305 (0024EF9C) because their base types do not match
+[04:56:07] error: Unable to bind script SFTA03:SFTA03_ZeroGDeathScript to alias Mantis on quest sfta03 (FD0421BE) because their base types do not match
+[04:56:07] error: Property StopFollowConditions on script DefaultFollowerToggleQuestScript attached to FFCydoniaZ05 (000D6927) cannot be bound because  (000E6F6F) is not the right type
+[04:56:07] warning: Property SFFL_MS01_CrimeDialogue_Vote on script SFBGS00D:SFFL_MS01_QuestScript attached to SFFL_MS01_Quest (0202123F) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property SFBGS001LC60Int02 on script dlc001:SFBGS001_MQIN_FollowerWaitScript attached to alias Player on quest SFBGS001_MQIN (0110AAD5) cannot be initialized because the script no longer contains that property
+[04:56:07] error: Property CombatTargets on script bescript attached to SFFL_BE_RS03 (02070178) cannot be bound because <nullptr alias> (51) on quest SFFL_BE_RS03 (02070178) is not the right type
+[04:56:07] warning: Property RewardAmount on script COM_CoraBookRemovalScript attached to alias Cora on quest COM_Companion_SamCoe_CoraCoe_Handler (00187BF1) cannot be initialized because the script no longer contains that property
+[04:56:07] error: Property SceneScientistMarker on script SFBGS050:SFTER_MS02QuestScript attached to SFTER_MS02 (03043828) cannot be bound because <nullptr form> (03061715) is not the right type
+[04:56:07] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[04:56:07] error: Property StorageContainer on script dlc001:SFBGS001_Z03_HoarderScript attached to alias Trash on quest SFBGS001_VkaiZ03b (01040788) cannot be bound because  (0103E178) is not the right type
+[04:56:07] warning: Property MQ305Delay on script SFBGS00D:SQ_StarbornContainerScript attached to SQ_StarbornContainer (020522D4) cannot be initialized because the script no longer contains that property
+[04:56:07] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local (010D2623) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local (010D2623) is not the right type
+[04:56:07] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to andrejaRef (000059A9) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property VendorContainerKeyword01 on script sq_groups_questscript attached to SQ_Groups (001A9565) cannot be initialized because the script no longer contains that property
+[04:56:07] error: Struct variable of property ChangeLocationStages on script defaultquestchangelocationscript attached to SFFL_SE_KT01_MoldBlobs (02063A89) cannot be bound because <nullptr alias> (97) on quest SFFL_SE_KT01_MoldBlobs (02063A89) is not the right type
+[04:56:07] The type of property StatsAchievements on object Achievements_TrackedStatsScript does not match the passed-in type at creation, property skipped.
+[04:56:07] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property iResetStage on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property MajorQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property AllQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property iStageToSet on script RI07_OperatingTableAliasScript attached to alias InternalNeuroampCase on quest RI07 (0018B718) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property SFBGS001_WwiseEvent_QST_MQ06_VortexGate_Burst on script dlc001:sfbgs001lc06questscript attached to SFBGS001LC06 (0101D3C6) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property PlayerAllyFaction on script SFBGS050:SecretDoorAutoTrigger attached to SecretDoor_AutomaticTrigger (03071FE3) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property JemisonOrbit on script SFBGS00D:SSFL_SE_EC07_PlayerAliasScript attached to alias Player on quest SFFL_SE_EC07 (0205CE32) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to SarahMorganREF (00005986) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[04:56:07] error: Property SFBGS001MasterQuest_KillAtBlack on script dlc001:sfbgs001masterquestscript attached to SFBGS001MasterQuest (0100081B) cannot be bound because  (01001CD5) is not the right type
+[04:56:07] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[04:56:07] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr form> (0112A290) is not the right type
+[04:56:07] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_01 (010D262B) is not the right type
+[04:56:07] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to BarrettREF (00005788) cannot be initialized because the script no longer contains that property
+[04:56:07] error: Property HailingShip on script SEScript attached to SFFL_SE_RS03 (02080D2E) cannot be bound because <nullptr alias> (38) on quest SFFL_SE_RS03 (02080D2E) is not the right type
+[04:56:07] warning: Property iStageToSet on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[04:56:07] warning: Property myQuest on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[04:56:07] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr form> (0112A294) is not the right type
+[04:56:07] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_00 (010D2626) is not the right type
+[04:56:07] warning: Property CF03 on script CFSD01_QuestScript attached to CFSD01 (001E8E2A) cannot be initialized because the script no longer contains that property
+[04:56:07] Cannot open store for class "sktr:sidesquest", missing file?
+[04:56:07] warning: Unable to get type sktr:sidesquest referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] Cannot open store for class "sktr:ledgerquest", missing file?
+[04:56:07] warning: Unable to get type sktr:ledgerquest referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] Cannot open store for class "sktr:debug", missing file?
+[04:56:07] warning: Unable to get type sktr:debug referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] Cannot open store for class "sktr:alertsquest", missing file?
+[04:56:07] warning: Unable to get type sktr:alertsquest referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] Cannot open store for class "sktr:directorquest", missing file?
+[04:56:07] warning: Unable to get type sktr:directorquest referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] Cannot open store for class "sktr:compat", missing file?
+[04:56:07] warning: Unable to get type sktr:compat referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] Cannot open store for class "SkTr:Log", missing file?
+[04:56:07] warning: Unable to get type SkTr:Log referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] Cannot open store for class "SkTr:CoreQuest", missing file?
+[04:56:07] warning: Unable to get type SkTr:CoreQuest referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] Cannot open store for class "sktr:settings", missing file?
+[04:56:07] warning: Unable to get type sktr:settings referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] Cannot open store for class "SkTr_Proto021_Enc", missing file?
+[04:56:07] warning: Unable to get type SkTr_Proto021_Enc referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] Cannot open store for class "sktr:rosterquest", missing file?
+[04:56:07] warning: Unable to get type sktr:rosterquest referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] Cannot open store for class "sktr:memoryquest", missing file?
+[04:56:07] warning: Unable to get type sktr:memoryquest referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] Cannot open store for class "sktr:core:managerquest", missing file?
+[04:56:07] warning: Unable to get type sktr:core:managerquest referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] Cannot open store for class "sktr:devicequest", missing file?
+[04:56:07] warning: Unable to get type sktr:devicequest referenced by the save game. Objects of this type will not be loaded.
+[04:56:07] warning: Unable to get type sktr_proto021_enc#encslot referenced by the save game. Structs of this type will not be loaded.
+[04:56:07] error: Unable to re-create object 0x000002BA601A7040 - a sktr:directorquest object attached to None
+[04:56:07] error: Unable to re-create object 0x000002BA601A7090 - a sktr:memoryquest object attached to None
+[04:56:07] error: Unable to re-create object 0x000002BA601A6FA0 - a sktr:rosterquest object attached to None
+[04:56:07] error: Unable to re-create object 0x000002BA63245EF0 - a SkTr_Proto021_Enc object attached to None
+[04:56:07] error: Unable to re-create object 0x000002BA601A6E60 - a sktr:settings object attached to None
+[04:56:07] error: Unable to re-create object 0x000002BA601A6E10 - a SkTr:CoreQuest object attached to None
+[04:56:07] error: Unable to re-create object 0x000002BA601A6F50 - a SkTr:Log object attached to None
+[04:56:07] error: Unable to re-create object 0x000002BA601A6EB0 - a sktr:compat object attached to None
+[04:56:07] error: Unable to re-create object 0x000002BA601A70E0 - a sktr:devicequest object attached to None
+[04:56:07] error: Unable to re-create object 0x000002BA63245F90 - a sktr:alertsquest object attached to None
+[04:56:07] error: Unable to re-create object 0x000002BA63245F40 - a sktr:debug object attached to None
+[04:56:07] error: Unable to re-create object 0x000002BA601A6F00 - a sktr:ledgerquest object attached to None
+[04:56:07] error: Unable to re-create object 0x000002BA601A6FF0 - a sktr:sidesquest object attached to None
+[04:56:07] error: Unable to re-create struct 0x000002BA92FDC630
+[04:56:07] error: Unable to re-create struct 0x000002BA9355A318
+[04:56:07] error: Unable to re-create array 0x000002BA7F736460
+[04:56:07] error: Object 0x000002BA601A7040 not found on load
+[04:56:07] error: Object 0x000002BA601A7090 not found on load
+[04:56:07] error: Object 0x000002BA601A6FA0 not found on load
+[04:56:07] error: Variable struct type sktr_proto021_enc#encslot is unknown - data will be ignored
+[04:56:07] error: Array handle 0x000002BA7F736460 is missing from the array table - variable value will be cleared
+[04:56:07] error: Object 0x000002BA63245EF0 not found on load
+[04:56:07] error: Object 0x000002BA601A6E60 not found on load
+[04:56:07] error: Object 0x000002BA601A6E10 not found on load
+[04:56:07] error: Object 0x000002BA601A6F50 not found on load
+[04:56:07] error: Object 0x000002BA601A6EB0 not found on load
+[04:56:07] error: Object 0x000002BA601A70E0 not found on load
+[04:56:07] error: Object 0x000002BA63245F90 not found on load
+[04:56:07] error: Object 0x000002BA63245F40 not found on load
+[04:56:07] error: Object 0x000002BA601A6F00 not found on load
+[04:56:07] error: Object 0x000002BA601A6FF0 not found on load
+[04:56:07] error: Struct 0x000002BA92FDC630 not found on load
+[04:56:07] error: Struct 0x000002BA9355A318 not found on load
+[04:56:07] error: Variable struct type sktr_proto021_enc#encslot is unknown - data will be ignored
+[04:56:07] error: Struct handle 0x000002BA92FDC630 is missing from the struct table - variable value will be cleared
+[04:56:07] error: Variable struct type sktr_proto021_enc#encslot is unknown - data will be ignored
+[04:56:07] error: Struct handle 0x000002BA9355A318 is missing from the struct table - variable value will be cleared
+[04:56:07] error: Array 0x000002BA7F736460 not found on load
+[04:56:07] error: Variable object type sktr:debug is unknown - data will be ignored
+[04:56:07] error: Object handle 0x000002BA63245F40 is missing from the object table - variable value will be cleared
+[04:56:07] warning: Variable 0 in stack frame 0 in stack 1688 loaded from save doesn't match compiled type - this function will be prevented from running
+[04:56:07] error: Failed to read stack frame 0 in stack 1688 from save
+[04:56:07] warning: Function sktr:debug.OnTimer in the empty state differs since this save game was made - function will not be resumed
+[04:56:07] error: Failed to load frame 0 data for stack 1688 from save game
+[04:56:07] error: Unable to load stack 1688 from save game
+[04:56:07] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[04:56:07] Failed to read function call/return message from save game
+[04:56:07] error: Object save handle 0x000002BA63245EF0 doesn't exist, event relay target will be dropped
+[04:56:07] error: Object save handle 0x000002BA601A6E10 doesn't exist, event relay target will be dropped
+[04:56:07] error: Object save handle 0x000002BA63245EF0 doesn't exist, event relay target will be dropped
+[04:56:07] error: Object save handle 0x000002BA63245EF0 doesn't exist, event relay target will be dropped
+[04:56:07] Object with save ID 0x000002BA63245F40 is missing, discarding timer event
+[04:56:07] Object with save ID 0x000002BA63245EF0 is missing, discarding timer event
+[04:56:07] Object with save ID 0x000002BA63245EF0 is missing, discarding timer event
+[04:56:07] Errors occurred while loading the Papyrus save game data
+[04:56:10] VM is thawing...
+[04:56:10] SkTr_Harness021 SKTR|H021|START session=removed-a mode=removed when=load made_by=make-a save=SkTr021_A_after method=byname
+[04:56:10] error: Cannot call AllowPCDialogue() on a None object, aborting function call
+stack:
+	[sfta03 (FD0421BE)].SFTA03:SFTA03QuestScript.OlegTalk() - "SFTA03QuestScript.psc" Line 389
+	[SFTA03_MiscSupport (FD0421BD)].SFTA03:Fragments:Quests:QF_SFTA03_MiscSupport_FD0121BD.Fragment_Stage_0150_Item_00() - "QF_SFTA03_MiscSupport_FD0121BD.psc" Line 96
+[04:56:10] SkTr_Harness021 SKTR|H021|3d|PASS waited=0.000000 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:56:10] SkTr_Harness021 SKTR|H021|core-absent|PASS SkipTracer.esm
+[04:56:10] SkTr_Harness021 SKTR|H021|proto-absent|PASS SkTr_Proto_WP021.esm
+[04:56:10] SkTr_Harness021 SKTR|H021|core-form-gone|PASS id=2048
+[04:56:10] SkTr_Harness021 SKTR|H021|proto-form-gone|PASS id=2052
+[04:56:10] SkTr_Harness021 SKTR|H021|REC|save|made_by=make-a vanilla_id=-16644795 own_id=-16644786
+[04:56:10] SkTr_Harness021 SKTR|H021|REC|Actor|tag=load role=vanilla-base id=-16644795 known=1 exists=0
+[04:56:10] SkTr_Harness021 SKTR|H021|REC|Actor|tag=load role=own-base id=-16644786 known=1 exists=0
+[04:56:10] SkTr_Harness021 SKTR|H021|hold|BEGIN seconds=1800.000000 every=30.000000
+[04:56:18] SkTr_Harness021 SKTR|H021|NOTE save requested name=SkTr021_A_after method=byname
+[04:56:18] SkTr_Harness021 SKTR|H021|NOTE run of session make-a resumed from the save and ended (now removed-a)
+[04:56:22] warning: LoadElevator_FloorMarkerDUPLICATE075 (000DFD61): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE075 (000DFD61)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE075 (000DFD61)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[04:56:38] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[04:56:40] SkTr_Harness021 SKTR|H021|hb|n=1 t=30.331005 gap=30.331005 gt=0.351217 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:56:55] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[04:57:11] SkTr_Harness021 SKTR|H021|hb|n=2 t=60.764004 gap=30.432999 gt=0.356505 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:57:41] SkTr_Harness021 SKTR|H021|hb|n=3 t=91.330002 gap=30.566002 gt=0.361815 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:58:12] SkTr_Harness021 SKTR|H021|hb|n=4 t=121.763000 gap=30.432999 gt=0.367102 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:58:42] SkTr_Harness021 SKTR|H021|hb|n=5 t=152.195999 gap=30.432999 gt=0.372389 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:59:04] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[04:59:13] SkTr_Harness021 SKTR|H021|hb|n=6 t=182.631012 gap=30.435013 gt=0.377675 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[04:59:43] SkTr_Harness021 SKTR|H021|hb|n=7 t=213.063019 gap=30.432007 gt=0.382961 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:00:14] SkTr_Harness021 SKTR|H021|hb|n=8 t=243.496002 gap=30.432983 gt=0.388248 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:00:44] SkTr_Harness021 SKTR|H021|hb|n=9 t=273.929016 gap=30.433014 gt=0.393536 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:01:14] SkTr_Harness021 SKTR|H021|hb|n=10 t=304.361023 gap=30.432007 gt=0.398822 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:01:45] SkTr_Harness021 SKTR|H021|hb|n=11 t=334.795013 gap=30.433990 gt=0.404110 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:02:15] SkTr_Harness021 SKTR|H021|hb|n=12 t=365.228027 gap=30.433014 gt=0.409397 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:02:46] SkTr_Harness021 SKTR|H021|hb|n=13 t=395.660004 gap=30.431976 gt=0.414683 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:03:16] SkTr_Harness021 SKTR|H021|hb|n=14 t=426.093018 gap=30.433014 gt=0.419970 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:03:18] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:03:47] SkTr_Harness021 SKTR|H021|hb|n=15 t=456.526031 gap=30.433014 gt=0.425257 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:04:02] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:04:17] SkTr_Harness021 SKTR|H021|hb|n=16 t=487.093018 gap=30.566986 gt=0.430568 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:04:48] SkTr_Harness021 SKTR|H021|hb|n=17 t=517.526001 gap=30.432983 gt=0.435854 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:05:18] SkTr_Harness021 SKTR|H021|hb|n=18 t=547.959045 gap=30.433044 gt=0.441142 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:05:35] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:05:48] SkTr_Harness021 SKTR|H021|hb|n=19 t=578.392029 gap=30.432983 gt=0.446430 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:06:19] SkTr_Harness021 SKTR|H021|hb|n=20 t=608.826050 gap=30.434021 gt=0.451718 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:06:26] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:06:49] SkTr_Harness021 SKTR|H021|hb|n=21 t=639.259033 gap=30.432983 gt=0.457005 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:07:20] SkTr_Harness021 SKTR|H021|hb|n=22 t=669.691040 gap=30.432007 gt=0.462292 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:07:50] SkTr_Harness021 SKTR|H021|hb|n=23 t=700.125000 gap=30.433960 gt=0.467580 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:08:21] SkTr_Harness021 SKTR|H021|hb|n=24 t=730.557007 gap=30.432007 gt=0.472866 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:08:48] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:08:51] SkTr_Harness021 SKTR|H021|hb|n=25 t=760.990051 gap=30.433044 gt=0.478153 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:09:21] SkTr_Harness021 SKTR|H021|hb|n=26 t=791.423035 gap=30.432983 gt=0.483441 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:09:52] SkTr_Harness021 SKTR|H021|hb|n=27 t=821.857056 gap=30.434021 gt=0.488728 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:09:58] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:10:22] SkTr_Harness021 SKTR|H021|hb|n=28 t=852.290039 gap=30.432983 gt=0.494015 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:10:25] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:10:53] SkTr_Harness021 SKTR|H021|hb|n=29 t=882.723022 gap=30.432983 gt=0.499302 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:11:23] SkTr_Harness021 SKTR|H021|hb|n=30 t=913.156067 gap=30.433044 gt=0.504590 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:11:54] SkTr_Harness021 SKTR|H021|hb|n=31 t=943.589050 gap=30.432983 gt=0.509878 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:12:24] SkTr_Harness021 SKTR|H021|hb|n=32 t=974.022034 gap=30.432983 gt=0.515166 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:12:25] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:12:55] SkTr_Harness021 SKTR|H021|hb|n=33 t=1004.455017 gap=30.432983 gt=0.520453 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:13:07] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:13:25] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:13:25] SkTr_Harness021 SKTR|H021|hb|n=34 t=1034.888062 gap=30.432983 gt=0.525742 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:13:55] SkTr_Harness021 SKTR|H021|hb|n=35 t=1065.321167 gap=30.433105 gt=0.531031 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:14:04] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:14:23] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:14:26] SkTr_Harness021 SKTR|H021|hb|n=36 t=1095.755127 gap=30.433960 gt=0.536319 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:14:56] SkTr_Harness021 SKTR|H021|hb|n=37 t=1126.189087 gap=30.433960 gt=0.541606 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:15:27] SkTr_Harness021 SKTR|H021|hb|n=38 t=1156.622070 gap=30.432983 gt=0.546895 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:15:57] SkTr_Harness021 SKTR|H021|hb|n=39 t=1187.055054 gap=30.432983 gt=0.552182 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:16:28] SkTr_Harness021 SKTR|H021|hb|n=40 t=1217.488159 gap=30.433105 gt=0.557471 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:16:58] SkTr_Harness021 SKTR|H021|hb|n=41 t=1247.921143 gap=30.432983 gt=0.562759 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:17:15] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:17:28] SkTr_Harness021 SKTR|H021|hb|n=42 t=1278.355103 gap=30.433960 gt=0.568046 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:17:55] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:17:59] SkTr_Harness021 SKTR|H021|hb|n=43 t=1308.787109 gap=30.432007 gt=0.573333 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:18:26] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:18:29] SkTr_Harness021 SKTR|H021|hb|n=44 t=1339.220093 gap=30.432983 gt=0.578620 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:18:47] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:19:00] SkTr_Harness021 SKTR|H021|hb|n=45 t=1369.654175 gap=30.434082 gt=0.583907 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:19:30] SkTr_Harness021 SKTR|H021|hb|n=46 t=1400.086182 gap=30.432007 gt=0.589195 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:19:39] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:20:01] SkTr_Harness021 SKTR|H021|hb|n=47 t=1430.519165 gap=30.432983 gt=0.594481 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:20:31] SkTr_Harness021 SKTR|H021|hb|n=48 t=1460.952148 gap=30.432983 gt=0.599768 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:21:01] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:21:02] SkTr_Harness021 SKTR|H021|hb|n=49 t=1491.385132 gap=30.432983 gt=0.605056 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:21:32] SkTr_Harness021 SKTR|H021|hb|n=50 t=1521.919189 gap=30.534058 gt=0.610361 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:21:46] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:22:02] SkTr_Harness021 SKTR|H021|hb|n=51 t=1552.351074 gap=30.431885 gt=0.615649 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:22:30] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:22:33] SkTr_Harness021 SKTR|H021|hb|n=52 t=1582.752075 gap=30.401001 gt=0.620930 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:23:03] SkTr_Harness021 SKTR|H021|hb|n=53 t=1613.184082 gap=30.432007 gt=0.626217 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:23:34] SkTr_Harness021 SKTR|H021|hb|n=54 t=1643.617188 gap=30.433105 gt=0.631505 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:23:35] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:24:04] SkTr_Harness021 SKTR|H021|hb|n=55 t=1674.055176 gap=30.437988 gt=0.636793 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:24:25] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:24:35] SkTr_Harness021 SKTR|H021|hb|n=56 t=1704.483154 gap=30.427979 gt=0.642080 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:25:05] SkTr_Harness021 SKTR|H021|hb|n=57 t=1734.918091 gap=30.434937 gt=0.647367 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:25:35] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:25:35] SkTr_Harness021 SKTR|H021|hb|n=58 t=1765.350098 gap=30.432007 gt=0.652654 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:26:06] SkTr_Harness021 SKTR|H021|hb|n=59 t=1795.783203 gap=30.433105 gt=0.657941 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:26:12] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:26:26] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+stack:
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.PlayImpl() - "<native>" Line ?
+	[OBJ_Elevator_Generic_02_Arrive_Chime_WEF (001456EF)].WwiseEvent.Play() - "WwiseEvent.psc" Line 33
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.PlayArrivalSound() - "LoadElevatorFloorScript.psc" Line 184
+	[LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03)].loadelevatorfloorscript.::remote_ObjectReference_OnTriggerEnter() - "LoadElevatorFloorScript.psc" Line 212
+[05:26:36] SkTr_Harness021 SKTR|H021|hb|n=60 t=1826.216187 gap=30.432983 gt=0.663229 cell=[Cell <NewAtlantisSpaceport (000125B6)>]
+[05:26:36] SkTr_Harness021 SKTR|H021|hold-complete|PASS beats=60 seconds=1826.216187 maxgap=30.566986
+[05:26:36] SkTr_Harness021 SKTR|H021|REC|Actor|tag=after-hold role=vanilla-base id=-16644795 known=1 exists=0
+[05:26:36] SkTr_Harness021 SKTR|H021|REC|Actor|tag=after-hold role=own-base id=-16644786 known=1 exists=0
+[05:26:36] VM is freezing...
+[05:26:36] VM is frozen
+[05:26:36] Saving game...
+[05:26:36] VM is thawing...
+[05:26:45] SkTr_Harness021 SKTR|H021|NOTE save requested name=SkTr021_A_after method=byname
+[05:26:45] SkTr_Harness021 SKTR|DONE|H021|mode=removed when=load pass=6 fail=0

@@ -1,0 +1,455 @@
+#!/usr/bin/env node
+// WP-023 bor evidence checker (leaf-wp-023.2). Reads only the text evidence tests/gates/WP-023/bor/wp023_voice.py and
+// the SF1Edit run write into tests/gates/WP-023/evidence/ (never audio), and the committed spec files it ran from.
+//   --step <name> [--tag <session tag>] [--pack loose|main|voices] [--dir <evidence dir>]
+//   --self-test   builds a good synthetic evidence folder in a temp dir, checks that every step passes on it, then
+//                 checks that each broken copy is flagged with its code (the positive controls of every step)
+// Steps (each prints "<STEP> EVIDENCE OK ..." or FAIL lines with a code):
+//   index      every source .wem of the cut spec found in an allowed archive (base game or SFBGS003, English or
+//              language-neutral voice/face archives only, never sfta0x/DLC, D22)                          E_INDEX
+//   extract    every indexed file extracted under E:\SFVoiceWork\ (never inside a Wabbajack folder), .wem RIFF  E_EXTRACT
+//   decode     every source decoded, length within 50 ms of the timing transcript                            E_DECODE
+//   player     the G-26c offline pre-check ran on both body types and names its verdict                      E_PLAYER
+//   cut        a master for every splice/trim/encoded line, joins = cuts - 1, edges moved inside the search
+//              window, peak at or below -0.9 dBFS                                                            E_CUT
+//   filter     the three named chains (comms, PA, helmet) applied to their sample lines and every filtered
+//              line, each narrowing the band (less energy outside it than the raw master)                    E_FILTER
+//   abclip     the A/B clip of a vanilla line against itself decoded, re-encoded and decoded again exists     E_ABCLIP
+//   convert    every master converted unattended by WwiseConsole in one run, time per file recorded          E_CONVERT
+//   lips       at least 12 new lip files from one CK run, time per file, and the empty-WAV control failed in
+//              the compiler log with no lip file                                                             E_LIPS
+//   stage      every voice file of proto/voice-files.csv staged with its lip, only under our own plugin's
+//              voice folder (FH-8), no .wav                                                                  E_STAGE, E_PATH
+//   build      the generator built the test plugin (BUILD OK, VERIFY OK, exit 0)                              E_BUILD
+//   patch      the current patches.json applied; the recorded hash is the patched file; DNAM/TROI visible     E_PATCH
+//   compile    the current harness source compiled, not -release                                             E_COMPILE
+//   deploy     --pack loose: the recorded plugin and loose voice files under our folder; main / voices: no
+//              loose voice file and no .wav, the BA2s read back (voices: Voices_en with compression None)   E_DEPLOY, E_PATH
+//   session    --tag: the harness ran to DONE, every line it should log for the session's mode was logged
+//              with a speaker (none 'missing'), and a loopback recording exists                              E_SESSION
+//   measure    --tag: the ambience positive control is above the floor (the loopback hears the game) and
+//              every logged line was measured                                                                E_MEASURE
+//   heard      --tag: every G-26a line (section L) played                                                     E_HEARD
+//   answers    --tag: every G-26b/G-26c reference and copy variant and every G-38 speaker-model call measured, and the
+//              no-file control silent (else a 'played' reference proves nothing); prints the answer table   E_ANSWERS
+//   g26b       the SF1Edit read: both masters scanned, every wanted vanilla INFO found and dumped            E_G26B
+// No step decides a Yes/No answer of G-26b/c or G-38: those come from measure + the manual marks (leaf-wp-023.2).
+import path from "node:path";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from "node:fs";
+import { EVIDENCE, CUTSPEC, PROTO_DIR, WP_DIR, readJson, readText, csvObjects, sha256File, sha256, parseArgs, finish, tmpDir, rmTree, expectedLines } from "./lib.mjs";
+
+const PLUGIN = "SkTr_Proto_WP023.esm";
+const HASH_RECORD = path.join(WP_DIR, "proto", PLUGIN + ".sha256");
+const PATCHES = path.join(PROTO_DIR, "patches.json");
+const PSC = path.join(PROTO_DIR, "SkTr_Proto023_Harness.psc");
+const SPEC = readJson(CUTSPEC);
+const ROWS = csvObjects(readText(path.join(PROTO_DIR, "voice-files.csv"))).rows;
+const LIPFAIL = "00239901";
+const norm = (p) => p.replace(/\//g, "\\").toLowerCase().replace(/^\\+/, "");
+const SOURCES = [...new Map(SPEC.lines.flatMap((l) => l.fragments).map((f) => [f.path, f])).values()];
+const MASTERS = SPEC.lines.filter((l) => ["splice", "trim"].includes(l.route) || l.variants.some((v) => v.encode)).map((l) => l.line_key);
+const ENCODED = ROWS.filter((r) => r.source.startsWith("master:"));
+const FILES = ROWS.filter((r) => r.source.startsWith("master:") || r.source.startsWith("bytecopy:"));
+const CK_LIPS = ROWS.filter((r) => r.lip === "ck");
+const FILTERED = [...new Set([...SPEC.lines.filter((l) => l.filter).map((l) => `${l.line_key}.${l.filter}`),
+  ...Object.entries(SPEC.filterSamples || {}).map(([c, k]) => `${k}.${c}`)])];
+const voicePath = (vt, wem, ext) => `Sound/Voice/${PLUGIN}/${vt}/${wem}${ext}`;
+
+export function allowedArchive(name) {
+  const n = name.toLowerCase();
+  if (SOURCES.some((f) => f.archive === name)) return true;
+  if (!/voices|faceanim/.test(n)) return false;
+  if (/^(sfta0\d|sfbgs050|shatteredspace|kgcdoom)/.test(n) || /_(de|es|fr|ja|it|pl|ptbr|zhhans)\.ba2$/.test(n)) return false;
+  return n.startsWith("starfield - ") || n.startsWith("sfbgs003 - ");
+}
+
+function userLog(dir, tag) {
+  const root = path.join(dir, "session-" + tag);
+  const out = [];
+  const walk = (d) => { if (!existsSync(d)) return; for (const n of readdirSync(d)) { const p = path.join(d, n); if (statSync(p).isDirectory()) walk(p); else if (/^SkTr_Harness023.*\.log$/i.test(n)) out.push(p); } };
+  walk(root);
+  return out.sort()[0];
+}
+
+export function checkStep(step, dir, o = {}) {
+  const P = []; // [code, text]
+  const add = (c, t) => P.push([c, t]);
+  const j = (n) => { const p = path.join(dir, n); if (!existsSync(p)) { add("E_MISSING", `${n} is missing`); return null; } return JSON.parse(readText(p)); };
+  const noProblems = (e, code) => { for (const pr of e.problems || []) add(code, "runner problem: " + pr); };
+  let note = "";
+  switch (step) {
+    case "index": {
+      const e = j("index.json"); if (!e) break;
+      noProblems(e, "E_INDEX");
+      if (e.sources !== SOURCES.length) add("E_INDEX", `sources=${e.sources}, the cut spec has ${SOURCES.length}`);
+      for (const f of SOURCES) if (!e.entries?.[norm(f.path)]) add("E_INDEX", `no archive entry for ${f.path}`);
+      for (const [k, v] of Object.entries(e.entries || {})) if (!allowedArchive(v.archive)) add("E_INDEX", `${k} read from ${v.archive}, not an allowed archive (D22)`);
+      for (const a of Object.keys(e.archives || {})) if (!allowedArchive(a)) add("E_INDEX", `archive ${a} was read (not allowed, D22)`);
+      note = `sources=${e.sources} lips_found=${e.lips_found}`;
+      break;
+    }
+    case "extract": {
+      const e = j("extract.json"), idx = j("index.json"); if (!e || !idx) break;
+      noProblems(e, "E_EXTRACT");
+      const w = String(e.work || "");
+      if (!/^E:[\\/]SFVoiceWork[\\/]/i.test(w) || /wabbajack/i.test(w)) add("E_EXTRACT", `work folder ${w} is not under E:\\SFVoiceWork\\ (or is inside Wabbajack)`);
+      for (const k of Object.keys(idx.entries || {})) {
+        const f = e.files?.[k];
+        if (!f) add("E_EXTRACT", `${k} not extracted`);
+        else if (k.endsWith(".wem") && f.riff !== "RIFF") add("E_EXTRACT", `${k} is not RIFF`);
+      }
+      note = `files=${Object.keys(e.files || {}).length}`;
+      break;
+    }
+    case "decode": {
+      const e = j("decode.json"); if (!e) break;
+      noProblems(e, "E_DECODE");
+      for (const f of SOURCES) {
+        const d = e.files?.[f.path];
+        if (!d) { add("E_DECODE", `${f.path} not decoded`); continue; }
+        if (f.duration_s && Math.abs(d.seconds - f.duration_s) > 0.05) add("E_DECODE", `${f.path} decodes to ${d.seconds} s, timing says ${f.duration_s}`);
+      }
+      note = `files=${Object.keys(e.files || {}).length}`;
+      break;
+    }
+    case "player": {
+      const e = j("player-precheck.json"); if (!e) break;
+      const vts = Object.keys(e.files || {}).sort().join(",");
+      if (vts !== "playervoicefemale01,playervoicemale01") add("E_PLAYER", `body types checked: ${vts || "none"}`);
+      if (!["AUDIBLE", "SILENT", "MIXED"].includes(e.verdict)) add("E_PLAYER", `no verdict (${e.verdict})`);
+      note = `verdict=${e.verdict}`;
+      break;
+    }
+    case "cut": {
+      const e = j("cut.json"); if (!e) break;
+      noProblems(e, "E_CUT");
+      for (const k of MASTERS) {
+        const c = e.lines?.[k], ln = SPEC.lines.find((l) => l.line_key === k);
+        if (!c) { add("E_CUT", `no master for ${k}`); continue; }
+        if (ln.route === "splice" && (c.joins_s || []).length !== ln.cuts - 1) add("E_CUT", `${k}: ${(c.joins_s || []).length} joins for ${ln.cuts} cuts`);
+        for (const fr of c.fragments || []) for (const mv of fr.moved_ms || []) if (mv != null && Math.abs(mv) > SPEC.edge_search_ms + SPEC.pad_ms + 1) add("E_CUT", `${k}: an edge moved ${mv} ms (window ${SPEC.edge_search_ms} + pad ${SPEC.pad_ms})`);
+        if (c.peak_db > -0.9) add("E_CUT", `${k}: peak ${c.peak_db} dBFS (headroom lost)`);
+      }
+      note = `masters=${Object.keys(e.lines || {}).length}`;
+      break;
+    }
+    case "filter": {
+      const e = j("filter.json"); if (!e) break;
+      noProblems(e, "E_FILTER");
+      const chains = Object.keys(e.chains || {}).sort().join(",");
+      if (chains !== "PA,comms,helmet") add("E_FILTER", `chains ${chains}, want comms, PA, helmet`);
+      for (const k of FILTERED) {
+        const f = e.files?.[k];
+        if (!f) add("E_FILTER", `${k} not filtered`);
+        else if (!(f.outside_band_share < f.outside_band_share_raw)) add("E_FILTER", `${k}: the chain did not narrow the band`);
+      }
+      note = `files=${Object.keys(e.files || {}).length} chains=${Object.values(e.chains || {}).join(",")}`;
+      break;
+    }
+    case "abclip": {
+      const e = j("abclip.json"); if (!e) break;
+      noProblems(e, "E_ABCLIP");
+      if (typeof e.correlation !== "number" || !e.listen || !e.a_sha256 || !e.b_sha256) add("E_ABCLIP", "no A/B clip recorded");
+      note = `line=${e.line} correlation=${e.correlation}`;
+      break;
+    }
+    case "convert": {
+      const e = j("convert.json"); if (!e) break;
+      noProblems(e, "E_CONVERT");
+      if (e.unattended !== true) add("E_CONVERT", "not an unattended run");
+      if (e.files !== ENCODED.length) add("E_CONVERT", `files=${e.files}, voice-files.csv encodes ${ENCODED.length}`);
+      for (const r of ENCODED) if (!e.wem?.[r.wem_file]) add("E_CONVERT", `no .wem for ${r.wem_file} (${r.line_key} ${r.variant})`);
+      if (!(e.seconds_per_file >= 0)) add("E_CONVERT", "no time per file");
+      note = `files=${e.files} seconds=${e.seconds} per_file=${e.seconds_per_file}`;
+      break;
+    }
+    case "lips": {
+      const e = j("lips.json"); if (!e) break;
+      noProblems(e, "E_LIPS");
+      const made = Object.keys(e.files || {}).filter((k) => k !== LIPFAIL);
+      if (made.length < 12) add("E_LIPS", `${made.length} new lip files, want at least 12`);
+      for (const r of CK_LIPS) if (!e.files?.[r.wem_file]) add("E_LIPS", `no lip file for ${r.wem_file} (${r.line_key})`);
+      if (e.control_failed_in_log !== true) add("E_LIPS", "the empty-WAV control was not found failing in the CK log");
+      if (e.control_has_lip !== false) add("E_LIPS", "the empty-WAV control has a lip file");
+      if (e.seconds_per_file_from_mtimes == null) add("E_LIPS", "no time per file");
+      note = `generated=${made.length} per_file=${e.seconds_per_file_from_mtimes} failed_from_log=${(e.failed_from_log || []).join(",")}`;
+      break;
+    }
+    case "stage": {
+      const e = j("stage.json"); if (!e) break;
+      noProblems(e, "E_STAGE");
+      for (const m of e.ck_lips_missing || []) add("E_STAGE", `CK lip missing for ${m} (run lipharvest, then stage)`);
+      const files = Object.keys(e.files || {});
+      for (const r of FILES) {
+        if (!e.files?.[voicePath(r.voice_type, r.wem_file, ".wem")]) add("E_STAGE", `${voicePath(r.voice_type, r.wem_file, ".wem")} not staged`);
+        if (!e.files?.[voicePath(r.voice_type, r.wem_file, ".ffxanim")]) add("E_STAGE", `${voicePath(r.voice_type, r.wem_file, ".ffxanim")} not staged`);
+      }
+      for (const f of files) {
+        if (!f.startsWith(`Sound/Voice/${PLUGIN}/`)) add("E_PATH", `${f} is outside our own voice folder (FH-8)`);
+        if (/\.wav$/i.test(f)) add("E_STAGE", `${f}: a .wav is staged`);
+      }
+      note = `files=${files.length}`;
+      break;
+    }
+    case "build": {
+      const e = j("build.json"); if (!e) break;
+      const t = existsSync(path.join(dir, "build.txt")) ? readText(path.join(dir, "build.txt")) : "";
+      if (e.exit !== 0 || !/^[0-9a-f]{64}$/.test(e.sha256 || "")) add("E_BUILD", `exit ${e.exit}, sha256 ${e.sha256}`);
+      if (!/BUILD OK/.test(t) || !/VERIFY OK/.test(t) || !/--frozen/.test(t)) add("E_BUILD", "build.txt lacks a frozen BUILD OK and VERIFY OK");
+      note = `sha256=${e.sha256}`;
+      break;
+    }
+    case "patch": {
+      const e = j("patch.json"); if (!e) break;
+      const pj = readJson(PATCHES).patches;
+      const rec = existsSync(o.hashRecord || HASH_RECORD) ? readText(o.hashRecord || HASH_RECORD).split(/\s+/)[0] : "";
+      const b = existsSync(path.join(dir, "build.json")) ? JSON.parse(readText(path.join(dir, "build.json"))) : {};
+      if (e.patches_sha256 !== sha256File(PATCHES)) add("E_PATCH", "patched with another patches.json than the committed one");
+      if ((e.ops || []).length !== pj.length) add("E_PATCH", `${(e.ops || []).length} ops for ${pj.length} patches`);
+      if (e.patched_sha256 !== rec) add("E_PATCH", "the recorded hash is not the patched file's");
+      if (e.built_sha256 !== b.sha256) add("E_PATCH", "patched another build than build.json's");
+      const infos = existsSync(path.join(dir, "patched-infos.txt")) ? readText(path.join(dir, "patched-infos.txt")) : "";
+      for (const p of pj.filter((x) => x.op !== "strip")) if (!new RegExp(`\\b${p.op.toUpperCase()} ${p.target}\\b`).test(infos)) add("E_PATCH", `patched-infos.txt shows no ${p.op.toUpperCase()} ${p.target}`);
+      note = `ops=${(e.ops || []).length} sha256=${e.patched_sha256}`;
+      break;
+    }
+    case "compile": {
+      const e = j("compile.json"); if (!e) break;
+      if (e.exit !== 0 || !/^[0-9a-f]{64}$/.test(e.pex || "")) add("E_COMPILE", `exit ${e.exit}, pex ${e.pex}`);
+      if (e.release_flag !== false) add("E_COMPILE", "compiled with -release");
+      // .psc is CRLF in a Windows checkout and LF in the cloud (.gitattributes): accept the committed text in either form
+      const psc = readFileSync(PSC, "latin1").replace(/\r\n/g, "\n");
+      const forms = [psc, psc.replace(/\n/g, "\r\n")].map((t) => sha256(Buffer.from(t, "latin1")));
+      if (!forms.includes(e.psc_sha256)) add("E_COMPILE", "compiled another harness source than the committed one");
+      note = `pex=${e.pex}`;
+      break;
+    }
+    case "deploy": {
+      const pack = o.pack || "loose";
+      const e = j(`deploy-${pack}.json`); if (!e) break;
+      const rec = existsSync(o.hashRecord || HASH_RECORD) ? readText(o.hashRecord || HASH_RECORD).split(/\s+/)[0] : "";
+      if (e.plugin_sha256 !== rec) add("E_DEPLOY", "the deployed plugin is not the recorded patched build");
+      const files = Object.keys(e.files || {});
+      for (const f of files) if (/^sound\//i.test(f) && !f.startsWith(`Sound/Voice/${PLUGIN}/`)) add("E_PATH", `${f} is outside our own voice folder (FH-8)`);
+      if (e.wav_files !== 0) add("E_DEPLOY", `${e.wav_files} .wav files in the mod`);
+      const stem = PLUGIN.slice(0, -4);
+      if (pack === "loose") {
+        for (const r of FILES) if (!e.files?.[voicePath(r.voice_type, r.wem_file, ".wem")]) add("E_DEPLOY", `loose ${r.wem_file}.wem missing`);
+      } else {
+        if (e.loose_voice_files !== 0) add("E_DEPLOY", `${e.loose_voice_files} loose voice files in a packed deploy`);
+        const want = pack === "main" ? [`${stem} - Main.ba2`] : [`${stem} - Main.ba2`, `${stem} - Voices_en.ba2`];
+        for (const w of want) if (!e.files?.[w]) add("E_DEPLOY", `${w} missing`);
+        const rb = (e.archive2 || []).filter((l) => /^# read back:/.test(l));
+        if (rb.length !== want.length) add("E_DEPLOY", `${rb.length} Archive2 read-backs for ${want.length} archives`);
+        if (pack === "voices") {
+          const vi = (e.archive2 || []).findIndex((l) => /Voices_en\.ba2/.test(l) && /-compression=None/.test(l));
+          if (vi < 0 || !/packed=0\b/.test(e.archive2[vi + 1] || "")) add("E_DEPLOY", "Voices_en was not written with compression None (read-back packed=0)");
+        } else if (!(e.archive2 || []).some((l) => /-compression=Default/.test(l))) add("E_DEPLOY", "Main was not written with default compression");
+      }
+      note = `pack=${pack} files=${files.length} loose_voice=${e.loose_voice_files}`;
+      break;
+    }
+    case "session": {
+      const tag = o.tag; const e = j(`session-${tag}/meta.json`); if (!e) break;
+      const exp = expectedLines();
+      const want = [];
+      if (e.mode % 2 === 1) want.push(...exp.L.map((x) => ["L", x]));
+      if (Math.floor(e.mode / 2) % 2 === 1) want.push(...exp.R.map((x) => ["R", x]));
+      if (Math.floor(e.mode / 4) % 2 === 1) for (const x of exp.S) for (let k = 0; k < exp.sHows; k++) want.push(["S", x]);
+      const lp = userLog(dir, tag);
+      if (!lp) { add("E_SESSION", `no SkTr_Harness023 user log under session-${tag}`); break; }
+      const log = readText(lp);
+      if (!/SKTR\|P023\|START mode=/.test(log)) add("E_SESSION", "no START line");
+      if (!/SKTR\|P023\|ready\|p3d=TRUE/i.test(log)) add("E_SESSION", "the player's 3D never loaded (no ready p3d=TRUE)");
+      const done = /SKTR\|DONE\|P023\|lines=(\d+)/.exec(log);
+      if (!done) add("E_SESSION", "no DONE line (the session did not finish)");
+      const lines = [...log.matchAll(/SKTR\|P023\|line\|sec=(\w) key=(\S+) v=(\S+) .*?how=(\w+)/g)].map((m) => ({ sec: m[1], key: m[2], v: m[3], how: m[4] }));
+      for (const l of lines) if (l.how === "missing") add("E_SESSION", `${l.sec} ${l.key} ${l.v}: speaker or topic missing`);
+      const count = (sec, x) => lines.filter((l) => l.sec === sec && l.key === x.key && l.v === x.v).length;
+      const seen = new Map();
+      for (const [sec, x] of want) {
+        const id = `${sec} ${x.key} ${x.v}`;
+        seen.set(id, (seen.get(id) || 0) + 1);
+      }
+      for (const [id, n] of seen) { const [sec, key, v] = id.split(" "); const got = count(sec, { key, v }); if (got < n) add("E_SESSION", `${id}: logged ${got} of ${n}`); }
+      const said = (log.match(/SKTR\|P023\|said\|/g) || []).length;
+      if (said < want.length) add("E_SESSION", `${said} 'said' lines for ${want.length} lines`);
+      if (!e.recording?.sha256) add("E_SESSION", `no loopback recording (${e.recording?.error})`);
+      note = `tag=${tag} mode=${e.mode} lines=${lines.length} want=${want.length} shots=${(e.shots || []).length}`;
+      break;
+    }
+    case "measure":
+    case "heard": {
+      const tag = o.tag; const e = j(`measure-${tag}.json`); if (!e) break;
+      if (e.ambience_above_floor !== true) add("E_MEASURE", `ambience ${e.ambience?.rms_db} dBFS RMS is not above ${e.floor_rms_db}: the loopback did not hear the game, so 'not played' means nothing`);
+      const lp = userLog(dir, tag);
+      const logged = lp ? (readText(lp).match(/SKTR\|P023\|line\|/g) || []).length : -1;
+      if ((e.lines || []).length !== logged) add("E_MEASURE", `${(e.lines || []).length} lines measured, ${logged} logged`);
+      if (step === "heard") {
+        // reference variants in section L (the WHOLE line by reference) are G-26b findings, not splice quality:
+        // they are reported by the answers step, and the line's byte copy (section R) stands in for G-26a
+        const L = (e.lines || []).filter((l) => l.sec === "L" && !/^ref-/.test(l.v));
+        const exp = expectedLines().L.filter((x) => !/^ref-/.test(x.v));
+        if (L.length !== exp.length) add("E_HEARD", `${L.length} G-26a lines measured, the harness has ${exp.length}`);
+        for (const l of L) if (!l.played) add("E_HEARD", `${l.key} ${l.v} did not play (peak ${l.peak_db}, rise ${l.rise_db} dB)`);
+        note = `tag=${tag} played=${L.filter((l) => l.played).length}/${L.length}`;
+      } else note = `tag=${tag} ambience=${e.ambience?.rms_db} lines=${(e.lines || []).length} played=${(e.lines || []).filter((l) => l.played).length}`;
+      break;
+    }
+    case "answers": {
+      const tag = o.tag; const e = j(`measure-${tag}.json`); if (!e) break;
+      if (e.ambience_above_floor !== true) add("E_MEASURE", "the ambience positive control failed: no answer can be read");
+      const ls = e.lines || [];
+      const exp = expectedLines();
+      const rows = [];
+      for (const x of [...exp.L.filter((y) => /^ref-/.test(y.v)), ...exp.R]) {
+        const m = ls.filter((l) => l.key === x.key && l.v === x.v && l.sec !== "S");
+        if (!m.length) add("E_ANSWERS", `${x.key} ${x.v} not measured`);
+        else rows.push(`${x.key} ${x.v}: ${m[0].played ? "PLAYED" : "silent"}`);
+      }
+      const ctl = ls.find((l) => /^ctl-/.test(l.v));
+      if (ctl && ctl.played) add("E_ANSWERS", `the no-file control ${ctl.key} ${ctl.v} played: the engine found audio we did not stage (a vanilla-path fallback, contradicting FH-8a): every 'played' reference result is in doubt`);
+      for (const x of exp.S) {
+        const m = ls.filter((l) => l.sec === "S" && l.key === x.key && l.v === x.v);
+        if (m.length < exp.sHows) add("E_ANSWERS", `${x.key} ${x.v}: ${m.length} of ${exp.sHows} speaker-model calls measured`);
+        rows.push(`G-38 ${x.key} ${x.v}: ${m.map((l) => (l.played ? "PLAYED" : "silent")).join(" ")}`);
+      }
+      note = rows.join("\n");
+      break;
+    }
+    case "g26b": {
+      const p = path.join(dir, "g26b-sharedinfo.txt");
+      if (!existsSync(p)) { add("E_MISSING", "g26b-sharedinfo.txt is missing"); break; }
+      const t = readText(p);
+      if (!/^SKTR_WP023_SHAREDINFO v1/m.test(t) || !/^SKTR_WP023_SHAREDINFO_END files=2\b/m.test(t)) add("E_G26B", "header or END files=2 missing (the report is cut or a master was not loaded)");
+      for (const f of ["Starfield.esm", "SFBGS003.esm"]) if (!new RegExp(`^@@FILE NAME=${f.replace(".", "\\.")} INFOS=[1-9]`, "m").test(t)) add("E_G26B", `no @@FILE line with INFOs for ${f}`);
+      const wanted = ["0024EB0F", "0028B75F", "0024F993", "FD00E2DB", "FD00E29B", "FD000E4F", "FD000E0A"];
+      for (const w of wanted) if (!new RegExp(`^@@WANTED KEY=${w} FOUND=1`, "m").test(t)) add("E_G26B", `wanted INFO ${w} not dumped`);
+      if (!/WEM File = /.test(t)) add("E_G26B", "no 'WEM File' leaf line: the element paths did not resolve");
+      const files = [...t.matchAll(/^@@FILE NAME=(\S+) INFOS=(\d+) DNAM=(\d+) DNAM_NORESP=(\d+) DNAM_WITHRESP=(\d+) TROI=(\d+)/gm)].map((m) => `${m[1]}: infos=${m[2]} dnam=${m[3]} (no responses ${m[4]}) troi=${m[6]}`);
+      note = files.join("; ");
+      break;
+    }
+    default:
+      add("E_USAGE", `unknown step ${step}`);
+  }
+  return { P, note };
+}
+
+// ---------------------------------------------------------------- self-test
+function writeJ(dir, name, obj) { const p = path.join(dir, name); mkdirSync(path.dirname(p), { recursive: true }); writeFileSync(p, JSON.stringify(obj, null, 1)); }
+function goodEvidence(dir) {
+  const H = "a".repeat(64), H2 = "b".repeat(64);
+  const entries = {};
+  for (const f of SOURCES) { entries[norm(f.path)] = { archive: f.archive, size: 100, packed: true }; entries[norm(f.path).replace(/\.wem$/, ".ffxanim")] = { archive: f.archive, size: 10, packed: true }; }
+  writeJ(dir, "index.json", { format: "sktr-wp023-index/1", archives: Object.fromEntries([...new Set(SOURCES.map((f) => f.archive))].map((a) => [a, { version: 2 }])), entries, sources: SOURCES.length, lips_found: SOURCES.length, problems: [] });
+  writeJ(dir, "extract.json", { work: "E:\\SFVoiceWork\\WP023", files: Object.fromEntries(Object.keys(entries).map((k) => [k, { riff: k.endsWith(".wem") ? "RIFF" : "FFXA" }])), problems: [] });
+  writeJ(dir, "decode.json", { files: Object.fromEntries(SOURCES.map((f) => [f.path, { seconds: f.duration_s || 3 }])), problems: [] });
+  writeJ(dir, "player-precheck.json", { files: { playervoicefemale01: {}, playervoicemale01: {} }, verdict: "AUDIBLE" });
+  writeJ(dir, "cut.json", { lines: Object.fromEntries(MASTERS.map((k) => { const ln = SPEC.lines.find((l) => l.line_key === k); return [k, { joins_s: Array(Math.max(0, (ln.cuts || 1) - 1)).fill(1), fragments: [{ moved_ms: [3, -4] }], peak_db: -1 }]; })), problems: [] });
+  writeJ(dir, "filter.json", { chains: { comms: "SkTr-Comms-v1", PA: "SkTr-PA-v1", helmet: "SkTr-Helmet-v1" }, files: Object.fromEntries(FILTERED.map((k) => [k, { outside_band_share: 0.01, outside_band_share_raw: 0.2 }])), problems: [] });
+  writeJ(dir, "abclip.json", { line: "Harrow_p2", correlation: 0.97, listen: "E:\\SFVoiceWork\\WP023\\abclip\\A-then-B.wav", a_sha256: H, b_sha256: H2, problems: [] });
+  writeJ(dir, "convert.json", { files: ENCODED.length, seconds: 3, seconds_per_file: 0.2, unattended: true, wem: Object.fromEntries(ENCODED.map((r) => [r.wem_file, { sha256: H }])), problems: [] });
+  writeJ(dir, "lips.json", { files: Object.fromEntries(CK_LIPS.map((r) => [r.wem_file, { sha256: H }])), control_failed_in_log: true, control_has_lip: false, seconds_per_file_from_mtimes: 2.5, failed_from_log: [LIPFAIL], problems: [] });
+  const staged = {};
+  for (const r of FILES) { staged[voicePath(r.voice_type, r.wem_file, ".wem")] = {}; staged[voicePath(r.voice_type, r.wem_file, ".ffxanim")] = {}; }
+  writeJ(dir, "stage.json", { files: staged, problems: [], ck_lips_missing: [] });
+  writeJ(dir, "build.json", { exit: 0, sha256: H });
+  writeFileSync(path.join(dir, "build.txt"), "COMMAND=python sktr_records.py build --frozen\nEXIT=0\nBUILD OK x\nVERIFY OK\n");
+  const pj = readJson(PATCHES).patches;
+  writeJ(dir, "patch.json", { built_sha256: H, patched_sha256: H2, ops: pj.map((p) => p.op), patches_sha256: sha256File(PATCHES) });
+  writeFileSync(path.join(dir, "patched-infos.txt"), pj.filter((p) => p.op !== "strip").map((p) => `  ${p.op.toUpperCase()} ${p.target}`).join("\n") + "\n");
+  writeFileSync(path.join(dir, "hash.sha256"), `${H2}  ${PLUGIN}\n`);
+  writeJ(dir, "compile.json", { exit: 0, release_flag: false, psc_sha256: sha256(Buffer.from(readFileSync(PSC, "latin1").replace(/\r?\n/g, "\r\n"), "latin1")), pex: H });
+  const loose = { [PLUGIN]: H2, "Scripts/SkTr_Proto023_Harness.pex": H };
+  for (const k of Object.keys(staged)) loose[k] = H;
+  writeJ(dir, "deploy-loose.json", { pack: "loose", files: loose, loose_voice_files: Object.keys(staged).length, wav_files: 0, archive2: [], plugin_sha256: H2 });
+  const stem = PLUGIN.slice(0, -4);
+  writeJ(dir, "deploy-main.json", { pack: "main", files: { [PLUGIN]: H2, [`${stem} - Main.ba2`]: H }, loose_voice_files: 0, wav_files: 0, plugin_sha256: H2,
+    archive2: [`Archive2.exe pack -create=${stem} - Main.ba2 -format=General -compression=Default`, "# read back: version=2 method=0 files=40 packed=40"] });
+  writeJ(dir, "deploy-voices.json", { pack: "voices", files: { [PLUGIN]: H2, [`${stem} - Main.ba2`]: H, [`${stem} - Voices_en.ba2`]: H }, loose_voice_files: 0, wav_files: 0, plugin_sha256: H2,
+    archive2: [`Archive2.exe s -create=${stem} - Main.ba2 -compression=Default`, "# read back: version=2 method=0 files=1 packed=1", `Archive2.exe v -create=${stem} - Voices_en.ba2 -compression=None`, "# read back: version=2 method=0 files=40 packed=0"] });
+  // session: mode 7, every expected line logged and said, measured and played
+  const exp = expectedLines();
+  const log = ["[10:00:00] SKTR|P023|START mode=7", "[10:00:20] SKTR|P023|ready|p3d=TRUE waited=3.0 mode=7"];
+  const ml = [];
+  let t = 36000 + 30;
+  const stamp = (s) => `[${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}]`;
+  const emit = (sec, x, how) => { log.push(`${stamp(t)} SKTR|P023|line|sec=${sec} key=${x.key} v=${x.v} wem=0 stage=${x.stage} speaker=[Actor <x>] vt=[VoiceType <y>] how=${how}`); log.push(`${stamp(t + 5)} SKTR|P023|said|sec=${sec} key=${x.key} v=${x.v} talked=TRUE secs=4.0 said=TRUE ended=TRUE`); ml.push({ sec, key: x.key, v: x.v, played: !/^ctl-/.test(x.v), peak_db: -12, rise_db: 20 }); t += 8; };
+  for (const x of exp.L) emit("L", x, "say");
+  for (const x of exp.R) emit("R", x, x.call === "PlayerLine" ? "playersay" : "say");
+  for (const x of exp.S) for (let k = 0; k < exp.sHows; k++) emit("S", x, ["near", "inhead", "disabled", "pa", "selfdisabled"][k] || "near");
+  log.push(`${stamp(t)} SKTR|DONE|P023|lines=${ml.length}`);
+  mkdirSync(path.join(dir, "session-all", "Logs"), { recursive: true });
+  writeFileSync(path.join(dir, "session-all", "Logs", "SkTr_Harness023.0.log"), log.join("\n") + "\n");
+  writeJ(dir, "session-all/meta.json", { tag: "all", mode: 7, exit: 0, recording: { sha256: H, error: null }, shots: [] });
+  writeJ(dir, "measure-all.json", { tag: "all", ambience: { rms_db: -40 }, ambience_above_floor: true, floor_rms_db: -70, lines: ml });
+  const g = ["SKTR_WP023_SHAREDINFO v1", "@@FILE NAME=Starfield.esm INFOS=100 DNAM=3 DNAM_NORESP=2 DNAM_WITHRESP=1 TROI=4 TROI_SAMEWEM=4 TROI_OTHERWEM=0",
+    "@@FILE NAME=SFBGS003.esm INFOS=10 DNAM=0 DNAM_NORESP=0 DNAM_WITHRESP=0 TROI=0 TROI_SAMEWEM=0 TROI_OTHERWEM=0"];
+  for (const w of ["0024EB0F", "0028B75F", "0024F993", "FD00E2DB", "FD00E29B", "FD000E4F", "FD000E0A"]) g.push(`@@WANTED KEY=${w} FOUND=1 FILE=x EDID=y`, "Responses\\Response\\TRDA\\WEM File = 0017F885");
+  g.push("SKTR_WP023_SHAREDINFO_END files=2");
+  writeFileSync(path.join(dir, "g26b-sharedinfo.txt"), g.join("\n") + "\n");
+}
+
+const ALL = [["index"], ["extract"], ["decode"], ["player"], ["cut"], ["filter"], ["abclip"], ["convert"], ["lips"], ["stage"], ["build"], ["patch"], ["compile"],
+  ["deploy", { pack: "loose" }], ["deploy", { pack: "main" }], ["deploy", { pack: "voices" }], ["session", { tag: "all" }], ["measure", { tag: "all" }], ["heard", { tag: "all" }], ["answers", { tag: "all" }], ["g26b"]];
+const edit = (dir, name, fn) => { const p = path.join(dir, name); const o = JSON.parse(readText(p)); fn(o); writeFileSync(p, JSON.stringify(o)); };
+const CONTROLS = [
+  ["index", {}, "E_INDEX", (d) => edit(d, "index.json", (o) => { const k = Object.keys(o.entries)[0]; o.entries[k].archive = "SFTA01 - Voices.ba2"; })],
+  ["index", {}, "E_INDEX", (d) => edit(d, "index.json", (o) => { delete o.entries[Object.keys(o.entries)[0]]; })],
+  ["extract", {}, "E_EXTRACT", (d) => edit(d, "extract.json", (o) => { o.work = "E:\\Wabbajack\\Starfield\\work"; })],
+  ["decode", {}, "E_DECODE", (d) => edit(d, "decode.json", (o) => { const k = SOURCES.find((f) => f.duration_s).path; o.files[k].seconds += 0.3; })],
+  ["player", {}, "E_PLAYER", (d) => edit(d, "player-precheck.json", (o) => { delete o.files.playervoicemale01; })],
+  ["cut", {}, "E_CUT", (d) => edit(d, "cut.json", (o) => { o.lines.Mags_a1.peak_db = 0; })],
+  ["cut", {}, "E_CUT", (d) => edit(d, "cut.json", (o) => { o.lines.Mags_h1.joins_s = [1]; })],
+  ["filter", {}, "E_FILTER", (d) => edit(d, "filter.json", (o) => { delete o.chains.helmet; })],
+  ["filter", {}, "E_FILTER", (d) => edit(d, "filter.json", (o) => { const k = Object.keys(o.files)[0]; o.files[k].outside_band_share = 0.5; })],
+  ["abclip", {}, "E_ABCLIP", (d) => edit(d, "abclip.json", (o) => { delete o.correlation; })],
+  ["convert", {}, "E_CONVERT", (d) => edit(d, "convert.json", (o) => { o.unattended = false; })],
+  ["convert", {}, "E_CONVERT", (d) => edit(d, "convert.json", (o) => { delete o.wem[ENCODED[0].wem_file]; })],
+  ["lips", {}, "E_LIPS", (d) => edit(d, "lips.json", (o) => { o.control_failed_in_log = false; })],
+  ["lips", {}, "E_LIPS", (d) => edit(d, "lips.json", (o) => { for (const k of Object.keys(o.files).slice(0, 3)) delete o.files[k]; })],
+  ["stage", {}, "E_PATH", (d) => edit(d, "stage.json", (o) => { o.files["Sound/Voice/Starfield.esm/npcmdelgado/0017f885.wem"] = {}; })],
+  ["stage", {}, "E_STAGE", (d) => edit(d, "stage.json", (o) => { o.ck_lips_missing = ["Mags_a1 splice"]; })],
+  ["build", {}, "E_BUILD", (d) => writeFileSync(path.join(d, "build.txt"), "EXIT=1\n")],
+  ["patch", {}, "E_PATCH", (d) => edit(d, "patch.json", (o) => { o.patches_sha256 = "0".repeat(64); })],
+  ["patch", {}, "E_PATCH", (d) => writeFileSync(path.join(d, "patched-infos.txt"), "nothing\n")],
+  ["compile", {}, "E_COMPILE", (d) => edit(d, "compile.json", (o) => { o.release_flag = true; })],
+  ["deploy", { pack: "main" }, "E_DEPLOY", (d) => edit(d, "deploy-main.json", (o) => { o.loose_voice_files = 3; })],
+  ["deploy", { pack: "voices" }, "E_DEPLOY", (d) => edit(d, "deploy-voices.json", (o) => { o.archive2[3] = "# read back: version=2 method=0 files=40 packed=40"; })],
+  ["deploy", { pack: "loose" }, "E_PATH", (d) => edit(d, "deploy-loose.json", (o) => { o.files["Sound/Voice/Starfield.esm/x/00000001.wem"] = "h"; })],
+  ["session", { tag: "all" }, "E_SESSION", (d) => { const p = path.join(d, "session-all", "Logs", "SkTr_Harness023.0.log"); writeFileSync(p, readText(p).replace(/^.*SKTR\|DONE.*$/m, "")); }],
+  ["session", { tag: "all" }, "E_SESSION", (d) => { const p = path.join(d, "session-all", "Logs", "SkTr_Harness023.0.log"); writeFileSync(p, readText(p).replace(/^.*\|line\|sec=R key=Harrow_p2 v=bytecopy.*$/m, "")); }],
+  ["measure", { tag: "all" }, "E_MEASURE", (d) => edit(d, "measure-all.json", (o) => { o.ambience_above_floor = false; o.ambience.rms_db = -95; })],
+  ["heard", { tag: "all" }, "E_HEARD", (d) => edit(d, "measure-all.json", (o) => { o.lines[0].played = false; })],
+  ["answers", { tag: "all" }, "E_ANSWERS", (d) => edit(d, "measure-all.json", (o) => { o.lines = o.lines.filter((l) => !(l.sec === "S" && l.v === "bytecopy")); })],
+  ["answers", { tag: "all" }, "E_ANSWERS", (d) => edit(d, "measure-all.json", (o) => { for (const l of o.lines) if (/^ctl-/.test(l.v)) l.played = true; })],
+  ["g26b", {}, "E_G26B", (d) => { const p = path.join(d, "g26b-sharedinfo.txt"); writeFileSync(p, readText(p).replace(/^@@WANTED KEY=FD000E0A.*$/m, "")); }],
+];
+
+const { flags } = parseArgs(process.argv.slice(2), ["--step", "--tag", "--pack", "--dir"]);
+if (flags["--self-test"]) {
+  const fails = [], notes = [];
+  const fresh = () => { const d = tmpDir("sktr-wp023-ev-"); goodEvidence(d); return d; };
+  const d0 = fresh();
+  for (const [step, o = {}] of ALL) {
+    const r = checkStep(step, d0, { ...o, hashRecord: path.join(d0, "hash.sha256") });
+    if (r.P.length) fails.push(`good evidence fails ${step} ${JSON.stringify(o)}: ${r.P.map((p) => p.join(" ")).slice(0, 3).join(" | ")}`);
+  }
+  rmTree(d0);
+  for (const [step, o, code, mutate] of CONTROLS) {
+    const d = fresh();
+    mutate(d);
+    const r = checkStep(step, d, { ...o, hashRecord: path.join(d, "hash.sha256") });
+    const hit = r.P.find(([c]) => c === code);
+    if (hit) notes.push(`control ${step}: flagged ${hit.join(" ")}`); else fails.push(`control ${step} ${code} not flagged (got ${JSON.stringify(r.P)})`);
+    rmTree(d);
+  }
+  finish(fails, `EVIDENCE SELF-TEST OK steps=${ALL.length} controls=${CONTROLS.length}`, notes);
+} else {
+  const step = flags["--step"];
+  const dir = flags["--dir"] ? path.resolve(flags["--dir"]) : EVIDENCE;
+  const { P, note } = checkStep(step || "", dir, { tag: flags["--tag"], pack: flags["--pack"] });
+  const label = (step || "").toUpperCase() + (flags["--pack"] ? " " + flags["--pack"].toUpperCase() : "");
+  finish(P.map(([c, t]) => `${c} ${t}`), `${label} EVIDENCE OK`, note ? [note] : []);
+}

@@ -1,0 +1,29 @@
+{
+ "format": "sktr-records-config/1",
+ "note": "WP-023 throwaway test plugin SkTr_Proto_WP023 (MASTER-PLAN section 1.1 rule 4; WP-023 G-26a/b/c, G-38): built only by the records generator, deployed only in the MO2 mod SkTr-Proto-WP023 for the WP-023 sessions, never committed, never shipped. One INFO per test line and variant (WEM File numbers 0x0023NNVV), one templated speaker NPC per voice type, and the harness quest. Masters: Starfield.esm and SFBGS003.esm (Agent No. 1 and Inevitable voice types).",
+ "plugin": "SkTr_Proto_WP023.esp",
+ "esm": "SkTr_Proto_WP023.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "tests/gates/WP-023/bor/proto/records",
+ "lockFile": "tests/gates/WP-023/bor/proto/formids.lock.json",
+ "outDir": "tools/records/out/proto023",
+ "allowedMasters": {
+  "Starfield.esm": "Full",
+  "SFBGS003.esm": "Medium"
+ },
+ "firstFormId": "000800",
+ "lastFormId": "00FFFF",
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {
+  "version": "0.41.0",
+  "package": "Spriggit.Yaml.Starfield",
+  "exportDir": "tools/records/out/proto023/spriggit"
+ },
+ "bor": {
+  "note": "Defaults for Stephen's PC (MASTER-PLAN section 2.11 layout). Override any of them with the matching command-line option or SKTR_* environment variable.",
+  "gameData": "E:\\SkipTracerDev\\Stock Game\\Data",
+  "dotnetRoot": "E:\\SkipTracerDev\\Tools\\dotnet",
+  "spriggitCli": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe"
+ }
+}

@@ -1,0 +1,283 @@
+{
+ "format": "sktr-records-lock/1",
+ "plugin": "SkTr_Proto_WP023.esp",
+ "ids": {
+  "SkTr_P023_G_Mode": {
+   "formId": "000800",
+   "kind": "Global"
+  },
+  "SkTr_P023_Harness": {
+   "formId": "00080C",
+   "kind": "Quest"
+  },
+  "SkTr_P023_I01_Splice": {
+   "formId": "00080E",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I02_Splice": {
+   "formId": "000810",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I03_Splice": {
+   "formId": "000812",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I04_Splice": {
+   "formId": "000814",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I05_Splice": {
+   "formId": "000816",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I06_Splice": {
+   "formId": "000818",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I07_Splice": {
+   "formId": "00081A",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I08_Splice": {
+   "formId": "00081C",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I09_Splice": {
+   "formId": "00081E",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I10_Splice": {
+   "formId": "000820",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I11_Splice": {
+   "formId": "000822",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I12_Trim": {
+   "formId": "000824",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I13_Bytecopy": {
+   "formId": "000826",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I13_CtlNopath": {
+   "formId": "00082C",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I13_RefDnam": {
+   "formId": "00082A",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I13_RefTroi": {
+   "formId": "000828",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I14_Bytecopy": {
+   "formId": "000832",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I14_RefDnam": {
+   "formId": "00082E",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I14_RefTroi": {
+   "formId": "000830",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I15_PlayerBytecopy": {
+   "formId": "000834",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I15_PlayerRefDnam": {
+   "formId": "000836",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I16_Bytecopy": {
+   "formId": "00083E",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I16_Filtered": {
+   "formId": "000838",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I16_RefDnam": {
+   "formId": "00083A",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I16_RefTroi": {
+   "formId": "00083C",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I17_Filtered": {
+   "formId": "000840",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I18_Filtered": {
+   "formId": "000842",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_I99_LipFail": {
+   "formId": "000844",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P023_Npc_Crimsonfleetfemale01": {
+   "formId": "000801",
+   "kind": "Npc"
+  },
+  "SkTr_P023_Npc_Crimsonfleetmale01": {
+   "formId": "000802",
+   "kind": "Npc"
+  },
+  "SkTr_P023_Npc_Eclipticfemale01": {
+   "formId": "000805",
+   "kind": "Npc"
+  },
+  "SkTr_P023_Npc_Genericfemale10": {
+   "formId": "000803",
+   "kind": "Npc"
+  },
+  "SkTr_P023_Npc_Genericmale02": {
+   "formId": "000807",
+   "kind": "Npc"
+  },
+  "SkTr_P023_Npc_Genericmale03": {
+   "formId": "000806",
+   "kind": "Npc"
+  },
+  "SkTr_P023_Npc_Genericmalerough": {
+   "formId": "000808",
+   "kind": "Npc"
+  },
+  "SkTr_P023_Npc_Marinemale01": {
+   "formId": "000804",
+   "kind": "Npc"
+  },
+  "SkTr_P023_Npc_Npcmdelgado": {
+   "formId": "00080A",
+   "kind": "Npc"
+  },
+  "SkTr_P023_Npc_Sfbgs003Npcfinevitable": {
+   "formId": "00080B",
+   "kind": "Npc"
+  },
+  "SkTr_P023_Npc_Sfbgs003Npcxagentno1": {
+   "formId": "000809",
+   "kind": "Npc"
+  },
+  "SkTr_P023_T01_Splice": {
+   "formId": "00080D",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T02_Splice": {
+   "formId": "00080F",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T03_Splice": {
+   "formId": "000811",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T04_Splice": {
+   "formId": "000813",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T05_Splice": {
+   "formId": "000815",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T06_Splice": {
+   "formId": "000817",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T07_Splice": {
+   "formId": "000819",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T08_Splice": {
+   "formId": "00081B",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T09_Splice": {
+   "formId": "00081D",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T10_Splice": {
+   "formId": "00081F",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T11_Splice": {
+   "formId": "000821",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T12_Trim": {
+   "formId": "000823",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T13_Bytecopy": {
+   "formId": "000825",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T13_CtlNopath": {
+   "formId": "00082B",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T13_RefDnam": {
+   "formId": "000829",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T13_RefTroi": {
+   "formId": "000827",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T14_Bytecopy": {
+   "formId": "000831",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T14_RefDnam": {
+   "formId": "00082D",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T14_RefTroi": {
+   "formId": "00082F",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T15_PlayerBytecopy": {
+   "formId": "000833",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T15_PlayerRefDnam": {
+   "formId": "000835",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T16_Bytecopy": {
+   "formId": "00083D",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T16_Filtered": {
+   "formId": "000837",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T16_RefDnam": {
+   "formId": "000839",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T16_RefTroi": {
+   "formId": "00083B",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T17_Filtered": {
+   "formId": "00083F",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T18_Filtered": {
+   "formId": "000841",
+   "kind": "DialogTopic"
+  },
+  "SkTr_P023_T99_LipFail": {
+   "formId": "000843",
+   "kind": "DialogTopic"
+  }
+ },
+ "retired": {}
+}

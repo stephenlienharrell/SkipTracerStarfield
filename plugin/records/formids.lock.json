@@ -26,6 +26,26 @@
    "formId": "000807",
    "kind": "Quest"
   },
+  "SkTr_Fac_FleetHunters": {
+   "formId": "000B03",
+   "kind": "Faction"
+  },
+  "SkTr_Fac_Freelancers": {
+   "formId": "000B04",
+   "kind": "Faction"
+  },
+  "SkTr_Fac_MantisPool": {
+   "formId": "000B05",
+   "kind": "Faction"
+  },
+  "SkTr_Fac_Recruited": {
+   "formId": "000B06",
+   "kind": "Faction"
+  },
+  "SkTr_Fac_TrackerHunters": {
+   "formId": "000B02",
+   "kind": "Faction"
+  },
   "SkTr_G_Cooldown": {
    "formId": "00080F",
    "kind": "Global"
@@ -86,6 +106,50 @@
    "formId": "000810",
    "kind": "Global"
   },
+  "SkTr_Grunt_T1_Fleet": {
+   "formId": "000B0C",
+   "kind": "Npc"
+  },
+  "SkTr_Grunt_T1_Tracker": {
+   "formId": "000B0B",
+   "kind": "Npc"
+  },
+  "SkTr_Grunt_T2_Fleet": {
+   "formId": "000B0E",
+   "kind": "Npc"
+  },
+  "SkTr_Grunt_T2_Tracker": {
+   "formId": "000B0D",
+   "kind": "Npc"
+  },
+  "SkTr_KW_GruntTier1": {
+   "formId": "000B00",
+   "kind": "Keyword"
+  },
+  "SkTr_KW_GruntTier2": {
+   "formId": "000B01",
+   "kind": "Keyword"
+  },
+  "SkTr_KW_Spawned": {
+   "formId": "000A14",
+   "kind": "Keyword"
+  },
+  "SkTr_LL_Grunt_T1_Fleet": {
+   "formId": "000B08",
+   "kind": "LeveledNpc"
+  },
+  "SkTr_LL_Grunt_T1_Tracker": {
+   "formId": "000B07",
+   "kind": "LeveledNpc"
+  },
+  "SkTr_LL_Grunt_T2_Fleet": {
+   "formId": "000B0A",
+   "kind": "LeveledNpc"
+  },
+  "SkTr_LL_Grunt_T2_Tracker": {
+   "formId": "000B09",
+   "kind": "LeveledNpc"
+  },
   "SkTr_Ledger": {
    "formId": "000803",
    "kind": "Quest"
@@ -102,6 +166,14 @@
    "formId": "000804",
    "kind": "Quest"
   },
+  "SkTr_Outfit_Grunt_Fleet": {
+   "formId": "000B10",
+   "kind": "Outfit"
+  },
+  "SkTr_Outfit_Grunt_Tracker": {
+   "formId": "000B0F",
+   "kind": "Outfit"
+  },
   "SkTr_Roster": {
    "formId": "000805",
    "kind": "Quest"
@@ -112,6 +184,10 @@
   },
   "SkTr_Sides": {
    "formId": "000806",
+   "kind": "Quest"
+  },
+  "SkTr_Test_GruntSlots": {
+   "formId": "000B11",
    "kind": "Quest"
   }
  },

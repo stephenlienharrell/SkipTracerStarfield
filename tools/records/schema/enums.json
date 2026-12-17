@@ -713,6 +713,19 @@
     "MyKiller": 11,
     "PlayerShip": 14
    }
+  },
+  "LeveledNpc.Flag": {
+   "flags": true,
+   "members": {
+    "CalculateFromAllLevelsLessThanOrEqualPlayer": 1,
+    "CalculateForEachItemInCount": 2,
+    "CalculateAll": 4,
+    "DisableIfDoesNotResolve1": 8,
+    "DisableIfDoesNotResolve2": 16,
+    "EvalAsStack": 32,
+    "AllowShiftUp": 64,
+    "DoAllBeforeRepeating": 256
+   }
   }
  }
 }

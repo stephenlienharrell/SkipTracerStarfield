@@ -48,6 +48,8 @@ public static class RecordWriter
                 case "Npc": WriteNpc(mod, r, fk, edid, copySource); break; // adds itself (DuplicateInAsNewRecord adds a copy)
                 case "TerminalMenu": mod.TerminalMenus.Add(WriteTerminalMenu(r, fk, edid)); break;
                 case "Terminal": mod.Terminals.Add(WriteTerminal(r, fk, edid)); break;
+                case "LeveledNpc": mod.LeveledNpcs.Add(WriteLeveledNpc(r, fk, edid)); break;
+                case "Outfit": mod.Outfits.Add(WriteOutfit(r, fk, edid)); break;
                 case "DialogTopic":
                 case "DialogResponses":
                     break;
@@ -398,5 +400,39 @@ public static class RecordWriter
         if (name != null) t.Name = name;
         t.Menu.SetTo(Plan.Key(r, "menu"));
         return t;
+    }
+
+    // WP-044: a plain leveled NPC list. Entry level/count/chance-none as planned; no conditions, global or filters.
+    static LeveledNpc WriteLeveledNpc(JsonObject r, FormKey fk, string? edid)
+    {
+        var l = new LeveledNpc(fk, Release)
+        {
+            EditorID = edid,
+            ChanceNone = (float)Plan.Num(r, "chanceNone"),
+            MaxCount = (byte)Plan.Int(r, "maxCount"),
+            Flags = Plan.Flags<LeveledNpc.Flag>(r, "flags"),
+        };
+        foreach (var en in Plan.Arr(r, "entries"))
+        {
+            var e = en!.AsObject();
+            var entry = new LeveledNpcEntry
+            {
+                Level = (short)Plan.Int(e, "level"),
+                Count = (short)Plan.Int(e, "count"),
+                ChanceNone = new Percent(Plan.Int(e, "chanceNone") / 100.0),
+            };
+            entry.Reference.SetTo(Plan.Key(e, "reference"));
+            (l.Entries ??= new ExtendedList<LeveledNpcEntry>()).Add(entry); // null on a new LeveledNpc (Mutagen 0.54.4)
+        }
+        return l;
+    }
+
+    // WP-044: an outfit of vanilla apparel or leveled item lists (FormKeys only; the planner refuses own EditorIDs).
+    static Outfit WriteOutfit(JsonObject r, FormKey fk, string? edid)
+    {
+        var o = new Outfit(fk, Release) { EditorID = edid };
+        foreach (var it in Plan.Arr(r, "items"))
+            (o.Items ??= new ExtendedList<IFormLinkGetter<IOutfitTargetGetter>>()).Add(new FormLink<IOutfitTargetGetter>(FormKey.Factory(it!.GetValue<string>())));
+        return o;
     }
 }

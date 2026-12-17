@@ -131,6 +131,25 @@
     "name",
     "menu"
    ]
+  },
+  "LeveledNpc": {
+   "group": "LeveledNpcs",
+   "fields": [
+    "editorId",
+    "formId",
+    "chanceNone",
+    "maxCount",
+    "flags",
+    "entries"
+   ]
+  },
+  "Outfit": {
+   "group": "Outfits",
+   "fields": [
+    "editorId",
+    "formId",
+    "items"
+   ]
   }
  },
  "subKinds": {

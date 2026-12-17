@@ -1,0 +1,47 @@
+# Dev-only record spec for the WP-044 harness plugin SkTr_Harness044.esm (leaf-wp-044.2). Never shipped, never in
+# plugin/records/. Built on bor with tests/gates/WP-044/bor/harness/records.config.json (frozen lock in this folder).
+# The harness reaches SkipTracer.esm only through Game.GetFormFromFile; the ints below are the local FormIDs of
+# plugin/records/formids.lock.json in decimal (tools/gates/wp-044/check-harness.mjs keeps every one equal to the lock):
+#   TestQuestId   2833 = 000B11 SkTr_Test_GruntSlots     KwSpawnedId   2580 = 000A14 SkTr_KW_Spawned
+#   KwTier1Id     2816 = 000B00 SkTr_KW_GruntTier1       KwTier2Id     2817 = 000B01 SkTr_KW_GruntTier2
+#   FacTrackerId  2818 = 000B02 SkTr_Fac_TrackerHunters  FacFleetId    2819 = 000B03 SkTr_Fac_FleetHunters
+#   NpcT1TrackerId 2827 = 000B0B SkTr_Grunt_T1_Tracker   NpcT1FleetId  2828 = 000B0C SkTr_Grunt_T1_Fleet
+#   NpcT2TrackerId 2829 = 000B0D SkTr_Grunt_T2_Tracker   NpcT2FleetId  2830 = 000B0E SkTr_Grunt_T2_Fleet
+# and the first item of each outfit (plugin/records/wp044-grunts.yaml):
+#   ArmorTrackerId 21569 = 5441 in SFBGS003.esm (SkTr_Outfit_Grunt_Tracker), ArmorFleetId 2019437 = 1ED06D in
+#   Starfield.esm (SkTr_Outfit_Grunt_Fleet); and the Fleet outfit's second item, its helmet: HelmetFleetId 2019436 =
+#   1ED06C in Starfield.esm (a fact in the look line only).
+# Properties in name order (PE-3).
+masters: [Starfield.esm]
+records:
+  - kind: Quest
+    editorId: SkTr_Harness044_Quest
+    name: SkTr harness WP-044 (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    scripts:
+      - name: SkTr_Harness044
+        properties:
+          - {name: ArmorFleetId, type: int, value: 2019437}
+          - {name: ArmorFleetPlugin, type: string, value: Starfield.esm}
+          - {name: ArmorTrackerId, type: int, value: 21569}
+          - {name: ArmorTrackerPlugin, type: string, value: SFBGS003.esm}
+          - {name: AuditRadius, type: float, value: 100000.0}
+          - {name: CorePlugin, type: string, value: SkipTracer.esm}
+          - {name: FacFleetId, type: int, value: 2819}
+          - {name: FacTrackerId, type: int, value: 2818}
+          - {name: GoneTimeout, type: float, value: 60.0}
+          - {name: HelmetFleetId, type: int, value: 2019436}
+          - {name: KwSpawnedId, type: int, value: 2580}
+          - {name: KwTier1Id, type: int, value: 2816}
+          - {name: KwTier2Id, type: int, value: 2817}
+          - {name: LateTimeout, type: float, value: 120.0}
+          - {name: LogName, type: string, value: SkTr_Harness044}
+          - {name: NpcT1FleetId, type: int, value: 2828}
+          - {name: NpcT1TrackerId, type: int, value: 2827}
+          - {name: NpcT2FleetId, type: int, value: 2830}
+          - {name: NpcT2TrackerId, type: int, value: 2829}
+          - {name: QuitWhenDone, type: bool, value: true}
+          - {name: ReadyTimeout, type: float, value: 300.0}
+          - {name: SettleSeconds, type: float, value: 10.0}
+          - {name: TestQuestId, type: int, value: 2833}

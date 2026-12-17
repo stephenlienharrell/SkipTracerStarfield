@@ -1,0 +1,33 @@
+# Example leveled NPC list, a template actor built on it and an outfit (WP-044; tools/records/README.md). Not shipped.
+# Vanilla FormKeys, read from SF1Edit dumps of Starfield.esm and SFBGS003.esm (research/xedit-lookups/raw, 2026-12-08):
+#   001691E5:Starfield.esm  LvlSpacer_Assault_Aggro (NPC_)       001691E3:Starfield.esm  LvlSpacer_Charger_Aggro (NPC_)
+#   00347D:Starfield.esm    HumanRace (RACE)                      22766B:Starfield.esm    Clothes_CrimsonFleet_Captain_01_A (ARMO)
+#   322256:Starfield.esm    LL_Spacesuit_CrimsonFleet_Officer_Body_Quality_04 (LVLI)
+# (Starfield.esm only, so the examples keep one master; tools/records/tests/test_planner.py.)
+records:
+  - kind: LeveledNpc
+    editorId: SkTr_Example_LL_Crew
+    flags: [CalculateFromAllLevelsLessThanOrEqualPlayer]
+    entries:
+      - {reference: "001691E5:Starfield.esm", level: 1}
+      - {reference: "001691E3:Starfield.esm", level: 1, count: 1, chanceNone: 0}
+      - {reference: SkTr_Example_LL_CrewNested, level: 5}
+
+  - kind: LeveledNpc
+    editorId: SkTr_Example_LL_CrewNested
+    chanceNone: 10
+    maxCount: 2
+    entries:
+      - {reference: "001691E5:Starfield.esm", level: 1, count: 2, chanceNone: 25}
+
+  - kind: Npc
+    editorId: SkTr_Example_Npc_FromList
+    template: SkTr_Example_LL_Crew
+    race: "00347D:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiData, AiPackages, ModelOrAnimation, BaseData, Inventory, Script, DefPackList, AttackData]
+    factions: [{faction: SkTr_Example_HunterFaction, rank: 0}]
+    keywords: [SkTr_Example_KW_Hunter]
+
+  - kind: Outfit
+    editorId: SkTr_Example_Outfit_Crew
+    items: ["22766B:Starfield.esm", "322256:Starfield.esm"]

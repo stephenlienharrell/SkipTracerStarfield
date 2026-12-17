@@ -1,0 +1,12 @@
+# Stand-in copy of WP-006's SkTr_KW_Spawned (keyword) for the WP-044 branch. WP-006 owns this record: it is defined in
+# plugin/records/wp006-debug.yaml on branch wp-006-cells (not merged when WP-044 was built), locked there at 000A14 in
+# block WP-006. WP-044's grunt templates need it (final audit P-29), so this file carries the same EditorID, the same
+# kind and the same locked FormID (the lock entry and the WP-006 block were copied from wp-006-cells unchanged), so the
+# two branches agree on FormID 000A14. WHEN WP-006 MERGES: delete this file (the planner would stop with E_DUPLICATE,
+# because wp006-debug.yaml defines the same EditorID); nothing else changes. docs/parts/WP-044/merge-notes.md.
+notes: stand-in for WP-006's SkTr_KW_Spawned until wp-006-cells merges (then delete this file)
+block: WP-006
+records:
+  - kind: Keyword
+    editorId: SkTr_KW_Spawned
+    notes: "carried by every ref we spawn (E-10); dbg audit counts loaded refs with it (P-29, TP-18)"

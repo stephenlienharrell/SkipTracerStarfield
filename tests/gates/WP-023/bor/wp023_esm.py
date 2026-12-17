@@ -199,11 +199,50 @@ def op_wem(rec: Record, response: int, wem: str) -> None:
     rec.set_subs(subs)
 
 
+def find_npc(items, edid: str) -> Record:
+    hits = [r for r in walk(items) if r.sig == b"NPC_" and r.edid() == edid]
+    if len(hits) != 1:
+        raise EsmError("%d NPC_ records named %s" % (len(hits), edid))
+    return hits[0]
+
+
+TRAITS = 0x0001  # ACBS template flag 'Traits' (Mutagen Npc.TemplateActorType.Traits): carries voice type, sex, height
+
+
+def op_height(rec: Record, value: float) -> None:
+    """NAM6 (Height Min) and NAM4 (Height Max) of an NPC_ set to value (the records generator writes 0.0 and has no
+    height field; a speaker that no longer takes Traits from its template needs its own height, bor b17)."""
+    subs = rec.subs()
+    f = struct.pack("<f", float(value))
+    for sig in (b"NAM6", b"NAM4"):
+        k = [i for i, (t, _v) in enumerate(subs) if t == sig]
+        if k:
+            subs[k[0]][1] = f
+        else:
+            subs.append([sig, f])
+    rec.set_subs(subs)
+
+
+def npc_facts(rec: Record) -> dict:
+    """VTCK, the Female flag, the template flags (ACBS: flags u32 at 0, template flags u16 at 14) and NAM6/NAM4."""
+    subs = dict((t, v) for t, v in rec.subs())
+    acbs = subs.get(b"ACBS", b"")
+    fl = lambda sig: struct.unpack("<f", subs[sig])[0] if len(subs.get(sig, b"")) == 4 else None
+    return {"vtck": "%08X" % struct.unpack("<I", subs[b"VTCK"])[0] if len(subs.get(b"VTCK", b"")) == 4 else None,
+            "female": bool(struct.unpack_from("<I", acbs, 0)[0] & 1) if len(acbs) >= 4 else None,
+            "template_flags": struct.unpack_from("<H", acbs, 14)[0] if len(acbs) >= 16 else None,
+            "height_min": fl(b"NAM6"), "height_max": fl(b"NAM4")}
+
+
 def apply(items, patches: list) -> list:
     done = []
     for p in patches:
-        rec = find_info(items, p["info"])
         op = p["op"]
+        if op == "height":
+            op_height(find_npc(items, p["npc"]), float(p["value"]))
+            done.append("height %s %s" % (p["npc"], p["value"]))
+            continue
+        rec = find_info(items, p["info"])
         if op == "dnam":
             op_dnam(rec, p["target"])
         elif op == "strip":
@@ -240,6 +279,19 @@ def dump_infos(items, prefix: str = "") -> list:
     for r in walk(items):
         if r.sig == b"INFO" and r.edid().startswith(prefix):
             out += dump_info(r)
+    return out
+
+
+def dump_npcs(items, prefix: str = "") -> list:
+    """One line per NPC_: 'NPC_ <edid> VTCK <fid> FEMALE <0|1> TEMPLATE_FLAGS <hex> TRAITS <0|1> HEIGHT <min> <max>'."""
+    out = []
+    for r in walk(items):
+        if r.sig == b"NPC_" and r.edid().startswith(prefix):
+            f = npc_facts(r)
+            tf = f["template_flags"]
+            out.append("NPC_ %s VTCK %s FEMALE %d TEMPLATE_FLAGS %s TRAITS %s HEIGHT %s %s" % (
+                r.edid(), f["vtck"], 1 if f["female"] else 0, "%04X" % tf if tf is not None else "?",
+                "?" if tf is None else (1 if tf & TRAITS else 0), f["height_min"], f["height_max"]))
     return out
 
 
@@ -283,10 +335,27 @@ def verify(items, patches: list, wem_of: dict, speaker_infos=()) -> list:
     the responses (E_NO_DNAM), every strip left no response (E_RESPONSE_LEFT), every troi left a TROI to its target in
     the response (E_NO_TROI), every other INFO's first TRDA holds the WEM File number of voice-files.csv (E_WEM), and
     every INFO of speaker_infos names a speaker NPC in its ANAM (E_NO_SPEAKER: the CK resolves a response's voice type
-    for the FaceFX compiler from it)."""
+    for the FaceFX compiler from it). For every 'height' op (one per speaker NPC): NAM6/NAM4 at the value (E_NO_HEIGHT),
+    no Traits template flag (E_TEMPLATE_VOICE: bor b17), the VTCK of the line's voice type (E_VOICE) and the Female flag
+    of its sex (E_SEX)."""
     out = []
     stripped = {p["info"] for p in patches if p["op"] == "strip"}
-    for p in patches:
+    for p in [x for x in patches if x["op"] == "height"]:
+        try:
+            f = npc_facts(find_npc(items, p["npc"]))
+        except EsmError as e:
+            out.append(("E_MISSING", str(e)))
+            continue
+        if f["height_min"] != float(p["value"]) or f["height_max"] != float(p["value"]):
+            out.append(("E_NO_HEIGHT", "%s height %s-%s, want %s" % (p["npc"], f["height_min"], f["height_max"], p["value"])))
+        if f["template_flags"] is None or f["template_flags"] & TRAITS:
+            out.append(("E_TEMPLATE_VOICE", "%s takes Traits (voice type, sex, height) from its template (template flags %s; bor b17: the CK "
+                        "then looked in the template's GenericCrowd voice folders)" % (p["npc"], f["template_flags"])))
+        if p.get("voice") and f["vtck"] != p["voice"].upper():
+            out.append(("E_VOICE", "%s VTCK %s, want %s" % (p["npc"], f["vtck"], p["voice"])))
+        if "female" in p and f["female"] != bool(p["female"]):
+            out.append(("E_SEX", "%s Female flag %s, the voice is %s" % (p["npc"], f["female"], "F" if p["female"] else "M")))
+    for p in [x for x in patches if x["op"] != "height"]:
         try:
             rec = find_info(items, p["info"])
         except EsmError as e:
@@ -363,7 +432,7 @@ def main(argv=None) -> int:
         return 0
     items = load(a.plugin)
     if a.cmd == "dump":
-        print("\n".join(dump_infos(items, "SkTr_P023_")))
+        print("\n".join(dump_infos(items, "SkTr_P023_") + dump_npcs(items, "SkTr_P023_")))
         return 0
     patches = json.loads(Path(a.patches).read_text(encoding="utf-8"))["patches"]
     with open(spec.VOICE_FILES, "r", encoding="utf-8", newline="") as fh:
@@ -384,7 +453,8 @@ def main(argv=None) -> int:
         return 0
     if probs:
         return 1
-    print("PATCHED PLUGIN OK infos=%d patches=%d speakers=%d" % (len(wem_of), len(patches), len(speaker_infos)))
+    print("PATCHED PLUGIN OK infos=%d patches=%d speakers=%d npcs=%d" % (len(wem_of), len(patches), len(speaker_infos),
+                                                                         sum(1 for p in patches if p["op"] == "height")))
     return 0
 
 

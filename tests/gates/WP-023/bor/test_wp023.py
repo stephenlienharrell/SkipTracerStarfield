@@ -15,6 +15,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -439,8 +440,10 @@ class B16FixTests(unittest.TestCase):
                 own = v.voice_dir(over, first["voice_type"]) / (first["wem_file"] + ".ffxanim")
                 own.parent.mkdir(parents=True, exist_ok=True)
                 own.write_bytes(b"S" * 12345)
-                (ev / "lipstage.json").write_text(json.dumps({"wavs": wavs, "generic_fallback": {}}))
-                self.assertEqual(v.main(["--work", str(work), "lipharvest"]), 0)
+                (ev / "lipstage.json").write_text(json.dumps({"wavs": wavs, "generic_fallback": {}, "staged_epoch": time.time() - 60}))
+                flog = d / "facefx-run.log"
+                flog.write_text("Scanning dialogue topics...\n26 ffxanim files successfully copied into 'X'.\nDone!\n")
+                self.assertEqual(v.main(["--work", str(work), "lipharvest", "--facefx-log", str(flog)]), 0)
                 rec = json.loads((ev / "lips.json").read_text())
             finally:
                 v.require_mo2_closed, v.mod_dir, v.dev_path, v.EVIDENCE = saved
@@ -575,6 +578,187 @@ class B16FixTests(unittest.TestCase):
         import re
         import wp023_voice as v
         self.assertRegex(v.SHOT_EPOCH, re.compile(r"^E\d+$"))
+
+
+def npc_record(edid: str, fid: int, vtck: int, female: bool, template_flags: int, height=None) -> bytes:
+    d = sub(b"EDID", edid.encode() + b"\0") + sub(b"ACBS", struct.pack("<I", 1 if female else 0) + b"\0" * 10 + struct.pack("<H", template_flags))
+    d += sub(b"VTCK", struct.pack("<I", vtck)) + sub(b"TPLT", struct.pack("<I", 0x346D1D))
+    if height is not None:
+        d += sub(b"NAM6", struct.pack("<f", height)) + sub(b"NAM4", struct.pack("<f", height))
+    return record(b"NPC_", fid, d)
+
+
+class B17FixTests(unittest.TestCase):
+    """The bor b17 findings (docs/parts/WP-023/b17-analysis.md, bor-run.md 'Re-run 3'), on the b17 evidence copies."""
+
+    B17 = HERE.parent / "fixtures" / "b17"
+
+    def harvest_env(self, d: Path):
+        import wp023_voice as v
+        mod, over, work, ev = d / "mod", d / "overwrite", d / "work", d / "ev"
+        ev.mkdir(parents=True, exist_ok=True)
+        saved = (v.require_mo2_closed, v.mod_dir, v.dev_path, v.EVIDENCE, v.FACEFX_LOG)
+        v.require_mo2_closed, v.mod_dir, v.EVIDENCE = (lambda: None), (lambda: mod), ev
+        v.dev_path = lambda *a: over if a == ("MO2", "overwrite") else d / "x"
+        v.FACEFX_LOG = ev / "w2" / "facefx-run.log"
+        return v, saved, mod, over, work, ev
+
+    def restore(self, v, saved):
+        v.require_mo2_closed, v.mod_dir, v.dev_path, v.EVIDENCE, v.FACEFX_LOG = saved
+
+    def test_npcs_carry_their_own_voice_type(self):  # finding 1: no Traits from the crowd template
+        y = spec.RECORDS.read_text(encoding="utf-8")
+        uta = [l for l in y.splitlines() if l.strip().startswith("useTemplateActors:")]
+        self.assertEqual(len(uta), 11)
+        self.assertFalse(any("Traits" in l for l in uta), uta)
+        self.assertEqual(y.count("    flags: [Female]"), len({vt for vt, s in spec.voice_sex(spec.spec()).items() if s == "F"}))
+        pj = json.loads(spec.PATCHES.read_text(encoding="utf-8"))["patches"]
+        hs = [p for p in pj if p["op"] == "height"]
+        self.assertEqual(len(hs), 11)
+        self.assertIn({"npc": "SkTr_P023_Npc_Sfbgs003Npcxagentno1", "op": "height", "value": 1.0, "voice": "FD000E92", "female": False}, hs)
+
+    def test_verify_flags_a_templated_voice(self):  # finding 1: the b17 NPC (Traits, height 0) flagged; patched passes
+        raw = tiny_plugin() + group(b"NPC_", 0, npc_record("SkTr_N", 0xFD010805, 0x00010B2C, False, 0x0D73, 0.0))
+        items = esm.parse_items(raw, 0, len(raw))
+        op = [{"npc": "SkTr_N", "op": "height", "value": 1.0, "voice": "00010B2C", "female": True}]
+        self.assertEqual(sorted(c for c, _t in esm.verify(items, op, {}, ())), ["E_NO_HEIGHT", "E_SEX", "E_TEMPLATE_VOICE"])
+        raw = tiny_plugin() + group(b"NPC_", 0, npc_record("SkTr_N", 0xFD010805, 0x00010B2C, True, 0x0D72))
+        items = esm.parse_items(raw, 0, len(raw))
+        esm.apply(items, op)
+        self.assertEqual(esm.verify(items, op, {}, ()), [])
+        self.assertIn("NPC_ SkTr_N VTCK 00010B2C FEMALE 1 TEMPLATE_FLAGS 0D72 TRAITS 0 HEIGHT 1.0 1.0", esm.dump_npcs(items))
+        bad = [dict(op[0], voice="00010B2A")]
+        self.assertEqual([c for c, _t in esm.verify(items, bad, {}, ())], ["E_VOICE"])
+
+    def test_facefx_log_b17(self):  # findings 1 and 2: the folders the CK searched, 0 ffxanim
+        import wp023_voice as v
+        f = v.facefx_log((self.B17 / "facefx-run.log").read_text(encoding="utf-8-sig"))
+        self.assertEqual(f["copied"], 0)
+        self.assertEqual(f["skipped"], 25)
+        self.assertTrue(f["done"])
+        self.assertEqual(f["searched"]["00230101"], ["GenericCrowdFemale04"])
+        self.assertEqual(f["searched"]["00230c01"], ["GenericCrowdMale04"])
+        self.assertEqual(f["searched"]["00230f01"], ["GenericMaleEvenToned", "GenericFemaleEvenToned"])
+        self.assertEqual(f["searched"]["00239901"], ["GenericCrowdMale04"])
+
+    def test_lipstage_stages_into_the_logged_and_generic_folders(self):  # finding 1 (fallback)
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            v, saved, mod, over, work, ev = self.harvest_env(d)
+            try:
+                for r in v.variant_rows():
+                    if r["lip"] == "ck":
+                        p = v.master_path(work, r["source"][7:].partition(".")[0])
+                        p.parent.mkdir(parents=True, exist_ok=True)
+                        tone_wav(p, 0.5, [(0.1, 0.3)])
+                (ev / "w2").mkdir()
+                shutil.copy2(self.B17 / "facefx-run.log", ev / "w2" / "facefx-run.log")
+                t0 = time.time()
+                self.assertEqual(v.main(["--work", str(work), "lipstage"]), 0)
+                st = json.loads((ev / "lipstage.json").read_text())
+            finally:
+                self.restore(v, saved)
+            self.assertGreaterEqual(st["staged_epoch"], t0 - 1)
+            self.assertEqual(st["previous_facefx_log"]["folders"], sorted(v.GENERIC_FOLDERS))
+            mags = [k for k, x in st["generic_fallback"].items() if x.endswith("crimsonfleetfemale01/00230101.wav")]
+            self.assertEqual(sorted(Path(k).parent.name for k in mags), sorted(v.GENERIC_FOLDERS))
+            self.assertEqual(len(st["wavs"]), 13)
+            self.assertEqual(len(st["generic_fallback"]), 13 * 4)
+            for k in st["generic_fallback"]:
+                self.assertTrue((mod / k).is_file(), k)
+                self.assertGreaterEqual((mod / k).stat().st_mtime, t0 - 1)
+
+    def b17_state(self, d: Path, v, mod, ev, copied: int, fresh_log: bool, lip_age: float):
+        """b17: lips beside the staged WAVs (b16's, lip_age s before the staging) and a FaceFX log of this run."""
+        since = time.time() - 30
+        wavs = {}
+        for r in v.variant_rows():
+            if r["lip"] not in ("ck", "ck-fail-expected"):
+                continue
+            rel = v.voice_dir(Path(""), r["voice_type"]) / (r["wem_file"] + ".wav")
+            wavs[rel.as_posix()] = {"line_key": r["line_key"], "variant": r["variant"], "voice_type": r["voice_type"]}
+            (mod / rel).parent.mkdir(parents=True, exist_ok=True)
+            (mod / rel).write_bytes(b"RIFF")
+            lip = (mod / rel).with_suffix(".ffxanim")
+            lip.write_bytes(b"F" * (2220 if r["lip"] == "ck-fail-expected" else 9000))
+            os.utime(lip, (since + lip_age, since + lip_age))
+        (ev / "lipstage.json").write_text(json.dumps({"format": "sktr-wp023-lipstage/3", "wavs": wavs, "generic_fallback": {}, "staged_epoch": since}))
+        (ev / "w2").mkdir(exist_ok=True)
+        flog = ev / "w2" / "facefx-run.log"
+        text = (self.B17 / "facefx-run.log").read_text(encoding="utf-8-sig")
+        flog.write_text(text.replace("0 ffxanim files", "%d ffxanim files" % copied))
+        stamp = since + (10 if fresh_log else -3600)
+        os.utime(flog, (stamp, stamp))
+        return wavs
+
+    def test_lipharvest_refuses_the_b17_false_pass(self):  # finding 2: b16's lips, 0 ffxanim made: FAIL, nothing moved
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            v, saved, mod, over, work, ev = self.harvest_env(d)
+            try:
+                wavs = self.b17_state(d, v, mod, ev, copied=0, fresh_log=True, lip_age=-3060)
+                self.assertEqual(v.main(["--work", str(work), "lipharvest"]), 3)
+                rec = json.loads((ev / "lips.json").read_text())
+            finally:
+                self.restore(v, saved)
+            self.assertEqual(rec["format"], "sktr-wp023-lips/3")
+            self.assertEqual(rec["generated"], 0)
+            self.assertEqual(len(rec["stale"]), 13)
+            self.assertEqual(rec["facefx_log"]["copied"], 0)
+            self.assertTrue(any("0 ffxanim" in p for p in rec["problems"]), rec["problems"])
+            self.assertEqual(rec["moved_out"], 0)
+            for rel in wavs:  # the WAVs stay for the next CK run
+                self.assertTrue((mod / rel).is_file())
+            self.assertFalse((work / "lips").exists())
+
+    def test_lipharvest_controls(self):  # finding 2: each b17 condition alone fails; the fresh run passes
+        for copied, fresh, age, code, why in ((26, True, -3060, 3, "old lips only"), (26, False, 5, 3, "old FaceFX log"),
+                                               (0, True, 5, 3, "0 ffxanim in the log"), (26, True, 5, 0, "this run's lips")):
+            with tempfile.TemporaryDirectory() as d:
+                d = Path(d)
+                v, saved, mod, over, work, ev = self.harvest_env(d)
+                try:
+                    self.b17_state(d, v, mod, ev, copied=copied, fresh_log=fresh, lip_age=age)
+                    got = v.main(["--work", str(work), "lipharvest"])
+                    rec = json.loads((ev / "lips.json").read_text())
+                finally:
+                    self.restore(v, saved)
+                self.assertEqual(got, code, (why, rec["problems"]))
+                if code == 0:
+                    self.assertEqual(rec["generated"], 13)
+                    self.assertEqual(rec["problems"], [])
+                    self.assertFalse(any(p.suffix == ".wav" for p in mod.rglob("*")))
+
+    def test_recheck_finds_a_repeated_waveform(self):  # finding 3 (master-free pair check, b17-analysis.md)
+        import wp023_recheck as rc
+        a = speech(4.0, 11, rc.R) * 0.05
+        line = speech(1.2, 12, rc.R) * 0.1
+        w1, w2 = a.copy(), speech(4.0, 13, rc.R) * 0.05
+        w1[8000:8000 + len(line)] += line
+        w2[20000:20000 + len(line)] += 0.5 * line  # the same line, quieter, elsewhere in the other window
+        s, at, lag = rc.best_chunk(w1, w2)
+        self.assertGreater(s, 0.6)
+        self.assertAlmostEqual(lag - at, (20000 - 8000) / rc.R, delta=0.05)
+        self.assertLess(rc.best_chunk(a, w2)[0], 0.3)  # no shared waveform
+
+    def test_detector_thresholds_hold_on_the_b17_recordings(self):  # finding 3
+        """The retuned NCC_MIN against b17's real numbers (bor measured them with the masters): the player byte copy
+        (the one line that played) stays above it with the ratio to its decoys, every other score (expected WAVs of
+        lines that did not sound, every decoy, the null control on the ambience) stays below it."""
+        played, chance, nulls = [], [], []
+        for t in ("lines", "main", "voices"):
+            m = json.loads((self.B17 / ("measure-%s.json" % t)).read_text())
+            nulls.append(m["null_control"]["max_score"])
+            for l in m["lines"]:
+                chance.append(l["decoy_max"])
+                (played if l["v"] == "player-bytecopy" else chance).append(l["score"])
+        self.assertEqual(len(played), 1)
+        self.assertGreaterEqual(played[0], dsp.NCC_MIN * 1.5)
+        self.assertLess(max(chance) * 1.2, dsp.NCC_MIN)
+        self.assertLess(max(nulls) * 2, dsp.NCC_MIN)
+        m = json.loads((self.B17 / "measure-lines.json").read_text())
+        pl = next(l for l in m["lines"] if l["v"] == "player-bytecopy")
+        self.assertGreaterEqual(pl["score"], dsp.NCC_RATIO * pl["decoy_max"])
 
 
 def csv_rows():

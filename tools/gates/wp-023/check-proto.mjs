@@ -4,7 +4,8 @@
 // every DNAM/TROI/strip and every WEM File number of proto/voice-files.csv, every NPC INFO names its speaker (ANAM), the
 // harness mode Global can be set in a copy (what a session does), and Mutagen still reads the patched file.
 // Nothing is written into the repo: the plugin goes to a temp folder and is deleted (never committed, MASTER-PLAN 1.1 rule 4).
-//   [--control]  positive control: the unpatched build must be flagged for E_NO_DNAM, E_NO_TROI and E_RESPONSE_LEFT
+//   [--control]  positive control: the unpatched build must be flagged for E_NO_DNAM, E_NO_TROI, E_RESPONSE_LEFT and
+//                E_NO_HEIGHT (the speaker NPCs keep the generator's 0.0 height until patched; bor b17: no Traits from the template)
 // Prints PROTO PLUGIN OK records=<n> (or PROTO CONTROL FLAGGED).
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -32,7 +33,7 @@ try {
   notes.push("build: " + (b.out.split(/\r?\n/).find((l) => /BUILD OK/.test(l)) || "").trim());
   if (/lockChanged=true/.test(b.out)) fails.push("the frozen build changed the lock");
   if (flags["--control"]) {
-    const v = py([ESM, "verify", "--plugin", built, "--must-flag", "E_NO_DNAM,E_NO_TROI,E_RESPONSE_LEFT"]);
+    const v = py([ESM, "verify", "--plugin", built, "--must-flag", "E_NO_DNAM,E_NO_TROI,E_RESPONSE_LEFT,E_NO_HEIGHT"]);
     notes.push(...v.out.trim().split(/\r?\n/).filter((l) => /^E_/.test(l)).slice(0, 6));
     if (v.code !== 0 || !/PATCH CONTROL FLAGGED/.test(v.out)) fails.push("unpatched build not flagged: " + last(v.out));
     finish(fails, "PROTO CONTROL FLAGGED", notes);

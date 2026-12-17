@@ -271,7 +271,12 @@ def band_share(x, rate: int, lo: float, hi: float) -> float:
 # the right WAV scored 0.13-0.6 at 0 to -6 dB SNR in six-voice babble with reverb, decoys and babble alone <= 0.05.
 DET_RATE = 8000
 DET_BAND = (300.0, 3400.0)
-NCC_MIN = 0.10           # least score for 'played' [Inferred from synthetic tests; retune on the re-run's numbers]
+# bor b17 (re-run 2, three sessions, measured on bor with the masters; docs/parts/WP-023/b17-analysis.md): the one line
+# that sounded (the player byte copy) scored 0.728 against best decoy 0.229; every other score (expected WAVs of lines
+# that did not sound, every decoy, the null control on 6.5 s of ambience) was at most 0.286 (null 0.137-0.150). The
+# New Atlantis ambience holds real speech (crowd and PA), so chance scores reach about 0.29, not the 0.05 of the
+# synthetic babble. NCC_MIN 0.35 sits 1.2x above that worst chance score and 2.1x under the line that played.
+NCC_MIN = 0.35           # least score for 'played' [measured: b17 recordings, see above]
 NCC_RATIO = 2.0          # and at least this many times the best decoy's score
 ENV_HOP_S = 0.01         # the envelope score is kept as a diagnostic only
 ENV_FRAME_S = 0.025

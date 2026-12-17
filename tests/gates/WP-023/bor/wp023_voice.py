@@ -24,12 +24,15 @@ Windowless commands (Stephen may use the PC):
               lip-capable archive is staged lipless and listed (lipless_vanilla); any other missing vanilla lip is a
               problem (exit 1); CK lips missing before the CK lip run are listed, not a problem; evidence\\stage.json
   lipstage    (MO2 closed) the WAVs the CK lip run needs, plus the empty control WAV, into the MO2 mod SkTr-Proto-WP023,
-              in the speaker's voice folder and (unless --no-generic) the GenericMale/FemaleEvenToned fallback folder of
-              the speaker's sex, where b16's 'Run FaceFX Compiler' looked; evidence\\lipstage.json
-  lipharvest  (after the CK lip run) each lip from the speaker folder, else from the fallback folder of its sex (renamed
-              into the speaker folder), time per file (FaceFX logs given with --ck-log), the flat-lip rule (the empty
-              control's lip is the size floor); WAVs leave the mod and the CK output leaves MO2 overwrite for
-              <work>\\ck-out\\; evidence\\lips.json
+              in the speaker's voice folder and (unless --no-generic) every folder the previous FaceFX log searched for
+              the file plus GenericMale/FemaleEvenToned (b16) and GenericCrowdMale04/Female04 (b17); records the
+              staging time; evidence\\lipstage.json
+  lipharvest  (after the CK lip run) each lip newer than lipstage from the speaker folder, else from a fallback folder
+              of its sex (renamed into the speaker folder); fails (exit 3, nothing moved) when this run's FaceFX log is
+              missing, older than lipstage or reports 0 ffxanim, or no new lip is found (b17); time per file (FaceFX
+              logs given with --ck-log, only those newer than lipstage), the flat-lip rule (the empty control's lip is
+              the size floor); WAVs leave the mod and the CK output leaves MO2 overwrite for <work>\\ck-out\\;
+              evidence\\lips.json
   build       the plugin from proto\\records (records generator, frozen lock, no game data); evidence\\build.json
   patch       proto\\patches.json applied to the built plugin (DNAM, TROI; wp023_esm.py); evidence\\patch.json and
               evidence\\patched-infos.txt
@@ -565,13 +568,54 @@ def generic_vt(vt: str) -> str:
     return spec.GENERIC_LIP_VT[sex]
 
 
+# Every folder a CK FaceFX run was seen to search when it could not use the speaker's voice folder: b16 (no INFO
+# speaker) GenericMale/FemaleEvenToned; b17 (INFO speaker, NPC with the template's Traits) GenericCrowdMale04 /
+# GenericCrowdFemale04, the crowd templates' voice types. lipstage stages into these and into every folder the
+# previous FaceFX log names for the file; lipharvest takes a fallback lip only from a folder of the speaker's sex.
+GENERIC_FOLDERS = ("GenericMaleEvenToned", "GenericFemaleEvenToned", "GenericCrowdMale04", "GenericCrowdFemale04")
+FACEFX_LOG = EVIDENCE / "w2" / "facefx-run.log"
+NOT_FOUND = re.compile(r"Could not find audio file '([^']+)' for response (\w+)", re.I)
+COPIED = re.compile(r"(\d+) ffxanim files? successfully copied", re.I)
+SKIPPED = re.compile(r"Skipped (\d+) responses", re.I)
+
+
+def folder_sex(folder: str):
+    """'F' for a folder name with 'female', 'M' for 'male', None otherwise (a speaker voice type: use the cut spec)."""
+    n = folder.lower()
+    if "female" in n:
+        return "F"
+    if "male" in n:
+        return "M"
+    return None
+
+
+def facefx_log(text: str) -> dict:
+    """The CK's 'Run FaceFX Compiler' progress text: {'copied': N or None, 'skipped': N or None, 'done': bool,
+    'searched': {file stem (lower case): [voice folders it looked in]}} (the 'Could not find audio file' lines)."""
+    searched = {}
+    for m in NOT_FOUND.finditer(text):
+        parts = re.split(r"[\\/]+", m.group(1))
+        if len(parts) >= 2:
+            stem = Path(parts[-1]).stem.lower()
+            searched.setdefault(stem, [])
+            if parts[-2] not in searched[stem]:
+                searched[stem].append(parts[-2])
+    c, s = COPIED.search(text), SKIPPED.search(text)
+    return {"copied": int(c.group(1)) if c else None, "skipped": int(s.group(1)) if s else None,
+            "done": bool(re.search(r"^\s*Done!", text, re.M)), "searched": searched}
+
+
 def cmd_lipstage(a) -> int:
-    """The WAVs of the CK lip run, put where the FaceFX compiler looks: the speaker's own voice folder (the INFOs name
-    their speaker NPC, so the CK should resolve the voice type) and, unless --no-generic, the fallback folder of the
-    speaker's sex (GenericMaleEvenToned / GenericFemaleEvenToned), where b16's compiler found them."""
+    """The WAVs of the CK lip run, put where the FaceFX compiler looks: the speaker's own voice folder (the speaker NPC
+    carries its own voice type since b17) and, unless --no-generic, every folder the previous FaceFX log (--facefx-log,
+    default evidence\\w2\\facefx-run.log) says it searched for that file plus the four generic folders the CK was seen
+    to fall back to (GENERIC_FOLDERS). Records the staging time: lipharvest takes only lips newer than it."""
     require_mo2_closed()
+    started = time.time()
     work = work_dir(a)
     mod = mod_dir()
+    prev = Path(a.facefx_log) if a.facefx_log else FACEFX_LOG
+    searched = facefx_log(read_text(prev))["searched"] if prev.is_file() else {}
     staged, fallback = {}, {}
     for row in variant_rows():
         if row["lip"] not in ("ck", "ck-fail-expected"):
@@ -584,17 +628,27 @@ def cmd_lipstage(a) -> int:
         else:
             key = row["source"][7:].partition(".")[0]
             shutil.copy2(master_path(work, key), wav)  # the unfiltered master: same timing, clearer phonemes
+        os.utime(wav, None)  # the copy's time is now, not the master's (lipharvest compares lips with the staging time)
         staged[wav.relative_to(mod).as_posix()] = {"line_key": row["line_key"], "variant": row["variant"], "sha256": sha256_file(wav),
                                                    "voice_type": row["voice_type"]}
         if not a.no_generic:
-            g = voice_dir(mod, generic_vt(row["voice_type"])) / wav.name
-            g.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(wav, g)
-            fallback[g.relative_to(mod).as_posix()] = wav.relative_to(mod).as_posix()
-    save_json("lipstage.json", {"format": "sktr-wp023-lipstage/2", "recorded_utc": utc(), "mod": MOD, "wavs": staged,
+            folders = [f for f in searched.get(row["wem_file"].lower(), []) if f.lower() != row["voice_type"].lower()]
+            folders += [f for f in GENERIC_FOLDERS if f.lower() not in [x.lower() for x in folders]]
+            for f in folders:
+                g = voice_dir(mod, f) / wav.name
+                g.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(wav, g)
+                fallback[g.relative_to(mod).as_posix()] = wav.relative_to(mod).as_posix()
+    save_json("lipstage.json", {"format": "sktr-wp023-lipstage/3", "recorded_utc": utc(), "mod": MOD, "wavs": staged,
+                                "staged_epoch": round(started, 3),
+                                "staged_utc": _dt.datetime.fromtimestamp(started, _dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                "previous_facefx_log": {"path": redact(str(prev)), "found": prev.is_file(),
+                                                        "folders": sorted({f for v in searched.values() for f in v})},
                                 "generic_fallback": fallback,
                                 "control": "%s.wav (empty)" % spec.LIPFAIL["wem_file"]})
-    print("LIPSTAGE OK wavs=%d generic_fallback=%d (CK lip run next: bor-run.md Part W2, a window)" % (len(staged), len(fallback)))
+    print("LIPSTAGE OK wavs=%d generic_fallback=%d folders=%s (CK lip run next: bor-run.md Part W2, a window; start the CK "
+          "after this, it does not see files staged while it runs)" % (
+              len(staged), len(fallback), ",".join(sorted({Path(k).parent.name for k in fallback})) or "none"))
     return 0
 
 
@@ -637,65 +691,109 @@ def find_ci(folder: Path, name: str):
 
 
 def cmd_lipharvest(a) -> int:
-    """After the CK lip run: each staged WAV's lip from the speaker's own folder (route 'speaker'), else from the
-    fallback folder of the speaker's sex (route 'generic', renamed into the speaker folder), copied to <work>\\lips\\<vt>\\.
-    The WAVs leave the mod, and every CK output under our plugin's voice folder in MO2 overwrite and the mod's generic
-    folders moves to <work>\\ck-out\\<stamp>\\ (overwrite must be empty for the sessions)."""
+    """After the CK lip run: each staged WAV's lip from the speaker's own folder (route 'speaker'), else from a fallback
+    folder of the speaker's sex that lipstage staged into (route 'generic', renamed into the speaker folder), copied to
+    <work>\\lips\\<vt>\\. Only lips written after lipstage (its staged_epoch) count: bor b17 took b16's lips left in the
+    speaker folders while the CK had made none. The CK run's own log (--facefx-log, default evidence\\w2\\facefx-run.log)
+    must be newer than the staging and report at least one ffxanim copied; a --ck-log older than the staging is ignored
+    (b17: the ffxc logs were b16's copies). On a failure nothing is moved (the WAVs stay for another CK run): exit 3.
+    On success the WAVs leave the mod, and every CK output under our plugin's voice folder in MO2 overwrite and the
+    mod's fallback folders moves to <work>\\ck-out\\<stamp>\\ (overwrite must be empty for the sessions)."""
     require_mo2_closed()
     mod, work = mod_dir(), work_dir(a)
     st = load_json("lipstage.json")
+    since = st.get("staged_epoch")
+    problems = []
+    if not isinstance(since, (int, float)):
+        problems.append("lipstage.json has no staged_epoch (format /3): run lipstage again before the CK lip run")
+        since = float("inf")
     over = dev_path("MO2", "overwrite")
     roots = [mod, over] + ([Path(a.extra_root)] if a.extra_root else [])
-    found, problems = {}, []
+    sex_of = spec.voice_sex(cutspec())
+    fallback_folders = sorted({Path(k).parent.name for k in st.get("generic_fallback", {})} | set(GENERIC_FOLDERS))
+    # the CK run's own log
+    flog = Path(a.facefx_log) if a.facefx_log else FACEFX_LOG
+    ff_rec = {"path": redact(str(flog)), "found": flog.is_file()}
+    if not flog.is_file():
+        problems.append("no FaceFX run log %s (save the CK's progress text there, bor-run.md W2)" % redact(str(flog)))
+    else:
+        fl = facefx_log(read_text(flog))
+        ff_rec.update({"mtime": round(flog.stat().st_mtime, 3), "fresh": flog.stat().st_mtime >= since, "copied": fl["copied"],
+                       "skipped": fl["skipped"], "done": fl["done"], "searched_folders": sorted({f for v in fl["searched"].values() for f in v})})
+        if not ff_rec["fresh"]:
+            problems.append("the FaceFX run log is older than lipstage: it is not this run's (save this run's progress text)")
+        if not fl["copied"]:
+            problems.append("the CK made %s ffxanim files (FaceFX log: '%s ffxanim files successfully copied'): no lip was made in this run" % (
+                fl["copied"], fl["copied"]))
+    found, stale = {}, {}
     for rel, info in st["wavs"].items():
         stem, vt = Path(rel).stem, Path(rel).parent.name
+        sex = sex_of.get(vt)
         cands = []
-        for route, folder in (("speaker", vt), ("generic", generic_vt(vt))):
-            for r in roots:
-                p = find_ci(voice_dir(r, folder), stem + ".ffxanim")
-                if p is not None:
-                    cands.append((route, folder, p))
+        for route, folders in (("speaker", [vt]), ("generic", [f for f in fallback_folders if folder_sex(f) == sex])):
+            for folder in folders:
+                for r in roots:
+                    p = find_ci(voice_dir(r, folder), stem + ".ffxanim")
+                    if p is None:
+                        continue
+                    if p.stat().st_mtime < since:
+                        stale.setdefault(stem, []).append({"folder": folder, "mtime": round(p.stat().st_mtime, 3)})
+                    else:
+                        cands.append((route, folder, p))
             if cands:
                 break
         if not cands:
             continue
         route, folder, p = max(cands, key=lambda c: c[2].stat().st_mtime)
         found[stem] = {"line_key": info["line_key"], "voice_type": vt, "route": route, "from_folder": folder, "from": redact(str(p)),
-                       "bytes": p.stat().st_size, "mtime": p.stat().st_mtime, "sha256": sha256_file(p)}
-        dst = work / "lips" / vt
-        dst.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(p, dst / (stem + ".ffxanim"))
+                       "bytes": p.stat().st_size, "mtime": round(p.stat().st_mtime, 3), "sha256": sha256_file(p), "_path": p}
+    if not found:
+        problems.append("no lip newer than lipstage in the speaker or fallback folders (%d older lips ignored)" % len(stale))
     times = sorted(v["mtime"] for v in found.values())
     per_file = round((times[-1] - times[0]) / max(1, len(times) - 1), 2) if len(times) > 1 else None
-    log_hits, texts = [], []
+    log_hits, texts, stale_logs = [], [], []
     for lp in a.ck_log or []:
         p = Path(lp)
-        if p.is_file():
-            t = read_text(p)
-            texts.append(t)
-            for line in t.splitlines():
-                if any(Path(r).stem.lower() in line.lower() for r in st["wavs"]):
-                    log_hits.append(redact(line.strip())[:300])
+        if not p.is_file():
+            continue
+        if p.stat().st_mtime < since:
+            stale_logs.append(redact(str(p)))
+            continue
+        t = read_text(p)
+        texts.append(t)
+        for line in t.splitlines():
+            if any(Path(r).stem.lower() in line.lower() for r in st["wavs"]):
+                log_hits.append(redact(line.strip())[:300])
     ff = ffxc_seconds(texts)
     failed_from_log = sorted({Path(r).stem for r in st["wavs"] for l in log_hits if Path(r).stem.lower() in l.lower() and re.search(r"(?i)fail|error|could not|unable", l)})
     flat = flat_lips(found, spec.LIPFAIL["wem_file"])
-    # the WAVs never stay in the mod (no .wav in any package, MASTER-PLAN 2.5 step 4b)
-    for rel in list(st["wavs"]) + list(st.get("generic_fallback", {})):
-        w = mod / rel
-        if w.is_file():
-            w.unlink()
     moved = []
-    out = work / "ck-out" / _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    sources = [(over, voice_dir(over, "x").parent)] + [(mod, voice_dir(mod, spec.GENERIC_LIP_VT[k])) for k in sorted(spec.GENERIC_LIP_VT)]
-    for root, d in sources:
-        if d.is_dir():
-            for p in sorted(x for x in d.rglob("*") if x.is_file()):
-                dst = out / root.name / p.relative_to(root)
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.move(str(p), str(dst))
-                moved.append(p.relative_to(root).as_posix())
+    out = None
+    if not problems:
+        for stem, v in found.items():
+            dst = work / "lips" / v["voice_type"]
+            dst.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(v["_path"], dst / (stem + ".ffxanim"))
+        # the WAVs never stay in the mod (no .wav in any package, MASTER-PLAN 2.5 step 4b)
+        for rel in list(st["wavs"]) + list(st.get("generic_fallback", {})):
+            w = mod / rel
+            if w.is_file():
+                w.unlink()
+        out = work / "ck-out" / _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        sources = [(over, voice_dir(over, "x").parent)] + [(mod, voice_dir(mod, f)) for f in fallback_folders]
+        for root, d in sources:
+            if d.is_dir():
+                for p in sorted(x for x in d.rglob("*") if x.is_file()):
+                    dst = out / root.name / p.relative_to(root)
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.move(str(p), str(dst))
+                    moved.append(p.relative_to(root).as_posix())
+    for v in found.values():
+        v.pop("_path", None)
     routes = sorted({v["route"] for v in found.values()})
-    rec = {"format": "sktr-wp023-lips/2", "recorded_utc": utc(), "staged": len(st["wavs"]), "generated": len(found),
+    rec = {"format": "sktr-wp023-lips/3", "recorded_utc": utc(), "staged": len(st["wavs"]), "generated": len(found),
+           "run_start_epoch": since if since != float("inf") else None, "facefx_log": ff_rec,
+           "stale": stale, "stale_ck_logs": stale_logs,
            "routes": {r: sorted(k for k, v in found.items() if v["route"] == r) for r in routes},
            "seconds_per_file_from_mtimes": per_file,
            "ffxc": {"animations": ff[0], "seconds": ff[1], "seconds_per_file": round(ff[1] / ff[0], 3)} if ff else None,
@@ -704,10 +802,12 @@ def cmd_lipharvest(a) -> int:
            "control_failed_in_log": spec.LIPFAIL["wem_file"] in failed_from_log, "flat_lip_rule": flat,
            "moved_out": len(moved), "moved_to": redact(str(out)) if moved else None, "problems": problems}
     save_json("lips.json", rec)
-    print("LIPHARVEST generated=%d of %d routes=%s control_bytes=%s min_real_bytes=%s control_flat=%s flat=%s moved_out=%d" % (
-        len(found), len(st["wavs"]), ",".join("%s:%d" % (r, len(rec["routes"][r])) for r in routes) or "none",
-        flat["control_bytes"], flat["min_real_bytes"], flat["control_flat"], ",".join(flat["flat"]) or "none", len(moved)))
-    return 0
+    print("LIPHARVEST %s generated=%d of %d routes=%s ck_ffxanim=%s stale_ignored=%d control_bytes=%s min_real_bytes=%s control_flat=%s flat=%s moved_out=%d" % (
+        "FAIL" if problems else "OK", len(found), len(st["wavs"]), ",".join("%s:%d" % (r, len(rec["routes"][r])) for r in routes) or "none",
+        ff_rec.get("copied"), len(stale), flat["control_bytes"], flat["min_real_bytes"], flat["control_flat"], ",".join(flat["flat"]) or "none", len(moved)))
+    for pr in problems:
+        print("PROBLEM " + pr)
+    return 3 if problems else 0
 
 
 # ------------------------------------------------------------------ plugin
@@ -748,10 +848,19 @@ def cmd_patch(a) -> int:
     dst.parent.mkdir(parents=True, exist_ok=True)
     done = esm.patch_file(src, dst, PROTO / "patches.json")
     items = esm.load(dst)
-    write_text_lf(EVIDENCE / "patched-infos.txt", "\n".join(esm.dump_infos(items, "SkTr_P023_")) + "\n")
+    write_text_lf(EVIDENCE / "patched-infos.txt", "\n".join(esm.dump_infos(items, "SkTr_P023_") + esm.dump_npcs(items, "SkTr_P023_")) + "\n")
     rec = {"format": "sktr-wp023-patch/1", "recorded_utc": utc(), "built_sha256": sha256_file(src), "patched_sha256": sha256_file(dst),
            "ops": done, "patches_sha256": sha256_file(PROTO / "patches.json")}
+    # the speaker NPCs (bor b17): own voice type, sex and height, no Traits from the template
+    pj = json.loads(read_text(PROTO / "patches.json"))["patches"]
+    npc_probs = [(c, x) for c, x in esm.verify(items, [p for p in pj if p["op"] == "height"], {}, ())]
+    rec["npc_problems"] = ["%s %s" % cx for cx in npc_probs]
     save_json("patch.json", rec)
+    if npc_probs:
+        for c, x in npc_probs:
+            print("%s %s" % (c, x))
+        print("PATCH FAILED: the speaker NPCs are not as patches.json says")
+        return 1
     HASH_RECORD.parent.mkdir(parents=True, exist_ok=True)
     write_text_lf(HASH_RECORD, "%s  %s\n" % (rec["patched_sha256"], PLUGIN))
     print("PATCH OK ops=%d %s" % (len(done), rec["patched_sha256"]))
@@ -1166,7 +1275,9 @@ def main(argv=None) -> int:
         sub.add_parser(name)
     ls_ = sub.add_parser("lipstage")
     ls_.add_argument("--no-generic", action="store_true", help="only the speaker folders (once the CK is shown to resolve them)")
+    ls_.add_argument("--facefx-log", help="the previous CK FaceFX run log (default evidence\\w2\\facefx-run.log): stage into the folders it searched")
     h = sub.add_parser("lipharvest")
+    h.add_argument("--facefx-log", help="THIS CK FaceFX run's progress text (default evidence\\w2\\facefx-run.log)")
     h.add_argument("--ck-log", action="append", help="a CK log file to search for our file names (repeatable)")
     h.add_argument("--extra-root", help="one more folder to search for the .ffxanim files")
     d = sub.add_parser("deploy")

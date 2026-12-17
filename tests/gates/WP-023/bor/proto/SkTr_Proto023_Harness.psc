@@ -14,7 +14,7 @@ only (the shell measures sound and takes captures from these lines; tools/gates/
   SKTR|P023|START mode=<n>
   SKTR|P023|ready|p3d=<bool> waited=<s> mode=<n>
   SKTR|P023|ambience|secs=<s>
-  SKTR|P023|line|sec=<L|R|S> key=<line key> v=<variant> wem=<hex> stage=<n> speaker=<ref> vt=<voice type> how=<call>
+  SKTR|P023|line|sec=<L|R|S> key=<line key> v=<variant> wem=<hex> stage=<n> speaker=<ref> vt=<voice type> how=<call> [sex=<0|1> dist=<units> for an NPC line]
   SKTR|P023|said|sec=<..> key=<..> v=<..> talked=<bool> secs=<s> said=<HasBeenSaid> ended=<GetStageDone>
   SKTR|DONE|P023|lines=<n>
 then, with QuitWhenDone, Debug.QuitGame (WP-205 P2). Times come from the user log's own [hh:mm:ss] stamps.}
@@ -115,7 +115,7 @@ Function NpcLine(Int aiTopicId, Int aiInfoId, Int aiStage, String asKey, String 
     a.SetOverrideVoiceType(vt)
     Face(a, 2.0)
     Utility.Wait(0.5)
-    Log("SKTR|P023|line|sec=" + section + " key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + a + " vt=" + a.GetVoiceType() + " how=say")
+    Log("SKTR|P023|line|sec=" + section + " key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + a + " vt=" + a.GetVoiceType() + " how=say sex=" + a.GetLeveledActorBase().GetSex() + " dist=" + a.GetDistance(Game.GetPlayer()))
     a.Say(tp, None, false, Game.GetPlayer())
     WaitTalk(a, afMax, asKey, asVariant, aiInfoId, aiStage)
 EndFunction

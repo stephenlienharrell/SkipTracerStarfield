@@ -15,7 +15,8 @@ records:
     name: "Mags"
     race: "2BBC09:Starfield.esm"
     template: "346D1D:Starfield.esm"
-    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData, Traits]
+    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData]
+    flags: [Female]
     voice: "010B2C:Starfield.esm"
     notes: "speaker for crimsonfleetfemale01 (research/vanilla-voices/transcripts/raw/SF_VTYP_Export.tsv:655); template CrowdActor_NA_Female_09_Thin (research/vanilla-voices/transcripts/raw/SF_NPC_Export.tsv:596)"
   - kind: Npc
@@ -23,7 +24,7 @@ records:
     name: "Brask"
     race: "2BBC09:Starfield.esm"
     template: "06631A:Starfield.esm"
-    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData, Traits]
+    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData]
     voice: "010B2A:Starfield.esm"
     notes: "speaker for crimsonfleetmale01 (research/vanilla-voices/transcripts/raw/SF_VTYP_Export.tsv:657); template Crowd_NA_Man_Coffee (research/vanilla-voices/transcripts/raw/SF_NPC_Export.tsv:6118)"
   - kind: Npc
@@ -31,7 +32,8 @@ records:
     name: "Patience"
     race: "2BBC09:Starfield.esm"
     template: "346D1D:Starfield.esm"
-    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData, Traits]
+    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData]
+    flags: [Female]
     voice: "2CD269:Starfield.esm"
     notes: "speaker for genericfemale10 (research/vanilla-voices/transcripts/raw/SF_VTYP_Export.tsv:30); template CrowdActor_NA_Female_09_Thin (research/vanilla-voices/transcripts/raw/SF_NPC_Export.tsv:596)"
   - kind: Npc
@@ -39,7 +41,7 @@ records:
     name: "Pell"
     race: "2BBC09:Starfield.esm"
     template: "06631A:Starfield.esm"
-    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData, Traits]
+    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData]
     voice: "26FDB9:Starfield.esm"
     notes: "speaker for marinemale01 (research/vanilla-voices/transcripts/raw/SF_VTYP_Export.tsv:240); template Crowd_NA_Man_Coffee (research/vanilla-voices/transcripts/raw/SF_NPC_Export.tsv:6118)"
   - kind: Npc
@@ -47,7 +49,8 @@ records:
     name: "Harrow"
     race: "2BBC09:Starfield.esm"
     template: "346D1D:Starfield.esm"
-    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData, Traits]
+    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData]
+    flags: [Female]
     voice: "2BCA4D:Starfield.esm"
     notes: "speaker for eclipticfemale01 (research/vanilla-voices/transcripts/raw/SF_VTYP_Export.tsv:54); template CrowdActor_NA_Female_09_Thin (research/vanilla-voices/transcripts/raw/SF_NPC_Export.tsv:596)"
   - kind: Npc
@@ -55,7 +58,7 @@ records:
     name: "Merriday"
     race: "2BBC09:Starfield.esm"
     template: "06631A:Starfield.esm"
-    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData, Traits]
+    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData]
     voice: "2BCA31:Starfield.esm"
     notes: "speaker for genericmale03 (research/vanilla-voices/transcripts/raw/SF_VTYP_Export.tsv:74); template Crowd_NA_Man_Coffee (research/vanilla-voices/transcripts/raw/SF_NPC_Export.tsv:6118)"
   - kind: Npc
@@ -63,7 +66,7 @@ records:
     name: "Plumb"
     race: "2BBC09:Starfield.esm"
     template: "06631A:Starfield.esm"
-    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData, Traits]
+    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData]
     voice: "27CBC6:Starfield.esm"
     notes: "speaker for genericmale02 (research/vanilla-voices/transcripts/raw/SF_VTYP_Export.tsv:192); template Crowd_NA_Man_Coffee (research/vanilla-voices/transcripts/raw/SF_NPC_Export.tsv:6118)"
   - kind: Npc
@@ -71,7 +74,7 @@ records:
     name: "Marrick"
     race: "2BBC09:Starfield.esm"
     template: "06631A:Starfield.esm"
-    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData, Traits]
+    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData]
     voice: "00002D:Starfield.esm"
     notes: "speaker for genericmalerough (research/vanilla-voices/transcripts/raw/SF_VTYP_Export.tsv:684); template Crowd_NA_Man_Coffee (research/vanilla-voices/transcripts/raw/SF_NPC_Export.tsv:6118)"
   - kind: Npc
@@ -79,7 +82,7 @@ records:
     name: "Agent No. 1"
     race: "2BBC09:Starfield.esm"
     template: "06631A:Starfield.esm"
-    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData, Traits]
+    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData]
     voice: "0E92:SFBGS003.esm"
     notes: "speaker for sfbgs003_npcxagentno1 (research/vanilla-voices/transcripts/raw/SF_VTYP_Export.tsv:816); template Crowd_NA_Man_Coffee (research/vanilla-voices/transcripts/raw/SF_NPC_Export.tsv:6118)"
   - kind: Npc
@@ -87,7 +90,7 @@ records:
     name: "Delgado"
     race: "2BBC09:Starfield.esm"
     template: "06631A:Starfield.esm"
-    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData, Traits]
+    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData]
     voice: "015394:Starfield.esm"
     notes: "speaker for npcmdelgado (research/vanilla-voices/transcripts/raw/SF_VTYP_Export.tsv:622); template Crowd_NA_Man_Coffee (research/vanilla-voices/transcripts/raw/SF_NPC_Export.tsv:6118)"
   - kind: Npc
@@ -95,7 +98,8 @@ records:
     name: "Inevitable"
     race: "2BBC09:Starfield.esm"
     template: "346D1D:Starfield.esm"
-    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData, Traits]
+    useTemplateActors: [Stats, AiData, AiPackages, ModelOrAnimation, Inventory, DefPackList, AttackData]
+    flags: [Female]
     voice: "0E95:SFBGS003.esm"
     notes: "speaker for sfbgs003_npcfinevitable (research/vanilla-voices/transcripts/raw/SF_VTYP_Export.tsv:815); template CrowdActor_NA_Female_09_Thin (research/vanilla-voices/transcripts/raw/SF_NPC_Export.tsv:596)"
   - kind: Quest

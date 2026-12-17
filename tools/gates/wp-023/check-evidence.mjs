@@ -17,16 +17,19 @@
 //              line, each narrowing the band (less energy outside it than the raw master)                    E_FILTER
 //   abclip     the A/B clip of a vanilla line against itself decoded, re-encoded and decoded again exists     E_ABCLIP
 //   convert    every master converted unattended by WwiseConsole in one run, time per file recorded          E_CONVERT
-//   lips       at least 12 new lip files from one CK run, time per file, every fallback lip from the generic
+//   lips       at least 12 new lip files from one CK run, time per file, every fallback lip from a generic
 //              folder of the speaker's sex, and the empty-WAV control found failed: rejected in the compiler log
 //              with no lip, or (bor b16: ffxc compiles silence) its lip flat by the size rule while no real lip is
-//              flat (a real lip under 2x the control's size is a failed lip)                                E_LIPS
+//              flat (a real lip under 2x the control's size is a failed lip). Since bor b17 (format /3): THIS run's
+//              FaceFX log (newer than lipstage) reports at least one ffxanim made, and every lip is newer than
+//              lipstage (b17 took b16's lips while the CK made 0)                                            E_LIPS
 //   stage      every voice file of proto/voice-files.csv staged with its lip, only under our own plugin's
 //              voice folder (FH-8), no .wav; a lipless_vanilla row only for a WHOLE comms/PA line whose source the
 //              index searched and found no vanilla lip for                                                   E_STAGE, E_PATH, E_LIPLESS
 //              [--before-lips]: the A6 state before the CK lip run: CK rows may lack their lip (only CK rows) E_STAGE
 //   build      the generator built the test plugin (BUILD OK, VERIFY OK, exit 0)                              E_BUILD
-//   patch      the current patches.json applied; the recorded hash is the patched file; DNAM/TROI visible     E_PATCH
+//   patch      the current patches.json applied; the recorded hash is the patched file; DNAM/TROI visible;
+//              every speaker NPC with its own voice type and sex, no Traits from its template, height 1 (b17)  E_PATCH
 //   compile    the current harness source compiled, not -release                                             E_COMPILE
 //   deploy     --pack loose: the recorded plugin and loose voice files under our folder; main / voices: no
 //              loose voice file and no .wav, the BA2s read back (voices: Voices_en with compression None)   E_DEPLOY, E_PATH
@@ -37,7 +40,9 @@
 //              'missing'), and a loopback recording exists                                                   E_SESSION
 //   measure    --tag: measured from this session's log with the expected-WAV detector (format /2); the ambience
 //              window (ready to ambience) at least 3 s and above the floor (the loopback hears the game); the
-//              null control (no expected WAV matches that ambience) holds; every logged line was measured    E_MEASURE
+//              null control (no expected WAV matches that ambience) holds, its score under the threshold, and the
+//              threshold at least the b17 retune (0.35: b17's ambience reached 0.150, decoys 0.286); every logged
+//              line was measured                                                                            E_MEASURE
 //   heard      --tag: every G-26a line (section L) played                                                     E_HEARD
 //   answers    --tag: every G-26b/G-26c reference and copy variant and every G-38 speaker-model call measured, and the
 //              no-file control silent (else a 'played' reference proves nothing); prints the answer table   E_ANSWERS
@@ -100,6 +105,10 @@ const lc = (v) => String(v || "").toLowerCase();
 const SEX = Object.fromEntries(SPEC.lines.filter((l) => l.sex).map((l) => [l.voice_type, l.sex]));
 SEX[ROWS.find((r) => r.lip === "ck-fail-expected")?.voice_type || "crimsonfleetmale01"] ??= "M";
 const GENERIC = { M: "GenericMaleEvenToned", F: "GenericFemaleEvenToned" };
+// the sex of a fallback voice folder (b16 GenericMale/FemaleEvenToned, b17 GenericCrowdMale04/Female04)
+const folderSex = (f) => (/female/i.test(f || "") ? "F" : /male/i.test(f || "") ? "M" : null);
+// the detector threshold retuned on the b17 recordings (wp023_dsp.NCC_MIN; docs/parts/WP-023/b17-analysis.md)
+const NCC_MIN_B17 = 0.35;
 
 export function checkStep(step, dir, o = {}) {
   const P = []; // [code, text]
@@ -209,7 +218,19 @@ export function checkStep(step, dir, o = {}) {
       for (const r of CK_LIPS) if (!e.files?.[r.wem_file]) add("E_LIPS", `no lip file for ${r.wem_file} (${r.line_key})`);
       // the fallback route (b16): a lip from GenericMale/FemaleEvenToned must come from the folder of the speaker's sex
       for (const [k, f] of Object.entries(e.files || {})) {
-        if (f.route === "generic" && f.from_folder !== GENERIC[SEX[f.voice_type]]) add("E_LIPS", `${k} (${f.voice_type}) took the fallback lip from ${f.from_folder}, the speaker is ${SEX[f.voice_type] || "?"}`);
+        if (f.route === "generic" && folderSex(f.from_folder) !== SEX[f.voice_type]) add("E_LIPS", `${k} (${f.voice_type}) took the fallback lip from ${f.from_folder}, the speaker is ${SEX[f.voice_type] || "?"}`);
+      }
+      // bor b17: lipharvest took b16's lips from the speaker folders while the CK made 0 ffxanim (a false pass)
+      if (e.format !== "sktr-wp023-lips/3") add("E_LIPS", `lips.json is ${e.format || "unversioned"}, not sktr-wp023-lips/3: it cannot show the lips are this CK run's (b17 took older lips): run lipstage, the CK lip run and lipharvest again`);
+      else {
+        const ff = e.facefx_log || {};
+        if (ff.found !== true) add("E_LIPS", "no FaceFX run log of this CK run");
+        else {
+          if (ff.fresh !== true) add("E_LIPS", "the FaceFX run log is older than lipstage (not this run's)");
+          if (!(ff.copied > 0)) add("E_LIPS", `the CK run made ${ff.copied} ffxanim files (its log), yet lips were harvested: they are not this run's`);
+        }
+        if (typeof e.run_start_epoch !== "number") add("E_LIPS", "no run start (lipstage staged_epoch)");
+        else for (const [k, f] of Object.entries(e.files || {})) if (!(f.mtime >= e.run_start_epoch)) add("E_LIPS", `${k}: its lip (${f.mtime}) is older than this run's lipstage (${e.run_start_epoch})`);
       }
       // the control (acceptance: a failed file found from the log). b16 PROVED ffxc compiles an empty WAV, so a lip
       // for it is allowed only when the flat-lip rule finds it flat and no real lip flat; else the rejection in the log
@@ -279,8 +300,17 @@ export function checkStep(step, dir, o = {}) {
       if ((e.ops || []).length !== pj.length) add("E_PATCH", `${(e.ops || []).length} ops for ${pj.length} patches`);
       if (e.patched_sha256 !== rec) add("E_PATCH", "the recorded hash is not the patched file's");
       if (e.built_sha256 !== b.sha256) add("E_PATCH", "patched another build than build.json's");
-      const infos = existsSync(path.join(dir, "patched-infos.txt")) ? readText(path.join(dir, "patched-infos.txt")) : "";
-      for (const p of pj.filter((x) => x.op !== "strip")) if (!new RegExp(`\\b${p.op.toUpperCase()} ${p.target}\\b`).test(infos)) add("E_PATCH", `patched-infos.txt shows no ${p.op.toUpperCase()} ${p.target}`);
+      const infos = existsSync(path.join(dir, "patched-infos.txt")) ? readText(path.join(dir, "patched-infos.txt")).replace(/\r\n/g, "\n") : "";
+      for (const p of pj.filter((x) => x.op !== "strip" && x.op !== "height")) if (!new RegExp(`\\b${p.op.toUpperCase()} ${p.target}\\b`).test(infos)) add("E_PATCH", `patched-infos.txt shows no ${p.op.toUpperCase()} ${p.target}`);
+      // the speaker NPCs (bor b17): their own voice type and sex, no Traits from the crowd template, height 1
+      for (const p of pj.filter((x) => x.op === "height")) {
+        const m = new RegExp(`^NPC_ ${p.npc} VTCK (\\S+) FEMALE (\\d) TEMPLATE_FLAGS \\S+ TRAITS (\\S+) HEIGHT (\\S+) (\\S+)$`, "m").exec(infos);
+        if (!m) { add("E_PATCH", `patched-infos.txt shows no NPC_ ${p.npc} line`); continue; }
+        if (m[1] !== p.voice) add("E_PATCH", `${p.npc}: VTCK ${m[1]}, its voice type is ${p.voice}`);
+        if (m[2] !== (p.female ? "1" : "0")) add("E_PATCH", `${p.npc}: Female flag ${m[2]}, the voice is ${p.female ? "F" : "M"}`);
+        if (m[3] !== "0") add("E_PATCH", `${p.npc}: takes Traits from its template (the CK and the game then use the template's voice type, b17)`);
+        if (+m[4] !== p.value || +m[5] !== p.value) add("E_PATCH", `${p.npc}: height ${m[4]}-${m[5]}, want ${p.value}`);
+      }
       note = `ops=${(e.ops || []).length} sha256=${e.patched_sha256}`;
       break;
     }
@@ -361,6 +391,9 @@ export function checkStep(step, dir, o = {}) {
       if (e.ambience_above_floor !== true) add("E_MEASURE", `ambience ${e.ambience?.rms_db} dBFS RMS is not above ${e.floor_rms_db}: the loopback did not hear the game, so 'not played' means nothing`);
       if (e.format !== "sktr-wp023-measure/2" || !e.detector) add("E_MEASURE", "not measured with the expected-WAV detector (format /2): b16's level-rise rule cannot hear a line over loud ambience; re-run measure");
       if (!(e.ambience_window_s >= 3)) add("E_MEASURE", `ambience window ${e.ambience_window_s} s, want at least 3 s between 'ready' and 'ambience'`);
+      const thr = e.detector?.ncc_min;
+      if (!(thr >= NCC_MIN_B17)) add("E_MEASURE", `detector threshold ${thr}, below the b17 retune ${NCC_MIN_B17} (b17: ambience alone scored 0.137-0.150, decoys up to 0.286): re-run measure`);
+      if (!(e.null_control?.max_score < thr)) add("E_MEASURE", `null control: the ambience alone scored ${e.null_control?.max_score}, not below the threshold ${thr}`);
       if (e.null_control?.ok !== true) add("E_MEASURE", `null control failed: an expected WAV scored ${e.null_control?.max_score} on the ambience alone (ncc_min ${e.null_control?.ncc_min}): the detector cannot tell a line from the background`);
       if (/before-run/i.test(e.log || "")) add("E_MEASURE", `measured the previous session's log (${e.log})`);
       const meta = existsSync(path.join(dir, `session-${tag}`, "meta.json")) ? JSON.parse(readText(path.join(dir, `session-${tag}`, "meta.json"))) : {};
@@ -444,7 +477,8 @@ function goodEvidence(dir) {
   // lips as the b16 fix expects them: the generic fallback route by sex, the control compiled but flat
   const lipFiles = Object.fromEntries(CK_LIPS.map((r, k) => [r.wem_file, { sha256: H, voice_type: r.voice_type, route: "generic", from_folder: GENERIC[SEX[r.voice_type]], bytes: 9000 + k }]));
   lipFiles[LIPFAIL] = { sha256: H, voice_type: "crimsonfleetmale01", route: "generic", from_folder: "GenericMaleEvenToned", bytes: 2220 };
-  writeJ(dir, "lips.json", { format: "sktr-wp023-lips/2", files: lipFiles, routes: { generic: Object.keys(lipFiles) }, control_failed_in_log: false, control_has_lip: true,
+  for (const f of Object.values(lipFiles)) f.mtime = 1797548000.5;
+  writeJ(dir, "lips.json", { format: "sktr-wp023-lips/3", run_start_epoch: 1797547283.1, facefx_log: { found: true, fresh: true, copied: 26, skipped: 22, done: true }, stale: {}, files: lipFiles, routes: { generic: Object.keys(lipFiles) }, control_failed_in_log: false, control_has_lip: true,
     flat_lip_rule: { control_bytes: 2220, min_real_bytes: 9000, ratio: 2, flat: [], control_flat: true }, seconds_per_file_from_mtimes: 0, ffxc: { animations: 26, seconds: 10.5, seconds_per_file: 0.404 }, failed_from_log: [], problems: [] });
   const staged = {}, lipless = [];
   for (const r of FILES) {
@@ -457,7 +491,8 @@ function goodEvidence(dir) {
   writeFileSync(path.join(dir, "build.txt"), "COMMAND=python sktr_records.py build --frozen\nEXIT=0\nBUILD OK x\nVERIFY OK\n");
   const pj = readJson(PATCHES).patches;
   writeJ(dir, "patch.json", { built_sha256: H, patched_sha256: H2, ops: pj.map((p) => p.op), patches_sha256: sha256File(PATCHES) });
-  writeFileSync(path.join(dir, "patched-infos.txt"), pj.filter((p) => p.op !== "strip").map((p) => `  ${p.op.toUpperCase()} ${p.target}`).join("\n") + "\n");
+  writeFileSync(path.join(dir, "patched-infos.txt"), [...pj.filter((p) => p.op !== "strip" && p.op !== "height").map((p) => `  ${p.op.toUpperCase()} ${p.target}`),
+    ...pj.filter((p) => p.op === "height").map((p) => `NPC_ ${p.npc} VTCK ${p.voice} FEMALE ${p.female ? 1 : 0} TEMPLATE_FLAGS 0D72 TRAITS 0 HEIGHT 1.0 1.0`)].join("\n") + "\n");
   writeFileSync(path.join(dir, "hash.sha256"), `${H2}  ${PLUGIN}\n`);
   writeJ(dir, "compile.json", { exit: 0, release_flag: false, psc_sha256: sha256(Buffer.from(readFileSync(PSC, "latin1").replace(/\r?\n/g, "\r\n"), "latin1")), pex: H });
   const loose = { [PLUGIN]: H2, "Scripts/SkTr_Proto023_Harness.pex": H };
@@ -486,7 +521,7 @@ function goodEvidence(dir) {
   writeJ(dir, "session-all/meta.json", { format: "sktr-wp023-session/2", tag: "all", mode: 7, exit: 0, recording: { sha256: H, error: null, started_local: "2026-12-17 09:59:50.000000" },
     plugin_mode: { global: "SkTr_P023_G_Mode", built_value: 7, session_value: 7, restored: true }, shots: [], shots_status: "on" });
   writeJ(dir, "measure-all.json", { format: "sktr-wp023-measure/2", tag: "all", log: "SkTr_Harness023.0.log", ambience: { rms_db: -27 }, ambience_window_s: 7, ambience_above_floor: true, floor_rms_db: -70,
-    null_control: { max_score: 0.05, ncc_min: 0.1, ok: true }, detector: { name: "ncc", ncc_min: 0.1, ratio: 2 }, lines: ml });
+    null_control: { max_score: 0.15, ncc_min: NCC_MIN_B17, ok: true }, detector: { name: "ncc", ncc_min: NCC_MIN_B17, ratio: 2 }, lines: ml });
   const g = ["SKTR_WP023_SHAREDINFO v1", "@@FILE NAME=Starfield.esm INFOS=100 DNAM=3 DNAM_NORESP=2 DNAM_WITHRESP=1 TROI=4 TROI_SAMEWEM=4 TROI_OTHERWEM=0",
     "@@FILE NAME=SFBGS003.esm INFOS=10 DNAM=0 DNAM_NORESP=0 DNAM_WITHRESP=0 TROI=0 TROI_SAMEWEM=0 TROI_OTHERWEM=0"];
   for (const w of ["0024EB0F", "0028B75F", "0024F993", "FD00E2DB", "FD00E29B", "FD000E4F", "FD000E0A"]) g.push(`@@WANTED KEY=${w} FOUND=1 FILE=x EDID=y`, "Responses\\Response\\TRDA\\WEM File = 0017F885");
@@ -508,6 +543,7 @@ const PASSES = [["stage", { beforeLips: true }, (d) => edit(d, "stage.json", bef
   ["heard", { tag: "all" }, (d) => edit(d, "measure-all.json", (o) => { for (const l of o.lines) if (l.v === "trim") l.v = "Trim"; })],
   // the compiler rejecting the control (no lip, failed in the log) is still a found failed file
   ["lips", {}, (d) => edit(d, "lips.json", (o) => { delete o.files[LIPFAIL]; o.control_has_lip = false; o.control_failed_in_log = true; o.flat_lip_rule = null; })]];
+const B17 = path.join(WP_DIR, "fixtures", "b17"); // copies of the b17 evidence (re-run 2)
 const CONTROLS = [
   ["index", {}, "E_INDEX", (d) => edit(d, "index.json", (o) => { const k = Object.keys(o.entries)[0]; o.entries[k].archive = "SFTA01 - Voices.ba2"; })],
   ["index", {}, "E_INDEX", (d) => edit(d, "index.json", (o) => { delete o.entries[Object.keys(o.entries)[0]]; })],
@@ -565,6 +601,17 @@ const CONTROLS = [
   ["measure", { tag: "all" }, "E_MEASURE", (d) => edit(d, "measure-all.json", (o) => { delete o.format; delete o.detector; delete o.null_control; })],
   ["measure", { tag: "all" }, "E_MEASURE", (d) => edit(d, "measure-all.json", (o) => { o.null_control = { max_score: 0.3, ncc_min: 0.1, ok: false }; })],
   ["heard", { tag: "all" }, "E_HEARD", (d) => edit(d, "measure-all.json", (o) => { o.lines[0].played = false; })],
+  // b17 finding 2 exactly: b17's own lips.json (b16's lips taken from the speaker folders while the CK made 0)
+  ["lips", {}, "E_LIPS", (d) => writeFileSync(path.join(d, "lips.json"), readText(path.join(B17, "lips.json")))],
+  ["lips", {}, "E_LIPS", (d) => edit(d, "lips.json", (o) => { o.facefx_log.copied = 0; })],
+  ["lips", {}, "E_LIPS", (d) => edit(d, "lips.json", (o) => { o.facefx_log.fresh = false; })],
+  ["lips", {}, "E_LIPS", (d) => edit(d, "lips.json", (o) => { o.files[CK_LIPS[0].wem_file].mtime = o.run_start_epoch - 3060; })],
+  // b17 finding 1: a speaker NPC still taking Traits (the template's voice type) from its crowd template
+  ["patch", {}, "E_PATCH", (d) => { const p = path.join(d, "patched-infos.txt"); writeFileSync(p, readText(p).replace(/TRAITS 0 HEIGHT 1\.0 1\.0/, "TRAITS 1 HEIGHT 0.0 0.0")); }],
+  // b17 finding 3 exactly: b17's measure of the lines session (threshold 0.10, the ambience alone scored 0.147)
+  ["measure", { tag: "all" }, "E_MEASURE", (d) => writeFileSync(path.join(d, "measure-all.json"), readText(path.join(B17, "measure-lines.json")))],
+  ["measure", { tag: "all" }, "E_MEASURE", (d) => edit(d, "measure-all.json", (o) => { o.detector.ncc_min = 0.1; o.null_control.ncc_min = 0.1; })],
+  ["measure", { tag: "all" }, "E_MEASURE", (d) => edit(d, "measure-all.json", (o) => { o.null_control.max_score = 0.36; })],
   ["answers", { tag: "all" }, "E_ANSWERS", (d) => edit(d, "measure-all.json", (o) => { o.lines = o.lines.filter((l) => !(l.sec === "S" && l.v === "bytecopy")); })],
   ["answers", { tag: "all" }, "E_ANSWERS", (d) => edit(d, "measure-all.json", (o) => { for (const l of o.lines) if (/^ctl-/.test(l.v)) l.played = true; })],
   ["g26b", {}, "E_G26B", (d) => { const p = path.join(d, "g26b-sharedinfo.txt"); writeFileSync(p, readText(p).replace(/^@@WANTED KEY=FD000E0A.*$/m, "")); }],

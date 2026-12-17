@@ -164,10 +164,11 @@ node tools\gates\wp-023\check-evidence.mjs --step stage --before-lips
 Expected output:
 - `STAGE OK files=<24|28> ck_lips_missing=12 (expected before the CK lip run) lipless_vanilla=<4|0>`, exit 0. The 12
   missing CK lips are not a failure before W2: only C1's `--step stage` (B14) requires them.
-- `LIPSTAGE OK wavs=13 generic_fallback=13`. `lipstage` puts 13 WAVs into the mod at
-  `Sound\Voice\SkTr_Proto_WP023.esm\<voice type>\<WEM File>.wav`, and a copy of each into the fallback folder of
-  the speaker's sex (`GenericMaleEvenToned` or `GenericFemaleEvenToned`, where b16's compiler looked; `--no-generic`
-  skips the copies once a run shows the CK resolving the speaker folders):
+- `LIPSTAGE OK wavs=13 generic_fallback=52 folders=...`. `lipstage` puts 13 WAVs into the mod at
+  `Sound\Voice\SkTr_Proto_WP023.esm\<voice type>\<WEM File>.wav`, and a copy of each into every folder the previous
+  `facefx-run.log` searched for it plus the four generic folders the CK fell back to (`GenericMaleEvenToned`,
+  `GenericFemaleEvenToned` in b16; `GenericCrowdMale04`, `GenericCrowdFemale04` in b17); `--no-generic` skips the
+  copies once a run shows the CK resolving the speaker folders:
   - 12 lines
   - one empty control WAV, `00239901.wav`. b16 PROVED the FaceFX compiler does not reject it (it compiles a flat
     2.2 KB lip), so its lip is the size floor of a failed lip (C1)
@@ -228,7 +229,7 @@ What the batch must cover: exactly the 13 WAVs `lipstage` put out (`lipstage.jso
 `proto\voice-files.csv` (11 splices and the Agent No. 1 trim, WEM Files 00230101 to 00230c01) and the empty control
 00239901. The byte copies, the Inevitable lines and the reference variants are not in the batch: they use the vanilla
 lip renamed, or go lipless (comms) as A6 recorded. Before the block, `deploy --pack loose` and then `lipstage` must
-have run (`LIPSTAGE OK wavs=13 generic_fallback=13`): **the WAVs must be in the mod before the CK starts** (b16: WAVs
+have run (`LIPSTAGE OK wavs=13 generic_fallback=52 ...`; 13 in b16 and b17): **the WAVs must be in the mod before the CK starts** (b16: WAVs
 copied in while the CK ran were not seen through MO2's VFS).
 
 The menu path (PROVEN on bor b16, CK 1.16.244.0, Qt main window):
@@ -254,7 +255,10 @@ speaker's folder (`Could not find audio file ...GenericMaleEvenToned\00231201.wa
 the proto INFOs named no speaker. The generator now writes each NPC INFO's Speaker (ANAM: the proto NPC of its voice
 type). Whether the CK then looks in the speaker folder is [Inferred] until this run: the progress log names the
 folders it searched. `lipstage` stages both, and `lipharvest` takes the speaker-folder lip first, else the fallback lip
-of the speaker's sex, renamed into the speaker folder (`routes` in `lips.json`). The output lands in MO2 `overwrite`
+of the speaker's sex, renamed into the speaker folder (`routes` in `lips.json`). b17 PROVED the next step: with ANAM
+the CK resolved the speaker NPC, but those NPCs took Traits (voice type) from their crowd templates, so it searched
+only `GenericCrowdMale04` / `GenericCrowdFemale04` and made 0 ffxanim. Since re-run 3 the NPCs carry their own voice
+type, and `lipstage` also stages into every folder the previous run's log searched plus the four generic folders. The output lands in MO2 `overwrite`
 under `Sound\Voice\SkTr_Proto_WP023.esm\<folder>\`; `lipharvest` moves it out to `E:\SFVoiceWork\WP023\ck-out\`.
 
 Logs. The CK writes **no CreationKit.log** here (no CKPE log on this install, b16). The logs are:
@@ -280,9 +284,13 @@ node tools\gates\wp-023\check-evidence.mjs --step deploy --pack loose
 ```
 About the steps:
 - `lipharvest` copies each `.ffxanim` into `E:\SFVoiceWork\WP023\lips\<voice type>\` (from the speaker folder, else
-  from the fallback folder of the speaker's sex), deletes every staged WAV from the mod and moves the CK output out
+  from a fallback folder of the speaker's sex), deletes every staged WAV from the mod and moves the CK output out
   of MO2 `overwrite` into `E:\SFVoiceWork\WP023\ck-out\<time>\`. It prints
-  `LIPHARVEST generated=13 of 13 routes=<speaker:n,generic:n> control_bytes=<n> min_real_bytes=<n> control_flat=True flat=none moved_out=<n>`.
+  `LIPHARVEST OK generated=13 of 13 routes=<speaker:n,generic:n> ck_ffxanim=<n> stale_ignored=<n> control_bytes=<n> min_real_bytes=<n> control_flat=True flat=none moved_out=<n>`.
+- Since re-run 3 it takes only lips newer than `lipstage` and needs this run's `facefx-run.log` (newer than `lipstage`,
+  at least 1 ffxanim copied). Otherwise it prints `LIPHARVEST FAIL ...` and `PROBLEM ...` lines, exits 3 and moves
+  nothing (the WAVs stay for another CK run). b17: it took b16's lips while the CK had made none. An ffxc log older
+  than `lipstage` is ignored (b17: the `copy` lines failed and the old copies were read).
 - The control rule (B13): the empty WAV's lip is the size of a lip with no phoneme curves (b16: 2220 bytes against
   9168-24000 for the real lines). The control passes when it is rejected in the log with no lip, or when its lip is
   flat: the smallest real lip is at least twice its size. Any real lip under twice the control's size is a flat
@@ -358,6 +366,22 @@ closed, MO2 `overwrite` empty, Stephen has said "PC free". The new recordings re
 Each RUN line must show its own mode, `plugin global <mode>.0` and `restored=True`; each MEASURE line
 `log=SkTr_Harness023.user.log` and its mode. If the window captures still fail, the RUN line says why (and the
 session goes on); report the reason, and use `--shots off` on a retry only if the captures keep failing.
+
+### G re-run 3 (after b17): the three sessions again
+The sessions of Re-run 3 (below), the same commands as "G re-run 2", after Re-run 3 steps S1 to S4. Before them: MO2,
+the game, the CK and SF1Edit closed, MO2 `overwrite` empty, Stephen has said "PC free".
+```
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py run --tag lines --mode 7
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py measure --tag lines
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py deploy --pack main
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py run --tag main --mode 1
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py measure --tag main
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py deploy --pack voices
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py run --tag voices --mode 1
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py measure --tag voices
+```
+Each NPC `line` log line now ends `sex=<0|1> dist=<units>`: female voices must log `sex=1` (the NPC's own Female
+flag, no Traits from its template).
 
 ## Part D: windowless, about 10 min
 
@@ -526,3 +550,69 @@ recordings, without a window, if the orchestrator retunes them. If every line is
 too, while `rise_db` and `envelope_score` still show sound, the game's processing breaks waveform correlation: report
 it with the numbers and do not re-run the sessions. A failing check is the result; do not edit the evidence. Add the
 commit trailer lines as in E2.
+
+## Re-run 3 (after bor b17, 2026-12-17)
+
+b17 (re-run 2) found three problems. All three are in the tools, not in the voice work. The numbers are in
+`docs\parts\WP-023\b17-analysis.md`.
+
+| b17 finding | Cause | Fix (this branch) |
+|---|---|---|
+| 1 CK lip run: 0 ffxanim; searched only GenericCrowdMale04/Female04 | the speaker NPCs took **Traits** from their crowd templates, and Traits carry the voice type (GenericCrowd*04, the templates' own) | the NPCs drop Traits: own VTCK, Female flag, height 1.0 byte-patched (`patch`: 11 more ops; verified E_TEMPLATE_VOICE/E_VOICE/E_SEX/E_NO_HEIGHT); `lipstage` also stages into every folder the previous `facefx-run.log` searched plus GenericMale/FemaleEvenToned and GenericCrowdMale04/Female04 |
+| 2 `lipharvest` false pass on b16's lips | it took any lip in the speaker folders | only lips newer than `lipstage`, and this run's `facefx-run.log` (newer than `lipstage`, at least 1 ffxanim) required; else exit 3, nothing moved; `lips.json` format /3 |
+| 3 only the player line detected; null control 0.137-0.150 over 0.10 | the NPC lines were silent (the same template voice type in game [Inferred]); the threshold 0.10 was under the real ambience's chance scores (crowd speech: decoys up to 0.286) | the NPC fix above; `NCC_MIN` 0.35 from b17's real scores (the player line 0.728); `check-evidence` refuses a threshold under 0.35 |
+
+What runs again: everything from the build on. Not again: A1 to A4 and W1 (sources, masters, .wem and the SF1Edit read
+are unchanged).
+
+### S1 Windowless: pull, checks, build, patch, compile, stage, deploy loose, lipstage (MO2 closed)
+```
+git fetch origin
+git checkout wp-023-voice
+git pull --ff-only
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_spec.py check
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py build
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py patch
+node tools\gates\wp-023\check-evidence.mjs --step patch
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py compile
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py stage
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py deploy --pack loose
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py lipstage
+```
+Expected: `SPEC CHECK OK`, `BUILD OK ...`, `PATCH OK ops=22 ...`, `PATCH EVIDENCE OK`, `COMPILE OK`, `STAGE OK ...`,
+`DEPLOY OK ...`, and
+`LIPSTAGE OK wavs=13 generic_fallback=52 folders=GenericCrowdFemale04,GenericCrowdMale04,GenericFemaleEvenToned,GenericMaleEvenToned`.
+`lipstage` reads b17's committed `facefx-run.log` before S2 replaces it.
+
+### S2 GUI: the CK lip run (a Stephen block, or the UIA route of b16)
+Part W2, steps 1 to 7. Start the CK only after S1. Save the progress text over
+`tests\gates\WP-023\evidence\w2\facefx-run.log`. Note which folders its `Could not find` lines name and the
+`<n> ffxanim files successfully copied` count. Expected: the speaker folders (`crimsonfleetfemale01`, ...) or no
+`Could not find` for the 13 staged files, and 13 or more ffxanim. If it again names only generic folders, the fallback
+copies are there and `lipharvest` takes them by sex.
+
+### S3 Windowless: harvest, restage, redeploy (MO2 closed)
+Part C1, all of it. `LIPHARVEST OK ... ck_ffxanim=<n>` with `<n>` at least 13, then `LIPS EVIDENCE OK`. A
+`LIPHARVEST FAIL` (exit 3) means no lip of this run was found: report its PROBLEM lines and do not go on to the
+sessions.
+
+### S4 Windows: the sessions
+"G re-run 3" in Part G (PC free).
+
+### S5 Windowless: decide, gate check, commit
+Part D1, then:
+```
+node tools\gates\wp-200\redact-gate-check.mjs --root . --cwd . --reverify --approve tests\gates\WP-023\leaf-wp-023.2.md --out tests\gates\WP-023\evidence\gate-check-leaf-wp-023.2.txt
+git add tests\gates\WP-023\evidence tests\gates\WP-023\proto tests\gates\WP-023\leaf-wp-023.2.md
+git commit -m "WP-023 leaf-wp-023.2 (bor): re-run 3 after the b17 fixes"
+git push origin wp-023-voice
+```
+Report:
+- the LIPHARVEST line and the folders S2's log names
+- each MEASURE line (`null_max` must be under 0.35)
+- whether NPC lines now PLAY (`heard`)
+
+If the NPC lines are still silent while the player line plays, the template voice type is not the whole cause.
+`measure` can be re-run on the recordings without a window, and
+`.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_recheck.py --session lines=E:\SFVoiceWork\WP023\sessions\lines.wav --session main=E:\SFVoiceWork\WP023\sessions\main.wav`
+gives the master-free numbers. Report both and do not re-run the sessions. Add the commit trailer lines as in E2.

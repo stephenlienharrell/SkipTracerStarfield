@@ -51,7 +51,11 @@ Positive controls:
   must clear by twice
 - B16, B21, B24: the harness ran the requested mode (b16: every session ran mode 7) from this session's log, never the
   previous session's before-run copy (b16 measured it)
-- B17: the null control: no expected WAV matches the ambience alone (the detector can tell a line from the background)
+- B17: the null control: no expected WAV matches the ambience alone (the detector can tell a line from the background);
+  b17 failed it at threshold 0.10 (the New Atlantis ambience holds real speech: 0.137-0.150), so the threshold is now
+  0.35, set from b17's real scores (docs/parts/WP-023/b17-analysis.md)
+- B10 (since b17): the speaker NPCs carry their own voice type (no Traits from the crowd template); B13 (since b17):
+  only this CK run's lips count (b17 harvested b16's lips while the CK made 0 ffxanim)
 
 - [x] B0: this ledger passes strict lint with only the listed manual gates
   CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/WP-023/leaf-wp-023.2.md --manual B30,B31,B32,B33,B34,B35
@@ -103,10 +107,9 @@ Positive controls:
   EXPECT: BUILD EVIDENCE OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=f2ce08d42ec9cc7501dfaa37f0a1d67b25c29c81a2278c4de6fa6d848e6c6ee9; exit=0; EXPECT=matched; output-sha256=ead5e0f2f5650431246f8a61f8c0decefa4064fac6504973de1a67bdc6cfc17c; output-bytes=90; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [x] B10: the committed patches.json was applied to that build (the DNAM and TROI of every reference variant visible in patched-infos.txt) and the patched file's hash recorded in tests/gates/WP-023/proto/SkTr_Proto_WP023.esm.sha256
+- [ ] B10: the committed patches.json was applied to that build (the DNAM and TROI of every reference variant visible in patched-infos.txt; since bor b17 every speaker NPC with its own voice type and sex, no Traits from its crowd template and height 1.0) and the patched file's hash recorded in tests/gates/WP-023/proto/SkTr_Proto_WP023.esm.sha256
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step patch
   EXPECT: PATCH EVIDENCE OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=d9d6b0c9ded81cf216a626f2bf40c142885d7f6a55a2f0bac269bf6d1afbe9ba; exit=0; EXPECT=matched; output-sha256=417af5700e8583a87059a21e49bf6326e0aeeb36429974819d5d63a88792c5db; output-bytes=97; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
 - [x] B11: the committed harness source was compiled by the build's Papyrus compiler, not -release
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step compile
@@ -118,10 +121,9 @@ Positive controls:
   EXPECT: G26B EVIDENCE OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=27821b7b5b97c079326a28a2b406a516246392729385a7e0f11fbb3c830990e3; exit=0; EXPECT=matched; output-sha256=b6484be351023f85b5afd2217e269ef68b55e13f35eedd1b0b259ab1bcc0dbbd; output-bytes=145; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [x] B13: one CK lip run made at least 12 new lip files (every ck row of voice-files.csv), each fallback lip from the generic folder of the speaker's sex, the time per file is recorded, and the empty-WAV control was found failed (rejected in the compiler log with no lip file, or its lip flat: the smallest real lip at least twice its size), with no real lip flat
+- [ ] B13: one CK lip run made at least 12 new lip files (every ck row of voice-files.csv), each fallback lip from a generic folder of the speaker's sex, the time per file is recorded, and the empty-WAV control was found failed (rejected in the compiler log with no lip file, or its lip flat: the smallest real lip at least twice its size), with no real lip flat; since bor b17 (a false pass on b16's lips while the CK made 0) the lips are this run's: this run's FaceFX log, newer than lipstage, reports at least one ffxanim made, and every lip is newer than lipstage
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step lips
   EXPECT: LIPS EVIDENCE OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=94d76fa46c1d6d2d13beb504833d2007e90a015cf365cfadccd267fe72536c1e; exit=0; EXPECT=matched; output-sha256=f32af29ac634e6e61e8d20a79ce8b29130143a1aa0ad7b37c759c39e25afb0ec; output-bytes=80; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
 - [x] B14: every voice file of proto/voice-files.csv is staged with its lip file (lipless only as B27 allows), only under our own plugin's voice folder (FH-8), with no .wav and no CK lip missing
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step stage
@@ -143,7 +145,7 @@ Positive controls:
   EXPECT: SESSION EVIDENCE OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=f109bbb6bb07a842d606741086c3505840f6a9ce656f9f55da61b489b04f354f; exit=0; EXPECT=matched; output-sha256=7d243645ea538baef4f83ef1aee297cd806d267901b9a5dfaad020ea7d8d1056; output-bytes=217; shell=C:\WINDOWS\system32\cmd.exe; cwd=E:\SkipTracerDev\wt-wp023; path=83e99a80de74/18 entries
 
-- [ ] B17: positive controls for session lines: measured from this session's log with the expected-WAV detector; the game ambience in the window before the first line (at least 3 s) is above the floor (the loopback hears the game); no expected WAV matches that ambience (null control); and every logged line was measured
+- [ ] B17: positive controls for session lines: measured from this session's log with the expected-WAV detector at the b17-retuned threshold (at least 0.35: b17's ambience alone scored up to 0.150 and decoys up to 0.286, the one line that played 0.728); the game ambience in the window before the first line (at least 3 s) is above the floor (the loopback hears the game); no expected WAV matches that ambience (null control, below the threshold); and every logged line was measured
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step measure --tag lines
   EXPECT: MEASURE EVIDENCE OK
 

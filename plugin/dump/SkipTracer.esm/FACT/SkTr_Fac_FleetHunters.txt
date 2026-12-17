@@ -1,0 +1,7 @@
+@@RECORD SIG=FACT OBJ=010B03 FID=FD010B03 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_Fac_FleetHunters
+DATA - Flags\Flags\Hidden From NPC = 1
+EDID - Editor ID = SkTr_Fac_FleetHunters
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+Relations\XNAM - Relation\Faction = @REF FACT:SkipTracer.esm:010B02 SkTr_Fac_TrackerHunters
+Relations\XNAM - Relation\Group Combat Reaction = Enemy
+Relations\XNAM - Relation\Modifier = 0

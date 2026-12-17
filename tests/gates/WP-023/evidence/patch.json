@@ -1,0 +1,20 @@
+{
+ "built_sha256": "3f0bcb7685b09ac5e11b615ab6aeea98719cbf83ec8184c5cfdc3aac52af693a",
+ "format": "sktr-wp023-patch/1",
+ "ops": [
+  "troi SkTr_P023_I13_RefTroi 0024EB0F",
+  "dnam SkTr_P023_I13_RefDnam 0024EB0F",
+  "strip SkTr_P023_I13_RefDnam ",
+  "dnam SkTr_P023_I14_RefDnam 0028B75F",
+  "strip SkTr_P023_I14_RefDnam ",
+  "troi SkTr_P023_I14_RefTroi 0028B75F",
+  "dnam SkTr_P023_I15_PlayerRefDnam 0024F993",
+  "strip SkTr_P023_I15_PlayerRefDnam ",
+  "dnam SkTr_P023_I16_RefDnam FD00E2DB",
+  "strip SkTr_P023_I16_RefDnam ",
+  "troi SkTr_P023_I16_RefTroi FD00E2DB"
+ ],
+ "patched_sha256": "52646d136020c0ea13531a3aadd17fc3975e575ce42324d13c79f6c15671eb59",
+ "patches_sha256": "5282eb2626e1edfc81882a579d1696917e3d24d50ec37aeb795e17b1cae0bbdf",
+ "recorded_utc": "2026-12-17T20:29:12Z"
+}

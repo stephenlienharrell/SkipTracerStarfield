@@ -1,0 +1,29 @@
+{
+ "a": {
+  "peak_db": -8.51,
+  "rms_db": -24.31,
+  "seconds": 1.367
+ },
+ "a_sha256": "4568643ff34891ae348962becb94d2eda501393c021833babc353d66e6a6e5f1",
+ "b": {
+  "peak_db": -7.77,
+  "rate": 44100,
+  "rms_db": -24.27,
+  "seconds": 1.367
+ },
+ "b_sha256": "625f78977cf3d43997dca4bd2a777194c2b41e2890d5413d93d5ed9cd4c23a86",
+ "convert_seconds": 1.02,
+ "correlation": 0.9896,
+ "difference": {
+  "peak_db": -21.48,
+  "rms_db": -41.11
+ },
+ "format": "sktr-wp023-abclip/1",
+ "line": "Harrow_p2",
+ "listen": "E:\\SFVoiceWork\\WP023\\abclip\\A-then-B.wav",
+ "problems": [],
+ "recorded_utc": "2026-12-17T20:28:59Z",
+ "reencoded_wem_sha256": "471175aa3ba4d6b6711fa0a599c4a28f6fef3c56de90421779789d029e1b5f92",
+ "source": "sound\\voice\\starfield.esm\\eclipticfemale01\\00d52d27.wem",
+ "vanilla_wem_sha256": "b16b0cd41e16452e0274769c63b159383ed67a55615a68a39ced2860639cdeb4"
+}

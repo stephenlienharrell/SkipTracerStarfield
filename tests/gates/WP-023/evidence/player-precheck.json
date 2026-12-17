@@ -1,0 +1,23 @@
+{
+ "files": {
+  "playervoicefemale01": {
+   "audible": true,
+   "path": "sound\\voice\\starfield.esm\\playervoicefemale01\\00b48e14.wem",
+   "peak_db": -0.28,
+   "rms_db": -21.89,
+   "seconds": 3.429
+  },
+  "playervoicemale01": {
+   "audible": true,
+   "path": "sound\\voice\\starfield.esm\\playervoicemale01\\00b48e14.wem",
+   "peak_db": -0.28,
+   "rms_db": -21.89,
+   "seconds": 3.429
+  }
+ },
+ "format": "sktr-wp023-player/1",
+ "line": "PLAYER_Harrow_p6",
+ "recorded_utc": "2026-12-17T20:28:57Z",
+ "rule": "audible = peak above -40 dBFS and RMS above -60 dBFS in the decoded vanilla file",
+ "verdict": "AUDIBLE"
+}

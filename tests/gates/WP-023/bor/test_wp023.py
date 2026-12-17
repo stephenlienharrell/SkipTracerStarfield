@@ -256,6 +256,12 @@ class PipelineTests(unittest.TestCase):
             tone_wav(w, dur, bursts)
             arc = by_archive.setdefault(f["archive"], {})
             arc[f["path"]] = w.read_bytes()
+            if "npcfinevitable" in f["voice_type"]:
+                continue  # as on bor: no vanilla lip anywhere for Inevitable's comms lines (staged lipless)
+            if f["plugin"].lower() == "sfbgs003.esm":
+                # a Creation has no FaceAnimation archive: its lips can only sit in its '- Main' archive
+                by_archive.setdefault("SFBGS003 - Main.ba2", {})[f["path"][:-4] + ".ffxanim"] = b"FFXANIM-FAKE" + f["wem"].encode()
+                continue
             arc[f["path"][:-4] + ".ffxanim"] = b"FFXANIM-FAKE" + f["wem"].encode()
         for name, files in by_archive.items():
             ba2.write_archive(cls.data / name, files, version=2, compress=True)
@@ -297,10 +303,53 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(voice), len(expected))
         self.assertFalse(any(f.endswith(".wav") for f in stage["files"]))
         lips = [f for f in stage["files"] if f.endswith(".ffxanim")]
-        self.assertEqual(len(lips), len([r for r in expected if r["lip"] == "vanilla-renamed"]))
+        inev = [r for r in expected if r["lip"] == "vanilla-renamed" and r["voice_type"] == "sfbgs003_npcfinevitable"]
+        self.assertEqual(len(inev), 4)
+        self.assertEqual(len(lips), len([r for r in expected if r["lip"] == "vanilla-renamed"]) - len(inev))
+        self.assertEqual(sorted((x["line_key"], x["variant"]) for x in stage["lipless_vanilla"]),
+                         sorted((r["line_key"], r["variant"]) for r in inev))
+        self.assertEqual(stage["problems"], [])
         self.assertEqual(len(stage["ck_lips_missing"]), len([r for r in expected if r["lip"] == "ck"]))
+        idx = ev("index.json")
+        # the Creation's '- Main' archive was read: Agent No. 1's lip was found there (positive control of the search)
+        self.assertEqual(idx["lip_archives"]["sfbgs003.esm"], ["SFBGS003 - Main.ba2"])
+        self.assertEqual(idx["entries"]["sound\\voice\\sfbgs003.esm\\sfbgs003_npcxagentno1\\0083ce7a.ffxanim"]["archive"],
+                         "SFBGS003 - Main.ba2")
+        self.assertEqual(len(idx["no_vanilla_lip"]), 3)
         for f in voice:  # the folder is our plugin's, never a vanilla path (FH-8)
             self.assertTrue(f.startswith("Sound/Voice/SkTr_Proto_WP023.esm/"), f)
+
+
+class LiplessRuleTests(unittest.TestCase):
+    """stage's rule for a vanilla source with no lip file: only WHOLE lines staged where no face is seen."""
+
+    def setUp(self):
+        import wp023_voice as v
+        self.v = v
+        self.f = {"path": "sound\\voice\\sfbgs003.esm\\vt\\0054af04.wem", "plugin": "SFBGS003.esm"}
+        self.idx = {"format": "sktr-wp023-index/2", "entries": {}, "no_vanilla_lip": [self.f["path"]],
+                    "lip_archives": {"sfbgs003.esm": ["SFBGS003 - Main.ba2"]}}
+
+    def test_whole_comms_line_may_go_lipless(self):
+        self.assertIsNone(self.v.lipless_reason({"kind": "WHOLE", "staging": "comms"}, self.f, self.idx))
+        self.assertIsNone(self.v.lipless_reason({"kind": "WHOLE", "staging": "PA"}, self.f, self.idx))
+
+    def test_in_person_line_fails(self):
+        self.assertIn("in-person", self.v.lipless_reason({"kind": "WHOLE", "staging": "in-person"}, self.f, self.idx))
+        self.assertIsNotNone(self.v.lipless_reason({"kind": "WHOLE", "staging": "helmet"}, self.f, self.idx))
+
+    def test_trim_or_splice_fails(self):
+        self.assertIsNotNone(self.v.lipless_reason({"kind": "TRIM", "staging": "comms"}, self.f, self.idx))
+        self.assertIsNotNone(self.v.lipless_reason({"kind": "SPLICE", "staging": "comms"}, self.f, self.idx))
+
+    def test_unsearched_or_old_index_fails(self):
+        ln = {"kind": "WHOLE", "staging": "comms"}
+        old = dict(self.idx, format="sktr-wp023-index/1")
+        self.assertIn("re-run index", self.v.lipless_reason(ln, self.f, old))
+        unsearched = dict(self.idx, lip_archives={"sfbgs003.esm": []})
+        self.assertIn("unsearched", self.v.lipless_reason(ln, self.f, unsearched))
+        found = dict(self.idx, entries={"sound\\voice\\sfbgs003.esm\\vt\\0054af04.ffxanim": {}})
+        self.assertIn("re-run extract", self.v.lipless_reason(ln, self.f, found))
 
 
 if __name__ == "__main__":

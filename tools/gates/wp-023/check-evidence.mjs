@@ -6,7 +6,8 @@
 //                 checks that each broken copy is flagged with its code (the positive controls of every step)
 // Steps (each prints "<STEP> EVIDENCE OK ..." or FAIL lines with a code):
 //   index      every source .wem of the cut spec found in an allowed archive (base game or SFBGS003, English or
-//              language-neutral voice/face archives only, never sfta0x/DLC, D22)                          E_INDEX
+//              language-neutral voice, face-animation or '- Main' archives only, never sfta0x/DLC, D22); every
+//              source without a vanilla lip had its plugin's lip-capable archives (face animation or Main) read  E_INDEX
 //   extract    every indexed file extracted under E:\SFVoiceWork\ (never inside a Wabbajack folder), .wem RIFF  E_EXTRACT
 //   decode     every source decoded, length within 50 ms of the timing transcript                            E_DECODE
 //   player     the G-26c offline pre-check ran on both body types and names its verdict                      E_PLAYER
@@ -19,7 +20,9 @@
 //   lips       at least 12 new lip files from one CK run, time per file, and the empty-WAV control failed in
 //              the compiler log with no lip file                                                             E_LIPS
 //   stage      every voice file of proto/voice-files.csv staged with its lip, only under our own plugin's
-//              voice folder (FH-8), no .wav                                                                  E_STAGE, E_PATH
+//              voice folder (FH-8), no .wav; a lipless_vanilla row only for a WHOLE comms/PA line whose source the
+//              index searched and found no vanilla lip for                                                   E_STAGE, E_PATH, E_LIPLESS
+//              [--before-lips]: the A6 state before the CK lip run: CK rows may lack their lip (only CK rows) E_STAGE
 //   build      the generator built the test plugin (BUILD OK, VERIFY OK, exit 0)                              E_BUILD
 //   patch      the current patches.json applied; the recorded hash is the patched file; DNAM/TROI visible     E_PATCH
 //   compile    the current harness source compiled, not -release                                             E_COMPILE
@@ -51,6 +54,8 @@ const MASTERS = SPEC.lines.filter((l) => ["splice", "trim"].includes(l.route) ||
 const ENCODED = ROWS.filter((r) => r.source.startsWith("master:"));
 const FILES = ROWS.filter((r) => r.source.startsWith("master:") || r.source.startsWith("bytecopy:"));
 const CK_LIPS = ROWS.filter((r) => r.lip === "ck");
+const LIPLESS_STAGING = ["comms", "PA"]; // the face is not seen: a WHOLE line whose vanilla source has no lip may go lipless
+const lineOf = (k) => SPEC.lines.find((l) => l.line_key === k);
 const FILTERED = [...new Set([...SPEC.lines.filter((l) => l.filter).map((l) => `${l.line_key}.${l.filter}`),
   ...Object.entries(SPEC.filterSamples || {}).map(([c, k]) => `${k}.${c}`)])];
 const voicePath = (vt, wem, ext) => `Sound/Voice/${PLUGIN}/${vt}/${wem}${ext}`;
@@ -58,7 +63,7 @@ const voicePath = (vt, wem, ext) => `Sound/Voice/${PLUGIN}/${vt}/${wem}${ext}`;
 export function allowedArchive(name) {
   const n = name.toLowerCase();
   if (SOURCES.some((f) => f.archive === name)) return true;
-  if (!/voices|faceanim/.test(n)) return false;
+  if (!/voices|faceanim| - main/.test(n)) return false;
   if (/^(sfta0\d|sfbgs050|shatteredspace|kgcdoom)/.test(n) || /_(de|es|fr|ja|it|pl|ptbr|zhhans)\.ba2$/.test(n)) return false;
   return n.startsWith("starfield - ") || n.startsWith("sfbgs003 - ");
 }
@@ -85,7 +90,15 @@ export function checkStep(step, dir, o = {}) {
       for (const f of SOURCES) if (!e.entries?.[norm(f.path)]) add("E_INDEX", `no archive entry for ${f.path}`);
       for (const [k, v] of Object.entries(e.entries || {})) if (!allowedArchive(v.archive)) add("E_INDEX", `${k} read from ${v.archive}, not an allowed archive (D22)`);
       for (const a of Object.keys(e.archives || {})) if (!allowedArchive(a)) add("E_INDEX", `archive ${a} was read (not allowed, D22)`);
-      note = `sources=${e.sources} lips_found=${e.lips_found}`;
+      if (e.format !== "sktr-wp023-index/2" || !e.lip_archives || !Array.isArray(e.no_vanilla_lip)) add("E_INDEX", "index.json predates the lip-archive search (format /2: lip_archives, no_vanilla_lip): re-run index");
+      else for (const f of SOURCES) {
+        const lip = norm(f.path).replace(/\.wem$/, ".ffxanim");
+        const listed = e.no_vanilla_lip.includes(f.path);
+        if (!e.entries?.[lip] && !listed) add("E_INDEX", `${f.path}: no lip entry and not listed in no_vanilla_lip`);
+        if (e.entries?.[lip] && listed) add("E_INDEX", `${f.path}: listed without a vanilla lip, but the index holds ${lip}`);
+        if (listed && !(e.lip_archives[f.plugin.toLowerCase()] || []).length) add("E_INDEX", `${f.path}: no face-animation or Main archive of ${f.plugin} was read, so its lip is unsearched, not absent`);
+      }
+      note = `sources=${e.sources} lips_found=${e.lips_found} no_vanilla_lip=${(e.no_vanilla_lip || []).length} lip_archives=${Object.entries(e.lip_archives || {}).map(([k, v]) => `${k}:${v.join("+") || "none"}`).join(",")}`;
       break;
     }
     case "extract": {
@@ -178,17 +191,41 @@ export function checkStep(step, dir, o = {}) {
     case "stage": {
       const e = j("stage.json"); if (!e) break;
       noProblems(e, "E_STAGE");
-      for (const m of e.ck_lips_missing || []) add("E_STAGE", `CK lip missing for ${m} (run lipharvest, then stage)`);
+      const ckIds = new Set(CK_LIPS.map((r) => `${r.line_key} ${r.variant}`));
+      const missing = new Set(e.ck_lips_missing || []);
+      for (const m of missing) {
+        if (!ckIds.has(m)) add("E_STAGE", `${m} is listed as a missing CK lip but is not a CK row`);
+        else if (!o.beforeLips) add("E_STAGE", `CK lip missing for ${m} (run lipharvest, then stage)`);
+      }
+      // lipless rows: each must be a vanilla-renamed row of a WHOLE line staged where the face is not seen, whose
+      // source the index searched (its plugin's face-animation or Main archive read) and found no vanilla lip for
+      const idx = existsSync(path.join(dir, "index.json")) ? JSON.parse(readText(path.join(dir, "index.json"))) : {};
+      const lipless = new Set();
+      for (const x of e.lipless_vanilla || []) {
+        const id = `${x.line_key} ${x.variant}`;
+        const r = ROWS.find((y) => y.line_key === x.line_key && y.variant === x.variant && y.voice_type === x.voice_type);
+        const ln = lineOf(x.line_key);
+        const src = r && (r.source.startsWith("bytecopy:") ? r.source.slice(9) : ln?.fragments[0]?.path);
+        if (!r || r.lip !== "vanilla-renamed") { add("E_LIPLESS", `${id}: not a row that copies a vanilla lip`); continue; }
+        if (ln.kind !== "WHOLE") add("E_LIPLESS", `${id}: a ${ln.kind} line may not go lipless`);
+        if (!LIPLESS_STAGING.includes(ln.staging)) add("E_LIPLESS", `${id}: staged ${ln.staging}, the face is seen: an in-person line needs a lip`);
+        if (!(idx.no_vanilla_lip || []).includes(src)) add("E_LIPLESS", `${id}: index.json does not list ${src} as having no vanilla lip`);
+        const plugin = SOURCES.find((f) => f.path === src)?.plugin?.toLowerCase();
+        if (!((idx.lip_archives || {})[plugin] || []).length) add("E_LIPLESS", `${id}: no face-animation or Main archive of ${plugin} was searched`);
+        lipless.add(`${r.voice_type}/${r.wem_file}`);
+      }
       const files = Object.keys(e.files || {});
       for (const r of FILES) {
         if (!e.files?.[voicePath(r.voice_type, r.wem_file, ".wem")]) add("E_STAGE", `${voicePath(r.voice_type, r.wem_file, ".wem")} not staged`);
-        if (!e.files?.[voicePath(r.voice_type, r.wem_file, ".ffxanim")]) add("E_STAGE", `${voicePath(r.voice_type, r.wem_file, ".ffxanim")} not staged`);
+        const lipOk = lipless.has(`${r.voice_type}/${r.wem_file}`) || (o.beforeLips && r.lip === "ck" && missing.has(`${r.line_key} ${r.variant}`));
+        if (!lipOk && !e.files?.[voicePath(r.voice_type, r.wem_file, ".ffxanim")]) add("E_STAGE", `${voicePath(r.voice_type, r.wem_file, ".ffxanim")} not staged`);
+        if (lipless.has(`${r.voice_type}/${r.wem_file}`) && e.files?.[voicePath(r.voice_type, r.wem_file, ".ffxanim")]) add("E_LIPLESS", `${r.wem_file} is listed lipless but has a lip file`);
       }
       for (const f of files) {
         if (!f.startsWith(`Sound/Voice/${PLUGIN}/`)) add("E_PATH", `${f} is outside our own voice folder (FH-8)`);
         if (/\.wav$/i.test(f)) add("E_STAGE", `${f}: a .wav is staged`);
       }
-      note = `files=${files.length}`;
+      note = `files=${files.length} lipless_vanilla=${lipless.size} ck_lips_missing=${missing.size}${o.beforeLips ? " (before the CK lip run)" : ""}`;
       break;
     }
     case "build": {
@@ -337,12 +374,19 @@ export function checkStep(step, dir, o = {}) {
 }
 
 // ---------------------------------------------------------------- self-test
+const NOLIP_VT = /npcfinevitable/; // as found on bor 2026-12-17: Inevitable's sources have no vanilla lip (comms lines)
 function writeJ(dir, name, obj) { const p = path.join(dir, name); mkdirSync(path.dirname(p), { recursive: true }); writeFileSync(p, JSON.stringify(obj, null, 1)); }
 function goodEvidence(dir) {
   const H = "a".repeat(64), H2 = "b".repeat(64);
   const entries = {};
-  for (const f of SOURCES) { entries[norm(f.path)] = { archive: f.archive, size: 100, packed: true }; entries[norm(f.path).replace(/\.wem$/, ".ffxanim")] = { archive: f.archive, size: 10, packed: true }; }
-  writeJ(dir, "index.json", { format: "sktr-wp023-index/1", archives: Object.fromEntries([...new Set(SOURCES.map((f) => f.archive))].map((a) => [a, { version: 2 }])), entries, sources: SOURCES.length, lips_found: SOURCES.length, problems: [] });
+  const noLip = SOURCES.filter((f) => NOLIP_VT.test(f.voice_type)).map((f) => f.path);
+  for (const f of SOURCES) {
+    entries[norm(f.path)] = { archive: f.archive, size: 100, packed: true };
+    if (!noLip.includes(f.path)) entries[norm(f.path).replace(/\.wem$/, ".ffxanim")] = { archive: f.plugin === "SFBGS003.esm" ? "SFBGS003 - Main.ba2" : "Starfield - FaceAnimation01.ba2", size: 10, packed: true };
+  }
+  const archives = Object.fromEntries([...new Set([...SOURCES.map((f) => f.archive), "SFBGS003 - Main.ba2", "Starfield - FaceAnimation01.ba2"])].map((a) => [a, { version: 2 }]));
+  writeJ(dir, "index.json", { format: "sktr-wp023-index/2", archives, entries, sources: SOURCES.length, lips_found: SOURCES.length - noLip.length, problems: [],
+    lip_archives: { "starfield.esm": ["Starfield - FaceAnimation01.ba2"], "sfbgs003.esm": ["SFBGS003 - Main.ba2"] }, no_vanilla_lip: noLip });
   writeJ(dir, "extract.json", { work: "E:\\SFVoiceWork\\WP023", files: Object.fromEntries(Object.keys(entries).map((k) => [k, { riff: k.endsWith(".wem") ? "RIFF" : "FFXA" }])), problems: [] });
   writeJ(dir, "decode.json", { files: Object.fromEntries(SOURCES.map((f) => [f.path, { seconds: f.duration_s || 3 }])), problems: [] });
   writeJ(dir, "player-precheck.json", { files: { playervoicefemale01: {}, playervoicemale01: {} }, verdict: "AUDIBLE" });
@@ -351,9 +395,13 @@ function goodEvidence(dir) {
   writeJ(dir, "abclip.json", { line: "Harrow_p2", correlation: 0.97, listen: "E:\\SFVoiceWork\\WP023\\abclip\\A-then-B.wav", a_sha256: H, b_sha256: H2, problems: [] });
   writeJ(dir, "convert.json", { files: ENCODED.length, seconds: 3, seconds_per_file: 0.2, unattended: true, wem: Object.fromEntries(ENCODED.map((r) => [r.wem_file, { sha256: H }])), problems: [] });
   writeJ(dir, "lips.json", { files: Object.fromEntries(CK_LIPS.map((r) => [r.wem_file, { sha256: H }])), control_failed_in_log: true, control_has_lip: false, seconds_per_file_from_mtimes: 2.5, failed_from_log: [LIPFAIL], problems: [] });
-  const staged = {};
-  for (const r of FILES) { staged[voicePath(r.voice_type, r.wem_file, ".wem")] = {}; staged[voicePath(r.voice_type, r.wem_file, ".ffxanim")] = {}; }
-  writeJ(dir, "stage.json", { files: staged, problems: [], ck_lips_missing: [] });
+  const staged = {}, lipless = [];
+  for (const r of FILES) {
+    staged[voicePath(r.voice_type, r.wem_file, ".wem")] = {};
+    if (r.lip === "vanilla-renamed" && NOLIP_VT.test(r.voice_type)) lipless.push({ line_key: r.line_key, variant: r.variant, voice_type: r.voice_type, wem_file: r.wem_file, staging: lineOf(r.line_key).staging });
+    else staged[voicePath(r.voice_type, r.wem_file, ".ffxanim")] = {};
+  }
+  writeJ(dir, "stage.json", { format: "sktr-wp023-stage/2", files: staged, problems: [], ck_lips_missing: [], lipless_vanilla: lipless });
   writeJ(dir, "build.json", { exit: 0, sha256: H });
   writeFileSync(path.join(dir, "build.txt"), "COMMAND=python sktr_records.py build --frozen\nEXIT=0\nBUILD OK x\nVERIFY OK\n");
   const pj = readJson(PATCHES).patches;
@@ -391,9 +439,13 @@ function goodEvidence(dir) {
   writeFileSync(path.join(dir, "g26b-sharedinfo.txt"), g.join("\n") + "\n");
 }
 
-const ALL = [["index"], ["extract"], ["decode"], ["player"], ["cut"], ["filter"], ["abclip"], ["convert"], ["lips"], ["stage"], ["build"], ["patch"], ["compile"],
+const ALL = [["index"], ["extract"], ["decode"], ["player"], ["cut"], ["filter"], ["abclip"], ["convert"], ["lips"], ["stage"], ["stage", { beforeLips: true }], ["build"], ["patch"], ["compile"],
   ["deploy", { pack: "loose" }], ["deploy", { pack: "main" }], ["deploy", { pack: "voices" }], ["session", { tag: "all" }], ["measure", { tag: "all" }], ["heard", { tag: "all" }], ["answers", { tag: "all" }], ["g26b"]];
 const edit = (dir, name, fn) => { const p = path.join(dir, name); const o = JSON.parse(readText(p)); fn(o); writeFileSync(p, JSON.stringify(o)); };
+// the A6 state before the CK lip run: every CK row's lip missing (and not staged)
+const beforeLips = (o) => { o.ck_lips_missing = CK_LIPS.map((r) => `${r.line_key} ${r.variant}`); for (const r of CK_LIPS) delete o.files[voicePath(r.voice_type, r.wem_file, ".ffxanim")]; };
+// evidence states that must pass (beyond the plain good evidence)
+const PASSES = [["stage", { beforeLips: true }, (d) => edit(d, "stage.json", beforeLips)]];
 const CONTROLS = [
   ["index", {}, "E_INDEX", (d) => edit(d, "index.json", (o) => { const k = Object.keys(o.entries)[0]; o.entries[k].archive = "SFTA01 - Voices.ba2"; })],
   ["index", {}, "E_INDEX", (d) => edit(d, "index.json", (o) => { delete o.entries[Object.keys(o.entries)[0]]; })],
@@ -411,6 +463,16 @@ const CONTROLS = [
   ["lips", {}, "E_LIPS", (d) => edit(d, "lips.json", (o) => { for (const k of Object.keys(o.files).slice(0, 3)) delete o.files[k]; })],
   ["stage", {}, "E_PATH", (d) => edit(d, "stage.json", (o) => { o.files["Sound/Voice/Starfield.esm/npcmdelgado/0017f885.wem"] = {}; })],
   ["stage", {}, "E_STAGE", (d) => edit(d, "stage.json", (o) => { o.ck_lips_missing = ["Mags_a1 splice"]; })],
+  ["stage", {}, "E_STAGE", (d) => edit(d, "stage.json", beforeLips)],
+  ["stage", { beforeLips: true }, "E_STAGE", (d) => edit(d, "stage.json", (o) => { beforeLips(o); o.ck_lips_missing.push("Delgado_d10 bytecopy"); })],
+  ["stage", { beforeLips: true }, "E_STAGE", (d) => edit(d, "stage.json", (o) => { beforeLips(o); delete o.files[voicePath("npcmdelgado", "00230d01", ".ffxanim")]; })],
+  ["stage", {}, "E_LIPLESS", (d) => edit(d, "stage.json", (o) => { o.lipless_vanilla.push({ line_key: "Delgado_d10", variant: "bytecopy", voice_type: "npcmdelgado", wem_file: "00230d01" }); delete o.files[voicePath("npcmdelgado", "00230d01", ".ffxanim")]; })],
+  ["stage", {}, "E_LIPLESS", (d) => { edit(d, "index.json", (o) => { o.no_vanilla_lip.push("sound\\voice\\starfield.esm\\eclipticfemale01\\00d52d27.wem"); });
+    edit(d, "stage.json", (o) => { o.lipless_vanilla.push({ line_key: "Harrow_p2", variant: "bytecopy", voice_type: "eclipticfemale01", wem_file: "00230e04" }); delete o.files[voicePath("eclipticfemale01", "00230e04", ".ffxanim")]; }); }],
+  ["stage", {}, "E_LIPLESS", (d) => edit(d, "index.json", (o) => { o.no_vanilla_lip = []; })],
+  ["stage", {}, "E_LIPLESS", (d) => edit(d, "index.json", (o) => { o.lip_archives["sfbgs003.esm"] = []; })],
+  ["index", {}, "E_INDEX", (d) => edit(d, "index.json", (o) => { o.lip_archives["sfbgs003.esm"] = []; })],
+  ["index", {}, "E_INDEX", (d) => edit(d, "index.json", (o) => { o.format = "sktr-wp023-index/1"; delete o.lip_archives; delete o.no_vanilla_lip; })],
   ["build", {}, "E_BUILD", (d) => writeFileSync(path.join(d, "build.txt"), "EXIT=1\n")],
   ["patch", {}, "E_PATCH", (d) => edit(d, "patch.json", (o) => { o.patches_sha256 = "0".repeat(64); })],
   ["patch", {}, "E_PATCH", (d) => writeFileSync(path.join(d, "patched-infos.txt"), "nothing\n")],
@@ -437,6 +499,14 @@ if (flags["--self-test"]) {
     if (r.P.length) fails.push(`good evidence fails ${step} ${JSON.stringify(o)}: ${r.P.map((p) => p.join(" ")).slice(0, 3).join(" | ")}`);
   }
   rmTree(d0);
+  for (const [step, o, mutate] of PASSES) {
+    const d = fresh();
+    mutate(d);
+    const r = checkStep(step, d, { ...o, hashRecord: path.join(d, "hash.sha256") });
+    if (r.P.length) fails.push(`state that must pass fails ${step} ${JSON.stringify(o)}: ${r.P.map((p) => p.join(" ")).slice(0, 3).join(" | ")}`);
+    else notes.push(`must-pass ${step} ${JSON.stringify(o)}: ${r.note}`);
+    rmTree(d);
+  }
   for (const [step, o, code, mutate] of CONTROLS) {
     const d = fresh();
     mutate(d);
@@ -445,11 +515,11 @@ if (flags["--self-test"]) {
     if (hit) notes.push(`control ${step}: flagged ${hit.join(" ")}`); else fails.push(`control ${step} ${code} not flagged (got ${JSON.stringify(r.P)})`);
     rmTree(d);
   }
-  finish(fails, `EVIDENCE SELF-TEST OK steps=${ALL.length} controls=${CONTROLS.length}`, notes);
+  finish(fails, `EVIDENCE SELF-TEST OK steps=${ALL.length} passes=${PASSES.length} controls=${CONTROLS.length}`, notes);
 } else {
   const step = flags["--step"];
   const dir = flags["--dir"] ? path.resolve(flags["--dir"]) : EVIDENCE;
-  const { P, note } = checkStep(step || "", dir, { tag: flags["--tag"], pack: flags["--pack"] });
+  const { P, note } = checkStep(step || "", dir, { tag: flags["--tag"], pack: flags["--pack"], beforeLips: !!flags["--before-lips"] });
   const label = (step || "").toUpperCase() + (flags["--pack"] ? " " + flags["--pack"].toUpperCase() : "");
   finish(P.map(([c, t]) => `${c} ${t}`), `${label} EVIDENCE OK`, note ? [note] : []);
 }

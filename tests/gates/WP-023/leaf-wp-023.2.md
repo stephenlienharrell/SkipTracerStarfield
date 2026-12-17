@@ -39,7 +39,8 @@ The acceptance clauses (MASTER-PLAN WP-023 block, copied whole into leaf-wp-023.
 | at least 12 lips in one run, with time per file, the log and a failed file | B13 |
 | packing in Main (default compression) and in a separate archive (compression None) | B20-B25 |
 | scene silent-line hold and combat bark override | B35 (manual, CK-only) |
-| FH-8: own voice folder only | B14, B15, B20, B23 (E_PATH) |
+| FH-8: own voice folder only | B27, B14, B15, B20, B23 (E_PATH) |
+| lips: a vanilla source with no lip file only on a WHOLE comms/PA line (A6 finding, 2026-12-17) | B1 (index searched the plugin's face-animation or Main archive), B27, B14 (E_LIPLESS) |
 
 Positive controls:
 - the evidence checker's self-test (leaf-wp-023.1)
@@ -51,7 +52,7 @@ Positive controls:
   CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/WP-023/leaf-wp-023.2.md --manual B30,B31,B32,B33,B34,B35
   EXPECT: LEDGER LINT OK manual=6
 
-- [ ] B1: every source .wem of the cut spec is in an allowed vanilla archive (base game or SFBGS003, English or language-neutral voice archives only, never a paid Creation or DLC archive, D22), read in place
+- [ ] B1: every source .wem of the cut spec is in an allowed vanilla archive (base game or SFBGS003, English or language-neutral voice, face-animation or Main archives only, never a paid Creation or DLC archive, D22), read in place, and every source without a vanilla lip had its plugin's face-animation or Main archive read
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step index
   EXPECT: INDEX EVIDENCE OK
 
@@ -103,8 +104,12 @@ Positive controls:
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step lips
   EXPECT: LIPS EVIDENCE OK
 
-- [ ] B14: every voice file of proto/voice-files.csv is staged with its lip file, only under our own plugin's voice folder (FH-8), with no .wav and no CK lip missing
+- [ ] B14: every voice file of proto/voice-files.csv is staged with its lip file (lipless only as B27 allows), only under our own plugin's voice folder (FH-8), with no .wav and no CK lip missing
   CHECK: node tools/gates/wp-023/check-evidence.mjs --step stage
+  EXPECT: STAGE EVIDENCE OK
+
+- [ ] B27: A6, before the CK lip run: every voice file of proto/voice-files.csv is staged under our own voice folder; only CK rows may lack their lip; a vanilla-lip row may be lipless only for a WHOLE comms/PA line whose plugin's face-animation or Main archive the index read and found no lip in
+  CHECK: node tools/gates/wp-023/check-evidence.mjs --step stage --before-lips
   EXPECT: STAGE EVIDENCE OK
 
 - [ ] B15: the loose deploy holds the recorded patched plugin and every voice file under our own voice folder, with no .wav

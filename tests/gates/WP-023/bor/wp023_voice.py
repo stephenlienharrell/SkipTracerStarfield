@@ -4,8 +4,9 @@ Run through the repo venv (never a bare python3):
     .venv\\Scripts\\python.exe tests\\gates\\WP-023\\bor\\wp023_voice.py <command> ...
 
 Windowless commands (Stephen may use the PC):
-  index       read the name tables of the vanilla voice archives the cut spec names (read-only) and find every
-              source .wem and its .ffxanim; evidence\\index.json
+  index       read the name tables of the vanilla voice, face-animation and '- Main' archives of the allowed sources
+              (read-only) and find every source .wem and its .ffxanim; records which lip-capable archives of each
+              plugin were read and which sources have no vanilla lip; evidence\\index.json
   extract     copy those entries out of the archives into <work>\\src\\ (never inside the game or Wabbajack folders);
               evidence\\extract.json (sizes and sha256 only: audio never enters git)
   decode      vgmstream-cli -o <work>\\wav\\...wav <wem> for every source; evidence\\decode.json
@@ -19,7 +20,9 @@ Windowless commands (Stephen may use the PC):
   convert     every encoded variant (masters) to .wem with tools\\pc\\sktr_wwise.py (WwiseConsole, unattended);
               evidence\\convert.json (time per file)
   stage       the voice files of the test plugin in <work>\\stage\\Sound\\Voice\\SkTr_Proto_WP023.esm\\<vt>\\ (encoded,
-              byte copies, renamed vanilla lip files); evidence\\stage.json
+              byte copies, renamed vanilla lip files); a WHOLE comms/PA line whose vanilla source has no lip in any
+              lip-capable archive is staged lipless and listed (lipless_vanilla); any other missing vanilla lip is a
+              problem (exit 1); CK lips missing before the CK lip run are listed, not a problem; evidence\\stage.json
   lipstage    (MO2 closed) the WAVs the CK lip run needs, plus the empty control WAV, into the MO2 mod SkTr-Proto-WP023
   lipharvest  (after the CK lip run) the .ffxanim files the CK wrote, time per file, failures from the CK log; the WAVs
               are removed from the mod again; evidence\\lips.json
@@ -80,7 +83,13 @@ COC_CELL = "NewAtlantisSpaceport"
 INI = ("Papyrus:bEnableLogging=1", "Papyrus:bEnableTrace=1", "Papyrus:bLoadDebugInformation=1",
        "General:bAlwaysActive=1", "General:bPauseOnAltTab=0")
 AB_LINE = "Harrow_p2"
-ARCHIVE_HINTS = ("voices", "faceanim")
+# Lip files sit in the face-animation archives for the base game, but a Creation such as SFBGS003 has no FaceAnimation
+# archive (its archives are Main, Textures and Voices_xx: WP-002's SF1Edit log), so its .ffxanim can only be in its
+# '- Main' archive. bor A6 (2026-12-17) missed every SFBGS003 lip because Main was never read.
+ARCHIVE_HINTS = ("voices", "faceanim", " - main")
+# A WHOLE line whose vanilla source has no .ffxanim in any lip-capable archive of its plugin may be staged without a lip
+# file only when its staging hides the speaker's face; any other line missing a lip is a problem.
+LIPLESS_STAGING = ("comms", "PA")
 
 
 def utc() -> str:
@@ -194,11 +203,24 @@ def cmd_index(a) -> int:
         if ba2.norm(f["path"]) not in found:
             problems.append("no archive holds %s" % f["path"])
     lips = sum(1 for k in found if k.endswith(".ffxanim"))
-    rec = {"format": "sktr-wp023-index/1", "recorded_utc": utc(), "data": str(data), "archives": archives,
-           "entries": found, "sources": len(sources(s)), "lips_found": lips, "problems": problems}
+    # Which lip-capable archives (face animation or Main) of each source plugin were read: the evidence that a missing
+    # vanilla lip is truly absent and not just unsearched.
+    lip_archives = {}
+    for f in sources(s):
+        stem = f["plugin"].lower()[:-4]
+        lip_archives[f["plugin"].lower()] = sorted(n for n in archives if n.lower().startswith(stem + " - ")
+                                                   and ("faceanim" in n.lower() or " - main" in n.lower()))
+    no_lip = sorted(f["path"] for f in sources(s) if ba2.norm(f["path"][:-4] + ".ffxanim") not in found)
+    rec = {"format": "sktr-wp023-index/2", "recorded_utc": utc(), "data": str(data), "archives": archives,
+           "entries": found, "sources": len(sources(s)), "lips_found": lips, "lip_archives": lip_archives,
+           "no_vanilla_lip": no_lip, "problems": problems}
     save_json("index.json", rec)
     print("INDEX %s sources=%d wem_found=%d ffxanim_found=%d archives=%d" % (
         "OK" if not problems else "PROBLEMS", len(sources(s)), len(found) - lips, lips, len(archives)))
+    for pl, names in sorted(lip_archives.items()):
+        print("LIP ARCHIVES %s: %s" % (pl, ", ".join(names) or "none"))
+    for p in no_lip:
+        print("NO VANILLA LIP %s" % p)
     for pr in problems:
         print("PROBLEM " + pr)
     return 0 if not problems else 1
@@ -436,14 +458,36 @@ def voice_dir(root: Path, vt: str) -> Path:
     return root / "Sound" / "Voice" / PLUGIN / vt
 
 
+def lipless_reason(ln: dict, f: dict, idx: dict):
+    """None when a line may be staged with no lip file because vanilla ships none; else why it may not.
+
+    Allowed only for a WHOLE line (vanilla audio, whole) staged where the speaker's face is not seen (comms, PA), and
+    only when the index read the source plugin's lip-capable archives (face animation or Main) and found no .ffxanim.
+    """
+    if ln.get("kind") != "WHOLE":
+        return "a %s line needs its lip: only a WHOLE line may go lipless" % ln.get("kind")
+    if ln.get("staging") not in LIPLESS_STAGING:
+        return "staged %s, the face is seen: an in-person line needs a lip" % ln.get("staging")
+    if idx.get("format") != "sktr-wp023-index/2":
+        return "index.json predates the lip-archive search: re-run index and extract"
+    if not idx.get("lip_archives", {}).get(f["plugin"].lower()):
+        return "no face-animation or Main archive of %s was read: the lip may be unsearched" % f["plugin"]
+    if ba2.norm(f["path"][:-4] + ".ffxanim") in idx.get("entries", {}):
+        return "the index found a vanilla lip but it was not extracted: re-run extract"
+    if f["path"] not in idx.get("no_vanilla_lip", []):
+        return "the index does not list it as having no vanilla lip"
+    return None
+
+
 def cmd_stage(a) -> int:
     s, work = cutspec(), work_dir(a)
     stage = work / "stage"
     if stage.exists():
         shutil.rmtree(stage)
     conv = {p.stem: p for p in (work / "convert" / "conv" / "wem").rglob("*.wem")} if (work / "convert").exists() else {}
-    files, problems, missing_lips = {}, [], []
+    files, problems, missing_lips, lipless = {}, [], [], []
     by_key = {ln["line_key"]: ln for ln in s["lines"]}
+    idx = load_json("index.json") if (EVIDENCE / "index.json").is_file() else {}
     for row in variant_rows():
         vt, wem = row["voice_type"], row["wem_file"]
         dst = voice_dir(stage, vt)
@@ -471,14 +515,24 @@ def cmd_stage(a) -> int:
             if lip.is_file():
                 shutil.copy2(lip, dst / (wem + ".ffxanim"))
             else:
-                problems.append("no vanilla .ffxanim for %s (index found none)" % f["path"])
+                why = lipless_reason(by_key[row["line_key"]], f, idx)
+                if why is None:
+                    lipless.append({"line_key": row["line_key"], "variant": row["variant"], "voice_type": vt,
+                                    "wem_file": wem, "source": f["path"], "staging": by_key[row["line_key"]]["staging"],
+                                    "searched": idx["lip_archives"][f["plugin"].lower()]})
+                else:
+                    problems.append("no vanilla .ffxanim for %s (%s)" % (f["path"], why))
     for p in sorted(stage.rglob("*")):
         if p.is_file():
             files[p.relative_to(stage).as_posix()] = {"bytes": p.stat().st_size, "sha256": sha256_file(p)}
-    save_json("stage.json", {"format": "sktr-wp023-stage/1", "recorded_utc": utc(), "files": files, "problems": problems,
-                             "ck_lips_missing": missing_lips})
-    print("STAGE %s files=%d ck_lips_missing=%d%s" % ("OK" if not problems else "PROBLEMS", len(files), len(missing_lips),
-                                                     " (expected before the CK lip run)" if missing_lips else ""))
+    save_json("stage.json", {"format": "sktr-wp023-stage/2", "recorded_utc": utc(), "files": files, "problems": problems,
+                             "ck_lips_missing": missing_lips, "lipless_vanilla": lipless})
+    print("STAGE %s files=%d ck_lips_missing=%d%s lipless_vanilla=%d" % (
+        "OK" if not problems else "PROBLEMS", len(files), len(missing_lips),
+        " (expected before the CK lip run)" if missing_lips else "", len(lipless)))
+    for x in lipless:
+        print("LIPLESS %s %s %s (%s; vanilla has no lip in %s)" % (x["line_key"], x["variant"], x["wem_file"], x["staging"],
+                                                                  ", ".join(x["searched"])))
     for pr in problems:
         print("PROBLEM " + pr)
     return 0 if not problems else 1

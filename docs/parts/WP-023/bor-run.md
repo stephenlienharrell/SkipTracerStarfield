@@ -77,6 +77,8 @@ node tools\gates\wp-023\check-evidence.mjs --step extract
 ```
 Expected output:
 - `INDEX OK sources=39 ...`
+- `LIP ARCHIVES sfbgs003.esm: SFBGS003 - Main.ba2` and `LIP ARCHIVES starfield.esm: Starfield - FaceAnimation01.ba2, ...`
+  (which lip-capable archives were read per plugin), then one `NO VANILLA LIP <path>` line per source with no lip
 - `INDEX EVIDENCE OK`
 - `EXTRACT OK files=...`
 - `EXTRACT EVIDENCE OK`
@@ -155,13 +157,46 @@ Gates: B9, B10, B11
 ### A6 Stage, deploy loose, put the WAVs out for the CK (MO2 closed)
 ```
 .venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py stage
+node tools\gates\wp-023\check-evidence.mjs --step stage --before-lips
 .venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py deploy --pack loose
 .venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py lipstage
 ```
-`stage` ends `ck_lips_missing=12 (expected before the CK lip run)`. This is not a failure yet. `lipstage` puts 13
-WAVs into the mod at `Sound\Voice\SkTr_Proto_WP023.esm\<voice type>\<WEM File>.wav`:
-- 12 lines
-- one empty control WAV, `00239901.wav`, which the FaceFX compiler must reject
+Expected output:
+- `STAGE OK files=<24|28> ck_lips_missing=12 (expected before the CK lip run) lipless_vanilla=<4|0>`, exit 0. The 12
+  missing CK lips are not a failure before W2: only C1's `--step stage` (B14) requires them.
+- `LIPSTAGE OK wavs=13`. `lipstage` puts 13 WAVs into the mod at
+  `Sound\Voice\SkTr_Proto_WP023.esm\<voice type>\<WEM File>.wav`:
+  - 12 lines
+  - one empty control WAV, `00239901.wav`, which the FaceFX compiler must reject
+- `STAGE EVIDENCE OK` with `lipless_vanilla=<n> ck_lips_missing=12 (before the CK lip run)`.
+
+Lipless vanilla lines. A row that copies a vanilla lip (`vanilla-renamed`) whose source has no `.ffxanim` in any
+lip-capable archive of its plugin (face animation, or the Creation's `- Main` archive) is staged without a lip and
+listed under `lipless_vanilla` in `stage.json`, but only for a WHOLE line staged `comms` or `PA` (no face on screen).
+Any other missing vanilla lip (an in-person line, a TRIM or a splice, or a plugin whose lip archives were not read) is
+a `PROBLEM` and `stage` exits 1. If `lipless_vanilla` is 0, the index found the lips (in `SFBGS003 - Main.ba2`) and
+they were copied as usual.
+
+Gates: B27
+
+### A6 re-run after the 2026-12-17 finding (windowless; MO2 closed)
+The first A6 (2026-12-17) exited 1: `index` had read only archives named `Voices` or `FaceAnimation`, and SFBGS003 has
+no FaceAnimation archive (its archives are `Main`, `Textures` and `Voices_xx`), so its lips were never searched.
+Re-run the index and everything after it that A6 needs, in one go:
+```
+git pull --ff-only
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py index
+node tools\gates\wp-023\check-evidence.mjs --step index
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py extract
+node tools\gates\wp-023\check-evidence.mjs --step extract
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py stage
+node tools\gates\wp-023\check-evidence.mjs --step stage --before-lips
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py deploy --pack loose
+.venv\Scripts\python.exe tests\gates\WP-023\bor\wp023_voice.py lipstage
+```
+A2 to A5 need no re-run: decode, cut, filter, convert, build, patch and compile read only the `.wem` files, which did
+not change. Commit `index.json`, `extract.json`, `stage.json`, `deploy-loose.json` and `lipstage.json` (E2), and report
+the `LIP ARCHIVES`, `NO VANILLA LIP` and `LIPLESS` lines: they settle whether SFBGS003 ships lip files.
 
 ## Part W1: SF1Edit read for G-26b (opens a window that closes by itself; PC free), about 5 min
 
@@ -184,6 +219,13 @@ Gates: B12
 
 This is the only hand step. P8 found that LipGenerator output is editor data and does not move the mouth, so lips
 come from the Creation Kit GUI.
+
+What the batch must cover: exactly the 13 WAVs `lipstage` put out (`lipstage.json`): the 12 `ck` rows of
+`proto\voice-files.csv` (11 splices and the Agent No. 1 trim, WEM Files 00230101 to 00230c01) and the empty control
+00239901, which must fail. The byte copies, the Inevitable lines and the reference variants are not in the batch: they
+use the vanilla lip renamed, or go lipless (comms) as A6 recorded. Before the block, A6 must have ended `STAGE OK` and
+`LIPSTAGE OK wavs=13`. Stephen's part is steps 2 to 7 (about 20 min); write down the menu path used, the start and end
+times, and where the CK log is.
 
 1. Close MO2.
 2. Start the Creation Kit through MO2, profile `SkTr-ck`.

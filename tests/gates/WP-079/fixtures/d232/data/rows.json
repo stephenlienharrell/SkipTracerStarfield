@@ -1,0 +1,109 @@
+[
+ {
+  "id": "SkTr_TXT_FirstMark_Client1",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Freestar Collective warrant, Akila City",
+  "d": [
+   "D68",
+   "D69",
+   "D232",
+   "D117",
+   "D230"
+  ],
+  "src": [
+   "story/dialogue/broker.md:20"
+  ],
+  "quote": "CLIENT: Freestar Collective warrant, Akila City",
+  "basis": "verbatim",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "when": "first mark: vanilla bounty 1,000+ (Freestar)",
+  "edid": "SkTr_BOOK_FirstMark_Client1"
+ },
+ {
+  "id": "SkTr_TXT_FirstMark_Client2",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: UC warrant, New Atlantis",
+  "d": [
+   "D68",
+   "D69",
+   "D232",
+   "D117",
+   "D230"
+  ],
+  "src": [
+   "story/dialogue/broker.md:25"
+  ],
+  "quote": "UC warrant, New Atlantis",
+  "basis": "adapted",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "when": "first mark: vanilla bounty 1,000+ (UC)",
+  "edid": "SkTr_BOOK_FirstMark_Client2"
+ },
+ {
+  "id": "SkTr_TXT_FirstMark_ClientTracker",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Trackers Alliance file: Marcus Vell",
+  "d": [
+   "D68",
+   "D232",
+   "D117",
+   "D230"
+  ],
+  "src": [
+   "story/decisions.md:247",
+   "story/dialogue/broker.md"
+  ],
+  "quote": "killing of an Alliance agent",
+  "basis": "adapted",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "when": "first mark: the player killed a Tracker inside a vanilla quest; names the warrant, never the victim",
+  "edid": "SkTr_BOOK_FirstMark_ClientTracker",
+  "notes": "Replaces broker.md B-1's variant \"Trackers Alliance file: [Ernesto | Eleos Retreat]\", which named the victim (D232 refines D68)."
+ },
+ {
+  "id": "SkTr_TXT_FirstMark_Dossier",
+  "cat": "firstmark",
+  "record": "TMLM.BODY",
+  "text": "FILE OPENED. The hunter comes on the normal schedule.",
+  "d": [
+   "D68",
+   "D232"
+  ],
+  "src": [
+   "story/decisions.md:247"
+  ],
+  "quote": "names the player's warrant (for example \"killing of an Alliance agent\"), not the victim",
+  "basis": "derived",
+  "speaker": "device",
+  "when": "device dossier line at the first mark; [warrant] is the warrant name from the CLIENT row (never a victim name)",
+  "edid": "SkTr_TMLM_FirstMark_Dossier"
+ },
+ {
+  "id": "SkTr_TXT_FirstMark_FXVictim",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: UC warrant: the victim was a clerk",
+  "d": [
+   "D68",
+   "D69",
+   "D232",
+   "D117",
+   "D230"
+  ],
+  "src": [
+   "story/dialogue/broker.md:25"
+  ],
+  "quote": "Crimson Fleet (private)",
+  "basis": "adapted",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "when": "first mark: a Fleet kill with no bounty",
+  "edid": "SkTr_BOOK_FirstMark_Client3"
+ }
+]

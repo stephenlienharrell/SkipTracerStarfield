@@ -1,0 +1,170 @@
+[
+ {
+  "id": "SkTr_TXT_Closing_Tick",
+  "cat": "closing",
+  "record": "BOOK.DESC",
+  "text": "Came off. First time. Don't tell anyone. - Tolliver",
+  "d": [
+   "D156",
+   "D181"
+  ],
+  "src": [
+   "story/content/closing-beats.md:35"
+  ],
+  "quote": "Came off. First time. Don't tell anyone. - Tolliver",
+  "basis": "verbatim",
+  "speaker": "Tick",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "closing slate (closing-beats.md)",
+  "edid": "SkTr_BOOK_Closing_Tick"
+ },
+ {
+  "id": "SkTr_TXT_Closing_Harrow",
+  "cat": "closing",
+  "record": "BOOK.DESC",
+  "text": "By the code, you won. Your item's in the locker. The code's retired. - I.H.",
+  "d": [
+   "D156",
+   "D181"
+  ],
+  "src": [
+   "story/content/closing-beats.md:42"
+  ],
+  "quote": "By the code, you won. Your item's in the locker. The code's retired. - I.H.",
+  "basis": "verbatim",
+  "speaker": "Harrow",
+  "hunter": "SkTr_Slot_T2_Boss_Harrow",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "closing slate (closing-beats.md)",
+  "edid": "SkTr_BOOK_Closing_Harrow"
+ },
+ {
+  "id": "SkTr_TXT_Closing_Pell",
+  "cat": "closing",
+  "record": "BOOK.DESC",
+  "text": "Going home. Leaving the ship. Keep the old shield unit running. - A.P.",
+  "d": [
+   "D156",
+   "D181"
+  ],
+  "src": [
+   "story/content/closing-beats.md:49"
+  ],
+  "quote": "Going home. Leaving the ship. Keep the old shield unit running. - A.P.",
+  "basis": "verbatim",
+  "speaker": "Pell",
+  "hunter": "SkTr_Slot_T3_Boss_Pell",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "closing slate (closing-beats.md)",
+  "edid": "SkTr_BOOK_Closing_Pell"
+ },
+ {
+  "id": "SkTr_TXT_Closing_Rhee",
+  "cat": "closing",
+  "record": "BOOK.DESC",
+  "text": "Contract void. Ship's yours to remember. The part's yours to keep. - L.R.",
+  "d": [
+   "D156",
+   "D202"
+  ],
+  "src": [
+   "story/content/closing-beats.md:56"
+  ],
+  "quote": "Contract void. Ship's yours to remember. The part's yours to keep. - L.R.",
+  "basis": "verbatim",
+  "speaker": "Rhee",
+  "hunter": "SkTr_Slot_T4_Boss_Rhee",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "closing slate (closing-beats.md)",
+  "edid": "SkTr_BOOK_Closing_Rhee"
+ },
+ {
+  "id": "SkTr_TXT_Closing_Merriday",
+  "cat": "closing",
+  "record": "BOOK.DESC",
+  "text": "Contract lapsed. Not closed. - H.M.",
+  "d": [
+   "D156",
+   "D168"
+  ],
+  "src": [
+   "story/content/closing-beats.md:82"
+  ],
+  "quote": "Contract lapsed. Not closed. - H.M.",
+  "basis": "verbatim",
+  "speaker": "Merriday",
+  "hunter": "SkTr_Slot_Starborn_Merriday",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "closing slate (closing-beats.md)",
+  "edid": "SkTr_BOOK_Closing_Merriday"
+ },
+ {
+  "id": "SkTr_TXT_Closing_Plumb",
+  "cat": "closing",
+  "record": "BOOK.DESC",
+  "text": "Evaluation: final. Subject not retained. Agent not retained either. - Plumb",
+  "d": [
+   "D156",
+   "D192"
+  ],
+  "src": [
+   "story/content/closing-beats.md:104"
+  ],
+  "quote": "Evaluation: final. Subject not retained. Agent not retained either. - Plumb",
+  "basis": "verbatim",
+  "speaker": "Plumb",
+  "hunter": "SkTr_Slot_Betrayed_Plumb",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "closing slate (closing-beats.md)",
+  "edid": "SkTr_BOOK_Closing_Plumb"
+ },
+ {
+  "id": "SkTr_TXT_Closing_MagsPaid",
+  "cat": "closing",
+  "record": "BOOK.DESC",
+  "text": "Paid in full. Rook's off my books. Don't make me put you back on. - M.C.",
+  "d": [
+   "D156",
+   "D220"
+  ],
+  "src": [
+   "story/content/closing-beats.md:111"
+  ],
+  "quote": "Paid in full. Rook's off my books. Don't make me put you back on. - M.C.",
+  "basis": "verbatim",
+  "speaker": "Mags",
+  "hunter": "SkTr_Slot_Betrayed_Coyle",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "closing slate (closing-beats.md)",
+  "edid": "SkTr_BOOK_Closing_MagsPaid"
+ },
+ {
+  "id": "SkTr_TXT_Closing_MagsBroken",
+  "cat": "closing",
+  "record": "BOOK.DESC",
+  "text": "Liability written off. Ship's yours. I'll get another. - M.C.",
+  "d": [
+   "D156",
+   "D192"
+  ],
+  "src": [
+   "story/content/closing-beats.md:113"
+  ],
+  "quote": "Liability written off. Ship's yours. I'll get another. - M.C.",
+  "basis": "verbatim",
+  "speaker": "Mags",
+  "hunter": "SkTr_Slot_Betrayed_Coyle",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "closing slate (closing-beats.md)",
+  "edid": "SkTr_BOOK_Closing_MagsBroken"
+ }
+]

@@ -1,0 +1,97 @@
+[
+ {
+  "id": "SkTr_TXT_Merriday_ClientDefault",
+  "cat": "merriday",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Private survey firm",
+  "d": [
+   "D168",
+   "D69",
+   "D220",
+   "D230"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:612"
+  ],
+  "quote": "CLIENT: Private survey firm",
+  "basis": "verbatim",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_Starborn_Merriday",
+  "when": "run 1 contract slate CLIENT line where the save cannot key Hephaestus (Q-D3)",
+  "edid": "SkTr_BOOK_Slate_Client_Merriday_Default"
+ },
+ {
+  "id": "SkTr_TXT_Merriday_Slate",
+  "cat": "merriday",
+  "record": "BOOK.DESC",
+  "text": "BROKER: Lot 3006\nHUNTER: Hollis Merriday\nREASON: Interference with a survey contract.",
+  "d": [
+   "D168",
+   "D117"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:613"
+  ],
+  "quote": "BROKER: Lot 3006",
+  "basis": "verbatim",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_Starborn_Merriday",
+  "when": "run 1 contract slate body under the CLIENT line",
+  "edid": "SkTr_BOOK_Slate_Merriday",
+  "lines_exact": true
+ },
+ {
+  "id": "SkTr_TXT_Closing_Merriday",
+  "cat": "closing",
+  "record": "BOOK.DESC",
+  "text": "Contract lapsed. Not closed. - H.M.",
+  "d": [
+   "D156",
+   "D168"
+  ],
+  "src": [
+   "story/content/closing-beats.md:82"
+  ],
+  "quote": "Contract lapsed. Not closed. - H.M.",
+  "basis": "verbatim",
+  "speaker": "Merriday",
+  "hunter": "SkTr_Slot_Starborn_Merriday",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "closing slate (closing-beats.md)",
+  "edid": "SkTr_BOOK_Closing_Merriday"
+ },
+ {
+  "id": "SkTr_TXT_FX_MerridayStarborn",
+  "cat": "merriday",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: a Starborn survey",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_MerridayArtifact",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Wants the artifacts. Paid well.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "Merriday",
+  "edid": "SkTr_BOOK_Fixture"
+ }
+]

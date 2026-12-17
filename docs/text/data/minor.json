@@ -1,0 +1,1609 @@
+[
+ {
+  "id": "SkTr_TXT_Minor_M01_Callow_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Salvager out of the Narion asteroid belt. Twenty years stripping wrecks; started stripping people when someone told him a warrant pays better than copper. Not cruel, not careful. Brings more hardware than sense. Has never once landed second.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:52"
+  ],
+  "quote": "Salvager out of the Narion asteroid belt. Twenty years stripping wrecks; started stripping people when someone told him a warrant pays better than copper. Not cruel, not careful. Brings more hardware than sense. Has never once landed second.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T1_M01_Callow",
+  "title": "Hob Callow, \"Scrapjack\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M01_Callow"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M01_Callow_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Got there first. Got there first. Turrets up by noon. Bolts sheared on the left one again, welded it. Should hold.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:53"
+  ],
+  "quote": "Got there first. Got there first. Turrets up by noon. Bolts sheared on the left one again, welded it. Should hold.",
+  "basis": "verbatim",
+  "speaker": "Hob Callow",
+  "hunter": "SkTr_Slot_T1_M01_Callow",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M01_Callow"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M01_Callow_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Outstanding. Collect any condition. Salvage rights claimed.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:54"
+  ],
+  "quote": "Outstanding. Collect any condition. Salvage rights claimed.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T1_M01_Callow",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M01_Callow"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M01_Callow_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "I'll stick to copper.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:56"
+  ],
+  "quote": "I'll stick to copper.",
+  "basis": "verbatim",
+  "speaker": "Hob Callow",
+  "hunter": "SkTr_Slot_T1_M01_Callow",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M01_Callow"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M02_Marsh_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Ran fuel for a Spacer crew until the crew went the way Spacer crews go. Kept the fuel. She learned that a burning landing pad makes most people stand still, and a person standing still is money. Nobody has asked her what she was before the fuel runs.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:74"
+  ],
+  "quote": "Ran fuel for a Spacer crew until the crew went the way Spacer crews go. Kept the fuel. She learned that a burning landing pad makes most people stand still, and a person standing still is money. Nobody has asked her what she was before the fuel runs.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T1_M02_Marsh",
+  "title": "Della Marsh, \"Tinder\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M02_Marsh"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M02_Marsh_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Three cans left. Two for the pad, one for me. Always one for me.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:75"
+  ],
+  "quote": "Three cans left. Two for the pad, one for me. Always one for me.",
+  "basis": "verbatim",
+  "speaker": "Della Marsh",
+  "hunter": "SkTr_Slot_T1_M02_Marsh",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M02_Marsh"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M02_Marsh_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Outstanding. Collect alive or not. Burn damage at hunter's risk.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:76"
+  ],
+  "quote": "Outstanding. Collect alive or not. Burn damage at hunter's risk.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T1_M02_Marsh",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M02_Marsh"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M02_Marsh_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Keep the cans. I'm done carrying them.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:78"
+  ],
+  "quote": "Keep the cans. I'm done carrying them.",
+  "basis": "verbatim",
+  "speaker": "Della Marsh",
+  "hunter": "SkTr_Slot_T1_M02_Marsh",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M02_Marsh"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M03_Pruett_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Ex-miner, permanent debtor. Owes money to people in three systems and pays each one with a little of the next. Took up hunting because it pays in lumps. Brave as his last win. Counts money out loud.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:96"
+  ],
+  "quote": "Ex-miner, permanent debtor. Owes money to people in three systems and pays each one with a little of the next. Took up hunting because it pays in lumps. Brave as his last win. Counts money out loud.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T1_M03_Pruett",
+  "title": "Abel Pruett, \"Lucky\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M03_Pruett"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M03_Pruett_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Owe Kestrel 2,000. Owe the Well 900. Owe Mom a call. Bounty on this one pays all three.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:97"
+  ],
+  "quote": "Owe Kestrel 2,000. Owe the Well 900. Owe Mom a call. Bounty on this one pays all three.",
+  "basis": "verbatim",
+  "speaker": "Abel Pruett",
+  "hunter": "SkTr_Slot_T1_M03_Pruett",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M03_Pruett"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M03_Pruett_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Outstanding. Collect alive for full rate. Partial payment accepted.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:98"
+  ],
+  "quote": "Outstanding. Collect alive for full rate. Partial payment accepted.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T1_M03_Pruett",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M03_Pruett"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M03_Pruett_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Paid them all off. Even Mom. Don't call me.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:100"
+  ],
+  "quote": "Paid them all off. Even Mom. Don't call me.",
+  "basis": "verbatim",
+  "speaker": "Abel Pruett",
+  "hunter": "SkTr_Slot_T1_M03_Pruett",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M03_Pruett"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M04_Lund_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Steals before she shoots. Has a habit of keeping one small thing from every mark and wearing it. Some of what she wears belonged to people who did not get it back.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:118"
+  ],
+  "quote": "Steals before she shoots. Has a habit of keeping one small thing from every mark and wearing it. Some of what she wears belonged to people who did not get it back.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T1_M04_Lund",
+  "title": "Petra Lund, \"Magpie\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M04_Lund"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M04_Lund_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Took a little brass thing off the last one. Don't know what it is. Looks good on the goggles.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:119"
+  ],
+  "quote": "Took a little brass thing off the last one. Don't know what it is. Looks good on the goggles.",
+  "basis": "verbatim",
+  "speaker": "Petra Lund",
+  "hunter": "SkTr_Slot_T1_M04_Lund",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M04_Lund"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M04_Lund_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Outstanding. Collect alive. Recovered property to be returned (claimed).",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:120"
+  ],
+  "quote": "Outstanding. Collect alive. Recovered property to be returned (claimed).",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T1_M04_Lund",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M04_Lund"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M04_Lund_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Kept the goggles. Everything else goes back.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:122"
+  ],
+  "quote": "Kept the goggles. Everything else goes back.",
+  "basis": "verbatim",
+  "speaker": "Petra Lund",
+  "hunter": "SkTr_Slot_T1_M04_Lund",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M04_Lund"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M05_Quell_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Repossessed ships for GalBank for eleven years, then went freelance when she worked out that people were the bigger asset. Treats a bounty as a lien and a mark as collateral. Has never been reported by a witness, because she never leaves one.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:146"
+  ],
+  "quote": "Repossessed ships for GalBank for eleven years, then went freelance when she worked out that people were the bigger asset. Treats a bounty as a lien and a mark as collateral. Has never been reported by a witness, because she never leaves one.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T2_M05_Quell",
+  "title": "Mara Quell, \"Notary\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M05_Quell"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M05_Quell_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Notice served 14:10. Subject did not acknowledge. Proceeding to recovery.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:147"
+  ],
+  "quote": "Notice served 14:10. Subject did not acknowledge. Proceeding to recovery.",
+  "basis": "verbatim",
+  "speaker": "Mara Quell",
+  "hunter": "SkTr_Slot_T2_M05_Quell",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M05_Quell"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M05_Quell_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Lien in default. Recover principal (alive). Interest at hunter's discretion.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:148"
+  ],
+  "quote": "Lien in default. Recover principal (alive). Interest at hunter's discretion.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T2_M05_Quell",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M05_Quell"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M05_Quell_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Account closed. Pending review, indefinitely.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:151"
+  ],
+  "quote": "Account closed. Pending review, indefinitely.",
+  "basis": "verbatim",
+  "speaker": "Mara Quell",
+  "hunter": "SkTr_Slot_T2_M05_Quell",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M05_Quell"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M05_Quell_Notice",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "NOTICE OF RECOVERY. Account: [codename]. You are in default. Recovery will proceed. - M. Quell, licensed.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:149"
+  ],
+  "quote": "NOTICE OF RECOVERY. Account: [codename]. You are in default. Recovery will proceed. - M. Quell, licensed.",
+  "basis": "verbatim",
+  "speaker": "Mara Quell",
+  "hunter": "SkTr_Slot_T2_M05_Quell",
+  "when": "the notice slate she serves before striking",
+  "edid": "SkTr_BOOK_Notice_M05_Quell"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M06_Vey_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Left the Syndicate on good terms, which is rare enough that people still ask how. He tracks rather than fights. Will follow one mark across six systems without hurrying. Prefers to arrive when you've just docked and are tired.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:169"
+  ],
+  "quote": "Left the Syndicate on good terms, which is rare enough that people still ask how. He tracks rather than fights. Will follow one mark across six systems without hurrying. Prefers to arrive when you've just docked and are tired.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T2_M06_Vey",
+  "title": "Ruslan Vey, \"Two Jumps\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M06_Vey"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M06_Vey_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Beacon live. Subject jumped to [system]. I'm two out. Will close at the next dock.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:170"
+  ],
+  "quote": "Beacon live. Subject jumped to [system]. I'm two out. Will close at the next dock.",
+  "basis": "verbatim",
+  "speaker": "Ruslan Vey",
+  "hunter": "SkTr_Slot_T2_M06_Vey",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M06_Vey"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M06_Vey_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Outstanding. Collect alive. Tracking fee included.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:171"
+  ],
+  "quote": "Outstanding. Collect alive. Tracking fee included.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T2_M06_Vey",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M06_Vey"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M06_Vey_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Keep the receiver. I'm done following people.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:173"
+  ],
+  "quote": "Keep the receiver. I'm done following people.",
+  "basis": "verbatim",
+  "speaker": "Ruslan Vey",
+  "hunter": "SkTr_Slot_T2_M06_Vey",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M06_Vey"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M07_Sato_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "A tailor's son from Cydonia who discovered that people don't look at clothes, only at what the clothes say. Wears whatever the crowd wears. No one remembers his face, including, he claims, him.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:191"
+  ],
+  "quote": "A tailor's son from Cydonia who discovered that people don't look at clothes, only at what the clothes say. Wears whatever the crowd wears. No one remembers his face, including, he claims, him.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T2_M07_Sato",
+  "title": "Emil Sato, \"Tailor\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M07_Sato"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M07_Sato_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Today: dock blues. Yesterday: cook's whites. Twenty paces. Always twenty.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:192"
+  ],
+  "quote": "Today: dock blues. Yesterday: cook's whites. Twenty paces. Always twenty.",
+  "basis": "verbatim",
+  "speaker": "Emil Sato",
+  "hunter": "SkTr_Slot_T2_M07_Sato",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M07_Sato"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M07_Sato_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Outstanding. Collect alive. Discretion required.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:193"
+  ],
+  "quote": "Outstanding. Collect alive. Discretion required.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T2_M07_Sato",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M07_Sato"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M07_Sato_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Hung up the coat. Try spotting me now.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:195"
+  ],
+  "quote": "Hung up the coat. Try spotting me now.",
+  "basis": "verbatim",
+  "speaker": "Emil Sato",
+  "hunter": "SkTr_Slot_T2_M07_Sato",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M07_Sato"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M08_Adebayo_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Freestar Collective security for nine years. Dismissed for charging travellers a \"toll\" on a quiet stretch of the Cheyenne lanes. Still charges it. Still thinks she's the law out there.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:213"
+  ],
+  "quote": "Freestar Collective security for nine years. Dismissed for charging travellers a \"toll\" on a quiet stretch of the Cheyenne lanes. Still charges it. Still thinks she's the law out there.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T2_M08_Adebayo",
+  "title": "Bryn Adebayo, \"Tollgate\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M08_Adebayo"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M08_Adebayo_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Toll schedule: cargo 500, passengers 200, bounties: everything.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:214"
+  ],
+  "quote": "Toll schedule: cargo 500, passengers 200, bounties: everything.",
+  "basis": "verbatim",
+  "speaker": "Bryn Adebayo",
+  "hunter": "SkTr_Slot_T2_M08_Adebayo",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M08_Adebayo"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M08_Adebayo_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Outstanding. Collect alive for full rate. Toll applies.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:215"
+  ],
+  "quote": "Outstanding. Collect alive for full rate. Toll applies.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T2_M08_Adebayo",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M08_Adebayo"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M08_Adebayo_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Toll's lifted. Road's yours.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:217"
+  ],
+  "quote": "Toll's lifted. Road's yours.",
+  "basis": "verbatim",
+  "speaker": "Bryn Adebayo",
+  "hunter": "SkTr_Slot_T2_M08_Adebayo",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M08_Adebayo"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M09_Doss_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Rode with the Crimson Fleet as a boarder for twelve years and left when his share stopped matching his scars. Freelances now for whoever pays, Fleet or not. Knows ships the way a burglar knows doors.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:241"
+  ],
+  "quote": "Rode with the Crimson Fleet as a boarder for twelve years and left when his share stopped matching his scars. Freelances now for whoever pays, Fleet or not. Knows ships the way a burglar knows doors.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T3_M09_Doss",
+  "title": "Garrick Doss, \"Hullbreaker\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M09_Doss"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M09_Doss_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Port's always the weak point. Every ship. Nobody fixes it.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:242"
+  ],
+  "quote": "Port's always the weak point. Every ship. Nobody fixes it.",
+  "basis": "verbatim",
+  "speaker": "Garrick Doss",
+  "hunter": "SkTr_Slot_T3_M09_Doss",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M09_Doss"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M09_Doss_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Outstanding. Collect alive. Hull damage at hunter's discretion.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:243"
+  ],
+  "quote": "Outstanding. Collect alive. Hull damage at hunter's discretion.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T3_M09_Doss",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M09_Doss"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M09_Doss_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Keep the door shut. I won't knock again.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:245"
+  ],
+  "quote": "Keep the door shut. I won't knock again.",
+  "basis": "verbatim",
+  "speaker": "Garrick Doss",
+  "hunter": "SkTr_Slot_T3_M09_Doss",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M09_Doss"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M10_Ilves_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "UC Marine engineer, discharged after the third \"accidental\" detonation. Says the war taught her one thing: the loudest person in the room decides what happens next. She is usually the loudest.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:263"
+  ],
+  "quote": "UC Marine engineer, discharged after the third \"accidental\" detonation. Says the war taught her one thing: the loudest person in the room decides what happens next. She is usually the loudest.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T3_M10_Ilves",
+  "title": "Tamar Ilves, \"Shrapnel\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M10_Ilves"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M10_Ilves_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Charges set: 4. Charges needed: 1. Habit.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:264"
+  ],
+  "quote": "Charges set: 4. Charges needed: 1. Habit.",
+  "basis": "verbatim",
+  "speaker": "Tamar Ilves",
+  "hunter": "SkTr_Slot_T3_M10_Ilves",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M10_Ilves"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M10_Ilves_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Outstanding. Collect alive if practical.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:265"
+  ],
+  "quote": "Outstanding. Collect alive if practical.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T3_M10_Ilves",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M10_Ilves"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M10_Ilves_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Defused. Mostly.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:267"
+  ],
+  "quote": "Defused. Mostly.",
+  "basis": "verbatim",
+  "speaker": "Tamar Ilves",
+  "hunter": "SkTr_Slot_T3_M10_Ilves",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M10_Ilves"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M11_Ardanza_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Spacer repo man. Started taking ships, then crews, then the people who'd pay for crews. Treats hostages carefully and talks to them a lot. Has never hurt one. Says it lowers the price.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:285"
+  ],
+  "quote": "Spacer repo man. Started taking ships, then crews, then the people who'd pay for crews. Treats hostages carefully and talks to them a lot. Has never hurt one. Says it lowers the price.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T3_M11_Ardanza",
+  "title": "Lazlo Ardanza, \"Repo\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M11_Ardanza"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M11_Ardanza_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Guest fed. Guest annoyed. Price holding.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:286"
+  ],
+  "quote": "Guest fed. Guest annoyed. Price holding.",
+  "basis": "verbatim",
+  "speaker": "Lazlo Ardanza",
+  "hunter": "SkTr_Slot_T3_M11_Ardanza",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M11_Ardanza"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M11_Ardanza_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Leverage contract. Hold, do not harm. Ransom per Broker terms.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:287"
+  ],
+  "quote": "Leverage contract. Hold, do not harm. Ransom per Broker terms.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T3_M11_Ardanza",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M11_Ardanza"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M11_Ardanza_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Guest released. Account closed.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:289"
+  ],
+  "quote": "Guest released. Account closed.",
+  "basis": "verbatim",
+  "speaker": "Lazlo Ardanza",
+  "hunter": "SkTr_Slot_T3_M11_Ardanza",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M11_Ardanza"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M12_Sorel_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Ex-Syndicate enforcer from Neon, thrown out for being too unpredictable even for them. Hunts for the rush. Bets on her own fights. Has lost most of those bets and won the ones that counted.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:307"
+  ],
+  "quote": "Ex-Syndicate enforcer from Neon, thrown out for being too unpredictable even for them. Hunts for the rush. Bets on her own fights. Has lost most of those bets and won the ones that counted.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T3_M12_Sorel",
+  "title": "Dagny Sorel, \"Wildcard\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M12_Sorel"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M12_Sorel_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Odds on me: 3 to 1. Took them. Bad odds are where the money is.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:308"
+  ],
+  "quote": "Odds on me: 3 to 1. Took them. Bad odds are where the money is.",
+  "basis": "verbatim",
+  "speaker": "Dagny Sorel",
+  "hunter": "SkTr_Slot_T3_M12_Sorel",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M12_Sorel"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M12_Sorel_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Outstanding. Collect any condition.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:309"
+  ],
+  "quote": "Outstanding. Collect any condition.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T3_M12_Sorel",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M12_Sorel"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M12_Sorel_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Cashed out. You win this hand. All of them.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:311"
+  ],
+  "quote": "Cashed out. You win this hand. All of them.",
+  "basis": "verbatim",
+  "speaker": "Dagny Sorel",
+  "hunter": "SkTr_Slot_T3_M12_Sorel",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M12_Sorel"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M13_Hale_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Twenty years UC Vanguard heavy infantry, retired with a pension he says doesn't cover the noise in his head. Hunts the way he fought: in a straight line. Doesn't hurry. Doesn't stop.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:335"
+  ],
+  "quote": "Twenty years UC Vanguard heavy infantry, retired with a pension he says doesn't cover the noise in his head. Hunts the way he fought: in a straight line. Doesn't hurry. Doesn't stop.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T4_M13_Hale",
+  "title": "Konstantin Hale, \"Bastion\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M13_Hale"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M13_Hale_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Knees bad. Cell good. Target's in the city. Walking.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:336"
+  ],
+  "quote": "Knees bad. Cell good. Target's in the city. Walking.",
+  "basis": "verbatim",
+  "speaker": "Konstantin Hale",
+  "hunter": "SkTr_Slot_T4_M13_Hale",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M13_Hale"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M13_Hale_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Open contract. Collect.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:337"
+  ],
+  "quote": "Open contract. Collect.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T4_M13_Hale",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M13_Hale"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M13_Hale_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Retiring. Properly, this time.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:339"
+  ],
+  "quote": "Retiring. Properly, this time.",
+  "basis": "verbatim",
+  "speaker": "Konstantin Hale",
+  "hunter": "SkTr_Slot_T4_M13_Hale",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M13_Hale"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M14_Achterberg_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Ex-Fleet captain who left with her ship and her crew after a falling-out over shares. Prays before every job. Not for the target.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:357"
+  ],
+  "quote": "Ex-Fleet captain who left with her ship and her crew after a falling-out over shares. Prays before every job. Not for the target.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T4_M14_Achterberg",
+  "title": "Rosalind Achterberg, \"Saint\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M14_Achterberg"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M14_Achterberg_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Forgive me for what I'm about to collect.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:358"
+  ],
+  "quote": "Forgive me for what I'm about to collect.",
+  "basis": "verbatim",
+  "speaker": "Rosalind Achterberg",
+  "hunter": "SkTr_Slot_T4_M14_Achterberg",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M14_Achterberg"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M14_Achterberg_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Open contract. Collect. Wing fees billed separately.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:359"
+  ],
+  "quote": "Open contract. Collect. Wing fees billed separately.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T4_M14_Achterberg",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M14_Achterberg"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M14_Achterberg_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Keep it. I've used up mine.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:361"
+  ],
+  "quote": "Keep it. I've used up mine.",
+  "basis": "verbatim",
+  "speaker": "Rosalind Achterberg",
+  "hunter": "SkTr_Slot_T4_M14_Achterberg",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M14_Achterberg"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M15_Kael_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Ryujin corporate security, the department that doesn't have a name on the door. Left with a severance package and a list of everyone who ever owed the company a favour. Does his best work without firing a shot.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:379"
+  ],
+  "quote": "Ryujin corporate security, the department that doesn't have a name on the door. Left with a severance package and a list of everyone who ever owed the company a favour. Does his best work without firing a shot.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T4_M15_Kael",
+  "title": "Idris Kael, \"Quiet Money\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M15_Kael"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M15_Kael_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Feeds: 41. Subject on 3 of them. Waiting for the 4th.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:380"
+  ],
+  "quote": "Feeds: 41. Subject on 3 of them. Waiting for the 4th.",
+  "basis": "verbatim",
+  "speaker": "Idris Kael",
+  "hunter": "SkTr_Slot_T4_M15_Kael",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M15_Kael"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M15_Kael_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Open contract. Collect. Quietly.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:381"
+  ],
+  "quote": "Open contract. Collect. Quietly.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T4_M15_Kael",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M15_Kael"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M15_Kael_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Cameras off. All of them.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:383"
+  ],
+  "quote": "Cameras off. All of them.",
+  "basis": "verbatim",
+  "speaker": "Idris Kael",
+  "hunter": "SkTr_Slot_T4_M15_Kael",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M15_Kael"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M16_Grey_Dossier",
+  "cat": "minor",
+  "record": "TMLM.BODY",
+  "text": "Cleared mines on Narion moons for UC and Freestar both, for thirty years, after the war ended for everyone else. Started laying them for money at sixty. Says this is her last job. Has said so for four.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:401"
+  ],
+  "quote": "Cleared mines on Narion moons for UC and Freestar both, for thirty years, after the war ended for everyone else. Started laying them for money at sixty. Says this is her last job. Has said so for four.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T4_M16_Grey",
+  "title": "Odalys Grey, \"Last Call\"",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_M16_Grey"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M16_Grey_Log",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Last one. Then the beach on Akila. Last one.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:402"
+  ],
+  "quote": "Last one. Then the beach on Akila. Last one.",
+  "basis": "verbatim",
+  "speaker": "Odalys Grey",
+  "hunter": "SkTr_Slot_T4_M16_Grey",
+  "when": "personal log slate on the hunter (D30)",
+  "edid": "SkTr_BOOK_Log_M16_Grey"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M16_Grey_Reason",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "REASON: Open contract. Collect. Final.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D117",
+   "D118"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:403"
+  ],
+  "quote": "Open contract. Collect. Final.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T4_M16_Grey",
+  "when": "contract slate REASON line; the CLIENT line comes from the player's state (Crimson Fleet for a Tracker, the UC or Freestar warrant otherwise)",
+  "edid": "SkTr_BOOK_Slate_Reason_M16_Grey"
+ },
+ {
+  "id": "SkTr_TXT_Minor_M16_Grey_Closing",
+  "cat": "minor",
+  "record": "BOOK.DESC",
+  "text": "Last call. Mine, not yours.",
+  "d": [
+   "D91",
+   "D217",
+   "D220",
+   "D30",
+   "D61",
+   "D139",
+   "D156",
+   "D193"
+  ],
+  "src": [
+   "story/content/minor-hunters.md:405"
+  ],
+  "quote": "Last call. Mine, not yours.",
+  "basis": "verbatim",
+  "speaker": "Odalys Grey",
+  "hunter": "SkTr_Slot_T4_M16_Grey",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 30,
+  "when": "break closing slate (D156)",
+  "edid": "SkTr_BOOK_Closing_M16_Grey"
+ }
+]

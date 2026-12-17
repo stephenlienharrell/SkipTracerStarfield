@@ -1,0 +1,65 @@
+[
+ {
+  "id": "SkTr_TXT_Contact_Fixer",
+  "cat": "contact",
+  "record": "BOOK.DESC",
+  "text": "MARISOL FERRO. Fixer.\nI launder your price for 15%. Either side. Ask anytime.",
+  "d": [
+   "D185",
+   "D204",
+   "D220"
+  ],
+  "src": [
+   "repo:docs/rewards.md:269",
+   "story/content/misc-gaps.md"
+  ],
+  "quote": "| C-01 | The Fixer | Marisol Ferro",
+  "basis": "derived",
+  "speaker": "Marisol Ferro",
+  "title": "Marisol Ferro",
+  "edid": "SkTr_BOOK_Contact_Fixer",
+  "when": "contact slate when the contact is taken in an escape (one each, kept for the game)"
+ },
+ {
+  "id": "SkTr_TXT_Contact_DockClerk",
+  "cat": "contact",
+  "record": "BOOK.DESC",
+  "text": "OSEI BRANDT. Dock clerk.\nOnce per band I scrub one ship's registration for free.",
+  "d": [
+   "D185",
+   "D204",
+   "D220"
+  ],
+  "src": [
+   "repo:docs/rewards.md:270",
+   "story/content/misc-gaps.md"
+  ],
+  "quote": "| C-02 | The Dock Clerk | Osei Brandt",
+  "basis": "derived",
+  "speaker": "Osei Brandt",
+  "title": "Osei Brandt",
+  "edid": "SkTr_BOOK_Contact_DockClerk",
+  "when": "contact slate when the contact is taken in an escape (one each, kept for the game)"
+ },
+ {
+  "id": "SkTr_TXT_Contact_Informant",
+  "cat": "contact",
+  "record": "BOOK.DESC",
+  "text": "PIP HALLORAN. Informant.\nBefore every serious strike on you, you get one more warning from me.",
+  "d": [
+   "D185",
+   "D204",
+   "D220"
+  ],
+  "src": [
+   "repo:docs/rewards.md:271",
+   "story/content/misc-gaps.md"
+  ],
+  "quote": "| C-03 | The Informant | Pip Halloran",
+  "basis": "derived",
+  "speaker": "Pip Halloran",
+  "title": "Pip Halloran",
+  "edid": "SkTr_BOOK_Contact_Informant",
+  "when": "contact slate when the contact is taken in an escape (one each, kept for the game)"
+ }
+]

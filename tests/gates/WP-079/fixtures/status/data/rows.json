@@ -1,0 +1,59 @@
+[
+ {
+  "id": "SkTr_TXT_Deal_DS1_BrokerCard",
+  "cat": "deal",
+  "record": "BOOK.DESC",
+  "text": "He paid with my money. I'll take it out of his. - B.",
+  "d": [
+   "D165",
+   "D108",
+   "D135"
+  ],
+  "src": [
+   "story/content/deal-scenes.md:60"
+  ],
+  "quote": "He paid with my money. I'll take it out of his. - B.",
+  "basis": "verbatim",
+  "speaker": "Broker",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 120,
+  "status": "question:Q-07",
+  "when": "DS-1 D-7: next day, by courier",
+  "edid": "SkTr_BOOK_Broker_DealCard_Delgado",
+  "notes": "Differs from the T2 card in broker.md B-15 and narrative section 10 (\"He paid. You took it. Everyone owes someone.\"); which one ships is Q-07."
+ },
+ {
+  "id": "SkTr_TXT_FX_StatusQ99",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Fixture text.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture",
+  "status": "question:Q-99"
+ },
+ {
+  "id": "SkTr_TXT_FX_StatusUnknown",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Fixture text.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture",
+  "status": "maybe"
+ }
+]

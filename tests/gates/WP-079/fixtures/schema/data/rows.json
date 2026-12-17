@@ -1,0 +1,150 @@
+[
+ {
+  "id": "SkTr_TXT_Probation_Retry",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "One more chance. Don't make me sorry.",
+  "d": [
+   "D124",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "\"One more chance. Don't make me sorry.\"",
+  "basis": "verbatim",
+  "speaker": "handler",
+  "quest": "SkTr_Story_ProbationDelivery",
+  "stage": 60,
+  "when": "probation retry slate from the handler (Plumb or Mags; G-7); also used by SkTr_Story_ProbationCache stage 60",
+  "edid": "SkTr_BOOK_Probation_Retry"
+ },
+ {
+  "id": "SkTr_TEXT_FX_BadId",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Fixture text.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_Dup",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Fixture text.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_Dup",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Fixture text.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_Cat",
+  "cat": "lore",
+  "record": "BOOK.DESC",
+  "text": "Fixture text.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_Record",
+  "cat": "misc",
+  "record": "INFO.NAM1",
+  "text": "Fixture text.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_Basis",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Fixture text.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "invented",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_Empty",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "  ",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_Edid",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Fixture text.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "Fixture Book"
+ }
+]

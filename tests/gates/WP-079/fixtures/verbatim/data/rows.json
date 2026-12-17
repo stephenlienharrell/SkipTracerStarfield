@@ -1,0 +1,48 @@
+[
+ {
+  "id": "SkTr_TXT_Named_Tick_Log2",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Pod's got two more launches in it. Maybe three. That's three more tries.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:39"
+  ],
+  "quote": "Pod's got two more launches in it. Maybe three. That's three more tries.",
+  "basis": "verbatim",
+  "speaker": "Tick",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver",
+  "when": "personal log: in his hideout, if you reach it",
+  "edid": "SkTr_BOOK_Log_Tick_2"
+ },
+ {
+  "id": "SkTr_TXT_FX_VerbatimChanged",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Welded the new turret on. Straight. Shoots fine. Tolliver doesn't come off.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:38"
+  ],
+  "quote": "Welded the new turret on. Crooked. Shoots fine. Tolliver doesn't come off.",
+  "basis": "verbatim",
+  "speaker": "Tick",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver",
+  "when": "personal log: in his books",
+  "edid": "SkTr_BOOK_Log_Tick_1"
+ }
+]

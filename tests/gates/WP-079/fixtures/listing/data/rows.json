@@ -1,0 +1,42 @@
+[
+ {
+  "id": "SkTr_TXT_Juno_Invoice",
+  "cat": "juno",
+  "record": "BOOK.DESC",
+  "text": "ACCOUNT: [codename]\nOWED TO: The Crimson Fleet\n  One station (The Key) ........... see SysDef\n  Ships lost ...................... 41 (from the red book)\n  Crews lost ...................... more than I like to count\n  Interest ........................ accruing\nPAYABLE: now\n- J. Sayle, collections",
+  "d": [
+   "D212",
+   "D62",
+   "D24",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/juno-sayle.md:80"
+  ],
+  "quote": "ACCOUNT: [codename]",
+  "basis": "verbatim",
+  "speaker": "Juno",
+  "quest": "SkTr_Story_TrackerFinale",
+  "stage": 20,
+  "when": "laid next to the Broker's invoice at Ridgeback (T-J3; 41 is a fixed authored number)",
+  "edid": "SkTr_BOOK_Juno_Invoice",
+  "lines_exact": true
+ },
+ {
+  "id": "SkTr_TXT_FX_ReplacementFee",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Hunters killed [amount] (replacement fees)",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ }
+]

@@ -57,9 +57,11 @@ has one of everything. Unknown fields are errors, so a typo never silently drops
 | `QuestLocationAlias` | in `aliases` with `type: location`: `id`*, `name`*, `flags`, `specificLocation`; `layoutProbe` (as above) |
 | `DialogTopic` | in a quest's `topics`: `editorId`*, `name`, `priority` (50), `category` (Misc), `subtype` (Custom), `subtypeName` (Custom), `flags`, `responses` |
 | `DialogResponses` | in a topic's `responses` (one INFO each): `editorId`*, `lines`* [text, or {`text`*, `wemFile`, `emotion`, `scriptNotes`}], `prompt`, `speaker`, `conditions`, `setStageOnBegin`, `setStageOnEnd` |
-| `Npc` | `name`, `shortName`, `flags`, `factions` [{`faction`*, `rank`}], `keywords`, `voice`, and either `template`* + `race`* (+ `useTemplateActors`, default all) or `copyFrom`* (needs game data; null fields keep the source's values) |
+| `Npc` | `name`, `shortName`, `flags`, `factions` [{`faction`*, `rank`}], `keywords`, `voice`, and either `template`* (an NPC or a `LeveledNpc`, ours or vanilla) + `race`* (+ `useTemplateActors`, default all) or `copyFrom`* (needs game data; null fields keep the source's values) |
 | `TerminalMenu` | `name`, `style`, `showBodyText`, `buttonStyle`, `bodyTexts`, `items` [{`id`, `text`*, `shortText`, `flags`, `action` displayText/submenu/returnToPrevious/returnToDesktop/forceRedraw, `displayText`, `submenu`}] |
 | `Terminal` | `name`, `menu`* |
+| `LeveledNpc` | `entries`* [{`reference`* (our `Npc`/`LeveledNpc` by EditorID or a vanilla NPC or list by FormKey), `level` (1), `count` (1), `chanceNone` (0-100, 0)}], `chanceNone` (0-100, 0.0), `maxCount` (0), `flags` (LeveledNpc.Flag) (WP-044) |
+| `Outfit` | `items`* [vanilla ARMO or LVLI FormKeys; the generator writes no armour or leveled item records, so an EditorID is refused] (WP-044) |
 
 **Alias layout (WP-206).** Every alias is written in the vanilla Starfield layout: `ALST`/`ALLS`, `ALID`, `FNAM`,
 `ALFG` (Orbit Altitude Mult, 0.0) right after `FNAM`, the fill subrecords, and for a reference alias `VTCK` (Voice
@@ -106,7 +108,7 @@ boxes for player text with buttons (console-safe UI); unknown fields, kinds and 
 | `other-conditions` | Condition functions outside the six above | add the function to `Conditions.cs` with a test, or the CK |
 | `packages` | AI packages (PACK) | the CK |
 | `story-manager` | Story Manager nodes | later leaf; the CK meanwhile |
-| `leveled-npcs` | Leveled NPC lists (LVLN) | later leaf; the CK meanwhile |
+| `leveled-npcs` | Leveled NPC list parts beyond plain entries: entry conditions, a chance-none global, filter keyword chances, an override name, a model (plain lists: kind `LeveledNpc`, WP-044) | later leaf; the CK meanwhile |
 | `faction-crime-vendor` | Faction crime values, vendor data, prisons | later leaf; the CK meanwhile |
 | `message-button-conditions` | Conditions on message buttons | later leaf; the CK meanwhile |
 | `navmesh` | Navmesh generation and finalize | CK GUI in a Stephen block (WP-205 P4: the switches never exit) |

@@ -35,6 +35,7 @@ WANTED = [
     ("TerminalMenuItem.Flag", "Records/Major Records/TerminalMenuItem.cs", "Flag"),
     ("CompareOperator", "Enums/CompareOperator.cs", "CompareOperator"),
     ("Condition.RunOnType", "Records/Common Subrecords/Condition.cs", "RunOnType"),
+    ("LeveledNpc.Flag", "Records/Major Records/LeveledNpc.cs", "Flag"),
 ]
 
 

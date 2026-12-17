@@ -11,7 +11,9 @@
     "DialogResponses": {"group": "Quests (nested in the owning topic)", "fields": ["editorId", "formId", "topic", "prompt", "speaker", "responses", "conditions", "setParentQuestStage"]},
     "Npc": {"group": "Npcs", "fields": ["editorId", "formId", "name", "shortName", "race", "template", "useTemplateActors", "copyFrom", "flags", "factions", "keywords", "voice"], "verifyFalse": ["copyFrom"]},
     "TerminalMenu": {"group": "TerminalMenus", "fields": ["editorId", "formId", "name", "style", "showBodyText", "buttonStyle", "bodyTexts", "items"]},
-    "Terminal": {"group": "Terminals", "fields": ["editorId", "formId", "name", "menu"]}
+    "Terminal": {"group": "Terminals", "fields": ["editorId", "formId", "name", "menu"]},
+    "LeveledNpc": {"group": "LeveledNpcs", "fields": ["editorId", "formId", "chanceNone", "maxCount", "flags", "entries"]},
+    "Outfit": {"group": "Outfits", "fields": ["editorId", "formId", "items"]}
   },
   "subKinds": {
     "QuestReferenceAlias": {"parent": "Quest", "list": "aliases", "kind": "reference"},

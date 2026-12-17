@@ -1,0 +1,143 @@
+{
+ "format": "sktr-wp044-spec-controls/1",
+ "note": "Positive controls of tools/gates/wp-044/check-spec.mjs --controls: each fixture is the committed plugin/records specs with the edits below (first occurrence; file wp044-grunts.yaml unless named; pscEdit edits the slot script text the rules compare with). Each must be flagged with its expect code; 'clean' must pass.",
+ "fixtures": [
+  {
+   "id": "p29-no-spawned-kw",
+   "expect": "E_KW_SPAWNED",
+   "why": "P-29: a grunt template without SkTr_KW_Spawned (dbg audit could not count it)",
+   "find": "    factions: [{faction: SkTr_Fac_FleetHunters, rank: 0}]\n    keywords: [SkTr_KW_Spawned, SkTr_KW_GruntTier2]",
+   "replace": "    factions: [{faction: SkTr_Fac_FleetHunters, rank: 0}]\n    keywords: [SkTr_KW_GruntTier2]"
+  },
+  {
+   "id": "template-keywords",
+   "expect": "E_TEMPLATE_FLAGS",
+   "why": "keywords taken from the template would drop ours",
+   "find": "useTemplateActors: [Traits, Stats,",
+   "replace": "useTemplateActors: [Keywords, Traits, Stats,"
+  },
+  {
+   "id": "tier-keyword",
+   "expect": "E_TIER_KW",
+   "why": "a tier-1 template carrying the tier-2 keyword",
+   "find": "    factions: [{faction: SkTr_Fac_TrackerHunters, rank: 0}]\n    keywords: [SkTr_KW_Spawned, SkTr_KW_GruntTier1]",
+   "replace": "    factions: [{faction: SkTr_Fac_TrackerHunters, rank: 0}]\n    keywords: [SkTr_KW_Spawned, SkTr_KW_GruntTier2]"
+  },
+  {
+   "id": "pool-faction",
+   "expect": "E_POOL_FAC",
+   "why": "a Tracker-pool grunt in the Fleet-side faction",
+   "find": "    factions: [{faction: SkTr_Fac_TrackerHunters, rank: 0}]",
+   "replace": "    factions: [{faction: SkTr_Fac_FleetHunters, rank: 0}]"
+  },
+  {
+   "id": "template-list",
+   "expect": "E_TEMPLATE_LIST",
+   "why": "a tier-1 template on the tier-2 list",
+   "find": "template: SkTr_LL_Grunt_T1_Tracker",
+   "replace": "template: SkTr_LL_Grunt_T2_Tracker"
+  },
+  {
+   "id": "list-own-entry",
+   "expect": "E_LIST_ENTRY",
+   "why": "D24: a grunt list holding one of our own NPCs (promotion / NPC-to-NPC)",
+   "find": "{reference: \"1691E2:Starfield.esm\", level: 1}",
+   "replace": "{reference: SkTr_Grunt_T1_Fleet, level: 1}"
+  },
+  {
+   "id": "grunt-set",
+   "expect": "E_GRUNT_SET",
+   "why": "the tier-2 Fleet template missing (renamed out of the SkTr_Grunt_ set)",
+   "edits": [
+    {
+     "find": "editorId: SkTr_Grunt_T2_Fleet",
+     "replace": "editorId: SkTr_Spare_T2_Fleet"
+    },
+    {
+     "find": "value: SkTr_Grunt_T2_Fleet}",
+     "replace": "value: SkTr_Spare_T2_Fleet}"
+    }
+   ]
+  },
+  {
+   "id": "faction-missing",
+   "expect": "E_FACTIONS",
+   "why": "one of the five F-23 factions missing",
+   "find": "editorId: SkTr_Fac_Recruited",
+   "replace": "editorId: SkTr_Fac_Recruits"
+  },
+  {
+   "id": "relation-player",
+   "expect": "E_FAC_RELATION",
+   "why": "a relation to the vanilla PlayerFaction (01C21C:Starfield.esm, research/xedit-lookups/raw/dumps.txt.gz)",
+   "find": "    editorId: SkTr_Fac_Freelancers\n    flags: [HiddenFromPC]",
+   "replace": "    editorId: SkTr_Fac_Freelancers\n    flags: [HiddenFromPC]\n    relations:\n      - {target: \"01C21C:Starfield.esm\", reaction: Enemy}"
+  },
+  {
+   "id": "d64-friends",
+   "expect": "E_D64",
+   "why": "D64: Tracker-side and Fleet-side hunters not enemies",
+   "find": "      - {target: SkTr_Fac_FleetHunters, reaction: Enemy}",
+   "replace": "      - {target: SkTr_Fac_FleetHunters, reaction: Friend}"
+  },
+  {
+   "id": "quest-start",
+   "expect": "E_QUEST_START",
+   "why": "section 2.6: the test quest start-game enabled",
+   "find": "    editorId: SkTr_Test_GruntSlots\n",
+   "replace": "    editorId: SkTr_Test_GruntSlots\n    flags: [StartGameEnabled]\n"
+  },
+  {
+   "id": "slot-not-optional",
+   "expect": "E_SLOTS",
+   "why": "a slot alias that is not Optional (the quest would not start with empty slots)",
+   "find": "{id: 2, name: GruntSlot2, flags: [Optional]}",
+   "replace": "{id: 2, name: GruntSlot2}"
+  },
+  {
+   "id": "slot-count",
+   "expect": "E_SLOTS",
+   "why": "SlotCount not the alias count",
+   "find": "{name: SlotCount, type: int, value: 4}",
+   "replace": "{name: SlotCount, type: int, value: 5}"
+  },
+  {
+   "id": "kw-property",
+   "expect": "E_PROPS",
+   "why": "the spawned-keyword property pointing at another keyword",
+   "find": "{name: SkTr_KW_Spawned, type: object, value: SkTr_KW_Spawned}",
+   "replace": "{name: SkTr_KW_Spawned, type: object, value: SkTr_KW_GruntTier1}"
+  },
+  {
+   "id": "script-property-missing",
+   "expect": "E_PROPS",
+   "why": "the script declares a property the record does not set",
+   "pscEdit": {
+    "find": "Int Property SlotCount = 4 Auto Const",
+    "replace": "Int Property SlotCount = 4 Auto Const\nInt Property SpareCount = 0 Auto Const"
+   }
+  },
+  {
+   "id": "outfit-missing",
+   "expect": "E_OUTFIT",
+   "why": "the Tracker outfit missing",
+   "edits": [
+    {
+     "find": "editorId: SkTr_Outfit_Grunt_Tracker",
+     "replace": "editorId: SkTr_Outfit_Spare_Tracker"
+    },
+    {
+     "find": "value: SkTr_Outfit_Grunt_Tracker}",
+     "replace": "value: SkTr_Outfit_Spare_Tracker}"
+    }
+   ]
+  },
+  {
+   "id": "clean",
+   "expect": "pass",
+   "why": "negative control: a comment edit changes nothing",
+   "find": "# Rules kept here",
+   "replace": "# Rules  kept here"
+  }
+ ]
+}

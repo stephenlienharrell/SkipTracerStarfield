@@ -33,7 +33,7 @@ LOCK_FORMAT = "sktr-records-lock/1"
 # Assembled at run time so the word never appears in the repo (AGENTS.md, D131).
 _BANNED = ("ne" + "mesis",)
 
-KNOWN_KINDS = ("Global", "Keyword", "Faction", "Message", "Quest", "Npc", "TerminalMenu", "Terminal")
+KNOWN_KINDS = ("Global", "Keyword", "Faction", "Message", "Quest", "Npc", "TerminalMenu", "Terminal", "LeveledNpc", "Outfit")
 NESTED_KINDS = ("DialogTopic", "DialogResponses")
 PLACED_KINDS = ("Cell", "PlacedNpc", "PlacedObject", "Worldspace", "PlacedRef")
 
@@ -668,7 +668,7 @@ class Planner:
         rec = {"name": self.text(w, s.get("name"), "name"),
                "shortName": self.text(w, s.get("shortName"), "shortName"),
                "race": self.ref(w, s.get("race"), "race"),
-               "template": self.ref(w, tpl, "template", ("Npc",)),
+               "template": self.ref(w, tpl, "template", ("Npc", "LeveledNpc")),
                "useTemplateActors": self.flags(w, uta, "Npc.TemplateActorType", "useTemplateActors") if tpl is not None else [],
                "copyFrom": self.ref(w, copy, "copyFrom", ("Npc",)),
                "flags": self.flags(w, s.get("flags"), "Npc.Flag", "flags"),
@@ -684,6 +684,44 @@ class Planner:
                     rec[k] = None
             rec["useTemplateActors"] = None
         return rec
+
+    def build_leveled_npc(self, w, s):
+        """LVLN (WP-044): a plain leveled actor list; entries name our NPCs or lists by EditorID or vanilla ones by FormKey.
+        Entry conditions, a chance-none global, filter keyword chances, an override name and a model are not written."""
+        self.check_keys(w, "LeveledNpc", s, {"kind", "editorId", "chanceNone", "maxCount", "flags", "entries", "notes"},
+                        unsupported_keys={"conditions", "useGlobal", "filterKeywordChances", "overrideName", "model", "scripts"})
+        raw = s.get("entries")
+        if not isinstance(raw, list) or not raw:
+            self.err("E_REQUIRED", w, "a leveled NPC list needs at least one entry (entries)")
+            raw = raw if isinstance(raw, list) else []
+        entries = []
+        for i, e in enumerate(raw):
+            ew = f"{w}.entries[{i}]"
+            if not isinstance(e, dict):
+                self.err("E_TYPE", ew, "entry must be a mapping")
+                continue
+            self.check_keys(ew, "LeveledNpcEntry", e, {"reference", "level", "count", "chanceNone"}, unsupported_keys={"conditions"})
+            entries.append({"reference": self.ref(ew, e.get("reference"), "reference", ("Npc", "LeveledNpc"), nullable=False),
+                            "level": self.integer(ew, e.get("level"), "level", 1, 1, 32767),
+                            "count": self.integer(ew, e.get("count"), "count", 1, 1, 32767),
+                            "chanceNone": self.integer(ew, e.get("chanceNone"), "chanceNone", 0, 0, 100)})
+        cn = self.number(w, s.get("chanceNone"), "chanceNone")
+        if not 0.0 <= cn <= 100.0:
+            self.err("E_RANGE", w, f"chanceNone={cn} outside 0..100")
+        return {"chanceNone": cn,
+                "maxCount": self.integer(w, s.get("maxCount"), "maxCount", 0, 0, 255),
+                "flags": self.flags(w, s.get("flags"), "LeveledNpc.Flag", "flags"),
+                "entries": entries}
+
+    def build_outfit(self, w, s):
+        """OTFT (WP-044): an outfit of vanilla apparel (ARMO) or leveled item lists (LVLI), named by FormKey; the generator
+        writes no armour or leveled item records, so an EditorID here is refused (E_REF_KIND)."""
+        self.check_keys(w, "Outfit", s, {"kind", "editorId", "items", "notes"}, unsupported_keys={"scripts"})
+        raw = s.get("items")
+        if not isinstance(raw, list) or not raw:
+            self.err("E_REQUIRED", w, "an outfit needs at least one item (items)")
+            raw = raw if isinstance(raw, list) else []
+        return {"items": [self.ref(f"{w}.items[{i}]", it, "item", ("Armor", "LeveledItem"), nullable=False) for i, it in enumerate(raw)]}
 
     def build_terminal_menu(self, w, s):
         self.check_keys(w, "TerminalMenu", s, {"kind", "editorId", "name", "style", "showBodyText", "buttonStyle", "bodyTexts",
@@ -783,7 +821,7 @@ class Planner:
         lock, changed = self.assign_ids(lock, frozen)
         builders = {"Global": self.build_global, "Keyword": self.build_keyword, "Faction": self.build_faction,
                     "Message": self.build_message, "Npc": self.build_npc, "TerminalMenu": self.build_terminal_menu,
-                    "Terminal": self.build_terminal}
+                    "Terminal": self.build_terminal, "LeveledNpc": self.build_leveled_npc, "Outfit": self.build_outfit}
         out = []
         for r in self.records:
             w, s, kind = r["where"], r["spec"], r["kind"]

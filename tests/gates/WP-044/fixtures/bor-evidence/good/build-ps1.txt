@@ -1,0 +1,12 @@
+Skip Tracer build dev-1234567 commit=x esmFrom=generator work=E:\SkipTracerDev\build\dev-1234567
+== generator (records as code, frozen lock)
+BUILD OK x
+plugin SkipTracer.esm sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa from=generator
+== compile 18 script(s)
+== script closure
+CLOSURE OK named=13 sources=18 pex=18 external=0
+== debug records gate (section 2.6, TP-35)
+RELEASE GATE OK quests=12 testQuests=1 debugMode=0/0 scripts=18
+== Archive2 Main
+== archive read-back Main
+BUILD OK dev-1234567 (dev build: no zip; zips come from a tag) package=E:\SkipTracerDev\build\dev-1234567\package

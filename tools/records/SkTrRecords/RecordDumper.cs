@@ -43,6 +43,8 @@ public static class RecordDumper
         foreach (var n in mod.Npcs) Add(DumpNpc(n), n);
         foreach (var tm in mod.TerminalMenus) Add(DumpTerminalMenu(tm), tm);
         foreach (var t in mod.Terminals) Add(DumpTerminal(t), t);
+        foreach (var l in mod.LeveledNpcs) Add(DumpLeveledNpc(l), l);
+        foreach (var o in mod.Outfits) Add(DumpOutfit(o), o);
         // Anything else in the file is reported by kind so the diff check flags it (E_RECORD_EXTRA).
         foreach (var r in mod.EnumerateMajorRecords())
             if (!known.Contains(r.FormKey)) records.Add(Head(r.GetType().Name.Replace("BinaryOverlay", ""), r));
@@ -285,5 +287,28 @@ public static class RecordDumper
         o["name"] = Text(t.Name);
         o["menu"] = Link(t.Menu);
         return o;
+    }
+
+    static JsonObject DumpLeveledNpc(ILeveledNpcGetter l)
+    {
+        var o = Head("LeveledNpc", l);
+        o["chanceNone"] = l.ChanceNone;
+        o["maxCount"] = (int)l.MaxCount;
+        o["flags"] = Plan.FlagNames(l.Flags);
+        o["entries"] = new JsonArray((l.Entries ?? (IReadOnlyList<ILeveledNpcEntryGetter>)Array.Empty<ILeveledNpcEntryGetter>()).Select(e => (JsonNode)new JsonObject
+        {
+            ["reference"] = Link(e.Reference),
+            ["level"] = (int)e.Level,
+            ["count"] = (int)e.Count,
+            ["chanceNone"] = (int)Math.Round(e.ChanceNone.Value * 100.0),
+        }).ToArray());
+        return o;
+    }
+
+    static JsonObject DumpOutfit(IOutfitGetter o)
+    {
+        var d = Head("Outfit", o);
+        d["items"] = new JsonArray((o.Items ?? (IReadOnlyList<IFormLinkGetter<IOutfitTargetGetter>>)Array.Empty<IFormLinkGetter<IOutfitTargetGetter>>()).Select(i => Link(i)).ToArray());
+        return d;
     }
 }

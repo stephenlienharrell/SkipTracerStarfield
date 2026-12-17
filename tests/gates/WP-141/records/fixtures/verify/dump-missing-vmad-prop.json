@@ -469,6 +469,95 @@
     }
    ],
    "setParentQuestStage": null
+  },
+  {
+   "kind": "LeveledNpc",
+   "editorId": "SkTr_Example_LL_Crew",
+   "formId": "000812",
+   "chanceNone": 0.0,
+   "maxCount": 0,
+   "flags": [
+    "CalculateFromAllLevelsLessThanOrEqualPlayer"
+   ],
+   "entries": [
+    {
+     "reference": "1691E5:Starfield.esm",
+     "level": 1,
+     "count": 1,
+     "chanceNone": 0
+    },
+    {
+     "reference": "1691E3:Starfield.esm",
+     "level": 1,
+     "count": 1,
+     "chanceNone": 0
+    },
+    {
+     "reference": "000813:SkipTracer.esp",
+     "level": 5,
+     "count": 1,
+     "chanceNone": 0
+    }
+   ]
+  },
+  {
+   "kind": "LeveledNpc",
+   "editorId": "SkTr_Example_LL_CrewNested",
+   "formId": "000813",
+   "chanceNone": 10.0,
+   "maxCount": 2,
+   "flags": [],
+   "entries": [
+    {
+     "reference": "1691E5:Starfield.esm",
+     "level": 1,
+     "count": 2,
+     "chanceNone": 25
+    }
+   ]
+  },
+  {
+   "kind": "Npc",
+   "editorId": "SkTr_Example_Npc_FromList",
+   "formId": "000814",
+   "name": null,
+   "shortName": null,
+   "race": "00347D:Starfield.esm",
+   "template": "000812:SkipTracer.esp",
+   "useTemplateActors": [
+    "AiData",
+    "AiPackages",
+    "AttackData",
+    "BaseData",
+    "DefPackList",
+    "Inventory",
+    "ModelOrAnimation",
+    "Script",
+    "SpellList",
+    "Stats",
+    "Traits"
+   ],
+   "copyFrom": null,
+   "flags": [],
+   "factions": [
+    {
+     "faction": "000809:SkipTracer.esp",
+     "rank": 0
+    }
+   ],
+   "keywords": [
+    "000807:SkipTracer.esp"
+   ],
+   "voice": null
+  },
+  {
+   "kind": "Outfit",
+   "editorId": "SkTr_Example_Outfit_Crew",
+   "formId": "000815",
+   "items": [
+    "22766B:Starfield.esm",
+    "322256:Starfield.esm"
+   ]
   }
  ]
 }

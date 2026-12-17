@@ -1,0 +1,96 @@
+{
+ "format": "sktr-wp044-harness-controls/1",
+ "note": "Positive controls of tools/gates/wp-044/check-harness.mjs --controls: one committed edit each of the harness spec (yamlEdit) or script (pscEdit), first occurrence. Each must be flagged with its expect code; 'clean' must pass.",
+ "fixtures": [
+  {
+   "id": "lock-id",
+   "expect": "E_LOCK_ID",
+   "why": "a harness id off by one from the lock",
+   "yamlEdit": {
+    "find": "{name: NpcT2FleetId, type: int, value: 2830}",
+    "replace": "{name: NpcT2FleetId, type: int, value: 2831}"
+   }
+  },
+  {
+   "id": "armor",
+   "expect": "E_ARMOR",
+   "why": "the Fleet suit id is not the outfit's item",
+   "yamlEdit": {
+    "find": "{name: ArmorFleetId, type: int, value: 2019437}",
+    "replace": "{name: ArmorFleetId, type: int, value: 2019436}"
+   }
+  },
+  {
+   "id": "props-order",
+   "expect": "E_PROPS",
+   "why": "a property the script does not declare",
+   "yamlEdit": {
+    "find": "          - {name: TestQuestId, type: int, value: 2833}",
+    "replace": "          - {name: TestQuestId, type: int, value: 2833}\n          - {name: Zspare, type: int, value: 0}"
+   }
+  },
+  {
+   "id": "plugin-start",
+   "expect": "E_PLUGIN",
+   "why": "the harness quest not start-game enabled",
+   "yamlEdit": {
+    "find": "    flags: [StartGameEnabled]",
+    "replace": "    flags: []"
+   }
+  },
+  {
+   "id": "no-cleanup",
+   "expect": "E_CALLS",
+   "why": "the script never cleans up",
+   "pscEdit": {
+    "find": "Int removed = gs.CleanupAll()",
+    "replace": "Int removed = 0"
+   }
+  },
+  {
+   "id": "no-tier2-fleet",
+   "expect": "E_CALLS",
+   "why": "slot 3 spawns tier 1 instead of tier 2 Fleet",
+   "pscEdit": {
+    "find": "tiers[3] = gs.TIER_2",
+    "replace": "tiers[3] = gs.TIER_1"
+   }
+  },
+  {
+   "id": "ui",
+   "expect": "E_UI",
+   "why": "a Debug.Notification (not console-safe)",
+   "pscEdit": {
+    "find": "Function Line(String s)\n",
+    "replace": "Function Line(String s)\n\tDebug.Notification(s)\n"
+   }
+  },
+  {
+   "id": "fail-word",
+   "expect": "E_FAIL_WORD",
+   "why": "a string literal with the failure word",
+   "pscEdit": {
+    "find": "Return \"no\"",
+    "replace": "Return \"FAIL\""
+   }
+  },
+  {
+   "id": "done",
+   "expect": "E_DONE",
+   "why": "the DONE line changed",
+   "pscEdit": {
+    "find": "Line(\"SKTR|DONE|H044|slots=\" + SLOTS",
+    "replace": "Line(\"SKTR|DONE|H44|slots=\" + SLOTS"
+   }
+  },
+  {
+   "id": "clean",
+   "expect": "pass",
+   "why": "negative control: a comment edit",
+   "pscEdit": {
+    "find": "; control: slot 0 is filled",
+    "replace": "; control:  slot 0 is filled"
+   }
+  }
+ ]
+}

@@ -42,6 +42,13 @@ class PlacedNpc(unittest.TestCase):
     def test_top_level_placed_actor_is_refused(self):
         self.assertIn("E_PLACED_REF", codes_of([{"kind": "PlacedNpc", "editorId": "SkTr_W_A", "base": "000001:Starfield.esm"}]))
 
+    def test_placed_object_may_stand_on_our_book(self):
+        book = {"kind": "Book", "editorId": "SkTr_W_B", "text": "x", "copyFrom": "1CCFB0:Starfield.esm"}
+        self.assertEqual(codes_of([book, cell({"editorId": "SkTr_W_S", "base": "SkTr_W_B", "persistent": True})]), [])
+
+    def test_placed_object_may_not_stand_on_our_npc(self):
+        self.assertIn("E_REF_KIND", codes_of([NPC, cell({"editorId": "SkTr_W_S", "base": "SkTr_W_Npc"})]))
+
     def test_unknown_ref_kind_is_refused(self):
         self.assertIn("E_KIND", codes_of([cell({"kind": "Door", "editorId": "SkTr_W_A", "base": "000001:Starfield.esm"})]))
 

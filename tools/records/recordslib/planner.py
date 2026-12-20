@@ -933,8 +933,9 @@ class Planner:
             flags.append("Persistent")
         if self.boolean(w, s.get("initiallyDisabled"), "initiallyDisabled"):
             flags.append("InitiallyDisabled")
-        # PlacedObject bases: our Terminal or a vanilla base; PlacedNpc bases: our Npc or a vanilla NPC (WP-012).
-        base_kinds = ("Npc",) if kind == "PlacedNpc" else ("Terminal",)
+        # PlacedObject bases: our Terminal or Book (a slate on a shelf, WP-012) or a vanilla base; PlacedNpc bases: our
+        # Npc or a vanilla NPC (WP-012).
+        base_kinds = ("Npc",) if kind == "PlacedNpc" else ("Terminal", "Book")
         return {"cell": self.ref(w, parent, "cell", ("Cell",), nullable=False),
                 "base": self.ref(w, s.get("base"), "base", base_kinds, nullable=False),
                 "position": self.vec3(w, s.get("position"), "position", (0.0, 0.0, 0.0)),

@@ -1,0 +1,20 @@
+E:\SkipTracerDev\repo\tests\gates\WP-006\bor\wp006_runs.py:23: SyntaxWarning: invalid escape sequence '\D'
+  enabled MO2 mods or Stock Game\Data); with --log (or the live harness user log if it exists) it also reads
+mod organizer done
+bat=coc SkTr_TestCell
+command=E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run -e "Starfield (dev)"
+started_utc=2026-12-20T19:26:17.092Z
+game_started_s=4.6
+game_exit_s=941.5
+finished_utc=2026-12-20T19:42:01.418Z
+exit_reason=SELF
+log_done=0
+log_pass=13
+log_fail=0
+restored_utc=2026-12-20T19:42:01.515Z
+restore_ok=yes
+overwrite_after=EMPTY
+EXIT_REASON=SELF
+== session term (HOLD, coc SkTr_TestCell)
+   exit=1
+RUNS STOPPED at term (exit 1)

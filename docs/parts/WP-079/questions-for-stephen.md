@@ -110,7 +110,7 @@ The narrative says the *Sworn* target (a quartermaster running stolen Aurora out
 Options: (a) Corwin Ashe is the target (and the kit comes from someone else); (b) Corwin Ashe hands out the kit, and the target needs a name and dossier (Claude drafts); (c) the target stays unnamed (the objectives already say "the target").
 Rows: the `SkTr_Story_Sworn` objectives (they say "the target").
 
-**Answered 2026-12-20 (Stephen):** (b) Corwin Ashe hands out the kit; the target is Hollis Vane, dossier `SkTr_TXT_Story_Sworn_Dossier`.
+**Answered 2026-12-20 (Stephen):** (b) Corwin Ashe hands out the kit; the target is Halden Vane, dossier `SkTr_TXT_Story_Sworn_Dossier`.
 
 ## Q-12 The escort captain's slate in *Big Score*
 

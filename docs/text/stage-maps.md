@@ -10,7 +10,7 @@ Lines are `docs/dialogue-index.csv` line keys; texts are rows of `docs/text/data
 
 | Stage | Beat | Lines | Texts |
 |---|---|---|---|
-| 10 | offered at HQ by Agent No. 1 after The Starjacker (or at mod start if done, G-15); Plumb is introduced in the same scene (Q-18 a); the target's dossier slate (Hollis Vane, Q-11 b) | AgentNo1_a1, AgentNo1_a2, Roach_r1 | SkTr_TXT_Story_Sworn_S010_Obj1, SkTr_TXT_Story_Sworn_S010_Log, SkTr_TXT_Story_Sworn_Dossier |
+| 10 | offered at HQ by Agent No. 1 after The Starjacker (or at mod start if done, G-15); Plumb is introduced in the same scene (Q-18 a); the target's dossier slate (Halden Vane, Q-11 b) | AgentNo1_a1, AgentNo1_a2, Roach_r1 | SkTr_TXT_Story_Sworn_S010_Obj1, SkTr_TXT_Story_Sworn_S010_Log, SkTr_TXT_Story_Sworn_Dossier |
 | 20 | accept: W1 (or W1-F on a Fleet-ending save) confirm; vanilla bounty under 15,000 cleared | - | SkTr_TXT_Warn_W1_Sworn, SkTr_TXT_Warn_W1_MantisLine, SkTr_TXT_Warn_W1F_SwornFleetEnding, SkTr_TXT_Warn_W1F_RoomLine |
 | 30 | contract in progress: Plumb on comms, scanner deduction | Plumb_s1, Plumb_s2, Plumb_s3, Plumb_s4, Plumb_s5, Plumb_s6, PLAYER_Plumb_s9, PLAYER_Plumb_s10 | SkTr_TXT_Story_Sworn_S030_Obj1 |
 | 40 | target found in the crowd | Plumb_s7 | SkTr_TXT_Story_Sworn_S040_Obj1, SkTr_TXT_Story_Sworn_S040_Log |

@@ -1,0 +1,199 @@
+{
+ "format": "sktr-wp013-answer/1",
+ "answer": "Yes",
+ "failed": {},
+ "singleSource": [],
+ "fired": {
+  "HOMESHIPSET": 5,
+  "KILL": 5,
+  "TELEPORT": 203,
+  "LOCCHANGE": 206,
+  "LOADGAME": 20,
+  "GRAVJUMP": 23,
+  "LANDING": 23,
+  "TAKEOFF": 20,
+  "DOCK": 43,
+  "SHIPEXIT": 43,
+  "UNDOCK": 40,
+  "BUYSHIP": 1,
+  "SHIPKILL": 1,
+  "CRIMEGOLD": 1
+ },
+ "kinds": {
+  "buy": {
+   "n": 1,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "homeship"
+   ]
+  },
+  "capture": {
+   "n": 1,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "homeship"
+   ]
+  },
+  "crime": {
+   "n": 1,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "crime"
+   ]
+  },
+  "cydonia": {
+   "n": 20,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "loc",
+    "teleport"
+   ]
+  },
+  "dock-ship": {
+   "n": 20,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "dock",
+    "teleport"
+   ]
+  },
+  "dock-station": {
+   "n": 23,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "dock",
+    "teleport"
+   ]
+  },
+  "fleetkill": {
+   "n": 1,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "kill"
+   ]
+  },
+  "ft-interior": {
+   "n": 20,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "loc",
+    "teleport"
+   ]
+  },
+  "ft-ship": {
+   "n": 40,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "loc",
+    "teleport"
+   ]
+  },
+  "gravjump": {
+   "n": 23,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "jump",
+    "loc"
+   ]
+  },
+  "landing": {
+   "n": 23,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "landing",
+    "loc"
+   ]
+  },
+  "lift": {
+   "n": 20,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "loc",
+    "teleport"
+   ]
+  },
+  "load": {
+   "n": 20,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "load",
+    "loc"
+   ]
+  },
+  "loaddoor": {
+   "n": 20,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "loc",
+    "teleport"
+   ]
+  },
+  "switchback": {
+   "n": 1,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "homeship"
+   ]
+  },
+  "takeoff": {
+   "n": 20,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "loc",
+    "takeoff"
+   ]
+  },
+  "undock-ship": {
+   "n": 20,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "teleport",
+    "undock"
+   ]
+  },
+  "undock-station": {
+   "n": 20,
+   "miss": 0,
+   "dup": 0,
+   "reasons": [
+    "teleport",
+    "undock"
+   ]
+  }
+ },
+ "wait": {
+  "waitna": {
+   "place": "na",
+   "universalHours1": 1.0333200000000016,
+   "localHours1": 0.019999999999999574,
+   "universalHours26": 26.088888,
+   "timer24": 1,
+   "waitEvents": 0
+  },
+  "waitslow": {
+   "place": "slow",
+   "universalHours1": 1.0333200000000016,
+   "localHours1": 0.03999999999999915,
+   "universalHours26": 26.088888,
+   "timer24": 1,
+   "waitEvents": 0
+  }
+ }
+}

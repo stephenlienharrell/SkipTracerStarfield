@@ -1,0 +1,1136 @@
+[12:00:00] SKTR|DRIVER|start mode=PLAY session=play when=load waited=1.0 place=na cell=[Cell < (1)>] rt=100.000 gt=1.500000
+[12:00:00] SKTR|TRIAL|kind=gravjump n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=100.000 gt=1.500000
+[12:00:05] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=1 rt=105.000 gt=1.501157
+[12:00:05] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=2 rt=105.200 gt=1.501204
+[12:00:05] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=3 rt=105.400 gt=1.501250
+[12:00:07] SKTR|WAKE|n=1 reasons=loc+jump bounty=0 price=0 rt=107.600 gt=1.501759
+[12:00:27] SKTR|TRIAL|kind=ft-ship n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=127.600 gt=1.506389
+[12:00:32] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=4 rt=132.600 gt=1.507546
+[12:00:32] SKTR|EV|LOCCHANGE|old=a new=b src=na e=5 rt=132.800 gt=1.507593
+[12:00:35] SKTR|WAKE|n=2 reasons=loc+teleport bounty=0 price=0 rt=135.000 gt=1.508102
+[12:00:55] SKTR|TRIAL|kind=landing n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=155.000 gt=1.512731
+[12:01:00] SKTR|EV|LANDING|complete=false src=current e=6 rt=160.000 gt=1.513889
+[12:01:00] SKTR|EV|LANDING|complete=true src=current e=7 rt=160.200 gt=1.513935
+[12:01:00] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=8 rt=160.400 gt=1.513981
+[12:01:02] SKTR|WAKE|n=3 reasons=loc+landing bounty=0 price=0 rt=162.600 gt=1.514491
+[12:01:22] SKTR|TRIAL|kind=takeoff n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=182.600 gt=1.519120
+[12:01:27] SKTR|EV|TAKEOFF|complete=false src=current e=9 rt=187.600 gt=1.520278
+[12:01:27] SKTR|EV|TAKEOFF|complete=true src=current e=10 rt=187.800 gt=1.520324
+[12:01:28] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=11 rt=188.000 gt=1.520370
+[12:01:30] SKTR|WAKE|n=4 reasons=loc+takeoff bounty=0 price=0 rt=190.200 gt=1.520880
+[12:01:50] SKTR|TRIAL|kind=dock-station n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=210.200 gt=1.525509
+[12:01:55] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=12 rt=215.200 gt=1.526667
+[12:01:55] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=13 rt=215.400 gt=1.526713
+[12:01:55] SKTR|EV|SHIPEXIT|ship=x src=na e=14 rt=215.600 gt=1.526759
+[12:01:55] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=15 rt=215.800 gt=1.526806
+[12:01:58] SKTR|WAKE|n=5 reasons=dock+teleport bounty=0 price=0 rt=218.000 gt=1.527315
+[12:02:18] SKTR|TRIAL|kind=undock-station n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=238.000 gt=1.531944
+[12:02:23] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=16 rt=243.000 gt=1.533102
+[12:02:23] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=17 rt=243.200 gt=1.533148
+[12:02:23] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=18 rt=243.400 gt=1.533194
+[12:02:25] SKTR|WAKE|n=6 reasons=undock+teleport bounty=0 price=0 rt=245.600 gt=1.533704
+[12:02:45] SKTR|TRIAL|kind=dock-ship n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=265.600 gt=1.538333
+[12:02:50] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=19 rt=270.600 gt=1.539491
+[12:02:50] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=20 rt=270.800 gt=1.539537
+[12:02:51] SKTR|EV|SHIPEXIT|ship=x src=na e=21 rt=271.000 gt=1.539583
+[12:02:51] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=22 rt=271.200 gt=1.539630
+[12:02:53] SKTR|WAKE|n=7 reasons=dock+teleport bounty=0 price=0 rt=273.400 gt=1.540139
+[12:03:13] SKTR|TRIAL|kind=undock-ship n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=293.400 gt=1.544769
+[12:03:18] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=23 rt=298.400 gt=1.545926
+[12:03:18] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=24 rt=298.600 gt=1.545972
+[12:03:18] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=25 rt=298.800 gt=1.546019
+[12:03:20] SKTR|WAKE|n=8 reasons=undock+teleport bounty=0 price=0 rt=301.000 gt=1.546528
+[12:03:40] SKTR|TRIAL|kind=loaddoor n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=321.000 gt=1.551157
+[12:03:45] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=26 rt=326.000 gt=1.552315
+[12:03:46] SKTR|EV|LOCCHANGE|old=a new=b src=na e=27 rt=326.200 gt=1.552361
+[12:03:48] SKTR|WAKE|n=9 reasons=loc+teleport bounty=0 price=0 rt=328.400 gt=1.552870
+[12:04:08] SKTR|TRIAL|kind=cydonia n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=348.400 gt=1.557500
+[12:04:13] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=28 rt=353.400 gt=1.558657
+[12:04:15] SKTR|WAKE|n=10 reasons=teleport bounty=0 price=0 rt=355.600 gt=1.559167
+[12:04:35] SKTR|TRIAL|kind=lift n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=375.600 gt=1.563796
+[12:04:40] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=29 rt=380.600 gt=1.564954
+[12:04:40] SKTR|EV|LOCCHANGE|old=a new=b src=na e=30 rt=380.800 gt=1.565000
+[12:04:42] SKTR|WAKE|n=11 reasons=loc+teleport bounty=0 price=0 rt=383.000 gt=1.565509
+[12:05:02] SKTR|TRIAL|kind=gravjump n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=403.000 gt=1.570139
+[12:05:07] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=31 rt=408.000 gt=1.571296
+[12:05:08] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=32 rt=408.200 gt=1.571343
+[12:05:08] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=33 rt=408.400 gt=1.571389
+[12:05:08] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=34 rt=408.600 gt=1.571435
+[12:05:10] SKTR|WAKE|n=12 reasons=loc+jump bounty=0 price=0 rt=410.800 gt=1.571944
+[12:05:30] SKTR|TRIAL|kind=ft-ship n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=430.800 gt=1.576574
+[12:05:35] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=35 rt=435.800 gt=1.577731
+[12:05:35] SKTR|EV|LOCCHANGE|old=a new=b src=na e=36 rt=436.000 gt=1.577778
+[12:05:38] SKTR|WAKE|n=13 reasons=loc+teleport bounty=0 price=0 rt=438.200 gt=1.578287
+[12:05:58] SKTR|TRIAL|kind=landing n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=458.200 gt=1.582917
+[12:06:03] SKTR|EV|LANDING|complete=false src=current e=37 rt=463.200 gt=1.584074
+[12:06:03] SKTR|EV|LANDING|complete=true src=current e=38 rt=463.400 gt=1.584120
+[12:06:03] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=39 rt=463.600 gt=1.584167
+[12:06:05] SKTR|WAKE|n=14 reasons=loc+landing bounty=0 price=0 rt=465.800 gt=1.584676
+[12:06:25] SKTR|TRIAL|kind=takeoff n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=485.800 gt=1.589306
+[12:06:30] SKTR|EV|TAKEOFF|complete=false src=current e=40 rt=490.800 gt=1.590463
+[12:06:30] SKTR|EV|TAKEOFF|complete=true src=current e=41 rt=491.000 gt=1.590509
+[12:06:31] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=42 rt=491.200 gt=1.590556
+[12:06:33] SKTR|WAKE|n=15 reasons=loc+takeoff bounty=0 price=0 rt=493.400 gt=1.591065
+[12:06:53] SKTR|TRIAL|kind=dock-station n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=513.400 gt=1.595694
+[12:06:58] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=43 rt=518.400 gt=1.596852
+[12:06:58] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=44 rt=518.600 gt=1.596898
+[12:06:58] SKTR|EV|SHIPEXIT|ship=x src=na e=45 rt=518.800 gt=1.596944
+[12:06:58] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=46 rt=519.000 gt=1.596991
+[12:07:01] SKTR|WAKE|n=16 reasons=dock+teleport bounty=0 price=0 rt=521.200 gt=1.597500
+[12:07:21] SKTR|TRIAL|kind=undock-station n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=541.200 gt=1.602130
+[12:07:26] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=47 rt=546.200 gt=1.603287
+[12:07:26] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=48 rt=546.400 gt=1.603333
+[12:07:26] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=49 rt=546.600 gt=1.603380
+[12:07:28] SKTR|WAKE|n=17 reasons=undock+teleport bounty=0 price=0 rt=548.800 gt=1.603889
+[12:07:48] SKTR|TRIAL|kind=dock-ship n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=568.800 gt=1.608519
+[12:07:53] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=50 rt=573.800 gt=1.609676
+[12:07:53] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=51 rt=574.000 gt=1.609722
+[12:07:54] SKTR|EV|SHIPEXIT|ship=x src=na e=52 rt=574.200 gt=1.609769
+[12:07:54] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=53 rt=574.400 gt=1.609815
+[12:07:56] SKTR|WAKE|n=18 reasons=dock+teleport bounty=0 price=0 rt=576.600 gt=1.610324
+[12:08:16] SKTR|TRIAL|kind=undock-ship n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=596.600 gt=1.614954
+[12:08:21] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=54 rt=601.600 gt=1.616111
+[12:08:21] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=55 rt=601.800 gt=1.616157
+[12:08:21] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=56 rt=602.000 gt=1.616204
+[12:08:24] SKTR|WAKE|n=19 reasons=undock+teleport bounty=0 price=0 rt=604.200 gt=1.616713
+[12:08:44] SKTR|TRIAL|kind=loaddoor n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=624.200 gt=1.621343
+[12:08:49] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=57 rt=629.200 gt=1.622500
+[12:08:49] SKTR|EV|LOCCHANGE|old=a new=b src=na e=58 rt=629.400 gt=1.622546
+[12:08:51] SKTR|WAKE|n=20 reasons=loc+teleport bounty=0 price=0 rt=631.600 gt=1.623056
+[12:09:11] SKTR|TRIAL|kind=cydonia n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=651.600 gt=1.627685
+[12:09:16] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=59 rt=656.600 gt=1.628843
+[12:09:18] SKTR|WAKE|n=21 reasons=teleport bounty=0 price=0 rt=658.800 gt=1.629352
+[12:09:38] SKTR|TRIAL|kind=lift n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=678.800 gt=1.633981
+[12:09:43] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=60 rt=683.800 gt=1.635139
+[12:09:43] SKTR|EV|LOCCHANGE|old=a new=b src=na e=61 rt=684.000 gt=1.635185
+[12:09:46] SKTR|WAKE|n=22 reasons=loc+teleport bounty=0 price=0 rt=686.200 gt=1.635694
+[12:10:06] SKTR|TRIAL|kind=gravjump n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=706.200 gt=1.640324
+[12:10:11] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=62 rt=711.200 gt=1.641481
+[12:10:11] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=63 rt=711.400 gt=1.641528
+[12:10:11] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=64 rt=711.600 gt=1.641574
+[12:10:11] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=65 rt=711.800 gt=1.641620
+[12:10:14] SKTR|WAKE|n=23 reasons=loc+jump bounty=0 price=0 rt=714.000 gt=1.642130
+[12:10:34] SKTR|TRIAL|kind=ft-ship n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=734.000 gt=1.646759
+[12:10:39] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=66 rt=739.000 gt=1.647917
+[12:10:39] SKTR|EV|LOCCHANGE|old=a new=b src=na e=67 rt=739.200 gt=1.647963
+[12:10:41] SKTR|WAKE|n=24 reasons=loc+teleport bounty=0 price=0 rt=741.400 gt=1.648472
+[12:11:01] SKTR|TRIAL|kind=landing n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=761.400 gt=1.653102
+[12:11:06] SKTR|EV|LANDING|complete=false src=current e=68 rt=766.400 gt=1.654259
+[12:11:06] SKTR|EV|LANDING|complete=true src=current e=69 rt=766.600 gt=1.654306
+[12:11:06] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=70 rt=766.800 gt=1.654352
+[12:11:09] SKTR|WAKE|n=25 reasons=loc+landing bounty=0 price=0 rt=769.000 gt=1.654861
+[12:11:29] SKTR|TRIAL|kind=takeoff n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=789.000 gt=1.659491
+[12:11:34] SKTR|EV|TAKEOFF|complete=false src=current e=71 rt=794.000 gt=1.660648
+[12:11:34] SKTR|EV|TAKEOFF|complete=true src=current e=72 rt=794.200 gt=1.660694
+[12:11:34] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=73 rt=794.400 gt=1.660741
+[12:11:36] SKTR|WAKE|n=26 reasons=loc+takeoff bounty=0 price=0 rt=796.600 gt=1.661250
+[12:11:56] SKTR|TRIAL|kind=dock-station n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=816.600 gt=1.665880
+[12:12:01] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=74 rt=821.600 gt=1.667037
+[12:12:01] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=75 rt=821.800 gt=1.667083
+[12:12:02] SKTR|EV|SHIPEXIT|ship=x src=na e=76 rt=822.000 gt=1.667130
+[12:12:02] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=77 rt=822.200 gt=1.667176
+[12:12:04] SKTR|WAKE|n=27 reasons=dock+teleport bounty=0 price=0 rt=824.400 gt=1.667685
+[12:12:24] SKTR|TRIAL|kind=undock-station n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=844.400 gt=1.672315
+[12:12:29] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=78 rt=849.400 gt=1.673472
+[12:12:29] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=79 rt=849.600 gt=1.673519
+[12:12:29] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=80 rt=849.800 gt=1.673565
+[12:12:32] SKTR|WAKE|n=28 reasons=undock+teleport bounty=0 price=0 rt=852.000 gt=1.674074
+[12:12:52] SKTR|TRIAL|kind=dock-ship n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=872.000 gt=1.678704
+[12:12:57] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=81 rt=877.000 gt=1.679861
+[12:12:57] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=82 rt=877.200 gt=1.679907
+[12:12:57] SKTR|EV|SHIPEXIT|ship=x src=na e=83 rt=877.400 gt=1.679954
+[12:12:57] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=84 rt=877.600 gt=1.680000
+[12:12:59] SKTR|WAKE|n=29 reasons=dock+teleport bounty=0 price=0 rt=879.800 gt=1.680509
+[12:13:19] SKTR|TRIAL|kind=undock-ship n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=899.800 gt=1.685139
+[12:13:24] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=85 rt=904.800 gt=1.686296
+[12:13:25] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=86 rt=905.000 gt=1.686343
+[12:13:25] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=87 rt=905.200 gt=1.686389
+[12:13:27] SKTR|WAKE|n=30 reasons=undock+teleport bounty=0 price=0 rt=907.400 gt=1.686898
+[12:13:47] SKTR|TRIAL|kind=loaddoor n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=927.400 gt=1.691528
+[12:13:52] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=88 rt=932.400 gt=1.692685
+[12:13:52] SKTR|EV|LOCCHANGE|old=a new=b src=na e=89 rt=932.600 gt=1.692731
+[12:13:54] SKTR|WAKE|n=31 reasons=loc+teleport bounty=0 price=0 rt=934.800 gt=1.693241
+[12:14:14] SKTR|TRIAL|kind=cydonia n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=954.800 gt=1.697870
+[12:14:19] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=90 rt=959.800 gt=1.699028
+[12:14:22] SKTR|WAKE|n=32 reasons=teleport bounty=0 price=0 rt=962.000 gt=1.699537
+[12:14:42] SKTR|TRIAL|kind=lift n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=982.000 gt=1.704167
+[12:14:47] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=91 rt=987.000 gt=1.705324
+[12:14:47] SKTR|EV|LOCCHANGE|old=a new=b src=na e=92 rt=987.200 gt=1.705370
+[12:14:49] SKTR|WAKE|n=33 reasons=loc+teleport bounty=0 price=0 rt=989.400 gt=1.705880
+[12:15:09] SKTR|TRIAL|kind=gravjump n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1009.400 gt=1.710509
+[12:15:14] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=93 rt=1014.400 gt=1.711667
+[12:15:14] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=94 rt=1014.600 gt=1.711713
+[12:15:14] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=95 rt=1014.800 gt=1.711759
+[12:15:15] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=96 rt=1015.000 gt=1.711806
+[12:15:17] SKTR|WAKE|n=34 reasons=loc+jump bounty=0 price=0 rt=1017.200 gt=1.712315
+[12:15:37] SKTR|TRIAL|kind=ft-ship n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1037.200 gt=1.716944
+[12:15:42] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=97 rt=1042.200 gt=1.718102
+[12:15:42] SKTR|EV|LOCCHANGE|old=a new=b src=na e=98 rt=1042.400 gt=1.718148
+[12:15:44] SKTR|WAKE|n=35 reasons=loc+teleport bounty=0 price=0 rt=1044.600 gt=1.718657
+[12:16:04] SKTR|TRIAL|kind=landing n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1064.600 gt=1.723287
+[12:16:09] SKTR|EV|LANDING|complete=false src=current e=99 rt=1069.600 gt=1.724444
+[12:16:09] SKTR|EV|LANDING|complete=true src=current e=100 rt=1069.800 gt=1.724491
+[12:16:10] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=101 rt=1070.000 gt=1.724537
+[12:16:12] SKTR|WAKE|n=36 reasons=loc+landing bounty=0 price=0 rt=1072.200 gt=1.725046
+[12:16:32] SKTR|TRIAL|kind=takeoff n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1092.200 gt=1.729676
+[12:16:37] SKTR|EV|TAKEOFF|complete=false src=current e=102 rt=1097.200 gt=1.730833
+[12:16:37] SKTR|EV|TAKEOFF|complete=true src=current e=103 rt=1097.400 gt=1.730880
+[12:16:37] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=104 rt=1097.600 gt=1.730926
+[12:16:39] SKTR|WAKE|n=37 reasons=loc+takeoff bounty=0 price=0 rt=1099.800 gt=1.731435
+[12:16:59] SKTR|TRIAL|kind=dock-station n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1119.800 gt=1.736065
+[12:17:04] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=105 rt=1124.800 gt=1.737222
+[12:17:05] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=106 rt=1125.000 gt=1.737269
+[12:17:05] SKTR|EV|SHIPEXIT|ship=x src=na e=107 rt=1125.200 gt=1.737315
+[12:17:05] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=108 rt=1125.400 gt=1.737361
+[12:17:07] SKTR|WAKE|n=38 reasons=dock+teleport bounty=0 price=0 rt=1127.600 gt=1.737870
+[12:17:27] SKTR|TRIAL|kind=undock-station n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1147.600 gt=1.742500
+[12:17:32] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=109 rt=1152.600 gt=1.743657
+[12:17:32] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=110 rt=1152.800 gt=1.743704
+[12:17:33] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=111 rt=1153.000 gt=1.743750
+[12:17:35] SKTR|WAKE|n=39 reasons=undock+teleport bounty=0 price=0 rt=1155.200 gt=1.744259
+[12:17:55] SKTR|TRIAL|kind=dock-ship n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1175.200 gt=1.748889
+[12:18:00] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=112 rt=1180.200 gt=1.750046
+[12:18:00] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=113 rt=1180.400 gt=1.750093
+[12:18:00] SKTR|EV|SHIPEXIT|ship=x src=na e=114 rt=1180.600 gt=1.750139
+[12:18:00] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=115 rt=1180.800 gt=1.750185
+[12:18:03] SKTR|WAKE|n=40 reasons=dock+teleport bounty=0 price=0 rt=1183.000 gt=1.750694
+[12:18:23] SKTR|TRIAL|kind=undock-ship n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1203.000 gt=1.755324
+[12:18:28] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=116 rt=1208.000 gt=1.756481
+[12:18:28] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=117 rt=1208.200 gt=1.756528
+[12:18:28] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=118 rt=1208.400 gt=1.756574
+[12:18:30] SKTR|WAKE|n=41 reasons=undock+teleport bounty=0 price=0 rt=1210.600 gt=1.757083
+[12:18:50] SKTR|TRIAL|kind=loaddoor n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1230.600 gt=1.761713
+[12:18:55] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=119 rt=1235.600 gt=1.762870
+[12:18:55] SKTR|EV|LOCCHANGE|old=a new=b src=na e=120 rt=1235.800 gt=1.762917
+[12:18:58] SKTR|WAKE|n=42 reasons=loc+teleport bounty=0 price=0 rt=1238.000 gt=1.763426
+[12:19:18] SKTR|TRIAL|kind=cydonia n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1258.000 gt=1.768056
+[12:19:23] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=121 rt=1263.000 gt=1.769213
+[12:19:25] SKTR|WAKE|n=43 reasons=teleport bounty=0 price=0 rt=1265.200 gt=1.769722
+[12:19:45] SKTR|TRIAL|kind=lift n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1285.200 gt=1.774352
+[12:19:50] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=122 rt=1290.200 gt=1.775509
+[12:19:50] SKTR|EV|LOCCHANGE|old=a new=b src=na e=123 rt=1290.400 gt=1.775556
+[12:19:52] SKTR|WAKE|n=44 reasons=loc+teleport bounty=0 price=0 rt=1292.600 gt=1.776065
+[12:20:12] SKTR|TRIAL|kind=gravjump n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1312.600 gt=1.780694
+[12:20:17] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=124 rt=1317.600 gt=1.781852
+[12:20:17] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=125 rt=1317.800 gt=1.781898
+[12:20:18] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=126 rt=1318.000 gt=1.781944
+[12:20:18] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=127 rt=1318.200 gt=1.781991
+[12:20:20] SKTR|WAKE|n=45 reasons=loc+jump bounty=0 price=0 rt=1320.400 gt=1.782500
+[12:20:40] SKTR|TRIAL|kind=ft-ship n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1340.400 gt=1.787130
+[12:20:45] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=128 rt=1345.400 gt=1.788287
+[12:20:45] SKTR|EV|LOCCHANGE|old=a new=b src=na e=129 rt=1345.600 gt=1.788333
+[12:20:47] SKTR|WAKE|n=46 reasons=loc+teleport bounty=0 price=0 rt=1347.800 gt=1.788843
+[12:21:07] SKTR|TRIAL|kind=landing n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1367.800 gt=1.793472
+[12:21:12] SKTR|EV|LANDING|complete=false src=current e=130 rt=1372.800 gt=1.794630
+[12:21:13] SKTR|EV|LANDING|complete=true src=current e=131 rt=1373.000 gt=1.794676
+[12:21:13] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=132 rt=1373.200 gt=1.794722
+[12:21:15] SKTR|WAKE|n=47 reasons=loc+landing bounty=0 price=0 rt=1375.400 gt=1.795231
+[12:21:35] SKTR|TRIAL|kind=takeoff n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1395.400 gt=1.799861
+[12:21:40] SKTR|EV|TAKEOFF|complete=false src=current e=133 rt=1400.400 gt=1.801019
+[12:21:40] SKTR|EV|TAKEOFF|complete=true src=current e=134 rt=1400.600 gt=1.801065
+[12:21:40] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=135 rt=1400.800 gt=1.801111
+[12:21:43] SKTR|WAKE|n=48 reasons=loc+takeoff bounty=0 price=0 rt=1403.000 gt=1.801620
+[12:22:03] SKTR|TRIAL|kind=dock-station n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1423.000 gt=1.806250
+[12:22:08] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=136 rt=1428.000 gt=1.807407
+[12:22:08] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=137 rt=1428.200 gt=1.807454
+[12:22:08] SKTR|EV|SHIPEXIT|ship=x src=na e=138 rt=1428.400 gt=1.807500
+[12:22:08] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=139 rt=1428.600 gt=1.807546
+[12:22:10] SKTR|WAKE|n=49 reasons=dock+teleport bounty=0 price=0 rt=1430.800 gt=1.808056
+[12:22:30] SKTR|TRIAL|kind=undock-station n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1450.800 gt=1.812685
+[12:22:35] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=140 rt=1455.800 gt=1.813843
+[12:22:36] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=141 rt=1456.000 gt=1.813889
+[12:22:36] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=142 rt=1456.200 gt=1.813935
+[12:22:38] SKTR|WAKE|n=50 reasons=undock+teleport bounty=0 price=0 rt=1458.400 gt=1.814444
+[12:22:58] SKTR|TRIAL|kind=dock-ship n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1478.400 gt=1.819074
+[12:23:03] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=143 rt=1483.400 gt=1.820231
+[12:23:03] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=144 rt=1483.600 gt=1.820278
+[12:23:03] SKTR|EV|SHIPEXIT|ship=x src=na e=145 rt=1483.800 gt=1.820324
+[12:23:04] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=146 rt=1484.000 gt=1.820370
+[12:23:06] SKTR|WAKE|n=51 reasons=dock+teleport bounty=0 price=0 rt=1486.200 gt=1.820880
+[12:23:26] SKTR|TRIAL|kind=undock-ship n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1506.200 gt=1.825509
+[12:23:31] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=147 rt=1511.200 gt=1.826667
+[12:23:31] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=148 rt=1511.400 gt=1.826713
+[12:23:31] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=149 rt=1511.600 gt=1.826759
+[12:23:33] SKTR|WAKE|n=52 reasons=undock+teleport bounty=0 price=0 rt=1513.800 gt=1.827269
+[12:23:53] SKTR|TRIAL|kind=loaddoor n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1533.800 gt=1.831898
+[12:23:58] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=150 rt=1538.800 gt=1.833056
+[12:23:59] SKTR|EV|LOCCHANGE|old=a new=b src=na e=151 rt=1539.000 gt=1.833102
+[12:24:01] SKTR|WAKE|n=53 reasons=loc+teleport bounty=0 price=0 rt=1541.200 gt=1.833611
+[12:24:21] SKTR|TRIAL|kind=cydonia n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1561.200 gt=1.838241
+[12:24:26] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=152 rt=1566.200 gt=1.839398
+[12:24:28] SKTR|WAKE|n=54 reasons=teleport bounty=0 price=0 rt=1568.400 gt=1.839907
+[12:24:48] SKTR|TRIAL|kind=lift n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1588.400 gt=1.844537
+[12:24:53] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=153 rt=1593.400 gt=1.845694
+[12:24:53] SKTR|EV|LOCCHANGE|old=a new=b src=na e=154 rt=1593.600 gt=1.845741
+[12:24:55] SKTR|WAKE|n=55 reasons=loc+teleport bounty=0 price=0 rt=1595.800 gt=1.846250
+[12:25:15] SKTR|TRIAL|kind=gravjump n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1615.800 gt=1.850880
+[12:25:20] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=155 rt=1620.800 gt=1.852037
+[12:25:21] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=156 rt=1621.000 gt=1.852083
+[12:25:21] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=157 rt=1621.200 gt=1.852130
+[12:25:21] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=158 rt=1621.400 gt=1.852176
+[12:25:23] SKTR|WAKE|n=56 reasons=loc+jump bounty=0 price=0 rt=1623.600 gt=1.852685
+[12:25:43] SKTR|TRIAL|kind=ft-ship n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1643.600 gt=1.857315
+[12:25:48] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=159 rt=1648.600 gt=1.858472
+[12:25:48] SKTR|EV|LOCCHANGE|old=a new=b src=na e=160 rt=1648.800 gt=1.858519
+[12:25:51] SKTR|WAKE|n=57 reasons=loc+teleport bounty=0 price=0 rt=1651.000 gt=1.859028
+[12:26:11] SKTR|TRIAL|kind=landing n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1671.000 gt=1.863657
+[12:26:16] SKTR|EV|LANDING|complete=false src=current e=161 rt=1676.000 gt=1.864815
+[12:26:16] SKTR|EV|LANDING|complete=true src=current e=162 rt=1676.200 gt=1.864861
+[12:26:16] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=163 rt=1676.400 gt=1.864907
+[12:26:18] SKTR|WAKE|n=58 reasons=loc+landing bounty=0 price=0 rt=1678.600 gt=1.865417
+[12:26:38] SKTR|TRIAL|kind=takeoff n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1698.600 gt=1.870046
+[12:26:43] SKTR|EV|TAKEOFF|complete=false src=current e=164 rt=1703.600 gt=1.871204
+[12:26:43] SKTR|EV|TAKEOFF|complete=true src=current e=165 rt=1703.800 gt=1.871250
+[12:26:44] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=166 rt=1704.000 gt=1.871296
+[12:26:46] SKTR|WAKE|n=59 reasons=loc+takeoff bounty=0 price=0 rt=1706.200 gt=1.871806
+[12:27:06] SKTR|TRIAL|kind=dock-station n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1726.200 gt=1.876435
+[12:27:11] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=167 rt=1731.200 gt=1.877593
+[12:27:11] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=168 rt=1731.400 gt=1.877639
+[12:27:11] SKTR|EV|SHIPEXIT|ship=x src=na e=169 rt=1731.600 gt=1.877685
+[12:27:11] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=170 rt=1731.800 gt=1.877731
+[12:27:14] SKTR|WAKE|n=60 reasons=dock+teleport bounty=0 price=0 rt=1734.000 gt=1.878241
+[12:27:34] SKTR|TRIAL|kind=undock-station n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1754.000 gt=1.882870
+[12:27:39] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=171 rt=1759.000 gt=1.884028
+[12:27:39] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=172 rt=1759.200 gt=1.884074
+[12:27:39] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=173 rt=1759.400 gt=1.884120
+[12:27:41] SKTR|WAKE|n=61 reasons=undock+teleport bounty=0 price=0 rt=1761.600 gt=1.884630
+[12:28:01] SKTR|TRIAL|kind=dock-ship n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1781.600 gt=1.889259
+[12:28:06] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=174 rt=1786.600 gt=1.890417
+[12:28:06] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=175 rt=1786.800 gt=1.890463
+[12:28:07] SKTR|EV|SHIPEXIT|ship=x src=na e=176 rt=1787.000 gt=1.890509
+[12:28:07] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=177 rt=1787.200 gt=1.890556
+[12:28:09] SKTR|WAKE|n=62 reasons=dock+teleport bounty=0 price=0 rt=1789.400 gt=1.891065
+[12:28:29] SKTR|TRIAL|kind=undock-ship n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1809.400 gt=1.895694
+[12:28:34] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=178 rt=1814.400 gt=1.896852
+[12:28:34] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=179 rt=1814.600 gt=1.896898
+[12:28:34] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=180 rt=1814.800 gt=1.896944
+[12:28:37] SKTR|WAKE|n=63 reasons=undock+teleport bounty=0 price=0 rt=1817.000 gt=1.897454
+[12:28:57] SKTR|TRIAL|kind=loaddoor n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1837.000 gt=1.902083
+[12:29:02] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=181 rt=1842.000 gt=1.903241
+[12:29:02] SKTR|EV|LOCCHANGE|old=a new=b src=na e=182 rt=1842.200 gt=1.903287
+[12:29:04] SKTR|WAKE|n=64 reasons=loc+teleport bounty=0 price=0 rt=1844.400 gt=1.903796
+[12:29:24] SKTR|TRIAL|kind=cydonia n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1864.400 gt=1.908426
+[12:29:29] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=183 rt=1869.400 gt=1.909583
+[12:29:31] SKTR|WAKE|n=65 reasons=teleport bounty=0 price=0 rt=1871.600 gt=1.910093
+[12:29:51] SKTR|TRIAL|kind=lift n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1891.600 gt=1.914722
+[12:29:56] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=184 rt=1896.600 gt=1.915880
+[12:29:56] SKTR|EV|LOCCHANGE|old=a new=b src=na e=185 rt=1896.800 gt=1.915926
+[12:29:59] SKTR|WAKE|n=66 reasons=loc+teleport bounty=0 price=0 rt=1899.000 gt=1.916435
+[12:30:19] SKTR|TRIAL|kind=gravjump n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1919.000 gt=1.921065
+[12:30:24] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=186 rt=1924.000 gt=1.922222
+[12:30:24] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=187 rt=1924.200 gt=1.922269
+[12:30:24] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=188 rt=1924.400 gt=1.922315
+[12:30:24] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=189 rt=1924.600 gt=1.922361
+[12:30:26] SKTR|WAKE|n=67 reasons=loc+jump bounty=0 price=0 rt=1926.800 gt=1.922870
+[12:30:46] SKTR|TRIAL|kind=ft-ship n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1946.800 gt=1.927500
+[12:30:51] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=190 rt=1951.800 gt=1.928657
+[12:30:52] SKTR|EV|LOCCHANGE|old=a new=b src=na e=191 rt=1952.000 gt=1.928704
+[12:30:54] SKTR|WAKE|n=68 reasons=loc+teleport bounty=0 price=0 rt=1954.200 gt=1.929213
+[12:31:14] SKTR|TRIAL|kind=landing n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1974.200 gt=1.933843
+[12:31:19] SKTR|EV|LANDING|complete=false src=current e=192 rt=1979.200 gt=1.935000
+[12:31:19] SKTR|EV|LANDING|complete=true src=current e=193 rt=1979.400 gt=1.935046
+[12:31:19] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=194 rt=1979.600 gt=1.935093
+[12:31:21] SKTR|WAKE|n=69 reasons=loc+landing bounty=0 price=0 rt=1981.800 gt=1.935602
+[12:31:41] SKTR|TRIAL|kind=takeoff n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2001.800 gt=1.940231
+[12:31:46] SKTR|EV|TAKEOFF|complete=false src=current e=195 rt=2006.800 gt=1.941389
+[12:31:47] SKTR|EV|TAKEOFF|complete=true src=current e=196 rt=2007.000 gt=1.941435
+[12:31:47] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=197 rt=2007.200 gt=1.941481
+[12:31:49] SKTR|WAKE|n=70 reasons=loc+takeoff bounty=0 price=0 rt=2009.400 gt=1.941991
+[12:32:09] SKTR|TRIAL|kind=dock-station n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2029.400 gt=1.946620
+[12:32:14] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=198 rt=2034.400 gt=1.947778
+[12:32:14] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=199 rt=2034.600 gt=1.947824
+[12:32:14] SKTR|EV|SHIPEXIT|ship=x src=na e=200 rt=2034.800 gt=1.947870
+[12:32:15] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=201 rt=2035.000 gt=1.947917
+[12:32:17] SKTR|WAKE|n=71 reasons=dock+teleport bounty=0 price=0 rt=2037.200 gt=1.948426
+[12:32:37] SKTR|TRIAL|kind=undock-station n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2057.200 gt=1.953056
+[12:32:42] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=202 rt=2062.200 gt=1.954213
+[12:32:42] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=203 rt=2062.400 gt=1.954259
+[12:32:42] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=204 rt=2062.600 gt=1.954306
+[12:32:44] SKTR|WAKE|n=72 reasons=undock+teleport bounty=0 price=0 rt=2064.800 gt=1.954815
+[12:33:04] SKTR|TRIAL|kind=dock-ship n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2084.800 gt=1.959444
+[12:33:09] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=205 rt=2089.800 gt=1.960602
+[12:33:10] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=206 rt=2090.000 gt=1.960648
+[12:33:10] SKTR|EV|SHIPEXIT|ship=x src=na e=207 rt=2090.200 gt=1.960694
+[12:33:10] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=208 rt=2090.400 gt=1.960741
+[12:33:12] SKTR|WAKE|n=73 reasons=dock+teleport bounty=0 price=0 rt=2092.600 gt=1.961250
+[12:33:32] SKTR|TRIAL|kind=undock-ship n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2112.600 gt=1.965880
+[12:33:37] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=209 rt=2117.600 gt=1.967037
+[12:33:37] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=210 rt=2117.800 gt=1.967083
+[12:33:38] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=211 rt=2118.000 gt=1.967130
+[12:33:40] SKTR|WAKE|n=74 reasons=undock+teleport bounty=0 price=0 rt=2120.200 gt=1.967639
+[12:34:00] SKTR|TRIAL|kind=loaddoor n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2140.200 gt=1.972269
+[12:34:05] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=212 rt=2145.200 gt=1.973426
+[12:34:05] SKTR|EV|LOCCHANGE|old=a new=b src=na e=213 rt=2145.400 gt=1.973472
+[12:34:07] SKTR|WAKE|n=75 reasons=loc+teleport bounty=0 price=0 rt=2147.600 gt=1.973981
+[12:34:27] SKTR|TRIAL|kind=cydonia n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2167.600 gt=1.978611
+[12:34:32] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=214 rt=2172.600 gt=1.979769
+[12:34:34] SKTR|WAKE|n=76 reasons=teleport bounty=0 price=0 rt=2174.800 gt=1.980278
+[12:34:54] SKTR|TRIAL|kind=lift n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2194.800 gt=1.984907
+[12:34:59] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=215 rt=2199.800 gt=1.986065
+[12:35:00] SKTR|EV|LOCCHANGE|old=a new=b src=na e=216 rt=2200.000 gt=1.986111
+[12:35:02] SKTR|WAKE|n=77 reasons=loc+teleport bounty=0 price=0 rt=2202.200 gt=1.986620
+[12:35:22] SKTR|TRIAL|kind=gravjump n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2222.200 gt=1.991250
+[12:35:27] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=217 rt=2227.200 gt=1.992407
+[12:35:27] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=218 rt=2227.400 gt=1.992454
+[12:35:27] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=219 rt=2227.600 gt=1.992500
+[12:35:27] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=220 rt=2227.800 gt=1.992546
+[12:35:30] SKTR|WAKE|n=78 reasons=loc+jump bounty=0 price=0 rt=2230.000 gt=1.993056
+[12:35:50] SKTR|TRIAL|kind=ft-ship n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2250.000 gt=1.997685
+[12:35:55] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=221 rt=2255.000 gt=1.998843
+[12:35:55] SKTR|EV|LOCCHANGE|old=a new=b src=na e=222 rt=2255.200 gt=1.998889
+[12:35:57] SKTR|WAKE|n=79 reasons=loc+teleport bounty=0 price=0 rt=2257.400 gt=1.999398
+[12:36:17] SKTR|TRIAL|kind=landing n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2277.400 gt=2.004028
+[12:36:22] SKTR|EV|LANDING|complete=false src=current e=223 rt=2282.400 gt=2.005185
+[12:36:22] SKTR|EV|LANDING|complete=true src=current e=224 rt=2282.600 gt=2.005231
+[12:36:22] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=225 rt=2282.800 gt=2.005278
+[12:36:25] SKTR|WAKE|n=80 reasons=loc+landing bounty=0 price=0 rt=2285.000 gt=2.005787
+[12:36:45] SKTR|TRIAL|kind=takeoff n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2305.000 gt=2.010417
+[12:36:50] SKTR|EV|TAKEOFF|complete=false src=current e=226 rt=2310.000 gt=2.011574
+[12:36:50] SKTR|EV|TAKEOFF|complete=true src=current e=227 rt=2310.200 gt=2.011620
+[12:36:50] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=228 rt=2310.400 gt=2.011667
+[12:36:52] SKTR|WAKE|n=81 reasons=loc+takeoff bounty=0 price=0 rt=2312.600 gt=2.012176
+[12:37:12] SKTR|TRIAL|kind=dock-station n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2332.600 gt=2.016806
+[12:37:17] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=229 rt=2337.600 gt=2.017963
+[12:37:17] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=230 rt=2337.800 gt=2.018009
+[12:37:18] SKTR|EV|SHIPEXIT|ship=x src=na e=231 rt=2338.000 gt=2.018056
+[12:37:18] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=232 rt=2338.200 gt=2.018102
+[12:37:20] SKTR|WAKE|n=82 reasons=dock+teleport bounty=0 price=0 rt=2340.400 gt=2.018611
+[12:37:40] SKTR|TRIAL|kind=undock-station n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2360.400 gt=2.023241
+[12:37:45] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=233 rt=2365.400 gt=2.024398
+[12:37:45] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=234 rt=2365.600 gt=2.024444
+[12:37:45] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=235 rt=2365.800 gt=2.024491
+[12:37:48] SKTR|WAKE|n=83 reasons=undock+teleport bounty=0 price=0 rt=2368.000 gt=2.025000
+[12:38:08] SKTR|TRIAL|kind=dock-ship n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2388.000 gt=2.029630
+[12:38:13] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=236 rt=2393.000 gt=2.030787
+[12:38:13] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=237 rt=2393.200 gt=2.030833
+[12:38:13] SKTR|EV|SHIPEXIT|ship=x src=na e=238 rt=2393.400 gt=2.030880
+[12:38:13] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=239 rt=2393.600 gt=2.030926
+[12:38:15] SKTR|WAKE|n=84 reasons=dock+teleport bounty=0 price=0 rt=2395.800 gt=2.031435
+[12:38:35] SKTR|TRIAL|kind=undock-ship n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2415.800 gt=2.036065
+[12:38:40] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=240 rt=2420.800 gt=2.037222
+[12:38:41] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=241 rt=2421.000 gt=2.037269
+[12:38:41] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=242 rt=2421.200 gt=2.037315
+[12:38:43] SKTR|WAKE|n=85 reasons=undock+teleport bounty=0 price=0 rt=2423.400 gt=2.037824
+[12:39:03] SKTR|TRIAL|kind=loaddoor n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2443.400 gt=2.042454
+[12:39:08] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=243 rt=2448.400 gt=2.043611
+[12:39:08] SKTR|EV|LOCCHANGE|old=a new=b src=na e=244 rt=2448.600 gt=2.043657
+[12:39:10] SKTR|WAKE|n=86 reasons=loc+teleport bounty=0 price=0 rt=2450.800 gt=2.044167
+[12:39:30] SKTR|TRIAL|kind=cydonia n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2470.800 gt=2.048796
+[12:39:35] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=245 rt=2475.800 gt=2.049954
+[12:39:38] SKTR|WAKE|n=87 reasons=teleport bounty=0 price=0 rt=2478.000 gt=2.050463
+[12:39:58] SKTR|TRIAL|kind=lift n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2498.000 gt=2.055093
+[12:40:03] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=246 rt=2503.000 gt=2.056250
+[12:40:03] SKTR|EV|LOCCHANGE|old=a new=b src=na e=247 rt=2503.200 gt=2.056296
+[12:40:05] SKTR|WAKE|n=88 reasons=loc+teleport bounty=0 price=0 rt=2505.400 gt=2.056806
+[12:40:25] SKTR|TRIAL|kind=gravjump n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2525.400 gt=2.061435
+[12:40:30] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=248 rt=2530.400 gt=2.062593
+[12:40:30] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=249 rt=2530.600 gt=2.062639
+[12:40:30] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=250 rt=2530.800 gt=2.062685
+[12:40:31] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=251 rt=2531.000 gt=2.062731
+[12:40:33] SKTR|WAKE|n=89 reasons=loc+jump bounty=0 price=0 rt=2533.200 gt=2.063241
+[12:40:53] SKTR|TRIAL|kind=ft-ship n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2553.200 gt=2.067870
+[12:40:58] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=252 rt=2558.200 gt=2.069028
+[12:40:58] SKTR|EV|LOCCHANGE|old=a new=b src=na e=253 rt=2558.400 gt=2.069074
+[12:41:00] SKTR|WAKE|n=90 reasons=loc+teleport bounty=0 price=0 rt=2560.600 gt=2.069583
+[12:41:20] SKTR|TRIAL|kind=landing n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2580.600 gt=2.074213
+[12:41:25] SKTR|EV|LANDING|complete=false src=current e=254 rt=2585.600 gt=2.075370
+[12:41:25] SKTR|EV|LANDING|complete=true src=current e=255 rt=2585.800 gt=2.075417
+[12:41:25] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=256 rt=2586.000 gt=2.075463
+[12:41:28] SKTR|WAKE|n=91 reasons=loc+landing bounty=0 price=0 rt=2588.200 gt=2.075972
+[12:41:48] SKTR|TRIAL|kind=takeoff n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2608.200 gt=2.080602
+[12:41:53] SKTR|EV|TAKEOFF|complete=false src=current e=257 rt=2613.200 gt=2.081759
+[12:41:53] SKTR|EV|TAKEOFF|complete=true src=current e=258 rt=2613.400 gt=2.081806
+[12:41:53] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=259 rt=2613.600 gt=2.081852
+[12:41:55] SKTR|WAKE|n=92 reasons=loc+takeoff bounty=0 price=0 rt=2615.800 gt=2.082361
+[12:42:15] SKTR|TRIAL|kind=dock-station n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2635.800 gt=2.086991
+[12:42:20] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=260 rt=2640.800 gt=2.088148
+[12:42:20] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=261 rt=2641.000 gt=2.088194
+[12:42:21] SKTR|EV|SHIPEXIT|ship=x src=na e=262 rt=2641.200 gt=2.088241
+[12:42:21] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=263 rt=2641.400 gt=2.088287
+[12:42:23] SKTR|WAKE|n=93 reasons=dock+teleport bounty=0 price=0 rt=2643.600 gt=2.088796
+[12:42:43] SKTR|TRIAL|kind=undock-station n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2663.600 gt=2.093426
+[12:42:48] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=264 rt=2668.600 gt=2.094583
+[12:42:48] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=265 rt=2668.800 gt=2.094630
+[12:42:48] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=266 rt=2669.000 gt=2.094676
+[12:42:51] SKTR|WAKE|n=94 reasons=undock+teleport bounty=0 price=0 rt=2671.200 gt=2.095185
+[12:43:11] SKTR|TRIAL|kind=dock-ship n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2691.200 gt=2.099815
+[12:43:16] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=267 rt=2696.200 gt=2.100972
+[12:43:16] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=268 rt=2696.400 gt=2.101019
+[12:43:16] SKTR|EV|SHIPEXIT|ship=x src=na e=269 rt=2696.600 gt=2.101065
+[12:43:16] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=270 rt=2696.800 gt=2.101111
+[12:43:18] SKTR|WAKE|n=95 reasons=dock+teleport bounty=0 price=0 rt=2699.000 gt=2.101620
+[12:43:38] SKTR|TRIAL|kind=undock-ship n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2719.000 gt=2.106250
+[12:43:43] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=271 rt=2724.000 gt=2.107407
+[12:43:44] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=272 rt=2724.200 gt=2.107454
+[12:43:44] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=273 rt=2724.400 gt=2.107500
+[12:43:46] SKTR|WAKE|n=96 reasons=undock+teleport bounty=0 price=0 rt=2726.600 gt=2.108009
+[12:44:06] SKTR|TRIAL|kind=loaddoor n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2746.600 gt=2.112639
+[12:44:11] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=274 rt=2751.600 gt=2.113796
+[12:44:11] SKTR|EV|LOCCHANGE|old=a new=b src=na e=275 rt=2751.800 gt=2.113843
+[12:44:13] SKTR|WAKE|n=97 reasons=loc+teleport bounty=0 price=0 rt=2754.000 gt=2.114352
+[12:44:33] SKTR|TRIAL|kind=cydonia n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2774.000 gt=2.118981
+[12:44:38] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=276 rt=2779.000 gt=2.120139
+[12:44:41] SKTR|WAKE|n=98 reasons=teleport bounty=0 price=0 rt=2781.200 gt=2.120648
+[12:45:01] SKTR|TRIAL|kind=lift n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2801.200 gt=2.125278
+[12:45:06] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=277 rt=2806.200 gt=2.126435
+[12:45:06] SKTR|EV|LOCCHANGE|old=a new=b src=na e=278 rt=2806.400 gt=2.126481
+[12:45:08] SKTR|WAKE|n=99 reasons=loc+teleport bounty=0 price=0 rt=2808.600 gt=2.126991
+[12:45:28] SKTR|TRIAL|kind=gravjump n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2828.600 gt=2.131620
+[12:45:33] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=279 rt=2833.600 gt=2.132778
+[12:45:33] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=280 rt=2833.800 gt=2.132824
+[12:45:33] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=281 rt=2834.000 gt=2.132870
+[12:45:34] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=282 rt=2834.200 gt=2.132917
+[12:45:36] SKTR|WAKE|n=100 reasons=loc+jump bounty=0 price=0 rt=2836.400 gt=2.133426
+[12:45:56] SKTR|TRIAL|kind=ft-ship n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2856.400 gt=2.138056
+[12:46:01] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=283 rt=2861.400 gt=2.139213
+[12:46:01] SKTR|EV|LOCCHANGE|old=a new=b src=na e=284 rt=2861.600 gt=2.139259
+[12:46:03] SKTR|WAKE|n=101 reasons=loc+teleport bounty=0 price=0 rt=2863.800 gt=2.139769
+[12:46:23] SKTR|TRIAL|kind=landing n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2883.800 gt=2.144398
+[12:46:28] SKTR|EV|LANDING|complete=false src=current e=285 rt=2888.800 gt=2.145556
+[12:46:28] SKTR|EV|LANDING|complete=true src=current e=286 rt=2889.000 gt=2.145602
+[12:46:29] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=287 rt=2889.200 gt=2.145648
+[12:46:31] SKTR|WAKE|n=102 reasons=loc+landing bounty=0 price=0 rt=2891.400 gt=2.146157
+[12:46:51] SKTR|TRIAL|kind=takeoff n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2911.400 gt=2.150787
+[12:46:56] SKTR|EV|TAKEOFF|complete=false src=current e=288 rt=2916.400 gt=2.151944
+[12:46:56] SKTR|EV|TAKEOFF|complete=true src=current e=289 rt=2916.600 gt=2.151991
+[12:46:56] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=290 rt=2916.800 gt=2.152037
+[12:46:58] SKTR|WAKE|n=103 reasons=loc+takeoff bounty=0 price=0 rt=2919.000 gt=2.152546
+[12:47:18] SKTR|TRIAL|kind=dock-station n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2939.000 gt=2.157176
+[12:47:23] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=291 rt=2944.000 gt=2.158333
+[12:47:24] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=292 rt=2944.200 gt=2.158380
+[12:47:24] SKTR|EV|SHIPEXIT|ship=x src=na e=293 rt=2944.400 gt=2.158426
+[12:47:24] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=294 rt=2944.600 gt=2.158472
+[12:47:26] SKTR|WAKE|n=104 reasons=dock+teleport bounty=0 price=0 rt=2946.800 gt=2.158981
+[12:47:46] SKTR|TRIAL|kind=undock-station n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2966.800 gt=2.163611
+[12:47:51] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=295 rt=2971.800 gt=2.164769
+[12:47:51] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=296 rt=2972.000 gt=2.164815
+[12:47:52] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=297 rt=2972.200 gt=2.164861
+[12:47:54] SKTR|WAKE|n=105 reasons=undock+teleport bounty=0 price=0 rt=2974.400 gt=2.165370
+[12:48:14] SKTR|TRIAL|kind=dock-ship n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2994.400 gt=2.170000
+[12:48:19] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=298 rt=2999.400 gt=2.171157
+[12:48:19] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=299 rt=2999.600 gt=2.171204
+[12:48:19] SKTR|EV|SHIPEXIT|ship=x src=na e=300 rt=2999.800 gt=2.171250
+[12:48:19] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=301 rt=3000.000 gt=2.171296
+[12:48:22] SKTR|WAKE|n=106 reasons=dock+teleport bounty=0 price=0 rt=3002.200 gt=2.171806
+[12:48:42] SKTR|TRIAL|kind=undock-ship n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3022.200 gt=2.176435
+[12:48:47] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=302 rt=3027.200 gt=2.177593
+[12:48:47] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=303 rt=3027.400 gt=2.177639
+[12:48:47] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=304 rt=3027.600 gt=2.177685
+[12:48:49] SKTR|WAKE|n=107 reasons=undock+teleport bounty=0 price=0 rt=3029.800 gt=2.178194
+[12:49:09] SKTR|TRIAL|kind=loaddoor n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3049.800 gt=2.182824
+[12:49:14] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=305 rt=3054.800 gt=2.183981
+[12:49:14] SKTR|EV|LOCCHANGE|old=a new=b src=na e=306 rt=3055.000 gt=2.184028
+[12:49:17] SKTR|WAKE|n=108 reasons=loc+teleport bounty=0 price=0 rt=3057.200 gt=2.184537
+[12:49:37] SKTR|TRIAL|kind=cydonia n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3077.200 gt=2.189167
+[12:49:42] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=307 rt=3082.200 gt=2.190324
+[12:49:44] SKTR|WAKE|n=109 reasons=teleport bounty=0 price=0 rt=3084.400 gt=2.190833
+[12:50:04] SKTR|TRIAL|kind=lift n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3104.400 gt=2.195463
+[12:50:09] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=308 rt=3109.400 gt=2.196620
+[12:50:09] SKTR|EV|LOCCHANGE|old=a new=b src=na e=309 rt=3109.600 gt=2.196667
+[12:50:11] SKTR|WAKE|n=110 reasons=loc+teleport bounty=0 price=0 rt=3111.800 gt=2.197176
+[12:50:31] SKTR|TRIAL|kind=gravjump n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3131.800 gt=2.201806
+[12:50:36] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=310 rt=3136.800 gt=2.202963
+[12:50:36] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=311 rt=3137.000 gt=2.203009
+[12:50:37] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=312 rt=3137.200 gt=2.203056
+[12:50:37] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=313 rt=3137.400 gt=2.203102
+[12:50:39] SKTR|WAKE|n=111 reasons=loc+jump bounty=0 price=0 rt=3139.600 gt=2.203611
+[12:50:59] SKTR|TRIAL|kind=ft-ship n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3159.600 gt=2.208241
+[12:51:04] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=314 rt=3164.600 gt=2.209398
+[12:51:04] SKTR|EV|LOCCHANGE|old=a new=b src=na e=315 rt=3164.800 gt=2.209444
+[12:51:06] SKTR|WAKE|n=112 reasons=loc+teleport bounty=0 price=0 rt=3167.000 gt=2.209954
+[12:51:26] SKTR|TRIAL|kind=landing n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3187.000 gt=2.214583
+[12:51:31] SKTR|EV|LANDING|complete=false src=current e=316 rt=3192.000 gt=2.215741
+[12:51:32] SKTR|EV|LANDING|complete=true src=current e=317 rt=3192.200 gt=2.215787
+[12:51:32] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=318 rt=3192.400 gt=2.215833
+[12:51:34] SKTR|WAKE|n=113 reasons=loc+landing bounty=0 price=0 rt=3194.600 gt=2.216343
+[12:51:54] SKTR|TRIAL|kind=takeoff n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3214.600 gt=2.220972
+[12:51:59] SKTR|EV|TAKEOFF|complete=false src=current e=319 rt=3219.600 gt=2.222130
+[12:51:59] SKTR|EV|TAKEOFF|complete=true src=current e=320 rt=3219.800 gt=2.222176
+[12:51:59] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=321 rt=3220.000 gt=2.222222
+[12:52:02] SKTR|WAKE|n=114 reasons=loc+takeoff bounty=0 price=0 rt=3222.200 gt=2.222731
+[12:52:22] SKTR|TRIAL|kind=dock-station n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3242.200 gt=2.227361
+[12:52:27] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=322 rt=3247.200 gt=2.228519
+[12:52:27] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=323 rt=3247.400 gt=2.228565
+[12:52:27] SKTR|EV|SHIPEXIT|ship=x src=na e=324 rt=3247.600 gt=2.228611
+[12:52:27] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=325 rt=3247.800 gt=2.228657
+[12:52:29] SKTR|WAKE|n=115 reasons=dock+teleport bounty=0 price=0 rt=3250.000 gt=2.229167
+[12:52:49] SKTR|TRIAL|kind=undock-station n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3270.000 gt=2.233796
+[12:52:54] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=326 rt=3275.000 gt=2.234954
+[12:52:55] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=327 rt=3275.200 gt=2.235000
+[12:52:55] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=328 rt=3275.400 gt=2.235046
+[12:52:57] SKTR|WAKE|n=116 reasons=undock+teleport bounty=0 price=0 rt=3277.600 gt=2.235556
+[12:53:17] SKTR|TRIAL|kind=dock-ship n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3297.600 gt=2.240185
+[12:53:22] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=329 rt=3302.600 gt=2.241343
+[12:53:22] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=330 rt=3302.800 gt=2.241389
+[12:53:22] SKTR|EV|SHIPEXIT|ship=x src=na e=331 rt=3303.000 gt=2.241435
+[12:53:23] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=332 rt=3303.200 gt=2.241481
+[12:53:25] SKTR|WAKE|n=117 reasons=dock+teleport bounty=0 price=0 rt=3305.400 gt=2.241991
+[12:53:45] SKTR|TRIAL|kind=undock-ship n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3325.400 gt=2.246620
+[12:53:50] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=333 rt=3330.400 gt=2.247778
+[12:53:50] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=334 rt=3330.600 gt=2.247824
+[12:53:50] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=335 rt=3330.800 gt=2.247870
+[12:53:52] SKTR|WAKE|n=118 reasons=undock+teleport bounty=0 price=0 rt=3333.000 gt=2.248380
+[12:54:12] SKTR|TRIAL|kind=loaddoor n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3353.000 gt=2.253009
+[12:54:17] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=336 rt=3358.000 gt=2.254167
+[12:54:18] SKTR|EV|LOCCHANGE|old=a new=b src=na e=337 rt=3358.200 gt=2.254213
+[12:54:20] SKTR|WAKE|n=119 reasons=loc+teleport bounty=0 price=0 rt=3360.400 gt=2.254722
+[12:54:40] SKTR|TRIAL|kind=cydonia n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3380.400 gt=2.259352
+[12:54:45] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=338 rt=3385.400 gt=2.260509
+[12:54:47] SKTR|WAKE|n=120 reasons=teleport bounty=0 price=0 rt=3387.600 gt=2.261019
+[12:55:07] SKTR|TRIAL|kind=lift n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3407.600 gt=2.265648
+[12:55:12] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=339 rt=3412.600 gt=2.266806
+[12:55:12] SKTR|EV|LOCCHANGE|old=a new=b src=na e=340 rt=3412.800 gt=2.266852
+[12:55:14] SKTR|WAKE|n=121 reasons=loc+teleport bounty=0 price=0 rt=3415.000 gt=2.267361
+[12:55:34] SKTR|TRIAL|kind=gravjump n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3435.000 gt=2.271991
+[12:55:39] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=341 rt=3440.000 gt=2.273148
+[12:55:40] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=342 rt=3440.200 gt=2.273194
+[12:55:40] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=343 rt=3440.400 gt=2.273241
+[12:55:40] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=344 rt=3440.600 gt=2.273287
+[12:55:42] SKTR|WAKE|n=122 reasons=loc+jump bounty=0 price=0 rt=3442.800 gt=2.273796
+[12:56:02] SKTR|TRIAL|kind=ft-ship n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3462.800 gt=2.278426
+[12:56:07] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=345 rt=3467.800 gt=2.279583
+[12:56:07] SKTR|EV|LOCCHANGE|old=a new=b src=na e=346 rt=3468.000 gt=2.279630
+[12:56:10] SKTR|WAKE|n=123 reasons=loc+teleport bounty=0 price=0 rt=3470.200 gt=2.280139
+[12:56:30] SKTR|TRIAL|kind=landing n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3490.200 gt=2.284769
+[12:56:35] SKTR|EV|LANDING|complete=false src=current e=347 rt=3495.200 gt=2.285926
+[12:56:35] SKTR|EV|LANDING|complete=true src=current e=348 rt=3495.400 gt=2.285972
+[12:56:35] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=349 rt=3495.600 gt=2.286019
+[12:56:37] SKTR|WAKE|n=124 reasons=loc+landing bounty=0 price=0 rt=3497.800 gt=2.286528
+[12:56:57] SKTR|TRIAL|kind=takeoff n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3517.800 gt=2.291157
+[12:57:02] SKTR|EV|TAKEOFF|complete=false src=current e=350 rt=3522.800 gt=2.292315
+[12:57:02] SKTR|EV|TAKEOFF|complete=true src=current e=351 rt=3523.000 gt=2.292361
+[12:57:03] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=352 rt=3523.200 gt=2.292407
+[12:57:05] SKTR|WAKE|n=125 reasons=loc+takeoff bounty=0 price=0 rt=3525.400 gt=2.292917
+[12:57:25] SKTR|TRIAL|kind=dock-station n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3545.400 gt=2.297546
+[12:57:30] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=353 rt=3550.400 gt=2.298704
+[12:57:30] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=354 rt=3550.600 gt=2.298750
+[12:57:30] SKTR|EV|SHIPEXIT|ship=x src=na e=355 rt=3550.800 gt=2.298796
+[12:57:30] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=356 rt=3551.000 gt=2.298843
+[12:57:33] SKTR|WAKE|n=126 reasons=dock+teleport bounty=0 price=0 rt=3553.200 gt=2.299352
+[12:57:53] SKTR|TRIAL|kind=undock-station n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3573.200 gt=2.303981
+[12:57:58] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=357 rt=3578.200 gt=2.305139
+[12:57:58] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=358 rt=3578.400 gt=2.305185
+[12:57:58] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=359 rt=3578.600 gt=2.305231
+[12:58:00] SKTR|WAKE|n=127 reasons=undock+teleport bounty=0 price=0 rt=3580.800 gt=2.305741
+[12:58:20] SKTR|TRIAL|kind=dock-ship n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3600.800 gt=2.310370
+[12:58:25] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=360 rt=3605.800 gt=2.311528
+[12:58:25] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=361 rt=3606.000 gt=2.311574
+[12:58:26] SKTR|EV|SHIPEXIT|ship=x src=na e=362 rt=3606.200 gt=2.311620
+[12:58:26] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=363 rt=3606.400 gt=2.311667
+[12:58:28] SKTR|WAKE|n=128 reasons=dock+teleport bounty=0 price=0 rt=3608.600 gt=2.312176
+[12:58:48] SKTR|TRIAL|kind=undock-ship n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3628.600 gt=2.316806
+[12:58:53] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=364 rt=3633.600 gt=2.317963
+[12:58:53] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=365 rt=3633.800 gt=2.318009
+[12:58:53] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=366 rt=3634.000 gt=2.318056
+[12:58:56] SKTR|WAKE|n=129 reasons=undock+teleport bounty=0 price=0 rt=3636.200 gt=2.318565
+[12:59:16] SKTR|TRIAL|kind=loaddoor n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3656.200 gt=2.323194
+[12:59:21] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=367 rt=3661.200 gt=2.324352
+[12:59:21] SKTR|EV|LOCCHANGE|old=a new=b src=na e=368 rt=3661.400 gt=2.324398
+[12:59:23] SKTR|WAKE|n=130 reasons=loc+teleport bounty=0 price=0 rt=3663.600 gt=2.324907
+[12:59:43] SKTR|TRIAL|kind=cydonia n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3683.600 gt=2.329537
+[12:59:48] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=369 rt=3688.600 gt=2.330694
+[12:59:50] SKTR|WAKE|n=131 reasons=teleport bounty=0 price=0 rt=3690.800 gt=2.331204
+[13:00:10] SKTR|TRIAL|kind=lift n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3710.800 gt=2.335833
+[13:00:15] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=370 rt=3715.800 gt=2.336991
+[13:00:15] SKTR|EV|LOCCHANGE|old=a new=b src=na e=371 rt=3716.000 gt=2.337037
+[13:00:18] SKTR|WAKE|n=132 reasons=loc+teleport bounty=0 price=0 rt=3718.200 gt=2.337546
+[13:00:38] SKTR|TRIAL|kind=gravjump n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3738.200 gt=2.342176
+[13:00:43] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=372 rt=3743.200 gt=2.343333
+[13:00:43] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=373 rt=3743.400 gt=2.343380
+[13:00:43] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=374 rt=3743.600 gt=2.343426
+[13:00:43] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=375 rt=3743.800 gt=2.343472
+[13:00:45] SKTR|WAKE|n=133 reasons=loc+jump bounty=0 price=0 rt=3746.000 gt=2.343981
+[13:01:05] SKTR|TRIAL|kind=ft-ship n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3766.000 gt=2.348611
+[13:01:10] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=376 rt=3771.000 gt=2.349769
+[13:01:11] SKTR|EV|LOCCHANGE|old=a new=b src=na e=377 rt=3771.200 gt=2.349815
+[13:01:13] SKTR|WAKE|n=134 reasons=loc+teleport bounty=0 price=0 rt=3773.400 gt=2.350324
+[13:01:33] SKTR|TRIAL|kind=landing n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3793.400 gt=2.354954
+[13:01:38] SKTR|EV|LANDING|complete=false src=current e=378 rt=3798.400 gt=2.356111
+[13:01:38] SKTR|EV|LANDING|complete=true src=current e=379 rt=3798.600 gt=2.356157
+[13:01:38] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=380 rt=3798.800 gt=2.356204
+[13:01:40] SKTR|WAKE|n=135 reasons=loc+landing bounty=0 price=0 rt=3801.000 gt=2.356713
+[13:02:00] SKTR|TRIAL|kind=takeoff n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3821.000 gt=2.361343
+[13:02:05] SKTR|EV|TAKEOFF|complete=false src=current e=381 rt=3826.000 gt=2.362500
+[13:02:06] SKTR|EV|TAKEOFF|complete=true src=current e=382 rt=3826.200 gt=2.362546
+[13:02:06] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=383 rt=3826.400 gt=2.362593
+[13:02:08] SKTR|WAKE|n=136 reasons=loc+takeoff bounty=0 price=0 rt=3828.600 gt=2.363102
+[13:02:28] SKTR|TRIAL|kind=dock-station n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3848.600 gt=2.367731
+[13:02:33] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=384 rt=3853.600 gt=2.368889
+[13:02:33] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=385 rt=3853.800 gt=2.368935
+[13:02:33] SKTR|EV|SHIPEXIT|ship=x src=na e=386 rt=3854.000 gt=2.368981
+[13:02:34] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=387 rt=3854.200 gt=2.369028
+[13:02:36] SKTR|WAKE|n=137 reasons=dock+teleport bounty=0 price=0 rt=3856.400 gt=2.369537
+[13:02:56] SKTR|TRIAL|kind=undock-station n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3876.400 gt=2.374167
+[13:03:01] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=388 rt=3881.400 gt=2.375324
+[13:03:01] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=389 rt=3881.600 gt=2.375370
+[13:03:01] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=390 rt=3881.800 gt=2.375417
+[13:03:03] SKTR|WAKE|n=138 reasons=undock+teleport bounty=0 price=0 rt=3884.000 gt=2.375926
+[13:03:23] SKTR|TRIAL|kind=dock-ship n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3904.000 gt=2.380556
+[13:03:28] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=391 rt=3909.000 gt=2.381713
+[13:03:29] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=392 rt=3909.200 gt=2.381759
+[13:03:29] SKTR|EV|SHIPEXIT|ship=x src=na e=393 rt=3909.400 gt=2.381806
+[13:03:29] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=394 rt=3909.600 gt=2.381852
+[13:03:31] SKTR|WAKE|n=139 reasons=dock+teleport bounty=0 price=0 rt=3911.800 gt=2.382361
+[13:03:51] SKTR|TRIAL|kind=undock-ship n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3931.800 gt=2.386991
+[13:03:56] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=395 rt=3936.800 gt=2.388148
+[13:03:56] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=396 rt=3937.000 gt=2.388194
+[13:03:57] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=397 rt=3937.200 gt=2.388241
+[13:03:59] SKTR|WAKE|n=140 reasons=undock+teleport bounty=0 price=0 rt=3939.400 gt=2.388750
+[13:04:19] SKTR|TRIAL|kind=loaddoor n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3959.400 gt=2.393380
+[13:04:24] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=398 rt=3964.400 gt=2.394537
+[13:04:24] SKTR|EV|LOCCHANGE|old=a new=b src=na e=399 rt=3964.600 gt=2.394583
+[13:04:26] SKTR|WAKE|n=141 reasons=loc+teleport bounty=0 price=0 rt=3966.800 gt=2.395093
+[13:04:46] SKTR|TRIAL|kind=cydonia n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=3986.800 gt=2.399722
+[13:04:51] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=400 rt=3991.800 gt=2.400880
+[13:04:53] SKTR|WAKE|n=142 reasons=teleport bounty=0 price=0 rt=3994.000 gt=2.401389
+[13:05:13] SKTR|TRIAL|kind=lift n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4014.000 gt=2.406019
+[13:05:18] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=401 rt=4019.000 gt=2.407176
+[13:05:19] SKTR|EV|LOCCHANGE|old=a new=b src=na e=402 rt=4019.200 gt=2.407222
+[13:05:21] SKTR|WAKE|n=143 reasons=loc+teleport bounty=0 price=0 rt=4021.400 gt=2.407731
+[13:05:41] SKTR|TRIAL|kind=gravjump n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4041.400 gt=2.412361
+[13:05:46] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=403 rt=4046.400 gt=2.413519
+[13:05:46] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=404 rt=4046.600 gt=2.413565
+[13:05:46] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=405 rt=4046.800 gt=2.413611
+[13:05:46] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=406 rt=4047.000 gt=2.413657
+[13:05:49] SKTR|WAKE|n=144 reasons=loc+jump bounty=0 price=0 rt=4049.200 gt=2.414167
+[13:06:09] SKTR|TRIAL|kind=ft-ship n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4069.200 gt=2.418796
+[13:06:14] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=407 rt=4074.200 gt=2.419954
+[13:06:14] SKTR|EV|LOCCHANGE|old=a new=b src=na e=408 rt=4074.400 gt=2.420000
+[13:06:16] SKTR|WAKE|n=145 reasons=loc+teleport bounty=0 price=0 rt=4076.600 gt=2.420509
+[13:06:36] SKTR|TRIAL|kind=landing n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4096.600 gt=2.425139
+[13:06:41] SKTR|EV|LANDING|complete=false src=current e=409 rt=4101.600 gt=2.426296
+[13:06:41] SKTR|EV|LANDING|complete=true src=current e=410 rt=4101.800 gt=2.426343
+[13:06:41] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=411 rt=4102.000 gt=2.426389
+[13:06:44] SKTR|WAKE|n=146 reasons=loc+landing bounty=0 price=0 rt=4104.200 gt=2.426898
+[13:07:04] SKTR|TRIAL|kind=takeoff n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4124.200 gt=2.431528
+[13:07:09] SKTR|EV|TAKEOFF|complete=false src=current e=412 rt=4129.200 gt=2.432685
+[13:07:09] SKTR|EV|TAKEOFF|complete=true src=current e=413 rt=4129.400 gt=2.432731
+[13:07:09] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=414 rt=4129.600 gt=2.432778
+[13:07:11] SKTR|WAKE|n=147 reasons=loc+takeoff bounty=0 price=0 rt=4131.800 gt=2.433287
+[13:07:31] SKTR|TRIAL|kind=dock-station n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4151.800 gt=2.437917
+[13:07:36] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=415 rt=4156.800 gt=2.439074
+[13:07:36] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=416 rt=4157.000 gt=2.439120
+[13:07:37] SKTR|EV|SHIPEXIT|ship=x src=na e=417 rt=4157.200 gt=2.439167
+[13:07:37] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=418 rt=4157.400 gt=2.439213
+[13:07:39] SKTR|WAKE|n=148 reasons=dock+teleport bounty=0 price=0 rt=4159.600 gt=2.439722
+[13:07:59] SKTR|TRIAL|kind=undock-station n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4179.600 gt=2.444352
+[13:08:04] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=419 rt=4184.600 gt=2.445509
+[13:08:04] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=420 rt=4184.800 gt=2.445556
+[13:08:04] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=421 rt=4185.000 gt=2.445602
+[13:08:07] SKTR|WAKE|n=149 reasons=undock+teleport bounty=0 price=0 rt=4187.200 gt=2.446111
+[13:08:27] SKTR|TRIAL|kind=dock-ship n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4207.200 gt=2.450741
+[13:08:32] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=422 rt=4212.200 gt=2.451898
+[13:08:32] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=423 rt=4212.400 gt=2.451944
+[13:08:32] SKTR|EV|SHIPEXIT|ship=x src=na e=424 rt=4212.600 gt=2.451991
+[13:08:32] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=425 rt=4212.800 gt=2.452037
+[13:08:34] SKTR|WAKE|n=150 reasons=dock+teleport bounty=0 price=0 rt=4215.000 gt=2.452546
+[13:08:54] SKTR|TRIAL|kind=undock-ship n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4235.000 gt=2.457176
+[13:08:59] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=426 rt=4240.000 gt=2.458333
+[13:09:00] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=427 rt=4240.200 gt=2.458380
+[13:09:00] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=428 rt=4240.400 gt=2.458426
+[13:09:02] SKTR|WAKE|n=151 reasons=undock+teleport bounty=0 price=0 rt=4242.600 gt=2.458935
+[13:09:22] SKTR|TRIAL|kind=loaddoor n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4262.600 gt=2.463565
+[13:09:27] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=429 rt=4267.600 gt=2.464722
+[13:09:27] SKTR|EV|LOCCHANGE|old=a new=b src=na e=430 rt=4267.800 gt=2.464769
+[13:09:29] SKTR|WAKE|n=152 reasons=loc+teleport bounty=0 price=0 rt=4270.000 gt=2.465278
+[13:09:49] SKTR|TRIAL|kind=cydonia n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4290.000 gt=2.469907
+[13:09:54] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=431 rt=4295.000 gt=2.471065
+[13:09:57] SKTR|WAKE|n=153 reasons=teleport bounty=0 price=0 rt=4297.200 gt=2.471574
+[13:10:17] SKTR|TRIAL|kind=lift n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4317.200 gt=2.476204
+[13:10:22] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=432 rt=4322.200 gt=2.477361
+[13:10:22] SKTR|EV|LOCCHANGE|old=a new=b src=na e=433 rt=4322.400 gt=2.477407
+[13:10:24] SKTR|WAKE|n=154 reasons=loc+teleport bounty=0 price=0 rt=4324.600 gt=2.477917
+[13:10:44] SKTR|TRIAL|kind=gravjump n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4344.600 gt=2.482546
+[13:10:49] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=434 rt=4349.600 gt=2.483704
+[13:10:49] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=435 rt=4349.800 gt=2.483750
+[13:10:49] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=436 rt=4350.000 gt=2.483796
+[13:10:50] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=437 rt=4350.200 gt=2.483843
+[13:10:52] SKTR|WAKE|n=155 reasons=loc+jump bounty=0 price=0 rt=4352.400 gt=2.484352
+[13:11:12] SKTR|TRIAL|kind=ft-ship n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4372.400 gt=2.488981
+[13:11:17] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=438 rt=4377.400 gt=2.490139
+[13:11:17] SKTR|EV|LOCCHANGE|old=a new=b src=na e=439 rt=4377.600 gt=2.490185
+[13:11:19] SKTR|WAKE|n=156 reasons=loc+teleport bounty=0 price=0 rt=4379.800 gt=2.490694
+[13:11:39] SKTR|TRIAL|kind=landing n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4399.800 gt=2.495324
+[13:11:44] SKTR|EV|LANDING|complete=false src=current e=440 rt=4404.800 gt=2.496481
+[13:11:44] SKTR|EV|LANDING|complete=true src=current e=441 rt=4405.000 gt=2.496528
+[13:11:45] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=442 rt=4405.200 gt=2.496574
+[13:11:47] SKTR|WAKE|n=157 reasons=loc+landing bounty=0 price=0 rt=4407.400 gt=2.497083
+[13:12:07] SKTR|TRIAL|kind=takeoff n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4427.400 gt=2.501713
+[13:12:12] SKTR|EV|TAKEOFF|complete=false src=current e=443 rt=4432.400 gt=2.502870
+[13:12:12] SKTR|EV|TAKEOFF|complete=true src=current e=444 rt=4432.600 gt=2.502917
+[13:12:12] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=445 rt=4432.800 gt=2.502963
+[13:12:14] SKTR|WAKE|n=158 reasons=loc+takeoff bounty=0 price=0 rt=4435.000 gt=2.503472
+[13:12:34] SKTR|TRIAL|kind=dock-station n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4455.000 gt=2.508102
+[13:12:39] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=446 rt=4460.000 gt=2.509259
+[13:12:40] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=447 rt=4460.200 gt=2.509306
+[13:12:40] SKTR|EV|SHIPEXIT|ship=x src=na e=448 rt=4460.400 gt=2.509352
+[13:12:40] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=449 rt=4460.600 gt=2.509398
+[13:12:42] SKTR|WAKE|n=159 reasons=dock+teleport bounty=0 price=0 rt=4462.800 gt=2.509907
+[13:13:02] SKTR|TRIAL|kind=undock-station n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4482.800 gt=2.514537
+[13:13:07] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=450 rt=4487.800 gt=2.515694
+[13:13:07] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=451 rt=4488.000 gt=2.515741
+[13:13:08] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=452 rt=4488.200 gt=2.515787
+[13:13:10] SKTR|WAKE|n=160 reasons=undock+teleport bounty=0 price=0 rt=4490.400 gt=2.516296
+[13:13:30] SKTR|TRIAL|kind=dock-ship n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4510.400 gt=2.520926
+[13:13:35] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=453 rt=4515.400 gt=2.522083
+[13:13:35] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=454 rt=4515.600 gt=2.522130
+[13:13:35] SKTR|EV|SHIPEXIT|ship=x src=na e=455 rt=4515.800 gt=2.522176
+[13:13:35] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=456 rt=4516.000 gt=2.522222
+[13:13:38] SKTR|WAKE|n=161 reasons=dock+teleport bounty=0 price=0 rt=4518.200 gt=2.522731
+[13:13:58] SKTR|TRIAL|kind=undock-ship n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4538.200 gt=2.527361
+[13:14:03] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=457 rt=4543.200 gt=2.528519
+[13:14:03] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=458 rt=4543.400 gt=2.528565
+[13:14:03] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=459 rt=4543.600 gt=2.528611
+[13:14:05] SKTR|WAKE|n=162 reasons=undock+teleport bounty=0 price=0 rt=4545.800 gt=2.529120
+[13:14:25] SKTR|TRIAL|kind=loaddoor n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4565.800 gt=2.533750
+[13:14:30] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=460 rt=4570.800 gt=2.534907
+[13:14:30] SKTR|EV|LOCCHANGE|old=a new=b src=na e=461 rt=4571.000 gt=2.534954
+[13:14:33] SKTR|WAKE|n=163 reasons=loc+teleport bounty=0 price=0 rt=4573.200 gt=2.535463
+[13:14:53] SKTR|TRIAL|kind=cydonia n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4593.200 gt=2.540093
+[13:14:58] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=462 rt=4598.200 gt=2.541250
+[13:15:00] SKTR|WAKE|n=164 reasons=teleport bounty=0 price=0 rt=4600.400 gt=2.541759
+[13:15:20] SKTR|TRIAL|kind=lift n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4620.400 gt=2.546389
+[13:15:25] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=463 rt=4625.400 gt=2.547546
+[13:15:25] SKTR|EV|LOCCHANGE|old=a new=b src=na e=464 rt=4625.600 gt=2.547593
+[13:15:27] SKTR|WAKE|n=165 reasons=loc+teleport bounty=0 price=0 rt=4627.800 gt=2.548102
+[13:15:47] SKTR|TRIAL|kind=gravjump n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4647.800 gt=2.552731
+[13:15:52] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=465 rt=4652.800 gt=2.553889
+[13:15:52] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=466 rt=4653.000 gt=2.553935
+[13:15:53] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=467 rt=4653.200 gt=2.553981
+[13:15:53] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=468 rt=4653.400 gt=2.554028
+[13:15:55] SKTR|WAKE|n=166 reasons=loc+jump bounty=0 price=0 rt=4655.600 gt=2.554537
+[13:16:15] SKTR|TRIAL|kind=ft-ship n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4675.600 gt=2.559167
+[13:16:20] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=469 rt=4680.600 gt=2.560324
+[13:16:20] SKTR|EV|LOCCHANGE|old=a new=b src=na e=470 rt=4680.800 gt=2.560370
+[13:16:22] SKTR|WAKE|n=167 reasons=loc+teleport bounty=0 price=0 rt=4683.000 gt=2.560880
+[13:16:42] SKTR|TRIAL|kind=landing n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4703.000 gt=2.565509
+[13:16:47] SKTR|EV|LANDING|complete=false src=current e=471 rt=4708.000 gt=2.566667
+[13:16:48] SKTR|EV|LANDING|complete=true src=current e=472 rt=4708.200 gt=2.566713
+[13:16:48] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=473 rt=4708.400 gt=2.566759
+[13:16:50] SKTR|WAKE|n=168 reasons=loc+landing bounty=0 price=0 rt=4710.600 gt=2.567269
+[13:17:10] SKTR|TRIAL|kind=takeoff n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4730.600 gt=2.571898
+[13:17:15] SKTR|EV|TAKEOFF|complete=false src=current e=474 rt=4735.600 gt=2.573056
+[13:17:15] SKTR|EV|TAKEOFF|complete=true src=current e=475 rt=4735.800 gt=2.573102
+[13:17:15] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=476 rt=4736.000 gt=2.573148
+[13:17:18] SKTR|WAKE|n=169 reasons=loc+takeoff bounty=0 price=0 rt=4738.200 gt=2.573657
+[13:17:38] SKTR|TRIAL|kind=dock-station n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4758.200 gt=2.578287
+[13:17:43] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=477 rt=4763.200 gt=2.579444
+[13:17:43] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=478 rt=4763.400 gt=2.579491
+[13:17:43] SKTR|EV|SHIPEXIT|ship=x src=na e=479 rt=4763.600 gt=2.579537
+[13:17:43] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=480 rt=4763.800 gt=2.579583
+[13:17:45] SKTR|WAKE|n=170 reasons=dock+teleport bounty=0 price=0 rt=4766.000 gt=2.580093
+[13:18:05] SKTR|TRIAL|kind=undock-station n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4786.000 gt=2.584722
+[13:18:10] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=481 rt=4791.000 gt=2.585880
+[13:18:11] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=482 rt=4791.200 gt=2.585926
+[13:18:11] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=483 rt=4791.400 gt=2.585972
+[13:18:13] SKTR|WAKE|n=171 reasons=undock+teleport bounty=0 price=0 rt=4793.600 gt=2.586481
+[13:18:33] SKTR|TRIAL|kind=dock-ship n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4813.600 gt=2.591111
+[13:18:38] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=484 rt=4818.600 gt=2.592269
+[13:18:38] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=485 rt=4818.800 gt=2.592315
+[13:18:38] SKTR|EV|SHIPEXIT|ship=x src=na e=486 rt=4819.000 gt=2.592361
+[13:18:39] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=487 rt=4819.200 gt=2.592407
+[13:18:41] SKTR|WAKE|n=172 reasons=dock+teleport bounty=0 price=0 rt=4821.400 gt=2.592917
+[13:19:01] SKTR|TRIAL|kind=undock-ship n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4841.400 gt=2.597546
+[13:19:06] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=488 rt=4846.400 gt=2.598704
+[13:19:06] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=489 rt=4846.600 gt=2.598750
+[13:19:06] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=490 rt=4846.800 gt=2.598796
+[13:19:08] SKTR|WAKE|n=173 reasons=undock+teleport bounty=0 price=0 rt=4849.000 gt=2.599306
+[13:19:28] SKTR|TRIAL|kind=loaddoor n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4869.000 gt=2.603935
+[13:19:33] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=491 rt=4874.000 gt=2.605093
+[13:19:34] SKTR|EV|LOCCHANGE|old=a new=b src=na e=492 rt=4874.200 gt=2.605139
+[13:19:36] SKTR|WAKE|n=174 reasons=loc+teleport bounty=0 price=0 rt=4876.400 gt=2.605648
+[13:19:56] SKTR|TRIAL|kind=cydonia n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4896.400 gt=2.610278
+[13:20:01] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=493 rt=4901.400 gt=2.611435
+[13:20:03] SKTR|WAKE|n=175 reasons=teleport bounty=0 price=0 rt=4903.600 gt=2.611944
+[13:20:23] SKTR|TRIAL|kind=lift n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4923.600 gt=2.616574
+[13:20:28] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=494 rt=4928.600 gt=2.617731
+[13:20:28] SKTR|EV|LOCCHANGE|old=a new=b src=na e=495 rt=4928.800 gt=2.617778
+[13:20:30] SKTR|WAKE|n=176 reasons=loc+teleport bounty=0 price=0 rt=4931.000 gt=2.618287
+[13:20:50] SKTR|TRIAL|kind=gravjump n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4951.000 gt=2.622917
+[13:20:55] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=496 rt=4956.000 gt=2.624074
+[13:20:56] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=497 rt=4956.200 gt=2.624120
+[13:20:56] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=498 rt=4956.400 gt=2.624167
+[13:20:56] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=499 rt=4956.600 gt=2.624213
+[13:20:58] SKTR|WAKE|n=177 reasons=loc+jump bounty=0 price=0 rt=4958.800 gt=2.624722
+[13:21:18] SKTR|TRIAL|kind=ft-ship n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=4978.800 gt=2.629352
+[13:21:23] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=500 rt=4983.800 gt=2.630509
+[13:21:23] SKTR|EV|LOCCHANGE|old=a new=b src=na e=501 rt=4984.000 gt=2.630556
+[13:21:26] SKTR|WAKE|n=178 reasons=loc+teleport bounty=0 price=0 rt=4986.200 gt=2.631065
+[13:21:46] SKTR|TRIAL|kind=landing n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5006.200 gt=2.635694
+[13:21:51] SKTR|EV|LANDING|complete=false src=current e=502 rt=5011.200 gt=2.636852
+[13:21:51] SKTR|EV|LANDING|complete=true src=current e=503 rt=5011.400 gt=2.636898
+[13:21:51] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=504 rt=5011.600 gt=2.636944
+[13:21:53] SKTR|WAKE|n=179 reasons=loc+landing bounty=0 price=0 rt=5013.800 gt=2.637454
+[13:22:13] SKTR|TRIAL|kind=takeoff n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5033.800 gt=2.642083
+[13:22:18] SKTR|EV|TAKEOFF|complete=false src=current e=505 rt=5038.800 gt=2.643241
+[13:22:18] SKTR|EV|TAKEOFF|complete=true src=current e=506 rt=5039.000 gt=2.643287
+[13:22:19] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=507 rt=5039.200 gt=2.643333
+[13:22:21] SKTR|WAKE|n=180 reasons=loc+takeoff bounty=0 price=0 rt=5041.400 gt=2.643843
+[13:22:41] SKTR|TRIAL|kind=dock-station n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5061.400 gt=2.648472
+[13:22:46] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=508 rt=5066.400 gt=2.649630
+[13:22:46] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=509 rt=5066.600 gt=2.649676
+[13:22:46] SKTR|EV|SHIPEXIT|ship=x src=na e=510 rt=5066.800 gt=2.649722
+[13:22:46] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=511 rt=5067.000 gt=2.649769
+[13:22:49] SKTR|WAKE|n=181 reasons=dock+teleport bounty=0 price=0 rt=5069.200 gt=2.650278
+[13:23:09] SKTR|TRIAL|kind=undock-station n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5089.200 gt=2.654907
+[13:23:14] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=512 rt=5094.200 gt=2.656065
+[13:23:14] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=513 rt=5094.400 gt=2.656111
+[13:23:14] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=514 rt=5094.600 gt=2.656157
+[13:23:16] SKTR|WAKE|n=182 reasons=undock+teleport bounty=0 price=0 rt=5096.800 gt=2.656667
+[13:23:36] SKTR|TRIAL|kind=dock-ship n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5116.800 gt=2.661296
+[13:23:41] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=515 rt=5121.800 gt=2.662454
+[13:23:41] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=516 rt=5122.000 gt=2.662500
+[13:23:42] SKTR|EV|SHIPEXIT|ship=x src=na e=517 rt=5122.200 gt=2.662546
+[13:23:42] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=518 rt=5122.400 gt=2.662593
+[13:23:44] SKTR|WAKE|n=183 reasons=dock+teleport bounty=0 price=0 rt=5124.600 gt=2.663102
+[13:24:04] SKTR|TRIAL|kind=undock-ship n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5144.600 gt=2.667731
+[13:24:09] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=519 rt=5149.600 gt=2.668889
+[13:24:09] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=520 rt=5149.800 gt=2.668935
+[13:24:09] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=521 rt=5150.000 gt=2.668981
+[13:24:12] SKTR|WAKE|n=184 reasons=undock+teleport bounty=0 price=0 rt=5152.200 gt=2.669491
+[13:24:32] SKTR|TRIAL|kind=loaddoor n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5172.200 gt=2.674120
+[13:24:37] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=522 rt=5177.200 gt=2.675278
+[13:24:37] SKTR|EV|LOCCHANGE|old=a new=b src=na e=523 rt=5177.400 gt=2.675324
+[13:24:39] SKTR|WAKE|n=185 reasons=loc+teleport bounty=0 price=0 rt=5179.600 gt=2.675833
+[13:24:59] SKTR|TRIAL|kind=cydonia n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5199.600 gt=2.680463
+[13:25:04] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=524 rt=5204.600 gt=2.681620
+[13:25:06] SKTR|WAKE|n=186 reasons=teleport bounty=0 price=0 rt=5206.800 gt=2.682130
+[13:25:26] SKTR|TRIAL|kind=lift n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5226.800 gt=2.686759
+[13:25:31] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=525 rt=5231.800 gt=2.687917
+[13:25:31] SKTR|EV|LOCCHANGE|old=a new=b src=na e=526 rt=5232.000 gt=2.687963
+[13:25:34] SKTR|WAKE|n=187 reasons=loc+teleport bounty=0 price=0 rt=5234.200 gt=2.688472
+[13:25:54] SKTR|TRIAL|kind=gravjump n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5254.200 gt=2.693102
+[13:25:59] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=527 rt=5259.200 gt=2.694259
+[13:25:59] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=528 rt=5259.400 gt=2.694306
+[13:25:59] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=529 rt=5259.600 gt=2.694352
+[13:25:59] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=530 rt=5259.800 gt=2.694398
+[13:26:01] SKTR|WAKE|n=188 reasons=loc+jump bounty=0 price=0 rt=5262.000 gt=2.694907
+[13:26:21] SKTR|TRIAL|kind=ft-ship n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5282.000 gt=2.699537
+[13:26:26] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=531 rt=5287.000 gt=2.700694
+[13:26:27] SKTR|EV|LOCCHANGE|old=a new=b src=na e=532 rt=5287.200 gt=2.700741
+[13:26:29] SKTR|WAKE|n=189 reasons=loc+teleport bounty=0 price=0 rt=5289.400 gt=2.701250
+[13:26:49] SKTR|TRIAL|kind=landing n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5309.400 gt=2.705880
+[13:26:54] SKTR|EV|LANDING|complete=false src=current e=533 rt=5314.400 gt=2.707037
+[13:26:54] SKTR|EV|LANDING|complete=true src=current e=534 rt=5314.600 gt=2.707083
+[13:26:54] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=535 rt=5314.800 gt=2.707130
+[13:26:56] SKTR|WAKE|n=190 reasons=loc+landing bounty=0 price=0 rt=5317.000 gt=2.707639
+[13:27:16] SKTR|TRIAL|kind=takeoff n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5337.000 gt=2.712269
+[13:27:21] SKTR|EV|TAKEOFF|complete=false src=current e=536 rt=5342.000 gt=2.713426
+[13:27:22] SKTR|EV|TAKEOFF|complete=true src=current e=537 rt=5342.200 gt=2.713472
+[13:27:22] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=538 rt=5342.400 gt=2.713519
+[13:27:24] SKTR|WAKE|n=191 reasons=loc+takeoff bounty=0 price=0 rt=5344.600 gt=2.714028
+[13:27:44] SKTR|TRIAL|kind=dock-station n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5364.600 gt=2.718657
+[13:27:49] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=539 rt=5369.600 gt=2.719815
+[13:27:49] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=540 rt=5369.800 gt=2.719861
+[13:27:49] SKTR|EV|SHIPEXIT|ship=x src=na e=541 rt=5370.000 gt=2.719907
+[13:27:50] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=542 rt=5370.200 gt=2.719954
+[13:27:52] SKTR|WAKE|n=192 reasons=dock+teleport bounty=0 price=0 rt=5372.400 gt=2.720463
+[13:28:12] SKTR|TRIAL|kind=undock-station n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5392.400 gt=2.725093
+[13:28:17] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=543 rt=5397.400 gt=2.726250
+[13:28:17] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=544 rt=5397.600 gt=2.726296
+[13:28:17] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=545 rt=5397.800 gt=2.726343
+[13:28:19] SKTR|WAKE|n=193 reasons=undock+teleport bounty=0 price=0 rt=5400.000 gt=2.726852
+[13:28:39] SKTR|TRIAL|kind=dock-ship n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5420.000 gt=2.731481
+[13:28:44] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=546 rt=5425.000 gt=2.732639
+[13:28:45] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=547 rt=5425.200 gt=2.732685
+[13:28:45] SKTR|EV|SHIPEXIT|ship=x src=na e=548 rt=5425.400 gt=2.732731
+[13:28:45] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=549 rt=5425.600 gt=2.732778
+[13:28:47] SKTR|WAKE|n=194 reasons=dock+teleport bounty=0 price=0 rt=5427.800 gt=2.733287
+[13:29:07] SKTR|TRIAL|kind=undock-ship n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5447.800 gt=2.737917
+[13:29:12] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=550 rt=5452.800 gt=2.739074
+[13:29:12] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=551 rt=5453.000 gt=2.739120
+[13:29:13] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=552 rt=5453.200 gt=2.739167
+[13:29:15] SKTR|WAKE|n=195 reasons=undock+teleport bounty=0 price=0 rt=5455.400 gt=2.739676
+[13:29:35] SKTR|TRIAL|kind=loaddoor n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5475.400 gt=2.744306
+[13:29:40] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=553 rt=5480.400 gt=2.745463
+[13:29:40] SKTR|EV|LOCCHANGE|old=a new=b src=na e=554 rt=5480.600 gt=2.745509
+[13:29:42] SKTR|WAKE|n=196 reasons=loc+teleport bounty=0 price=0 rt=5482.800 gt=2.746019
+[13:30:02] SKTR|TRIAL|kind=cydonia n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5502.800 gt=2.750648
+[13:30:07] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=555 rt=5507.800 gt=2.751806
+[13:30:09] SKTR|WAKE|n=197 reasons=teleport bounty=0 price=0 rt=5510.000 gt=2.752315
+[13:30:29] SKTR|TRIAL|kind=lift n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5530.000 gt=2.756944
+[13:30:34] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=556 rt=5535.000 gt=2.758102
+[13:30:35] SKTR|EV|LOCCHANGE|old=a new=b src=na e=557 rt=5535.200 gt=2.758148
+[13:30:37] SKTR|WAKE|n=198 reasons=loc+teleport bounty=0 price=0 rt=5537.400 gt=2.758657
+[13:30:57] SKTR|TRIAL|kind=gravjump n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5557.400 gt=2.763287
+[13:31:02] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=558 rt=5562.400 gt=2.764444
+[13:31:02] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=559 rt=5562.600 gt=2.764491
+[13:31:02] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=560 rt=5562.800 gt=2.764537
+[13:31:02] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=561 rt=5563.000 gt=2.764583
+[13:31:05] SKTR|WAKE|n=199 reasons=loc+jump bounty=0 price=0 rt=5565.200 gt=2.765093
+[13:31:25] SKTR|TRIAL|kind=ft-ship n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5585.200 gt=2.769722
+[13:31:30] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=562 rt=5590.200 gt=2.770880
+[13:31:30] SKTR|EV|LOCCHANGE|old=a new=b src=na e=563 rt=5590.400 gt=2.770926
+[13:31:32] SKTR|WAKE|n=200 reasons=loc+teleport bounty=0 price=0 rt=5592.600 gt=2.771435
+[13:31:52] SKTR|TRIAL|kind=landing n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5612.600 gt=2.776065
+[13:31:57] SKTR|EV|LANDING|complete=false src=current e=564 rt=5617.600 gt=2.777222
+[13:31:57] SKTR|EV|LANDING|complete=true src=current e=565 rt=5617.800 gt=2.777269
+[13:31:57] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=566 rt=5618.000 gt=2.777315
+[13:32:00] SKTR|WAKE|n=201 reasons=loc+landing bounty=0 price=0 rt=5620.200 gt=2.777824
+[13:32:20] SKTR|TRIAL|kind=takeoff n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5640.200 gt=2.782454
+[13:32:25] SKTR|EV|TAKEOFF|complete=false src=current e=567 rt=5645.200 gt=2.783611
+[13:32:25] SKTR|EV|TAKEOFF|complete=true src=current e=568 rt=5645.400 gt=2.783657
+[13:32:25] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=569 rt=5645.600 gt=2.783704
+[13:32:27] SKTR|WAKE|n=202 reasons=loc+takeoff bounty=0 price=0 rt=5647.800 gt=2.784213
+[13:32:47] SKTR|TRIAL|kind=dock-station n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5667.800 gt=2.788843
+[13:32:52] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=570 rt=5672.800 gt=2.790000
+[13:32:52] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=571 rt=5673.000 gt=2.790046
+[13:32:53] SKTR|EV|SHIPEXIT|ship=x src=na e=572 rt=5673.200 gt=2.790093
+[13:32:53] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=573 rt=5673.400 gt=2.790139
+[13:32:55] SKTR|WAKE|n=203 reasons=dock+teleport bounty=0 price=0 rt=5675.600 gt=2.790648
+[13:33:15] SKTR|TRIAL|kind=undock-station n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5695.600 gt=2.795278
+[13:33:20] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=574 rt=5700.600 gt=2.796435
+[13:33:20] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=575 rt=5700.800 gt=2.796481
+[13:33:20] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=576 rt=5701.000 gt=2.796528
+[13:33:23] SKTR|WAKE|n=204 reasons=undock+teleport bounty=0 price=0 rt=5703.200 gt=2.797037
+[13:33:43] SKTR|TRIAL|kind=dock-ship n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5723.200 gt=2.801667
+[13:33:48] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=577 rt=5728.200 gt=2.802824
+[13:33:48] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=578 rt=5728.400 gt=2.802870
+[13:33:48] SKTR|EV|SHIPEXIT|ship=x src=na e=579 rt=5728.600 gt=2.802917
+[13:33:48] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=580 rt=5728.800 gt=2.802963
+[13:33:50] SKTR|WAKE|n=205 reasons=dock+teleport bounty=0 price=0 rt=5731.000 gt=2.803472
+[13:34:10] SKTR|TRIAL|kind=undock-ship n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5751.000 gt=2.808102
+[13:34:15] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=581 rt=5756.000 gt=2.809259
+[13:34:16] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=582 rt=5756.200 gt=2.809306
+[13:34:16] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=583 rt=5756.400 gt=2.809352
+[13:34:18] SKTR|WAKE|n=206 reasons=undock+teleport bounty=0 price=0 rt=5758.600 gt=2.809861
+[13:34:38] SKTR|TRIAL|kind=loaddoor n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5778.600 gt=2.814491
+[13:34:43] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=584 rt=5783.600 gt=2.815648
+[13:34:43] SKTR|EV|LOCCHANGE|old=a new=b src=na e=585 rt=5783.800 gt=2.815694
+[13:34:45] SKTR|WAKE|n=207 reasons=loc+teleport bounty=0 price=0 rt=5786.000 gt=2.816204
+[13:35:05] SKTR|TRIAL|kind=cydonia n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5806.000 gt=2.820833
+[13:35:10] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=586 rt=5811.000 gt=2.821991
+[13:35:13] SKTR|WAKE|n=208 reasons=teleport bounty=0 price=0 rt=5813.200 gt=2.822500
+[13:35:33] SKTR|TRIAL|kind=lift n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5833.200 gt=2.827130
+[13:35:38] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=587 rt=5838.200 gt=2.828287
+[13:35:38] SKTR|EV|LOCCHANGE|old=a new=b src=na e=588 rt=5838.400 gt=2.828333
+[13:35:40] SKTR|WAKE|n=209 reasons=loc+teleport bounty=0 price=0 rt=5840.600 gt=2.828843
+[13:36:00] SKTR|TRIAL|kind=gravjump n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5860.600 gt=2.833472
+[13:36:05] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=589 rt=5865.600 gt=2.834630
+[13:36:05] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=590 rt=5865.800 gt=2.834676
+[13:36:05] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=591 rt=5866.000 gt=2.834722
+[13:36:06] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=592 rt=5866.200 gt=2.834769
+[13:36:08] SKTR|WAKE|n=210 reasons=loc+jump bounty=0 price=0 rt=5868.400 gt=2.835278
+[13:36:28] SKTR|TRIAL|kind=ft-ship n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5888.400 gt=2.839907
+[13:36:33] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=593 rt=5893.400 gt=2.841065
+[13:36:33] SKTR|EV|LOCCHANGE|old=a new=b src=na e=594 rt=5893.600 gt=2.841111
+[13:36:35] SKTR|WAKE|n=211 reasons=loc+teleport bounty=0 price=0 rt=5895.800 gt=2.841620
+[13:36:55] SKTR|TRIAL|kind=landing n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5915.800 gt=2.846250
+[13:37:00] SKTR|EV|LANDING|complete=false src=current e=595 rt=5920.800 gt=2.847407
+[13:37:00] SKTR|EV|LANDING|complete=true src=current e=596 rt=5921.000 gt=2.847454
+[13:37:01] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=597 rt=5921.200 gt=2.847500
+[13:37:03] SKTR|WAKE|n=212 reasons=loc+landing bounty=0 price=0 rt=5923.400 gt=2.848009
+[13:37:23] SKTR|TRIAL|kind=takeoff n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5943.400 gt=2.852639
+[13:37:28] SKTR|EV|TAKEOFF|complete=false src=current e=598 rt=5948.400 gt=2.853796
+[13:37:28] SKTR|EV|TAKEOFF|complete=true src=current e=599 rt=5948.600 gt=2.853843
+[13:37:28] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=600 rt=5948.800 gt=2.853889
+[13:37:30] SKTR|WAKE|n=213 reasons=loc+takeoff bounty=0 price=0 rt=5951.000 gt=2.854398
+[13:37:50] SKTR|TRIAL|kind=dock-station n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5971.000 gt=2.859028
+[13:37:55] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=601 rt=5976.000 gt=2.860185
+[13:37:56] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=602 rt=5976.200 gt=2.860231
+[13:37:56] SKTR|EV|SHIPEXIT|ship=x src=na e=603 rt=5976.400 gt=2.860278
+[13:37:56] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=604 rt=5976.600 gt=2.860324
+[13:37:58] SKTR|WAKE|n=214 reasons=dock+teleport bounty=0 price=0 rt=5978.800 gt=2.860833
+[13:38:18] SKTR|TRIAL|kind=undock-station n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=5998.800 gt=2.865463
+[13:38:23] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=605 rt=6003.800 gt=2.866620
+[13:38:23] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=606 rt=6004.000 gt=2.866667
+[13:38:24] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=607 rt=6004.200 gt=2.866713
+[13:38:26] SKTR|WAKE|n=215 reasons=undock+teleport bounty=0 price=0 rt=6006.400 gt=2.867222
+[13:38:46] SKTR|TRIAL|kind=dock-ship n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=6026.400 gt=2.871852
+[13:38:51] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=608 rt=6031.400 gt=2.873009
+[13:38:51] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=609 rt=6031.600 gt=2.873056
+[13:38:51] SKTR|EV|SHIPEXIT|ship=x src=na e=610 rt=6031.800 gt=2.873102
+[13:38:51] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=611 rt=6032.000 gt=2.873148
+[13:38:54] SKTR|WAKE|n=216 reasons=dock+teleport bounty=0 price=0 rt=6034.200 gt=2.873657
+[13:39:14] SKTR|TRIAL|kind=undock-ship n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=6054.200 gt=2.878287
+[13:39:19] SKTR|EV|UNDOCK|complete=false docking=x parent=y src=current e=612 rt=6059.200 gt=2.879444
+[13:39:19] SKTR|EV|UNDOCK|complete=true docking=x parent=y src=current e=613 rt=6059.400 gt=2.879491
+[13:39:19] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=614 rt=6059.600 gt=2.879537
+[13:39:21] SKTR|WAKE|n=217 reasons=undock+teleport bounty=0 price=0 rt=6061.800 gt=2.880046
+[13:39:41] SKTR|TRIAL|kind=loaddoor n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=6081.800 gt=2.884676
+[13:39:46] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=615 rt=6086.800 gt=2.885833
+[13:39:46] SKTR|EV|LOCCHANGE|old=a new=b src=na e=616 rt=6087.000 gt=2.885880
+[13:39:49] SKTR|WAKE|n=218 reasons=loc+teleport bounty=0 price=0 rt=6089.200 gt=2.886389
+[13:40:09] SKTR|TRIAL|kind=cydonia n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=6109.200 gt=2.891019
+[13:40:14] SKTR|EV|TELEPORT|loc=[Location < (7)>] src=na e=617 rt=6114.200 gt=2.892176
+[13:40:16] SKTR|WAKE|n=219 reasons=teleport bounty=0 price=0 rt=6116.400 gt=2.892685
+[13:40:36] SKTR|TRIAL|kind=lift n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=6136.400 gt=2.897315
+[13:40:41] SKTR|EV|TELEPORT|loc=[Location < (6)>] src=na e=618 rt=6141.400 gt=2.898472
+[13:40:41] SKTR|EV|LOCCHANGE|old=a new=b src=na e=619 rt=6141.600 gt=2.898519
+[13:40:43] SKTR|WAKE|n=220 reasons=loc+teleport bounty=0 price=0 rt=6143.800 gt=2.899028
+[13:41:03] SKTR|TRIAL|kind=buy n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=6163.800 gt=2.903657
+[13:41:08] SKTR|EV|BUYSHIP|ship=[SpaceshipReference < (FF00A1B2)>] src=na e=620 rt=6168.800 gt=2.904815
+[13:41:08] SKTR|EV|HOMESHIPSET|ship=[SpaceshipReference < (FF00A1B2)>] previous=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] src=na e=621 rt=6169.000 gt=2.904861
+[13:41:09] SKTR|SHIP|repoint why=homeshipset from=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] to=[SpaceshipReference < (FF00A1B2)>] alias=true rt=6169.200 gt=2.904907
+[13:41:11] SKTR|WAKE|n=221 reasons=homeship bounty=0 price=0 rt=6171.200 gt=2.905370
+[13:41:31] SKTR|TRIAL|kind=gravjump n=21 home=[SpaceshipReference < (FF00A1B2)>] piloted=None rt=6191.200 gt=2.910000
+[13:41:36] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=622 rt=6196.200 gt=2.911157
+[13:41:36] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=623 rt=6196.400 gt=2.911204
+[13:41:36] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=624 rt=6196.600 gt=2.911250
+[13:41:36] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=625 rt=6196.800 gt=2.911296
+[13:41:38] SKTR|WAKE|n=222 reasons=loc+jump bounty=0 price=0 rt=6199.000 gt=2.911806
+[13:41:58] SKTR|TRIAL|kind=landing n=21 home=[SpaceshipReference < (FF00A1B2)>] piloted=None rt=6219.000 gt=2.916435
+[13:42:03] SKTR|EV|LANDING|complete=false src=current e=626 rt=6224.000 gt=2.917593
+[13:42:04] SKTR|EV|LANDING|complete=true src=current e=627 rt=6224.200 gt=2.917639
+[13:42:04] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=628 rt=6224.400 gt=2.917685
+[13:42:06] SKTR|WAKE|n=223 reasons=loc+landing bounty=0 price=0 rt=6226.600 gt=2.918194
+[13:42:26] SKTR|TRIAL|kind=dock-station n=21 home=[SpaceshipReference < (FF00A1B2)>] piloted=None rt=6246.600 gt=2.922824
+[13:42:31] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=629 rt=6251.600 gt=2.923981
+[13:42:31] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=630 rt=6251.800 gt=2.924028
+[13:42:31] SKTR|EV|SHIPEXIT|ship=x src=na e=631 rt=6252.000 gt=2.924074
+[13:42:32] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=632 rt=6252.200 gt=2.924120
+[13:42:34] SKTR|WAKE|n=224 reasons=dock+teleport bounty=0 price=0 rt=6254.400 gt=2.924630
+[13:42:54] SKTR|TRIAL|kind=capture n=1 home=[SpaceshipReference < (FF00A1B2)>] piloted=None rt=6274.400 gt=2.929259
+[13:42:59] SKTR|CASE|capture placed=true ship=[SpaceshipReference < (FF00A2C3)>] previous=[SpaceshipReference < (FF00A1B2)>] set=true home=[SpaceshipReference < (FF00A2C3)>] rt=6279.400 gt=2.930417
+[13:42:59] SKTR|EV|HOMESHIPSET|ship=[SpaceshipReference < (FF00A2C3)>] previous=[SpaceshipReference < (FF00A1B2)>] src=na e=633 rt=6279.400 gt=2.930417
+[13:42:59] SKTR|SHIP|repoint why=homeshipset from=[SpaceshipReference < (FF00A1B2)>] to=[SpaceshipReference < (FF00A2C3)>] alias=true rt=6279.600 gt=2.930463
+[13:43:01] SKTR|WAKE|n=225 reasons=homeship bounty=0 price=0 rt=6281.600 gt=2.930926
+[13:43:21] SKTR|TRIAL|kind=gravjump n=22 home=[SpaceshipReference < (FF00A2C3)>] piloted=None rt=6301.600 gt=2.935556
+[13:43:26] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=634 rt=6306.600 gt=2.936713
+[13:43:26] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=635 rt=6306.800 gt=2.936759
+[13:43:26] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=636 rt=6307.000 gt=2.936806
+[13:43:27] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=637 rt=6307.200 gt=2.936852
+[13:43:29] SKTR|WAKE|n=226 reasons=loc+jump bounty=0 price=0 rt=6309.400 gt=2.937361
+[13:43:49] SKTR|TRIAL|kind=landing n=22 home=[SpaceshipReference < (FF00A2C3)>] piloted=None rt=6329.400 gt=2.941991
+[13:43:54] SKTR|EV|LANDING|complete=false src=current e=638 rt=6334.400 gt=2.943148
+[13:43:54] SKTR|EV|LANDING|complete=true src=current e=639 rt=6334.600 gt=2.943194
+[13:43:54] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=640 rt=6334.800 gt=2.943241
+[13:43:56] SKTR|WAKE|n=227 reasons=loc+landing bounty=0 price=0 rt=6337.000 gt=2.943750
+[13:44:16] SKTR|TRIAL|kind=dock-station n=22 home=[SpaceshipReference < (FF00A2C3)>] piloted=None rt=6357.000 gt=2.948380
+[13:44:21] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=641 rt=6362.000 gt=2.949537
+[13:44:22] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=642 rt=6362.200 gt=2.949583
+[13:44:22] SKTR|EV|SHIPEXIT|ship=x src=na e=643 rt=6362.400 gt=2.949630
+[13:44:22] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=644 rt=6362.600 gt=2.949676
+[13:44:24] SKTR|WAKE|n=228 reasons=dock+teleport bounty=0 price=0 rt=6364.800 gt=2.950185
+[13:44:44] SKTR|TRIAL|kind=switchback n=1 home=[SpaceshipReference < (FF00A2C3)>] piloted=None rt=6384.800 gt=2.954815
+[13:44:49] SKTR|EV|HOMESHIPSET|ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] previous=[SpaceshipReference < (FF00A2C3)>] src=na e=645 rt=6389.800 gt=2.955972
+[13:44:49] SKTR|SHIP|repoint why=homeshipset from=[SpaceshipReference < (FF00A2C3)>] to=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] alias=true rt=6390.000 gt=2.956019
+[13:44:51] SKTR|WAKE|n=229 reasons=homeship bounty=0 price=0 rt=6392.000 gt=2.956481
+[13:44:51] SKTR|EV|LANDING|complete=true src=stale e=646 rt=6392.000 gt=2.956481
+[13:45:12] SKTR|TRIAL|kind=gravjump n=23 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=6412.200 gt=2.961157
+[13:45:17] SKTR|EV|GRAVJUMP|state=0 dest=[Location < (3)>] src=current e=647 rt=6417.200 gt=2.962315
+[13:45:17] SKTR|EV|GRAVJUMP|state=1 dest=[Location < (3)>] src=current e=648 rt=6417.400 gt=2.962361
+[13:45:17] SKTR|EV|GRAVJUMP|state=2 dest=[Location < (3)>] src=current e=649 rt=6417.600 gt=2.962407
+[13:45:17] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (3)>] src=na e=650 rt=6417.800 gt=2.962454
+[13:45:19] SKTR|WAKE|n=230 reasons=loc+jump bounty=0 price=0 rt=6420.000 gt=2.962963
+[13:45:39] SKTR|TRIAL|kind=landing n=23 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=6440.000 gt=2.967593
+[13:45:44] SKTR|EV|LANDING|complete=false src=current e=651 rt=6445.000 gt=2.968750
+[13:45:45] SKTR|EV|LANDING|complete=true src=current e=652 rt=6445.200 gt=2.968796
+[13:45:45] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (4)>] src=na e=653 rt=6445.400 gt=2.968843
+[13:45:47] SKTR|WAKE|n=231 reasons=loc+landing bounty=0 price=0 rt=6447.600 gt=2.969352
+[13:46:07] SKTR|TRIAL|kind=dock-station n=23 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=6467.600 gt=2.973981
+[13:46:12] SKTR|EV|DOCK|complete=false docking=x parent=y src=current e=654 rt=6472.600 gt=2.975139
+[13:46:12] SKTR|EV|DOCK|complete=true docking=x parent=y src=current e=655 rt=6472.800 gt=2.975185
+[13:46:12] SKTR|EV|SHIPEXIT|ship=x src=na e=656 rt=6473.000 gt=2.975231
+[13:46:13] SKTR|EV|TELEPORT|loc=[Location < (5)>] src=na e=657 rt=6473.200 gt=2.975278
+[13:46:15] SKTR|WAKE|n=232 reasons=dock+teleport bounty=0 price=0 rt=6475.400 gt=2.975787
+[13:46:35] SKTR|TRIAL|kind=fleetkill n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=6495.400 gt=2.980417
+[13:46:40] SKTR|EV|SHIPKILL|victim=[SpaceshipReference < (FF00B001)>] fleet=true src=current e=658 rt=6500.400 gt=2.981574
+[13:46:40] SKTR|PRICE|add=100 via=ship victim=[SpaceshipReference < (FF00B001)>] total=100 rt=6500.600 gt=2.981620
+[13:46:40] SKTR|PRICE|add=100 via=player victim=[SpaceshipReference < (FF00B002)>] total=200 rt=6500.600 gt=2.981620
+[13:46:40] SKTR|EV|KILL|victim=[SpaceshipReference < (FF00B001)>] fleet=true src=na e=659 rt=6500.600 gt=2.981620
+[13:46:42] SKTR|WAKE|n=233 reasons=kill bounty=0 price=0 rt=6502.800 gt=2.982130
+[13:47:02] SKTR|TRIAL|kind=crime n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=6522.800 gt=2.986759
+[13:47:07] SKTR|EV|CRIMEGOLD|faction=[Faction <CrimeFactionUC (0005BD93)>] gold=25 type=1 src=na e=660 rt=6527.800 gt=2.987917
+[13:47:09] SKTR|WAKE|n=234 reasons=crime bounty=0 price=0 rt=6530.000 gt=2.988426
+[13:47:29] SKTR|DONE|P013|mode=PLAY session=play when=load rt=6550.000 gt=2.993056

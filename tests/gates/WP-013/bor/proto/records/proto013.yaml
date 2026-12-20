@@ -1,0 +1,88 @@
+# Dev-only record spec for SkTr_Proto_WP013.esm (leaf-wp-013.2; WP-013 "Gate G-12: crime gold and events").
+# MASTER-PLAN section 1.1 rule 4: a throwaway test plugin of a gate WP, built only on bor with
+# tests/gates/WP-013/bor/proto/records.config.json, in its own MO2 mod SkTr-Proto-WP013, enabled only for the WP-013
+# sessions, never in the committed load order or the package; the repo keeps this spec, its lock and the built file's
+# hash. FormIDs: the WP-013 block 000E00-000EFF only.
+#
+#   SkTr_Proto013_Probe   start-game enabled; the stand-in for the director's single wake entry (F-15, audit P-16):
+#                         every trigger the design names is registered from the quest script (RegisterForRemoteEvent on
+#                         the player and on the home ship, teleport and wait registrations), logged with the real and
+#                         game time, and folded into one debounced WAKE; a real-time fallback timer wakes alone when
+#                         SkTr_Proto013_Mute is 1 (RT-35). Alias 0 holds the home ship, re-pointed on OnHomeShipSet and
+#                         checked on every load and wake (P-27, RT-18).
+#   SkTr_Proto013_Driver  start-game enabled; runs one session Mode (API, FT, LOAD, WAIT, PLAY), a Const property the
+#                         bor runner sets per session variant (tests/gates/WP-013/bor/wp013_runs.py variants), and holds
+#                         the console entry points of the PLAY session (cgf "SkTr_Proto013_Driver.Mark" <kind> ...).
+#   SkTr_Proto013_Mute    the debug flag that mutes every event wake (the timer fallback still wakes).
+#   SkTr_Proto013_Price   the probe's player-side price (a Crimson Fleet kill adds PricePerFleetKill once).
+#
+# Vanilla FormKeys (never from memory; each read from an SF1Edit lookup of Starfield.esm):
+#   05BD93 CrimeFactionUC, 0638E5 CrimeFactionFreestar, 010B30 CrimeFactionCrimsonFleet (FACT):
+#     research/xedit-lookups/7_second_pass.csv rows CRIME-FACTIONS-NAMED (pc:SkTr_WP010Records)
+#   04CE24 GroupFactionCrimsonFleet (FACT): research/xedit-lookups/README.md, the FLEET-FACTION note of the second pass
+#   15E25F LvlCrimsonFleet_Recruit_Aggro, 1691E2 LvlSpacer_Recruit_Aggro (NPC_): plugin/records/wp044-grunts.yaml header
+#     (read from research/xedit-lookups/raw dumps)
+#   00003B XMarker (STAT): research/xedit-lookups/2_ms04_full_dump.txt "Places XMarker [STAT:0000003B]" (as WP-206)
+#   0174A2 SQ_PlayerShip (QUST, 95394 decimal), 00B730 Constellation_Frontier_Template (GBFM):
+#     tests/gates/WP-005/vanilla-homeship-excerpt.md (SF1Edit lookup; the WP-005 harness gave a coc start the Frontier
+#     this way on bor, 2026-12-10)
+#   000038 GameHour (GLOB): handbook b10 lessons (PROVEN on bor, "the GameHour global (Starfield.esm 0x38)")
+# Properties in name order (PE-3).
+masters: [Starfield.esm]
+records:
+  - kind: Global
+    editorId: SkTr_Proto013_Mute
+    value: 0
+    notes: "WP-013 debug flag: 1 mutes every event wake of the probe; the fallback timer still wakes (RT-35)"
+  - kind: Global
+    editorId: SkTr_Proto013_Price
+    value: 0
+    notes: "WP-013 probe price: a Crimson Fleet kill adds PricePerFleetKill once (RT-20)"
+  - kind: Quest
+    editorId: SkTr_Proto013_Probe
+    name: SkTr WP-013 event probe (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    aliases:
+      - {id: 0, name: P013_HomeShip, flags: [Optional, AllowDisabled, AllowReserved]}
+    scripts:
+      - name: SkTr_Proto013_Probe
+        properties:
+          - {name: CrimeFleet, type: object, value: "010B30:Starfield.esm"}
+          - {name: CrimeFreestar, type: object, value: "0638E5:Starfield.esm"}
+          - {name: CrimeUC, type: object, value: "05BD93:Starfield.esm"}
+          - {name: DebounceSeconds, type: float, value: 2.0}
+          - {name: FallbackSeconds, type: float, value: 30.0}
+          - {name: FleetGroup, type: object, value: "04CE24:Starfield.esm"}
+          - {name: LogName, type: string, value: SkTr_Probe013}
+          - {name: MuteEvents, type: object, value: SkTr_Proto013_Mute}
+          - {name: Price, type: object, value: SkTr_Proto013_Price}
+          - {name: PricePerFleetKill, type: int, value: 100}
+  - kind: Quest
+    editorId: SkTr_Proto013_Driver
+    name: SkTr WP-013 session driver (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    scripts:
+      - name: SkTr_Proto013_Driver
+        properties:
+          - {name: CfNpc, type: object, value: "15E25F:Starfield.esm"}
+          - {name: CrimeFreestar, type: object, value: "0638E5:Starfield.esm"}
+          - {name: CrimeUC, type: object, value: "05BD93:Starfield.esm"}
+          - {name: FrontierTemplate, type: object, value: "00B730:Starfield.esm"}
+          - {name: GameHour, type: object, value: "000038:Starfield.esm"}
+          - {name: GiveHomeShip, type: bool, value: true}
+          - {name: HomeShipQuestId, type: int, value: 95394}
+          - {name: LogName, type: string, value: SkTr_Probe013}
+          - {name: Marker, type: object, value: "00003B:Starfield.esm"}
+          - {name: Mode, type: string, value: API}
+          - {name: MuteEvents, type: object, value: SkTr_Proto013_Mute}
+          - {name: Place, type: string, value: na}
+          - {name: Probe, type: object, value: SkTr_Proto013_Probe}
+          - {name: QuitWhenDone, type: bool, value: true}
+          - {name: ReadyTimeout, type: float, value: 300.0}
+          - {name: SaveName, type: string, value: SkTr013_api}
+          - {name: SessionId, type: string, value: api}
+          - {name: SettleSeconds, type: float, value: 10.0}
+          - {name: SpacerNpc, type: object, value: "1691E2:Starfield.esm"}
+          - {name: Trials, type: int, value: 20}

@@ -30,6 +30,11 @@
    "first": "000B00",
    "last": "000BFF",
    "allocated": "2026-12-17 proposed by the WP-044 builder (next free 256-ID block after WP-006's 000A00-000AFF; no WP-044 block was in the config); the orchestrator confirms or moves it before any hand-off save"
+  },
+  "WP-013": {
+   "first": "000E00",
+   "last": "000EFF",
+   "allocated": "2026-12-20 by the orchestrator (WAVE2-BRIEF, WP-013 FormID block); so far used only by the throwaway bor plugin SkTr_Proto_WP013 (tests/gates/WP-013/bor/proto, own config and lock), never shipped"
   }
  },
  "mutagen": "0.54.4",

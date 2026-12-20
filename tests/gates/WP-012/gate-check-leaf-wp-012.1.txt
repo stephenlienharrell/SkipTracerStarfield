@@ -1,0 +1,262 @@
+APPROVAL REQUIRED leaf-wp-012.1:G0
+    CHECK: node tools/gates/wp-004/lint-ledger.mjs .unlazy/m0/gates/leaf-wp-012.1.md
+    EXPECT: LEDGER LINT OK manual=0
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/36e6b489f116573498749abe324833e025a7771b41665cd3f9f71ed7eaf6c266.json
+APPROVAL REQUIRED leaf-wp-012.1:G1
+    CHECK: node tools/gates/wp-141/records/run-py-tests.mjs --dir tools/records/tests --min 171
+    EXPECT: RECORDS PY TESTS OK
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/f18200c4f1503fe3f3cac39fd432fc17ed09dd14dde237426a65f713ab48b406.json
+APPROVAL REQUIRED leaf-wp-012.1:G2
+    CHECK: node tools/gates/wp-012/check-dotnet-wp012.mjs
+    EXPECT: DOTNET WP012 TESTS PASSED facts=6
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/8f98730b13bbf6a9d415ce7c12f4e9d968ca685d2a3ac468d61fbb07434dce74.json
+APPROVAL REQUIRED leaf-wp-012.1:G2c
+    CHECK: node tools/gates/wp-012/check-dotnet-wp012.mjs --evidence tests/gates/WP-012/fixtures/dotnet-test-before-wp012.json --must-flag
+    EXPECT: DOTNET WP012 CONTROL FLAGGED
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/f9a5b724f02ebdc5d53f3837fca667cd663919a6878bfdc52461442d532467fd.json
+APPROVAL REQUIRED leaf-wp-012.1:G3
+    CHECK: node tools/gates/wp-141/records/check-dotnet-evidence.mjs --root tools/records
+    EXPECT: RECORDS DOTNET TESTS PASSED
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/b1fe57da3f39eb56620b0cd89a2bc179bae1507d6554a4d34191f5c81ca73736.json
+APPROVAL REQUIRED leaf-wp-012.1:G4
+    CHECK: node tools/gates/wp-012/check-generator.mjs
+    EXPECT: GENERATOR FIXTURE OK records=8
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/e013ec2edf15a0427962097b5e6dbef6a80484c4ba6ca90517497ea229ca9002.json
+APPROVAL REQUIRED leaf-wp-012.1:G5
+    CHECK: node tools/gates/wp-141/records/check-parity.mjs
+    EXPECT: RECORDS PARITY OK
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/ed705c09fd6bd91fcfed27a16a6b8ee5c0b4c55dcb06ef7e26bbd20ecbeaafdc.json
+APPROVAL REQUIRED leaf-wp-012.1:G5u
+    CHECK: node tools/gates/wp-141/records/check-unsupported.mjs
+    EXPECT: RECORDS UNSUPPORTED DOCUMENTED
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/74e602533858778de5751ac7b8efd05056bbaef24eb9427f33b2cc36b70f66e7.json
+APPROVAL REQUIRED leaf-wp-012.1:G6
+    CHECK: node tools/gates/wp-012/check-proto.mjs
+    EXPECT: PROTO SPEC OK variants=5 records=39
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/d354a73d84b8c8917841998e98e8c52d66c19e7f5dc752544752203dab21378e.json
+APPROVAL REQUIRED leaf-wp-012.1:G6c
+    CHECK: node tools/gates/wp-012/check-proto.mjs --drop Scar --must-flag
+    EXPECT: PROTO CONTROL FLAGGED
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/29e585af0bf87a001b625bc2413b117fd8f2f3aaf9cece2b5a874a745a8d44cd.json
+APPROVAL REQUIRED leaf-wp-012.1:G7
+    CHECK: node tools/papyrus-check/check.mjs tests/gates/WP-012/bor/proto/SkTr_Harness012.psc
+    EXPECT: PAPYRUS CHECK OK files=1
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/44ed6149c697c971d6b6fe14f2b1dec7b49198a811ce70306112193c469e1e67.json
+APPROVAL REQUIRED leaf-wp-012.1:G8
+    CHECK: node tools/gates/wp-012/run-tests.mjs --min 18
+    EXPECT: WP012 RUNNER TESTS OK
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/6ec66986ada86914d0719a19198cae362a413f15f88bc4b290fa5e6432e17b7f.json
+APPROVAL REQUIRED leaf-wp-012.1:G9
+    CHECK: python3 tools/pc/sktr_xedit.py check-script tests/gates/WP-012/bor/SkTr_Lookup012.pas
+    EXPECT: READ-ONLY
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/3560fe0d6f1ff958437c4092d0f7ce6c6acd92695ef6817e03073bc4a85616a9.json
+APPROVAL REQUIRED leaf-wp-012.1:G10
+    CHECK: node tools/gates/wp-012/check-fixtures.mjs
+    EXPECT: SESSION CHECKS OK gates=8
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/ea6473b77ea9dc1a44e6970806037814e059d801a85b69d8c31cefea1c2cbddb.json
+APPROVAL REQUIRED leaf-wp-012.1:G10c
+    CHECK: node tools/gates/wp-012/check-fixtures.mjs --controls
+    EXPECT: SESSION CONTROLS FLAGGED n=11
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/81cb14dca6aa84036dd4f0a04f0ebc5f01dfe76db9fda1cb590dceb7a6e5ec51.json
+APPROVAL REQUIRED leaf-wp-012.1:G11
+    CHECK: node tools/gates/wp-012/record-answer.mjs --fixture good --check
+    EXPECT: ANSWER RECORDED G-11=Yes G-06=Yes G-27=Yes fill=Yes kill=Yes hold=Yes struct=Yes
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/c37480d87da4a7c290c0ec3e8246b2bf45a68dc6d65c0891151ee174871e1010.json
+APPROVAL REQUIRED leaf-wp-012.1:G11p
+    CHECK: node tools/gates/wp-012/record-answer.mjs --fixture partial --check
+    EXPECT: ANSWER RECORDED G-11=Partial G-06=Partial G-27=Partial
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/3d9b5622282665d86d516487aeef24456ee8f829b62356c5ff8b5b1490d15c29.json
+APPROVAL REQUIRED leaf-wp-012.1:G12
+    CHECK: node tools/gates/wp-012/check-bor-evidence.mjs --build --dir tests/gates/WP-012/fixtures/evidence
+    EXPECT: BUILD EVIDENCE OK
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/b94f3c1f0d02fa314b46c1dc86c3f5455ec4dc00439abc43a1ca4d7f5d662264.json
+APPROVAL REQUIRED leaf-wp-012.1:G12c
+    CHECK: node tools/gates/wp-012/check-bor-evidence.mjs --build --dir tests/gates/WP-012/fixtures/evidence-bad --must-flag
+    EXPECT: BUILD CONTROL FLAGGED
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/cb02d57b6860ac597bf4a830bf6352ef3e71c6f0dc8e68eb8ff0db3292bf4fbe.json
+APPROVAL REQUIRED leaf-wp-012.1:G13
+    CHECK: node tools/gates/wp-012/check-sources.mjs
+    EXPECT: SOURCES CONFIRM WP012 conditions=2 functions=11 absent=4
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/ddb76ce22c2e3e97c4a166f88f650d3939142df4a707db8ad400aa7eee1d7513.json
+APPROVAL REQUIRED leaf-wp-012.1:G14
+    CHECK: node tools/gates/wp-012/check-runsheet.mjs
+    EXPECT: RUNSHEET OK gates=19
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/67008b67d91c73db6cbbd9ea5c8ad71bdacb2ea4747417f7aed8e47e34559e82.json
+APPROVAL REQUIRED leaf-wp-012.1:G14c
+    CHECK: node tools/gates/wp-012/check-runsheet.mjs --sheet tests/gates/WP-012/fixtures/bor-run-bad.md --must-flag
+    EXPECT: RUNSHEET CONTROL FLAGGED
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/e0f29005f765df166a3f979c199de07727f912d07d2a07b79e294c8362e8d338.json
+APPROVAL REQUIRED leaf-wp-012.1:G15
+    CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/WP-012/leaf-wp-012.2.md
+    EXPECT: LEDGER LINT OK manual=0
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/0ae25f3cee1d207cd09741b2c982c8c13d05ae83925c9f962a51b9a782b4597a.json
+APPROVAL REQUIRED leaf-wp-012.1:G16
+    CHECK: node tools/gates/wp-012/check-hygiene.mjs
+    EXPECT: HYGIENE OK
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/64ec50ab09eef5b12a6375eef1bf70f91adcb053bf49c4eb17308cb7bff4fe7b.json
+APPROVAL REQUIRED leaf-wp-012.1:G16c
+    CHECK: node tools/gates/wp-012/check-hygiene.mjs --control
+    EXPECT: HYGIENE CONTROL FLAGGED
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/5b0506a549799c2c5bd442cd488e3a6f69dc422a8bfce9958ca6a00a30cb4650.json
+APPROVAL REQUIRED leaf-wp-012.1:G17
+    CHECK: python3 tools/records/sktr_records.py plan --frozen --out /tmp/wp012-main-plan.json
+    EXPECT: lockChanged=false
+    CWD: /root/w012
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/ab5e2fbc4f673aeb6d0fa116bf4dc6809c6e1bc4c50640a48574e3981f544289.json
+  RUN  leaf-wp-012.1:G0 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G1 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G2 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G2c shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G3 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G4 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G5 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G5u shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G6 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G6c shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G7 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G8 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G9 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G10 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G10c shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G11 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G11p shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G12 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G12c shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G13 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G14 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G14c shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G15 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G16 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G16c shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wp-012.1:G17 shell=/bin/sh cwd=/root/w012 PATH=/root/.claude/rm-guard/dca83c1045a329de547a476bf23ba632/refuse:/root/.claude/rm-guard/3e249d106de4f4c43d426285482c82c7:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  PASS leaf-wp-012.1:G0: this ledger passes strict lint (no manual gates)
+       exit=0; EXPECT=matched; output=sha256=c149a60212c8393ba9c59aa91d7f084d1b271398bbb7c1d7d79c26c55318f227; bytes=24
+  PASS leaf-wp-012.1:G1: the generator's Python tests pass, the WP-012 tests included (placed actors, own book base, forced alias onto our placed refs, struct arrays, actor values, slates)
+       exit=0; EXPECT=matched; output=sha256=9d9285d2f97917d976df3e18e266d2fa19302813372c6599b3df711155d224c4; bytes=28
+  PASS leaf-wp-012.1:G2: every [Fact] of tools/records/SkTrRecords.Tests/Wp012GeneratorTests.cs passed on .NET 10 for the current C# source (cloud run of run_dotnet_tests.py)
+       exit=0; EXPECT=matched; output=sha256=aadc6c76d3930abcba8713f9ec93f35b89d21aae1c8c0f14c9be382ccb4c2f53; bytes=34
+  PASS leaf-wp-012.1:G2c: control: the .NET evidence of the source before WP-012 is flagged
+       exit=0; EXPECT=matched; output=sha256=3c247f6414d5ea6de52e15a7e5b376e83bbe3fe5985a80b6e9e16d1c68b7e792; bytes=40
+  PASS leaf-wp-012.1:G3: the whole .NET suite evidence is current for the C# source (WP-141 G10 rule)
+       exit=0; EXPECT=matched; output=sha256=0187b1354333103db3b04b6cff43f6c1ccd2b43212eeb9811245dddc5dc7e17c; bytes=28
+  PASS leaf-wp-012.1:G4: the generator builds the WP-012 fixture end to end with no game data (plan with frozen lock, C# write, dump, verify, esm, re-encode, verify, header), and the committed fixture plan is current
+       exit=0; EXPECT=matched; output=sha256=d6fe17e98abff805f9f5ca964e9370da1aa31d064d37253d2b2cef349e361bcd; bytes=31
+  PASS leaf-wp-012.1:G5: the schema fields of the new kinds match the C# writer and dumper (WP-141 parity rule)
+       exit=0; EXPECT=matched; output=sha256=938b5c43240aed15e70cc37544fb47c4ac2a02a1d478935b552b61505be81432; bytes=38
+  PASS leaf-wp-012.1:G5u: every unsupported key stays documented in tools/records/README.md
+       exit=0; EXPECT=matched; output=sha256=2035fafb5cbb8a9ba28231653f8c4f72a80269be9d16087c60486893cc8f0040; bytes=40
+  PASS leaf-wp-012.1:G6: the test plugin template renders five session variants that plan with the frozen lock inside block 000D00-000DFF (block registered in tools/records/records.config.json), only the v2 variant has the added alias, and the harness properties and struct members equal the spec's
+       exit=0; EXPECT=matched; output=sha256=d4a6154957d3d04d78e6e2d944e06a16dd534b676620346f7ef64f0bcf52151c; bytes=50
+  PASS leaf-wp-012.1:G6c: control: a harness property missing from the spec is flagged
+       exit=0; EXPECT=matched; output=sha256=976a8a689fbaf21360abe883cfda18ee75947f1ca5137be0d357054b7c47fd6b; bytes=93
+  PASS leaf-wp-012.1:G7: the harness script passes the cloud Papyrus check (Caprica against the vanilla sources)
+       exit=0; EXPECT=matched; output=sha256=fb0667feabb70ef22d5cf353387f3142fdfc90a4dd46bd616b7088c27475e924; bytes=79
+  PASS leaf-wp-012.1:G8: the bor runner's unit tests pass (render, lookup parsing, session chain and saves, shot timing, eyes items, the committed cloud render current)
+       exit=0; EXPECT=matched; output=sha256=cab80070430fa51d72647239ff5daeb86f0e950c29d1d77c5b99c863aec37e5b; bytes=31
+  PASS leaf-wp-012.1:G9: the SF1Edit lookup script only reads
+       exit=0; EXPECT=matched; output=sha256=55f418e28811072899e90f8992bfab62c5af8c32d653b50fc4ccaef9aa1b7892; bytes=59
+  PASS leaf-wp-012.1:G10: every session check passes on the fixture logs (run, arrays, fill, kill, persist, hold, reset, eyes-run)
+       exit=0; EXPECT=matched; output=sha256=82b5e00e6a995974aaa76d100fc0946b8c4feb5fcd527d741609f69bfeffe1cf; bytes=960
+  PASS leaf-wp-012.1:G10c: control: each of 11 broken logs (no DONE, short struct array, alias not holding, v2 alias not holding, a lost guarded count, a stack dump, a lost AV after reload, too few days, a revived body, no Reset lines, a missing capture) is flagged by its check
+       exit=0; EXPECT=matched; output=sha256=d7ee445a9680a530e8603d0f73d9c24ac0c6f7eb9d24cba4a31f15aabb4a862a; bytes=789
+  PASS leaf-wp-012.1:G11: the answer recorder gives Yes for G-11, G-06 and G-27 on the all-seen fixture and its file is current
+       exit=0; EXPECT=matched; output=sha256=203cb36208535b851e52771b63fa981be59413045c695922c2467bf9d0b633fa; bytes=92
+  PASS leaf-wp-012.1:G11p: control: a fixture where scanner and slate fail gives Partial (with the fallback questions in branches)
+       exit=0; EXPECT=matched; output=sha256=f4b00fc989b1445bb75fbe5147e365862fb14b90722316db080e75ed38222e0b; bytes=104
+  PASS leaf-wp-012.1:G12: the bor evidence checker passes a complete fixture evidence folder (picks, five builds, compile, deploy, runs)
+       exit=0; EXPECT=matched; output=sha256=62c83a6af1b897ef077e617417987d833670ccebacad4ac6b50b76087769e6b1; bytes=18
+  PASS leaf-wp-012.1:G12c: control: a v2 variant carrying the apply hash (not rebuilt) is flagged
+       exit=0; EXPECT=matched; output=sha256=50f0e91ab5ecb6edb04dacc89e249bc85959288c02458b2ea082a68a7c95d480; bytes=71
+  PASS leaf-wp-012.1:G13: record-only questions from sources (network): xEdit's Starfield definitions list GetVMQuestVariable and GetVMScriptVariable; the vanilla Papyrus sources declare AddSpell and every function the harness uses and lack the read-backs it cannot use
+       exit=0; EXPECT=matched; output=sha256=e17d742ba1c598812b11539913d5edf055805afe707339894cdc245eae48d28f; bytes=57
+  PASS leaf-wp-012.1:G14: the bor run sheet is complete and runnable (every bor gate named, scripts exist, sessions only in PC-free parts, computer use only in Part E, redacted gate-check)
+       exit=0; EXPECT=matched; output=sha256=991e017c7642a587d30f2ea723391b899fadafac0e59c42558f2b96b95ebc513; bytes=33
+  PASS leaf-wp-012.1:G14c: control: a sheet with a game session in a windowless part and a gate missing is flagged
+       exit=0; EXPECT=matched; output=sha256=c01fa085bf29b9fafb2ef8e004181859ff02b3e67b6877591c8cc472e2e57907; bytes=75
+  PASS leaf-wp-012.1:G15: the draft bor ledger passes strict lint (no manual gates)
+       exit=0; EXPECT=matched; output=sha256=c149a60212c8393ba9c59aa91d7f084d1b271398bbb7c1d7d79c26c55318f227; bytes=24
+  PASS leaf-wp-012.1:G16: no file of this leaf holds the banned word, and none is a plugin or compiled script
+       exit=0; EXPECT=matched; output=sha256=523011e0595b8d234087c14fb70ee528c4ae8ee95c795aa2b1808e7437f5dddc; bytes=21
+  PASS leaf-wp-012.1:G16c: control: the hygiene scan flags a file with the word and a .esp
+       exit=0; EXPECT=matched; output=sha256=d72c647bf445e0d65f863d1294d77692d3a39b7677e27fecc634b61a3cd54d34; bytes=24
+  PASS leaf-wp-012.1:G17: the shipping plugin's records are unchanged: its specs still plan with the frozen lock
+       exit=0; EXPECT=matched; output=sha256=6d02db02523542c428dbda31f8221b2749f88583c2cb89a8e768f5c7c5d4b274; bytes=198
+leaf-wp-012.1.md: 26 gates
+ALL MET (26 met, reran: 26, previously met reverified: 0)

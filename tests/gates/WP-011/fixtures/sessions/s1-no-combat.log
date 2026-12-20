@@ -1,0 +1,315 @@
+[12/20/2026 - 10:00:00AM] SKTR|H011|START when=onquestinit
+[12/20/2026 - 10:00:00AM] SKTR|H011|ready|p3d=True waited=4 device=True
+[12/20/2026 - 10:00:00AM] SKTR|H011|init|weapon=1 aid=1
+[12/20/2026 - 10:00:00AM] SKTR|H011|phase|name=P0
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=1 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=1 route=direct scenario=probe term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=1 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=1 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|result|scenario=probe route=direct term=copy method=moveto opened=True closed=True closer=movehome
+[12/20/2026 - 10:00:00AM] SKTR|H011|best|term=copy method=moveto closer=movehome
+[12/20/2026 - 10:00:00AM] SKTR|H011|phase|name=P scenario=city
+[12/20/2026 - 10:00:00AM] SKTR|H011|equip|seq=2 base=aid auto=True
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=2 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=2 route=item_aid scenario=city term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=2 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=2 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|result|scenario=city route=item_aid term=copy method=moveto opened=True closed=True closer=movehome
+[12/20/2026 - 10:00:00AM] SKTR|H011|equip|seq=3 base=weapon auto=True
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=3 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=3 route=item_weapon scenario=city term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=3 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=3 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|result|scenario=city route=item_weapon term=copy method=moveto opened=True closed=True closer=movehome
+[12/20/2026 - 10:00:00AM] SKTR|H011|phase|name=P scenario=combat
+[12/20/2026 - 10:00:00AM] SKTR|H011|scene|name=combat enemy=True playerCombat=True waited=3
+[12/20/2026 - 10:00:00AM] SKTR|H011|equip|seq=4 base=aid auto=True
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=4 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=4 route=item_aid scenario=combat term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=4 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=4 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|result|scenario=combat route=item_aid term=copy method=moveto opened=True closed=True closer=movehome
+[12/20/2026 - 10:00:00AM] SKTR|H011|equip|seq=5 base=weapon auto=True
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=5 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=5 route=item_weapon scenario=combat term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=5 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=5 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|result|scenario=combat route=item_weapon term=copy method=moveto opened=True closed=True closer=movehome
+[12/20/2026 - 10:00:00AM] SKTR|H011|phase|name=P scenario=zerog
+[12/20/2026 - 10:00:00AM] SKTR|H011|equip|seq=6 base=aid auto=True
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=6 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=6 route=item_aid scenario=zerog term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=True combat=False gravity=0.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=6 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=6 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|result|scenario=zerog route=item_aid term=copy method=moveto opened=True closed=True closer=movehome
+[12/20/2026 - 10:00:00AM] SKTR|H011|equip|seq=7 base=weapon auto=True
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=7 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=7 route=item_weapon scenario=zerog term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=True combat=False gravity=0.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=7 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=7 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|result|scenario=zerog route=item_weapon term=copy method=moveto opened=True closed=True closer=movehome
+[12/20/2026 - 10:00:00AM] SKTR|H011|phase|name=P scenario=captured
+[12/20/2026 - 10:00:00AM] SKTR|H011|equip|seq=8 base=aid auto=True
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=8 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=8 route=item_aid scenario=captured term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=True combat=False gravity=1.000000 controls=False space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=8 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=8 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|result|scenario=captured route=item_aid term=copy method=moveto opened=True closed=True closer=movehome
+[12/20/2026 - 10:00:00AM] SKTR|H011|equip|seq=9 base=weapon auto=True
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=9 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=9 route=item_weapon scenario=captured term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=True combat=False gravity=1.000000 controls=False space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=9 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=9 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|result|scenario=captured route=item_weapon term=copy method=moveto opened=True closed=True closer=movehome
+[12/20/2026 - 10:00:00AM] SKTR|H011|phase|name=P3 scenario=cycles n=50
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=10 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=10 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=10 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=10 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=1 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=11 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=11 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=11 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=11 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=2 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=12 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=12 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=12 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=12 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=3 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=13 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=13 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=13 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=13 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=4 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=14 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=14 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=14 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=14 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=5 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=15 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=15 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=15 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=15 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=6 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=16 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=16 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=16 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=16 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=7 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=17 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=17 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=17 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=17 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=8 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=18 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=18 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=18 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=18 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=9 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=19 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=19 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=19 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=19 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=10 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=20 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=20 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=20 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=20 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=11 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=21 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=21 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=21 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=21 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=12 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=22 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=22 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=22 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=22 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=13 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=23 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=23 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=23 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=23 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=14 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=24 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=24 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=24 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=24 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=15 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=25 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=25 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=25 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=25 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=16 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=26 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=26 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=26 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=26 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=17 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=27 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=27 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=27 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=27 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=18 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=28 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=28 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=28 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=28 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=19 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=29 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=29 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=29 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=29 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=20 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=30 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=30 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=30 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=30 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=21 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=31 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=31 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=31 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=31 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=22 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=32 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=32 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=32 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=32 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=23 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=33 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=33 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=33 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=33 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=24 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=34 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=34 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=34 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=34 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=25 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=35 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=35 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=35 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=35 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=26 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=36 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=36 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=36 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=36 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=27 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=37 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=37 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=37 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=37 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=28 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=38 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=38 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=38 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=38 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=29 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=39 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=39 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=39 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=39 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=30 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=40 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=40 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=40 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=40 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=31 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=41 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=41 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=41 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=41 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=32 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=42 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=42 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=42 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=42 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=33 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=43 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=43 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=43 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=43 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=34 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=44 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=44 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=44 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=44 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=35 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=45 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=45 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=45 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=45 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=36 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=46 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=46 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=46 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=46 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=37 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=47 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=47 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=47 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=47 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=38 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=48 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=48 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=48 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=48 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=39 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=49 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=49 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=49 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=49 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=40 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=50 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=50 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=50 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=50 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=41 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=51 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=51 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=51 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=51 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=42 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=52 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=52 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=52 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=52 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=43 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=53 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=53 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=53 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=53 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=44 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=54 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=54 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=54 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=54 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=45 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=55 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=55 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=55 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=55 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=46 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=56 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=56 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=56 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=56 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=47 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=57 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=57 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=57 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=57 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=48 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=58 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=58 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=58 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=58 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=49 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=59 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=59 route=item_aid scenario=cycles term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=False ship=none devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=59 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=59 how=movehome closed=True ms=300
+[12/20/2026 - 10:00:00AM] SKTR|H011|cycle|n=50 opened=true closed=true
+[12/20/2026 - 10:00:00AM] SKTR|DONE|H011|opens=59 closes=59 results=10 cycles=50/50 stuck=False

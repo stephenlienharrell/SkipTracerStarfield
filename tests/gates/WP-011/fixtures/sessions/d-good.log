@@ -1,0 +1,22 @@
+[12/20/2026 - 10:00:00AM] SKTR|H011|init|weapon=1 aid=1
+[12/20/2026 - 10:00:00AM] SKTR|H011|equip|seq=1 base=weapon auto=False
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=1 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=1 route=item_weapon scenario=person term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=False pilot=True ship=home devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=1 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=1 how=person closed=True ms=5000
+[12/20/2026 - 10:00:00AM] SKTR|H011|equip|seq=2 base=aid auto=False
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=2 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=2 route=item_aid scenario=person term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=False combat=False gravity=1.000000 controls=True space=True pilot=True ship=home devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=2 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=2 how=person closed=True ms=5000
+[12/20/2026 - 10:00:00AM] SKTR|H011|equip|seq=3 base=aid auto=False
+[12/20/2026 - 10:00:00AM] SKTR|H011|built|seq=3 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=39.000000 ms=40
+[12/20/2026 - 10:00:00AM] SKTR|H011|open|seq=3 route=item_aid scenario=person term=copy method=moveto act=True menu=True entered=True checks=1 ms=900 termLoaded=False sameCell=False interior=True combat=False gravity=1.000000 controls=True space=False pilot=False ship=other devices=2
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=3 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=3 menu=page1 term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=3 menu=page2 term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=3 menu=dossier term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|enter|seq=3 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|itemrun|id=9 menu=home term=copy
+[12/20/2026 - 10:00:00AM] SKTR|H011|close|seq=3 how=person closed=True ms=5000
+[12/20/2026 - 10:00:00AM] SKTR|DONE|H011D|opens=3 closes=3

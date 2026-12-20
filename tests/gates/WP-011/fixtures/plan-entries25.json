@@ -1,0 +1,790 @@
+{
+ "format": "sktr-records-plan/1",
+ "plugin": "SkTr_Proto_WP011.esp",
+ "esm": "SkTr_Proto_WP011.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "mutagen": "0.54.4",
+ "masters": [
+  "Starfield.esm"
+ ],
+ "masterStyles": {
+  "Starfield.esm": "Full"
+ },
+ "records": [
+  {
+   "kind": "Weapon",
+   "editorId": "SkTr_P011_Device_Weapon",
+   "formId": "000C00",
+   "name": "Tracker Prototype (weapon)",
+   "copyFrom": "0F1002:Starfield.esm"
+  },
+  {
+   "kind": "Ingestible",
+   "editorId": "SkTr_P011_Device_Aid",
+   "formId": "000C01",
+   "name": "Tracker Prototype (aid)",
+   "copyFrom": "0F2001:Starfield.esm"
+  },
+  {
+   "kind": "Global",
+   "editorId": "SkTr_P011_G_Num",
+   "formId": "000C02",
+   "value": 0.0,
+   "constant": false
+  },
+  {
+   "kind": "Global",
+   "editorId": "SkTr_P011_G_Hours",
+   "formId": "000C03",
+   "value": 18.0,
+   "constant": false
+  },
+  {
+   "kind": "Faction",
+   "editorId": "SkTr_P011_F00",
+   "formId": "000C04",
+   "name": "Proto Alpha",
+   "flags": [],
+   "relations": [],
+   "ranks": []
+  },
+  {
+   "kind": "Faction",
+   "editorId": "SkTr_P011_F01",
+   "formId": "000C05",
+   "name": "Proto Bravo",
+   "flags": [],
+   "relations": [],
+   "ranks": []
+  },
+  {
+   "kind": "Faction",
+   "editorId": "SkTr_P011_F02",
+   "formId": "000C06",
+   "name": "Proto Charlie",
+   "flags": [],
+   "relations": [],
+   "ranks": []
+  },
+  {
+   "kind": "Faction",
+   "editorId": "SkTr_P011_F03",
+   "formId": "000C07",
+   "name": "Proto Delta",
+   "flags": [],
+   "relations": [],
+   "ranks": []
+  },
+  {
+   "kind": "Faction",
+   "editorId": "SkTr_P011_F04",
+   "formId": "000C08",
+   "name": "Proto Echo",
+   "flags": [],
+   "relations": [],
+   "ranks": []
+  },
+  {
+   "kind": "Faction",
+   "editorId": "SkTr_P011_F05",
+   "formId": "000C09",
+   "name": "Proto Foxtrot",
+   "flags": [],
+   "relations": [],
+   "ranks": []
+  },
+  {
+   "kind": "Faction",
+   "editorId": "SkTr_P011_F06",
+   "formId": "000C0A",
+   "name": "Proto Golf",
+   "flags": [],
+   "relations": [],
+   "ranks": []
+  },
+  {
+   "kind": "Faction",
+   "editorId": "SkTr_P011_F07",
+   "formId": "000C0B",
+   "name": "Proto Hotel",
+   "flags": [],
+   "relations": [],
+   "ranks": []
+  },
+  {
+   "kind": "Faction",
+   "editorId": "SkTr_P011_F08",
+   "formId": "000C0C",
+   "name": "Proto India",
+   "flags": [],
+   "relations": [],
+   "ranks": []
+  },
+  {
+   "kind": "Faction",
+   "editorId": "SkTr_P011_F09",
+   "formId": "000C0D",
+   "name": "Proto Juliet",
+   "flags": [],
+   "relations": [],
+   "ranks": []
+  },
+  {
+   "kind": "TerminalMenu",
+   "editorId": "SkTr_P011_TMLM_Home",
+   "formId": "000C0E",
+   "name": "TRACKER PROTOTYPE",
+   "style": "Windows",
+   "showBodyText": "Folder",
+   "buttonStyle": [],
+   "bodyTexts": [
+    "WP-011 test terminal (dev only).",
+    {
+     "text": "Tags A: <0.Name> / <1>",
+     "template": true
+    },
+    {
+     "text": "Tags B: <0> / <1.Value>",
+     "template": true
+    },
+    "Tags C: <Target.Name> | <Token.Name=Target> | <Target>",
+    "Tags D: <Hours> | <Token.Value=Hours> | <Global=SkTr_P011_G_Hours>"
+   ],
+   "items": [
+    {
+     "id": 0,
+     "text": "A <0.Name> #<1>",
+     "shortText": null,
+     "flags": [
+      "TemplateItem"
+     ],
+     "action": "displayText",
+     "displayText": "Entry <0.Name>, number <1> (tag A).",
+     "submenu": null
+    },
+    {
+     "id": 1,
+     "text": "B <0> #<1.Value>",
+     "shortText": null,
+     "flags": [
+      "TemplateItem"
+     ],
+     "action": "displayText",
+     "displayText": "Entry <0>, number <1.Value> (tag B).",
+     "submenu": null
+    },
+    {
+     "id": 2,
+     "text": "Paged list (2 x 20)",
+     "shortText": null,
+     "flags": [],
+     "action": "submenu",
+     "displayText": null,
+     "submenu": "000C0F:SkTr_Proto_WP011.esp"
+    },
+    {
+     "id": 3,
+     "text": "Dossier page",
+     "shortText": null,
+     "flags": [],
+     "action": "submenu",
+     "displayText": null,
+     "submenu": "000C11:SkTr_Proto_WP011.esp"
+    },
+    {
+     "id": 9,
+     "text": "End test session",
+     "shortText": null,
+     "flags": [],
+     "action": "displayText",
+     "displayText": "The session ends when you close the terminal.",
+     "submenu": null
+    }
+   ]
+  },
+  {
+   "kind": "TerminalMenu",
+   "editorId": "SkTr_P011_TMLM_Page1",
+   "formId": "000C0F",
+   "name": "PAGE 1 OF 2",
+   "style": "Windows",
+   "showBodyText": "Folder",
+   "buttonStyle": [],
+   "bodyTexts": [
+    "Entries 1-20."
+   ],
+   "items": [
+    {
+     "id": 0,
+     "text": "A <0.Name> #<1>",
+     "shortText": null,
+     "flags": [
+      "TemplateItem"
+     ],
+     "action": "displayText",
+     "displayText": "Entry <0.Name>, number <1>.",
+     "submenu": null
+    },
+    {
+     "id": 1,
+     "text": "Next page",
+     "shortText": null,
+     "flags": [],
+     "action": "submenu",
+     "displayText": null,
+     "submenu": "000C10:SkTr_Proto_WP011.esp"
+    },
+    {
+     "id": 2,
+     "text": "Back",
+     "shortText": null,
+     "flags": [],
+     "action": "returnToPrevious",
+     "displayText": null,
+     "submenu": null
+    }
+   ]
+  },
+  {
+   "kind": "TerminalMenu",
+   "editorId": "SkTr_P011_TMLM_Page2",
+   "formId": "000C10",
+   "name": "PAGE 2 OF 2",
+   "style": "Windows",
+   "showBodyText": "Folder",
+   "buttonStyle": [],
+   "bodyTexts": [
+    "Entries 21-40."
+   ],
+   "items": [
+    {
+     "id": 0,
+     "text": "A <0.Name> #<1>",
+     "shortText": null,
+     "flags": [
+      "TemplateItem"
+     ],
+     "action": "displayText",
+     "displayText": "Entry <0.Name>, number <1>.",
+     "submenu": null
+    },
+    {
+     "id": 1,
+     "text": "Back",
+     "shortText": null,
+     "flags": [],
+     "action": "returnToPrevious",
+     "displayText": null,
+     "submenu": null
+    }
+   ]
+  },
+  {
+   "kind": "TerminalMenu",
+   "editorId": "SkTr_P011_TMLM_Dossier",
+   "formId": "000C11",
+   "name": "DOSSIER (TEST)",
+   "style": "Windows",
+   "showBodyText": "Folder",
+   "buttonStyle": [],
+   "bodyTexts": [
+    "Dossier page with template body texts.",
+    {
+     "text": "Name: <0.Name>",
+     "template": true
+    },
+    {
+     "text": "Times seen: <1>",
+     "template": true
+    }
+   ],
+   "items": [
+    {
+     "id": 0,
+     "text": "Back",
+     "shortText": null,
+     "flags": [],
+     "action": "returnToPrevious",
+     "displayText": null,
+     "submenu": null
+    }
+   ]
+  },
+  {
+   "kind": "Terminal",
+   "editorId": "SkTr_P011_TERM_Copy",
+   "formId": "000C12",
+   "name": "Tracker Prototype",
+   "menu": "000C0E:SkTr_Proto_WP011.esp",
+   "copyFrom": "19F266:Starfield.esm"
+  },
+  {
+   "kind": "Terminal",
+   "editorId": "SkTr_P011_TERM_Bare",
+   "formId": "000C13",
+   "name": "Tracker Prototype",
+   "menu": "000C0E:SkTr_Proto_WP011.esp",
+   "copyFrom": null
+  },
+  {
+   "kind": "Npc",
+   "editorId": "SkTr_P011_Locker",
+   "formId": "000C14",
+   "name": "Gear Locker (test)",
+   "shortName": null,
+   "race": "00347D:Starfield.esm",
+   "template": "06631A:Starfield.esm",
+   "useTemplateActors": [
+    "AiData",
+    "AiPackages",
+    "AttackData",
+    "BaseData",
+    "DefPackList",
+    "Factions",
+    "Inventory",
+    "ModelOrAnimation",
+    "SpellList",
+    "Stats",
+    "Traits"
+   ],
+   "copyFrom": null,
+   "flags": [],
+   "factions": [],
+   "keywords": [],
+   "voice": null
+  },
+  {
+   "kind": "Cell",
+   "editorId": "SkTr_P011_TermCell",
+   "formId": "000C15",
+   "name": "WP-011 Terminal Cell",
+   "lightingTemplate": "0300E2:Starfield.esm",
+   "navmesh": false
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_P011_TermCopyRef",
+   "formId": "000C16",
+   "cell": "000C15:SkTr_Proto_WP011.esp",
+   "base": "000C12:SkTr_Proto_WP011.esp",
+   "position": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    180.0
+   ],
+   "scale": 1.0,
+   "flags": [
+    "Persistent"
+   ]
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_P011_TermBareRef",
+   "formId": "000C17",
+   "cell": "000C15:SkTr_Proto_WP011.esp",
+   "base": "000C13:SkTr_Proto_WP011.esp",
+   "position": [
+    0.0,
+    -3.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": [
+    "Persistent"
+   ]
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_P011_TermHome",
+   "formId": "000C18",
+   "cell": "000C15:SkTr_Proto_WP011.esp",
+   "base": "00003B:Starfield.esm",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": [
+    "Persistent"
+   ]
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_P011_TermCell_Floor",
+   "formId": "000C19",
+   "cell": "000C15:SkTr_Proto_WP011.esp",
+   "base": "042591:Starfield.esm",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": []
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_P011_TermCell_Light",
+   "formId": "000C1A",
+   "cell": "000C15:SkTr_Proto_WP011.esp",
+   "base": "011F23:Starfield.esm",
+   "position": [
+    0.0,
+    0.0,
+    4.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": []
+  },
+  {
+   "kind": "Cell",
+   "editorId": "SkTr_P011_ZeroGCell",
+   "formId": "000C1B",
+   "name": "WP-011 Zero-G Cell",
+   "lightingTemplate": "0300E2:Starfield.esm",
+   "navmesh": false
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_P011_ZeroGMarker",
+   "formId": "000C1C",
+   "cell": "000C1B:SkTr_Proto_WP011.esp",
+   "base": "00003B:Starfield.esm",
+   "position": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": [
+    "Persistent"
+   ]
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_P011_ZeroG_Floor",
+   "formId": "000C1D",
+   "cell": "000C1B:SkTr_Proto_WP011.esp",
+   "base": "042591:Starfield.esm",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": []
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_P011_ZeroG_Light",
+   "formId": "000C1E",
+   "cell": "000C1B:SkTr_Proto_WP011.esp",
+   "base": "011F23:Starfield.esm",
+   "position": [
+    0.0,
+    2.0,
+    4.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": []
+  },
+  {
+   "kind": "Cell",
+   "editorId": "SkTr_P011_HoldCell",
+   "formId": "000C1F",
+   "name": "WP-011 Capture Cell",
+   "lightingTemplate": "0300E2:Starfield.esm",
+   "navmesh": false
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_P011_HoldMarker",
+   "formId": "000C20",
+   "cell": "000C1F:SkTr_Proto_WP011.esp",
+   "base": "00003B:Starfield.esm",
+   "position": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": [
+    "Persistent"
+   ]
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_P011_LockerMarker",
+   "formId": "000C21",
+   "cell": "000C1F:SkTr_Proto_WP011.esp",
+   "base": "00003B:Starfield.esm",
+   "position": [
+    0.0,
+    4.0,
+    0.2
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": [
+    "Persistent"
+   ]
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_P011_Hold_Floor",
+   "formId": "000C22",
+   "cell": "000C1F:SkTr_Proto_WP011.esp",
+   "base": "042591:Starfield.esm",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": []
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_P011_Hold_Light",
+   "formId": "000C23",
+   "cell": "000C1F:SkTr_Proto_WP011.esp",
+   "base": "011F23:Starfield.esm",
+   "position": [
+    0.0,
+    2.0,
+    4.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": []
+  },
+  {
+   "kind": "Quest",
+   "editorId": "SkTr_P011_Device",
+   "formId": "000C24",
+   "name": "SkTr WP-011 device (dev only)",
+   "flags": [
+    "StartGameEnabled"
+   ],
+   "priority": 50,
+   "questType": "None",
+   "scripts": [
+    {
+     "name": "SkTr_Proto011_Device",
+     "properties": [
+      {
+       "name": "DeviceAid",
+       "type": "object",
+       "value": "000C01:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "DeviceWeapon",
+       "type": "object",
+       "value": "000C00:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "EntryCount",
+       "type": "int",
+       "value": 25
+      },
+      {
+       "name": "F00",
+       "type": "object",
+       "value": "000C04:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "F01",
+       "type": "object",
+       "value": "000C05:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "F02",
+       "type": "object",
+       "value": "000C06:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "F03",
+       "type": "object",
+       "value": "000C07:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "F04",
+       "type": "object",
+       "value": "000C08:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "F05",
+       "type": "object",
+       "value": "000C09:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "F06",
+       "type": "object",
+       "value": "000C0A:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "F07",
+       "type": "object",
+       "value": "000C0B:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "F08",
+       "type": "object",
+       "value": "000C0C:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "F09",
+       "type": "object",
+       "value": "000C0D:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "GHours",
+       "type": "object",
+       "value": "000C03:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "GNum",
+       "type": "object",
+       "value": "000C02:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "HoldMarker",
+       "type": "object",
+       "value": "000C20:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "LockerBase",
+       "type": "object",
+       "value": "000C14:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "LockerMarker",
+       "type": "object",
+       "value": "000C21:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "LogName",
+       "type": "string",
+       "value": "SkTr_Harness011"
+      },
+      {
+       "name": "MenuDossier",
+       "type": "object",
+       "value": "000C11:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "MenuHome",
+       "type": "object",
+       "value": "000C0E:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "MenuPage1",
+       "type": "object",
+       "value": "000C0F:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "MenuPage2",
+       "type": "object",
+       "value": "000C10:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "PageSize",
+       "type": "int",
+       "value": 20
+      },
+      {
+       "name": "TermBareRef",
+       "type": "object",
+       "value": "000C17:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "TermCopyRef",
+       "type": "object",
+       "value": "000C16:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "TermHome",
+       "type": "object",
+       "value": "000C18:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "ZeroGCell",
+       "type": "object",
+       "value": "000C1B:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "ZeroGMarker",
+       "type": "object",
+       "value": "000C1C:SkTr_Proto_WP011.esp"
+      }
+     ]
+    }
+   ],
+   "fragmentScript": null,
+   "fragments": [],
+   "stages": [],
+   "objectives": [],
+   "aliases": []
+  }
+ ],
+ "fragmentSources": []
+}

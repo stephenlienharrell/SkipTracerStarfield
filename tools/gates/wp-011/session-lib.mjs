@@ -25,14 +25,17 @@ export function parse(text) {
     const parts = s.split("|");
     let kind, rest;
     if (parts[1] === "DONE") { kind = "DONE:" + parts[2]; rest = parts.slice(3).join("|"); }
-    else if (parts[1] === "H011") { kind = parts[2]; rest = parts.slice(3).join("|"); }
+    else if (parts[1] === "H011") {
+      // "SKTR|H011|START when=x" has no "|" after its kind; every other kind is followed by "|".
+      const head = (parts[2] || "").split(/\s+/);
+      kind = head[0]; rest = [head.slice(1).join(" "), ...parts.slice(3)].join(" ");
+    }
     else continue;
     const kv = {};
     for (const tok of rest.split(/\s+/)) {
       const m = tok.match(/^([A-Za-z0-9_]+)=(.*)$/);
       if (m) kv[m[1]] = m[2];
     }
-    if (kind === "START") kv.when = (rest.match(/when=(\S+)/) || [])[1];
     lines.push({ kind, kv, raw: s });
   }
   return lines;
@@ -102,9 +105,20 @@ export function cycleVerdict(lines) {
     source: okCycles >= CYCLES ? "s1" : person >= CYCLES ? "d" : "none" };
 }
 
-/** Papyrus error lines about our test scripts (stack dumps name the script). */
+/** Papyrus error lines about our test scripts. The Papyrus log prints "[time] error: ..." and then, without a time
+ *  stamp, "stack:" and one tab-indented frame per call ("\t[SkTr_P011_Device (FD000C24)].SkTr_Proto011_Device.Rebuild()
+ *  - ..."); sktr_game.py keeps the lines with sktr/error/warning, so the frames of our scripts stay. An error counts
+ *  when it names our scripts itself or one of the untimed lines after it does. */
 export function papyrusErrors(text) {
-  return (text || "").split(/\r?\n/).filter((l) => /error/i.test(l) && /SkTr_Proto011/i.test(l) && !/SKTR\|/.test(l));
+  const L = (text || "").split(/\r?\n/);
+  const stamped = (l) => /^\s*\[\d{1,2}\/\d{1,2}\/\d{4}/.test(l);
+  const out = [];
+  for (let i = 0; i < L.length; i++) {
+    if (!/\berror\b/i.test(L[i]) || /SKTR\|/.test(L[i])) continue;
+    if (/SkTr_Proto011/i.test(L[i])) { out.push(L[i]); continue; }
+    for (let j = i + 1; j < L.length && j <= i + 12 && !stamped(L[j]); j++) if (/SkTr_Proto011/i.test(L[j])) { out.push(L[i]); break; }
+  }
+  return out;
 }
 
 /** Session D facts: openings by a person through an item, in the pilot seat (ground, space) and aboard another ship;

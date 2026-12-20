@@ -30,6 +30,11 @@
    "first": "000B00",
    "last": "000BFF",
    "allocated": "2026-12-17 proposed by the WP-044 builder (next free 256-ID block after WP-006's 000A00-000AFF; no WP-044 block was in the config); the orchestrator confirms or moves it before any hand-off save"
+  },
+  "WP-015": {
+   "first": "001000",
+   "last": "0011FF",
+   "allocated": "2026-12-20 by the orchestrator (WP-015 brief, wave 2); so far only dev-only test plugins use it: 001000-0010FF SkTr_Proto_WP015 (tests/gates/WP-015/bor/proto), 001100-0011FF the ship tool's copies (tools/gates/wp-015/ships)"
   }
  },
  "mutagen": "0.54.4",

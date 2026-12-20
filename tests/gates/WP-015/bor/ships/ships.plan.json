@@ -1,0 +1,46 @@
+{
+ "format": "sktr-wp015-ships/1",
+ "note": "WP-015 dev-only ship test plugins (leaf-wp-015.2/.3), written on bor by tools/gates/wp-015/ships (SkTrShips015) from the game files (read-only). Never shipped, never in the committed load order (MASTER-PLAN 1.1 rule 4). FormIDs only from the WP-015 block 001000-0011FF: the generator-built harness plugin SkTr_Proto_WP015.esm takes 001000-0010FF, plugin A 001100-00117F, plugin B 001180-0011EF, the mode plugin 0011F0. Vanilla FormKeys (never from memory): 054511 Camulus GBFM and 02CC6C Razorleaf GBFM (research/xedit-lookups/README.md sections 2-3, SF1Edit read); every other vanilla form is looked up by EditorID on bor (resolve) and recorded in the build report. The harness reads plugin A's first FormList by index: keep formListItems[0] in step with SkTr_Proto015_Harness.psc (tools/gates/wp-015/check-harness.mjs checks it).",
+ "block": {"first": "001000", "last": "0011FF"},
+ "plugins": {
+  "A": {
+   "file": "SkTr_Proto_WP015_Ships.esm",
+   "first": "001100",
+   "last": "00117F",
+   "blueprint": false,
+   "formLists": ["SkTr_Proto015_Forms_A", "SkTr_Proto015_Travel", "SkTr_Proto015_Landing"],
+   "formListItems": [
+    ["camulus", "cutter", "camulusCaptain", "cutterCaptain", "vanilla:054511:Starfield.esm", "vanilla:02CC6C:Starfield.esm", "resolved:landingMarker", "resolved:engineHealth", "resolved:spaceshipCrew", "resolved:actorTypeNpc", "resolved:sqPlayerShip", "resolved:linkShipLoadDoor", "resolved:teleportMarkerKw", "resolved:debugGoToSpace"],
+    ["travel:0", "travel:1", "travel:2", "travel:3", "travel:4"],
+    ["landing:0", "landing:1", "landing:2", "landing:3", "landing:4", "landing:5", "landing:6", "landing:7"]
+   ]
+  },
+  "B": {
+   "file": "BlueprintShips-SkTr_Proto_WP015.esm",
+   "first": "001180",
+   "last": "0011EF",
+   "blueprint": true,
+   "formLists": ["SkTr_Proto015_Forms_B"],
+   "formListItems": [
+    ["camulus", "cutter", "camulusCaptain", "cutterCaptain"]
+   ]
+  }
+ },
+ "mode": {"file": "SkTr_Proto_WP015_Mode.esm", "formId": "0011F0", "editorId": "SkTr_Proto015_Mode"},
+ "ships": [
+  {"key": "camulus", "source": "054511:Starfield.esm", "editorId": "SkTr_Proto015_Camulus", "name": "Proto Camulus Copy", "captainEditorId": "SkTr_Proto015_CaptainCamulus", "captainName": "Proto Captain Camulus", "plugins": ["A", "B"]},
+  {"key": "cutter", "source": "02CC6C:Starfield.esm", "editorId": "SkTr_Proto015_Cutter", "name": "Proto Hunter Cutter", "captainEditorId": "SkTr_Proto015_CaptainCutter", "captainName": "Proto Captain Cutter", "plugins": ["A", "B"]}
+ ],
+ "resolve": [
+  {"key": "landingMarker", "type": "Furniture", "editorId": "ShipLandingMarker"},
+  {"key": "engineHealth", "type": "ActorValueInformation", "editorId": "ShipSystemEngineHealth"},
+  {"key": "spaceshipCrew", "type": "ActorValueInformation", "editorId": "SpaceshipCrew"},
+  {"key": "actorTypeNpc", "type": "Keyword", "editorId": "ActorTypeNPC"},
+  {"key": "sqPlayerShip", "type": "Quest", "editorId": "SQ_PlayerShip"},
+  {"key": "linkShipLoadDoor", "type": "Keyword", "editorId": "LinkShipLoadDoor"},
+  {"key": "teleportMarkerKw", "type": "Keyword", "editorId": "DynamicallyLinkedDoorTeleportMarkerKeyword"},
+  {"key": "debugGoToSpace", "type": "Quest", "editorId": "DebugGoToSpaceQuest"}
+ ],
+ "travel": {"editorIdRegex": "ArrivalMarker"},
+ "landing": {"scanCap": 600}
+}

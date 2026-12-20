@@ -1,0 +1,19 @@
+{
+ "format": "sktr-wp014-bor-evidence-controls/1",
+ "note": "Positive controls of tools/gates/wp-014/check-bor-evidence.mjs --controls: the good fixture evidence (fixtures/bor-evidence/good) with one edit each; 'mode' is the one mode that must flag it.",
+ "controls": [
+  {"id": "plan-copy-failed", "mode": "build", "file": "build.json", "find": "\"exit\": 0,\n   \"sha256\"", "replace": "\"exit\": 1,\n   \"sha256\""},
+  {"id": "built-other-method", "mode": "build", "file": "build.json", "find": "\"method\": \"A\"", "replace": "\"method\": \"B\""},
+  {"id": "release-compile", "mode": "compile", "file": "compile.json", "find": "\"release_flag\": false", "replace": "\"release_flag\": true"},
+  {"id": "release-in-log", "mode": "compile", "file": "compile.txt", "find": "-o=...", "replace": "-o=... -release"},
+  {"id": "loose-scripts", "mode": "deploy", "file": "deploy.json", "find": "\"loose_scripts_in_core\": false", "replace": "\"loose_scripts_in_core\": true"},
+  {"id": "no-archive", "mode": "deploy", "file": "deploy.json", "find": "SkipTracer-work/SkipTracer - Main.ba2", "replace": "SkipTracer-work/SkipTracer - Other.ba2"},
+  {"id": "session-timeout", "mode": "sessions", "file": "session-capture-planet/exit.txt", "find": "EXIT_REASON=SELF", "replace": "EXIT_REASON=TIMEOUT"},
+  {"id": "lists-not-restored", "mode": "sessions", "file": "session-rows/exit.txt", "find": "restore_ok=yes", "replace": "restore_ok=no"},
+  {"id": "overwrite-dirty", "mode": "sessions", "file": "session-survival/exit.txt", "find": "overwrite_after=EMPTY", "replace": "overwrite_after=2 files"},
+  {"id": "wrong-plan-copy", "mode": "sessions", "file": "session-yield/plan.json", "find": "\"plan\": \"yield\"", "replace": "\"plan\": \"rows\""},
+  {"id": "stale-plugin-copy", "mode": "sessions", "file": "session-load-fade/plan.json", "find": "\"sha256\": \"", "replace": "\"sha256\": \"0"},
+  {"id": "mixed-methods", "mode": "sessions", "file": "session-capture-cell/plan.json", "find": "\"Method\": \"A\"", "replace": "\"Method\": \"B\""},
+  {"id": "save-missing", "mode": "sessions", "file": "saves.json", "find": "SkTr_WP014_fade.sfs", "replace": "Other.sfs"}
+ ]
+}

@@ -30,6 +30,11 @@
    "first": "000B00",
    "last": "000BFF",
    "allocated": "2026-12-17 proposed by the WP-044 builder (next free 256-ID block after WP-006's 000A00-000AFF; no WP-044 block was in the config); the orchestrator confirms or moves it before any hand-off save"
+  },
+  "WP-014": {
+   "first": "000F00",
+   "last": "000FFF",
+   "allocated": "2026-12-20 by the orchestrator (wave-2 brief, WP-014); used so far only by the dev-only prototype plugin SkTr_Proto_WP014 (tests/gates/WP-014/bor/harness/records.config.json), no record in plugin/records yet"
   }
  },
  "mutagen": "0.54.4",

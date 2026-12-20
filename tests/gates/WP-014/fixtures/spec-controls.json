@@ -1,0 +1,20 @@
+{
+ "format": "sktr-wp014-spec-controls/1",
+ "note": "Positive controls of tools/gates/wp-014/check-proto.mjs --controls: one committed edit of tests/gates/WP-014/bor/harness/records/proto014.yaml each, planned with the frozen lock and judged; each must be flagged with its code. P_MASTERS and P_BLOCK cannot be reached by a spec edit (the planner refuses a master outside allowedMasters and the frozen lock refuses a new FormID); esm-check --masters Starfield.esm and the frozen plan guard them.",
+ "controls": [
+  {"id": "core-quest-not-start", "code": "P_START", "find": "    flags: [StartGameEnabled]\n    priority: 50", "replace": "    flags: []\n    priority: 50"},
+  {"id": "player-alias-not-essential", "code": "P_ALIASES", "find": "{id: 0, name: PlayerEssential, flags: [Optional, Essential]}", "replace": "{id: 0, name: PlayerEssential, flags: [Optional]}"},
+  {"id": "hunter-alias-not-essential", "code": "P_ALIASES", "find": "{id: 1, name: Hunter, flags: [Optional, Essential]}", "replace": "{id: 1, name: Hunter, flags: [Optional]}"},
+  {"id": "hostile-alias-essential", "code": "P_ALIASES", "find": "{id: 2, name: Hostile0, flags: [Optional]}", "replace": "{id: 2, name: Hostile0, flags: [Optional, Essential]}"},
+  {"id": "quest-item-alias-plain", "code": "P_ALIASES", "find": "{id: 5, name: QuestItem, flags: [Optional, QuestObject]}", "replace": "{id: 5, name: QuestItem, flags: [Optional]}"},
+  {"id": "teammate-alias-missing", "code": "P_ALIASES", "find": "      - {id: 6, name: Teammate, flags: [Optional]}\n", "replace": ""},
+  {"id": "property-renamed", "code": "P_PROPS", "find": "{name: AttackerDelay, type: float, value: 20.0}", "replace": "{name: ZAttackerDelay, type: float, value: 20.0}"},
+  {"id": "property-undeclared", "code": "P_PROPS", "find": "          - {name: BrigCellId, type: int, value: 3845}\n", "replace": "          - {name: BrigCellId, type: int, value: 3845}\n          - {name: BrigDoorId, type: int, value: 3846}\n"},
+  {"id": "hunter-id-off-lock", "code": "P_IDS", "find": "{name: HunterId, type: int, value: 2829}", "replace": "{name: HunterId, type: int, value: 2830}"},
+  {"id": "marker-id-off-lock", "code": "P_IDS", "find": "{name: BrigMarkerId, type: int, value: 3847}", "replace": "{name: BrigMarkerId, type: int, value: 3846}"},
+  {"id": "harness-id-off-lock", "code": "P_IDS", "find": "{name: HarnessQuestId, type: int, value: 3842}", "replace": "{name: HarnessQuestId, type: int, value: 3841}"},
+  {"id": "explosion-id-wrong", "code": "P_IDS", "find": "{name: ExplosionId, type: int, value: 939855}", "replace": "{name: ExplosionId, type: int, value: 939856}"},
+  {"id": "yield-line-always", "code": "P_YIELD", "find": "op: EqualTo, value: 1}", "replace": "op: EqualTo, value: 0}"},
+  {"id": "chest-not-persistent", "code": "P_PERSIST", "find": "position: [5, 5, 0], rotation: [0, 0, 0], persistent: true}", "replace": "position: [5, 5, 0], rotation: [0, 0, 0]}"}
+ ]
+}

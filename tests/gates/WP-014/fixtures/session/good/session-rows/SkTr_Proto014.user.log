@@ -1,0 +1,109 @@
+[16:00:01] SkTr_Proto014 log opened (PC-64)
+[16:00:02] SKTR|H014|core|init loadreg=yes
+[16:00:03] SKTR|H014|START plan=rows method=A trials=20 repeats=5 row=none
+[16:00:04] SKTR|H014|ready|p3d=true waited=0.000000
+[16:00:05] SKTR|H014|forms|core=[SkTr_Proto014Core <SkTr_Proto014_Core (FD090F01)>] hunter=[ActorBase < (FD080B0D)>] hostile=[ActorBase < (FD080B0C)>] mate=[ActorBase < (FD080B0E)>] nonhunter=[ActorBase < (FD080A01)>] kw=[Keyword <SkTr_KW_Spawned (FD080A14)>] expl=[Explosion <fragGrenadeExplosion (000E574F)>] brig=[Cell <SkTr_Proto014_Brig (FD090F05)>] marker=[ObjectReference < (FD090F07)>] chest=[ObjectReference < (FD090F09)>] ok=yes
+[16:00:06] SKTR|H014|where|when=start interior=no cell=[Cell < (0000F2A1)>] planet=[Planet <Jemison (0001A0B2)>] space=no ship=None sit=0
+[16:00:07] SKTR|H014|trial|n=1 tag=qitem method=A threat=oneshot maxhp=310.000000 net=no
+[16:00:08] SKTR|H014|defeat|n=1 defeat=yes detect=bleedout hp=0.000000 by=none driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:00:09] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:00:10] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:00:11] SKTR|H014|capture|n=1 tag=qitem method=A threat=oneshot ghost=yes faded=yes hostiles=0 left=0 items=8 onplayer=1 chest=7 qitem=player health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:00:12] SKTR|H014|return|n=1 back=8 want=8 ok=yes
+[16:00:13] SKTR|H014|trial|n=2 tag=qitem method=A threat=oneshot maxhp=310.000000 net=no
+[16:00:14] SKTR|H014|defeat|n=2 defeat=yes detect=bleedout hp=0.000000 by=none driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:00:15] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:00:16] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:00:17] SKTR|H014|capture|n=2 tag=qitem method=A threat=oneshot ghost=yes faded=yes hostiles=0 left=0 items=8 onplayer=1 chest=7 qitem=player health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:00:18] SKTR|H014|return|n=2 back=8 want=8 ok=yes
+[16:00:19] SKTR|H014|trial|n=3 tag=qitem method=A threat=oneshot maxhp=310.000000 net=no
+[16:00:20] SKTR|H014|defeat|n=3 defeat=yes detect=bleedout hp=0.000000 by=none driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:00:21] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:00:22] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:00:23] SKTR|H014|capture|n=3 tag=qitem method=A threat=oneshot ghost=yes faded=yes hostiles=0 left=0 items=8 onplayer=1 chest=7 qitem=player health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:00:24] SKTR|H014|return|n=3 back=8 want=8 ok=yes
+[16:00:25] SKTR|H014|trial|n=4 tag=qitem method=A threat=oneshot maxhp=310.000000 net=no
+[16:00:26] SKTR|H014|defeat|n=4 defeat=yes detect=bleedout hp=0.000000 by=none driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:00:27] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:00:28] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:00:29] SKTR|H014|capture|n=4 tag=qitem method=A threat=oneshot ghost=yes faded=yes hostiles=0 left=0 items=8 onplayer=1 chest=7 qitem=player health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:00:30] SKTR|H014|return|n=4 back=8 want=8 ok=yes
+[16:00:31] SKTR|H014|trial|n=5 tag=qitem method=A threat=oneshot maxhp=310.000000 net=no
+[16:00:32] SKTR|H014|defeat|n=5 defeat=yes detect=bleedout hp=0.000000 by=none driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:00:33] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:00:34] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:00:35] SKTR|H014|capture|n=5 tag=qitem method=A threat=oneshot ghost=yes faded=yes hostiles=0 left=0 items=8 onplayer=1 chest=7 qitem=player health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:00:36] SKTR|H014|return|n=5 back=8 want=8 ok=yes
+[16:00:37] SKTR|H014|trial|n=6 tag=nonhunter method=A threat=nonhunter maxhp=310.000000 net=no
+[16:00:38] SKTR|H014|defeat|n=6 defeat=yes detect=bleedout hp=0.000000 by=nonhunter driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:00:39] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:00:40] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:00:41] SKTR|H014|capture|n=6 tag=nonhunter method=A threat=nonhunter ghost=yes faded=yes hostiles=1 left=0 items=7 onplayer=0 chest=7 qitem=na health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:00:42] SKTR|H014|return|n=6 back=7 want=7 ok=yes
+[16:00:43] SKTR|H014|trial|n=7 tag=nonhunter method=A threat=nonhunter maxhp=310.000000 net=no
+[16:00:44] SKTR|H014|defeat|n=7 defeat=yes detect=bleedout hp=0.000000 by=nonhunter driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:00:45] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:00:46] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:00:47] SKTR|H014|capture|n=7 tag=nonhunter method=A threat=nonhunter ghost=yes faded=yes hostiles=1 left=0 items=7 onplayer=0 chest=7 qitem=na health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:00:48] SKTR|H014|return|n=7 back=7 want=7 ok=yes
+[16:00:49] SKTR|H014|trial|n=8 tag=nonhunter method=A threat=nonhunter maxhp=310.000000 net=no
+[16:00:50] SKTR|H014|defeat|n=8 defeat=yes detect=bleedout hp=0.000000 by=nonhunter driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:00:51] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:00:52] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:00:53] SKTR|H014|capture|n=8 tag=nonhunter method=A threat=nonhunter ghost=yes faded=yes hostiles=1 left=0 items=7 onplayer=0 chest=7 qitem=na health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:00:54] SKTR|H014|return|n=8 back=7 want=7 ok=yes
+[16:00:55] SKTR|H014|trial|n=9 tag=nonhunter method=A threat=nonhunter maxhp=310.000000 net=no
+[16:00:56] SKTR|H014|defeat|n=9 defeat=yes detect=bleedout hp=0.000000 by=nonhunter driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:00:57] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:00:58] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:00:59] SKTR|H014|capture|n=9 tag=nonhunter method=A threat=nonhunter ghost=yes faded=yes hostiles=1 left=0 items=7 onplayer=0 chest=7 qitem=na health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:01:00] SKTR|H014|return|n=9 back=7 want=7 ok=yes
+[16:01:01] SKTR|H014|trial|n=10 tag=nonhunter method=A threat=nonhunter maxhp=310.000000 net=no
+[16:01:02] SKTR|H014|defeat|n=10 defeat=yes detect=bleedout hp=0.000000 by=nonhunter driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:01:03] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:01:04] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:01:05] SKTR|H014|capture|n=10 tag=nonhunter method=A threat=nonhunter ghost=yes faded=yes hostiles=1 left=0 items=7 onplayer=0 chest=7 qitem=na health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:01:06] SKTR|H014|return|n=10 back=7 want=7 ok=yes
+[16:01:07] SKTR|H014|trial|n=11 tag=teammate method=A threat=hostiles maxhp=310.000000 net=no
+[16:01:08] SKTR|H014|defeat|n=11 defeat=yes detect=bleedout hp=0.000000 by=hostile driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:01:09] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:01:10] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:01:11] SKTR|H014|capture|n=11 tag=teammate method=A threat=hostiles ghost=yes faded=yes hostiles=3 left=0 items=7 onplayer=0 chest=7 qitem=na health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:01:12] SKTR|H014|return|n=11 back=7 want=7 ok=yes
+[16:01:13] SKTR|H014|row|n=11 row=teammate matedead=no matebrig=no matedist=14.200000 matecombat=no
+[16:01:14] SKTR|H014|trial|n=12 tag=teammate method=A threat=hostiles maxhp=310.000000 net=no
+[16:01:15] SKTR|H014|defeat|n=12 defeat=yes detect=bleedout hp=0.000000 by=hostile driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:01:16] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:01:17] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:01:18] SKTR|H014|capture|n=12 tag=teammate method=A threat=hostiles ghost=yes faded=yes hostiles=3 left=0 items=7 onplayer=0 chest=7 qitem=na health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:01:19] SKTR|H014|return|n=12 back=7 want=7 ok=yes
+[16:01:20] SKTR|H014|row|n=12 row=teammate matedead=no matebrig=no matedist=14.200000 matecombat=no
+[16:01:21] SKTR|H014|trial|n=13 tag=teammate method=A threat=hostiles maxhp=310.000000 net=no
+[16:01:22] SKTR|H014|defeat|n=13 defeat=yes detect=bleedout hp=0.000000 by=hostile driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:01:23] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:01:24] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:01:25] SKTR|H014|capture|n=13 tag=teammate method=A threat=hostiles ghost=yes faded=yes hostiles=3 left=0 items=7 onplayer=0 chest=7 qitem=na health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:01:26] SKTR|H014|return|n=13 back=7 want=7 ok=yes
+[16:01:27] SKTR|H014|row|n=13 row=teammate matedead=no matebrig=no matedist=14.200000 matecombat=no
+[16:01:28] SKTR|H014|trial|n=14 tag=teammate method=A threat=hostiles maxhp=310.000000 net=no
+[16:01:29] SKTR|H014|defeat|n=14 defeat=yes detect=bleedout hp=0.000000 by=hostile driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:01:30] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:01:31] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:01:32] SKTR|H014|capture|n=14 tag=teammate method=A threat=hostiles ghost=yes faded=yes hostiles=3 left=0 items=7 onplayer=0 chest=7 qitem=na health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:01:33] SKTR|H014|return|n=14 back=7 want=7 ok=yes
+[16:01:34] SKTR|H014|row|n=14 row=teammate matedead=no matebrig=no matedist=14.200000 matecombat=no
+[16:01:35] SKTR|H014|trial|n=15 tag=teammate method=A threat=hostiles maxhp=310.000000 net=no
+[16:01:36] SKTR|H014|defeat|n=15 defeat=yes detect=bleedout hp=0.000000 by=hostile driver=no dead=no secs=6.250000 bleedafter=no hpnow=0.000000
+[16:01:37] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:01:38] SKTR|H014|lock|off reason=capture-end had=yes layers=0 move=true
+[16:01:39] SKTR|H014|capture|n=15 tag=teammate method=A threat=hostiles ghost=yes faded=yes hostiles=3 left=0 items=7 onplayer=0 chest=7 qitem=na health=310.000000 incell=yes bleeding=no dead=no ghostend=no move=true lock=no essential=no secs=4.120000
+[16:01:40] SKTR|H014|return|n=15 back=7 want=7 ok=yes
+[16:01:41] SKTR|H014|row|n=15 row=teammate matedead=no matebrig=no matedist=14.200000 matecombat=no
+[16:01:42] SKTR|H014|lock|on owner=rows-shutdown created=yes layers=1 move=false
+[16:01:43] SKTR|H014|shutdown|step=0 what=begin why=rows
+[16:01:44] SKTR|H014|lock|off reason=shutdown had=yes layers=0 move=true
+[16:01:45] SKTR|H014|shutdown|step=1 what=lock
+[16:01:46] SKTR|H014|shutdown|step=2 what=capture
+[16:01:47] SKTR|H014|shutdown|step=3 what=done move=true
+[16:01:48] SKTR|H014|row|n=0 row=shutdown move=true lock=no live=no essential=no
+[16:01:49] SKTR|DONE|H014|plan=rows trials=15 defeats=15 captures=15 deaths=0

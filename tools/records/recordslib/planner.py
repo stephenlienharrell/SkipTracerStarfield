@@ -276,6 +276,19 @@ class Planner:
                     self.err("E_OVERRIDE", where, f"'{k}' is not allowed: records are always new (D26, no vanilla overrides); "
                              "FormIDs come from the lock file")
             self.add(kind, where, spec)
+            if kind == "Quest" and spec.get("scenes") is not None and self.cfg.get("allowSceneProbe"):
+                # WP-201: timer-only scenes, for the dev-only lifecycle test plugin until a scene is proven in game
+                # (config allowSceneProbe; the real config leaves "scenes" E_UNSUPPORTED).
+                scenes = spec.get("scenes")
+                if not isinstance(scenes, list):
+                    self.err("E_TYPE", f"{where}.scenes", "scenes must be a list")
+                    scenes = []
+                for si, sc in enumerate(scenes):
+                    sw = f"{where}.scenes[{si}]"
+                    if not isinstance(sc, dict):
+                        self.err("E_TYPE", sw, "scene must be a mapping")
+                        continue
+                    self.add("Scene", sw, sc, parent=spec.get("editorId"))
             if kind == "Quest":
                 for ti, t in enumerate(spec.get("topics") or []):
                     tw = f"{where}.topics[{ti}]"
@@ -517,8 +530,10 @@ class Planner:
 
     def build_quest(self, w, s, form_id):
         self.check_keys(w, "Quest", s, {"kind", "editorId", "name", "flags", "priority", "questType", "scripts", "fragmentCastTo",
-                                         "stages", "objectives", "aliases", "topics", "notes"},
-                        unsupported_keys={"scenes", "branches", "storyManager", "dialogConditions"})
+                                         "stages", "objectives", "aliases", "topics", "notes"}
+                        | ({"scenes"} if self.cfg.get("allowSceneProbe") else set()),
+                        unsupported_keys=({"branches", "storyManager", "dialogConditions"} if self.cfg.get("allowSceneProbe")
+                                          else {"scenes", "branches", "storyManager", "dialogConditions"}))
         edid = s.get("editorId")
         stages, fragments, frag_src = [], [], []
         for i, st in enumerate(s.get("stages") or []):
@@ -621,6 +636,59 @@ class Planner:
             self.err("E_ENUM", where, f"layoutProbe: '{probe}' is not one of {', '.join(allowed)} for a {alias_type} alias")
             return "vanilla"
         return probe
+
+    SCENE_ACTION_TYPES = ("timer",)
+
+    def build_scene(self, w, s, parent):
+        """A timer-only scene of its quest (WP-201; config allowSceneProbe): flags (Scene.Flag), phases [{name}],
+        actions [{type: timer, index, name, startPhase, endPhase, minSeconds, maxSeconds}]. No actors, dialogue,
+        packages, conditions or fragments: those stay in the CK until a scene of this shape is proven in game."""
+        self.check_keys(w, "Scene", s, {"editorId", "flags", "phases", "actions", "notes"},
+                        unsupported_keys={"actors", "fragments", "scripts", "conditions", "template", "setParentQuestStage"})
+        phases = []
+        for i, ph in enumerate(s.get("phases") or []):
+            pw = f"{w}.phases[{i}]"
+            if not isinstance(ph, dict):
+                self.err("E_TYPE", pw, "phase must be a mapping")
+                continue
+            self.check_keys(pw, "ScenePhase", ph, {"name"}, unsupported_keys={"startConditions", "completionConditions", "flags"})
+            phases.append({"name": self.text(pw, ph.get("name"), "name", required=True)})
+        if not phases:
+            self.err("E_REQUIRED", w, "a scene needs at least one phase")
+        actions = []
+        for i, a in enumerate(s.get("actions") or []):
+            aw = f"{w}.actions[{i}]"
+            if not isinstance(a, dict):
+                self.err("E_TYPE", aw, "action must be a mapping")
+                continue
+            self.check_keys(aw, "SceneAction", a, {"type", "index", "name", "startPhase", "endPhase", "minSeconds", "maxSeconds"},
+                            unsupported_keys={"alias", "topic", "packages", "flags"})
+            t = a.get("type")
+            if t not in self.SCENE_ACTION_TYPES:
+                self.err("E_UNSUPPORTED", aw, f"scene action type '{t}' is not supported (timer only)")
+                continue
+            act = {"type": t, "index": self.integer(aw, a.get("index"), "index", None, 1, 2**31 - 1),
+                   "name": self.text(aw, a.get("name"), "name") or "",
+                   "startPhase": self.integer(aw, a.get("startPhase"), "startPhase", 0, 0, max(len(phases) - 1, 0)),
+                   "endPhase": self.integer(aw, a.get("endPhase"), "endPhase", 0, 0, max(len(phases) - 1, 0)),
+                   "minSeconds": self.number(aw, a.get("minSeconds"), "minSeconds", 0.0),
+                   "maxSeconds": self.number(aw, a.get("maxSeconds"), "maxSeconds", 0.0)}
+            if act["index"] is None:
+                self.err("E_REQUIRED", aw, "action index is required (the scene's IsActionComplete and INAM bind to it)")
+            elif act["endPhase"] < act["startPhase"]:
+                self.err("E_RANGE", aw, "endPhase before startPhase")
+            if not 0 <= act["minSeconds"] <= act["maxSeconds"]:
+                self.err("E_RANGE", aw, "want 0 <= minSeconds <= maxSeconds")
+            actions.append(act)
+        if not actions:
+            self.err("E_REQUIRED", w, "a scene needs at least one action")
+        idx = [a["index"] for a in actions]
+        if len(idx) != len(set(idx)):
+            self.err("E_DUPLICATE", w, "duplicate action index")
+        return {"quest": self.ref(w, parent, "quest", ("Quest",), nullable=False),
+                "flags": self.flags(w, s.get("flags"), "Scene.Flag", "flags"),
+                "phases": phases, "actions": sorted(actions, key=lambda a: a["index"] or 0),
+                "lastActionIndex": max([a["index"] or 0 for a in actions] or [0])}
 
     def build_topic(self, w, s, parent):
         self.check_keys(w, "DialogTopic", s, {"editorId", "name", "priority", "category", "subtype", "subtypeName", "flags",
@@ -923,6 +991,8 @@ class Planner:
                 body = self.build_quest(w, s, r["formId"])
             elif kind == "DialogTopic":
                 body = self.build_topic(w, s, r["parent"])
+            elif kind == "Scene":
+                body = self.build_scene(w, s, r["parent"])
             elif kind == "DialogResponses":
                 body = self.build_info(w, s, r["parent"])
             elif kind == "PlacedObject":

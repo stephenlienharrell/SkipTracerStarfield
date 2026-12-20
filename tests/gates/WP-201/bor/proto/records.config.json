@@ -1,0 +1,36 @@
+{
+ "format": "sktr-records-config/1",
+ "note": "WP-201 throwaway test plugin SkTr_Proto_WP201 (leaf-wp-201.2; MASTER-PLAN section 1.1 rule 4: built only on bor, in its own MO2 mod SkTr-Proto-WP201, enabled only for the WP-201 session, never shipped): five lifecycle test quests (each with an alias, a timer, a remote registration and a timer-only scene, allowSceneProbe), the beacon quest and the harness quest. Masters: Starfield.esm only. FormIDs inside the WP-201 block 001600-0016FF (records.config.json blocks).",
+ "plugin": "SkTr_Proto_WP201.esp",
+ "esm": "SkTr_Proto_WP201.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "tests/gates/WP-201/bor/proto/records",
+ "lockFile": "tests/gates/WP-201/bor/proto/formids.lock.json",
+ "outDir": "tools/records/out/proto201",
+ "allowedMasters": {
+  "Starfield.esm": "Full"
+ },
+ "allowSceneProbe": true,
+ "firstFormId": "000800",
+ "lastFormId": "00FFFF",
+ "blocks": {
+  "WP-201": {
+   "first": "001600",
+   "last": "0016FF",
+   "allocated": "2026-12-20 by the orchestrator (WP-201 brief, wave 2)"
+  }
+ },
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {
+  "version": "0.41.0",
+  "package": "Spriggit.Yaml.Starfield",
+  "exportDir": "tools/records/out/proto201/spriggit"
+ },
+ "bor": {
+  "note": "Defaults for Stephen's PC (MASTER-PLAN section 2.11 layout). Override any of them with the matching command-line option or SKTR_* environment variable.",
+  "gameData": "E:\\SkipTracerDev\\Stock Game\\Data",
+  "dotnetRoot": "E:\\SkipTracerDev\\Tools\\dotnet",
+  "spriggitCli": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe"
+ }
+}

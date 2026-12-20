@@ -34,6 +34,7 @@ public static class RecordDumper
         foreach (var q in mod.Quests)
         {
             Add(DumpQuest(q), q);
+            foreach (var sc in q.Scenes) Add(DumpScene(sc), sc);
             foreach (var t in q.DialogTopics)
             {
                 Add(DumpTopic(t), t);
@@ -207,6 +208,39 @@ public static class RecordDumper
         },
         _ => new JsonObject { ["type"] = "unsupported:" + a.GetType().Name.Replace("BinaryOverlay", "") },
     };
+
+    // WP-201: timer-only scenes, in the plan's shape (RecordWriter.WriteScene). Any other action type is dumped by its
+    // type name so the diff check flags it.
+    static JsonObject DumpScene(ISceneGetter s)
+    {
+        var o = Head("Scene", s);
+        o["quest"] = Link(s.Quest);
+        o["flags"] = Plan.FlagNames(s.Flags ?? 0);
+        var phases = new JsonArray();
+        foreach (var p in s.Phases ?? Enumerable.Empty<IScenePhaseGetter>()) phases.Add(new JsonObject { ["name"] = p.Name });
+        o["phases"] = phases;
+        var actions = new JsonArray();
+        foreach (var a in s.Actions ?? Enumerable.Empty<IASceneActionGetter>())
+        {
+            var j = new JsonObject
+            {
+                ["type"] = a is ITimerSceneActionGetter ? "timer" : a.GetType().Name,
+                ["index"] = a.Index is uint ix ? (JsonNode)ix : null,
+                ["name"] = a.Name,
+                ["startPhase"] = a.StartPhase,
+                ["endPhase"] = a.EndPhase,
+            };
+            if (a is ITimerSceneActionGetter t)
+            {
+                j["minSeconds"] = t.MinSeconds is float mn ? (JsonNode)mn : null;
+                j["maxSeconds"] = t.MaxSeconds is float mx ? (JsonNode)mx : null;
+            }
+            actions.Add(j);
+        }
+        o["actions"] = actions;
+        o["lastActionIndex"] = s.LastActionIndex is uint li ? (JsonNode)li : null;
+        return o;
+    }
 
     static JsonObject DumpTopic(IDialogTopicGetter t)
     {

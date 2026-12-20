@@ -1,0 +1,187 @@
+# Dev-only record spec for SkTr_Proto_WP201.esm (leaf-wp-201.2; WP-201 "quest lifecycle"). MASTER-PLAN section 1.1
+# rule 4: a throwaway test plugin of a verify WP, built only on bor with tests/gates/WP-201/bor/proto/records.config.json
+# (FormID block WP-201 001600-0016FF; allowSceneProbe), in its own MO2 mod SkTr-Proto-WP201, enabled only for the
+# WP-201 session, never in the committed load order or the package; the repo keeps this spec, its lock and the built
+# file's hash.
+# Test quests (not start-game enabled; the harness starts and stops each). Each holds the four things WP-201 asks
+# about: a reference alias (ID 0 Hold; the routine quests also ID 1 Spot, the spawn marker), a repeating timer, a remote
+# registration (SkTr_Proto201_Beacon.OnStageSet) and a scene (one phase, one 3600 s timer action; it plays until it is
+# stopped). Script SkTr_Proto201_Life, mode by the Routine property:
+#   SkTr_Proto201_Raw      Routine false: set up in OnQuestInit, no startup/shutdown stage, no handler guard
+#   SkTr_Proto201_Routine  Routine true: stage 0 RunOnStart -> OnStartup() (ResetState first, then Setup), stage 900
+#                          cleanup -> OnCleanup() (Stop()), stage 1000 RunOnStop -> OnShutdown()
+#   SkTr_Proto201_Quick    the same routine quest, for Stop() then Start() at once
+#   SkTr_Proto201_EncA/B   the same routine quest, each other's Other (a hunter the other holds is busy): the pair and
+#                          the forced failures
+# SkTr_Proto201_Beacon (start-game enabled, stages 1..400 in beacon.yaml): one new stage per ping.
+# Vanilla FormID (never from memory): 00003B:Starfield.esm XMarker (STAT), as WP-206's spec (research/xedit-lookups/
+#   2_ms04_full_dump.txt: "Places XMarker [STAT:0000003B]"); also the non-None ship stand-in (no ship is placed).
+# Properties in name order (PE-3).
+masters: [Starfield.esm]
+block: WP-201
+records:
+  - kind: Quest
+    editorId: SkTr_Proto201_Raw
+    name: SkTr WP-201 raw lifecycle quest (dev only)
+    priority: 50
+    scripts:
+      - name: SkTr_Proto201_Life
+        properties:
+          - {name: Beacon, type: object, value: SkTr_Proto201_Beacon}
+          - {name: Director, type: object, value: SkTr_Proto201_Harness}
+          - {name: LogName, type: string, value: SkTr_Harness201}
+          - {name: Marker, type: object, value: "00003B:Starfield.esm"}
+          - {name: Routine, type: bool, value: false}
+          - {name: Tag, type: string, value: Raw}
+          - {name: TheScene, type: object, value: SkTr_Proto201_Raw_Scene}
+          - {name: TickSeconds, type: float, value: 0.25}
+    aliases:
+      - {id: 0, name: P201_Raw_Hold, flags: [Optional]}
+    scenes:
+      - editorId: SkTr_Proto201_Raw_Scene
+        phases:
+          - {name: Hold}
+        actions:
+          - {type: timer, index: 1, name: Hold, startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
+  - kind: Quest
+    editorId: SkTr_Proto201_Routine
+    name: SkTr WP-201 routine lifecycle quest (dev only)
+    priority: 50
+    scripts:
+      - name: SkTr_Proto201_Life
+        properties:
+          - {name: Beacon, type: object, value: SkTr_Proto201_Beacon}
+          - {name: Director, type: object, value: SkTr_Proto201_Harness}
+          - {name: LogName, type: string, value: SkTr_Harness201}
+          - {name: Marker, type: object, value: "00003B:Starfield.esm"}
+          - {name: Routine, type: bool, value: true}
+          - {name: Tag, type: string, value: Routine}
+          - {name: TheScene, type: object, value: SkTr_Proto201_Routine_Scene}
+          - {name: TickSeconds, type: float, value: 0.25}
+    stages:
+      - {index: 0, flags: [RunOnStart], fragment: OnStartup()}
+      - {index: 900, fragment: OnCleanup()}
+      - {index: 1000, flags: [RunOnStop], fragment: OnShutdown()}
+    aliases:
+      - {id: 0, name: P201_Routine_Hold, flags: [Optional]}
+      - {id: 1, name: P201_Routine_Spot, flags: [Optional]}
+    scenes:
+      - editorId: SkTr_Proto201_Routine_Scene
+        phases:
+          - {name: Hold}
+        actions:
+          - {type: timer, index: 1, name: Hold, startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
+  - kind: Quest
+    editorId: SkTr_Proto201_Quick
+    name: SkTr WP-201 stop then start at once (dev only)
+    priority: 50
+    scripts:
+      - name: SkTr_Proto201_Life
+        properties:
+          - {name: Beacon, type: object, value: SkTr_Proto201_Beacon}
+          - {name: Director, type: object, value: SkTr_Proto201_Harness}
+          - {name: LogName, type: string, value: SkTr_Harness201}
+          - {name: Marker, type: object, value: "00003B:Starfield.esm"}
+          - {name: Routine, type: bool, value: true}
+          - {name: Tag, type: string, value: Quick}
+          - {name: TheScene, type: object, value: SkTr_Proto201_Quick_Scene}
+          - {name: TickSeconds, type: float, value: 0.25}
+    stages:
+      - {index: 0, flags: [RunOnStart], fragment: OnStartup()}
+      - {index: 900, fragment: OnCleanup()}
+      - {index: 1000, flags: [RunOnStop], fragment: OnShutdown()}
+    aliases:
+      - {id: 0, name: P201_Quick_Hold, flags: [Optional]}
+      - {id: 1, name: P201_Quick_Spot, flags: [Optional]}
+    scenes:
+      - editorId: SkTr_Proto201_Quick_Scene
+        phases:
+          - {name: Hold}
+        actions:
+          - {type: timer, index: 1, name: Hold, startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
+  - kind: Quest
+    editorId: SkTr_Proto201_EncA
+    name: SkTr WP-201 encounter A (dev only)
+    priority: 50
+    scripts:
+      - name: SkTr_Proto201_Life
+        properties:
+          - {name: Beacon, type: object, value: SkTr_Proto201_Beacon}
+          - {name: Director, type: object, value: SkTr_Proto201_Harness}
+          - {name: LogName, type: string, value: SkTr_Harness201}
+          - {name: Marker, type: object, value: "00003B:Starfield.esm"}
+          - {name: Other, type: object, value: SkTr_Proto201_EncB}
+          - {name: Routine, type: bool, value: true}
+          - {name: Tag, type: string, value: EncA}
+          - {name: TheScene, type: object, value: SkTr_Proto201_EncA_Scene}
+          - {name: TickSeconds, type: float, value: 0.25}
+    stages:
+      - {index: 0, flags: [RunOnStart], fragment: OnStartup()}
+      - {index: 900, fragment: OnCleanup()}
+      - {index: 1000, flags: [RunOnStop], fragment: OnShutdown()}
+    aliases:
+      - {id: 0, name: P201_EncA_Hold, flags: [Optional]}
+      - {id: 1, name: P201_EncA_Spot, flags: [Optional]}
+    scenes:
+      - editorId: SkTr_Proto201_EncA_Scene
+        phases:
+          - {name: Hold}
+        actions:
+          - {type: timer, index: 1, name: Hold, startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
+  - kind: Quest
+    editorId: SkTr_Proto201_EncB
+    name: SkTr WP-201 encounter B (dev only)
+    priority: 50
+    scripts:
+      - name: SkTr_Proto201_Life
+        properties:
+          - {name: Beacon, type: object, value: SkTr_Proto201_Beacon}
+          - {name: Director, type: object, value: SkTr_Proto201_Harness}
+          - {name: LogName, type: string, value: SkTr_Harness201}
+          - {name: Marker, type: object, value: "00003B:Starfield.esm"}
+          - {name: Other, type: object, value: SkTr_Proto201_EncA}
+          - {name: Routine, type: bool, value: true}
+          - {name: Tag, type: string, value: EncB}
+          - {name: TheScene, type: object, value: SkTr_Proto201_EncB_Scene}
+          - {name: TickSeconds, type: float, value: 0.25}
+    stages:
+      - {index: 0, flags: [RunOnStart], fragment: OnStartup()}
+      - {index: 900, fragment: OnCleanup()}
+      - {index: 1000, flags: [RunOnStop], fragment: OnShutdown()}
+    aliases:
+      - {id: 0, name: P201_EncB_Hold, flags: [Optional]}
+      - {id: 1, name: P201_EncB_Spot, flags: [Optional]}
+    scenes:
+      - editorId: SkTr_Proto201_EncB_Scene
+        phases:
+          - {name: Hold}
+        actions:
+          - {type: timer, index: 1, name: Hold, startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
+  - kind: Quest
+    editorId: SkTr_Proto201_Harness
+    name: SkTr WP-201 harness (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    scripts:
+      - name: SkTr_Proto201_Harness
+        properties:
+          - {name: Beacon, type: object, value: SkTr_Proto201_Beacon}
+          - {name: Cycles, type: int, value: 50}
+          - {name: LogName, type: string, value: SkTr_Harness201}
+          - {name: Marker, type: object, value: "00003B:Starfield.esm"}
+          - {name: PairCycles, type: int, value: 20}
+          - {name: PingStages, type: int, value: 400}
+          - {name: PingWait, type: float, value: 0.5}
+          - {name: QEncA, type: object, value: SkTr_Proto201_EncA}
+          - {name: QEncB, type: object, value: SkTr_Proto201_EncB}
+          - {name: QQuick, type: object, value: SkTr_Proto201_Quick}
+          - {name: QRaw, type: object, value: SkTr_Proto201_Raw}
+          - {name: QRoutine, type: object, value: SkTr_Proto201_Routine}
+          - {name: QuickCycles, type: int, value: 20}
+          - {name: QuitWhenDone, type: bool, value: true}
+          - {name: ReadyTimeout, type: float, value: 300.0}
+          - {name: SampleSeconds, type: float, value: 1.0}
+          - {name: SettleSeconds, type: float, value: 10.0}
+          - {name: ShipStandIn, type: object, value: "00003B:Starfield.esm"}
+          - {name: StartTimeout, type: float, value: 5.0}
+          - {name: StopTimeout, type: float, value: 10.0}

@@ -36,6 +36,7 @@ WANTED = [
     ("CompareOperator", "Enums/CompareOperator.cs", "CompareOperator"),
     ("Condition.RunOnType", "Records/Common Subrecords/Condition.cs", "RunOnType"),
     ("LeveledNpc.Flag", "Records/Major Records/LeveledNpc.cs", "Flag"),
+    ("Scene.Flag", "Records/Major Records/Scene.cs", "Flag"),
 ]
 
 

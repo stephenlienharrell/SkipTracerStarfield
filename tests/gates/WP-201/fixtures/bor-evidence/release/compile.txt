@@ -1,0 +1,12 @@
+COMMAND=PapyrusCompiler.exe SkTr_Proto201_Harness.psc -f=Starfield_Papyrus_Flags.flg -i=x -o=y -release
+EXIT=0
+COMMAND=PapyrusCompiler.exe SkTr_Proto201_Life.psc -f=Starfield_Papyrus_Flags.flg -i=x -o=y
+EXIT=0
+COMMAND=PapyrusCompiler.exe Fragments\\Quests\\QF_SkTr_Proto201_EncA_00001607.psc -f=Starfield_Papyrus_Flags.flg -i=x -o=y
+EXIT=0
+COMMAND=PapyrusCompiler.exe Fragments\\Quests\\QF_SkTr_Proto201_EncB_00001609.psc -f=Starfield_Papyrus_Flags.flg -i=x -o=y
+EXIT=0
+COMMAND=PapyrusCompiler.exe Fragments\\Quests\\QF_SkTr_Proto201_Quick_00001605.psc -f=Starfield_Papyrus_Flags.flg -i=x -o=y
+EXIT=0
+COMMAND=PapyrusCompiler.exe Fragments\\Quests\\QF_SkTr_Proto201_Routine_00001603.psc -f=Starfield_Papyrus_Flags.flg -i=x -o=y
+EXIT=0

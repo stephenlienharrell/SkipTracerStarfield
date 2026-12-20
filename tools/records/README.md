@@ -53,6 +53,7 @@ has one of everything. Unknown fields are errors, so a typo never silently drops
 | `Faction` | `name`, `flags`, `relations` [{`target`*, `reaction`, `modifier`}], `ranks` [{`number`, `male`, `female`}] |
 | `Message` | `text`*, `name` (title), `flags` (`MessageBox` needed with `buttons`), `ownerQuest`, `displayTime`, `buttons` |
 | `Quest` | `name`, `flags`, `priority`, `questType`, `scripts` [{`name`*, `properties` [{`name`*, `type`* object/int/float/bool/string, `value`}]}], `fragmentCastTo`, `stages` [{`index`*, `flags`, `log`, `note`, `completeQuest`, `failQuest`, `fragment` (one call, e.g. `OnStage10()`)}], `objectives` [{`index`*, `text`*, `flags`}], `aliases`, `topics` |
+| `Scene` | WP-201, only with `"allowSceneProbe": true` in the config (the dev-only test plugin `tests/gates/WP-201/bor/proto`): in a quest's `scenes`: `editorId`*, `flags` (Scene.Flag), `phases`* [{`name`*}], `actions`* [{`type`* `timer`, `index`*, `name`, `startPhase`, `endPhase`, `minSeconds`, `maxSeconds`}]; no actors, dialogue, packages, conditions or fragments. A script property may name the scene by EditorID |
 | `QuestReferenceAlias` | in `aliases`: `id`*, `name`*, `flags`, `uniqueActor`, `forcedReference` (a vanilla placed ref by FormKey only); `layoutProbe` (WP-206 test plugins only, below) |
 | `QuestLocationAlias` | in `aliases` with `type: location`: `id`*, `name`*, `flags`, `specificLocation`; `layoutProbe` (as above) |
 | `DialogTopic` | in a quest's `topics`: `editorId`*, `name`, `priority` (50), `category` (Misc), `subtype` (Custom), `subtypeName` (Custom), `flags`, `responses` |
@@ -108,7 +109,7 @@ boxes for player text with buttons (console-safe UI); unknown fields, kinds and 
 
 | id | What | Route |
 |---|---|---|
-| `scenes` | Scenes (SCEN) | first unproven case: a later WP-141 leaf or WP-023 proves a Mutagen scene on bor; the CK until then |
+| `scenes` | Scenes (SCEN) | first unproven case: WP-201 writes timer-only scenes for its dev-only test plugin (config `allowSceneProbe`) and its bor session shows whether they play; the real config refuses them until then; the CK for anything with actors or dialogue |
 | `quest-scenes-field` | `scenes` inside a quest spec | as scenes |
 | `dialog-branches` | Dialogue branches (DLBR), player topic trees | the CK until a leaf proves branch + player topic in game |
 | `info-fragments` | INFO script fragments (TIF_) and INFO scripts | `setStageOnBegin`/`setStageOnEnd` plus a quest stage fragment; INFO fragments stay in the CK |

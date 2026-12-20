@@ -1,0 +1,33 @@
+{
+ "format": "sktr-wp201-answer/1",
+ "answer": "Yes",
+ "branch": "one quest per encounter type, restarted through the start routine (F-30 lifecycle rules); no pair needed",
+ "routine": {
+  "cycles": 50,
+  "passed": 50,
+  "failed": []
+ },
+ "forced": {
+  "busy": "clean",
+  "navmesh": "clean",
+  "ship": "clean",
+  "after": "clean"
+ },
+ "pair": {
+  "cycles": 20,
+  "passed": 20,
+  "endsStopped": true
+ },
+ "quick": {
+  "cycles": 20,
+  "refused": 20,
+  "setUp": 0,
+  "notSetUp": 0
+ },
+ "raw": {
+  "cycles": 50,
+  "complete": 50
+ },
+ "sceneEverPlayed": true,
+ "log": "tests/gates/WP-201/fixtures/session-good.user.log"
+}

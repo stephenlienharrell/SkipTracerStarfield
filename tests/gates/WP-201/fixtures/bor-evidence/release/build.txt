@@ -1,0 +1,5 @@
+COMMAND=python sktr_records.py build --frozen
+EXIT=0
+VERIFY OK records=12
+VERIFY OK records=12
+BUILD OK SkTr_Proto_WP201.esm

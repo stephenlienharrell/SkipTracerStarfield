@@ -61,6 +61,7 @@ public static class RecordWriter
                 case "DialogTopic":
                 case "DialogResponses":
                 case "PlacedObject":
+                case "Scene":
                     break;
                 default: throw new InvalidDataException($"E_KIND: unknown record kind {kind} ({edid})");
             }
@@ -76,6 +77,17 @@ public static class RecordWriter
             if (!quests.TryGetValue(owner, out var q)) throw new InvalidDataException($"E_UNRESOLVED: topic {t.EditorID} quest {owner}");
             q.DialogTopics.Add(t);
             topics[fk.ToString()] = t;
+        }
+        // WP-201: timer-only scenes into their quests (the planner allows them only with allowSceneProbe).
+        foreach (var node in records)
+        {
+            var r = node!.AsObject();
+            if (Plan.Str(r, "kind") != "Scene") continue;
+            var fk = Plan.Key(r, "formId", modKey);
+            var sc = WriteScene(r, fk, Plan.Str(r, "editorId"));
+            var owner = Plan.Str(r, "quest")!;
+            if (!quests.TryGetValue(owner, out var q)) throw new InvalidDataException($"E_UNRESOLVED: scene {sc.EditorID} quest {owner}");
+            q.Scenes.Add(sc);
         }
         foreach (var node in records)
         {
@@ -274,6 +286,42 @@ public static class RecordWriter
             }
         }
         return q;
+    }
+
+    // WP-201: a scene with phases and timer actions only (no actors, dialogue, packages or fragments). Flags (FNAM),
+    // the phases (HNAM NAM0 ... HNAM), each action (ANAM type 2 = Timer, NAM0, INAM, SNAM/ENAM phases, SNAM/TNAM
+    // max/min seconds, closing ANAM), PNAM = the owning quest and INAM = the last action index are written; everything
+    // else Mutagen leaves out. bor compares the bytes with vanilla timer scenes (tools/gates/wp-201/scene-layout.mjs).
+    static Scene WriteScene(JsonObject r, FormKey fk, string? edid)
+    {
+        // Mutagen 0.54.4 leaves the lists of a new Scene null (as TerminalMenu's, handbook) and they are init-only:
+        // create them in the initializer.
+        var sc = new Scene(fk, Release)
+        {
+            EditorID = edid,
+            Flags = Plan.Flags<Scene.Flag>(r, "flags"),
+            Phases = new ExtendedList<ScenePhase>(),
+            Actions = new ExtendedList<ASceneAction>(),
+        };
+        sc.Quest.SetTo(Plan.Key(r, "quest"));
+        foreach (var pn in Plan.Arr(r, "phases"))
+            sc.Phases.Add(new ScenePhase { Name = Plan.Str(pn!.AsObject(), "name") });
+        foreach (var an in Plan.Arr(r, "actions"))
+        {
+            var a = an!.AsObject();
+            if (Plan.Str(a, "type") != "timer") throw new InvalidDataException($"E_UNSUPPORTED: scene {edid} action type {Plan.Str(a, "type")}");
+            sc.Actions.Add(new TimerSceneAction
+            {
+                Name = Plan.Str(a, "name") ?? "",
+                Index = (uint)Plan.Int(a, "index"),
+                StartPhase = (uint)Plan.Int(a, "startPhase"),
+                EndPhase = (uint)Plan.Int(a, "endPhase"),
+                MinSeconds = (float)Plan.Num(a, "minSeconds"),
+                MaxSeconds = (float)Plan.Num(a, "maxSeconds"),
+            });
+        }
+        sc.LastActionIndex = (uint)Plan.Int(r, "lastActionIndex");
+        return sc;
     }
 
     static DialogTopic WriteTopic(JsonObject r, FormKey fk, string? edid)

@@ -31,8 +31,9 @@ Nothing about how the events behave in the game is known yet. That is all leaf-w
 3. **The "slow planet" wait place** defaults to Akila City (`--slow-cell CityAkilaCityTheRock`). WP-008 data suggests
    Jemison/New Atlantis has the longer day (about 50 h against Akila's 28 h), so Akila may be the *fast* one. The
    measurement logs the local and universal hour change at both places either way.
-4. **Fast travel has no player event registration.** OnPlayerFastTravelEnd is not reachable from a quest script, so
-   fast travel is seen through teleport, location change and load events.
+4. **Fast travel has no registration call.** `ScriptObject.OnPlayerFastTravel()` exists, but the vanilla sources have
+   no `RegisterFor...` call for it. The probe handles it in case it arrives anyway; otherwise fast travel is seen
+   through teleport, location change and load events.
 
 ## Open questions (story or plan decisions, not taken here)
 

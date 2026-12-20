@@ -1,0 +1,248 @@
+{
+ "format": "sktr-records-plan/1",
+ "plugin": "SkTr_Fixture012.esp",
+ "esm": "SkTr_Fixture012.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "mutagen": "0.54.4",
+ "masters": [
+  "Starfield.esm"
+ ],
+ "masterStyles": {
+  "Starfield.esm": "Full"
+ },
+ "records": [
+  {
+   "kind": "Keyword",
+   "editorId": "SkTr_F012_KW",
+   "formId": "000800",
+   "name": null,
+   "keywordType": "None",
+   "notes": null
+  },
+  {
+   "kind": "ActorValue",
+   "editorId": "SkTr_F012_AV",
+   "formId": "000801",
+   "name": "SkTr fixture actor value",
+   "copyFrom": null
+  },
+  {
+   "kind": "Npc",
+   "editorId": "SkTr_F012_Npc",
+   "formId": "000802",
+   "name": "Fixture Parked Actor",
+   "shortName": null,
+   "race": "000002:Starfield.esm",
+   "template": "000001:Starfield.esm",
+   "useTemplateActors": [
+    "AiData",
+    "AiPackages",
+    "AttackData",
+    "BaseData",
+    "DefPackList",
+    "Factions",
+    "Inventory",
+    "Keywords",
+    "ModelOrAnimation",
+    "Script",
+    "SpellList",
+    "Stats",
+    "Traits"
+   ],
+   "copyFrom": null,
+   "flags": [],
+   "factions": [],
+   "keywords": [],
+   "voice": null
+  },
+  {
+   "kind": "Cell",
+   "editorId": "SkTr_F012_Cell",
+   "formId": "000803",
+   "name": "SkTr fixture holding cell",
+   "lightingTemplate": null,
+   "navmesh": false
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_F012_Marker",
+   "formId": "000804",
+   "cell": "000803:SkTr_Fixture012.esp",
+   "base": "00003B:Starfield.esm",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": [
+    "Persistent"
+   ]
+  },
+  {
+   "kind": "PlacedNpc",
+   "editorId": "SkTr_F012_ActA",
+   "formId": "000805",
+   "cell": "000803:SkTr_Fixture012.esp",
+   "base": "000802:SkTr_Fixture012.esp",
+   "position": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "scale": 1.0,
+   "flags": [
+    "InitiallyDisabled",
+    "Persistent"
+   ]
+  },
+  {
+   "kind": "PlacedNpc",
+   "editorId": "SkTr_F012_ActB",
+   "formId": "000806",
+   "cell": "000803:SkTr_Fixture012.esp",
+   "base": "000001:Starfield.esm",
+   "position": [
+    -100.0,
+    0.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": [
+    "Persistent"
+   ]
+  },
+  {
+   "kind": "Quest",
+   "editorId": "SkTr_F012_Q",
+   "formId": "000807",
+   "name": null,
+   "flags": [
+    "StartGameEnabled"
+   ],
+   "priority": 0,
+   "questType": "None",
+   "scripts": [
+    {
+     "name": "SkTr_F012_Script",
+     "properties": [
+      {
+       "name": "Count",
+       "type": "int",
+       "value": 2
+      },
+      {
+       "name": "Rows",
+       "type": "struct[]",
+       "value": [
+        [
+         {
+          "name": "Index",
+          "type": "int",
+          "value": 0
+         },
+         {
+          "name": "Label",
+          "type": "string",
+          "value": "first"
+         },
+         {
+          "name": "Weight",
+          "type": "float",
+          "value": 0.5
+         },
+         {
+          "name": "Flag",
+          "type": "bool",
+          "value": true
+         },
+         {
+          "name": "Who",
+          "type": "object",
+          "value": "000805:SkTr_Fixture012.esp"
+         }
+        ],
+        [
+         {
+          "name": "Index",
+          "type": "int",
+          "value": 1
+         },
+         {
+          "name": "Label",
+          "type": "string",
+          "value": "second"
+         },
+         {
+          "name": "Weight",
+          "type": "float",
+          "value": 1.5
+         },
+         {
+          "name": "Flag",
+          "type": "bool",
+          "value": false
+         },
+         {
+          "name": "Who",
+          "type": "object",
+          "value": "000800:SkTr_Fixture012.esp"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "fragmentScript": null,
+   "fragments": [],
+   "stages": [],
+   "objectives": [],
+   "aliases": [
+    {
+     "type": "reference",
+     "id": 0,
+     "name": "Parked",
+     "flags": [
+      "AllowDead",
+      "AllowDisabled",
+      "AllowReserved",
+      "Optional"
+     ],
+     "uniqueActor": null,
+     "forcedReference": "000805:SkTr_Fixture012.esp",
+     "specificLocation": null,
+     "layout": "vanilla"
+    },
+    {
+     "type": "reference",
+     "id": 1,
+     "name": "Marker",
+     "flags": [
+      "Optional"
+     ],
+     "uniqueActor": null,
+     "forcedReference": "000804:SkTr_Fixture012.esp",
+     "specificLocation": null,
+     "layout": "vanilla"
+    }
+   ]
+  }
+ ],
+ "fragmentSources": []
+}

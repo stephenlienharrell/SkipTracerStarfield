@@ -180,6 +180,44 @@
     "scale",
     "flags"
    ]
+  },
+  "PlacedNpc": {
+   "group": "Cells (persistent or temporary actor children of their cell; WP-012)",
+   "fields": [
+    "editorId",
+    "formId",
+    "cell",
+    "base",
+    "position",
+    "rotation",
+    "scale",
+    "flags"
+   ]
+  },
+  "ActorValue": {
+   "group": "ActorValueInformation (custom actor values; WP-012)",
+   "fields": [
+    "editorId",
+    "formId",
+    "name",
+    "copyFrom"
+   ],
+   "verifyFalse": [
+    "copyFrom"
+   ]
+  },
+  "Book": {
+   "group": "Books (slates; WP-012)",
+   "fields": [
+    "editorId",
+    "formId",
+    "name",
+    "text",
+    "copyFrom"
+   ],
+   "verifyFalse": [
+    "copyFrom"
+   ]
   }
  },
  "subKinds": {

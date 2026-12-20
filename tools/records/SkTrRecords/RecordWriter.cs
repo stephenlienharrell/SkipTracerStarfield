@@ -15,10 +15,11 @@ public static class RecordWriter
 {
     const StarfieldRelease Release = StarfieldRelease.Starfield;
 
-    /// <summary>Build the mod. copySource resolves a vanilla NPC for copyFrom, terminalSource a vanilla terminal base
-    /// (both null when no game data is given).</summary>
+    /// <summary>Build the mod. copySource resolves a vanilla NPC for copyFrom, terminalSource a vanilla terminal base,
+    /// avSource a vanilla actor value and bookSource a vanilla book (WP-012) (all null when no game data is given).</summary>
     public static StarfieldMod Build(JsonObject plan, Func<FormKey, INpcGetter?>? copySource = null,
-        Func<FormKey, ITerminalGetter?>? terminalSource = null)
+        Func<FormKey, ITerminalGetter?>? terminalSource = null,
+        Func<FormKey, IActorValueInformationGetter?>? avSource = null, Func<FormKey, IBookGetter?>? bookSource = null)
     {
         var modKey = ModKey.FromFileName(Plan.Str(plan, "plugin")!);
         var mod = new StarfieldMod(modKey, Release);
@@ -58,9 +59,12 @@ public static class RecordWriter
                     break;
                 case "LeveledNpc": mod.LeveledNpcs.Add(WriteLeveledNpc(r, fk, edid)); break;
                 case "Outfit": mod.Outfits.Add(WriteOutfit(r, fk, edid)); break;
+                case "ActorValue": WriteActorValue(mod, r, fk, edid, avSource); break; // adds itself (WP-012)
+                case "Book": WriteBook(mod, r, fk, edid, bookSource); break;            // adds itself (WP-012)
                 case "DialogTopic":
                 case "DialogResponses":
                 case "PlacedObject":
+                case "PlacedNpc":
                     break;
                 default: throw new InvalidDataException($"E_KIND: unknown record kind {kind} ({edid})");
             }
@@ -91,12 +95,13 @@ public static class RecordWriter
         foreach (var node in records)
         {
             var r = node!.AsObject();
-            if (Plan.Str(r, "kind") != "PlacedObject") continue;
+            var kind = Plan.Str(r, "kind");
+            if (kind != "PlacedObject" && kind != "PlacedNpc") continue;
             var fk = Plan.Key(r, "formId", modKey);
-            var p = WritePlaced(r, fk, Plan.Str(r, "editorId"));
             var owner = Plan.Str(r, "cell")!;
-            if (!cells.TryGetValue(owner, out var c)) throw new InvalidDataException($"E_UNRESOLVED: ref {p.EditorID} cell {owner}");
-            CellWriter.Place(c, p);
+            if (!cells.TryGetValue(owner, out var c)) throw new InvalidDataException($"E_UNRESOLVED: ref {Plan.Str(r, "editorId")} cell {owner}");
+            if (kind == "PlacedObject") CellWriter.Place(c, WritePlaced(r, fk, Plan.Str(r, "editorId")));
+            else CellWriter.Place(c, WritePlacedNpc(r, fk, Plan.Str(r, "editorId"))); // WP-012: a placed actor (ACHR)
         }
         mod.ModHeader.Stats.NextFormID = maxId + 1;
         return mod;
@@ -163,11 +168,30 @@ public static class RecordWriter
     public static ScriptEntry WriteScript(JsonObject s)
     {
         var entry = new ScriptEntry { Name = Plan.Str(s, "name")! };
-        foreach (var pn in Plan.Arr(s, "properties"))
+        foreach (var pn in Plan.Arr(s, "properties")) entry.Properties.Add(WriteProperty(pn!.AsObject()));
+        return entry;
+    }
+
+    /// <summary>One typed property {name, type, value}; "struct[]" (WP-012) holds a list of structs, each a list of
+    /// scalar {name, type, value} members, written as Mutagen's ScriptStructListProperty.</summary>
+    static ScriptProperty WriteProperty(JsonObject p)
+    {
+        var type = Plan.Str(p, "type");
+        ScriptProperty prop;
+        if (type == "struct[]")
         {
-            var p = pn!.AsObject();
-            var name = Plan.Str(p, "name")!;
-            ScriptProperty prop = Plan.Str(p, "type") switch
+            var list = new ScriptStructListProperty();
+            foreach (var sn in Plan.Arr(p, "value"))
+            {
+                var st = new ScriptEntryStructs();
+                foreach (var mn in sn!.AsArray()) st.Members.Add(WriteProperty(mn!.AsObject()));
+                list.Structs.Add(st);
+            }
+            prop = list;
+        }
+        else
+        {
+            prop = type switch
             {
                 "object" => new ScriptObjectProperty { Object = new FormLink<IStarfieldMajorRecordGetter>(Plan.Key(p, "value")) },
                 "int" => new ScriptIntProperty { Data = (int)Plan.Int(p, "value") },
@@ -176,10 +200,9 @@ public static class RecordWriter
                 "string" => new ScriptStringProperty { Data = Plan.Str(p, "value") ?? "" },
                 var t => throw new InvalidDataException($"E_ENUM: script property type {t}"),
             };
-            prop.Name = name;
-            entry.Properties.Add(prop);
         }
-        return entry;
+        prop.Name = Plan.Str(p, "name")!;
+        return prop;
     }
 
     static Quest WriteQuest(JsonObject r, FormKey fk, string? edid)
@@ -470,6 +493,41 @@ public static class RecordWriter
         return o;
     }
 
+    // WP-012: a custom actor value, new or duplicated from a vanilla AVIF (copyFrom; its scripts are dropped).
+    static void WriteActorValue(StarfieldMod mod, JsonObject r, FormKey fk, string? edid, Func<FormKey, IActorValueInformationGetter?>? source)
+    {
+        ActorValueInformation av;
+        var copyFrom = Plan.KeyOrNull(r, "copyFrom");
+        if (copyFrom != null)
+        {
+            var src = source?.Invoke(copyFrom.Value)
+                ?? throw new InvalidDataException($"E_NO_DATA: {edid} copies {copyFrom}; give --data <game Data folder> (bor) to copy a vanilla actor value");
+            av = mod.ActorValueInformation.DuplicateInAsNewRecord(src, edid, fk);
+            CellWriter.DropScripts(av);
+        }
+        else
+        {
+            av = new ActorValueInformation(fk, Release) { EditorID = edid };
+            mod.ActorValueInformation.Add(av);
+        }
+        var name = Plan.Str(r, "name");
+        if (name != null) av.Name = name;
+    }
+
+    // WP-012: a slate or book duplicated from a vanilla one (copyFrom gives the model); name and text as planned.
+    static void WriteBook(StarfieldMod mod, JsonObject r, FormKey fk, string? edid, Func<FormKey, IBookGetter?>? source)
+    {
+        var copyFrom = Plan.KeyOrNull(r, "copyFrom") ?? throw new InvalidDataException($"E_REQUIRED: {edid} needs copyFrom");
+        var src = source?.Invoke(copyFrom)
+            ?? throw new InvalidDataException($"E_NO_DATA: {edid} copies {copyFrom}; give --data <game Data folder> (bor) to copy a vanilla book");
+        var b = mod.Books.DuplicateInAsNewRecord(src, edid, fk);
+        CellWriter.DropScripts(b);
+        var name = Plan.Str(r, "name");
+        if (name != null) b.Name = name;
+        var text = Plan.Str(r, "text");
+        if (text != null) b.Text = text;
+    }
+
     // ------------------------------------------------------------ cells and placed references (WP-006)
 
     /// <summary>"navmesh" (planner-only) is honoured by CellWriter.ImportNavmeshes after Build, from a CK-saved copy.</summary>
@@ -495,6 +553,29 @@ public static class RecordWriter
         p.Rotation = new P3Float(CellWriter.Rad(rot[0]), CellWriter.Rad(rot[1]), CellWriter.Rad(rot[2]));
         var scale = Plan.HasValue(r, "scale") ? (float)Plan.Num(r, "scale") : 1f;
         if (Math.Abs(scale - 1f) > 1e-6) Reflect.SetValue(p, "Scale", scale);
+        foreach (var f in Plan.Arr(r, "flags"))
+        {
+            switch (f!.GetValue<string>())
+            {
+                case "Persistent": p.MajorRecordFlagsRaw |= CellWriter.FlagPersistent; break;
+                case "InitiallyDisabled": p.MajorRecordFlagsRaw |= CellWriter.FlagInitiallyDisabled; break;
+                case var x: throw new InvalidDataException($"E_ENUM: placed reference flag {x}");
+            }
+        }
+        return p;
+    }
+
+    // WP-012: a placed actor (ACHR) in one of our cells, e.g. a parked hunter in the holding cell.
+    static PlacedNpc WritePlacedNpc(JsonObject r, FormKey fk, string? edid)
+    {
+        var p = new PlacedNpc(fk, Release) { EditorID = edid };
+        p.Base.SetTo(Plan.Key(r, "base"));
+        var pos = Vec(r, "position");
+        var rot = Vec(r, "rotation");
+        p.Position = new P3Float(pos[0], pos[1], pos[2]);
+        p.Rotation = new P3Float(CellWriter.Rad(rot[0]), CellWriter.Rad(rot[1]), CellWriter.Rad(rot[2]));
+        var scale = Plan.HasValue(r, "scale") ? (float)Plan.Num(r, "scale") : 1f;
+        if (Math.Abs(scale - 1f) > 1e-6) p.Scale = scale;
         foreach (var f in Plan.Arr(r, "flags"))
         {
             switch (f!.GetValue<string>())

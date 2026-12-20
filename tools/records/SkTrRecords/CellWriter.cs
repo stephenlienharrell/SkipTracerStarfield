@@ -43,7 +43,7 @@ public static class CellWriter
         sb.Cells.Add(cell);
     }
 
-    public static void Place(Cell cell, PlacedObject p)
+    public static void Place(Cell cell, IPlaced p)
     {
         // Temporary is proven by WP-205 P5; Persistent is reached by reflection (see the file header).
         if ((p.MajorRecordFlagsRaw & FlagPersistent) != 0) Reflect.GetList(cell, "Persistent").Add(p);

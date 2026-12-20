@@ -1,0 +1,36 @@
+# WP-012 generator fixture: every new spec shape of WP-012 once. Vanilla FormKeys here are placeholders for the
+# generator only (never loaded in game): 000001:Starfield.esm stands for a base NPC, 000002 for a race.
+masters: [Starfield.esm]
+records:
+  - kind: Keyword
+    editorId: SkTr_F012_KW
+  - kind: ActorValue
+    editorId: SkTr_F012_AV
+    name: SkTr fixture actor value
+  - kind: Npc
+    editorId: SkTr_F012_Npc
+    name: Fixture Parked Actor
+    race: 000002:Starfield.esm
+    template: 000001:Starfield.esm
+  - kind: Cell
+    editorId: SkTr_F012_Cell
+    name: SkTr fixture holding cell
+    refs:
+      - {editorId: SkTr_F012_Marker, base: 00003B:Starfield.esm, position: [0, 0, 0], persistent: true}
+      - {kind: PlacedNpc, editorId: SkTr_F012_ActA, base: SkTr_F012_Npc, position: [100, 0, 0], rotation: [0, 0, 90], persistent: true, initiallyDisabled: true}
+      - {kind: PlacedNpc, editorId: SkTr_F012_ActB, base: 000001:Starfield.esm, position: [-100, 0, 0], persistent: true}
+  - kind: Quest
+    editorId: SkTr_F012_Q
+    flags: [StartGameEnabled]
+    aliases:
+      - {id: 0, name: Parked, flags: [Optional, AllowDisabled, AllowDead, AllowReserved], forcedReference: SkTr_F012_ActA}
+      - {id: 1, name: Marker, flags: [Optional], forcedReference: SkTr_F012_Marker}
+    scripts:
+      - name: SkTr_F012_Script
+        properties:
+          - {name: Count, type: int, value: 2}
+          - name: Rows
+            type: struct[]
+            value:
+              - [{name: Index, type: int, value: 0}, {name: Label, type: string, value: first}, {name: Weight, type: float, value: 0.5}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_F012_ActA}]
+              - [{name: Index, type: int, value: 1}, {name: Label, type: string, value: second}, {name: Weight, type: float, value: 1.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_F012_KW}]

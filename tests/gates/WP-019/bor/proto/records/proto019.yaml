@@ -1,0 +1,17 @@
+# Dev-only record spec for SkTr_Proto_WP019.esm (leaf-wp-019.2; WP-019 G-18 cruise exit, G-30 PCM overlays).
+# MASTER-PLAN section 1.1 rule 4: a throwaway test plugin of a gate WP, built only on bor with
+# tests/gates/WP-019/bor/proto/records.config.json, in its own MO2 mod SkTr-Proto-WP019, enabled only for the WP-019
+# session, never in the committed load order or the package; the repo keeps this spec, its lock and the built file's
+# hash. FormIDs come from the WP-019 block 001500-0015FF.
+# One quest: the harness (start-game enabled, so it runs once when the plugin first loads into the session's save).
+# Its script needs no property values from the plugin: every property has its default in the script (no vanilla
+# FormID is used; the arrival ship is a copy of the player's own ship base, read at run time).
+masters: [Starfield.esm]
+records:
+  - kind: Quest
+    editorId: SkTr_Proto019_Harness
+    name: SkTr WP-019 harness (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    scripts:
+      - name: SkTr_Proto019_Harness

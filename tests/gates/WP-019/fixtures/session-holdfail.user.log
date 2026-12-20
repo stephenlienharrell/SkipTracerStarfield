@@ -1,0 +1,13 @@
+[12/20/2026 - 09:00:00PM] SKTR|H019|START when=start
+[12/20/2026 - 09:00:00PM] SKTR|H019|ready|p3d=true waited=2.5
+[12/20/2026 - 09:00:00PM] SKTR|H019|env|controls=true active=false ship=[SpaceshipReference <PlayerShip (00012345)>] in_space=false pcm=true
+[12/20/2026 - 09:00:00PM] SKTR|H019|wait|active=false t=30.000000
+[12/20/2026 - 09:00:00PM] SKTR|H019|cruise|seen=yes waited=74.5 ship=[SpaceshipReference <PlayerShip (00012345)>] loc=[Location <Jemison Orbit (0001ABCD)>]
+[12/20/2026 - 09:00:00PM] SKTR|H019|hold|active=false held=5.000000
+[12/20/2026 - 09:00:00PM] SKTR|H019|exit|method=layer exited=yes after=0.0 controls=false in_space=true
+[12/20/2026 - 09:00:00PM] SKTR|H019|arrival|base=[SpaceshipBase <(00056789)>] placed=[SpaceshipReference <(FF00A001)>] jumped=true enabled=true dist=301.2 active=false
+[12/20/2026 - 09:00:00PM] SKTR|H019|arrival|removed=yes deleted=yes
+[12/20/2026 - 09:00:00PM] SKTR|H019|restore|controls=true layer=deleted
+[12/20/2026 - 09:00:00PM] SKTR|H019|reentry|active=no waited=180.0
+[12/20/2026 - 09:00:00PM] SKTR|H019|overlay|plugin=no landings=0 waited=0
+[12/20/2026 - 09:00:00PM] SKTR|DONE|H019|cruise=yes exit=layer arrival=yes reentry=no landings=0 pcm=no

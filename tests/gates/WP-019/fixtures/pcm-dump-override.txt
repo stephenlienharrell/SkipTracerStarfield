@@ -1,0 +1,21 @@
+SKTR_DUMP v1
+@@FILE NAME=SkTr_Proto_WP019_PCM.esm MASTERS=Starfield.esm FLAGS=0x00000401
+@@HEADER
+HEDR - Header\Number of Records = 5
+@@RECORD SIG=KYWD OBJ=001500 FID=FE001500 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP019_PCM.esm EDID=SkTr_Proto019_OverlayKW
+EDID - Editor ID = SkTr_Proto019_OverlayKW
+@@RECORD SIG=ACTI OBJ=001501 FID=FE001501 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP019_PCM.esm EDID=SkTr_Proto019_OverlayProbeAct
+VMAD - Virtual Machine Adapter\Scripts\Script\scriptName = SkTr_Proto019_OverlayProbe
+@@RECORD SIG=LCTN OBJ=001502 FID=FE001502 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP019_PCM.esm EDID=SkTr_Proto019_OverlayLoc
+Keywords\KWDA - Keywords\[0000] = @REF KYWD:Starfield.esm:0ABC01 LocTypeOverlay
+Keywords\KWDA - Keywords\[0001] = @REF KYWD:Starfield.esm:0ABC02 LocTypeOE_Keyword
+@@RECORD SIG=WRLD OBJ=001503 FID=FE001503 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP019_PCM.esm EDID=SkTr_Proto019_OverlayWorld
+XLCN - Location = @REF LCTN:SkTr_Proto_WP019_PCM.esm:001502 SkTr_Proto019_OverlayLoc
+@@RECORD SIG=PCCN OBJ=001504 FID=FE001504 OWN=1 DELETED=0 MASTERFILE=SkTr_Proto_WP019_PCM.esm EDID=SkTr_Proto019_OverlayNode
+PCCC - Content = @REF WRLD:SkTr_Proto_WP019_PCM.esm:001503 SkTr_Proto019_OverlayWorld
+PRTN - Parent Node = @REF PCBN:Starfield.esm:0DEF01 PCM_BlockCreation_OEWorlds_Natural
+PRVN - Previous Node = @REF NULL:-:000000 
+@@RECORD SIG=PCBN OBJ=0DEF01 FID=00DEF01 OWN=0 DELETED=0 MASTERFILE=Starfield.esm EDID=PCM_BlockCreation_OEWorlds_Natural
+Nodes\PCCB - Node\[0000] = @REF PCCN:SkTr_Proto_WP019_PCM.esm:001504 SkTr_Proto019_OverlayNode
+@@ENDFILE RECORDS=6
+SKTR_DUMP_END files=1

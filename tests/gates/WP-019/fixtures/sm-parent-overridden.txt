@@ -1,0 +1,430 @@
+# WP-019 vanilla excerpt (leaf-wp-019.1): SF1Edit 4.1.5s trees of the Free Lanes interdiction Story Manager nodes and
+# their Starfield.esm parents, copied from the WP-010 bor lookup run (research/xedit-lookups/raw/sm_nodes.txt.gz,
+# game 1.16.244). Record structure only (no vanilla asset or script text, D220). Read by
+# tools/gates/wp-019/check-vanilla-facts.mjs. Header form: ==== SIG EditorID [FormID] "" (master -> winning file)
+==== SMBN SE_GeneralBranch [00225370] "" (Starfield.esm -> SFBGS00D.esm)
+SE_GeneralBranch [SMBN:00225370] = 00225370
+  Record Header
+    Signature = SMBN
+    Data Size = 111
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = SE_GeneralBranch [SMBN:00225370]   -> SMBN SE_GeneralBranch [00225370]
+    Version Control Info 1 = C1 34 20 00
+    Form Version = 581
+    Version Control Info 2 = 0B 00
+  EDID - Editor ID = SE_GeneralBranch
+  PNAM - Parent Node = SE_HumanPresenceBranch [SMBN:002DFFEF]   -> SMBN SE_HumanPresenceBranch [002DFFEF]
+  SNAM - Previous Node = NULL - Null Reference [00000000]
+  CITC - Condition Count = 1
+  Conditions
+    Condition
+      CTDA - CTDA
+        Type = 10000000
+        Unused = A7 33 4C
+        Comparison Value = 1.000000
+        Function = GetGlobalValue
+        Unused = F9 44
+        Parameter #1 = SE_Enabled [GLOB:00117669]   -> GLOB SE_Enabled [00117669]
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+  DNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+  XNAM - Max concurrent quests = 0
+
+==== SMBN SE_GeneralBranch_Player [0012C591] "" (Starfield.esm -> SFBGS00D.esm)
+SE_GeneralBranch_Player [SMBN:0012C591] = 0012C591
+  Record Header
+    Signature = SMBN
+    Data Size = 194
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = SE_GeneralBranch_Player [SMBN:0012C591]   -> SMBN SE_GeneralBranch_Player [0012C591]
+    Version Control Info 1 = C1 34 20 00
+    Form Version = 582
+    Version Control Info 2 = 0A 00
+  EDID - Editor ID = SE_GeneralBranch_Player
+  PNAM - Parent Node = SE_GeneralBranch [SMBN:00225370]   -> SMBN SE_GeneralBranch [00225370]
+  SNAM - Previous Node = SE_GeneralBranchPOIs [SMBN:0012C592]   -> SMBN SE_GeneralBranchPOIs [0012C592]
+  CITC - Condition Count = 3
+  Conditions
+    Condition
+      CTDA - CTDA
+        Type = 10000000
+        Unused = 67 08 4C
+        Comparison Value = 0.000000
+        Function = GetEventData
+        Unused = F9 44
+        Parameter #1 = GetValue:Value1
+        Parameter #2 = NULL - Null Reference [00000000]
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+    Condition
+      CTDA - CTDA
+        Type = 10000000
+        Unused = 67 08 4C
+        Comparison Value = 0.000000
+        Function = GetEventData
+        Unused = F9 44
+        Parameter #1 = HasKeyword:Location2
+        Parameter #2 = LocTypeSENotAllowed [KYWD:002253D1]   -> KYWD LocTypeSENotAllowed [002253D1]
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+    Condition
+      CTDA - CTDA
+        Type = 10000000
+        Unused = 67 08 4C
+        Comparison Value = 0.000000
+        Function = GetEventData
+        Unused = F9 44
+        Parameter #1 = HasKeyword:Location2
+        Parameter #2 = LocTypeNoHumanPresence [KYWD:001EF941]   -> KYWD LocTypeNoHumanPresence [001EF941]
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+  DNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+  XNAM - Max concurrent quests = 0
+
+==== SMBN SFFL_SE_GeneralBranch_FreeLanes [0204C3C5] "" (SFBGS00D.esm -> SFBGS00D.esm)
+SFFL_SE_GeneralBranch_FreeLanes [SMBN:0204C3C5] = 0204C3C5
+  Record Header
+    Signature = SMBN
+    Data Size = 202
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = SFFL_SE_GeneralBranch_FreeLanes [SMBN:0204C3C5]   -> SMBN SFFL_SE_GeneralBranch_FreeLanes [0204C3C5]
+    Version Control Info 1 = C1 34 20 00
+    Form Version = 582
+    Version Control Info 2 = 06 00
+  EDID - Editor ID = SFFL_SE_GeneralBranch_FreeLanes
+  PNAM - Parent Node = SE_GeneralBranch [SMBN:00225370]   -> SMBN SE_GeneralBranch [00225370]
+  SNAM - Previous Node = SE_GeneralBranch_Player [SMBN:0012C591]   -> SMBN SE_GeneralBranch_Player [0012C591]
+  CITC - Condition Count = 3
+  Conditions
+    Condition
+      CTDA - CTDA
+        Type = 00000000
+        Unused = 67 08 4C
+        Comparison Value = 0.000000
+        Function = GetEventData
+        Unused = F9 44
+        Parameter #1 = GetValue:Value1
+        Parameter #2 = NULL - Null Reference [00000000]
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+    Condition
+      CTDA - CTDA
+        Type = 00100100
+        Unused = 67 08 4C
+        Comparison Value = SFFL_SE_ChanceFLEncounterGlobal [GLOB:0205BD35]   -> GLOB SFFL_SE_ChanceFLEncounterGlobal [0205BD35]
+        Function = GetRandomPercent
+        Unused = F9 44
+        Parameter #1 = 00 00 00 00
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+    Condition
+      CTDA - CTDA
+        Type = 10000000
+        Unused = 67 08 4C
+        Comparison Value = 0.000000
+        Function = SystemHasKeyword
+        Unused = F9 44
+        Parameter #1 = LocTypeFreeLanesKavnyk [KYWD:003198D5]   -> KYWD LocTypeFreeLanesKavnyk [003198D5]
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+  DNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+  XNAM - Max concurrent quests = 0
+
+==== SMQN SFFL_SE_FreeLanes_Interdictions [0206DE10] "" (SFBGS00D.esm -> SFBGS00D.esm)
+SFFL_SE_FreeLanes_Interdictions [SMQN:0206DE10] = 0206DE10
+  Record Header
+    Signature = SMQN
+    Data Size = 444
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = SFFL_SE_FreeLanes_Interdictions [SMQN:0206DE10]   -> SMQN SFFL_SE_FreeLanes_Interdictions [0206DE10]
+    Version Control Info 1 = C1 34 20 00
+    Form Version = 582
+    Version Control Info 2 = 0C 00
+  EDID - Editor ID = SFFL_SE_FreeLanes_Interdictions
+  PNAM - Parent Node = SFFL_SE_GeneralBranch_FreeLanes [SMBN:0204C3C5]   -> SMBN SFFL_SE_GeneralBranch_FreeLanes [0204C3C5]
+  SNAM - Previous Node = NULL - Null Reference [00000000]
+  CITC - Condition Count = 2
+  Conditions
+    Condition
+      CTDA - CTDA
+        Type = 00100100
+        Unused = 1A 00 00
+        Comparison Value = SFFL_SE_ChanceInterdictionGlobal [GLOB:02089C30]   -> GLOB SFFL_SE_ChanceInterdictionGlobal [02089C30]
+        Function = GetRandomPercent
+        Unused = F9 44
+        Parameter #1 = 00 00 00 00
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+    Condition
+      CTDA - CTDA
+        Type = 10000000
+        Unused = 1A 00 00
+        Comparison Value = 0.000000
+        Function = SystemHasKeyword
+        Unused = F9 44
+        Parameter #1 = SFFL_SFTER_INC_ActiveIncursion [KYWD:0206F901]   -> KYWD SFFL_SFTER_INC_ActiveIncursion [0206F901]
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+  DNAM - Flags = 1000000000000000001
+    Random = 1
+    Num quests to run = 1
+  XNAM - Max concurrent quests = 0
+  MNAM - Num quests to run = 1
+  HNAM - Hours until reset = 48.000000
+  QNAM - Quest Count = 25
+  Quests
+    Quest
+      NNAM - Quest = SFFL_SE_JG04_B_CF_Interdiction "Destroyed Ships as Loot - CombatCrimsonFleet" [QUST:0206E249]   -> QUST SFFL_SE_JG04_B_CF_Interdiction [0206E249]
+    Quest
+      NNAM - Quest = SFFL_SE_JG04_B_Spacer_Interdiction "Destroyed Ships as Loot - CombatSpacers" [QUST:020707D9]   -> QUST SFFL_SE_JG04_B_Spacer_Interdiction [020707D9]
+    Quest
+      NNAM - Quest = SFFL_SE_JG04_B_Varuun_Interdiction "Destroyed Ships as Loot - CombatVaruun" [QUST:020707DA]   -> QUST SFFL_SE_JG04_B_Varuun_Interdiction [020707DA]
+    Quest
+      NNAM - Quest = SFFL_SE_JG04_B_Ecliptic_Interdiction "Destroyed Ships as Loot - CombatEcliptic" [QUST:020707DB]   -> QUST SFFL_SE_JG04_B_Ecliptic_Interdiction [020707DB]
+    Quest
+      NNAM - Quest = SE_Player_FAB19a "Hostile Juno (MS03)" [QUST:0004A44A]   -> QUST SE_Player_FAB19a [0004A44A]
+    Quest
+      NNAM - Quest = SE_Player_FAB21 "GalBank Revenge (CF04)" [QUST:00046049]   -> QUST SE_Player_FAB21 [00046049]
+    Quest
+      NNAM - Quest = SE_Player_Attack01 "Freestar vs Ecliptic" [QUST:001C01CD]   -> QUST SE_Player_Attack01 [001C01CD]
+    Quest
+      NNAM - Quest = SE_Player_Attack02 "UC vs Ecliptic" [QUST:00167842]   -> QUST SE_Player_Attack02 [00167842]
+    Quest
+      NNAM - Quest = SE_Player_Attack03 "UC vs Crimson Fleet" [QUST:001419EB]   -> QUST SE_Player_Attack03 [001419EB]
+    Quest
+      NNAM - Quest = SE_Player_Attack04 "Freestar vs Crimson Fleet" [QUST:001419EC]   -> QUST SE_Player_Attack04 [001419EC]
+    Quest
+      NNAM - Quest = SE_Player_Attack05 "UC vs Spacers" [QUST:001419EA]   -> QUST SE_Player_Attack05 [001419EA]
+    Quest
+      NNAM - Quest = SE_Player_Attack06 "Freestar vs Spacers" [QUST:0014157C]   -> QUST SE_Player_Attack06 [0014157C]
+    Quest
+      NNAM - Quest = SE_Player_Attack07 "UCNavy vs Varuun" [QUST:00131363]   -> QUST SE_Player_Attack07 [00131363]
+    Quest
+      NNAM - Quest = SE_Player_Attack08 "UCNavy vs Ecliptic" [QUST:00131362]   -> QUST SE_Player_Attack08 [00131362]
+    Quest
+      NNAM - Quest = SE_Player_Attack09 "UCNavy vs Spacers" [QUST:00130A3A]   -> QUST SE_Player_Attack09 [00130A3A]
+    Quest
+      NNAM - Quest = SE_Player_Attack10 "Freestar vs Varuun" [QUST:0009D22C]   -> QUST SE_Player_Attack10 [0009D22C]
+    Quest
+      NNAM - Quest = SE_Player_Attack11 "UC SysDef vs Crimson Fleet" [QUST:00084DAD]   -> QUST SE_Player_Attack11 [00084DAD]
+    Quest
+      NNAM - Quest = SE_Player_FAB16 "Mantis Shakedown (MS04)" [QUST:00052514]   -> QUST SE_Player_FAB16 [00052514]
+    Quest
+      NNAM - Quest = SE_Player_KMK01_StarbornPatrol "Starborn Patrol" [QUST:0034EF7E]   -> QUST SE_Player_KMK01_StarbornPatrol [0034EF7E]
+    Quest
+      NNAM - Quest = SE_Player_KMK01_StarbornPatrol_HigherChance "Starborn Patrol" [QUST:001EEE2E]   -> QUST SE_Player_KMK01_StarbornPatrol_HigherChance [001EEE2E]
+    Quest
+      NNAM - Quest = SE_Player_KT_FalseContact "False Contact - Space Encounter" [QUST:0007D4CF]   -> QUST SE_Player_KT_FalseContact [0007D4CF]
+    Quest
+      NNAM - Quest = SE_Player_Raid01 "Spacer Raid" [QUST:002B0B8E]   -> QUST SE_Player_Raid01 [002B0B8E]
+    Quest
+      NNAM - Quest = SE_Player_ZW11 "CF08 Post Quest Encounter" [QUST:000518F0]   -> QUST SE_Player_ZW11 [000518F0]
+    Quest
+      NNAM - Quest = SE_Player_ZW12 "Naeva's Revenge" [QUST:0032767C]   -> QUST SE_Player_ZW12 [0032767C]
+    Quest
+      NNAM - Quest = SE_Player_ZW13 "Malai Liskova attack" [QUST:0001AE53]   -> QUST SE_Player_ZW13 [0001AE53]
+
+==== SMQN SFFL_SE_FreeLanes_NHPInterdictions [0208A1DA] "" (SFBGS00D.esm -> SFBGS00D.esm)
+SFFL_SE_FreeLanes_NHPInterdictions [SMQN:0208A1DA] = 0208A1DA
+  Record Header
+    Signature = SMQN
+    Data Size = 365
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = SFFL_SE_FreeLanes_NHPInterdictions [SMQN:0208A1DA]   -> SMQN SFFL_SE_FreeLanes_NHPInterdictions [0208A1DA]
+    Version Control Info 1 = C1 34 20 00
+    Form Version = 582
+    Version Control Info 2 = 05 00
+  EDID - Editor ID = SFFL_SE_FreeLanes_NHPInterdictions
+  PNAM - Parent Node = SFFL_SE_FreeLanes_NoHumanPresence [SMBN:0208A1D8]   -> SMBN SFFL_SE_FreeLanes_NoHumanPresence [0208A1D8]
+  SNAM - Previous Node = SFFL_SE_FreeLanes_KavnykSpecialCommon [SMQN:02094FD4]   -> SMQN SFFL_SE_FreeLanes_KavnykSpecialCommon [02094FD4]
+  CITC - Condition Count = 3
+  Conditions
+    Condition
+      CTDA - CTDA
+        Type = 10000000
+        Unused = 1A 00 00
+        Comparison Value = 0.000000
+        Function = SystemHasKeyword
+        Unused = F9 44
+        Parameter #1 = LocTypeFreeLanesKavnyk [KYWD:003198D5]   -> KYWD LocTypeFreeLanesKavnyk [003198D5]
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+    Condition
+      CTDA - CTDA
+        Type = 10000000
+        Unused = 1A 00 00
+        Comparison Value = 0.000000
+        Function = SystemHasKeyword
+        Unused = F9 44
+        Parameter #1 = SFFL_SFTER_INC_ActiveIncursion [KYWD:0206F901]   -> KYWD SFFL_SFTER_INC_ActiveIncursion [0206F901]
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+    Condition
+      CTDA - CTDA
+        Type = 00100100
+        Unused = 1A 00 00
+        Comparison Value = SFFL_SE_ChanceInterdictionGlobal [GLOB:02089C30]   -> GLOB SFFL_SE_ChanceInterdictionGlobal [02089C30]
+        Function = GetRandomPercent
+        Unused = F9 44
+        Parameter #1 = 00 00 00 00
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+  DNAM - Flags = 1000000000000000001
+    Random = 1
+    Num quests to run = 1
+  XNAM - Max concurrent quests = 0
+  MNAM - Num quests to run = 1
+  HNAM - Hours until reset = 48.000000
+  QNAM - Quest Count = 13
+  Quests
+    Quest
+      NNAM - Quest = SFFL_SE_JG04_B_CF_Interdiction "Destroyed Ships as Loot - CombatCrimsonFleet" [QUST:0206E249]   -> QUST SFFL_SE_JG04_B_CF_Interdiction [0206E249]
+    Quest
+      NNAM - Quest = SFFL_SE_JG04_B_Spacer_Interdiction "Destroyed Ships as Loot - CombatSpacers" [QUST:020707D9]   -> QUST SFFL_SE_JG04_B_Spacer_Interdiction [020707D9]
+    Quest
+      NNAM - Quest = SFFL_SE_JG04_B_Varuun_Interdiction "Destroyed Ships as Loot - CombatVaruun" [QUST:020707DA]   -> QUST SFFL_SE_JG04_B_Varuun_Interdiction [020707DA]
+    Quest
+      NNAM - Quest = SFFL_SE_JG04_B_Ecliptic_Interdiction "Destroyed Ships as Loot - CombatEcliptic" [QUST:020707DB]   -> QUST SFFL_SE_JG04_B_Ecliptic_Interdiction [020707DB]
+    Quest
+      NNAM - Quest = SE_Player_FAB19a "Hostile Juno (MS03)" [QUST:0004A44A]   -> QUST SE_Player_FAB19a [0004A44A]
+    Quest
+      NNAM - Quest = SE_Player_FAB21 "GalBank Revenge (CF04)" [QUST:00046049]   -> QUST SE_Player_FAB21 [00046049]
+    Quest
+      NNAM - Quest = SE_Player_FAB16 "Mantis Shakedown (MS04)" [QUST:00052514]   -> QUST SE_Player_FAB16 [00052514]
+    Quest
+      NNAM - Quest = SE_Player_KMK01_StarbornPatrol "Starborn Patrol" [QUST:0034EF7E]   -> QUST SE_Player_KMK01_StarbornPatrol [0034EF7E]
+    Quest
+      NNAM - Quest = SE_Player_KMK01_StarbornPatrol_HigherChance "Starborn Patrol" [QUST:001EEE2E]   -> QUST SE_Player_KMK01_StarbornPatrol_HigherChance [001EEE2E]
+    Quest
+      NNAM - Quest = SE_Player_Raid01 "Spacer Raid" [QUST:002B0B8E]   -> QUST SE_Player_Raid01 [002B0B8E]
+    Quest
+      NNAM - Quest = SE_Player_ZW11 "CF08 Post Quest Encounter" [QUST:000518F0]   -> QUST SE_Player_ZW11 [000518F0]
+    Quest
+      NNAM - Quest = SE_Player_ZW12 "Naeva's Revenge" [QUST:0032767C]   -> QUST SE_Player_ZW12 [0032767C]
+    Quest
+      NNAM - Quest = SE_Player_ZW13 "Malai Liskova attack" [QUST:0001AE53]   -> QUST SE_Player_ZW13 [0001AE53]
+
+==== SMQN SFFL_SE_FreeLanes_KavnykSpecialRare [0209292A] "" (SFBGS00D.esm -> SFBGS00D.esm)
+SFFL_SE_FreeLanes_KavnykSpecialRare [SMQN:0209292A] = 0209292A
+  Record Header
+    Signature = SMQN
+    Data Size = 246
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = SFFL_SE_FreeLanes_KavnykSpecialRare [SMQN:0209292A]   -> SMQN SFFL_SE_FreeLanes_KavnykSpecialRare [0209292A]
+    Version Control Info 1 = C1 34 20 00
+    Form Version = 582
+    Version Control Info 2 = 05 00
+  EDID - Editor ID = SFFL_SE_FreeLanes_KavnykSpecialRare
+  PNAM - Parent Node = SFFL_SE_FreeLanes_NoHumanPresence [SMBN:0208A1D8]   -> SMBN SFFL_SE_FreeLanes_NoHumanPresence [0208A1D8]
+  SNAM - Previous Node = SFFL_SE_FreeLanes_NHPCommon [SMQN:0208A1D9]   -> SMQN SFFL_SE_FreeLanes_NHPCommon [0208A1D9]
+  CITC - Condition Count = 3
+  Conditions
+    Condition
+      CTDA - CTDA
+        Type = 10000000
+        Unused = 1A 00 00
+        Comparison Value = 1.000000
+        Function = SystemHasKeyword
+        Unused = F9 44
+        Parameter #1 = LocTypeFreeLanesKavnyk [KYWD:003198D5]   -> KYWD LocTypeFreeLanesKavnyk [003198D5]
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+    Condition
+      CTDA - CTDA
+        Type = 10000000
+        Unused = 1A 00 00
+        Comparison Value = 0.000000
+        Function = SystemHasKeyword
+        Unused = F9 44
+        Parameter #1 = SFFL_SFTER_INC_ActiveIncursion [KYWD:0206F901]   -> KYWD SFFL_SFTER_INC_ActiveIncursion [0206F901]
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+    Condition
+      CTDA - CTDA
+        Type = 00100100
+        Unused = 1A 00 00
+        Comparison Value = SFFL_SE_ChanceUniqueGlobal [GLOB:0205BD34]   -> GLOB SFFL_SE_ChanceUniqueGlobal [0205BD34]
+        Function = GetRandomPercent
+        Unused = F9 44
+        Parameter #1 = 00 00 00 00
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+  DNAM - Flags = 1000000000000000001
+    Random = 1
+    Num quests to run = 1
+  XNAM - Max concurrent quests = 0
+  MNAM - Num quests to run = 1
+  QNAM - Quest Count = 2
+  Quests
+    Quest
+      NNAM - Quest = SFFL_SE_JG04_B_Starborn "Destroyed Ships as Loot - CombatStarborn" [QUST:0208F502]   -> QUST SFFL_SE_JG04_B_Starborn [0208F502]
+    Quest
+      NNAM - Quest = SFFL_SE_JG04_B_Varuun_Interdiction "Destroyed Ships as Loot - CombatVaruun" [QUST:020707DA]   -> QUST SFFL_SE_JG04_B_Varuun_Interdiction [020707DA]
+
+==== SMBN SFFL_SE_FreeLanes_NoHumanPresence [0208A1D8] "" (SFBGS00D.esm -> SFBGS00D.esm)
+SFFL_SE_FreeLanes_NoHumanPresence [SMBN:0208A1D8] = 0208A1D8
+  Record Header
+    Signature = SMBN
+    Data Size = 166
+    Record Flags = 0000000000000000000000000000000000000000000000000000000000000000
+    FormID = SFFL_SE_FreeLanes_NoHumanPresence [SMBN:0208A1D8]   -> SMBN SFFL_SE_FreeLanes_NoHumanPresence [0208A1D8]
+    Version Control Info 1 = C1 34 20 00
+    Form Version = 582
+    Version Control Info 2 = 02 00
+  EDID - Editor ID = SFFL_SE_FreeLanes_NoHumanPresence
+  PNAM - Parent Node = SE_NoHumanPresenceBranch [SMBN:002DFFF0]   -> SMBN SE_NoHumanPresenceBranch [002DFFF0]
+  SNAM - Previous Node = SE_NoHuman_Player_CommonNode [SMQN:002DFFF1]   -> SMQN SE_NoHuman_Player_CommonNode [002DFFF1]
+  CITC - Condition Count = 2
+  Conditions
+    Condition
+      CTDA - CTDA
+        Type = 00000000
+        Unused = 67 08 4C
+        Comparison Value = 0.000000
+        Function = GetEventData
+        Unused = F9 44
+        Parameter #1 = GetValue:Value1
+        Parameter #2 = NULL - Null Reference [00000000]
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+    Condition
+      CTDA - CTDA
+        Type = 00100100
+        Unused = 67 08 4C
+        Comparison Value = SFFL_SE_ChanceRareGlobal [GLOB:0205BD33]   -> GLOB SFFL_SE_ChanceRareGlobal [0205BD33]
+        Function = GetRandomPercent
+        Unused = F9 44
+        Parameter #1 = 00 00 00 00
+        Parameter #2 = 00 00 00 00
+        Run On = Subject
+        Reference = 0
+        Parameter #3 = -1
+  DNAM - Flags = 0000000000000000000000000000000000000000000000000000000000000000
+  XNAM - Max concurrent quests = 0

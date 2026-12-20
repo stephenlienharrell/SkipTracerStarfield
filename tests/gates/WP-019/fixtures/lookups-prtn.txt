@@ -1,0 +1,16 @@
+SKTR_WP019_LOOKUPS v1
+FILE name=Starfield.esm idx=0
+NODE sig=PCMT edid=PCM_Root master=Starfield.esm ovr=- parent=- prev=- content=- kw=- kids=PCBN:Starfield.esm:PCM_BlockCreationRequest mkids=PCBN:Starfield.esm:PCM_BlockCreationRequest
+NODE sig=PCBN edid=PCM_BlockCreationRequest master=Starfield.esm ovr=- parent=PCMT:Starfield.esm:PCM_Root prev=- content=- kw=PCM_BlockCreationRequest kids=PCBN:Starfield.esm:PCM_BlockCreation_OEWorlds_Natural mkids=PCBN:Starfield.esm:PCM_BlockCreation_OEWorlds_Natural
+NODE sig=PCBN edid=PCM_BlockCreation_OEWorlds_Natural master=Starfield.esm ovr=- parent=PCBN:Starfield.esm:PCM_BlockCreationRequest prev=- content=- kw=- kids=PCCN:Starfield.esm:OE_Natural01 mkids=PCCN:Starfield.esm:OE_Natural01
+NODE sig=PCCN edid=OE_Natural01 master=Starfield.esm ovr=- parent=PCBN:Starfield.esm:PCM_BlockCreation_OEWorlds_Natural prev=- content=WRLD:Starfield.esm:OE_Natural01World kw=- kids=- mkids=-
+QUEST edid=SE_Player_KMK01_StarbornPatrol master=Starfield.esm win=Starfield.esm
+QLEAF edid=SE_Player_KMK01_StarbornPatrol path=Aliases\Alias\ALID value=Enemy01
+NAMED sig=GLOB file=Starfield.esm edid=SE_ChanceCruiseGlobal
+FILE name=SFBGS00D.esm idx=4
+NODE sig=PCCN edid=SFFL_OE_Natural02 master=SFBGS00D.esm ovr=- parent=PCBN:Starfield.esm:PCM_BlockCreation_OEWorlds_Natural prev=PCCN:Starfield.esm:OE_Natural01 content=WRLD:SFBGS00D.esm:SFFL_OE_Natural02World kw=- kids=- mkids=-
+QUEST edid=SFFL_SE_JG04_B_CF_Interdiction master=SFBGS00D.esm win=SFBGS00D.esm
+QLEAF edid=SFFL_SE_JG04_B_CF_Interdiction path=Aliases\Alias\ALID value=InterdictionSat
+QLINK edid=SFFL_SE_JG04_B_CF_Interdiction path=Aliases\Alias_InterdictionSat\ALCO value=x to=ACTI:SFBGS00D.esm:SFFL_InterdictionSatellite kw=SFFL_InterdictionKeyword
+NAMED sig=ACTI file=SFBGS00D.esm edid=SFFL_InterdictionSatellite
+SKTR_WP019_END nodes=5 pcmt=1 pcbn=2 pccn=2 quests=2 named=2

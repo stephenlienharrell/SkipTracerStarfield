@@ -52,8 +52,8 @@ has one of everything. Unknown fields are errors, so a typo never silently drops
 | `Keyword` | `name`, `keywordType` (Keyword.TypeEnum, default None), `notes` |
 | `Faction` | `name`, `flags`, `relations` [{`target`*, `reaction`, `modifier`}], `ranks` [{`number`, `male`, `female`}] |
 | `Message` | `text`*, `name` (title), `flags` (`MessageBox` needed with `buttons`), `ownerQuest`, `displayTime`, `buttons` |
-| `Quest` | `name`, `flags`, `priority`, `questType`, `scripts` [{`name`*, `properties` [{`name`*, `type`* object/int/float/bool/string, `value`}]}], `fragmentCastTo`, `stages` [{`index`*, `flags`, `log`, `note`, `completeQuest`, `failQuest`, `fragment` (one call, e.g. `OnStage10()`)}], `objectives` [{`index`*, `text`*, `flags`}], `aliases`, `topics` |
-| `QuestReferenceAlias` | in `aliases`: `id`*, `name`*, `flags`, `uniqueActor`, `forcedReference` (a vanilla placed ref by FormKey only); `layoutProbe` (WP-206 test plugins only, below) |
+| `Quest` | `name`, `flags`, `priority`, `questType`, `scripts` [{`name`*, `properties` [{`name`*, `type`* object/int/float/bool/string or struct[] (WP-012: `value` a list of 1-128 structs, each a list of {`name`, `type` scalar, `value`} members), `value`}]}], `fragmentCastTo`, `stages` [{`index`*, `flags`, `log`, `note`, `completeQuest`, `failQuest`, `fragment` (one call, e.g. `OnStage10()`)}], `objectives` [{`index`*, `text`*, `flags`}], `aliases`, `topics` |
+| `QuestReferenceAlias` | in `aliases`: `id`*, `name`*, `flags`, `uniqueActor`, `forcedReference` (a vanilla placed ref by FormKey, or our PlacedObject/PlacedNpc by EditorID, WP-012); `layoutProbe` (WP-206 test plugins only, below) |
 | `QuestLocationAlias` | in `aliases` with `type: location`: `id`*, `name`*, `flags`, `specificLocation`; `layoutProbe` (as above) |
 | `DialogTopic` | in a quest's `topics`: `editorId`*, `name`, `priority` (50), `category` (Misc), `subtype` (Custom), `subtypeName` (Custom), `flags`, `responses` |
 | `DialogResponses` | in a topic's `responses` (one INFO each): `editorId`*, `lines`* [text, or {`text`*, `wemFile`, `emotion`, `scriptNotes`}], `prompt`, `speaker`, `conditions`, `setStageOnBegin`, `setStageOnEnd` |
@@ -62,8 +62,11 @@ has one of everything. Unknown fields are errors, so a typo never silently drops
 | `Terminal` | `name`, `menu`*, `copyFrom` (a vanilla terminal `XXXXXX:Starfield.esm`: keeps its model, sounds and keywords; needs game data) |
 | `LeveledNpc` | `entries`* [{`reference`* (our `Npc`/`LeveledNpc` by EditorID or a vanilla NPC or list by FormKey), `level` (1), `count` (1), `chanceNone` (0-100, 0)}], `chanceNone` (0-100, 0.0), `maxCount` (0), `flags` (LeveledNpc.Flag) (WP-044) |
 | `Outfit` | `items`* [vanilla ARMO or LVLI FormKeys; the generator writes no armour or leveled item records, so an EditorID is refused] (WP-044) |
-| `Cell` | one of our own interior cells (WP-006): `name`, `lightingTemplate`, `navmesh` (true: the build carries a CK navmesh, see FormIDs), `refs` [PlacedObject] |
-| `PlacedObject` | only in a cell's `refs`: `editorId`*, `base`* (a vanilla base by FormKey or our Terminal), `position` [x, y, z], `rotation` [degrees], `scale` (0.01-10), `persistent`, `initiallyDisabled` |
+| `Cell` | one of our own interior cells (WP-006): `name`, `lightingTemplate`, `navmesh` (true: the build carries a CK navmesh, see FormIDs), `refs` [PlacedObject, PlacedNpc] |
+| `PlacedObject` | only in a cell's `refs`: `editorId`*, `base`* (a vanilla base by FormKey or our Terminal or Book), `position` [x, y, z], `rotation` [degrees], `scale` (0.01-10), `persistent`, `initiallyDisabled` |
+| `PlacedNpc` | only in a cell's `refs`, with `kind: PlacedNpc` (an ACHR, WP-012: parked hunters in the holding cell): the PlacedObject keys, `base`* our `Npc` or a vanilla NPC by FormKey |
+| `ActorValue` | `name`, `copyFrom` (a vanilla AVIF by FormKey: keeps its data, drops its scripts; needs game data) (WP-012) |
+| `Book` | `name`, `text`* (slate body; alias and token tags pass through), `copyFrom`* (a vanilla BOOK by FormKey: keeps its model and data, drops its scripts; needs game data) (WP-012) |
 
 **Alias layout (WP-206).** Every alias is written in the vanilla Starfield layout: `ALST`/`ALLS`, `ALID`, `FNAM`,
 `ALFG` (Orbit Altitude Mult, 0.0) right after `FNAM`, the fill subrecords, and for a reference alias `VTCK` (Voice
@@ -127,8 +130,8 @@ boxes for player text with buttons (console-safe UI); unknown fields, kinds and 
 | `lip-files` | Lip files for INFO lines | CK GUI FaceFX compiler (WP-205 P8 failed) or ship without lips |
 
 Also outside the generator: exterior cells, worldspaces, placed NPCs and placed references outside our own interior
-cells (rejected with E_PLACED_REF), list and struct script
-properties, ship records, and anything else not in the table of kinds. A voiced INFO is written (WEM File number)
+cells (rejected with E_PLACED_REF), list script properties and single (non-array) struct properties (struct arrays
+are supported, WP-012), ship records, and anything else not in the table of kinds. A voiced INFO is written (WEM File number)
 but its playback from our own voice folder is still to be shown in game (leaf 141.5, WP-023).
 
 ## Tests

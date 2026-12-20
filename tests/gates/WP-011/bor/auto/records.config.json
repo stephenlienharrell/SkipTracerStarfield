@@ -1,0 +1,28 @@
+{
+ "format": "sktr-records-config/1",
+ "note": "WP-011 auto harness plugin SkTr_Proto_WP011_Auto (leaf-wp-011.2; dev only, never shipped, same rules as SkTr_Proto_WP011): one start-game-enabled quest whose script drives the scripted scenarios of session S1 through the device quest of SkTr_Proto_WP011.esm (found at run time with Game.GetFormFromFile, so this plugin has no master but Starfield.esm). Enabled only for session S1; session D (a person) runs without it. FormIDs from the WP-011 block 000C80-000CFF.",
+ "plugin": "SkTr_Proto_WP011_Auto.esp",
+ "esm": "SkTr_Proto_WP011_Auto.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "tests/gates/WP-011/bor/auto/records",
+ "lockFile": "tests/gates/WP-011/bor/auto/formids.lock.json",
+ "outDir": "tools/records/out/proto011auto",
+ "allowedMasters": {
+  "Starfield.esm": "Full"
+ },
+ "firstFormId": "000C80",
+ "lastFormId": "000CFF",
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {
+  "version": "0.41.0",
+  "package": "Spriggit.Yaml.Starfield",
+  "exportDir": "tools/records/out/proto011auto/spriggit"
+ },
+ "bor": {
+  "note": "Defaults for Stephen's PC (MASTER-PLAN section 2.11 layout). Override any of them with the matching command-line option or SKTR_* environment variable.",
+  "gameData": "E:\\SkipTracerDev\\Stock Game\\Data",
+  "dotnetRoot": "E:\\SkipTracerDev\\Tools\\dotnet",
+  "spriggitCli": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe"
+ }
+}

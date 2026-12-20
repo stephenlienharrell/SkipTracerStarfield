@@ -1,0 +1,27 @@
+# Dev-only record spec for SkTr_Proto_WP011_Auto.esm (leaf-wp-011.2; WP-011 session S1). One start-game-enabled quest
+# whose script SkTr_Proto011_Auto drives the scripted scenarios through the device quest of SkTr_Proto_WP011.esm
+# (found with Game.GetFormFromFile, so this plugin's only master is Starfield.esm). Enabled only for session S1;
+# session D (a person, no harness) runs SkTr_Proto_WP011.esm alone. Never shipped (MASTER-PLAN section 1.1 rule 4).
+# DeviceQuestId = SkTr_P011_Device's local FormID in tests/gates/WP-011/bor/proto/formids.lock.json (000C24 = 3108;
+# tools/gates/wp-011/check-harness.mjs compares). CombatBase: LvlCrimsonFleet_Recruit_Aggro 15E25F:Starfield.esm
+# (NPC_, read from SF1Edit dumps for plugin/records/wp044-grunts.yaml, never from memory).
+# Properties in name order (PE-3).
+masters: [Starfield.esm]
+records:
+  - kind: Quest
+    editorId: SkTr_P011A_Harness
+    name: SkTr WP-011 harness (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    scripts:
+      - name: SkTr_Proto011_Auto
+        properties:
+          - {name: CombatBase, type: object, value: "15E25F:Starfield.esm"}
+          - {name: Cycles, type: int, value: 50}
+          - {name: DevicePlugin, type: string, value: SkTr_Proto_WP011.esm}
+          - {name: DeviceQuestId, type: int, value: 3108}
+          - {name: LogName, type: string, value: SkTr_Harness011}
+          - {name: QuitWhenDone, type: bool, value: true}
+          - {name: ReadyTimeout, type: float, value: 300.0}
+          - {name: SettleSeconds, type: float, value: 10.0}
+          - {name: ShotSeconds, type: float, value: 3.0}

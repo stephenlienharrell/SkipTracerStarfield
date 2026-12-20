@@ -15,6 +15,8 @@
     "LeveledNpc": {"group": "LeveledNpcs", "fields": ["editorId", "formId", "chanceNone", "maxCount", "flags", "entries"]},
     "Outfit": {"group": "Outfits", "fields": ["editorId", "formId", "items"]},
     "Cell": {"group": "Cells (interior cell blocks; WP-006)", "fields": ["editorId", "formId", "name", "lightingTemplate", "navmesh"], "verifyFalse": ["navmesh"]},
+    "Weapon": {"group": "Weapons (a copy of a vanilla weapon; WP-011)", "fields": ["editorId", "formId", "name", "copyFrom"], "verifyFalse": ["copyFrom"]},
+    "Ingestible": {"group": "Ingestibles (a copy of a vanilla aid item; WP-011)", "fields": ["editorId", "formId", "name", "copyFrom"], "verifyFalse": ["copyFrom"]},
     "PlacedObject": {"group": "Cells (persistent or temporary children of their cell; WP-006)", "fields": ["editorId", "formId", "cell", "base", "position", "rotation", "scale", "flags"]}
   },
   "subKinds": {

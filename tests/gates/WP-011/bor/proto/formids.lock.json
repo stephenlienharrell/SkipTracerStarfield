@@ -1,0 +1,155 @@
+{
+ "format": "sktr-records-lock/1",
+ "plugin": "SkTr_Proto_WP011.esp",
+ "ids": {
+  "SkTr_P011_Device": {
+   "formId": "000C24",
+   "kind": "Quest"
+  },
+  "SkTr_P011_Device_Aid": {
+   "formId": "000C01",
+   "kind": "Ingestible"
+  },
+  "SkTr_P011_Device_Weapon": {
+   "formId": "000C00",
+   "kind": "Weapon"
+  },
+  "SkTr_P011_F00": {
+   "formId": "000C04",
+   "kind": "Faction"
+  },
+  "SkTr_P011_F01": {
+   "formId": "000C05",
+   "kind": "Faction"
+  },
+  "SkTr_P011_F02": {
+   "formId": "000C06",
+   "kind": "Faction"
+  },
+  "SkTr_P011_F03": {
+   "formId": "000C07",
+   "kind": "Faction"
+  },
+  "SkTr_P011_F04": {
+   "formId": "000C08",
+   "kind": "Faction"
+  },
+  "SkTr_P011_F05": {
+   "formId": "000C09",
+   "kind": "Faction"
+  },
+  "SkTr_P011_F06": {
+   "formId": "000C0A",
+   "kind": "Faction"
+  },
+  "SkTr_P011_F07": {
+   "formId": "000C0B",
+   "kind": "Faction"
+  },
+  "SkTr_P011_F08": {
+   "formId": "000C0C",
+   "kind": "Faction"
+  },
+  "SkTr_P011_F09": {
+   "formId": "000C0D",
+   "kind": "Faction"
+  },
+  "SkTr_P011_G_Hours": {
+   "formId": "000C03",
+   "kind": "Global"
+  },
+  "SkTr_P011_G_Num": {
+   "formId": "000C02",
+   "kind": "Global"
+  },
+  "SkTr_P011_HoldCell": {
+   "formId": "000C1F",
+   "kind": "Cell"
+  },
+  "SkTr_P011_HoldMarker": {
+   "formId": "000C20",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P011_Hold_Floor": {
+   "formId": "000C22",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P011_Hold_Light": {
+   "formId": "000C23",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P011_Locker": {
+   "formId": "000C14",
+   "kind": "Npc"
+  },
+  "SkTr_P011_LockerMarker": {
+   "formId": "000C21",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P011_TERM_Bare": {
+   "formId": "000C13",
+   "kind": "Terminal"
+  },
+  "SkTr_P011_TERM_Copy": {
+   "formId": "000C12",
+   "kind": "Terminal"
+  },
+  "SkTr_P011_TMLM_Dossier": {
+   "formId": "000C11",
+   "kind": "TerminalMenu"
+  },
+  "SkTr_P011_TMLM_Home": {
+   "formId": "000C0E",
+   "kind": "TerminalMenu"
+  },
+  "SkTr_P011_TMLM_Page1": {
+   "formId": "000C0F",
+   "kind": "TerminalMenu"
+  },
+  "SkTr_P011_TMLM_Page2": {
+   "formId": "000C10",
+   "kind": "TerminalMenu"
+  },
+  "SkTr_P011_TermBareRef": {
+   "formId": "000C17",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P011_TermCell": {
+   "formId": "000C15",
+   "kind": "Cell"
+  },
+  "SkTr_P011_TermCell_Floor": {
+   "formId": "000C19",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P011_TermCell_Light": {
+   "formId": "000C1A",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P011_TermCopyRef": {
+   "formId": "000C16",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P011_TermHome": {
+   "formId": "000C18",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P011_ZeroGCell": {
+   "formId": "000C1B",
+   "kind": "Cell"
+  },
+  "SkTr_P011_ZeroGMarker": {
+   "formId": "000C1C",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P011_ZeroG_Floor": {
+   "formId": "000C1D",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P011_ZeroG_Light": {
+   "formId": "000C1E",
+   "kind": "PlacedObject"
+  }
+ },
+ "retired": {}
+}

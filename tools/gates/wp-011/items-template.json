@@ -1,0 +1,19 @@
+{
+ "notes": "WP-011 device items of SkTr_Proto_WP011.esm (dev only): copies of the vanilla items picked on bor (tools/gates/wp-011/render-items.mjs; @weapon and @aid are the pick slots). Using either fires Actor.OnItemEquipped on the player; the device quest opens the terminal.",
+ "records": [
+  {
+   "kind": "Weapon",
+   "editorId": "SkTr_P011_Device_Weapon",
+   "name": "Tracker Prototype (weapon)",
+   "copyFrom": "@weapon",
+   "notes": "weapon-type device: goes on the favourites wheel and a hotkey (research/tracker-device-ui.md section 3b)."
+  },
+  {
+   "kind": "Ingestible",
+   "editorId": "SkTr_P011_Device_Aid",
+   "name": "Tracker Prototype (aid)",
+   "copyFrom": "@aid",
+   "notes": "aid-type device: used from the inventory or favourites; consumed on use, so the device quest gives it back."
+  }
+ ]
+}

@@ -18,7 +18,8 @@ public static class RecordWriter
     /// <summary>Build the mod. copySource resolves a vanilla NPC for copyFrom, terminalSource a vanilla terminal base
     /// (both null when no game data is given).</summary>
     public static StarfieldMod Build(JsonObject plan, Func<FormKey, INpcGetter?>? copySource = null,
-        Func<FormKey, ITerminalGetter?>? terminalSource = null)
+        Func<FormKey, ITerminalGetter?>? terminalSource = null, Func<FormKey, IWeaponGetter?>? weaponSource = null,
+        Func<FormKey, IIngestibleGetter?>? ingestibleSource = null)
     {
         var modKey = ModKey.FromFileName(Plan.Str(plan, "plugin")!);
         var mod = new StarfieldMod(modKey, Release);
@@ -58,6 +59,8 @@ public static class RecordWriter
                     break;
                 case "LeveledNpc": mod.LeveledNpcs.Add(WriteLeveledNpc(r, fk, edid)); break;
                 case "Outfit": mod.Outfits.Add(WriteOutfit(r, fk, edid)); break;
+                case "Weapon": WriteWeapon(mod, r, fk, edid, weaponSource); break; // adds itself (a copy, WP-011)
+                case "Ingestible": WriteIngestible(mod, r, fk, edid, ingestibleSource); break; // adds itself (a copy, WP-011)
                 case "DialogTopic":
                 case "DialogResponses":
                 case "PlacedObject":
@@ -381,7 +384,15 @@ public static class RecordWriter
         var name = Plan.Str(r, "name");
         if (name != null) tm.Name = name;
         // Mutagen 0.54.4 leaves BodyTexts and MenuItems null on a new TerminalMenu (bor, leaf 141.5): create on first use
-        foreach (var b in Plan.Arr(r, "bodyTexts")) (tm.BodyTexts ??= new ExtendedList<TerminalMenuBodyText>()).Add(new TerminalMenuBodyText { Text = b!.GetValue<string>() });
+        // A body text is a string, or {text, template: true} for a template body text (TPLT; WP-011), which the game
+        // shows only when a script adds it with AddDynamicBodyTextItem.
+        foreach (var b in Plan.Arr(r, "bodyTexts"))
+        {
+            var bt = b is JsonObject bo
+                ? new TerminalMenuBodyText { Text = Plan.Str(bo, "text") ?? "", UseTemplatedText = Plan.Bool(bo, "template") ? true : null }
+                : new TerminalMenuBodyText { Text = b!.GetValue<string>() };
+            (tm.BodyTexts ??= new ExtendedList<TerminalMenuBodyText>()).Add(bt);
+        }
         foreach (var itn in Plan.Arr(r, "items"))
         {
             var it = itn!.AsObject();
@@ -434,6 +445,28 @@ public static class RecordWriter
         if (name != null) t.Name = name;
         t.Menu.SetTo(Plan.Key(r, "menu"));
         return t;
+    }
+
+    // WP-011: an item is always a copy of a vanilla item (copyFrom; needs --data on bor). The copy keeps the source's
+    // model, data, effects and keywords; it gets our EditorID and name, and the source's own scripts are dropped.
+    static void WriteWeapon(StarfieldMod mod, JsonObject r, FormKey fk, string? edid, Func<FormKey, IWeaponGetter?>? source)
+    {
+        var copyFrom = Plan.KeyOrNull(r, "copyFrom") ?? throw new InvalidDataException($"E_REQUIRED: {edid} needs copyFrom (a vanilla weapon)");
+        var src = source?.Invoke(copyFrom)
+            ?? throw new InvalidDataException($"E_NO_DATA: {edid} copies {copyFrom}; give --data <game Data folder> (bor) to copy a vanilla weapon");
+        var w = mod.Weapons.DuplicateInAsNewRecord(src, edid, fk);
+        CellWriter.DropScripts(w);
+        w.Name = Plan.Str(r, "name") ?? throw new InvalidDataException($"E_REQUIRED: {edid} needs a name");
+    }
+
+    static void WriteIngestible(StarfieldMod mod, JsonObject r, FormKey fk, string? edid, Func<FormKey, IIngestibleGetter?>? source)
+    {
+        var copyFrom = Plan.KeyOrNull(r, "copyFrom") ?? throw new InvalidDataException($"E_REQUIRED: {edid} needs copyFrom (a vanilla aid item)");
+        var src = source?.Invoke(copyFrom)
+            ?? throw new InvalidDataException($"E_NO_DATA: {edid} copies {copyFrom}; give --data <game Data folder> (bor) to copy a vanilla aid item");
+        var a = mod.Ingestibles.DuplicateInAsNewRecord(src, edid, fk);
+        CellWriter.DropScripts(a);
+        a.Name = Plan.Str(r, "name") ?? throw new InvalidDataException($"E_REQUIRED: {edid} needs a name");
     }
 
     // WP-044: a plain leveled NPC list. Entry level/count/chance-none as planned; no conditions, global or filters.

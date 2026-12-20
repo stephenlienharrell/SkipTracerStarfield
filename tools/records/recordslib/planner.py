@@ -34,7 +34,7 @@ LOCK_FORMAT = "sktr-records-lock/1"
 _BANNED = ("".join(("ne", "mesis")),)  # join, not "+": CPython folds "a" + "b" into one constant in the .pyc
 
 KNOWN_KINDS = ("Global", "Keyword", "Faction", "Message", "Quest", "Npc", "TerminalMenu", "Terminal", "LeveledNpc", "Outfit",
-               "Cell")
+               "Cell", "Weapon", "Ingestible")
 NESTED_KINDS = ("DialogTopic", "DialogResponses")
 # Placed references exist only inside one of our own interior Cell specs ("refs"; WP-006, D26: never in a vanilla
 # cell). A placed reference at the top level, an exterior cell or a worldspace is rejected.
@@ -789,12 +789,42 @@ class Planner:
         ids_ = [x["id"] for x in items]
         if len(ids_) != len(set(ids_)):
             self.err("E_DUPLICATE", w, "duplicate terminal menu item id")
-        bodies = [self.text(f"{w}.bodyTexts[{i}]", b, "bodyText", required=True) for i, b in enumerate(s.get("bodyTexts") or [])]
+        bodies = [self.body_text(f"{w}.bodyTexts[{i}]", b) for i, b in enumerate(s.get("bodyTexts") or [])]
         return {"name": self.text(w, s.get("name"), "name"),
                 "style": self.enum(w, s.get("style"), "TerminalMenu.StyleOption", "style", "Windows"),
                 "showBodyText": self.enum(w, s.get("showBodyText"), "TerminalMenu.ShowBodyTextOption", "showBodyText", "Folder"),
                 "buttonStyle": self.flags(w, s.get("buttonStyle"), "TerminalMenu.MenuButtonStyleOption", "buttonStyle"),
                 "bodyTexts": bodies, "items": items}
+
+    def body_text(self, w, b):
+        """A TMLM body text: a string, or {text, template} (WP-011). A template body text (TPLT, Mutagen
+        UseTemplatedText) is shown only when a script adds it with TerminalMenu.AddDynamicBodyTextItem. The plan keeps a
+        plain string for a plain body text, so plans without templates are unchanged."""
+        if isinstance(b, dict):
+            self.check_keys(w, "TerminalMenuBodyText", b, {"text", "template"}, unsupported_keys={"conditions"})
+            text = self.text(w, b.get("text"), "text", required=True)
+            template = b.get("template", False)
+            if not isinstance(template, bool):
+                self.err("E_TYPE", w, "template must be true or false")
+                template = False
+            return {"text": text, "template": True} if template else text
+        return self.text(w, b, "bodyText", required=True)
+
+    def build_item(self, kind):
+        """Weapon and Ingestible (WP-011): a copy of a vanilla item (copyFrom, a FormKey; needs --data on bor) with our
+        EditorID and name; the copy's scripts are dropped. Everything else (model, data, effects, keywords) stays the
+        source's: the generator writes no item data of its own."""
+        def build(w, s):
+            self.check_keys(w, kind, s, {"kind", "editorId", "name", "copyFrom", "notes"},
+                            unsupported_keys={"scripts", "model", "keywords", "effects", "value", "weight"})
+            copy = s.get("copyFrom")
+            if not (isinstance(copy, str) and FORMKEY_RE.match(copy)):
+                self.err("E_REQUIRED", w, f"copyFrom names the vanilla {kind.lower()} to copy by FormKey ('XXXXXX:Starfield.esm'); "
+                         "the generator writes no item data of its own")
+                copy = None
+            return {"name": self.text(w, s.get("name"), "name", required=True),
+                    "copyFrom": self.ref(w, copy, "copyFrom", (kind,), nullable=False)}
+        return build
 
     def build_terminal(self, w, s):
         # copyFrom: duplicate a vanilla terminal base (model, sounds, keywords) and set our menu and name; the copy's
@@ -912,7 +942,7 @@ class Planner:
         builders = {"Global": self.build_global, "Keyword": self.build_keyword, "Faction": self.build_faction,
                     "Message": self.build_message, "Npc": self.build_npc, "TerminalMenu": self.build_terminal_menu,
                     "Terminal": self.build_terminal, "LeveledNpc": self.build_leveled_npc, "Outfit": self.build_outfit,
-                    "Cell": self.build_cell}
+                    "Cell": self.build_cell, "Weapon": self.build_item("Weapon"), "Ingestible": self.build_item("Ingestible")}
         out = []
         for r in self.records:
             w, s, kind = r["where"], r["spec"], r["kind"]

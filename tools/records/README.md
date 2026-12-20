@@ -52,7 +52,7 @@ has one of everything. Unknown fields are errors, so a typo never silently drops
 | `Keyword` | `name`, `keywordType` (Keyword.TypeEnum, default None), `notes` |
 | `Faction` | `name`, `flags`, `relations` [{`target`*, `reaction`, `modifier`}], `ranks` [{`number`, `male`, `female`}] |
 | `Message` | `text`*, `name` (title), `flags` (`MessageBox` needed with `buttons`), `ownerQuest`, `displayTime`, `buttons` |
-| `Quest` | `name`, `flags`, `priority`, `questType`, `scripts` [{`name`*, `properties` [{`name`*, `type`* object/int/float/bool/string, `value`}]}], `fragmentCastTo`, `stages` [{`index`*, `flags`, `log`, `note`, `completeQuest`, `failQuest`, `fragment` (one call, e.g. `OnStage10()`)}], `objectives` [{`index`*, `text`*, `flags`}], `aliases`, `topics` |
+| `Quest` | `name`, `flags`, `priority`, `questType`, `scripts` [{`name`*, `properties` [{`name`*, `type`* object/alias/int/float/bool/string, `value`}]}], `fragmentCastTo`, `stages` [{`index`*, `flags`, `log`, `note`, `completeQuest`, `failQuest`, `fragment` (one call, e.g. `OnStage10()`)}], `objectives` [{`index`*, `text`*, `flags`}], `aliases`, `topics` |
 | `QuestReferenceAlias` | in `aliases`: `id`*, `name`*, `flags`, `uniqueActor`, `forcedReference` (a vanilla placed ref by FormKey only); `layoutProbe` (WP-206 test plugins only, below) |
 | `QuestLocationAlias` | in `aliases` with `type: location`: `id`*, `name`*, `flags`, `specificLocation`; `layoutProbe` (as above) |
 | `DialogTopic` | in a quest's `topics`: `editorId`*, `name`, `priority` (50), `category` (Misc), `subtype` (Custom), `subtypeName` (Custom), `flags`, `responses` |
@@ -75,6 +75,17 @@ the diff check catches a layout regression. `layoutProbe: b12 | noVtck | noAlfg`
 WP-206 in-game test; the planner refuses it unless the config sets `"allowAliasLayoutProbe": true` (only
 `tests/gates/WP-206/bor/proto/records.config.json` does). Byte-level check of any built plugin:
 `node tools/gates/wp-206/qust-alias-layout.mjs --plugin <file> --check`.
+
+**Alias script properties and vanilla scripts (WP-018).** A script property of `type: alias` names a quest alias:
+`value: {quest: <our Quest EditorID>, alias: <alias id>}` (the alias must exist on that quest, else E_ALIAS_ID). It is
+written as an object property carrying the quest and the alias ID (VMAD object format 2: unused, alias, FormID); every
+`object` property carries alias -1, and the dump reads both back, so the diff check sees a lost alias ID. This is how a
+script's `ReferenceAlias`/`LocationAlias` properties are filled (for example the `Const ReferenceAlias` properties of
+`SFBGS003_SQ_Bounty_QuestScript`). A script name must start with our prefix, unless the config lists it in
+`vanillaScripts`: then that vanilla script is attached to our own record (a reused script, not an override). The real
+config lists none; only the WP-018 test plugin's config (`tests/gates/WP-018/bor/proto/records.config.json`) lists
+`SFBGS003_SQ_Bounty_QuestScript`. Byte-level read of every script property of a built plugin against its plan:
+`node tools/gates/wp-018/check-plugin.mjs --plugin <file>` (the WP-018 test plugin's plan).
 
 Enum and flag names are Mutagen's (`schema/enums.json`, extracted from Mutagen 0.54.4 by
 `schema/extract_enums.py`). Flags are lists of single-bit names. Conditions (INFO only): `function` one of
@@ -139,6 +150,6 @@ but its playback from our own voice folder is still to be shown in game (leaf 14
 - .NET host: `python tools/records/run_dotnet_tests.py` builds both projects, runs the in-memory Mutagen round-trip
   tests (`SkTrRecords.Tests`: write, read back, dump equals plan; work-file header; byte-identical rewrite;
   `MediumEncodingTests`: the `.esm` has own records FD01xxxx, changes only flags and own FormIDs, reads back equal to
-  the plan, and Mutagen still has the medium list the build registers in; a lost VMAD property is caught; fragment shape as in P5; `AliasLayoutTests`: the written bytes hold the vanilla alias layout, the probe layouts lack what they name, the layout reads back equal to the plan), and writes
+  the plan, and Mutagen still has the medium list the build registers in; a lost VMAD property is caught; fragment shape as in P5; `AliasLayoutTests`: the written bytes hold the vanilla alias layout, the probe layouts lack what they name, the layout reads back equal to the plan; `ScriptAliasPropertyTests`: alias properties carry their alias ID, object properties -1, both read back equal to the plan), and writes
   `tests/gates/WP-141/records/evidence/dotnet-test.json` bound to the C# source hash.
 - Gates: `tests/gates/WP-141/leaf-wp-141.3.md` (scripts in `tools/gates/wp-141/records/`).

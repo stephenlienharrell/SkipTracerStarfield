@@ -1,0 +1,21 @@
+{
+ "format": "sktr-wp018-answers/1",
+ "reviewer": "WP-038 confirms the branch (MASTER-PLAN gate table)",
+ "gates": {
+  "G-07": {
+   "question": "Do runtime faction alliances make city security (New Atlantis UC security, Akila City security) fight beside a test hunter faction, and stop after the relation is restored?",
+   "answer": "pending",
+   "reason": "no session log yet"
+  },
+  "G-24": {
+   "question": "Does the vanilla bounty-scanner tag (the hand scanner's red silhouette) show on our own actors, and does our script see the scan?",
+   "answer": "pending",
+   "reason": "no session log yet"
+  },
+  "G-25": {
+   "question": "Is SFBGS003_SQ_Bounty_QuestScript reusable for our contracts (wanted dead/alive, surrender, reward)?",
+   "answer": "pending",
+   "reason": "no session log yet"
+  }
+ }
+}

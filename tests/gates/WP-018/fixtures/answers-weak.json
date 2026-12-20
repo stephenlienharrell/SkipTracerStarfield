@@ -1,0 +1,73 @@
+{
+ "format": "sktr-wp018-answers/1",
+ "reviewer": "WP-038 confirms the branch (MASTER-PLAN gate table)",
+ "gates": {
+  "G-07": {
+   "question": "Do runtime faction alliances make city security (New Atlantis UC security, Akila City security) fight beside a test hunter faction, and stop after the relation is restored?",
+   "answer": "No",
+   "branch": "Fallback if no: security stays out of hunts (F-37 dropped to no relation writes; WP-048 tier 2 strikes stay in unguarded places, RT-22).",
+   "findings": [
+    "na ally: no guard fought the quarry beside the hunter (joined=0)",
+    "na enemy: no guard attacked the hunter (joined=0)",
+    "akila ally: no guard fought the quarry beside the hunter (joined=0)",
+    "akila enemy: no guard attacked the hunter (joined=0)"
+   ],
+   "cities": {
+    "na": {
+     "answer": "No",
+     "ally": "no",
+     "enemy": "no"
+    },
+    "akila": {
+     "answer": "No",
+     "ally": "no",
+     "enemy": "no"
+    }
+   },
+   "evidence": {
+    "file": "tests/gates/WP-018/fixtures/session-sec-weak.user.log",
+    "sha256": "32acd056976c327617f0e53f69cec550429f2c70bab5523fb1d2229edccc3479"
+   }
+  },
+  "G-24": {
+   "question": "Does the vanilla bounty-scanner tag (the hand scanner's red silhouette) show on our own actors, and does our script see the scan?",
+   "answer": "Partial",
+   "branch": "Use what worked: if the scan event reaches our script but no red silhouette showed, spotting works by scanning (no red cue); if red showed but the event did not arrive, the cue works and the first move comes from proximity. WP-038 confirms the mix.",
+   "findings": [
+    "no test actor was answered red"
+   ],
+   "facts": {
+    "red": [],
+    "unsure": [],
+    "scanned": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "detail": "nonered",
+    "sfta00done": "False"
+   },
+   "evidence": {
+    "file": "tests/gates/WP-018/fixtures/session-scan-nored.user.log",
+    "sha256": "6107a4dc30685238d9dca46c98669bba6d3d93f916dc4ce07e4c767ab55b9260"
+   }
+  },
+  "G-25": {
+   "question": "Is SFBGS003_SQ_Bounty_QuestScript reusable for our contracts (wanted dead/alive, surrender, reward)?",
+   "answer": "Partial",
+   "branch": "Reuse the parts that worked (per the findings) and write our own script for the rest; WP-077 builds it.",
+   "findings": [
+    "alive: still in combat after NPCSurrendered (incombat=yes)"
+   ],
+   "facts": {
+    "kneels": "no",
+    "sitstate": "0"
+   },
+   "evidence": {
+    "file": "tests/gates/WP-018/fixtures/session-sec-weak.user.log",
+    "sha256": "32acd056976c327617f0e53f69cec550429f2c70bab5523fb1d2229edccc3479"
+   }
+  }
+ }
+}

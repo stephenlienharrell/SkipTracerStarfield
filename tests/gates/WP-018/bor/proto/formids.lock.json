@@ -1,0 +1,99 @@
+{
+ "format": "sktr-records-lock/1",
+ "plugin": "SkTr_Proto_WP018.esp",
+ "ids": {
+  "SkTr_Proto018_BountyAlive": {
+   "formId": "001414",
+   "kind": "Quest"
+  },
+  "SkTr_Proto018_BountyControl": {
+   "formId": "001416",
+   "kind": "Quest"
+  },
+  "SkTr_Proto018_BountyDead": {
+   "formId": "001415",
+   "kind": "Quest"
+  },
+  "SkTr_Proto018_FacHunter": {
+   "formId": "001400",
+   "kind": "Faction"
+  },
+  "SkTr_Proto018_FacQuarry": {
+   "formId": "001401",
+   "kind": "Faction"
+  },
+  "SkTr_Proto018_G_BountiesTotal": {
+   "formId": "001403",
+   "kind": "Global"
+  },
+  "SkTr_Proto018_G_Cooldown": {
+   "formId": "001405",
+   "kind": "Global"
+  },
+  "SkTr_Proto018_G_SpawnChance": {
+   "formId": "001402",
+   "kind": "Global"
+  },
+  "SkTr_Proto018_G_Timestamp": {
+   "formId": "001404",
+   "kind": "Global"
+  },
+  "SkTr_Proto018_Harness": {
+   "formId": "001413",
+   "kind": "Quest"
+  },
+  "SkTr_Proto018_Hunter": {
+   "formId": "001406",
+   "kind": "Npc"
+  },
+  "SkTr_Proto018_Msg_ScanA": {
+   "formId": "00140E",
+   "kind": "Message"
+  },
+  "SkTr_Proto018_Msg_ScanB": {
+   "formId": "00140F",
+   "kind": "Message"
+  },
+  "SkTr_Proto018_Msg_ScanC": {
+   "formId": "001410",
+   "kind": "Message"
+  },
+  "SkTr_Proto018_Msg_ScanD": {
+   "formId": "001411",
+   "kind": "Message"
+  },
+  "SkTr_Proto018_Msg_ScanDetail": {
+   "formId": "001412",
+   "kind": "Message"
+  },
+  "SkTr_Proto018_Msg_ScanIntro": {
+   "formId": "00140D",
+   "kind": "Message"
+  },
+  "SkTr_Proto018_Quarry": {
+   "formId": "001407",
+   "kind": "Npc"
+  },
+  "SkTr_Proto018_ScanA": {
+   "formId": "001409",
+   "kind": "Npc"
+  },
+  "SkTr_Proto018_ScanB": {
+   "formId": "00140A",
+   "kind": "Npc"
+  },
+  "SkTr_Proto018_ScanC": {
+   "formId": "00140B",
+   "kind": "Npc"
+  },
+  "SkTr_Proto018_ScanD": {
+   "formId": "00140C",
+   "kind": "Npc"
+  },
+  "SkTr_Proto018_Target": {
+   "formId": "001408",
+   "kind": "Npc"
+  }
+ },
+ "retired": {}
+}

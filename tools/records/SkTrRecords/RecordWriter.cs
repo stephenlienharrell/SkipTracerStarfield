@@ -169,7 +169,14 @@ public static class RecordWriter
             var name = Plan.Str(p, "name")!;
             ScriptProperty prop = Plan.Str(p, "type") switch
             {
-                "object" => new ScriptObjectProperty { Object = new FormLink<IStarfieldMajorRecordGetter>(Plan.Key(p, "value")) },
+                // Alias = -1 on a plain object property, as in every vanilla object property ("Alias = None" in SF1Edit).
+                "object" => new ScriptObjectProperty { Object = new FormLink<IStarfieldMajorRecordGetter>(Plan.Key(p, "value")), Alias = -1 },
+                // WP-018: a ReferenceAlias/LocationAlias property: the owning quest plus the alias ID (value {quest, alias}).
+                "alias" => new ScriptObjectProperty
+                {
+                    Object = new FormLink<IStarfieldMajorRecordGetter>(Plan.Key(p["value"]!.AsObject(), "quest")),
+                    Alias = (short)Plan.Int(p["value"]!.AsObject(), "alias"),
+                },
                 "int" => new ScriptIntProperty { Data = (int)Plan.Int(p, "value") },
                 "float" => new ScriptFloatProperty { Data = (float)Plan.Num(p, "value") },
                 "bool" => new ScriptBoolProperty { Data = Plan.Bool(p, "value") },

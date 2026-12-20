@@ -1,0 +1,67 @@
+{
+ "format": "sktr-wp018-answers/1",
+ "reviewer": "WP-038 confirms the branch (MASTER-PLAN gate table)",
+ "gates": {
+  "G-07": {
+   "question": "Do runtime faction alliances make city security (New Atlantis UC security, Akila City security) fight beside a test hunter faction, and stop after the relation is restored?",
+   "answer": "Yes",
+   "branch": "Plan if yes: security takes sides (F-37): at the DR-2 player-state conditions our hunter faction is set ally of (Trackers hunting the player) or enemy of (Fleet hunting a Tracker player) the city's security faction, and restored to neutral by SetEnemy(security, True, True); one docs/runtime-changes.md row per pair.",
+   "findings": [],
+   "cities": {
+    "na": {
+     "answer": "Yes",
+     "ally": "yes",
+     "enemy": "yes"
+    },
+    "akila": {
+     "answer": "Yes",
+     "ally": "yes",
+     "enemy": "yes"
+    }
+   },
+   "evidence": {
+    "file": "tests/gates/WP-018/fixtures/session-sec-good.user.log",
+    "sha256": "f260b5ccd1a2c740ab8503cc7093dbd7c39ceb2e2e7f7c8b509338ec9c1cbcce"
+   }
+  },
+  "G-24": {
+   "question": "Does the vanilla bounty-scanner tag (the hand scanner's red silhouette) show on our own actors, and does our script see the scan?",
+   "answer": "Yes",
+   "branch": "Plan if yes: scanner spotting for city shadows (F-36): the shadow carries the setup that showed red; the scan event gives the player the first move.",
+   "findings": [],
+   "facts": {
+    "red": [
+     "B:crimes",
+     "C:crimes_wanted"
+    ],
+    "unsure": [],
+    "scanned": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "detail": "details",
+    "sfta00done": "False"
+   },
+   "evidence": {
+    "file": "tests/gates/WP-018/fixtures/session-scan-good.user.log",
+    "sha256": "0f2f6713781606feb123cd9ce8799f7769b67af4ddec8b8bffdbcaac417f7635"
+   }
+  },
+  "G-25": {
+   "question": "Is SFBGS003_SQ_Bounty_QuestScript reusable for our contracts (wanted dead/alive, surrender, reward)?",
+   "answer": "Yes",
+   "branch": "Plan if yes: vanilla dead/alive handling: our Tracker contracts attach SFBGS003_SQ_Bounty_QuestScript (records generator vanillaScripts + alias properties), its global properties pointed at our own globals, our own surrender scene and package (the kneel package and dialogue are vanilla quest data, not the script's).",
+   "findings": [],
+   "facts": {
+    "kneels": "no",
+    "sitstate": "0"
+   },
+   "evidence": {
+    "file": "tests/gates/WP-018/fixtures/session-sec-good.user.log",
+    "sha256": "f260b5ccd1a2c740ab8503cc7093dbd7c39ceb2e2e7f7c8b509338ec9c1cbcce"
+   }
+  }
+ }
+}

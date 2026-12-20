@@ -1,0 +1,21 @@
+[12/20/2026 - 09:00:00PM] SKTR|H018|START when=start
+[12/20/2026 - 09:00:01PM] SKTR|H018|ready|p3d=True waited=3.000000 interior=yes mode=scan
+[12/20/2026 - 09:00:02PM] SKTR|H018|forms|missing=0 names=
+[12/20/2026 - 09:00:03PM] SKTR|H018|scanactor|label=A setup=control ref=[Actor < (FF000F01)>] wantedav=0.000000 amount=0.000000 scannedav=0.000000 kwdead=no kwalive=no sfta00done=False
+[12/20/2026 - 09:00:04PM] SKTR|H018|scanactor|label=B setup=crimes ref=[Actor < (FF000F02)>] wantedav=0.000000 amount=500.000000 scannedav=0.000000 kwdead=no kwalive=no sfta00done=False
+[12/20/2026 - 09:00:05PM] SKTR|H018|scanactor|label=C setup=crimes_wanted ref=[Actor < (FF000F03)>] wantedav=1.000000 amount=500.000000 scannedav=0.000000 kwdead=yes kwalive=yes sfta00done=False
+[12/20/2026 - 09:00:06PM] SKTR|H018|scanactor|label=D setup=wanted ref=[Actor < (FF000F04)>] wantedav=1.000000 amount=0.000000 scannedav=0.000000 kwdead=yes kwalive=yes sfta00done=False
+[12/20/2026 - 09:00:07PM] SKTR|H018|scanned|label=A ref=[Actor < (FF000F01)>]
+[12/20/2026 - 09:00:08PM] SKTR|H018|scanned|label=B ref=[Actor < (FF000F02)>]
+[12/20/2026 - 09:00:09PM] SKTR|H018|scanned|label=C ref=[Actor < (FF000F03)>]
+[12/20/2026 - 09:00:10PM] SKTR|H018|scanned|label=D ref=[Actor < (FF000F04)>]
+[12/20/2026 - 09:00:11PM] SKTR|H018|scananswer|label=A button=1 answer=notred
+[12/20/2026 - 09:00:12PM] SKTR|H018|scananswer|label=B button=1 answer=notred
+[12/20/2026 - 09:00:13PM] SKTR|H018|scananswer|label=C button=1 answer=notred
+[12/20/2026 - 09:00:14PM] SKTR|H018|scananswer|label=D button=1 answer=notred
+[12/20/2026 - 09:00:15PM] SKTR|H018|scandetail|button=2 answer=nonered
+[12/20/2026 - 09:00:16PM] SKTR|H018|scanstate|label=A isscanned=yes scannedav=0.000000 events=1
+[12/20/2026 - 09:00:17PM] SKTR|H018|scanstate|label=B isscanned=yes scannedav=0.000000 events=1
+[12/20/2026 - 09:00:18PM] SKTR|H018|scanstate|label=C isscanned=yes scannedav=0.000000 events=1
+[12/20/2026 - 09:00:19PM] SKTR|H018|scanstate|label=D isscanned=yes scannedav=0.000000 events=1
+[12/20/2026 - 09:00:20PM] SKTR|DONE|H018|mode=scan answers=4 scanned=4

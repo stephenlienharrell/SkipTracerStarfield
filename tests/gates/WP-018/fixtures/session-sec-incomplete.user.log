@@ -1,0 +1,23 @@
+[12/20/2026 - 09:00:00PM] SKTR|H018|START when=start
+[12/20/2026 - 09:00:01PM] SKTR|H018|ready|p3d=True waited=3.000000 interior=no mode=sec
+[12/20/2026 - 09:00:02PM] SKTR|H018|forms|missing=0 names=
+[12/20/2026 - 09:00:03PM] SKTR|H018|bounty|case=alive step=setup started=True target=[Actor < (FF000D01)>] filled=yes wantedav=3.000000 kwdead=no kwalive=yes amount=1234.000000 spawnchance=41.000000
+[12/20/2026 - 09:00:04PM] SKTR|H018|bounty|case=alive step=combat incombat=yes enemyfac=yes
+[12/20/2026 - 09:00:05PM] SKTR|H018|bounty|case=alive step=surrender incombat=no enemyfac=no kwsurr=yes furn=yes furnbase=yes furndist=12 using=no sitstate=0 stage600=True
+[12/20/2026 - 09:00:06PM] SKTR|H018|bounty|case=alive step=reward before=0 after=1234 delta=1234 amount=1234 wantedav=4.000000 total=0.000000
+[12/20/2026 - 09:00:07PM] SKTR|H018|bounty|case=dead step=setup started=True target=[Actor < (FF000D02)>] filled=yes wantedav=2.000000 kwdead=yes kwalive=no amount=2345.000000 spawnchance=30.000000
+[12/20/2026 - 09:00:08PM] SKTR|H018|bounty|case=dead step=kill dead=yes stage700=True stage950=False waited=0.500000
+[12/20/2026 - 09:00:09PM] SKTR|H018|bounty|case=dead step=reward before=0 after=2345 delta=2345 amount=2345 wantedav=4.000000 total=0.000000
+[12/20/2026 - 09:00:10PM] SKTR|H018|city|name=na moved=yes p3d=True interior=no waited=4.500000
+[12/20/2026 - 09:00:11PM] SKTR|H018|guard|city=na i=0 ref=[Actor < (00123456)>] real=yes fac=yes dead=no dist=2100
+[12/20/2026 - 09:00:12PM] SKTR|H018|guard|city=na i=1 ref=[Actor < (00123457)>] real=yes fac=yes dead=no dist=3400
+[12/20/2026 - 09:00:13PM] SKTR|H018|guard|city=na i=2 ref=[Actor < (FF000E01)>] real=no fac=yes dead=no dist=700
+[12/20/2026 - 09:00:14PM] SKTR|H018|guard|city=na i=3 ref=[Actor < (FF000E02)>] real=no fac=yes dead=no dist=710
+[12/20/2026 - 09:00:15PM] SKTR|H018|guards|city=na real=2 spawned=2 total=4 samples=300
+[12/20/2026 - 09:00:16PM] SKTR|H018|phase|city=na name=baseline relation=none hunter=yes quarry=yes react_gh=0 react_hg=0 watch=quarry joined=0 maxjoined=0 incombat=0 guards=4 samples=40
+[12/20/2026 - 09:00:17PM] SKTR|H018|phase|city=na name=ally relation=ally hunter=yes quarry=yes react_gh=2 react_hg=2 watch=quarry joined=2 maxjoined=2 incombat=2 guards=4 samples=40
+[12/20/2026 - 09:00:18PM] SKTR|H018|linger|city=na after=ally targeting=1 incombat=2
+[12/20/2026 - 09:00:19PM] SKTR|H018|phase|city=na name=ally_restored relation=neutral hunter=yes quarry=yes react_gh=0 react_hg=0 watch=quarry joined=0 maxjoined=0 incombat=0 guards=4 samples=40
+[12/20/2026 - 09:00:20PM] SKTR|H018|phase|city=na name=enemy relation=enemy hunter=yes quarry=no react_gh=1 react_hg=1 watch=hunter joined=3 maxjoined=3 incombat=3 guards=4 samples=40
+[12/20/2026 - 09:00:21PM] SKTR|H018|linger|city=na after=enemy targeting=2 incombat=2
+[12/20/2026 - 09:00:22PM] SKTR|DONE|H018|mode=sec bounty=2 cities=1

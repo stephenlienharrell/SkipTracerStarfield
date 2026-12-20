@@ -1,0 +1,49 @@
+{
+ "format": "sktr-wp016-answer/1",
+ "log": "tests/gates/WP-016/fixtures/session-good-cap.user.log",
+ "controls_ok": true,
+ "control_notes": [],
+ "gates": {
+  "G-03": {
+   "answer": "Yes",
+   "why": "the AV reads >= 1 through Game.GetPlayerHomeSpaceShip() with the Razorleaf as home ship and 0 with the Camulus; the vanilla condition form MS04_Player_MantisCheck agrees",
+   "branch": "Marker detection works with other mods (read the AV on the home ship; MS04_Player_MantisCheck usable in conditions)",
+   "razorleaf_home_mantis": "1.000000",
+   "camulus_home_mantis": "0.000000",
+   "plain_home_mantis": "0.000000",
+   "cndf_razorleaf": "True",
+   "cndf_camulus": "False",
+   "base_check_razorleaf": "True",
+   "transponder_module": "Yes",
+   "plain_copy_ok": true
+  },
+  "G-05": {
+   "answer": "Yes",
+   "why": "power: Yes (GetPartCount(1)=4 engines, GetPartPower read 2,2,1,1, and followed SetPartPower to 0 and back); speed: Yes (position sampling: 0.010000 m/s landed, up to 14.500000 m/s taking off); measured at a spaceport (landed and taking off), not in space",
+   "power": "Yes",
+   "speed": "Yes",
+   "branch": "\"Run silent\" hiding (engine power read with GetPartPower; stillness from position samples)",
+   "maxspeed_av_razorleaf": "150.000000"
+  },
+  "G-21": {
+   "answer": "Yes",
+   "why": "home-ship change: Yes (5 switches, OnHomeShipSet with the right ship and previous ship on 5, polled change on 5); unregistered: Yes (SpaceshipRegistration 0 on every newly owned ship, settable to 1, as vanilla MQ_TutorialQuestScript tests it)",
+   "change": "Yes",
+   "unregistered": "Yes",
+   "switches": 5,
+   "evented": 5,
+   "polled": 5,
+   "branch": "Ship-heat tells (D57): stored home-ship ref per player + OnHomeShipSet; unregistered = SpaceshipRegistration 0",
+   "note": "a ship captured by boarding is not made in this session; WP-015's release guard (boards and takes the pilot seat) should log its SpaceshipRegistration value"
+  },
+  "G-22": {
+   "answer": "Yes",
+   "why": "our module's AV reads 1.000000 on the home ship (1.000000 on the reference) and 0 on the same ship without the module",
+   "branch": "Jammer and transponder modules carry an AV read on the home ship",
+   "module_home_modav": "1.000000",
+   "module_ref_modav": "1.000000",
+   "plain_modav": "0.000000",
+   "scope": "a ship spawned from a blueprint that holds the module; the ship builder route (a player installing the part) is G-53's (WP-035)"
+  }
+ }
+}

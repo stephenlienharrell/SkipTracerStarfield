@@ -1,0 +1,51 @@
+# Dev-only record spec for SkTr_Proto_WP016.esm (leaf-wp-016.2; WP-016 "ship state reads", G-03, G-05, G-21, G-22).
+# MASTER-PLAN section 1.1 rule 4: a throwaway test plugin of a gate WP, built only on bor with
+# tests/gates/WP-016/bor/proto/records.config.json, in its own MO2 mod SkTr-Proto-WP016, enabled only for the WP-016
+# session, never in the committed load order or the package; the repo keeps this spec, its lock, ships.json and the
+# built file's hash.
+# The generator writes only the harness quest; the ship records come from tests/gates/WP-016/bor/shiptool
+# (ships.json) after this build. The harness resolves every form with Game.GetFormFromFile from these ints
+# (tools/gates/wp-016/check-harness.mjs keeps each equal to ships.json and the vanilla facts):
+#   AvMantisId      360275 = 057F53 Starfield.esm AVIF MS04_MantisShip_PartCount
+#   AvMaxSpeedId   2591112 = 278988 Starfield.esm AVIF SpaceshipEnginePartMaxForwardSpeed
+#   AvModuleId        4624 = 001210 own AVIF SkTr_Proto016_ModuleAV
+#   AvRegId         808369 = 0C55B1 Starfield.esm AVIF SpaceshipRegistration
+#   CndfMantisId    360276 = 057F54 Starfield.esm CNDF MS04_Player_MantisCheck
+#   ShipCamulusId   345361 = 054511 Starfield.esm GBFM SE_ZW15LegendaryEclipticShipBuilt_Template
+#   ShipModAvId       4628 = 001214 own GBFM SkTr_Proto016_ShipModAV
+#   ShipModMantisId   4629 = 001215 own GBFM SkTr_Proto016_ShipModMantis
+#   ShipPlainId       4627 = 001213 own GBFM SkTr_Proto016_ShipPlain
+#   ShipRazorId     183404 = 02CC6C Starfield.esm GBFM MantisShip_Template
+# Properties in name order (PE-3).
+masters: [Starfield.esm]
+records:
+  - kind: Quest
+    editorId: SkTr_Proto016_Harness
+    name: SkTr harness WP-016 (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    scripts:
+      - name: SkTr_Proto016_Harness
+        properties:
+          - {name: AvMantisId, type: int, value: 360275}
+          - {name: AvMaxSpeedId, type: int, value: 2591112}
+          - {name: AvModuleId, type: int, value: 4624}
+          - {name: AvRegId, type: int, value: 808369}
+          - {name: CndfMantisId, type: int, value: 360276}
+          - {name: EventTimeout, type: float, value: 20.0}
+          - {name: LogName, type: string, value: SkTr_Harness016}
+          - {name: OwnPlugin, type: string, value: SkTr_Proto_WP016.esm}
+          - {name: QuitWhenDone, type: bool, value: true}
+          - {name: ReadyTimeout, type: float, value: 300.0}
+          - {name: SampleSeconds, type: float, value: 6.0}
+          - {name: SampleStep, type: float, value: 0.5}
+          - {name: SettleSeconds, type: float, value: 10.0}
+          - {name: ShipCamulusId, type: int, value: 345361}
+          - {name: ShipModAvId, type: int, value: 4628}
+          - {name: ShipModMantisId, type: int, value: 4629}
+          - {name: ShipPlainId, type: int, value: 4627}
+          - {name: ShipRazorId, type: int, value: 183404}
+          - {name: SpawnDistance, type: float, value: 150.0}
+          - {name: SpawnTimeout, type: float, value: 30.0}
+          - {name: TakeoffSeconds, type: float, value: 12.0}
+          - {name: VanillaPlugin, type: string, value: Starfield.esm}

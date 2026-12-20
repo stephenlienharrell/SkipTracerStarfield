@@ -31,7 +31,7 @@ PLAN_FORMAT = "sktr-records-plan/1"
 LOCK_FORMAT = "sktr-records-lock/1"
 
 # Assembled at run time so the word never appears in the repo (AGENTS.md, D131).
-_BANNED = ("ne" + "mesis",)
+_BANNED = ("".join(("ne", "mesis")),)  # join, not "+": CPython folds "a" + "b" into one constant in the .pyc
 
 KNOWN_KINDS = ("Global", "Keyword", "Faction", "Message", "Quest", "Npc", "TerminalMenu", "Terminal", "LeveledNpc", "Outfit",
                "Cell")

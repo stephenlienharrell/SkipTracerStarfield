@@ -4,7 +4,7 @@ import unittest
 from _helpers import EXAMPLES, FIXTURES, codes_of, config, plan_specs, tmpdir, write_spec
 from recordslib import planner
 
-BANNED = "Ne" + "mesis"  # assembled at run time (AGENTS.md, D131)
+BANNED = "".join(("Ne", "mesis"))  # assembled at run time (AGENTS.md, D131); join, not "+", which CPython folds into the .pyc
 
 
 class ExamplesPlan(unittest.TestCase):

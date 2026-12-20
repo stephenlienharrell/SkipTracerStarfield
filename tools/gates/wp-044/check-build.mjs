@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 // WP-044 leaf-wp-044.1: the real plugin, built in the cloud exactly as tools\build.ps1 step 1 builds it on bor
 // (tools/records/sktr_records.py build --frozen; --data none: the grunt records copy nothing from game data).
+// Since the WP-006 merge the specs hold one record that copies game data (SkTr_TERM_Debug copyFrom a vanilla
+// terminal: E_NO_DATA without --data), so the build reads a temp copy of the specs and the frozen lock in which only
+// Terminal copyFrom fields are dropped (lib.mjs cloudBuildSpecs); every record and FormID is the committed one. The
+// real plugin with the copied terminal and the CK navmesh is built on bor (docs/parts/WP-006/integration-bor.md).
 //   (default)  builds plugin/records into a temp folder; the build must print BUILD OK (with its two VERIFY OK and
 //              HEADER OK); the independent Node header check tools/build/esm-check.mjs (masters exactly Starfield.esm,
 //              SFBGS003.esm) must pass with own == records (zero vanilla overrides: no vanilla list or record is
@@ -15,11 +19,12 @@
 import path from "node:path";
 import { readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { py, tmpDir, rmTree, fromRoot, readText, has, finish, SLOT_PSC } from "./lib.mjs";
+import { py, tmpDir, rmTree, fromRoot, readText, has, finish, SLOT_PSC, cloudBuildSpecs } from "./lib.mjs";
 import { judgeSpec } from "./spec-lib.mjs";
 
 const fails = [];
 const d = tmpDir("sktr-wp044-build-");
+let cloud = null;
 const esmCheck = (file) => spawnSync(process.execPath, [fromRoot("tools", "build", "esm-check.mjs"), file, "--masters", "Starfield.esm,SFBGS003.esm"], { encoding: "utf8" });
 
 // The record headers of a plugin: [{sig, offset, formId}] for every record (not GRUP) in the file.
@@ -40,7 +45,8 @@ function records(buf) {
 
 try {
   const out = path.join(d, "out");
-  const b = py([fromRoot("tools", "records", "sktr_records.py"), "build", "--frozen", "--data", "none", "--out", out], { timeout: 300000 });
+  cloud = cloudBuildSpecs();
+  const b = py([fromRoot("tools", "records", "sktr_records.py"), "--config", cloud.config, "build", "--frozen", "--data", "none", "--out", out], { timeout: 300000 });
   const esm = path.join(out, "SkipTracer.esm");
   if (b.code !== 0 || !/^BUILD OK /m.test(b.out)) fails.push("build failed: " + b.all.trim().split(/\r?\n/).slice(-5).join(" | "));
   else {
@@ -85,4 +91,5 @@ try {
   if (fails.length && !process.exitCode) finish(fails, "");
 } finally {
   rmTree(d);
+  if (cloud) rmTree(cloud.dir);
 }

@@ -40,7 +40,8 @@ export function mutatedSpecs(mutation) {
   mkdirSync(path.join(d, "records"), { recursive: true });
   const edits = mutation.edits || (mutation.find !== undefined ? [{ file: mutation.file, find: mutation.find, replace: mutation.replace }] : []);
   const texts = {};
-  for (const n of readdirSync(src)) if (/\.ya?ml$/i.test(n)) texts[n] = readText(path.join(src, n)).replace(/\r\n/g, "\n");
+  // Every spec file the planner reads: YAML and JSON (WP-006's wp006-cells.json), never the lock (*.lock.json).
+  for (const n of readdirSync(src)) if (/\.(ya?ml|json)$/i.test(n) && !/\.lock\.json$/i.test(n)) texts[n] = readText(path.join(src, n)).replace(/\r\n/g, "\n");
   for (const e of edits) {
     const n = e.file || path.basename(GRUNT_SPEC);
     if (!(n in texts) || !texts[n].includes(e.find)) { rmTree(d); throw new Error(`fixture ${mutation.id}: text not found in ${n}: ${e.find}`); }
@@ -51,6 +52,43 @@ export function mutatedSpecs(mutation) {
 }
 
 // The slot script with one committed edit (a fixture of the script/record property comparison).
+// A copy of the real specs and lock for a cloud build (WP-006 integration): every spec file as committed, except
+// that the copyFrom field of Terminal records is dropped, because copying a vanilla terminal needs game data
+// (E_NO_DATA) and the cloud has none. No other record changes and no FormID changes (the frozen lock is copied
+// as is). Returns { dir, config, dropped } (dropped: the EditorIDs whose copyFrom was removed).
+export function cloudBuildSpecs() {
+  const d = tmpDir("sktr-wp044-cloud-");
+  const src = path.resolve(REPO_ROOT, SPEC_DIR);
+  const recs = path.join(d, "records");
+  mkdirSync(recs, { recursive: true });
+  const dropped = [];
+  const strip = (o) => {
+    if (Array.isArray(o)) { o.forEach(strip); return; }
+    if (!o || typeof o !== "object") return;
+    if (o.kind === "Terminal" && "copyFrom" in o) { dropped.push(o.editorId); delete o.copyFrom; }
+    Object.values(o).forEach(strip);
+  };
+  for (const n of readdirSync(src)) {
+    if (/\.ya?ml$/i.test(n) || /\.lock\.json$/i.test(n)) writeFileSync(path.join(recs, n), readText(path.join(src, n)), "utf8");
+    else if (/\.json$/i.test(n)) {
+      const j = JSON.parse(readText(path.join(src, n)));
+      strip(j);
+      writeFileSync(path.join(recs, n), JSON.stringify(j, null, 1) + "\n", "utf8");
+    }
+  }
+  if (/copyFrom:/.test(readdirSync(recs).filter((n) => /\.ya?ml$/i.test(n)).map((n) => readText(path.join(recs, n))).join("\n").replace(/#.*$/gm, ""))) {
+    rmTree(d);
+    throw new Error("a YAML spec sets copyFrom; cloudBuildSpecs strips it only from JSON specs");
+  }
+  const cfg = JSON.parse(readText(fromRoot("tools", "records", "records.config.json")));
+  cfg.specDir = recs;
+  cfg.lockFile = path.join(recs, path.basename(LOCK));
+  cfg.outDir = path.join(d, "out");
+  const config = path.join(d, "records.config.json");
+  writeFileSync(config, JSON.stringify(cfg, null, 1) + "\n", "utf8");
+  return { dir: d, config, dropped };
+}
+
 export function editedText(text, edit, id) {
   if (!edit) return text;
   if (!text.includes(edit.find)) throw new Error(`fixture ${id}: text not found in the script: ${edit.find}`);

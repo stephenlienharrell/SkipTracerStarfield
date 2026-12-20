@@ -3,7 +3,8 @@
 // prefix of every EditorID is the planner's own rule, E_PREFIX, so it is not repeated here.)
 // Every finding is [code, text]. The rules (codes):
 //   E_KW_SPAWNED       P-29: every NPC template of the plan carries SkTr_KW_Spawned (dbg audit counts spawned refs by it)
-//   E_TEMPLATE_FLAGS   a template-driven NPC takes Keywords or Factions from its template (then ours would be dropped)
+//   E_TEMPLATE_FLAGS   a template-driven NPC that sets its own Keywords or Factions takes that field from its template
+//                      (then ours would be dropped)
 //   E_TIER_KW          a SkTr_Grunt_T<n>_* template does not carry exactly its tier keyword SkTr_KW_GruntTier<n>
 //   E_POOL_FAC         a SkTr_Grunt_*_<Pool> template is not in exactly its pool's faction (Tracker/Fleet hunters)
 //   E_TEMPLATE_LIST    a grunt template is not templated on our own list SkTr_LL_Grunt_<same suffix>
@@ -38,7 +39,10 @@ export function judgeSpec(plan, slotPsc) {
     const kws = (n.keywords || []).map(own);
     if (kws.includes("SkTr_KW_Spawned")) spawnedKw++;
     else f.push(["E_KW_SPAWNED", `${n.editorId} does not carry SkTr_KW_Spawned (P-29)`]);
-    if (n.template) for (const fl of ["Keywords", "Factions"]) if ((n.useTemplateActors || []).includes(fl)) f.push(["E_TEMPLATE_FLAGS", `${n.editorId} takes ${fl} from its template`]);
+    // Only a field the NPC sets itself can be dropped by its template: an NPC with own keywords must not take Keywords,
+    // one with own factions must not take Factions (WP-006's SkTr_Debug_AuditProbe has no factions and takes them).
+    if (n.template) for (const [fl, own] of [["Keywords", n.keywords], ["Factions", n.factions]])
+      if ((own || []).length && (n.useTemplateActors || []).includes(fl)) f.push(["E_TEMPLATE_FLAGS", `${n.editorId} takes ${fl} from its template`]);
   }
   const grunts = npcs.filter((n) => GRUNT_RE.test(n.editorId));
   const seen = new Set();

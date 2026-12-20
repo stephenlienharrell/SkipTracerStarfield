@@ -16,7 +16,7 @@
   "stages": [
    {
     "stage": 10,
-    "beat": "offered at HQ after The Starjacker (or at mod start if done, G-15)",
+    "beat": "offered at HQ by Agent No. 1 after The Starjacker (or at mod start if done, G-15); Plumb is introduced in the same scene (Q-18 a); the target's dossier slate (Halden Vane, Q-11 b)",
     "lines": [
      "AgentNo1_a1",
      "AgentNo1_a2",
@@ -24,7 +24,8 @@
     ],
     "texts": [
      "SkTr_TXT_Story_Sworn_S010_Obj1",
-     "SkTr_TXT_Story_Sworn_S010_Log"
+     "SkTr_TXT_Story_Sworn_S010_Log",
+     "SkTr_TXT_Story_Sworn_Dossier"
     ]
    },
    {
@@ -219,7 +220,8 @@
     ],
     "texts": [
      "SkTr_TXT_Story_FollowTheMoney_S005_Obj1",
-     "SkTr_TXT_Story_FollowTheMoney_S005_Log"
+     "SkTr_TXT_Story_FollowTheMoney_S005_Log",
+     "SkTr_TXT_Story_FollowTheMoney_ParleyBrask"
     ]
    },
    {
@@ -734,7 +736,8 @@
     "texts": [
      "SkTr_TXT_Story_BigScore_S060_Obj1",
      "SkTr_TXT_Story_BigScore_S060_Log",
-     "SkTr_TXT_Warn_Heads_Betrayal"
+     "SkTr_TXT_Warn_Heads_Betrayal",
+     "SkTr_TXT_Story_BigScore_EscortSlate"
     ]
    },
    {
@@ -762,7 +765,8 @@
      "Patience_q11"
     ],
     "texts": [
-     "SkTr_TXT_Story_BigScore_S080_Obj1"
+     "SkTr_TXT_Story_BigScore_S080_Obj1",
+     "SkTr_TXT_Story_BigScore_ParleyPatience"
     ]
    }
   ]
@@ -999,7 +1003,7 @@
   ],
   "src": "story/dialogue/plumb-and-mags.md:219",
   "quote": "## Mags 8.",
-  "notes": "Job slates for the small dock jobs and the arc briefings are not drafted (Q-04).",
+  "notes": "No job slates (Q-04 b, Stephen 2026-12-20): Mags's voiced lines and the quest objectives carry the briefing for the dock jobs and the arc briefings.",
   "stages": [
    {
     "stage": 10,
@@ -1475,7 +1479,7 @@
  },
  {
   "quest": "SkTr_Story_Escape",
-  "title": null,
+  "title": "SkTr_TXT_Story_Escape_Title",
   "journal": true,
   "giver": "a loss at tiers 1-3 (D17)",
   "d": [
@@ -1485,7 +1489,7 @@
   ],
   "src": "story/narrative/v1-narrative.md:166",
   "quote": "### Capture and escape",
-  "notes": "Journal title: Q-03.",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20).",
   "stages": [
    {
     "stage": 10,
@@ -1533,7 +1537,7 @@
  },
  {
   "quest": "SkTr_Story_Kidnap",
-  "title": null,
+  "title": "SkTr_TXT_Story_Kidnap_Title",
   "journal": true,
   "giver": "a tier-3+ strike on a companion (D120)",
   "d": [
@@ -1543,7 +1547,7 @@
   ],
   "src": "story/narrative/v1-narrative.md:185",
   "quote": "### Kidnapping and Constellation",
-  "notes": "Journal title: Q-03.",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20).",
   "stages": [
    {
     "stage": 10,
@@ -1600,7 +1604,7 @@
  },
  {
   "quest": "SkTr_Story_ClosingRaid",
-  "title": null,
+  "title": "SkTr_TXT_Story_ClosingRaid_Title",
   "journal": true,
   "giver": "a boss's books after the 2nd escape; a minor's after the 2nd defeat (Q-C1, Q-M2)",
   "d": [
@@ -1609,7 +1613,7 @@
   ],
   "src": "story/content/closing-beats.md:16",
   "quote": "**When the closing beat opens (bosses).**",
-  "notes": "Journal title: Q-03.",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20).",
   "stages": [
    {
     "stage": 10,
@@ -1664,7 +1668,7 @@
  },
  {
   "quest": "SkTr_Contract_Eleos",
-  "title": null,
+  "title": "SkTr_TXT_Contract_Eleos_Title",
   "journal": true,
   "giver": "the Trackers board (D65)",
   "d": [
@@ -1673,7 +1677,7 @@
   ],
   "src": "story/narrative/v1-narrative.md:296",
   "quote": "**The Eleos contract.**",
-  "notes": "Journal title: Q-03.",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20).",
   "stages": [
    {
     "stage": 10,
@@ -1697,7 +1701,7 @@
  },
  {
   "quest": "SkTr_Contract_HollowWake",
-  "title": null,
+  "title": "SkTr_TXT_Contract_HollowWake_Title",
   "journal": true,
   "giver": "the Trackers board, Mantis players only (D47)",
   "d": [
@@ -1707,7 +1711,7 @@
   ],
   "src": "story/narrative/v1-narrative.md:297",
   "quote": "**The Mantis contract**",
-  "notes": "Journal title: Q-03.",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20).",
   "stages": [
    {
     "stage": 10,
@@ -1756,7 +1760,7 @@
    },
    {
     "stage": 120,
-    "beat": "T2 The Deal (Delgado)",
+    "beat": "T2 The Deal (Delgado): the epilogue card is B-15 (TEXT_Broker_B15_2); the DS-1 card follows the day after by courier (Q-07 c: both)",
     "lines": [
      "TEXT_Broker_B15_2"
     ],
@@ -1776,12 +1780,13 @@
    },
    {
     "stage": 130,
-    "beat": "T3 Mercy",
+    "beat": "T3 Mercy; months later, the slate in the leader's handwriting (Q-14 a)",
     "lines": [
      "TEXT_Broker_B15_4"
     ],
     "texts": [
-     "SkTr_TXT_Epilogue_T3"
+     "SkTr_TXT_Epilogue_T3",
+     "SkTr_TXT_Epilogue_T3_LeaderSlate"
     ]
    },
    {
@@ -1817,13 +1822,14 @@
    },
    {
     "stage": 210,
-    "beat": "S1",
+    "beat": "S1; the kill loots the red book, its Account page Juno's invoice (Q-17 a)",
     "lines": [
      "TEXT_Broker_B15_7"
     ],
     "texts": [
      "SkTr_TXT_Juno_KillLine",
-     "SkTr_TXT_Epilogue_S1"
+     "SkTr_TXT_Epilogue_S1",
+     "SkTr_TXT_Juno_RedBook"
     ]
    },
    {

@@ -10,17 +10,34 @@
    "D135"
   ],
   "src": [
-   "story/content/deal-scenes.md:60"
+   "story/content/deal-scenes.md:60",
+   "plan/asks/2026-12-17-story-text-questions.md:152"
   ],
   "quote": "He paid with my money. I'll take it out of his. - B.",
   "basis": "verbatim",
   "speaker": "Broker",
   "quest": "SkTr_Story_Epilogue",
   "stage": 120,
-  "status": "question:Q-07",
-  "when": "DS-1 D-7: next day, by courier",
+  "when": "DS-1 D-7: the day after the Deal, by courier; the epilogue card is broker.md B-15 (TEXT_Broker_B15_2), shown with the T2 ending (Q-07 c)",
   "edid": "SkTr_BOOK_Broker_DealCard_Delgado",
-  "notes": "Differs from the T2 card in broker.md B-15 and narrative section 10 (\"He paid. You took it. Everyone owes someone.\"); which one ships is Q-07."
+  "notes": "Q-07 c (Stephen 2026-12-20): both Broker cards ship. This one (deal-scenes.md DS-1 D-7) comes the day after; \"He paid. You took it. Everyone owes someone. - B.\" (broker.md B-15, narrative sections 6 and 10) is the epilogue card."
+ },
+ {
+  "id": "SkTr_TXT_FX_StatusQ07",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Fixture text.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture",
+  "status": "question:Q-07"
  },
  {
   "id": "SkTr_TXT_FX_StatusQ99",

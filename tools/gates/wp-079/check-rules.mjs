@@ -12,7 +12,8 @@
 //                     counter-offer, the DS-2 panels, Mags's T3 line, Shinya's line, Marrick's tip-offs, the
 //                     probation retry slate, Dead Letter's giver and place).
 //   --rule d232       first-mark texts name the warrant, never a victim.
-//   --rule d230       save-keyed texts (the Fleet-outcome and client slate lines) carry one CLIENT or REASON line only.
+//   --rule d230       save-keyed texts (the Fleet-outcome and client slate lines) carry one CLIENT or REASON line only,
+//                     and never speak of crews joining, spawning or switching (a crew named as the client is allowed).
 //   --rule merriday   Merriday's texts carry no Starborn hint (D90, D168: ordinary in run 1).
 //   --rule lines      every spoken line a stage map uses is in docs/dialogue-index.csv; vanilla-voice lines (WHOLE,
 //                     TRIM) carry a vanilla INFO; new characters' lines (SPLICE, TEXT) are in their story/dialogue
@@ -28,6 +29,9 @@ import { measure } from "../../text/measure-limits.mjs";
 
 const GENDERED = /\b(he|him|his|himself|she|her|hers|herself|man|woman|sir|ma'am|madam|lady|gentleman|mister|mr|mrs|ms|miss)\b/i;
 const CHANGED = /\b(replac\w*|promot\w*|took over|taken over|takes over|successor|vacan\w*|in place of|stepped up|moved up|new boss|now leads|took (his|her|their) (seat|place|slot))\b/i;
+
+// D230: save-keyed text never switches, adds or spawns crews (a crew named as the client is fine).
+const CREW_CHANGE = /\b(spawn\w*|enabl\w*|buff\w*|associate\w*|wing(s|man|men)?|reinforc\w*)\b|\bcrews?\b[^.]*\b(join|joins|joined|ride|rides|arrive|arrives|come|comes|added|switch\w*|sent|send|sends|hunt|hunts)\b/i;
 
 function loadIndex(argv) {
   const file = path.resolve(REPO_ROOT, argValue(argv, "--index", "docs/dialogue-index.csv"));
@@ -216,7 +220,8 @@ run(async () => {
       if (/\n/.test(r.text)) fail(r.id, "save-keyed text has more than one line");
       if (!/^(CLIENT|REASON): \S/.test(r.text)) fail(r.id, "save-keyed text is not a CLIENT or REASON line");
       if (r.buttons || r.title) fail(r.id, "save-keyed text carries a title or buttons");
-      if (/\b(crew|spawn|enable|buff|associate|wing|reinforce)/i.test(r.text)) fail(r.id, "save-keyed text speaks of crews or spawns");
+      // A client may be a crew ("Rake's old crew"); what D230 forbids is a slate that changes who spawns or joins.
+      if (CREW_CHANGE.test(r.text)) fail(r.id, "save-keyed text speaks of crews or spawns");
     }
     notes.push("save-keyed rows: " + sk.length);
     return decide(argv, failures, "D230 SLATE TEXT ONLY", "CONTROL FLAGGED D230", notes);

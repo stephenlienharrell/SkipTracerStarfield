@@ -10,7 +10,7 @@ Lines are `docs/dialogue-index.csv` line keys; texts are rows of `docs/text/data
 
 | Stage | Beat | Lines | Texts |
 |---|---|---|---|
-| 10 | offered at HQ after The Starjacker (or at mod start if done, G-15) | AgentNo1_a1, AgentNo1_a2, Roach_r1 | SkTr_TXT_Story_Sworn_S010_Obj1, SkTr_TXT_Story_Sworn_S010_Log |
+| 10 | offered at HQ by Agent No. 1 after The Starjacker (or at mod start if done, G-15); Plumb is introduced in the same scene (Q-18 a); the target's dossier slate (Halden Vane, Q-11 b) | AgentNo1_a1, AgentNo1_a2, Roach_r1 | SkTr_TXT_Story_Sworn_S010_Obj1, SkTr_TXT_Story_Sworn_S010_Log, SkTr_TXT_Story_Sworn_Dossier |
 | 20 | accept: W1 (or W1-F on a Fleet-ending save) confirm; vanilla bounty under 15,000 cleared | - | SkTr_TXT_Warn_W1_Sworn, SkTr_TXT_Warn_W1_MantisLine, SkTr_TXT_Warn_W1F_SwornFleetEnding, SkTr_TXT_Warn_W1F_RoomLine |
 | 30 | contract in progress: Plumb on comms, scanner deduction | Plumb_s1, Plumb_s2, Plumb_s3, Plumb_s4, Plumb_s5, Plumb_s6, PLAYER_Plumb_s9, PLAYER_Plumb_s10 | SkTr_TXT_Story_Sworn_S030_Obj1 |
 | 40 | target found in the crowd | Plumb_s7 | SkTr_TXT_Story_Sworn_S040_Obj1, SkTr_TXT_Story_Sworn_S040_Log |
@@ -39,7 +39,7 @@ Lines are `docs/dialogue-index.csv` line keys; texts are rows of `docs/text/data
 
 | Stage | Beat | Lines | Texts |
 |---|---|---|---|
-| 5 | parley: courier slate after the 2nd contract of the wait; lapses after 7 in-game days (G-12) | Brask_w1, Brask_w2, TEXT_Brask_w3, Brask_w4, Brask_w5, Brask_w6, PLAYER_Brask_w7, Brask_w8, PLAYER_Brask_w9, Brask_w10, PLAYER_Brask_w11, Brask_w12, Brask_w13 | SkTr_TXT_Story_FollowTheMoney_S005_Obj1, SkTr_TXT_Story_FollowTheMoney_S005_Log |
+| 5 | parley: courier slate after the 2nd contract of the wait; lapses after 7 in-game days (G-12) | Brask_w1, Brask_w2, TEXT_Brask_w3, Brask_w4, Brask_w5, Brask_w6, PLAYER_Brask_w7, Brask_w8, PLAYER_Brask_w9, Brask_w10, PLAYER_Brask_w11, Brask_w12, Brask_w13 | SkTr_TXT_Story_FollowTheMoney_S005_Obj1, SkTr_TXT_Story_FollowTheMoney_S005_Log, SkTr_TXT_Story_FollowTheMoney_ParleyBrask |
 | 10 | the bagman: Dace Orrin in Neon (waits while a capture or kidnap is active, G-10) | - | SkTr_TXT_Story_FollowTheMoney_S010_Obj1, SkTr_TXT_Story_FollowTheMoney_S010_Log, SkTr_TXT_Arc3_Waiting |
 | 20 | Orrin's slate | - | SkTr_TXT_Story_FollowTheMoney_S020_Obj1, SkTr_TXT_Story_FollowTheMoney_S020_Obj2 |
 | 30 | the meeting at Ridgeback Relay | - | SkTr_TXT_Story_FollowTheMoney_S030_Obj1, SkTr_TXT_Story_FollowTheMoney_S030_Log |
@@ -107,9 +107,9 @@ Lines are `docs/dialogue-index.csv` line keys; texts are rows of `docs/text/data
 | 35 | lost: Tracker holding cell; the escape runs SkTr_Story_Escape | - | SkTr_TXT_Story_BigScore_S035_Obj1 |
 | 40 | the convoy | - | SkTr_TXT_Story_BigScore_S040_Obj1 |
 | 50 | the vault | - | SkTr_TXT_Story_BigScore_S050_Obj1, SkTr_TXT_Story_BigScore_S050_Obj2 |
-| 60 | midpoint: the escort captain's slate | TEXT_Broker_B10_2 | SkTr_TXT_Story_BigScore_S060_Obj1, SkTr_TXT_Story_BigScore_S060_Log, SkTr_TXT_Warn_Heads_Betrayal |
+| 60 | midpoint: the escort captain's slate | TEXT_Broker_B10_2 | SkTr_TXT_Story_BigScore_S060_Obj1, SkTr_TXT_Story_BigScore_S060_Log, SkTr_TXT_Warn_Heads_Betrayal, SkTr_TXT_Story_BigScore_EscortSlate |
 | 70 | done: 5 Astra | - | SkTr_TXT_Story_BigScore_S070_Log |
-| 80 | parley, ship to ship | Patience_q1, Patience_q2, Patience_q3, PLAYER_Patience_q4, PLAYER_Patience_q5, PLAYER_Patience_q6, Patience_q7, Patience_q8, Patience_q9, Patience_q10, Patience_q11 | SkTr_TXT_Story_BigScore_S080_Obj1 |
+| 80 | parley, ship to ship | Patience_q1, Patience_q2, Patience_q3, PLAYER_Patience_q4, PLAYER_Patience_q5, PLAYER_Patience_q6, Patience_q7, Patience_q8, Patience_q9, Patience_q10, Patience_q11 | SkTr_TXT_Story_BigScore_S080_Obj1, SkTr_TXT_Story_BigScore_ParleyPatience |
 
 ## SkTr_Story_TopOfTheBoard: Top of the Board
 
@@ -149,7 +149,7 @@ Lines are `docs/dialogue-index.csv` line keys; texts are rows of `docs/text/data
 
 - Given by: Mags at the dock before Rook Meets King, the kiosk and Delgado after (D142, D147)
 - Decisions: D142, D147; source: `story/dialogue/plumb-and-mags.md:219`
-- Notes: Job slates for the small dock jobs and the arc briefings are not drafted (Q-04).
+- Notes: No job slates (Q-04 b, Stephen 2026-12-20): Mags's voiced lines and the quest objectives carry the briefing for the dock jobs and the arc briefings.
 
 | Stage | Beat | Lines | Texts |
 |---|---|---|---|
@@ -249,11 +249,11 @@ Lines are `docs/dialogue-index.csv` line keys; texts are rows of `docs/text/data
 | 70 | the decoy blows | - | SkTr_TXT_Story_DeadLetter_S070_Log |
 | 80 | next day: the Broker card | - | SkTr_TXT_DeadLetter_BrokerCard |
 
-## SkTr_Story_Escape: (title: see notes)
+## SkTr_Story_Escape: Out of the Cell
 
 - Given by: a loss at tiers 1-3 (D17)
 - Decisions: D17, D185, D204; source: `story/narrative/v1-narrative.md:166`
-- Notes: Journal title: Q-03.
+- Notes: Journal title picked by Stephen (Q-03 a, 2026-12-20).
 
 | Stage | Beat | Lines | Texts |
 |---|---|---|---|
@@ -263,11 +263,11 @@ Lines are `docs/dialogue-index.csv` line keys; texts are rows of `docs/text/data
 | 40 | clear | - | SkTr_TXT_Story_Escape_S040_Obj1 |
 | 50 | failed escape: fine and release | - | SkTr_TXT_Story_Escape_S050_Log |
 
-## SkTr_Story_Kidnap: (title: see notes)
+## SkTr_Story_Kidnap: Held for Ransom
 
 - Given by: a tier-3+ strike on a companion (D120)
 - Decisions: D107, D120, D231; source: `story/narrative/v1-narrative.md:185`
-- Notes: Journal title: Q-03.
+- Notes: Journal title picked by Stephen (Q-03 a, 2026-12-20).
 
 | Stage | Beat | Lines | Texts |
 |---|---|---|---|
@@ -276,11 +276,11 @@ Lines are `docs/dialogue-index.csv` line keys; texts are rows of `docs/text/data
 | 30 | freed by the player (D231) | Barrett_c8 | SkTr_TXT_Story_Kidnap_S030_Obj1 |
 | 40 | ignored too long: released, affinity drops (D94) | - | SkTr_TXT_Story_Kidnap_S040_Log |
 
-## SkTr_Story_ClosingRaid: (title: see notes)
+## SkTr_Story_ClosingRaid: Last Address: [hunter]
 
 - Given by: a boss's books after the 2nd escape; a minor's after the 2nd defeat (Q-C1, Q-M2)
 - Decisions: D156, D220; source: `story/content/closing-beats.md:16`
-- Notes: Journal title: Q-03.
+- Notes: Journal title picked by Stephen (Q-03 a, 2026-12-20).
 
 | Stage | Beat | Lines | Texts |
 |---|---|---|---|
@@ -288,22 +288,22 @@ Lines are `docs/dialogue-index.csv` line keys; texts are rows of `docs/text/data
 | 20 | the raid: dead, broken or converted | - | SkTr_TXT_Story_ClosingRaid_S020_Obj1 |
 | 30 | the closing slate in their books | - | SkTr_TXT_Closing_Tick, SkTr_TXT_Closing_Harrow, SkTr_TXT_Closing_Pell, SkTr_TXT_Closing_Rhee, SkTr_TXT_Closing_Merriday, SkTr_TXT_Closing_Plumb, SkTr_TXT_Closing_MagsPaid, SkTr_TXT_Closing_MagsBroken, SkTr_TXT_Marrick_LastMessage, SkTr_TXT_Minor_M01_Callow_Closing, SkTr_TXT_Minor_M02_Marsh_Closing, SkTr_TXT_Minor_M03_Pruett_Closing, SkTr_TXT_Minor_M04_Lund_Closing, SkTr_TXT_Minor_M05_Quell_Closing, SkTr_TXT_Minor_M06_Vey_Closing, SkTr_TXT_Minor_M07_Sato_Closing, SkTr_TXT_Minor_M08_Adebayo_Closing, SkTr_TXT_Minor_M09_Doss_Closing, SkTr_TXT_Minor_M10_Ilves_Closing, SkTr_TXT_Minor_M11_Ardanza_Closing, SkTr_TXT_Minor_M12_Sorel_Closing, SkTr_TXT_Minor_M13_Hale_Closing, SkTr_TXT_Minor_M14_Achterberg_Closing, SkTr_TXT_Minor_M15_Kael_Closing, SkTr_TXT_Minor_M16_Grey_Closing |
 
-## SkTr_Contract_Eleos: (title: see notes)
+## SkTr_Contract_Eleos: The Eleos Warrant
 
 - Given by: the Trackers board (D65)
 - Decisions: D65, D163; source: `story/narrative/v1-narrative.md:296`
-- Notes: Journal title: Q-03.
+- Notes: Journal title picked by Stephen (Q-03 a, 2026-12-20).
 
 | Stage | Beat | Lines | Texts |
 |---|---|---|---|
 | 10 | the warrant | - | SkTr_TXT_Contract_Eleos, SkTr_TXT_Contract_Eleos_S010_Obj1, SkTr_TXT_Contract_Eleos_S010_Log |
 | 20 | the choice | - | SkTr_TXT_Contract_Eleos_S020_Obj1 |
 
-## SkTr_Contract_HollowWake: (title: see notes)
+## SkTr_Contract_HollowWake: The Hollow Wake
 
 - Given by: the Trackers board, Mantis players only (D47)
 - Decisions: D47, D138, D160; source: `story/narrative/v1-narrative.md:297`
-- Notes: Journal title: Q-03.
+- Notes: Journal title picked by Stephen (Q-03 a, 2026-12-20).
 
 | Stage | Beat | Lines | Texts |
 |---|---|---|---|
@@ -318,13 +318,13 @@ Lines are `docs/dialogue-index.csv` line keys; texts are rows of `docs/text/data
 | Stage | Beat | Lines | Texts |
 |---|---|---|---|
 | 110 | T1 Collected | TEXT_Broker_B15_1 | SkTr_TXT_Epilogue_T1, SkTr_TXT_RankUp_Trackers_4 |
-| 120 | T2 The Deal (Delgado) | TEXT_Broker_B15_2 | SkTr_TXT_Deal_DS1_BrokerCard, SkTr_TXT_Epilogue_T2 |
+| 120 | T2 The Deal (Delgado): the epilogue card is B-15 (TEXT_Broker_B15_2); the DS-1 card follows the day after by courier (Q-07 c: both) | TEXT_Broker_B15_2 | SkTr_TXT_Deal_DS1_BrokerCard, SkTr_TXT_Epilogue_T2 |
 | 121 | T2 The Deal (Mags in Delgado's seat) | - | SkTr_TXT_Deal_DS2_BrokerCard, SkTr_TXT_Epilogue_T2M |
-| 130 | T3 Mercy | TEXT_Broker_B15_4 | SkTr_TXT_Epilogue_T3 |
+| 130 | T3 Mercy; months later, the slate in the leader's handwriting (Q-14 a) | TEXT_Broker_B15_4 | SkTr_TXT_Epilogue_T3, SkTr_TXT_Epilogue_T3_LeaderSlate |
 | 131 | T3 Mercy (Mags in Delgado's seat) | TEXT_Broker_B15_4 | SkTr_TXT_Epilogue_T3M |
 | 140 | T4 Brought In | TEXT_Broker_B15_5, AgentNo1_a14 | SkTr_TXT_Epilogue_T4 |
 | 150 | T5 Turned | TEXT_Broker_B15_6 | SkTr_TXT_Epilogue_T5 |
-| 210 | S1 | TEXT_Broker_B15_7 | SkTr_TXT_Juno_KillLine, SkTr_TXT_Epilogue_S1 |
+| 210 | S1; the kill loots the red book, its Account page Juno's invoice (Q-17 a) | TEXT_Broker_B15_7 | SkTr_TXT_Juno_KillLine, SkTr_TXT_Epilogue_S1, SkTr_TXT_Juno_RedBook |
 | 220 | S2 | TEXT_Broker_B15_7 | SkTr_TXT_Juno_Mercy, SkTr_TXT_Epilogue_S2 |
 | 230 | S3 | TEXT_Broker_B15_7, AgentNo1_a14 | SkTr_TXT_Juno_ArrestLine, SkTr_TXT_Epilogue_S3 |
 | 310 | F1 Records Burned | TEXT_Broker_B15_8 | SkTr_TXT_Epilogue_F1, SkTr_TXT_RankUp_Fleet_4 |

@@ -12,7 +12,8 @@
    "D150"
   ],
   "src": [
-   "story/content/warnings.md:30"
+   "story/content/warnings.md:30",
+   "plan/asks/2026-12-17-story-text-questions.md:163"
   ],
   "quote": "The Fleet will put a price on you and send hunters after you. Our Fleet side, its jobs and its story close to you.",
   "basis": "adapted",
@@ -24,7 +25,7 @@
   "speaker": "system",
   "quest": "SkTr_Story_Sworn",
   "stage": 20,
-  "when": "accepting Sworn (normal saves); confirm / back out",
+  "when": "accepting Sworn from Agent No. 1, with Plumb introduced in the same scene (normal saves, Q-18 a); confirm / back out",
   "edid": "SkTr_MESG_Warn_W1_Sworn"
  },
  {

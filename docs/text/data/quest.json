@@ -32,7 +32,8 @@
    "D220"
   ],
   "src": [
-   "story/narrative/v1-narrative.md:278"
+   "story/narrative/v1-narrative.md:278",
+   "plan/asks/2026-12-17-story-text-questions.md:163"
   ],
   "quote": "Agent No. 1 has another target for you at HQ",
   "basis": "derived",
@@ -40,7 +41,7 @@
   "stage": 10,
   "speaker": "journal",
   "edid": "SkTr_Story_Sworn",
-  "notes": "Given in person by Plumb at the Trackers office (G-17, D220)."
+  "notes": "Q-18 a (Stephen 2026-12-20): Agent No. 1 offers Sworn at Trackers HQ and Plumb is introduced in the same scene; this replaces misc-gaps G-17's \"Plumb gives it in person\"."
  },
  {
   "id": "SkTr_TXT_Story_Sworn_S010_Log",
@@ -1007,7 +1008,8 @@
   "quest": "SkTr_Story_FollowTheMoney",
   "stage": 110,
   "speaker": "journal",
-  "edid": "SkTr_Story_FollowTheMoney"
+  "edid": "SkTr_Story_FollowTheMoney",
+  "notes": "[orbit] stays a placeholder: WP-094 picks a non-aligned vanilla system per arc and the text prints its name (Q-02 a, Stephen 2026-12-20)."
  },
  {
   "id": "SkTr_TXT_Story_FollowTheMoney_S110_Log",
@@ -1025,7 +1027,8 @@
   "quest": "SkTr_Story_FollowTheMoney",
   "stage": 110,
   "speaker": "journal",
-  "edid": "SkTr_Story_FollowTheMoney"
+  "edid": "SkTr_Story_FollowTheMoney",
+  "notes": "[orbit] stays a placeholder: WP-094 picks a non-aligned vanilla system per arc and the text prints its name (Q-02 a, Stephen 2026-12-20)."
  },
  {
   "id": "SkTr_TXT_Story_FollowTheMoney_S120_Obj1",
@@ -2181,7 +2184,8 @@
   "quest": "SkTr_Story_TopOfTheBoard",
   "stage": 120,
   "speaker": "journal",
-  "edid": "SkTr_Story_TopOfTheBoard"
+  "edid": "SkTr_Story_TopOfTheBoard",
+  "notes": "[orbit] stays a placeholder: WP-094 picks a non-aligned vanilla system per arc and the text prints its name (Q-02 a, Stephen 2026-12-20)."
  },
  {
   "id": "SkTr_TXT_Story_TopOfTheBoard_S130_Obj1",
@@ -3459,5 +3463,215 @@
   "speaker": "device",
   "when": "arc quest 3 is due while a capture or kidnap is active (G-10)",
   "edid": "SkTr_TMLM_Device_Arc3Waiting"
+ },
+ {
+  "id": "SkTr_TXT_Story_Escape_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Out of the Cell",
+  "d": [
+   "D17",
+   "D18",
+   "D94",
+   "D185",
+   "D204",
+   "D184",
+   "D186"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:148"
+  ],
+  "quote": "Out of the Cell",
+  "basis": "approved",
+  "quest": "SkTr_Story_Escape",
+  "speaker": "journal",
+  "edid": "SkTr_Story_Escape",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20)."
+ },
+ {
+  "id": "SkTr_TXT_Story_Kidnap_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Held for Ransom",
+  "d": [
+   "D107",
+   "D120",
+   "D71",
+   "D231",
+   "D94"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:148"
+  ],
+  "quote": "Held for Ransom",
+  "basis": "approved",
+  "quest": "SkTr_Story_Kidnap",
+  "speaker": "journal",
+  "edid": "SkTr_Story_Kidnap",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20)."
+ },
+ {
+  "id": "SkTr_TXT_Story_ClosingRaid_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Last Address: [hunter]",
+  "d": [
+   "D156",
+   "D60",
+   "D157",
+   "D220"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:148"
+  ],
+  "quote": "Last Address: [hunter]",
+  "basis": "approved",
+  "quest": "SkTr_Story_ClosingRaid",
+  "speaker": "journal",
+  "edid": "SkTr_Story_ClosingRaid",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20). [hunter] = the named hunter whose hideout or ship is raided."
+ },
+ {
+  "id": "SkTr_TXT_Contract_Eleos_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "The Eleos Warrant",
+  "d": [
+   "D65",
+   "D163"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:148"
+  ],
+  "quote": "The Eleos Warrant",
+  "basis": "approved",
+  "quest": "SkTr_Contract_Eleos",
+  "speaker": "journal",
+  "edid": "SkTr_Contract_Eleos",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20)."
+ },
+ {
+  "id": "SkTr_TXT_Contract_HollowWake_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "The Hollow Wake",
+  "d": [
+   "D47",
+   "D138",
+   "D160",
+   "D139",
+   "D220"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:148"
+  ],
+  "quote": "The Hollow Wake",
+  "basis": "approved",
+  "quest": "SkTr_Contract_HollowWake",
+  "speaker": "journal",
+  "edid": "SkTr_Contract_HollowWake",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20)."
+ },
+ {
+  "id": "SkTr_TXT_Story_Sworn_Dossier",
+  "cat": "quest",
+  "record": "BOOK.DESC",
+  "text": "TARGET: Halden Vane. Quartermaster, [Freestar settlement].\nWANTED FOR: moving stolen Aurora through the settlement's supply runs. Fleet buyers on the receiving end.\nNOTES: Keeps the books himself. Doesn't carry a weapon he can't explain. Locals like him; he pays the water bill.\nALIVE PAYS MORE. - Plumb",
+  "d": [
+   "D133",
+   "D141",
+   "D65",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:13",
+   "plan/asks/2026-12-17-story-text-questions.md:156",
+   "story/narrative/v1-narrative.md:278"
+  ],
+  "quote": "TARGET: Halden Vane. Quartermaster, [Freestar settlement].",
+  "basis": "approved",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 10,
+  "speaker": "Trackers",
+  "edid": "SkTr_BOOK_Sworn_Dossier_HollisVane",
+  "when": "the Sworn target's dossier slate, handed over with the contract at HQ; [Freestar settlement] = the settlement the target works in",
+  "notes": "Q-11 b (Stephen 2026-12-20): the target is Halden Vane; Corwin Ashe stays the Trackers' kit quartermaster (misc-gaps G-21). A Trackers dossier, signed by Plumb as handler."
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_EscortSlate",
+  "cat": "quest",
+  "record": "BOOK.DESC",
+  "text": "ESCORT ORDER - Capt. R. Dunmore\nRoute: [convoy route]. Cargo: as listed. Expect contact.\nRoute intelligence purchased [date - 1 day]. Seller's stamp: B.\nPaid in advance. No refunds if the run goes quiet.",
+  "d": [
+   "D114",
+   "D147",
+   "D135",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:19",
+   "plan/asks/2026-12-17-story-text-questions.md:157",
+   "story/narrative/v1-narrative.md:425"
+  ],
+  "quote": "ESCORT ORDER - Capt. R. Dunmore",
+  "basis": "approved",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 60,
+  "speaker": "Dunmore",
+  "edid": "SkTr_BOOK_BigScore_EscortSlate",
+  "when": "on Captain Rafe Dunmore (G-21) at the Big Score midpoint; [date - 1 day] = the day before the Fleet bought the route",
+  "notes": "Q-12 a: drafted by Claude, approved by Stephen 2026-12-20. The midpoint proof: the Broker's stamp on a sale to the Alliance."
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_ParleyBrask",
+  "cat": "quest",
+  "record": "BOOK.DESC",
+  "text": "Noodle counter. The Well. Tomorrow, second shift.\nI'll be armed. So will you. Nobody reaches.\nYou've cost me enough credits that I'd like to see your face once. - Brask",
+  "d": [
+   "D33",
+   "D37",
+   "D139",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:26",
+   "plan/asks/2026-12-17-story-text-questions.md:158",
+   "story/narrative/v1-narrative.md:323"
+  ],
+  "quote": "Noodle counter. The Well. Tomorrow, second shift.",
+  "basis": "approved",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 5,
+  "speaker": "Brask",
+  "hunter": "SkTr_Slot_Rival_Brask",
+  "edid": "SkTr_BOOK_Parley_Brask",
+  "when": "courier slate that opens the optional parley (G-12)",
+  "notes": "Q-13 a: drafted in Brask's own voice, self-only history (D139); approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_ParleyPatience",
+  "cat": "quest",
+  "record": "BOOK.DESC",
+  "text": "[system name]. Drift there with your weapons cold. I'll open a channel.\nOne question. Answer it straight and you fly home.\n- P.",
+  "d": [
+   "D33",
+   "D37",
+   "D139",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:31",
+   "plan/asks/2026-12-17-story-text-questions.md:158",
+   "story/narrative/v1-narrative.md:429"
+  ],
+  "quote": "[system name]. Drift there with your weapons cold. I'll open a channel.",
+  "basis": "approved",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 80,
+  "speaker": "Patience",
+  "hunter": "SkTr_Slot_Rival_Varrick",
+  "edid": "SkTr_BOOK_Parley_Patience",
+  "when": "courier slate pointing at the channel (G-12); [system name] = the non-aligned system of the parley",
+  "notes": "Q-13 a: drafted in Patience's own voice, self-only history (D139); approved by Stephen 2026-12-20."
  }
 ]

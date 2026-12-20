@@ -591,21 +591,21 @@
   "id": "SkTr_TXT_Commendation_F4Records",
   "cat": "reward",
   "record": "TMLM.BODY",
-  "text": "Fleet Records Delivered. You brought yourself in with the Fleet's records.",
+  "text": "Turned Evidence. You brought yourself in with the Fleet's records.",
   "d": [
    "D187",
    "D234"
   ],
   "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:155",
    "repo:docs/rewards.md:319"
   ],
-  "quote": "the Fleet records you handed over count as your arrest-style commendation",
+  "quote": "Q-10 (b) \"Turned Evidence\"",
   "basis": "derived",
   "speaker": "device",
-  "status": "question:Q-10",
   "edid": "SkTr_TMLM_Commendation_F4",
   "when": "F4 betrayer: a Commendations line (D234 Q-05)",
-  "notes": "The line's name is not decided anywhere; \"Fleet Records Delivered\" is a placeholder pending Q-10."
+  "notes": "Line name \"Turned Evidence\" picked by Stephen (Q-10 b, 2026-12-20); the sentence after it restates D234 like the other Commendation lines."
  },
  {
   "id": "SkTr_TXT_Item_WarrantStock",
@@ -624,7 +624,7 @@
   "title": "Warrant Stock",
   "speaker": "system",
   "edid": "SkTr_ITEM_WarrantStock",
-  "when": "item or device text (function only; flavour text is Q-09)"
+  "when": "item or device text (function text; its flavour line is SkTr_TXT_Item_WarrantStock_Flavour, Q-09 a)"
  },
  {
   "id": "SkTr_TXT_Item_LotFile",
@@ -643,7 +643,7 @@
   "title": "Your Lot File",
   "speaker": "system",
   "edid": "SkTr_ITEM_LotFile",
-  "when": "item or device text (function only; flavour text is Q-09)"
+  "when": "item or device text (function text; its flavour line is SkTr_TXT_Item_LotFile_Flavour, Q-09 a)"
  },
  {
   "id": "SkTr_TXT_Item_LeadersMarker",
@@ -662,7 +662,7 @@
   "title": "The Leader's Marker",
   "speaker": "system",
   "edid": "SkTr_ITEM_LeadersMarker",
-  "when": "item or device text (function only; flavour text is Q-09)"
+  "when": "item or device text (function text; its flavour line is SkTr_TXT_Item_LeadersMarker_Flavour, Q-09 a)"
  },
  {
   "id": "SkTr_TXT_Item_BrokersScale",
@@ -682,7 +682,7 @@
   "title": "The Broker's Scale",
   "speaker": "system",
   "edid": "SkTr_ITEM_BrokersScale",
-  "when": "item or device text (function only; flavour text is Q-09)"
+  "when": "item or device text (function text; its flavour line is SkTr_TXT_Item_BrokersScale_Flavour, Q-09 a)"
  },
  {
   "id": "SkTr_TXT_Item_FleetWarChestKey",
@@ -742,7 +742,7 @@
   "title": "The Ledger Wall",
   "speaker": "system",
   "edid": "SkTr_ITEM_LedgerWall",
-  "when": "item or device text (function only; flavour text is Q-09)"
+  "when": "item or device text (function text; its flavour line is SkTr_TXT_Item_LedgerWall_Flavour, Q-09 a)"
  },
  {
   "id": "SkTr_TXT_Item_RecoveredEffects",
@@ -830,5 +830,631 @@
   "speaker": "system",
   "edid": "SkTr_MESG_Confirm_LeadersMarker",
   "when": "one-use item, plain confirm"
+ },
+ {
+  "id": "SkTr_TXT_Item_ShortLeash_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Never more than an arm's length from the mark.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:63",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Never more than an arm's length from the mark.",
+  "basis": "approved",
+  "title": "Short Leash",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_ShortLeash",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver"
+ },
+ {
+  "id": "SkTr_TXT_Item_DogDaysRig_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Patched so often there's no original left. Same as the man.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:64",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Patched so often there's no original left. Same as the man.",
+  "basis": "approved",
+  "title": "Dog Days Rig",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_DogDaysRig",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver"
+ },
+ {
+  "id": "SkTr_TXT_Item_FairWarning_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "She always hailed first. There was never a second warning.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:65",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "She always hailed first. There was never a second warning.",
+  "basis": "approved",
+  "title": "Fair Warning",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_FairWarning",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T2_Boss_Harrow"
+ },
+ {
+  "id": "SkTr_TXT_Item_TheCode_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Six lines etched inside the visor. Nobody read past the first.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:66",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Six lines etched inside the visor. Nobody read past the first.",
+  "basis": "approved",
+  "title": "The Code",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_TheCode",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T2_Boss_Harrow"
+ },
+ {
+  "id": "SkTr_TXT_Item_PeaceDividend_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Issued during the war. Kept to keep the peace.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:67",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Issued during the war. Kept to keep the peace.",
+  "basis": "approved",
+  "title": "Peace Dividend",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_PeaceDividend",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T3_Boss_Pell"
+ },
+ {
+  "id": "SkTr_TXT_Item_LastMuster_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Veteran stripes, worn down to the thread by a long peace.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:68",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Veteran stripes, worn down to the thread by a long peace.",
+  "basis": "approved",
+  "title": "Last Muster",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_LastMuster",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T3_Boss_Pell"
+ },
+ {
+  "id": "SkTr_TXT_Item_MarketRate_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Priced to the job. Never discounted.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:69",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Priced to the job. Never discounted.",
+  "basis": "approved",
+  "title": "Market Rate",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_MarketRate",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T4_Boss_Rhee"
+ },
+ {
+  "id": "SkTr_TXT_Item_PremiumContract_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Ecliptic quality. The sort of armour you bill for.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:70",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Ecliptic quality. The sort of armour you bill for.",
+  "basis": "approved",
+  "title": "Premium Contract",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_PremiumContract",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T4_Boss_Rhee"
+ },
+ {
+  "id": "SkTr_TXT_Item_BadPenny_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Always turns up. Usually at the door.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:71",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Always turns up. Usually at the door.",
+  "basis": "approved",
+  "title": "Bad Penny",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_BadPenny",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Rival_Brask"
+ },
+ {
+  "id": "SkTr_TXT_Item_TallyMarks_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Every scratch on the helmet is a codename. Count them if you like.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:72",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Every scratch on the helmet is a codename. Count them if you like.",
+  "basis": "approved",
+  "title": "Tally Marks",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_TallyMarks",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Rival_Brask"
+ },
+ {
+  "id": "SkTr_TXT_Item_LongWait_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Built for the shot you take once.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:73",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Built for the shot you take once.",
+  "basis": "approved",
+  "title": "Long Wait",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_LongWait",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Rival_Varrick"
+ },
+ {
+  "id": "SkTr_TXT_Item_QuietHours_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "No one saw their face. That was the point.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:74",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "No one saw their face. That was the point.",
+  "basis": "approved",
+  "title": "Quiet Hours",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_QuietHours",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Rival_Varrick"
+ },
+ {
+  "id": "SkTr_TXT_Item_Inheritance_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Came with the ship. So did the grudge.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:75",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Came with the ship. So did the grudge.",
+  "basis": "approved",
+  "title": "Inheritance",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_Inheritance",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Mantis_Marrick"
+ },
+ {
+  "id": "SkTr_TXT_Item_WakeCaptain_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Hollow Wake colours. Worn by whoever is left.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:76",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Hollow Wake colours. Worn by whoever is left.",
+  "basis": "approved",
+  "title": "Wake Captain",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_WakeCaptain",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Mantis_Marrick"
+ },
+ {
+  "id": "SkTr_TXT_Item_EvaluationRevised_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Standard issue. Standards revised.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:77",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Standard issue. Standards revised.",
+  "basis": "approved",
+  "title": "Evaluation Revised",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_EvaluationRevised",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Betrayed_Plumb"
+ },
+ {
+  "id": "SkTr_TXT_Item_CollectionNotice_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Alliance paperwork, cut to fit.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:78",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Alliance paperwork, cut to fit.",
+  "basis": "approved",
+  "title": "Collection Notice",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_CollectionNotice",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Betrayed_Plumb"
+ },
+ {
+  "id": "SkTr_TXT_Item_RooksDebt_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "You owe a ship. This is the interest.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:79",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "You owe a ship. This is the interest.",
+  "basis": "approved",
+  "title": "Rook's Debt",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_RooksDebt",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Betrayed_Coyle"
+ },
+ {
+  "id": "SkTr_TXT_Item_SponsorsDue_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "A captain's coat. The captain decides who wears it.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:80",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "A captain's coat. The captain decides who wears it.",
+  "basis": "approved",
+  "title": "Sponsor's Due",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_SponsorsDue",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Betrayed_Coyle"
+ },
+ {
+  "id": "SkTr_TXT_Item_VenatorMask_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "The board's top mark, worn on the face.",
+  "d": [
+   "D179",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:83",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "The board's top mark, worn on the face.",
+  "basis": "approved",
+  "title": "Venator Mask",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_VenatorMask",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_VenatorLongcoat_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Made for walking into rooms that go quiet.",
+  "d": [
+   "D179",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:84",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Made for walking into rooms that go quiet.",
+  "basis": "approved",
+  "title": "Venator Longcoat",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_VenatorLongcoat",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_CamulusFireControl_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Rhee never missed a payment or a target.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:85",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Rhee never missed a payment or a target.",
+  "basis": "approved",
+  "title": "Camulus Fire Control",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_CamulusFireControl",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_HollowWakeRaider_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Clan armour. Nobody gave it back.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:86",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Clan armour. Nobody gave it back.",
+  "basis": "approved",
+  "title": "Hollow Wake Raider set",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_HollowWakeRaider",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_MantisPlaque_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "A legend with a ship, a grudge and an heir.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:87",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "A legend with a ship, a grudge and an heir.",
+  "basis": "approved",
+  "title": "Mantis Plaque",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_MantisPlaque",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_BrokersScale_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "It never balances. It was never meant to.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:88",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "It never balances. It was never meant to.",
+  "basis": "approved",
+  "title": "The Broker's Scale",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_BrokersScale",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_LotFile_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Your price, your history, your buyer list. Burns well.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:89",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Your price, your history, your buyer list. Burns well.",
+  "basis": "approved",
+  "title": "Your Lot File",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_LotFile",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_WarrantStock_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Blank warrant paper. Worth something to someone, once.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:90",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Blank warrant paper. Worth something to someone, once.",
+  "basis": "approved",
+  "title": "Warrant Stock",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_WarrantStock",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_LeadersMarker_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "A promise from someone who doesn't make them twice.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:91",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "A promise from someone who doesn't make them twice.",
+  "basis": "approved",
+  "title": "The Leader's Marker",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_LeadersMarker",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_LedgerWall_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Every name you closed, in your own hand.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:92",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Every name you closed, in your own hand.",
+  "basis": "approved",
+  "title": "The Ledger Wall",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_LedgerWall",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
  }
 ]

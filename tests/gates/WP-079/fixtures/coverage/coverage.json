@@ -1,12 +1,13 @@
 {
- "about": "The WP-079 output list (MASTER-PLAN WP-079 'Outputs' bullet, read at gate time) split into items, each with where it is covered: cat:<category of docs/text/data>, id:<text row>, index:<line_key prefix in docs/dialogue-index.csv>, iquest:<quest column value in docs/dialogue-index.csv>, question:<Q-nn in docs/parts/WP-079/questions-for-stephen.md>, file:<repo path>, stagemaps:<min quests>. The gate checks every phrase is in the Outputs bullet, every cover resolves, and that the phrases leave nothing of the bullet uncovered but joining words.",
+ "about": "The WP-079 output list (MASTER-PLAN WP-079 'Outputs' bullet, read at gate time) split into items, each with where it is covered: cat:<category of docs/text/data>, id:<text row>, index:<line_key prefix in docs/dialogue-index.csv>, iquest:<quest column value in docs/dialogue-index.csv>, question:<Q-nn in docs/parts/WP-079/questions-for-stephen.md>, file:<repo path>, stagemaps:<min quests>. The gate checks every phrase is in the Outputs bullet, every cover resolves, and that the phrases leave nothing of the bullet uncovered but joining words. An item's optional note records an answer that leaves it with no text rows (Q-04 b).",
  "items": [
   {
    "phrase": "quest objectives and journal text",
    "covers": [
     "cat:quest",
     "stagemaps:20",
-    "question:Q-03"
+    "question:Q-03",
+    "id:SkTr_TXT_Story_Escape_Title"
    ]
   },
   {
@@ -21,14 +22,16 @@
    "covers": [
     "cat:tells",
     "question:Q-06"
-   ]
+   ],
+   "note": "Q-06 b: SkTr_TXT_Tell_AskedAboutShip stays as the device text; the dialogue process looks for a whole vanilla bartender line."
   },
   {
    "phrase": "settings and help text",
    "covers": [
     "cat:settings",
     "cat:help",
-    "question:Q-08"
+    "question:Q-08",
+    "id:SkTr_TXT_Settings_NotBefore_Vectera"
    ]
   },
   {
@@ -36,7 +39,8 @@
    "covers": [
     "cat:juno",
     "index:Juno_",
-    "question:Q-17"
+    "question:Q-17",
+    "id:SkTr_TXT_Juno_RedBook"
    ]
   },
   {
@@ -51,7 +55,8 @@
    "phrase": "replacing D151's per-leader slates for Estelle and Rokov)",
    "covers": [
     "id:SkTr_TXT_Juno_ClientLine",
-    "question:Q-14"
+    "question:Q-14",
+    "id:SkTr_TXT_Epilogue_T3_LeaderSlate"
    ]
   },
   {
@@ -62,7 +67,8 @@
     "iquest:SkTr_DLG_Mags",
     "id:SkTr_TXT_Deal_DS2_Panel",
     "question:Q-04"
-   ]
+   ],
+   "note": "Q-04 b (Stephen 2026-12-20): no dock job slates; Mags's voiced lines (index Mags_) and the quest objectives carry the briefing, so no text rows are owed for the dock jobs or the arc briefings."
   },
   {
    "phrase": "D152)",
@@ -76,7 +82,8 @@
    "covers": [
     "cat:deal",
     "index:Delgado_",
-    "question:Q-07"
+    "question:Q-07",
+    "id:SkTr_TXT_Deal_DS1_BrokerCard"
    ]
   },
   {
@@ -116,7 +123,8 @@
    "covers": [
     "id:SkTr_TXT_Item_BrokersScale",
     "id:SkTr_TXT_Perk_NotWorthTheBounty",
-    "question:Q-09"
+    "question:Q-09",
+    "id:SkTr_TXT_Item_ShortLeash_Flavour"
    ]
   },
   {
@@ -133,6 +141,7 @@
     "id:SkTr_TXT_Commendation_CM01",
     "id:SkTr_TXT_Commendation_CM08",
     "question:Q-10",
+    "id:SkTr_TXT_Commendation_F4Records",
     "id:SkTr_TXT_FX_NoSuchRow"
    ]
   },
@@ -154,7 +163,8 @@
    "phrase": "Venator slates and band-4 hails",
    "covers": [
     "cat:venator",
-    "question:Q-05"
+    "question:Q-05",
+    "id:SkTr_TXT_Venator_BrokerCard"
    ]
   },
   {

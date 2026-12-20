@@ -371,5 +371,28 @@
   "stage": 340,
   "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
   "edid": "SkTr_MESG_Epilogue_F4"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_T3_LeaderSlate",
+  "cat": "epilogue",
+  "record": "BOOK.DESC",
+  "text": "You left me standing. I noticed.\nDon't mistake it for a debt. I don't carry those.\nNext time you're in my sky, I won't be standing still.",
+  "d": [
+   "D112",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:36",
+   "plan/asks/2026-12-17-story-text-questions.md:159",
+   "story/narrative/v1-narrative.md:379"
+  ],
+  "quote": "You left me standing. I noticed.",
+  "basis": "approved",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 130,
+  "speaker": "leader",
+  "edid": "SkTr_BOOK_Epilogue_T3_LeaderSlate",
+  "when": "T3 Mercy: arrives months later in the leader's handwriting; not a thank-you (narrative section 10)",
+  "notes": "Q-14 a: drafted by Claude, approved by Stephen 2026-12-20. Placed on stage 130 only; whether stage 131 (Mags in Delgado's seat) also gets it is not decided."
  }
 ]

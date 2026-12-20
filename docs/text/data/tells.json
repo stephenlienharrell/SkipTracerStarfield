@@ -106,13 +106,14 @@
    "D56"
   ],
   "src": [
-   "story/narrative/v1-narrative.md:104"
+   "story/narrative/v1-narrative.md:104",
+   "plan/asks/2026-12-17-story-text-questions.md:151"
   ],
   "quote": "A bartender mentions that someone was asking about your ship.",
   "basis": "derived",
   "speaker": "device",
   "edid": "SkTr_TMLM_Tell_AskedAboutShip",
   "when": "device alert when the tell fires (player state only)",
-  "notes": "Device text form; a spoken bartender version needs a vanilla line (Q-06)."
+  "notes": "Q-06 b (Stephen 2026-12-20): the dialogue process looks for a whole vanilla bartender line that says this (D25, D140); this device text ships if none fits."
  }
 ]

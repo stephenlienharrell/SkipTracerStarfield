@@ -137,19 +137,27 @@ records:
   - kind: Quest
     editorId: SkTr_Debug
     flags: [StartGameEnabled]
-    notes: "debug backend, inert unless SkTr_G_DebugMode is 1 (section 2.6); WP-006 fills its test-helper properties"
+    notes: "debug backend, inert unless SkTr_G_DebugMode is 1 (section 2.6); its test-helper properties point at WP-006 records (wp006-debug.yaml, wp006-cells.json)"
     scripts:
       - name: SkTr:Debug
         properties:
+          - {name: Audit, type: object, value: SkTr_DebugCmd}
           - {name: Core, type: object, value: SkTr_Core}
           - {name: Director, type: object, value: SkTr_Director}
           - {name: Ledger, type: object, value: SkTr_Ledger}
           - {name: Log, type: object, value: SkTr_Core}
           - {name: Memory, type: object, value: SkTr_Memory}
           - {name: Roster, type: object, value: SkTr_Roster}
+          - {name: SayTable, type: object, value: SkTr_DebugCmd}
+          - {name: Sequences, type: object, value: SkTr_DebugCmd}
           - {name: Settings, type: object, value: SkTr_Settings}
           - {name: Sides, type: object, value: SkTr_Sides}
+          - {name: SkTr_DebugCmd, type: object, value: SkTr_DebugCmd}
+          - {name: SkTr_G_DbgArg1, type: object, value: SkTr_G_DbgArg1}
+          - {name: SkTr_G_DbgArg2, type: object, value: SkTr_G_DbgArg2}
+          - {name: SkTr_G_DbgArg3, type: object, value: SkTr_G_DbgArg3}
           - {name: SkTr_G_DebugMode, type: object, value: SkTr_G_DebugMode}
+          - {name: SkTr_TestCell_DebugTerminalRef, type: object, value: SkTr_TestCell_DebugTerminalRef}
 
   - kind: Global
     editorId: SkTr_G_DebugMode

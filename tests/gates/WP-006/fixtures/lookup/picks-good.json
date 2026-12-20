@@ -1,0 +1,52 @@
+{
+ "format": "sktr-wp006-picks/1",
+ "provisional": false,
+ "note": "Made by tools/gates/wp-006/render-cells.mjs pick from the SF1Edit lookup report (read-only); do not edit by hand.",
+ "lookupSha256": "fa65e855a326e429bc99a95950c6153330a28dbccd399b6cb571cf013999e7f3",
+ "marker": {
+  "coc": "0F0032:Starfield.esm",
+  "spawn": "0F0034:Starfield.esm"
+ },
+ "seed": {
+  "formKey": "0F0040:Starfield.esm",
+  "editorId": "NavMeshSeedMarker"
+ },
+ "light": {
+  "formKey": "0F6004:Starfield.esm",
+  "editorId": "FxLightOmniWhite",
+  "radius": 12,
+  "rgb": [
+   255,
+   255,
+   250
+  ]
+ },
+ "floor": {
+  "formKey": "0F1001:Starfield.esm",
+  "editorId": "FxFloorTile4x4",
+  "box": [
+   -2,
+   -2,
+   -0.25,
+   2,
+   2,
+   0
+  ]
+ },
+ "terminal": {
+  "formKey": "0F2002:Starfield.esm",
+  "editorId": "FxTerminalWall01"
+ },
+ "lighting": {
+  "formKey": "0F3002:Starfield.esm",
+  "editorId": "FxInteriorOffice"
+ },
+ "race": {
+  "formKey": "0F4001:Starfield.esm",
+  "editorId": "HumanRace"
+ },
+ "npc": {
+  "formKey": "0F5003:Starfield.esm",
+  "editorId": "CrowdCitizen"
+ }
+}

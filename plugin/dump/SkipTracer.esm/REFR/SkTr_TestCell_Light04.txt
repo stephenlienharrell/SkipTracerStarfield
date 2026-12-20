@@ -1,0 +1,11 @@
+@@RECORD SIG=REFR OBJ=010A2B FID=FD010A2B OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_TestCell_Light04
+Cell = @REF CELL:SkipTracer.esm:010A02 SkTr_TestCell
+DATA - Position/Rotation\Position\X = -8.000000
+DATA - Position/Rotation\Position\Y = 8.000000
+DATA - Position/Rotation\Position\Z = 4.000000
+DATA - Position/Rotation\Rotation\X = 0.0000
+DATA - Position/Rotation\Rotation\Y = 0.0000
+DATA - Position/Rotation\Rotation\Z = 0.0000
+EDID - Editor ID = SkTr_TestCell_Light04
+NAME - Base = @REF LIGH:Starfield.esm:011F23 GenLight1_Shadow
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000

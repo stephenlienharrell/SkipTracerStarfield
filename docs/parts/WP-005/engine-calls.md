@@ -27,6 +27,8 @@ Gates: `node tools/gates/wp-005/check-engine-calls.mjs` (offline: every call the
 | GetValue | GlobalVariable.psc | 4 | `float Function GetValue() native` | 0 | 0 | settings multipliers |
 | GetValueInt | GlobalVariable.psc | 10 | `int Function GetValueInt()` | 0 | 0 | every global read |
 | SetValueInt | GlobalVariable.psc | 15 | `Function SetValueInt(int aiNewValue)` | 1 | 1 | layer flags (dbg flag), SkTr_G_DebugSay |
+| SetValue | GlobalVariable.psc | 7 | `Function SetValue(float afNewValue) native` | 1 | 1 | WP-006 dbg wait: SkTr:Test:Sequences.TopUpGameHour adds to the vanilla GameHour global (WP-205 P2d) |
+| Wait | Utility.psc | 59 | `Function Wait(float afSeconds) native global` | 1 | 1 | WP-006 dbg wait: SkTr:Test:Sequences.TopUpGameHour waits once (0.5 s) for a GameHour change to show; only in SkTr:Test (PAP-WAIT), from the timer event (FH-9) |
 | Show | Message.psc | 5 | `int Function Show(float afArg1 = 0.0, float afArg2 = 0.0, float afArg3 = 0.0, float afArg4 = 0.0, float afArg5 = 0.0, float afArg6 = 0.0, float afArg7 = 0.0, float afArg8 = 0.0, float afArg9 = 0.0) native` | 0 | 9 | debug Message on load, version-mismatch Message |
 | GetFormID | Form.psc | 4 | `Int Function GetFormID() native` | 0 | 0 | probe, dump-refs |
 | PlaceAtMe | ObjectReference.psc | 841 | `ObjectReference Function PlaceAtMe(Form akFormToPlace, int aiCount = 1, bool abForcePersist = false, bool abInitiallyDisabled = false, bool abDeleteWhenAble = true, float[] akOffsetValues = none, Alias akAliasToFill = None, bool abSnapOffsetToNavmesh = true) native` | 1 | 8 | probe marker, audit control probe (never persistent, delete when able: E-10) |
@@ -37,6 +39,9 @@ Gates: `node tools/gates/wp-005/check-engine-calls.mjs` (offline: every call the
 | Guard | DefaultMultiStateActivator.psc | 51 | `Guard SetAnimationStateGuard` | 0 | 0 | statement form: declare a data guard |
 | LockGuard | SQ_ParentScript.psc | 478 | `LockGuard discoverMatchingTraitsBusy` | 0 | 0 | statement form (closed by EndLockGuard) |
 | TryLockGuard | SQ_ParentScript.psc | 1502 | `TryLockGuard ShipCriticalHitGuard` | 0 | 0 | statement form (closed by EndTryLockGuard); vanilla comment: skipped if the guard is locked |
+| OnTerminalMenuItemRun | ObjectReference.psc | 1790 | `Event OnTerminalMenuItemRun(int auiMenuItemID, TerminalMenu akTerminalBase, ObjectReference akTerminalRef)` | 3 | 3 | WP-006: SkTr:Debug handles the placed debug terminal's item runs remotely as ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, ...) (vanilla ShipTerminalScript.psc:17 handles it on the ref itself); read 2026-12-10 by WP-006 |
+| PassTime | Game.psc | 393 | `Function PassTime(int aiHours) native global` | 1 | 1 | WP-006: `dbg wait <hours>` from SkTr_Debug's timer event (plan/03 §8.1, FH-12); read 2026-12-10 by WP-006 |
+| UnregisterForRemoteEvent | ScriptObject.psc | 329 | `Function UnregisterForRemoteEvent(ScriptObject akEventSource, ScriptEventName asEventName) native protected selfonly` | 2 | 2 | WP-006: SkTr:Debug drops the terminal registration on shutdown; read 2026-12-10 by WP-006 |
 | XMarker | ObjectReference.psc | 1582 | `Form XMarker = Game.GetFormFromFile(0x0000003B, "Starfield.esm")` | 0 | 0 | source of the Starfield.esm 0000003B fill for SkTr_ProbeMarker |
 
 Language features used without a citation row: `Scriptname ... extends`, `Property ... Auto Const [Mandatory]`, `AutoReadOnly`, `Hidden`, `Global` functions, casts with `as`, arrays (`new T[n]`, `.Length`), `While`, string concatenation and comparison (Papyrus compares strings without case), hex literals (vanilla `0x0000003B` above).

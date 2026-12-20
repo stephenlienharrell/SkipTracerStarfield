@@ -16,8 +16,9 @@ builder's and wait for Stephen; nothing here is story content.
 | `SkTr_Outfit_Grunt_Tracker`, `SkTr_Outfit_Grunt_Fleet` | faction suits put on at spawn | D78 |
 | `SkTr_Test_GruntSlots` | test quest (not start-game enabled) with four Optional reference alias slots and `SkTr:Encounters:GruntSlots` | section 2.7 |
 
-`SkTr_KW_Spawned` itself is WP-006's record; this branch carries a stand-in copy (`plugin/records/wp006-kw-spawned.yaml`,
-same EditorID and FormID 000A14 as `wp-006-cells`); see `merge-notes.md`.
+`SkTr_KW_Spawned` itself is WP-006's record (`plugin/records/wp006-debug.yaml`, FormID 000A14). Before WP-006 merged,
+this branch carried a stand-in copy with the same EditorID and FormID; the WP-006 integration (branch
+`wp-006-integrate`) deleted the stand-in, so the grunt templates now name WP-006's real keyword; see `merge-notes.md`.
 
 ### How a grunt is spawned and removed (`SkTr:Encounters:GruntSlots`)
 

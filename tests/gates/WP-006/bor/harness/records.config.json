@@ -1,0 +1,28 @@
+{
+ "format": "sktr-records-config/1",
+ "note": "WP-006 dev-only harness plugin SkTr_Harness006 (leaf-wp-006.2; MASTER-PLAN section 1.1 rule 4: built only on bor, in its own MO2 mod SkTr-Harness006, never shipped). Masters: Starfield.esm only (it reaches SkipTracer.esm through Game.GetFormFromFile). wp006_runs.py builds one variant per session from records/harness006.yaml with --specs <variant folder> and this lock, frozen, so every variant has the same FormIDs.",
+ "plugin": "SkTr_Harness006.esp",
+ "esm": "SkTr_Harness006.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "tests/gates/WP-006/bor/harness/records",
+ "lockFile": "tests/gates/WP-006/bor/harness/formids.lock.json",
+ "outDir": "tools/records/out/harness006",
+ "allowedMasters": {
+  "Starfield.esm": "Full"
+ },
+ "firstFormId": "000800",
+ "lastFormId": "00FFFF",
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {
+  "version": "0.41.0",
+  "package": "Spriggit.Yaml.Starfield",
+  "exportDir": "tools/records/out/harness006/spriggit"
+ },
+ "bor": {
+  "note": "Defaults for Stephen's PC (MASTER-PLAN section 2.11 layout). Override any of them with the matching command-line option or SKTR_* environment variable.",
+  "gameData": "E:\\SkipTracerDev\\Stock Game\\Data",
+  "dotnetRoot": "E:\\SkipTracerDev\\Tools\\dotnet",
+  "spriggitCli": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe"
+ }
+}

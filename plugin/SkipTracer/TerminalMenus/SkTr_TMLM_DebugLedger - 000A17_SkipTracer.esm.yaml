@@ -1,0 +1,100 @@
+FormKey: 000A17:SkipTracer.esm
+EditorID: SkTr_TMLM_DebugLedger
+Name:
+  TargetLanguage: English
+  Value: DEBUG LEDGER
+ShowBodyText: Folder
+MenuButtonStyle: []
+Style: Windows
+BodyTexts:
+- Text:
+    TargetLanguage: English
+    Value: 'Each item runs one debug verb through SkTr:Debug (the same code path as the console). Arguments: SkTr_G_DbgArg1..3.'
+MenuItems:
+- Text:
+    TargetLanguage: English
+    Value: Set band to Arg1
+  UnusedISET2: 0x000000
+  ID: 5
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: band. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Add Fleet price Arg1
+  UnusedISET2: 0x000000
+  ID: 6
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: price fleet. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Add Tracker price Arg1
+  UnusedISET2: 0x000000
+  ID: 7
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: price tracker. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Set UC crime to Arg1
+  UnusedISET2: 0x000000
+  ID: 8
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: crime uc. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Set side Arg1
+  UnusedISET2: 0x000000
+  ID: 9
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: side. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Set layer flag Arg1 to Arg2
+  UnusedISET2: 0x000000
+  ID: 10
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: flag. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Set leader Arg1
+  UnusedISET2: 0x000000
+  ID: 11
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: leader. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Set contracts done to Arg1
+  UnusedISET2: 0x000000
+  ID: 18
+  Target:
+    MutagenObjectType: TerminalMenuItemDisplayText
+    DisplayText:
+      TargetLanguage: English
+      Value: 'Sent: contracts_done. The result is in the Papyrus log (SKTR lines).'
+- Text:
+    TargetLanguage: English
+    Value: Back
+  UnusedISET2: 0x000000
+  ID: 199
+  Target:
+    MutagenObjectType: TerminalMenuItemReturnToPrevious

@@ -1,0 +1,176 @@
+{
+ "format": "sktr-records-plan/1",
+ "plugin": "SkipTracer.esp",
+ "esm": "SkipTracer.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "mutagen": "0.54.4",
+ "masters": [
+  "Starfield.esm",
+  "SFBGS003.esm"
+ ],
+ "masterStyles": {
+  "Starfield.esm": "Full",
+  "SFBGS003.esm": "Medium"
+ },
+ "records": [
+  {
+   "kind": "TerminalMenu",
+   "editorId": "SkTr_Fx6_Menu",
+   "formId": "000800",
+   "name": "FIXTURE MENU",
+   "style": "Windows",
+   "showBodyText": "Folder",
+   "buttonStyle": [],
+   "bodyTexts": [
+    "Fixture."
+   ],
+   "items": [
+    {
+     "id": 1,
+     "text": "Dump state",
+     "shortText": null,
+     "flags": [],
+     "action": "displayText",
+     "displayText": null,
+     "submenu": null
+    },
+    {
+     "id": 2,
+     "text": "Audit",
+     "shortText": null,
+     "flags": [],
+     "action": "displayText",
+     "displayText": null,
+     "submenu": null
+    }
+   ]
+  },
+  {
+   "kind": "Terminal",
+   "editorId": "SkTr_Fx6_Term",
+   "formId": "000801",
+   "name": "Fixture Terminal",
+   "menu": "000800:SkipTracer.esp",
+   "copyFrom": null
+  },
+  {
+   "kind": "Cell",
+   "editorId": "SkTr_Fx6_CellA",
+   "formId": "000802",
+   "name": "Fixture Cell A",
+   "lightingTemplate": null,
+   "navmesh": true
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_Fx6_CellA_COC",
+   "formId": "000803",
+   "cell": "000802:SkipTracer.esp",
+   "base": "000032:Starfield.esm",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": [
+    "Persistent"
+   ]
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_Fx6_CellA_Term",
+   "formId": "000804",
+   "cell": "000802:SkipTracer.esp",
+   "base": "000801:SkipTracer.esp",
+   "position": [
+    150.0,
+    -200.5,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "scale": 1.0,
+   "flags": [
+    "Persistent"
+   ]
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_Fx6_CellA_Spawn01",
+   "formId": "000805",
+   "cell": "000802:SkipTracer.esp",
+   "base": "00003B:Starfield.esm",
+   "position": [
+    -1000.0,
+    -1000.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "scale": 1.0,
+   "flags": []
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_Fx6_CellA_Off",
+   "formId": "000806",
+   "cell": "000802:SkipTracer.esp",
+   "base": "00003B:Starfield.esm",
+   "position": [
+    10.0,
+    20.0,
+    30.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 2.0,
+   "flags": [
+    "InitiallyDisabled",
+    "Persistent"
+   ]
+  },
+  {
+   "kind": "Cell",
+   "editorId": "SkTr_Fx6_CellB",
+   "formId": "000807",
+   "name": null,
+   "lightingTemplate": null,
+   "navmesh": false
+  },
+  {
+   "kind": "PlacedObject",
+   "editorId": "SkTr_Fx6_CellB_COC",
+   "formId": "000808",
+   "cell": "000807:SkipTracer.esp",
+   "base": "000032:Starfield.esm",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "flags": []
+  }
+ ],
+ "fragmentSources": []
+}

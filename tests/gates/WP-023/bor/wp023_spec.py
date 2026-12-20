@@ -53,6 +53,7 @@ RACE = "2BBC09:Starfield.esm"    # HumanCrowdRace (WP-205 P5 evidence; tools/rec
 TEMPLATE_ACTORS = ["Stats", "AiData", "AiPackages", "ModelOrAnimation", "Inventory", "DefPackList", "AttackData"]
 NPC_HEIGHT = 1.0
 GAP_S = 1.5
+LABEL_S = 2.0  # b20: the on-screen clip label shows this long before its line
 # seconds of game ambience the harness leaves after 'ready' before the first line: measure reads its ambience positive
 # control and the detector's null scores from that window (bor b16: 'ready' came 1 s before the first line)
 AMBIENCE_S = 8.0
@@ -154,7 +155,16 @@ def records_yaml(s: dict) -> str:
         "  - kind: Global",
         "    editorId: SkTr_P023_G_Mode",
         "    value: 7",
-        "    notes: harness sections to run, a bit mask (1 lines, 2 references and player, 4 speaker model); wp023_voice.py run writes the session's mode into the deployed copy",
+        "    notes: harness sections to run, a bit mask (1 lines, 2 references and player, 4 speaker model, 8 ask Continue / Repeat / Stop after each clip); wp023_voice.py run writes the session's mode into the deployed copy",
+    ]
+    out += [
+        "  - kind: Message",
+        "    editorId: SkTr_P023_MSG_Next",
+        "    name: Voice test",
+        "    text: %s" % yq("Clip %.0f has played."),
+        "    flags: [MessageBox]",
+        "    buttons: [Continue, Repeat, Stop]",
+        "    notes: shown after each clip when the mode has bit 8 (a person paces the session); test harness only",
     ]
     for ln in vts:
         t = s["templates"][ln["sex"]]
@@ -182,6 +192,7 @@ def records_yaml(s: dict) -> str:
         "          - {name: LogName, type: string, value: SkTr_Harness023}",
         "          - {name: Marker, type: object, value: %s}" % yq(MARKER),
         "          - {name: Mode, type: object, value: SkTr_P023_G_Mode}",
+        "          - {name: NextMsg, type: object, value: SkTr_P023_MSG_Next}",
         "          - {name: QuitWhenDone, type: bool, value: true}",
         "          - {name: ReadyTimeout, type: float, value: 300.0}",
         "          - {name: SettleSeconds, type: float, value: 10.0}",
@@ -300,6 +311,56 @@ def max_secs(ln: dict, v: dict) -> float:
     return round(min(30.0, d + 6.0 + (0.5 if v.get("filter") == "PA" else 0.0)), 1)
 
 
+# what each clip tests, by variant and by speaker-model way (b20: the on-screen labels of the listening session)
+TESTS = {"splice": "joined cut", "trim": "trimmed cut", "bytecopy": "vanilla copy", "filtered": "comms effect",
+         "ref-dnam": "link test A", "ref-troi": "link test B", "ctl-nopath": "control",
+         "player-bytecopy": "your own line", "player-ref-dnam": "your own line, link test A"}
+HOWS = (("near", "from behind you"), ("inhead", "in your head"), ("disabled", "in your head, hunter gone"),
+        ("pa", "loudspeaker, no actor"), ("selfdisabled", "speaker removed"))
+# what to expect: meant silent by design; silent in the last full session (bor b18 measure-lines.json); else voiced
+MEANT_SILENT = {"ctl-nopath", "selfdisabled"}
+SILENT_B18 = {("Delgado_d10", "ref-troi"), ("Delgado_d10", "ref-dnam"), ("Harrow_p2", "ref-troi"), ("PLAYER_Harrow_p6", "player-ref-dnam"),
+              ("Inevitable_i1", "ref-dnam"), ("Inevitable_i1", "ref-troi")}
+SILENT_B18_HOWS = {"inhead", "disabled"}
+
+
+def expect(c: dict) -> str:
+    if c["v"] in MEANT_SILENT or c["how"] in MEANT_SILENT:
+        return "meant silent"
+    if (c["line"]["line_key"], c["v"]) in SILENT_B18 or c["how"] in SILENT_B18_HOWS:
+        return "silent last time"
+    return "voiced"
+
+
+def clips(s: dict) -> list:
+    """Every clip of a mode 7 session in play order: section, line, variant, way (S only), what it tests."""
+    es = entries(s)
+    sm = s.get("speakerModel", {})
+    out = {"L": [], "R": [], "S": []}
+    for e in es:
+        ln, v = e["line"], e["v"]
+        what = TESTS[v["v"]]
+        if v["v"] == "splice" and v.get("filter"):
+            what += ", %s effect" % v["filter"]
+        row = {"line": ln, "v": v["v"], "how": None, "what": what}
+        out["R" if ln["kind"] == "PLAYER" or not e["primary"] else "L"].append(row)
+        if ln["kind"] != "PLAYER" and ((ln["line_key"] == sm.get("whole") and v["v"] in sm.get("wholeVariants", ["ref-dnam"])) or
+                                       (ln["line_key"] == sm.get("splice") and e["primary"])):
+            out["S"] += [dict(row, how=h, what="%s, %s" % ({"splice": "joined cut"}.get(v["v"], TESTS[v["v"]]), w)) for h, w in HOWS]
+    return [dict(c, sec=k) for k in "LRS" for c in out[k]]
+
+
+def clip_label(n: int, total: int, c: dict) -> str:
+    who = "You" if c["line"]["kind"] == "PLAYER" else c["line"]["speaker"]
+    return "Clip %d/%d: %s - %s (%s)" % (n, total, who, c["what"], expect(c))
+
+
+def clip_functions(s: dict) -> str:
+    cs = clips(s)
+    body = ["    If n == %d\n        Return \"%s\"\n    EndIf" % (k + 1, clip_label(k + 1, len(cs), c)) for k, c in enumerate(cs)]
+    return "String Function ClipText(Int n)\n" + "\n".join(body) + "\n    Return \"Clip \" + n\nEndFunction\n"
+
+
 def harness_psc(s: dict, ids: dict) -> str:
     vt_of = {}
     for ln in s["lines"]:
@@ -326,8 +387,11 @@ def harness_psc(s: dict, ids: dict) -> str:
         if sm:
             calls["S"].append("    SpeakerModel(%s)" % args)
     sub = lambda name, key: "\n".join(["Function %s()" % name] + (calls[key] or ["    ; none"]) + ["EndFunction", ""])
-    head = HARNESS_HEAD.replace("@PLUGIN@", PLUGIN).replace("@GAP@", "%.1f" % GAP_S)
-    return head + "\n" + sub("RunLines", "L") + "\n" + sub("RunRefs", "R") + "\n" + sub("RunSpeaker", "S")
+    head = HARNESS_HEAD.replace("@PLUGIN@", PLUGIN).replace("@GAP@", "%.1f" % GAP_S).replace("@LABEL@", "%.1f" % LABEL_S)
+    first = {k: [c["sec"] for c in clips(s)].index(k) for k in "LRS"}
+    for k in "LRS":
+        head = head.replace("@FIRST_%s@" % k, str(first[k]))
+    return head + "\n" + clip_functions(s) + "\n" + sub("RunLines", "L") + "\n" + sub("RunRefs", "R") + "\n" + sub("RunSpeaker", "S")
 
 
 HARNESS_HEAD = r'''ScriptName SkTr_Proto023_Harness extends Quest
@@ -339,7 +403,7 @@ throwaway plugin SkTr_Proto_WP023.esm that only the WP-023 sessions enable. Vani
 On the first load of a session it waits for the player's 3D and SettleSeconds more, logs 'ready', waits AmbienceSeconds
 with nothing said (the shell's ambience window: its positive control and the detector's null scores), logs 'ambience',
 then runs the sections the global Mode selects (written into the session's plugin copy by wp023_voice.py run) (bit 1 lines: every test line's first variant in order, G-26a; bit 2 references and player lines, G-26b,
-G-26c; bit 4 speaker model, G-38). Each line: a speaker actor of the line's voice type is placed 2 m in front of the
+G-26c; bit 4 speaker model, G-38; bit 8 a person paces it: a message box with Continue, Repeat and Stop after each clip). Each line: a speaker actor of the line's voice type is placed 2 m in front of the
 player (one per voice type, reused), SetOverrideVoiceType sets the line's voice type, the actor Says the line's topic
 to the player, and the harness waits until IsTalking goes true and back to false (or the line's limit). It logs facts
 only (the shell measures sound and takes captures from these lines; tools/gates/wp-023/check-evidence.mjs decides):
@@ -355,6 +419,8 @@ String Property LogName = "SkTr_Harness023" Auto Const
 Form Property Marker Auto Const
 {vanilla XMarker STAT 00003B:Starfield.esm: the 'PA with no actor' source and the far-away anchor}
 GlobalVariable Property Mode Auto Const
+Message Property NextMsg Auto Const
+{Continue (0), Repeat (1), Stop (2)}
 Bool Property QuitWhenDone = True Auto Const
 Float Property ReadyTimeout = 300.0 Auto Const
 Float Property SettleSeconds = 10.0 Auto Const
@@ -362,15 +428,40 @@ Float Property AmbienceSeconds = 8.0 Auto Const
 
 String Property PluginName = "@PLUGIN@" AutoReadOnly
 Float Property GapSeconds = @GAP@ AutoReadOnly
+Float Property LabelSeconds = @LABEL@ AutoReadOnly
 
 Actor[] speakers
 Int[] speakerIds
 Int lineCount = 0
+Int clip = 0
+Bool ask = false
+Bool stopped = false
 String section = "L"
 
 Function Log(String s)
     Debug.TraceUser(LogName, s)
     Debug.Trace("SkTr_Harness023 " + s)
+EndFunction
+
+; the clip's number and what it tests, on screen before the clip (test harness only)
+Function Announce()
+    Debug.Notification(ClipText(clip))
+    Utility.Wait(LabelSeconds)
+EndFunction
+
+; after a clip: true = play it again. Without mode bit 8 nobody is asked and the session runs on by itself
+Bool Function Again()
+    If !ask
+        Return false
+    EndIf
+    Int b = NextMsg.Show(clip as Float)
+    Log("SKTR|P023|choice|clip=" + clip + " button=" + b)
+    If b < 0
+        ; the box did not open: keep a pause so that clips stay apart
+        Utility.Wait(6.0)
+    EndIf
+    stopped = (b == 2)
+    Return b == 1
 EndFunction
 
 Actor Function Speaker(Int aiNpcId)
@@ -437,6 +528,10 @@ Function WaitTalk(ObjectReference akTalker, Float afMax, String asKey, String as
 EndFunction
 
 Function NpcLine(Int aiTopicId, Int aiInfoId, Int aiStage, String asKey, String asVariant, String asWem, Int aiVtId, String asVtPlugin, Int aiNpcId, Float afMax)
+    If stopped
+        Return
+    EndIf
+    clip += 1
     Topic tp = Game.GetFormFromFile(aiTopicId, PluginName) as Topic
     VoiceType vt = Game.GetFormFromFile(aiVtId, asVtPlugin) as VoiceType
     Actor a = Speaker(aiNpcId)
@@ -446,20 +541,36 @@ Function NpcLine(Int aiTopicId, Int aiInfoId, Int aiStage, String asKey, String 
     EndIf
     a.SetOverrideVoiceType(vt)
     Face(a, 2.0)
-    Utility.Wait(0.5)
-    Log("SKTR|P023|line|sec=" + section + " key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + a + " vt=" + a.GetVoiceType() + " how=say sex=" + a.GetLeveledActorBase().GetSex() + " dist=" + a.GetDistance(Game.GetPlayer()))
-    a.Say(tp, None, false, Game.GetPlayer())
-    WaitTalk(a, afMax, asKey, asVariant, aiInfoId, aiStage)
+    Bool more = true
+    While more
+        Announce()
+        Log("SKTR|P023|line|sec=" + section + " key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + a + " vt=" + a.GetVoiceType() + " how=say sex=" + a.GetLeveledActorBase().GetSex() + " dist=" + a.GetDistance(Game.GetPlayer()))
+        a.Say(tp, None, false, Game.GetPlayer())
+        WaitTalk(a, afMax, asKey, asVariant, aiInfoId, aiStage)
+        more = Again()
+    EndWhile
+    ; one speaker at a time: nobody else is left standing in front of the player to talk over the next clip (b20)
+    a.Disable()
+    a.Delete()
 EndFunction
 
 Function PlayerLine(Int aiTopicId, Int aiInfoId, Int aiStage, String asKey, String asVariant, String asWem, Int aiVtId, String asVtPlugin, Int aiNpcId, Float afMax)
+    If stopped
+        Return
+    EndIf
+    clip += 1
     Topic tp = Game.GetFormFromFile(aiTopicId, PluginName) as Topic
     Actor p = Game.GetPlayer()
-    Log("SKTR|P023|line|sec=" + section + " key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + p + " vt=" + p.GetVoiceType() + " how=playersay sex=" + p.GetLeveledActorBase().GetSex())
-    If tp
-        p.Say(tp, None, false, None)
-    EndIf
-    WaitTalk(p, afMax, asKey, asVariant, aiInfoId, aiStage)
+    Bool more = true
+    While more
+        Announce()
+        Log("SKTR|P023|line|sec=" + section + " key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + p + " vt=" + p.GetVoiceType() + " how=playersay sex=" + p.GetLeveledActorBase().GetSex())
+        If tp
+            p.Say(tp, None, false, None)
+        EndIf
+        WaitTalk(p, afMax, asKey, asVariant, aiInfoId, aiStage)
+        more = Again()
+    EndWhile
 EndFunction
 
 ; G-38: the same line through each remote source. near = speaker 3 m behind the player; inhead = the speaker 150 m
@@ -482,7 +593,8 @@ Function SpeakerModel(Int aiTopicId, Int aiInfoId, Int aiStage, String asKey, St
     hows[3] = "pa"
     hows[4] = "selfdisabled"
     Int k = 0
-    While k < hows.Length
+    While k < hows.Length && !stopped
+        clip += 1
         Actor a = p.PlaceActorAtMe(npc)
         Float w = 0.0
         While !a.Is3DLoaded() && w < 30.0
@@ -511,10 +623,14 @@ Function SpeakerModel(Int aiTopicId, Int aiInfoId, Int aiStage, String asKey, St
         ElseIf hows[k] == "selfdisabled"
             a.Disable()
         EndIf
-        Utility.Wait(0.5)
-        Log("SKTR|P023|line|sec=S key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + a + " vt=" + a.GetVoiceType() + " how=" + hows[k] + " talker=" + talker + " dist=" + a.GetDistance(p))
-        talker.Say(tp, speakAs, inHead, p)
-        WaitTalk(talker, afMax, asKey, asVariant + "/" + hows[k], aiInfoId, aiStage)
+        Bool more = true
+        While more
+            Announce()
+            Log("SKTR|P023|line|sec=S key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + a + " vt=" + a.GetVoiceType() + " how=" + hows[k] + " talker=" + talker + " dist=" + a.GetDistance(p))
+            talker.Say(tp, speakAs, inHead, p)
+            WaitTalk(talker, afMax, asKey, asVariant + "/" + hows[k], aiInfoId, aiStage)
+            more = Again()
+        EndWhile
         If talker != a
             talker.Delete()
         EndIf
@@ -538,19 +654,23 @@ Event OnQuestInit()
     EndWhile
     Utility.Wait(SettleSeconds)
     m = Mode.GetValueInt()
+    ask = (m / 8) % 2 == 1
     Log("SKTR|P023|ready|p3d=" + p.Is3DLoaded() + " waited=" + waited + " mode=" + m)
     Utility.Wait(AmbienceSeconds)
     Log("SKTR|P023|ambience|secs=" + AmbienceSeconds)
     If m % 2 == 1
         section = "L"
+        clip = @FIRST_L@
         RunLines()
     EndIf
     If (m / 2) % 2 == 1
         section = "R"
+        clip = @FIRST_R@
         RunRefs()
     EndIf
     If (m / 4) % 2 == 1
         section = "S"
+        clip = @FIRST_S@
         RunSpeaker()
     EndIf
     Log("SKTR|DONE|P023|lines=" + lineCount)

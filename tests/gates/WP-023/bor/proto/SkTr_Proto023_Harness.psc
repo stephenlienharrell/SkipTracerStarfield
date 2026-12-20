@@ -7,7 +7,7 @@ throwaway plugin SkTr_Proto_WP023.esm that only the WP-023 sessions enable. Vani
 On the first load of a session it waits for the player's 3D and SettleSeconds more, logs 'ready', waits AmbienceSeconds
 with nothing said (the shell's ambience window: its positive control and the detector's null scores), logs 'ambience',
 then runs the sections the global Mode selects (written into the session's plugin copy by wp023_voice.py run) (bit 1 lines: every test line's first variant in order, G-26a; bit 2 references and player lines, G-26b,
-G-26c; bit 4 speaker model, G-38). Each line: a speaker actor of the line's voice type is placed 2 m in front of the
+G-26c; bit 4 speaker model, G-38; bit 8 a person paces it: a message box with Continue, Repeat and Stop after each clip). Each line: a speaker actor of the line's voice type is placed 2 m in front of the
 player (one per voice type, reused), SetOverrideVoiceType sets the line's voice type, the actor Says the line's topic
 to the player, and the harness waits until IsTalking goes true and back to false (or the line's limit). It logs facts
 only (the shell measures sound and takes captures from these lines; tools/gates/wp-023/check-evidence.mjs decides):
@@ -23,6 +23,8 @@ String Property LogName = "SkTr_Harness023" Auto Const
 Form Property Marker Auto Const
 {vanilla XMarker STAT 00003B:Starfield.esm: the 'PA with no actor' source and the far-away anchor}
 GlobalVariable Property Mode Auto Const
+Message Property NextMsg Auto Const
+{Continue (0), Repeat (1), Stop (2)}
 Bool Property QuitWhenDone = True Auto Const
 Float Property ReadyTimeout = 300.0 Auto Const
 Float Property SettleSeconds = 10.0 Auto Const
@@ -30,15 +32,40 @@ Float Property AmbienceSeconds = 8.0 Auto Const
 
 String Property PluginName = "SkTr_Proto_WP023.esm" AutoReadOnly
 Float Property GapSeconds = 1.5 AutoReadOnly
+Float Property LabelSeconds = 2.0 AutoReadOnly
 
 Actor[] speakers
 Int[] speakerIds
 Int lineCount = 0
+Int clip = 0
+Bool ask = false
+Bool stopped = false
 String section = "L"
 
 Function Log(String s)
     Debug.TraceUser(LogName, s)
     Debug.Trace("SkTr_Harness023 " + s)
+EndFunction
+
+; the clip's number and what it tests, on screen before the clip (test harness only)
+Function Announce()
+    Debug.Notification(ClipText(clip))
+    Utility.Wait(LabelSeconds)
+EndFunction
+
+; after a clip: true = play it again. Without mode bit 8 nobody is asked and the session runs on by itself
+Bool Function Again()
+    If !ask
+        Return false
+    EndIf
+    Int b = NextMsg.Show(clip as Float)
+    Log("SKTR|P023|choice|clip=" + clip + " button=" + b)
+    If b < 0
+        ; the box did not open: keep a pause so that clips stay apart
+        Utility.Wait(6.0)
+    EndIf
+    stopped = (b == 2)
+    Return b == 1
 EndFunction
 
 Actor Function Speaker(Int aiNpcId)
@@ -105,6 +132,10 @@ Function WaitTalk(ObjectReference akTalker, Float afMax, String asKey, String as
 EndFunction
 
 Function NpcLine(Int aiTopicId, Int aiInfoId, Int aiStage, String asKey, String asVariant, String asWem, Int aiVtId, String asVtPlugin, Int aiNpcId, Float afMax)
+    If stopped
+        Return
+    EndIf
+    clip += 1
     Topic tp = Game.GetFormFromFile(aiTopicId, PluginName) as Topic
     VoiceType vt = Game.GetFormFromFile(aiVtId, asVtPlugin) as VoiceType
     Actor a = Speaker(aiNpcId)
@@ -114,20 +145,36 @@ Function NpcLine(Int aiTopicId, Int aiInfoId, Int aiStage, String asKey, String 
     EndIf
     a.SetOverrideVoiceType(vt)
     Face(a, 2.0)
-    Utility.Wait(0.5)
-    Log("SKTR|P023|line|sec=" + section + " key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + a + " vt=" + a.GetVoiceType() + " how=say sex=" + a.GetLeveledActorBase().GetSex() + " dist=" + a.GetDistance(Game.GetPlayer()))
-    a.Say(tp, None, false, Game.GetPlayer())
-    WaitTalk(a, afMax, asKey, asVariant, aiInfoId, aiStage)
+    Bool more = true
+    While more
+        Announce()
+        Log("SKTR|P023|line|sec=" + section + " key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + a + " vt=" + a.GetVoiceType() + " how=say sex=" + a.GetLeveledActorBase().GetSex() + " dist=" + a.GetDistance(Game.GetPlayer()))
+        a.Say(tp, None, false, Game.GetPlayer())
+        WaitTalk(a, afMax, asKey, asVariant, aiInfoId, aiStage)
+        more = Again()
+    EndWhile
+    ; one speaker at a time: nobody else is left standing in front of the player to talk over the next clip (b20)
+    a.Disable()
+    a.Delete()
 EndFunction
 
 Function PlayerLine(Int aiTopicId, Int aiInfoId, Int aiStage, String asKey, String asVariant, String asWem, Int aiVtId, String asVtPlugin, Int aiNpcId, Float afMax)
+    If stopped
+        Return
+    EndIf
+    clip += 1
     Topic tp = Game.GetFormFromFile(aiTopicId, PluginName) as Topic
     Actor p = Game.GetPlayer()
-    Log("SKTR|P023|line|sec=" + section + " key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + p + " vt=" + p.GetVoiceType() + " how=playersay sex=" + p.GetLeveledActorBase().GetSex())
-    If tp
-        p.Say(tp, None, false, None)
-    EndIf
-    WaitTalk(p, afMax, asKey, asVariant, aiInfoId, aiStage)
+    Bool more = true
+    While more
+        Announce()
+        Log("SKTR|P023|line|sec=" + section + " key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + p + " vt=" + p.GetVoiceType() + " how=playersay sex=" + p.GetLeveledActorBase().GetSex())
+        If tp
+            p.Say(tp, None, false, None)
+        EndIf
+        WaitTalk(p, afMax, asKey, asVariant, aiInfoId, aiStage)
+        more = Again()
+    EndWhile
 EndFunction
 
 ; G-38: the same line through each remote source. near = speaker 3 m behind the player; inhead = the speaker 150 m
@@ -150,7 +197,8 @@ Function SpeakerModel(Int aiTopicId, Int aiInfoId, Int aiStage, String asKey, St
     hows[3] = "pa"
     hows[4] = "selfdisabled"
     Int k = 0
-    While k < hows.Length
+    While k < hows.Length && !stopped
+        clip += 1
         Actor a = p.PlaceActorAtMe(npc)
         Float w = 0.0
         While !a.Is3DLoaded() && w < 30.0
@@ -179,10 +227,14 @@ Function SpeakerModel(Int aiTopicId, Int aiInfoId, Int aiStage, String asKey, St
         ElseIf hows[k] == "selfdisabled"
             a.Disable()
         EndIf
-        Utility.Wait(0.5)
-        Log("SKTR|P023|line|sec=S key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + a + " vt=" + a.GetVoiceType() + " how=" + hows[k] + " talker=" + talker + " dist=" + a.GetDistance(p))
-        talker.Say(tp, speakAs, inHead, p)
-        WaitTalk(talker, afMax, asKey, asVariant + "/" + hows[k], aiInfoId, aiStage)
+        Bool more = true
+        While more
+            Announce()
+            Log("SKTR|P023|line|sec=S key=" + asKey + " v=" + asVariant + " wem=" + asWem + " stage=" + aiStage + " speaker=" + a + " vt=" + a.GetVoiceType() + " how=" + hows[k] + " talker=" + talker + " dist=" + a.GetDistance(p))
+            talker.Say(tp, speakAs, inHead, p)
+            WaitTalk(talker, afMax, asKey, asVariant + "/" + hows[k], aiInfoId, aiStage)
+            more = Again()
+        EndWhile
         If talker != a
             talker.Delete()
         EndIf
@@ -206,19 +258,23 @@ Event OnQuestInit()
     EndWhile
     Utility.Wait(SettleSeconds)
     m = Mode.GetValueInt()
+    ask = (m / 8) % 2 == 1
     Log("SKTR|P023|ready|p3d=" + p.Is3DLoaded() + " waited=" + waited + " mode=" + m)
     Utility.Wait(AmbienceSeconds)
     Log("SKTR|P023|ambience|secs=" + AmbienceSeconds)
     If m % 2 == 1
         section = "L"
+        clip = 0
         RunLines()
     EndIf
     If (m / 2) % 2 == 1
         section = "R"
+        clip = 17
         RunRefs()
     EndIf
     If (m / 4) % 2 == 1
         section = "S"
+        clip = 27
         RunSpeaker()
     EndIf
     Log("SKTR|DONE|P023|lines=" + lineCount)
@@ -227,6 +283,136 @@ Event OnQuestInit()
         Debug.QuitGame()
     EndIf
 EndEvent
+
+String Function ClipText(Int n)
+    If n == 1
+        Return "Clip 1/42: Mags - joined cut (voiced)"
+    EndIf
+    If n == 2
+        Return "Clip 2/42: Brask - joined cut (voiced)"
+    EndIf
+    If n == 3
+        Return "Clip 3/42: Patience - joined cut (voiced)"
+    EndIf
+    If n == 4
+        Return "Clip 4/42: Pell - joined cut (voiced)"
+    EndIf
+    If n == 5
+        Return "Clip 5/42: Harrow - joined cut (voiced)"
+    EndIf
+    If n == 6
+        Return "Clip 6/42: Merriday - joined cut (voiced)"
+    EndIf
+    If n == 7
+        Return "Clip 7/42: Brask - joined cut (voiced)"
+    EndIf
+    If n == 8
+        Return "Clip 8/42: Mags - joined cut, comms effect (voiced)"
+    EndIf
+    If n == 9
+        Return "Clip 9/42: Plumb - joined cut, comms effect (voiced)"
+    EndIf
+    If n == 10
+        Return "Clip 10/42: Brask - joined cut, PA effect (voiced)"
+    EndIf
+    If n == 11
+        Return "Clip 11/42: Marrick - joined cut, helmet effect (voiced)"
+    EndIf
+    If n == 12
+        Return "Clip 12/42: Agent No. 1 - trimmed cut (voiced)"
+    EndIf
+    If n == 13
+        Return "Clip 13/42: Delgado - vanilla copy (voiced)"
+    EndIf
+    If n == 14
+        Return "Clip 14/42: Harrow - link test A (voiced)"
+    EndIf
+    If n == 15
+        Return "Clip 15/42: Inevitable - comms effect (voiced)"
+    EndIf
+    If n == 16
+        Return "Clip 16/42: Inevitable - comms effect (voiced)"
+    EndIf
+    If n == 17
+        Return "Clip 17/42: Inevitable - comms effect (voiced)"
+    EndIf
+    If n == 18
+        Return "Clip 18/42: Delgado - link test B (silent last time)"
+    EndIf
+    If n == 19
+        Return "Clip 19/42: Delgado - link test A (silent last time)"
+    EndIf
+    If n == 20
+        Return "Clip 20/42: Delgado - control (meant silent)"
+    EndIf
+    If n == 21
+        Return "Clip 21/42: Harrow - link test B (silent last time)"
+    EndIf
+    If n == 22
+        Return "Clip 22/42: Harrow - vanilla copy (voiced)"
+    EndIf
+    If n == 23
+        Return "Clip 23/42: You - your own line (voiced)"
+    EndIf
+    If n == 24
+        Return "Clip 24/42: You - your own line, link test A (silent last time)"
+    EndIf
+    If n == 25
+        Return "Clip 25/42: Inevitable - link test A (silent last time)"
+    EndIf
+    If n == 26
+        Return "Clip 26/42: Inevitable - link test B (silent last time)"
+    EndIf
+    If n == 27
+        Return "Clip 27/42: Inevitable - vanilla copy (voiced)"
+    EndIf
+    If n == 28
+        Return "Clip 28/42: Mags - joined cut, from behind you (voiced)"
+    EndIf
+    If n == 29
+        Return "Clip 29/42: Mags - joined cut, in your head (silent last time)"
+    EndIf
+    If n == 30
+        Return "Clip 30/42: Mags - joined cut, in your head, hunter gone (silent last time)"
+    EndIf
+    If n == 31
+        Return "Clip 31/42: Mags - joined cut, loudspeaker, no actor (voiced)"
+    EndIf
+    If n == 32
+        Return "Clip 32/42: Mags - joined cut, speaker removed (meant silent)"
+    EndIf
+    If n == 33
+        Return "Clip 33/42: Inevitable - link test A, from behind you (silent last time)"
+    EndIf
+    If n == 34
+        Return "Clip 34/42: Inevitable - link test A, in your head (silent last time)"
+    EndIf
+    If n == 35
+        Return "Clip 35/42: Inevitable - link test A, in your head, hunter gone (silent last time)"
+    EndIf
+    If n == 36
+        Return "Clip 36/42: Inevitable - link test A, loudspeaker, no actor (silent last time)"
+    EndIf
+    If n == 37
+        Return "Clip 37/42: Inevitable - link test A, speaker removed (meant silent)"
+    EndIf
+    If n == 38
+        Return "Clip 38/42: Inevitable - vanilla copy, from behind you (voiced)"
+    EndIf
+    If n == 39
+        Return "Clip 39/42: Inevitable - vanilla copy, in your head (silent last time)"
+    EndIf
+    If n == 40
+        Return "Clip 40/42: Inevitable - vanilla copy, in your head, hunter gone (silent last time)"
+    EndIf
+    If n == 41
+        Return "Clip 41/42: Inevitable - vanilla copy, loudspeaker, no actor (voiced)"
+    EndIf
+    If n == 42
+        Return "Clip 42/42: Inevitable - vanilla copy, speaker removed (meant silent)"
+    EndIf
+    Return "Clip " + n
+EndFunction
 
 Function RunLines()
     NpcLine(0x80D, 0x80E, 10, "Mags_a1", "splice", "00230101", 0x10B2C, "Starfield.esm", 0x801, 6.9)

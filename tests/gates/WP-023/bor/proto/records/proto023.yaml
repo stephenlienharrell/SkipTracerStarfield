@@ -9,7 +9,14 @@ records:
   - kind: Global
     editorId: SkTr_P023_G_Mode
     value: 7
-    notes: harness sections to run, a bit mask (1 lines, 2 references and player, 4 speaker model); wp023_voice.py run writes the session's mode into the deployed copy
+    notes: harness sections to run, a bit mask (1 lines, 2 references and player, 4 speaker model, 8 ask Continue / Repeat / Stop after each clip); wp023_voice.py run writes the session's mode into the deployed copy
+  - kind: Message
+    editorId: SkTr_P023_MSG_Next
+    name: Voice test
+    text: "Clip %.0f has played."
+    flags: [MessageBox]
+    buttons: [Continue, Repeat, Stop]
+    notes: shown after each clip when the mode has bit 8 (a person paces the session); test harness only
   - kind: Npc
     editorId: SkTr_P023_Npc_Crimsonfleetfemale01
     name: "Mags"
@@ -113,6 +120,7 @@ records:
           - {name: LogName, type: string, value: SkTr_Harness023}
           - {name: Marker, type: object, value: "00003B:Starfield.esm"}
           - {name: Mode, type: object, value: SkTr_P023_G_Mode}
+          - {name: NextMsg, type: object, value: SkTr_P023_MSG_Next}
           - {name: QuitWhenDone, type: bool, value: true}
           - {name: ReadyTimeout, type: float, value: 300.0}
           - {name: SettleSeconds, type: float, value: 10.0}

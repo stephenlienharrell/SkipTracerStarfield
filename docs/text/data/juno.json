@@ -143,5 +143,30 @@
   "stage": 210,
   "when": "S1 (kill) epilogue device line (SJ-2 step 4)",
   "edid": "SkTr_TMLM_Device_Epilogue_S1"
+ },
+ {
+  "id": "SkTr_TXT_Juno_RedBook",
+  "cat": "juno",
+  "record": "BOOK.DESC",
+  "text": "ACCOUNT: [codename]\nOWED TO: The Crimson Fleet\n  One station (The Key) ........... see SysDef\n  Ships lost ...................... 41 (from the red book)\n  Crews lost ...................... more than I like to count\n  Interest ........................ accruing\nPAYABLE: now\n- J. Sayle, collections",
+  "d": [
+   "D212",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/juno-sayle.md:80",
+   "plan/asks/2026-12-17-story-text-questions.md:162"
+  ],
+  "quote": "ACCOUNT: [codename]",
+  "basis": "approved",
+  "title": "The red book",
+  "speaker": "Juno",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 210,
+  "edid": "SkTr_BOOK_Juno_RedBook",
+  "lines_exact": true,
+  "when": "S1 (kill): looted from Juno Sayle (SJ-2 step 4); a lore item whose Account page is her invoice (T-J3) and lists only the player",
+  "notes": "Q-17 a (Stephen 2026-12-20): the red book prints Juno's invoice (T-J3) as its Account page; same text as SkTr_TXT_Juno_Invoice. The book's display name is the source's \"the red book\"."
  }
 ]

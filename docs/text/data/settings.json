@@ -54,7 +54,7 @@
   "speaker": "device",
   "edid": "SkTr_TMLM_Settings_NotBefore",
   "when": "settings page menu item (F-04)",
-  "notes": "[milestone] values: Q-08."
+  "notes": "[milestone] values (Q-08 a, Stephen 2026-12-20): SkTr_TXT_Settings_NotBefore_Vectera, _OneSmallStep, _Level."
  },
  {
   "id": "SkTr_TXT_Settings_Pause",
@@ -301,5 +301,65 @@
   "speaker": "system",
   "edid": "SkTr_MESG_Uninstall_BlockedParts",
   "when": "pre-check: an owned ship carries one of our modules"
+ },
+ {
+  "id": "SkTr_TXT_Settings_NotBefore_Vectera",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "After leaving Vectera",
+  "d": [
+   "D54",
+   "D126"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:153",
+   "plan/01-technical-features.md:94"
+  ],
+  "quote": "after leaving vectera",
+  "basis": "approved",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_NotBefore_Vectera",
+  "when": "a value of the settings item \"Not before: [milestone]\" (F-04)",
+  "notes": "Q-08 a."
+ },
+ {
+  "id": "SkTr_TXT_Settings_NotBefore_OneSmallStep",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "After One Small Step",
+  "d": [
+   "D54",
+   "D126"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:153",
+   "plan/01-technical-features.md:94"
+  ],
+  "quote": "after one small step",
+  "basis": "approved",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_NotBefore_OneSmallStep",
+  "when": "a value of the settings item \"Not before: [milestone]\" (F-04)",
+  "notes": "Q-08 a."
+ },
+ {
+  "id": "SkTr_TXT_Settings_NotBefore_Level",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "After level [level]",
+  "d": [
+   "D54",
+   "D126"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:153",
+   "plan/01-technical-features.md:94"
+  ],
+  "quote": "after level N",
+  "basis": "adapted",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_NotBefore_Level",
+  "when": "a value of the settings item \"Not before: [milestone]\" (F-04)",
+  "notes": "Q-08 a. Stephen's \"after level N\"; [level] is the level number the player sets."
  }
 ]

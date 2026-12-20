@@ -5,9 +5,11 @@
 //   --rule cite      every row cites at least one D-ID, each a Decided row of story/decisions.md (read at run time),
 //                    and at least one source; every cited file exists (project files, or repo: paths), every cited
 //                    line is in range, and the row's quote is on its first cited line.
-//   --rule verbatim  every row marked basis "verbatim" is word-for-word in its source: each line of the text is
-//                    found in the cited line or the lines after it (normalised: markdown marks, quotes, dashes,
-//                    spacing). Rows marked "adapted", "derived" or "drafted" only need the quote (rule cite).
+//   --rule verbatim  every row marked basis "verbatim" or "approved" is word-for-word in its first source: each line
+//                    of the text is found in the cited line or the lines after it (normalised: markdown marks, quotes,
+//                    dashes, spacing). "approved" rows are drafts Stephen approved (docs/parts/WP-079/approved-*.md, his
+//                    answers in plan/asks/); they also cite the answer. Rows marked "adapted", "derived" or "drafted"
+//                    only need the quote (rule cite).
 //   --rule status    a row whose status names a question (question:Q-nn) points at a question that exists in
 //                    docs/parts/WP-079/questions-for-stephen.md.
 // Controls: --data <fixture folder> --must-flag k1,k2 --must-pass k3 (keys are row ids).
@@ -17,7 +19,7 @@ import { run, argValue, projectDir, loadRows, loadDecisions, citeLines, norm, de
 const CATS = new Set(["juno", "deal", "closing", "marrick", "merriday", "misc", "burned", "board", "mags", "minor", "dossier",
   "warnings", "quest", "betrayal", "firstmark", "callsign", "epilogue", "reward", "venator", "contact", "tells", "settings", "help"]);
 const RECORDS = new Set(["QUST.FULL", "QUST.NNAM", "QUST.CNAM", "MESG.FULL", "MESG.DESC", "BOOK.DESC", "TMLM.BODY", "TMLM.ITEM", "PERK.DESC"]);
-const BASES = new Set(["verbatim", "adapted", "derived", "drafted"]);
+const BASES = new Set(["verbatim", "approved", "adapted", "derived", "drafted"]);
 
 function questionIds(file) {
   const ids = new Set();
@@ -87,7 +89,7 @@ run(async () => {
 
   if (rule === "verbatim") {
     let n = 0;
-    for (const r of rows.filter((x) => x.basis === "verbatim")) {
+    for (const r of rows.filter((x) => x.basis === "verbatim" || x.basis === "approved")) {
       n++;
       const res = citeLines(project, r.src[0]);
       if (res.error || res.line === null) {
@@ -112,7 +114,7 @@ run(async () => {
         at = found;
       }
     }
-    notes.push("verbatim rows checked: " + n);
+    notes.push("verbatim and approved rows checked: " + n);
     return decide(argv, failures, "VERBATIM ROWS FAITHFUL", "CONTROL FLAGGED VERBATIM", notes);
   }
 

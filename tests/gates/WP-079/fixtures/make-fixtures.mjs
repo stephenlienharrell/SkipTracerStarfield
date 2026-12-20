@@ -70,11 +70,15 @@ write("cite", { "data/rows.json": [
 const vb = real("SkTr_TXT_Named_Tick_Log1");
 vb.id = "SkTr_TXT_FX_VerbatimChanged";
 vb.text = vb.text.replace("Crooked", "Straight");
-write("verbatim", { "data/rows.json": [real("SkTr_TXT_Named_Tick_Log2"), vb] });
+const av = real("SkTr_TXT_Item_ShortLeash_Flavour");
+av.id = "SkTr_TXT_FX_ApprovedChanged";
+av.text = av.text.replace("arm's length", "leg's length");
+write("verbatim", { "data/rows.json": [real("SkTr_TXT_Named_Tick_Log2"), vb, real("SkTr_TXT_Item_ShortLeash_Flavour"), av] });
 
 // status
 write("status", { "data/rows.json": [
   real("SkTr_TXT_Deal_DS1_BrokerCard"),
+  fx("SkTr_TXT_FX_StatusQ07", { status: "question:Q-07" }),
   fx("SkTr_TXT_FX_StatusQ99", { status: "question:Q-99" }),
   fx("SkTr_TXT_FX_StatusUnknown", { status: "maybe" }),
 ] });
@@ -143,6 +147,8 @@ write("d232", { "data/rows.json": [
 // d230
 write("d230", { "data/rows.json": [
   real("SkTr_TXT_FirstMark_Client1"), real("SkTr_TXT_SideClient_1"), real("SkTr_TXT_Merriday_ClientDefault"),
+  real("SkTr_TXT_FleetOutcome_RakeKilled_Client"), real("SkTr_TXT_FleetOutcome_MathisKept_Client"),
+  fx("SkTr_TXT_FX_CrewJoin", { save_keyed: true, text: "CLIENT: Rake's old crew; their crews join the hunt" }),
   fx("SkTr_TXT_FX_TwoLines", { save_keyed: true, text: "CLIENT: Crimson Fleet (private)\nREASON: Debt." }),
   fx("SkTr_TXT_FX_NoLabel", { save_keyed: true, text: "Crimson Fleet (private)" }),
   fx("SkTr_TXT_FX_Crews", { save_keyed: true, text: "CLIENT: Crimson Fleet; associate crews join the hunt" }),
@@ -216,6 +222,16 @@ rec.when = "when the betrayal applies";
 write("d227-receipt", {
   "data/rows.json": [real("SkTr_TXT_D227_DebtSlate"), rec],
   "stage-maps.json": maps.filter((m) => m.quest === "SkTr_Story_Betrayal").map((m) => ({ ...m, stages: m.stages.map((s) => ({ ...s, texts: (s.texts || []).filter((t) => t !== "SkTr_TXT_D227_Receipt") })) })),
+});
+
+// d227-pending: the debt slate still waits for review (drafted, for-review, no approval cited); the receipt is clean
+const pend = real("SkTr_TXT_D227_DebtSlate");
+pend.status = "for-review";
+pend.basis = "drafted";
+pend.src = pend.src.filter((c) => !c.startsWith("plan/asks/"));
+write("d227-pending", {
+  "data/rows.json": [pend, real("SkTr_TXT_D227_Receipt")],
+  "stage-maps.json": maps.filter((m) => m.quest === "SkTr_Story_Betrayal"),
 });
 
 // coverage

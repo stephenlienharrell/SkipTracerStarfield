@@ -6,7 +6,8 @@ WP-079 gates can check. Per Stephen's plan the stage maps live here, in the repo
 
 Source of truth stays `story/decisions.md` and the story files in the project files. Nothing here changes a
 decision; a text that no draft or decision covers is not written here but asked in
-`docs/parts/WP-079/questions-for-stephen.md`.
+`docs/parts/WP-079/questions-for-stephen.md` (all 18 answered by Stephen on 2026-12-20; the approved drafts are
+`docs/parts/WP-079/approved-2026-12-20.md`).
 
 ## Files
 
@@ -31,7 +32,7 @@ decision; a text that no draft or decision covers is not written here but asked 
 | `text`, `title`, `buttons` | what the player sees; `[token]` marks a value filled at run time |
 | `d` | the D-IDs it rests on (each a Decided row of `story/decisions.md`) |
 | `src` | sources: the first is `path:line` (project-files path, or `repo:` path) holding `quote` |
-| `basis` | `verbatim` (word for word from the source), `adapted` (source text, trimmed or re-cut for the field), `derived` (restates what the source says, no new story), `drafted` (new text a decision asks WP-079 to draft for review) |
+| `basis` | `verbatim` (word for word from the source), `approved` (word for word from a draft or answer Stephen approved: `docs/parts/WP-079/approved-2026-12-20.md` or the Q-01 drafts, with his answer in `plan/asks/2026-12-17-story-text-questions.md` "Answers" cited as well; the gate checks the wording like `verbatim`), `adapted` (source text, trimmed or re-cut for the field), `derived` (restates what the source says, no new story), `drafted` (new text a decision asks WP-079 to draft for review) |
 | `status` | absent = ready; `for-review` = drafted for Stephen's review; `question:Q-nn` = waits on that question |
 | `quest`, `stage`, `when` | where and when it shows; rows with a quest sit on that quest's stage map |
 | `speaker` | who it is from: `journal`, `device`, `system`, `board`, `handler`, `Broker` or a character (their slate or note; spoken lines are never here, they are in `docs/dialogue-index.csv`) |
@@ -45,7 +46,11 @@ decision; a text that no draft or decision covers is not written here but asked 
 |---|---|
 | `[codename]` | the player's codename: the vanilla *Starjacker* callsign, the one picked from Mags at *Buy-In*, or `Unknown` (D160, D220) |
 | `[callsign 1]` .. `[callsign 10]` | the ten vanilla callsigns (read in the CK, G-3) |
-| `[orbit]` | the Counting Room orbit of the player's arc (D155, D227; name: Q-02) |
+| `[orbit]` | the Counting Room orbit of the player's arc (D155, D227): WP-094 picks a non-aligned vanilla system per arc and the text prints its name (Q-02 a) |
+| `[Freestar settlement]` | the settlement the *Sworn* target works in (Q-11) |
+| `[convoy route]`, `[date - 1 day]` | the *Big Score* convoy's route, and the day before the Fleet bought it (escort captain's slate, Q-12) |
+| `[system name]` | the non-aligned system of Patience's parley (Q-13) |
+| `[level]` | the level number of the "not before" setting (Q-08) |
 | `[callsign]` | the player's callsign on Mags's Buy-In slate |
 | `[lot]`, `[warrant]`, `[hunter]`, `[name]`, `[companion]`, `[location]`, `[place]`, `[system]`, `[spaceport]`, `[amount]`, `[price]`, `[fee]`, `[time]`, `[item]`, `[side]`, `[days]`, `[parts]`, `[milestone]`, `[reward list]` | the value the script knows when the text shows |
 | `[room line]`, `[stillwater line]` | the next row (`..._RoomLine`, `..._StillwaterLine`) when its condition holds, else nothing |

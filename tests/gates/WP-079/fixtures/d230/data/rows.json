@@ -64,6 +64,67 @@
   "edid": "SkTr_BOOK_Slate_Client_Merriday_Default"
  },
  {
+  "id": "SkTr_TXT_FleetOutcome_RakeKilled_Client",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Rake's old crew, what's left of it.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:46",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "CLIENT: Rake's old crew, what's left of it.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Client_RakeKilled",
+  "when": "save-keyed (D230): Rake killed in the vanilla Fleet questline; changes the CLIENT line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_MathisKept_Client",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: A crew that wanted Mathis's seat.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:44",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "CLIENT: A crew that wanted Mathis's seat.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Client_MathisKept",
+  "when": "save-keyed (D230): Mathis kept in the vanilla Fleet questline; changes the CLIENT line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FX_CrewJoin",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Rake's old crew; their crews join the hunt",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture",
+  "save_keyed": true
+ },
+ {
   "id": "SkTr_TXT_FX_TwoLines",
   "cat": "misc",
   "record": "BOOK.DESC",

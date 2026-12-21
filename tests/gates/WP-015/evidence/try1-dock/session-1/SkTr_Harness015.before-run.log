@@ -1,0 +1,35 @@
+[12:41:58] SkTr_Harness015 log opened (PC-64)
+[12:41:58] SKTR|H015|START when=Start session=1
+[12:41:58] SKTR|H015|ready|p3d=Yes waited=0.000000
+[12:42:09] SKTR|H015|forms|aliases=10 a=FD091100 a_count=14 b=FD0A1180 b_count=4 travel=4 landing=8 mode=040011F0 program=1 pilotkw=00005627 engine=001EF0CD crew=00040CE0 npckw=00013794
+[12:42:17] SKTR|H015|space|ok=Yes how=debug_go_to_space waited=0.000000 ship=0003F7E8 aboard=Yes sit=2
+[12:42:18] SKTR|H015|spawn|ok=yes base=00054511 ref=FF01DA32 alias=Yes jumped=Yes persist=No
+[12:42:27] SKTR|H015|ship|tag=vanilla_camulus ref=FF01DA32 base=00054511 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=19502.000000 crew=225.000000 doors=0 ramps=0 cargo=360.000000 pilot=FF01DA52 pilotbase=00054512 length=352.702209
+[12:42:27] SKTR|H015|release|tag=vanilla_camulus ref=FF01DA32 released=yes
+[12:42:31] SKTR|H015|spawn|ok=yes base=FD091103 ref=FF01F503 alias=Yes jumped=Yes persist=No
+[12:42:39] SKTR|H015|ship|tag=copy_a ref=FF01F503 base=FD091103 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=19502.000000 crew=225.000000 doors=0 ramps=0 cargo=360.000000 pilot=FF01F508 pilotbase=FD091106 length=352.702209
+[12:42:39] SKTR|H015|release|tag=copy_a ref=FF01F503 released=yes
+[12:42:43] SKTR|H015|spawn|ok=yes base=FD0A1181 ref=FF01F50D alias=Yes jumped=Yes persist=No
+[12:42:52] SKTR|H015|ship|tag=copy_b ref=FF01F50D base=FD0A1181 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=19502.000000 crew=225.000000 doors=0 ramps=0 cargo=360.000000 pilot=FF01F512 pilotbase=FD0A1184 length=352.702209
+[12:42:52] SKTR|H015|release|tag=copy_b ref=FF01F50D released=yes
+[12:42:56] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF01F517 alias=Yes jumped=Yes persist=No
+[12:43:04] SKTR|H015|ship|tag=vanilla_cutter ref=FF01F517 base=0002CC6C enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=469.000000 crew=3.000000 doors=1 ramps=1 cargo=420.000000 pilot=FF01F56D pilotbase=0002CC6D length=42.959583
+[12:43:04] SKTR|H015|release|tag=vanilla_cutter ref=FF01F517 released=yes
+[12:43:08] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF01F961 alias=Yes jumped=Yes persist=No
+[12:43:17] SKTR|H015|ship|tag=cutter_a ref=FF01F961 base=FD091107 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=469.000000 crew=3.000000 doors=0 ramps=0 cargo=420.000000 pilot=FF01F964 pilotbase=FD09110A length=42.959583
+[12:43:17] SKTR|H015|release|tag=cutter_a ref=FF01F961 released=yes
+[12:43:21] SKTR|H015|spawn|ok=yes base=FD0A1185 ref=FF01F968 alias=Yes jumped=Yes persist=No
+[12:43:29] SKTR|H015|ship|tag=cutter_b ref=FF01F968 base=FD0A1185 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=469.000000 crew=3.000000 doors=0 ramps=0 cargo=420.000000 pilot=FF01F96B pilotbase=FD0A1188 length=42.959583
+[12:43:29] SKTR|H015|release|tag=cutter_b ref=FF01F968 released=yes
+[12:43:33] SKTR|H015|spawn|ok=yes base=FD091103 ref=FF01F96F alias=Yes jumped=Yes persist=No
+[12:43:34] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF01F979 alias=Yes jumped=Yes persist=No
+[12:44:44] SKTR|H015|fight|tag=copy_a ran=yes seconds=60.000000 combat=Yes target_hull_start=469.000000 target_hull_end=469.000000 target_dead=No moved=0.000000 pilot=FF01F974 pilotbase=FD091106 captain=FD091106 captain_ours=Yes
+[12:44:44] SKTR|H015|release|tag=copy_a_t ref=FF01F979 released=yes
+[12:44:44] SKTR|H015|release|tag=copy_a ref=FF01F96F released=yes
+[12:44:44] SKTR|H015|spawn|ok=yes base=FD0A1181 ref=FF01FEE3 alias=Yes jumped=Yes persist=No
+[12:44:45] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF01FEED alias=Yes jumped=Yes persist=No
+[12:45:55] SKTR|H015|fight|tag=copy_b ran=yes seconds=60.000000 combat=Yes target_hull_start=469.000000 target_hull_end=469.000000 target_dead=No moved=0.000000 pilot=FF01FEE8 pilotbase=FD0A1184 captain=FD0A1184 captain_ours=Yes
+[12:45:55] SKTR|H015|release|tag=copy_b_t ref=FF01FEED released=yes
+[12:45:55] SKTR|H015|release|tag=copy_b ref=FF01FEE3 released=yes
+[12:46:00] SKTR|H015|audit|phase=ships_end kw=0 live=0 aliases=0 persist=0 vars=0
+[12:46:00] SKTR|DONE|H015|program=Ships session=1 next=End

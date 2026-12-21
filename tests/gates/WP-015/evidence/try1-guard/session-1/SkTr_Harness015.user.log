@@ -1,0 +1,36 @@
+[12:49:10] SkTr_Harness015 log opened (PC-64)
+[12:49:10] SKTR|H015|START when=Start session=1
+[12:49:10] SKTR|H015|ready|p3d=Yes waited=0.000000
+[12:49:21] SKTR|H015|forms|aliases=10 a=FD091100 a_count=14 b=FD0A1180 b_count=4 travel=4 landing=8 mode=040011F0 program=3 pilotkw=00005627 engine=001EF0CD crew=00040CE0 npckw=00013794
+[12:49:30] SKTR|H015|space|ok=Yes how=debug_go_to_space waited=0.000000 ship=0003F7E8 aboard=Yes sit=2
+[12:49:30] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF0202E6 alias=Yes jumped=Yes persist=No
+[12:49:34] SKTR|H015|dock|tag=Docked result1=Yes docked=Yes how=Hunter home_docked_with=Yes hunter_docked_with=Yes
+[12:49:34] SKTR|H015|release|tag=Docked ref=FF0202E6 released=no why=guard
+[12:49:34] SKTR|H015|guard|case=docked step=docked can_release=No released=No
+[12:49:40] SKTR|H015|undock|tag=Docked docked=No
+[12:49:40] SKTR|H015|release|tag=Docked ref=FF0202E6 released=yes
+[12:49:40] SKTR|H015|guard|case=docked step=undocked can_release=Yes released=Yes
+[12:49:41] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF020305 alias=Yes jumped=Yes persist=No
+[12:49:41] SKTR|H015|engines|tag=Aboard engine_health=-99738.000000 av=001EF0CD
+[12:49:44] SKTR|H015|dock|tag=Aboard result1=Yes docked=Yes how=Hunter home_docked_with=Yes hunter_docked_with=Yes
+[12:49:51] SKTR|H015|board|tag=Aboard aboard=Yes ship=FF020305
+[12:49:52] SKTR|H015|release|tag=Aboard ref=FF020305 released=no why=guard
+[12:49:52] SKTR|H015|guard|case=aboard step=aboard can_release=No released=No
+[12:50:02] SKTR|H015|release|tag=Aboard ref=FF020305 released=no why=guard
+[12:50:02] SKTR|H015|guard|case=aboard step=back_home_docked can_release=No released=No
+[12:50:05] SKTR|H015|undock|tag=Aboard docked=No
+[12:50:06] SKTR|H015|release|tag=Aboard ref=FF020305 released=yes
+[12:50:06] SKTR|H015|guard|case=aboard step=undocked can_release=Yes released=Yes
+[12:50:06] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF020332 alias=Yes jumped=Yes persist=No
+[12:50:07] SKTR|H015|engines|tag=Pilot engine_health=-99738.000000 av=001EF0CD
+[12:50:10] SKTR|H015|dock|tag=Pilot result1=Yes docked=Yes how=Hunter home_docked_with=Yes hunter_docked_with=Yes
+[12:50:17] SKTR|H015|board|tag=Pilot aboard=Yes ship=FF020332
+[12:50:22] SKTR|H015|crew|tag=Pilot aboard=0 killed=0
+[12:50:22] SKTR|H015|guard|case=pilot step=seat seat=None sit=0 in_ship=Yes home=No owned=No
+[12:50:22] SKTR|H015|guard|case=pilot step=Cleanup can_release=No enabled=Yes deleted=No alias=No
+[12:50:22] SKTR|H015|guard|case=pilot step=Watchdog can_release=No enabled=Yes deleted=No alias=No
+[12:50:22] SKTR|H015|guard|case=pilot step=Shutdown can_release=No enabled=Yes deleted=No alias=No
+[12:50:23] SKTR|H015|guard|case=pilot step=after_paths enabled=Yes deleted=No cargo=777 alias=No home=No owned=No
+[12:50:23] SKTR|H015|audit|phase=guard_before_save kw=1 live=1 aliases=0 persist=0 vars=0
+[12:50:31] SKTR|H015|save|name=wp015-guard-next
+[12:50:31] SKTR|DONE|H015|program=Guard session=1 next=wp015-guard-next

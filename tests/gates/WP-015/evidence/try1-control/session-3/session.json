@@ -1,0 +1,19 @@
+{
+ "bat": "load wp015-Control-next2",
+ "exit": 0,
+ "format": "sktr-wp015-session/1",
+ "mode_sha256": "7d7c6f289249e6c99dbd1beb0aff881ce9d3233092291fb654fcc96092fbf9d7",
+ "mods": [
+  "SkTr-Proto-WP015",
+  "SkTr-Proto-WP015-Mode"
+ ],
+ "number": 5,
+ "plugins": [
+  "SkTr_Proto_WP015.esm",
+  "SkTr_Proto_WP015_Ships.esm",
+  "SkTr_Proto_WP015_Mode.esm"
+ ],
+ "program": "control",
+ "recorded_utc": "2026-12-21T22:13:17Z",
+ "session": 3
+}

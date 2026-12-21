@@ -1,0 +1,8 @@
+[14:28:11] SkTr_Harness015 log opened (PC-64)
+[14:28:11] SKTR|H015|START when=load session=2
+[14:28:11] SKTR|H015|ready|p3d=Yes waited=0.000000
+[14:28:18] SKTR|H015|save|name=wp015-guard-next
+[14:28:22] SKTR|H015|forms|aliases=10 a=FD091100 a_count=14 b=FD0A1180 b_count=4 travel=4 landing=8 mode=040011F0 program=3 pilotkw=00005627 engine=001EF0CD crew=00040CE0 npckw=00013794
+[14:28:23] SKTR|H015|guard|case=pilot step=after_load home=0003F7E8 home_is_cutter=No enabled=Yes cargo=0 owned_count=1
+[14:28:23] SKTR|H015|audit|phase=guard_after_load kw=1 live=1 aliases=0 persist=0 vars=0
+[14:28:23] SKTR|DONE|H015|program=Guard session=2 next=End

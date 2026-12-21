@@ -1,0 +1,362 @@
+{
+ "format": "sktr-wp015-answers/1",
+ "evidence": "tests/gates/WP-015/evidence",
+ "answers": {
+  "g04": {
+   "answer": "No",
+   "branch": "no copy of the Camulus spawned, flew and fought: legendary ships use the vanilla Camulus record placed with our captain (fallback in the WP-015 block)",
+   "facts": {
+    "copy_a": {
+     "spawns": true,
+     "flies": false,
+     "fights": true,
+     "ours": true,
+     "plugin": {
+      "file": "SkTr_Proto_WP015_Ships.esm",
+      "masters": [
+       "Starfield.esm"
+      ],
+      "extraMasters": [],
+      "ownOnly": true,
+      "stale": 0,
+      "headerFlags": "0x401",
+      "unresolved": 0
+     },
+     "cleanFile": true
+    },
+    "copy_b": {
+     "spawns": true,
+     "flies": false,
+     "fights": true,
+     "ours": true,
+     "plugin": {
+      "file": "BlueprintShips-SkTr_Proto_WP015.esm",
+      "masters": [
+       "Starfield.esm"
+      ],
+      "extraMasters": [],
+      "ownOnly": true,
+      "stale": 0,
+      "headerFlags": "0xC01",
+      "unresolved": 0
+     },
+     "cleanFile": true
+    },
+    "vanilla_camulus": true
+   },
+   "notes": [],
+   "missing": []
+  },
+  "records": {
+   "answer": "Yes",
+   "branch": "ship records live in a plain medium master with Starfield.esm (+SFBGS003.esm) as masters: SkipTracer.esm can hold them",
+   "facts": {
+    "A": {
+     "plugin": {
+      "file": "SkTr_Proto_WP015_Ships.esm",
+      "masters": [
+       "Starfield.esm"
+      ],
+      "extraMasters": [],
+      "ownOnly": true,
+      "stale": 0,
+      "headerFlags": "0x401",
+      "unresolved": 0
+     },
+     "camulusSpawns": true,
+     "cutterSpawns": true
+    },
+    "B": {
+     "plugin": {
+      "file": "BlueprintShips-SkTr_Proto_WP015.esm",
+      "masters": [
+       "Starfield.esm"
+      ],
+      "extraMasters": [],
+      "ownOnly": true,
+      "stale": 0,
+      "headerFlags": "0xC01",
+      "unresolved": 0
+     },
+     "camulusSpawns": true,
+     "cutterSpawns": true
+    }
+   },
+   "notes": [],
+   "missing": []
+  },
+  "companion": {
+   "answer": "Yes",
+   "branch": "BlueprintShips-SkTr_Proto_WP015.esm loaded with no plugins.txt entry (auto-activates with its parent)",
+   "facts": {
+    "listedInPlugins": false,
+    "companionLoaded": true,
+    "b_count": 4
+   },
+   "notes": [],
+   "missing": []
+  },
+  "g20": {
+   "answer": "Yes",
+   "branch": "NPC ship docks (hunter), 4/4 hostile crew board the player's ship (route player), cleanup leaves nothing",
+   "facts": {
+    "docked": true,
+    "how": "hunter",
+    "boarders": 4,
+    "inside": 4,
+    "route": "player",
+    "vanillaBoarders": 0,
+    "released": true,
+    "audit": {
+     "live": 0,
+     "aliases": 0
+    }
+   },
+   "notes": [],
+   "missing": []
+  },
+  "guard": {
+   "answer": "Yes",
+   "branch": "CanReleaseShip holds while docked, aboard and piloting; cleanup, watchdog and shutdown leave a player-held ship (cargo kept) through save/load",
+   "facts": {
+    "checks": {
+     "docked_while_docked": true,
+     "docked_after_undock": true,
+     "aboard_inside": true,
+     "aboard_back_home_docked": true,
+     "aboard_after_undock": true,
+     "pilot_seated": true,
+     "pilot_cleanup_left_alone": true,
+     "pilot_watchdog_left_alone": true,
+     "pilot_shutdown_left_alone": true,
+     "pilot_after_paths": true,
+     "after_load_ship_kept": true
+    },
+    "seat": {
+     "case": "pilot",
+     "step": "seat",
+     "seat": "none",
+     "sit": "0",
+     "in_ship": "yes",
+     "home": "no",
+     "owned": "no"
+    },
+    "after_load": {
+     "case": "pilot",
+     "step": "after_load",
+     "home": "0003F7E8",
+     "home_is_cutter": "no",
+     "enabled": "yes",
+     "cargo": "0",
+     "owned_count": "1"
+    }
+   },
+   "notes": [],
+   "missing": []
+  },
+  "g13": {
+   "answer": "No",
+   "branch": "boarded 8/10; travel 3/5; dev minus vanilla 174640 B > 100 KB",
+   "facts": {
+    "cycles": 50,
+    "cyclesOk": 50,
+    "boarded": 8,
+    "dirtyAudits": [],
+    "travelOk": 3,
+    "travelLines": 5,
+    "loads": 4,
+    "sizes": {
+     "soak_b1": 1603376,
+     "soak_b5": 1805152,
+     "control_b1": 1498320,
+     "control_b5": 1630512,
+     "devMinusVanilla": 174640,
+     "growthOverControl": 69584,
+     "limit": 102400
+    }
+   },
+   "notes": [],
+   "missing": []
+  },
+  "probe": {
+   "answer": "Partial",
+   "branch": "counter recorded, 4 drops (reuse after load): TP-19 records the values, the audit must not rely on monotonic IDs",
+   "facts": {
+    "probes": 55,
+    "valid": 55,
+    "first": "FF020566",
+    "last": "FF03BAE6",
+    "drops": 4,
+    "growth": 112000
+   },
+   "notes": [],
+   "missing": []
+  },
+  "long": {
+   "answer": null,
+   "branch": "",
+   "facts": {},
+   "notes": [],
+   "missing": [
+    "long/session-1 user log",
+    "sizes.json long (needs the LONG save from WP-009a)"
+   ]
+  },
+  "g60": {
+   "answer": "No",
+   "branch": "round 2: persistent refs not the same after load; round 3: persistent refs not the same after load; round 4: persistent refs not the same after load",
+   "facts": {
+    "rounds": 20,
+    "bad": [
+     "round 2: persistent refs not the same after load",
+     "round 3: persistent refs not the same after load",
+     "round 4: persistent refs not the same after load",
+     "round 5: persistent refs not the same after load",
+     "round 6: persistent refs not the same after load",
+     "round 7: persistent refs not the same after load",
+     "round 8: persistent refs not the same after load",
+     "round 9: persistent refs not the same after load",
+     "round 10: persistent refs not the same after load",
+     "round 11: persistent refs not the same after load"
+    ],
+    "badCount": 19,
+    "aboard": {
+     "count": "0",
+     "bases": "",
+     "pilot": "FF017FF1",
+     "pilotbase": "FD09110A"
+    },
+    "captain": {
+     "placed": "no",
+     "seat": "none",
+     "base": "FD09110A"
+    },
+    "captainKilled": null,
+    "swap": {
+     "round": "11",
+     "from": "FF018CCE",
+     "to": "FF018CD0",
+     "a_disabled": "yes"
+    },
+    "endAudit": {
+     "phase": "g60_end",
+     "kw": "2",
+     "live": "0",
+     "aliases": "0",
+     "persist": "0",
+     "vars": "0"
+    }
+   },
+   "notes": [],
+   "missing": []
+  },
+  "g61": {
+   "answer": "No",
+   "branch": "no landing 150-300 m from the player: fallback (pre-approved N20, D223-225) crew arrive on foot with a fly-over",
+   "facts": {
+    "upm": 1,
+    "upmSource": "height",
+    "sites": [
+     {
+      "site": 0,
+      "space": "NewAtlantis",
+      "landed": true,
+      "metres": 4275,
+      "crewCloser": false,
+      "tookOff": true,
+      "reliefM": 0,
+      "settlement": false
+     },
+     {
+      "site": 1,
+      "space": "SB007TempleWorld",
+      "landed": true,
+      "metres": 4275,
+      "crewCloser": false,
+      "tookOff": true,
+      "reliefM": 0,
+      "settlement": false
+     },
+     {
+      "site": 2,
+      "space": "OEOB007World",
+      "landed": true,
+      "metres": 4275,
+      "crewCloser": false,
+      "tookOff": true,
+      "reliefM": 0,
+      "settlement": false
+     },
+     {
+      "site": 3,
+      "space": "PCMGenericLandingUndiscoveredOverlay",
+      "landed": true,
+      "metres": 4275,
+      "crewCloser": false,
+      "tookOff": true,
+      "reliefM": 0,
+      "settlement": false
+     },
+     {
+      "site": 4,
+      "space": "OEDB511World",
+      "landed": true,
+      "metres": 4275,
+      "crewCloser": false,
+      "tookOff": true,
+      "reliefM": 0,
+      "settlement": false
+     },
+     {
+      "site": 5,
+      "space": "OEDB509World",
+      "landed": true,
+      "metres": 4275,
+      "crewCloser": false,
+      "tookOff": true,
+      "reliefM": 0,
+      "settlement": false
+     },
+     {
+      "site": 6,
+      "space": "OEDB508World",
+      "landed": true,
+      "metres": 4279,
+      "crewCloser": false,
+      "tookOff": true,
+      "reliefM": 0,
+      "settlement": false
+     },
+     {
+      "site": 7,
+      "space": "DR029World",
+      "landed": true,
+      "metres": 4274,
+      "crewCloser": false,
+      "tookOff": true,
+      "reliefM": 0,
+      "settlement": false
+     }
+    ],
+    "good": 0,
+    "planets": 0,
+    "flat": false,
+    "hilly": false,
+    "settlement": false
+   },
+   "notes": [
+    "water is not decided by the harness (no swim/water query is used); it stays for the listening/visual session"
+   ],
+   "missing": []
+  },
+  "hail": {
+   "answer": null,
+   "branch": "",
+   "facts": {},
+   "notes": [],
+   "missing": [
+    "hail/session-1 user log"
+   ]
+  }
+ }
+}

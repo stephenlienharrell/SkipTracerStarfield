@@ -1,0 +1,18 @@
+COMMAND=E:\SkipTracerDev\wt-wp015\.venv\Scripts\python.exe E:\SkipTracerDev\wt-wp015\tools\pc\sktr_game.py run --id wp015-control-2 --profile SkTr-dev --user-log SkTr_Harness015 --done SKTR\|DONE\|H015\| --timeout 1800 --out E:\SkipTracerDev\wt-wp015\tests\gates\WP-015\evidence\control\session-2 --bat-line "load wp015-Control-next1" --mod SkTr-Proto-WP015 --mod SkTr-Proto-WP015-Mode --plugin SkTr_Proto_WP015.esm --plugin SkTr_Proto_WP015_Ships.esm --plugin SkTr_Proto_WP015_Mode.esm --ini Papyrus:bEnableLogging=1 --ini Papyrus:bEnableTrace=1 --ini Papyrus:bLoadDebugInformation=1 --ini General:bAlwaysActive=1 --ini General:bPauseOnAltTab=0
+EXIT=0
+mod organizer done
+bat=load wp015-Control-next1
+command=E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run -e "Starfield (dev)"
+started_utc=2026-12-21T21:57:01.797Z
+game_started_s=2.3
+done_seen_s=484.1
+game_exit_s=488.8
+finished_utc=2026-12-21T22:05:11.370Z
+exit_reason=SELF
+log_done=1
+log_pass=0
+log_fail=0
+restored_utc=2026-12-21T22:05:11.434Z
+restore_ok=yes
+overwrite_after=EMPTY
+EXIT_REASON=SELF

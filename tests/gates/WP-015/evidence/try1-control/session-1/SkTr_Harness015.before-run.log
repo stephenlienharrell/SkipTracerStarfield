@@ -1,0 +1,94 @@
+[15:40:38] SkTr_Harness015 log opened (PC-64)
+[15:40:38] SKTR|H015|START when=load session=5
+[15:40:38] SKTR|H015|ready|p3d=Yes waited=0.000000
+[15:40:45] SKTR|H015|save|name=wp015-soak-next4
+[15:40:49] SKTR|H015|forms|aliases=10 a=FD091100 a_count=14 b=FD0A1180 b_count=4 travel=4 landing=8 mode=040011F0 program=4 pilotkw=00005627 engine=001EF0CD crew=00040CE0 npckw=00013794
+[15:40:53] SKTR|H015|block|program=soak block=5 start_cycle=41
+[15:40:54] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF0269C4 alias=Yes jumped=Yes persist=No
+[15:40:55] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF0269CB alias=Yes jumped=Yes persist=No
+[15:41:19] SKTR|H015|release|tag=Cycle41 ref=FF0269C4 released=yes
+[15:41:19] SKTR|H015|release|tag=Cycle41_t ref=FF0269CB released=yes
+[15:41:19] SKTR|H015|cycle|n=41 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:41:21] SKTR|H015|audit|phase=Cycle41 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:41:21] SKTR|H015|probe|phase=Cycle41 ff=FF028A5E
+[15:41:22] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF028A5F alias=Yes jumped=Yes persist=No
+[15:41:22] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF028A66 alias=Yes jumped=Yes persist=No
+[15:41:46] SKTR|H015|release|tag=Cycle42 ref=FF028A5F released=yes
+[15:41:46] SKTR|H015|release|tag=Cycle42_t ref=FF028A66 released=yes
+[15:41:46] SKTR|H015|cycle|n=42 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:41:49] SKTR|H015|audit|phase=Cycle42 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:41:49] SKTR|H015|probe|phase=Cycle42 ff=FF02A8EA
+[15:41:49] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF02A8EB alias=Yes jumped=Yes persist=No
+[15:41:50] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF02A8F2 alias=Yes jumped=Yes persist=No
+[15:42:14] SKTR|H015|release|tag=Cycle43 ref=FF02A8EB released=yes
+[15:42:14] SKTR|H015|release|tag=Cycle43_t ref=FF02A8F2 released=yes
+[15:42:14] SKTR|H015|cycle|n=43 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:42:16] SKTR|H015|audit|phase=Cycle43 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:42:16] SKTR|H015|probe|phase=Cycle43 ff=FF02BEE1
+[15:42:17] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF02BEE2 alias=Yes jumped=Yes persist=No
+[15:42:18] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF02BEE9 alias=Yes jumped=Yes persist=No
+[15:42:42] SKTR|H015|release|tag=Cycle44 ref=FF02BEE2 released=yes
+[15:42:42] SKTR|H015|release|tag=Cycle44_t ref=FF02BEE9 released=yes
+[15:42:42] SKTR|H015|cycle|n=44 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:42:44] SKTR|H015|audit|phase=Cycle44 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:42:44] SKTR|H015|probe|phase=Cycle44 ff=FF02DBB5
+[15:42:45] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF02DBB6 alias=Yes jumped=Yes persist=No
+[15:42:46] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF02DBBD alias=Yes jumped=Yes persist=No
+[15:43:06] SKTR|H015|engines|tag=Cycle45 engine_health=-99738.000000 av=001EF0CD
+[15:43:10] SKTR|H015|dock|tag=Cycle45 result1=Yes docked=Yes how=Hunter home_docked_with=Yes hunter_docked_with=Yes
+[15:43:17] SKTR|H015|board|tag=Cycle45 aboard=Yes ship=FF02DBB6
+[15:43:22] SKTR|H015|crew|tag=Cycle45 aboard=0 killed=0
+[15:43:35] SKTR|H015|undock|tag=Cycle45 docked=No
+[15:43:39] SKTR|H015|release|tag=Cycle45 ref=FF02DBB6 released=yes
+[15:43:39] SKTR|H015|release|tag=Cycle45_t ref=FF02DBBD released=yes
+[15:43:39] SKTR|H015|cycle|n=45 spawned=yes fought=Yes boarded=Yes crew_killed=0 released=Yes
+[15:43:41] SKTR|H015|audit|phase=Cycle45 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:43:41] SKTR|H015|probe|phase=Cycle45 ff=FF02FF5F
+[15:43:42] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF02FF60 alias=Yes jumped=Yes persist=No
+[15:43:43] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF02FF67 alias=Yes jumped=Yes persist=No
+[15:44:07] SKTR|H015|release|tag=Cycle46 ref=FF02FF60 released=yes
+[15:44:07] SKTR|H015|release|tag=Cycle46_t ref=FF02FF67 released=yes
+[15:44:07] SKTR|H015|cycle|n=46 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:44:09] SKTR|H015|audit|phase=Cycle46 kw=1 live=0 aliases=0 persist=0 vars=0
+[15:44:09] SKTR|H015|probe|phase=Cycle46 ff=FF03168D
+[15:44:10] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF03168E alias=Yes jumped=Yes persist=No
+[15:44:11] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF031695 alias=Yes jumped=Yes persist=No
+[15:44:35] SKTR|H015|release|tag=Cycle47 ref=FF03168E released=yes
+[15:44:35] SKTR|H015|release|tag=Cycle47_t ref=FF031695 released=yes
+[15:44:35] SKTR|H015|cycle|n=47 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:44:37] SKTR|H015|audit|phase=Cycle47 kw=1 live=0 aliases=0 persist=0 vars=0
+[15:44:37] SKTR|H015|probe|phase=Cycle47 ff=FF033055
+[15:44:38] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF033056 alias=Yes jumped=Yes persist=No
+[15:44:39] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF03305D alias=Yes jumped=Yes persist=No
+[15:45:03] SKTR|H015|release|tag=Cycle48 ref=FF033056 released=yes
+[15:45:03] SKTR|H015|release|tag=Cycle48_t ref=FF03305D released=yes
+[15:45:03] SKTR|H015|cycle|n=48 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:45:05] SKTR|H015|audit|phase=Cycle48 kw=1 live=0 aliases=0 persist=0 vars=0
+[15:45:05] SKTR|H015|probe|phase=Cycle48 ff=FF03420B
+[15:45:06] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF03420C alias=Yes jumped=Yes persist=No
+[15:45:06] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF034213 alias=Yes jumped=Yes persist=No
+[15:45:30] SKTR|H015|release|tag=Cycle49 ref=FF03420C released=yes
+[15:45:30] SKTR|H015|release|tag=Cycle49_t ref=FF034213 released=yes
+[15:45:30] SKTR|H015|cycle|n=49 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:45:33] SKTR|H015|audit|phase=Cycle49 kw=1 live=0 aliases=0 persist=0 vars=0
+[15:45:33] SKTR|H015|probe|phase=Cycle49 ff=FF035D91
+[15:45:33] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF035D92 alias=Yes jumped=Yes persist=No
+[15:45:34] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF035D9A alias=Yes jumped=Yes persist=No
+[15:45:55] SKTR|H015|engines|tag=Cycle50 engine_health=-99738.000000 av=001EF0CD
+[15:45:58] SKTR|H015|dock|tag=Cycle50 result1=Yes docked=Yes how=Hunter home_docked_with=Yes hunter_docked_with=Yes
+[15:46:05] SKTR|H015|board|tag=Cycle50 aboard=Yes ship=FF035D92
+[15:46:10] SKTR|H015|crew|tag=Cycle50 aboard=0 killed=0
+[15:46:24] SKTR|H015|undock|tag=Cycle50 docked=No
+[15:46:28] SKTR|H015|release|tag=Cycle50 ref=FF035D92 released=yes
+[15:46:28] SKTR|H015|release|tag=Cycle50_t ref=FF035D9A released=yes
+[15:46:28] SKTR|H015|cycle|n=50 spawned=yes fought=Yes boarded=Yes crew_killed=0 released=Yes
+[15:46:30] SKTR|H015|audit|phase=Cycle50 kw=1 live=0 aliases=0 persist=0 vars=0
+[15:46:30] SKTR|H015|probe|phase=Cycle50 ff=FF038856
+[15:46:56] SKTR|H015|travel|block=5 ok=No dest=000B214D idx=0 loc_changed=No in_space=No
+[15:47:57] SKTR|H015|audit|phase=soak_measure_b5 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:47:57] SKTR|H015|probe|phase=soak_measure_b5 ff=FF03BAE6
+[15:48:05] SKTR|H015|save|name=wp015-soak-b5-m1
+[15:48:15] SKTR|H015|save|name=wp015-soak-b5-m2
+[15:48:25] SKTR|H015|save|name=wp015-soak-b5-m3
+[15:48:27] SKTR|H015|measure|program=soak block=5 cycle=50 saves=3
+[15:48:27] SKTR|DONE|H015|program=soak session=5 next=End

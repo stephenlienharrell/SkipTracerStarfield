@@ -170,9 +170,13 @@ def next_save(user_log_text: str, program: str) -> str | None:
     """The save the harness named in its DONE line for this program ("end" or no DONE line: None)."""
     found = None
     for m in re.finditer(r"SKTR\|DONE\|H015\|program=(\S+) session=(\d+) next=(\S+)", user_log_text):
-        if m.group(1) == program:
+        if m.group(1).lower() == program.lower():  # the game may print a word in another case
             found = m.group(3)
-    return None if found in (None, "end") else found
+    if found is None or found.lower() == "end":
+        return None
+    # b23 (bor): the save named "wp015-control-next1" came back as "wp015-Control-next1" (the game folds a literal to the case
+    # it met first); Windows loads it either way, and the session check wants the lower-case name
+    return found.lower() if found.lower().startswith("wp015-") else found
 
 
 def run_capture(cmd: list, log: Path, cwd: Path = REPO) -> int:
@@ -340,7 +344,7 @@ def cmd_run(a) -> int:
         for p in out.rglob("*"):
             if p.is_file() and p.suffix.lower() in (".log", ".txt", ".md", ".json"):
                 write_text_lf(p, redact(read_text(p)))
-        logs = list(out.glob(USER_LOG + "*.log"))
+        logs = [] if (out / (USER_LOG + ".user.log")).is_file() else [p for p in out.glob(USER_LOG + "*.log") if "before-run" not in p.name]
         if logs and logs[0].name != USER_LOG + ".user.log":
             logs[0].rename(out / (USER_LOG + ".user.log"))
         log_path = out / (USER_LOG + ".user.log")

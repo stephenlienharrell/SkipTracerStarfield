@@ -1,0 +1,3 @@
+COMMAND=E:\SkipTracerDev\Tools\dotnet\dotnet.exe run --project E:\SkipTracerDev\wt-wp015\tools\gates\wp-015\ships -c Release -- mode --plan E:\SkipTracerDev\wt-wp015\tests\gates\WP-015\bor\ships\ships.plan.json --value 7 --out E:\SkipTracerDev\scratch\WP015\mode-g61
+EXIT=0
+MODE OK value=7 file=SkTr_Proto_WP015_Mode.esm

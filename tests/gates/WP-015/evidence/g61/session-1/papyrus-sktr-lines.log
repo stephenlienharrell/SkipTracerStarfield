@@ -1,0 +1,399 @@
+[14:28:42] warning: Failed to load script order file - initial load time may be slow
+[14:28:45] error: Unable to bind script TestElectrifiedWaterTriggerScript to  (001E9B90) because their base types do not match
+[14:28:45] error: Unable to bind script JS_TestScript_DeleteThis to  (0020D270) because their base types do not match
+[14:28:45] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000007) because their base types do not match
+[14:28:45] error: Unable to bind script LC088_DefensiveBatteryScript to LC088_LvlShip_DefenseBattery_Gamma (00046F61) because their base types do not match
+[14:28:45] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip02_Template (00219042) because their base types do not match
+[14:28:48] error: Unable to bind script SQ_ENV_OnHit_Burns to SQ_ENV (00248D20) because their base types do not match
+[14:28:48] error: Unable to bind script City_NA_Well01_QuestScript to City_NA_Well01 (0027071C) because their base types do not match
+[14:28:52] error: Unable to bind script OutpostShipbuilderTerminalScript to  (00299418) because their base types do not match
+[14:28:52] error: Unable to bind script dlc001:SFBGS001_ZGField_HazardEffectScript to  (0112A286) because their base types do not match
+[14:28:52] error: Unable to bind script NewScript_MP_Test to  (0103B732) because their base types do not match
+[14:28:52] error: Unable to bind script dlc001:SFBGS001_VaruunWokButtonScript to  (01158076) because their base types do not match
+[14:28:53] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
+[14:28:53] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_LvlShip_ShieldAmplifier_Destroyed (030ABD4B) because their base types do not match
+[14:28:54] error: Unable to bind script SFTA03:SFTA03_MantisSpawnScript to  (FD045BDE) because their base types do not match
+[14:28:54] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip01_Template (00255CC6) because their base types do not match
+[14:28:54] error: Unable to bind script LC088_DefensiveBatteryScript to DefensiveBattery_Laser_Template (002251EE) because their base types do not match
+[14:28:54] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip02_Template (00219042) because their base types do not match
+[14:28:58] error: Unable to bind script SFTA06:SFTA06OpenRefOnActivate to  (FD07712C) because their base types do not match
+[14:29:03] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[14:29:03] error: Unable to bind script BQ01_BarrettSceneBackupScript to alias Barrett on quest COM_Quest_Barrett_Q02 (00002FAE) because their base types do not match
+[14:29:03] warning: Property RewardAmount on script COM_CoraBookRemovalScript attached to alias Cora on quest COM_Companion_SamCoe_CoraCoe_Handler (00187BF1) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property iStageToSet on script RI07_OperatingTableAliasScript attached to alias InternalNeuroampCase on quest RI07 (0018B718) cannot be initialized because the script no longer contains that property
+[14:29:03] error: Unable to bind script MQ305PlayerShipPilotSeatScript to alias PlayerShipPilotSeat on quest MQ305 (0024EF9C) because their base types do not match
+[14:29:03] error: Unable to bind script SQ_GenericCrewAliasScript to alias SpawnedGenericCrew on quest SQ_Crew (002A567D) because their base types do not match
+[14:29:03] error: Property StorageContainer on script dlc001:SFBGS001_Z03_HoarderScript attached to alias Trash on quest SFBGS001_VkaiZ03b (01040788) cannot be bound because  (0103E178) is not the right type
+[14:29:03] warning: Property SFBGS001LC60Int02 on script dlc001:SFBGS001_MQIN_FollowerWaitScript attached to alias Player on quest SFBGS001_MQIN (0110AAD5) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property JemisonOrbit on script SFBGS00D:SSFL_SE_EC07_PlayerAliasScript attached to alias Player on quest SFFL_SE_EC07 (0205CE32) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property iStageToSet on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property myQuest on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[14:29:03] error: Unable to bind script SFTA03:SFTA03_ZeroGDeathScript to alias Mantis on quest sfta03 (FD0421BE) because their base types do not match
+[14:29:03] error: Property CombatTargets on script bescript attached to SFFL_BE_RS03 (02070178) cannot be bound because <nullptr alias> (51) on quest SFFL_BE_RS03 (02070178) is not the right type
+[14:29:03] warning: Property MQ305Delay on script SFBGS00D:SQ_StarbornContainerScript attached to SQ_StarbornContainer (020522D4) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property iResetStage on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property MajorQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property AllQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[14:29:03] error: Property HailingShip on script SEScript attached to SFFL_SE_RS03 (02080D2E) cannot be bound because <nullptr alias> (38) on quest SFFL_SE_RS03 (02080D2E) is not the right type
+[14:29:03] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to AndrejaREF (000059A9) cannot be initialized because the script no longer contains that property
+[14:29:03] error: Property StopFollowConditions on script DefaultFollowerToggleQuestScript attached to FFCydoniaZ05 (000D6927) cannot be bound because  (000E6F6F) is not the right type
+[14:29:03] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to BarrettREF (00005788) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to SarahMorganREF (00005986) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property VendorContainerKeyword01 on script sq_groups_questscript attached to SQ_Groups (001A9565) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[14:29:03] error: Struct variable of property ChangeLocationStages on script defaultquestchangelocationscript attached to SFFL_SE_KT01_MoldBlobs (02063A89) cannot be bound because <nullptr alias> (97) on quest SFFL_SE_KT01_MoldBlobs (02063A89) is not the right type
+[14:29:03] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property PlayerAllyFaction on script SFBGS050:SecretDoorAutoTrigger attached to SecretDoor_AutomaticTrigger (03071FE3) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[14:29:03] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_01 (010D262B) is not the right type
+[14:29:03] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr form> (0112A290) is not the right type
+[14:29:03] warning: Property SFBGS001_WwiseEvent_QST_MQ06_VortexGate_Burst on script dlc001:sfbgs001lc06questscript attached to SFBGS001LC06 (0101D3C6) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property CF03 on script CFSD01_QuestScript attached to CFSD01 (001E8E2A) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[14:29:03] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[14:29:03] error: Property SFBGS001MasterQuest_KillAtBlack on script dlc001:sfbgs001masterquestscript attached to SFBGS001MasterQuest (0100081B) cannot be bound because  (01001CD5) is not the right type
+[14:29:03] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_00 (010D2626) is not the right type
+[14:29:03] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr form> (0112A294) is not the right type
+[14:29:03] warning: Property SFFL_MS01_CrimeDialogue_Vote on script SFBGS00D:SFFL_MS01_QuestScript attached to SFFL_MS01_Quest (0202123F) cannot be initialized because the script no longer contains that property
+[14:29:03] error: Property SceneScientistMarker on script SFBGS050:SFTER_MS02QuestScript attached to SFTER_MS02 (03043828) cannot be bound because <nullptr form> (03061715) is not the right type
+[14:29:03] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local (010D2623) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local (010D2623) is not the right type
+[14:29:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[14:29:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[14:29:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[14:29:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[14:29:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[14:29:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[14:29:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[14:29:16] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[14:29:16] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[14:29:16] error:  (00055F2D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F2C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F23): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F29): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F25): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F20): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F22): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F28): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F21): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F2F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F2E): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F24): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F27): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F26): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F33): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F1F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F32): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F2B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F2A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F30): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F31): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F0D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F0C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F1B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F1A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F12): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F13): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F0A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F0B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F0E): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F16): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F17): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F0F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F1C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F1D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F18): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F19): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F14): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F15): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F10): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error:  (00055F11): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:16] error: Cannot call Enable() on a None object, aborting function call
+[14:29:16] warning: Assigning None to a non-object variable named "::temp10"
+[14:29:16] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[14:29:16] error: Cannot call Enable() on a None object, aborting function call
+[14:29:16] warning: Assigning None to a non-object variable named "::temp10"
+[14:29:16] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[14:29:16] error: Cannot call Enable() on a None object, aborting function call
+[14:29:16] warning: Assigning None to a non-object variable named "::temp10"
+[14:29:16] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[14:29:16] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
+[14:29:16] error: Cannot call AssignButtonName() on a None object, aborting function call
+[14:29:17] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
+[14:29:17] error: Cannot call AssignButtonName() on a None object, aborting function call
+[14:29:17] error:  (FF0154A3): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[14:29:17] error:  (FF01549F): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[14:29:18] error: Property Alias_Wilkes on script Fragments:Quests:QF_FFNewAtlantis03_000A47F2 attached to FFNewAtlantis03 (000A47F2) cannot be bound because <nullptr alias> (6) on quest FFNewAtlantis03 (000A47F2) is not the right type
+[14:29:18] error: Property Alias_Chisolm on script Fragments:Quests:QF_FFNewAtlantis03_000A47F2 attached to FFNewAtlantis03 (000A47F2) cannot be bound because <nullptr alias> (5) on quest FFNewAtlantis03 (000A47F2) is not the right type
+[14:29:18] error: Property RikuMansionIntercomIntro on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAD) is not the right type
+[14:29:18] error: Property Alias_DealerArrestFurniture on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (14) on quest sfta05 (FD0618A0) is not the right type
+[14:29:18] error: Property MansionTerrormorphIntroScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB0) is not the right type
+[14:29:18] error: Property VillaBasementOpen on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAE) is not the right type
+[14:29:18] error: Property Alias_UCSupportEnableMarker on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (116) on quest sfta05 (FD0618A0) is not the right type
+[14:29:18] error: Property MansionMinigunBoss on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB2) is not the right type
+[14:29:18] error: Property MansionTerrormorphDeadScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAF) is not the right type
+[14:29:18] error: Property RikuMansionOfficeScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB1) is not the right type
+[14:29:18] error: Property FECell on script SFTA04:Fragments:Quests:QF_SFTA04_FD010461 attached to sfta04 (FD050461) cannot be bound because <nullptr form> (FD050051) is not the right type
+[14:29:18] warning: Property Alias_ShipHatchDoor on script Fragments:Quests:QF_SE_AC01_EliteCrewEncounte_0005B4B0 attached to SE_AC01 (0005B4B0) cannot be initialized because the script no longer contains that property
+[14:29:18] warning: Property Player on script SFBGS050:Fragments:Quests:QF_SFBGS050_CommonWeaponPerk_0205E463 attached to SFBGS050_CommonWeaponPerk_Quest (0305E463) cannot be initialized because the script no longer contains that property
+[14:29:19] error: Cannot call Is3DLoaded() on a None object, aborting function call
+[14:29:19] warning: Assigning None to a non-object variable named "::temp1"
+[14:29:19] error: Cannot call GetBaseObject() on a None object, aborting function call
+[14:29:19] error:  (FF01C25E): is not a map marker.
+[14:29:19] error: None: is not a valid inventory item.
+[14:29:19] error: Cannot call GetSize() on a None object, aborting function call
+[14:29:19] warning: Assigning None to a non-object variable named "::temp21"
+[14:29:19] error:  (FF01C25E): is not a map marker.
+[14:29:19] error: None: is not a valid inventory item.
+[14:29:19] error: EminMacarREF (0029A5F6): cannot enable an object with an enable state parent.
+[14:29:19] error:  (FF01C25E): is not a map marker.
+[14:29:19] error: None: is not a valid inventory item.
+[14:29:19] error: "LooksMenu" is not a valid menu name.
+[14:29:19] error:  (FF01C25E): is not a map marker.
+[14:29:19] error: Cannot register for an event from a None object
+[14:29:19] error:  (0024D02A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[14:29:19] error: Cannot calculate distance between and object and None
+[14:29:19] error:  (0016E1D6): cannot be moved to a None object's location.
+[14:29:19] error:  (0024D02F): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[14:29:19] error: Cannot calculate distance between and object and None
+[14:29:19] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[14:29:19] warning: Assigning None to a non-object variable named "::temp30"
+[14:29:19] error:  (000D87A3): cannot be moved to a None object's location.
+[14:29:19] error: Cannot call AllowPCDialogue() on a None object, aborting function call
+[14:29:19] error: Cannot call IsInLocation() on a None object, aborting function call
+[14:29:19] warning: Assigning None to a non-object variable named "::temp84"
+[14:29:19] error: Cannot calculate distance between and object and None
+[14:29:20] error:  (0015CF3C): cannot be moved to a None object's location.
+[14:29:20] error:  (0024D02B): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[14:29:20] error:  (0024D02E): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[14:29:20] error:  (0024D02D): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[14:29:20] error: Cannot calculate distance between and object and None
+[14:29:20] error:  (00064EEA): cannot be moved to a None object's location.
+[14:29:20] error: Cannot calculate distance between and object and None
+[14:29:20] error: Cannot call SetValue() on a None object, aborting function call
+[14:29:20] error: Cannot call AddKeyword() on a None object, aborting function call
+[14:29:20] error: Cannot call AddKeyword() on a None object, aborting function call
+[14:29:20] error: ShipServices_ClinicRef (0014A7FF): cannot be moved to a None object's location.
+[14:29:20] error:  (0024D02C): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[14:29:20] error: Cannot register for an event from a None object
+[14:29:20] error: Cannot register for an event from a None object
+[14:29:20] error: Cannot register for an event from a None object
+[14:29:20] error: Cannot calculate distance between and object and None
+[14:29:20] error:  (001433E7): cannot be moved to a None object's location.
+[14:29:20] error: Cannot call Enable() on a None object, aborting function call
+[14:29:20] warning: Assigning None to a non-object variable named "::temp21"
+[14:29:20] SkTr_Proto015_Harness SKTR|H015|START when=Start session=1
+[14:29:21] error: Cannot call Disable() on a None object, aborting function call
+[14:29:21] SkTr_Proto015_Harness SKTR|H015|ready|p3d=Yes waited=0.000000
+[14:29:21] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[14:29:21] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[14:29:21] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[14:29:21] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[14:29:31] SkTr_Proto015_Harness SKTR|H015|forms|aliases=10 a=FD091100 a_count=14 b=FD0A1180 b_count=4 travel=4 landing=8 mode=040011F0 program=7 pilotkw=00005627 engine=001EF0CD crew=00040CE0 npckw=00013794
+[14:29:35] error:  (00055F0D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F0C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F1B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F1A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F13): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F12): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F0B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F0A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F17): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F16): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F0F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F0E): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F1D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F1C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F19): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F18): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F14): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F15): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F11): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F10): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (000383A1): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "TurnOffFull".
+[14:29:35] error:  (000383A4): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "TurnOffFull".
+[14:29:35] error:  (00055F2C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F22): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F28): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F2D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F23): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F29): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F2F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F25): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F24): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F2E): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F21): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F20): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F32): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F27): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F1F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F33): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F26): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F2A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F31): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F2B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:35] error:  (00055F30): model was not loaded when we tried to play an animation on it (but it was disabled).
+[14:29:37] error:  (0024D02F): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[14:29:47] SkTr_Proto015_Harness SKTR|H015|g61|site=0 ref=00219339 at_site=Yes space=No marker_base=0017DE66
+[14:29:47] SkTr_Proto015_Harness SKTR|H015|g61|units player_h=1.800001 upm=1.000000 source=Height
+[14:29:47] SkTr_Proto015_Harness SKTR|H015|g61|cand site=0 d=200.000092 ang=0 real=200.364136 dz=-6.799500 can=Yes
+[14:30:24] SkTr_Proto015_Harness SKTR|H015|g61|land site=0 started=Yes landed=Yes waited=0.000000 dist=4274.882324 ship_dz=2671.680908 ramps=0 p3d=Yes
+[14:30:44] SkTr_Proto015_Harness SKTR|H015|g61|crew site=0 placed=Yes dist_start=4274.882324 dist_after=4274.882324 closer=No
+[14:30:45] SkTr_Proto015_Harness SKTR|H015|g61|takeoff site=0 airborne=Yes waited=0.000000
+[14:30:45] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.TryLanding() - "SkTr_Proto015_Harness.psc" Line 1326
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1275
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:30:45] SkTr_Proto015_Harness SKTR|H015|release|tag=g61 ref=FF0210DF released=yes
+[14:30:45] SkTr_Proto015_Harness SKTR|H015|g61|site=0 done landed=Yes tries=1 attempts=1 relief=0.000000 minz=-152.288132 maxz=-152.288132
+[14:30:45] error:  (00000014): Cannot move to a ref that is in non-unique cell SkyCell(FF0124DB) since the moving ref is not already in that cell and that cell can be instanced.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1235
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:30:55] SkTr_Proto015_Harness SKTR|H015|g61|site=1 ref=0034A566 at_site=No space=No marker_base=0017DE66
+[14:30:55] SkTr_Proto015_Harness SKTR|H015|g61|units player_h=1.800001 upm=1.000000 source=Height
+[14:30:56] SkTr_Proto015_Harness SKTR|H015|g61|cand site=1 d=200.000092 ang=0 real=200.364136 dz=-6.799500 can=Yes
+[14:31:32] SkTr_Proto015_Harness SKTR|H015|g61|land site=1 started=Yes landed=Yes waited=0.000000 dist=4274.886719 ship_dz=2671.684570 ramps=0 p3d=Yes
+[14:31:53] SkTr_Proto015_Harness SKTR|H015|g61|crew site=1 placed=Yes dist_start=4274.886719 dist_after=4274.886719 closer=No
+[14:31:53] SkTr_Proto015_Harness SKTR|H015|g61|takeoff site=1 airborne=Yes waited=0.000000
+[14:31:53] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.TryLanding() - "SkTr_Proto015_Harness.psc" Line 1326
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1275
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:31:53] SkTr_Proto015_Harness SKTR|H015|release|tag=g61 ref=FF0210EB released=yes
+[14:31:53] SkTr_Proto015_Harness SKTR|H015|g61|site=1 done landed=Yes tries=1 attempts=1 relief=0.000000 minz=-152.288132 maxz=-152.288132
+[14:31:53] error:  (00000014): Cannot move to a ref that is in non-unique cell SkyCell(FF0124DD) since the moving ref is not already in that cell and that cell can be instanced.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1235
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:32:04] SkTr_Proto015_Harness SKTR|H015|g61|site=2 ref=003E4871 at_site=No space=No marker_base=0017DE66
+[14:32:04] SkTr_Proto015_Harness SKTR|H015|g61|units player_h=1.800001 upm=1.000000 source=Height
+[14:32:04] SkTr_Proto015_Harness SKTR|H015|g61|cand site=2 d=200.000092 ang=0 real=200.364136 dz=-6.799500 can=Yes
+[14:32:41] SkTr_Proto015_Harness SKTR|H015|g61|land site=2 started=Yes landed=Yes waited=0.000000 dist=4274.883789 ship_dz=2671.681885 ramps=0 p3d=Yes
+[14:33:01] SkTr_Proto015_Harness SKTR|H015|g61|crew site=2 placed=Yes dist_start=4274.883789 dist_after=4274.883789 closer=No
+[14:33:02] SkTr_Proto015_Harness SKTR|H015|g61|takeoff site=2 airborne=Yes waited=0.000000
+[14:33:02] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.TryLanding() - "SkTr_Proto015_Harness.psc" Line 1326
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1275
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:33:02] SkTr_Proto015_Harness SKTR|H015|release|tag=g61 ref=FF0210F8 released=yes
+[14:33:02] SkTr_Proto015_Harness SKTR|H015|g61|site=2 done landed=Yes tries=1 attempts=1 relief=0.000000 minz=-152.288132 maxz=-152.288132
+[14:33:02] error:  (00000014): Cannot move to a ref that is in non-unique cell SkyCell(FF0124E8) since the moving ref is not already in that cell and that cell can be instanced.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1235
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:33:12] SkTr_Proto015_Harness SKTR|H015|g61|site=3 ref=0003FC99 at_site=No space=No marker_base=0017DE66
+[14:33:12] SkTr_Proto015_Harness SKTR|H015|g61|units player_h=1.800001 upm=1.000000 source=Height
+[14:33:13] SkTr_Proto015_Harness SKTR|H015|g61|cand site=3 d=200.000092 ang=0 real=200.364136 dz=-6.799500 can=Yes
+[14:33:49] SkTr_Proto015_Harness SKTR|H015|g61|land site=3 started=Yes landed=Yes waited=0.000000 dist=4274.881836 ship_dz=2671.680908 ramps=0 p3d=Yes
+[14:34:10] SkTr_Proto015_Harness SKTR|H015|g61|crew site=3 placed=Yes dist_start=4274.881836 dist_after=4274.881836 closer=No
+[14:34:10] SkTr_Proto015_Harness SKTR|H015|g61|takeoff site=3 airborne=Yes waited=0.000000
+[14:34:10] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.TryLanding() - "SkTr_Proto015_Harness.psc" Line 1326
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1275
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:34:10] SkTr_Proto015_Harness SKTR|H015|release|tag=g61 ref=FF021106 released=yes
+[14:34:10] SkTr_Proto015_Harness SKTR|H015|g61|site=3 done landed=Yes tries=1 attempts=1 relief=0.000000 minz=-152.288132 maxz=-152.288132
+[14:34:10] error:  (00000014): Cannot move to a ref that is in non-unique cell SkyCell(FF0124EB) since the moving ref is not already in that cell and that cell can be instanced.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1235
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:34:21] SkTr_Proto015_Harness SKTR|H015|g61|site=4 ref=00311772 at_site=No space=No marker_base=0017DE66
+[14:34:21] SkTr_Proto015_Harness SKTR|H015|g61|units player_h=1.800001 upm=1.000000 source=Height
+[14:34:21] SkTr_Proto015_Harness SKTR|H015|g61|cand site=4 d=200.000092 ang=0 real=200.364136 dz=-6.799500 can=Yes
+[14:34:58] SkTr_Proto015_Harness SKTR|H015|g61|land site=4 started=Yes landed=Yes waited=0.000000 dist=4274.884766 ship_dz=2671.676025 ramps=0 p3d=Yes
+[14:35:18] SkTr_Proto015_Harness SKTR|H015|g61|crew site=4 placed=Yes dist_start=4274.884766 dist_after=4274.884766 closer=No
+[14:35:18] SkTr_Proto015_Harness SKTR|H015|g61|takeoff site=4 airborne=Yes waited=0.000000
+[14:35:19] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.TryLanding() - "SkTr_Proto015_Harness.psc" Line 1326
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1275
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:35:19] SkTr_Proto015_Harness SKTR|H015|release|tag=g61 ref=FF021114 released=yes
+[14:35:19] SkTr_Proto015_Harness SKTR|H015|g61|site=4 done landed=Yes tries=1 attempts=1 relief=0.000000 minz=-152.288132 maxz=-152.288132
+[14:35:19] error:  (00000014): Cannot move to a ref that is in non-unique cell SkyCell(FF0124EE) since the moving ref is not already in that cell and that cell can be instanced.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1235
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:35:29] SkTr_Proto015_Harness SKTR|H015|g61|site=5 ref=002305CE at_site=No space=No marker_base=0017DE66
+[14:35:29] SkTr_Proto015_Harness SKTR|H015|g61|units player_h=1.800001 upm=1.000000 source=Height
+[14:35:29] SkTr_Proto015_Harness SKTR|H015|g61|cand site=5 d=200.000092 ang=0 real=200.364136 dz=-6.799500 can=Yes
+[14:36:06] SkTr_Proto015_Harness SKTR|H015|g61|land site=5 started=Yes landed=Yes waited=0.000000 dist=4274.880859 ship_dz=2671.683350 ramps=0 p3d=Yes
+[14:36:27] SkTr_Proto015_Harness SKTR|H015|g61|crew site=5 placed=Yes dist_start=4274.880859 dist_after=4274.880859 closer=No
+[14:36:27] SkTr_Proto015_Harness SKTR|H015|g61|takeoff site=5 airborne=Yes waited=0.000000
+[14:36:27] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.TryLanding() - "SkTr_Proto015_Harness.psc" Line 1326
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1275
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:36:27] SkTr_Proto015_Harness SKTR|H015|release|tag=g61 ref=FF021120 released=yes
+[14:36:27] SkTr_Proto015_Harness SKTR|H015|g61|site=5 done landed=Yes tries=1 attempts=1 relief=0.000000 minz=-152.288132 maxz=-152.288132
+[14:36:27] error:  (00000014): Cannot move to a ref that is in non-unique cell SkyCell(FF0124EF) since the moving ref is not already in that cell and that cell can be instanced.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1235
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:36:37] SkTr_Proto015_Harness SKTR|H015|g61|site=6 ref=0027EA30 at_site=No space=No marker_base=0017DE66
+[14:36:37] SkTr_Proto015_Harness SKTR|H015|g61|units player_h=1.800001 upm=1.000000 source=Height
+[14:36:38] SkTr_Proto015_Harness SKTR|H015|g61|cand site=6 d=200.000092 ang=0 real=200.364136 dz=-6.799500 can=Yes
+[14:37:14] SkTr_Proto015_Harness SKTR|H015|g61|land site=6 started=Yes landed=Yes waited=0.000000 dist=4278.634277 ship_dz=2671.678467 ramps=0 p3d=Yes
+[14:37:35] SkTr_Proto015_Harness SKTR|H015|g61|crew site=6 placed=Yes dist_start=4278.634277 dist_after=4278.634277 closer=No
+[14:37:35] SkTr_Proto015_Harness SKTR|H015|g61|takeoff site=6 airborne=Yes waited=0.000000
+[14:37:35] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.TryLanding() - "SkTr_Proto015_Harness.psc" Line 1326
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1275
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:37:35] SkTr_Proto015_Harness SKTR|H015|release|tag=g61 ref=FF021802 released=yes
+[14:37:36] SkTr_Proto015_Harness SKTR|H015|g61|site=6 done landed=Yes tries=1 attempts=1 relief=0.000000 minz=-152.288132 maxz=-152.288132
+[14:37:36] error:  (00000014): Cannot move to a ref that is in non-unique cell SkyCell(FF0124F0) since the moving ref is not already in that cell and that cell can be instanced.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1235
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:37:46] SkTr_Proto015_Harness SKTR|H015|g61|site=7 ref=00133662 at_site=No space=No marker_base=0017DE66
+[14:37:46] SkTr_Proto015_Harness SKTR|H015|g61|units player_h=1.800001 upm=1.000000 source=Height
+[14:37:46] SkTr_Proto015_Harness SKTR|H015|g61|cand site=7 d=200.000092 ang=0 real=200.232986 dz=-6.488785 can=Yes
+[14:38:23] SkTr_Proto015_Harness SKTR|H015|g61|land site=7 started=Yes landed=Yes waited=0.000000 dist=4274.200195 ship_dz=2671.679932 ramps=0 p3d=Yes
+[14:38:43] SkTr_Proto015_Harness SKTR|H015|g61|crew site=7 placed=Yes dist_start=4274.200195 dist_after=4274.200195 closer=No
+[14:38:44] SkTr_Proto015_Harness SKTR|H015|g61|takeoff site=7 airborne=Yes waited=0.000000
+[14:38:44] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.TryLanding() - "SkTr_Proto015_Harness.psc" Line 1326
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.LandingSite() - "SkTr_Proto015_Harness.psc" Line 1275
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunG61() - "SkTr_Proto015_Harness.psc" Line 1204
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 214
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[14:38:44] SkTr_Proto015_Harness SKTR|H015|release|tag=g61 ref=FF021AAC released=yes
+[14:38:44] SkTr_Proto015_Harness SKTR|H015|g61|site=7 done landed=Yes tries=1 attempts=1 relief=0.000000 minz=-151.977600 maxz=-151.977600
+[14:38:44] SkTr_Proto015_Harness SKTR|H015|audit|phase=g61_end kw=1 live=0 aliases=0 persist=0 vars=0
+[14:38:44] SkTr_Proto015_Harness SKTR|DONE|H015|program=g61 session=1 next=End

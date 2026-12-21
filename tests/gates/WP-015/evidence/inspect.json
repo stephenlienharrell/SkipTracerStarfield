@@ -1,0 +1,2055 @@
+{
+  "format": "sktr-wp015-inspect/1",
+  "plugins": [
+    "Starfield.esm",
+    "SFBGS003.esm",
+    "BlueprintShips-Starfield.esm"
+  ],
+  "ships": [
+    {
+      "key": "camulus",
+      "source": "054511:Starfield.esm",
+      "versions": [
+        "Starfield.esm",
+        "BlueprintShips-Starfield.esm"
+      ],
+      "winner": "BlueprintShips-Starfield.esm",
+      "base": {
+        "heldBy": "Starfield.esm",
+        "editorId": "SE_ZW15LegendaryEclipticShipBuilt_Template",
+        "components": [
+          "StoredTraversalsComponent",
+          "AddToInventoryOnDestroyComponent",
+          "AnimationGraphComponent",
+          "AttachParentArrayComponent",
+          "ExternalDataSourceComponent",
+          "ForcedLocRefTypeComponent",
+          "LinkedVoiceTypeComponent",
+          "PapyrusScriptsComponent",
+          "PathingDataComponent",
+          "PropertySheetComponent",
+          "SpaceshipAIActorComponent",
+          "SpaceshipEquipmentComponent",
+          "SpaceshipWeaponBindingsComponent",
+          "BlueprintComponent",
+          "DestructibleObjectComponent",
+          "KeywordFormComponent",
+          "ContainerComponent",
+          "FullNameComponent",
+          "ModelComponent",
+          "MagicTargetFormComponent"
+        ],
+        "blueprintItems": 249,
+        "pilot": "054512:Starfield.esm",
+        "linkOrigins": {
+          "Starfield.esm": 270
+        },
+        "linkedCells": []
+      },
+      "winnerVersion": {
+        "heldBy": "BlueprintShips-Starfield.esm",
+        "editorId": "SE_ZW15LegendaryEclipticShipBuilt_Template",
+        "components": [
+          "StoredTraversalsComponent",
+          "AddToInventoryOnDestroyComponent",
+          "AnimationGraphComponent",
+          "AttachParentArrayComponent",
+          "ExternalDataSourceComponent",
+          "ForcedLocRefTypeComponent",
+          "LinkedVoiceTypeComponent",
+          "PapyrusScriptsComponent",
+          "PathingDataComponent",
+          "PropertySheetComponent",
+          "SpaceshipAIActorComponent",
+          "SpaceshipEquipmentComponent",
+          "SpaceshipWeaponBindingsComponent",
+          "FormLinkDataComponent",
+          "BlueprintComponent",
+          "DestructibleObjectComponent",
+          "KeywordFormComponent",
+          "ContainerComponent",
+          "FullNameComponent",
+          "ModelComponent",
+          "MagicTargetFormComponent"
+        ],
+        "blueprintItems": 249,
+        "pilot": "054512:Starfield.esm",
+        "linkOrigins": {
+          "BlueprintShips-Starfield.esm": 2,
+          "Starfield.esm": 272
+        },
+        "linkedCells": [
+          {
+            "formKey": "26CDF7:BlueprintShips-Starfield.esm",
+            "keyword": "0055E9:Starfield.esm",
+            "definedIn": "BlueprintShips-Starfield.esm",
+            "heldBy": [
+              "BlueprintShips-Starfield.esm"
+            ],
+            "editorId": "BlueprintInteriorSEZW15LegendaryEclipticShipBuiltTemplate",
+            "refs": 4410,
+            "navmeshes": 1,
+            "snapLinks": 0,
+            "refLinkOrigins": {
+              "BlueprintShips-Starfield.esm": 4446,
+              "Starfield.esm": 13749
+            }
+          },
+          {
+            "formKey": "26CDF9:BlueprintShips-Starfield.esm",
+            "keyword": "00662F:Starfield.esm",
+            "definedIn": "BlueprintShips-Starfield.esm",
+            "heldBy": [
+              "BlueprintShips-Starfield.esm"
+            ],
+            "editorId": "BlueprintExteriorSEZW15LegendaryEclipticShipBuiltTemplate",
+            "refs": 6732,
+            "navmeshes": 0,
+            "snapLinks": 638,
+            "refLinkOrigins": {
+              "BlueprintShips-Starfield.esm": 9956,
+              "Starfield.esm": 21753
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "cutter",
+      "source": "02CC6C:Starfield.esm",
+      "versions": [
+        "Starfield.esm",
+        "BlueprintShips-Starfield.esm"
+      ],
+      "winner": "BlueprintShips-Starfield.esm",
+      "base": {
+        "heldBy": "Starfield.esm",
+        "editorId": "MantisShip_Template",
+        "components": [
+          "StoredTraversalsComponent",
+          "AddToInventoryOnDestroyComponent",
+          "AnimationGraphComponent",
+          "AttachParentArrayComponent",
+          "ExternalDataSourceComponent",
+          "ForcedLocRefTypeComponent",
+          "LinkedVoiceTypeComponent",
+          "PapyrusScriptsComponent",
+          "PathingDataComponent",
+          "PropertySheetComponent",
+          "SpaceshipAIActorComponent",
+          "SpaceshipEquipmentComponent",
+          "SpaceshipWeaponBindingsComponent",
+          "BlueprintComponent",
+          "DestructibleObjectComponent",
+          "KeywordFormComponent",
+          "ContainerComponent",
+          "FullNameComponent",
+          "ModelComponent",
+          "MagicTargetFormComponent"
+        ],
+        "blueprintItems": 28,
+        "pilot": "02CC6D:Starfield.esm",
+        "linkOrigins": {
+          "Starfield.esm": 60
+        },
+        "linkedCells": []
+      },
+      "winnerVersion": {
+        "heldBy": "BlueprintShips-Starfield.esm",
+        "editorId": "MantisShip_Template",
+        "components": [
+          "StoredTraversalsComponent",
+          "AddToInventoryOnDestroyComponent",
+          "AnimationGraphComponent",
+          "AttachParentArrayComponent",
+          "ExternalDataSourceComponent",
+          "ForcedLocRefTypeComponent",
+          "LinkedVoiceTypeComponent",
+          "PapyrusScriptsComponent",
+          "PathingDataComponent",
+          "PropertySheetComponent",
+          "SpaceshipAIActorComponent",
+          "SpaceshipEquipmentComponent",
+          "SpaceshipWeaponBindingsComponent",
+          "FormLinkDataComponent",
+          "BlueprintComponent",
+          "DestructibleObjectComponent",
+          "KeywordFormComponent",
+          "ContainerComponent",
+          "FullNameComponent",
+          "ModelComponent",
+          "MagicTargetFormComponent"
+        ],
+        "blueprintItems": 28,
+        "pilot": "02CC6D:Starfield.esm",
+        "linkOrigins": {
+          "BlueprintShips-Starfield.esm": 2,
+          "Starfield.esm": 62
+        },
+        "linkedCells": [
+          {
+            "formKey": "042D73:BlueprintShips-Starfield.esm",
+            "keyword": "0055E9:Starfield.esm",
+            "definedIn": "BlueprintShips-Starfield.esm",
+            "heldBy": [
+              "BlueprintShips-Starfield.esm"
+            ],
+            "editorId": "BlueprintInteriorMantisShipTemplate",
+            "refs": 891,
+            "navmeshes": 1,
+            "snapLinks": 0,
+            "refLinkOrigins": {
+              "BlueprintShips-Starfield.esm": 1173,
+              "Starfield.esm": 3197
+            }
+          },
+          {
+            "formKey": "042D75:BlueprintShips-Starfield.esm",
+            "keyword": "00662F:Starfield.esm",
+            "definedIn": "BlueprintShips-Starfield.esm",
+            "heldBy": [
+              "BlueprintShips-Starfield.esm"
+            ],
+            "editorId": "BlueprintExteriorMantisShipTemplate",
+            "refs": 1007,
+            "navmeshes": 0,
+            "snapLinks": 30,
+            "refLinkOrigins": {
+              "BlueprintShips-Starfield.esm": 1649,
+              "Starfield.esm": 3185
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "resolved": {
+    "landingMarker": {
+      "type": "Furniture",
+      "master": "Starfield.esm",
+      "editorId": "ShipLandingMarker_60m_Medium",
+      "formKey": "17DE66:Starfield.esm",
+      "forShip": "cutter",
+      "footprintMetres": 43.8,
+      "marginMetres": 10,
+      "rule": "smallest \u003E= footprint\u002Bmargin",
+      "candidates": [
+        {
+          "editorId": "ShipLandingMarker_40m_Small",
+          "metres": 40,
+          "formKey": "1D6E5E:Starfield.esm"
+        },
+        {
+          "editorId": "ShipLandingMarker_60m_Medium",
+          "metres": 60,
+          "formKey": "17DE66:Starfield.esm"
+        },
+        {
+          "editorId": "ShipLandingMarker_80m_Large",
+          "metres": 80,
+          "formKey": "007145:Starfield.esm"
+        }
+      ]
+    },
+    "engineHealth": {
+      "type": "ActorValueInformation",
+      "editorId": "ShipSystemEngineHealth",
+      "formKey": "1EF0CD:Starfield.esm"
+    },
+    "spaceshipCrew": {
+      "type": "ActorValueInformation",
+      "editorId": "SpaceshipCrew",
+      "formKey": "040CE0:Starfield.esm"
+    },
+    "actorTypeNpc": {
+      "type": "Keyword",
+      "editorId": "ActorTypeNPC",
+      "formKey": "013794:Starfield.esm"
+    },
+    "sqPlayerShip": {
+      "type": "Quest",
+      "editorId": "SQ_PlayerShip",
+      "formKey": "0174A2:Starfield.esm"
+    },
+    "linkShipLoadDoor": {
+      "type": "Keyword",
+      "editorId": "LinkShipLoadDoor",
+      "formKey": "2AC974:Starfield.esm"
+    },
+    "teleportMarkerKw": {
+      "type": "Keyword",
+      "editorId": "DynamicallyLinkedDoorTeleportMarkerKeyword",
+      "formKey": "064B00:Starfield.esm"
+    },
+    "debugGoToSpace": {
+      "type": "Quest",
+      "editorId": "DebugGoToSpaceQuest",
+      "formKey": "29C659:Starfield.esm"
+    }
+  },
+  "refsScanned": true,
+  "travel": [
+    {
+      "formKey": "104795:Starfield.esm",
+      "editorId": "LC165_AllyArrivalMarkerChainHeadRef",
+      "space": "LC165World",
+      "cell": "LC165Ext01",
+      "pos": [
+        333.2,
+        228.3,
+        153.6
+      ]
+    },
+    {
+      "formKey": "0B214D:Starfield.esm",
+      "editorId": "City_CY_Startup01_ErickArrivalMarkerRef",
+      "space": "CydoniaCity",
+      "cell": null,
+      "pos": [
+        -88.1,
+        -146.5,
+        25.6
+      ]
+    },
+    {
+      "formKey": "220F4B:Starfield.esm",
+      "editorId": "OborumIIIArrivalMarker",
+      "space": "interior",
+      "cell": "scOborumIIIOrbit",
+      "pos": [
+        0.2,
+        -374,
+        0
+      ]
+    },
+    {
+      "formKey": "208E87:Starfield.esm",
+      "editorId": "ArchimedesIIArrivalMarker",
+      "space": "interior",
+      "cell": "scArchimedesIIOrbit",
+      "pos": [
+        0.2,
+        -374,
+        0
+      ]
+    },
+    {
+      "formKey": "2BACFB:Starfield.esm",
+      "editorId": "AkilaArrivalMarker",
+      "space": "interior",
+      "cell": "scAkilaOrbit",
+      "pos": [
+        -1.5,
+        -299.4,
+        0
+      ]
+    },
+    {
+      "formKey": "220E60:Starfield.esm",
+      "editorId": "EarthArrivalMarker",
+      "space": "interior",
+      "cell": "scEarthOrbit",
+      "pos": [
+        116.9,
+        -765.1,
+        0
+      ]
+    },
+    {
+      "formKey": "24E1D7:Starfield.esm",
+      "editorId": "MarsArrivalMarker",
+      "space": "interior",
+      "cell": "scMarsOrbit",
+      "pos": [
+        205.3,
+        -1105.9,
+        194.8
+      ]
+    },
+    {
+      "formKey": "21A8C4:Starfield.esm",
+      "editorId": "JupiterArrivalMarker",
+      "space": "interior",
+      "cell": "scJupiterOrbit",
+      "pos": [
+        0.2,
+        -374,
+        0
+      ]
+    },
+    {
+      "formKey": "21A8B3:Starfield.esm",
+      "editorId": "SaturnArrivalMarker",
+      "space": "interior",
+      "cell": "scSaturnOrbit",
+      "pos": [
+        0.2,
+        -374,
+        0
+      ]
+    },
+    {
+      "formKey": "20E33E:Starfield.esm",
+      "editorId": "MaalVIIArrivalMarker",
+      "space": "interior",
+      "cell": "scMaalVIIOrbit",
+      "pos": [
+        0.2,
+        -374,
+        0
+      ]
+    },
+    {
+      "formKey": "0638EA:Starfield.esm",
+      "editorId": "JemisonArrivalMarker",
+      "space": "interior",
+      "cell": "scJemisonOrbit",
+      "pos": [
+        0.2,
+        -374,
+        230.4
+      ]
+    },
+    {
+      "formKey": "12DEE8:Starfield.esm",
+      "editorId": "NeptuneArrivalMarker",
+      "space": "interior",
+      "cell": "scNeptuneOrbit",
+      "pos": [
+        0.2,
+        -374,
+        0
+      ]
+    },
+    {
+      "formKey": "1C71AC:Starfield.esm",
+      "editorId": "LC088_VigilanceArrivalMarkerRef",
+      "space": "interior",
+      "cell": "scStationTheKey",
+      "pos": [
+        0,
+        3800,
+        350
+      ]
+    },
+    {
+      "formKey": "155E62:Starfield.esm",
+      "editorId": "MiathaArrivalMarker001",
+      "space": "interior",
+      "cell": "scMiathaOrbit",
+      "pos": [
+        0.2,
+        -374,
+        0
+      ]
+    },
+    {
+      "formKey": "07BCCE:Starfield.esm",
+      "editorId": "VenusArrivalMarker",
+      "space": "interior",
+      "cell": "scVenusOrbit",
+      "pos": [
+        -787.1,
+        -464.2,
+        0
+      ]
+    }
+  ],
+  "landing": [
+    {
+      "formKey": "219339:Starfield.esm",
+      "editorId": "NewAtlantisShipLandingMarkerNPC03",
+      "space": "NewAtlantis",
+      "cell": null,
+      "pos": [
+        -212.6,
+        -306.4,
+        93.4
+      ]
+    },
+    {
+      "formKey": "34A566:Starfield.esm",
+      "editorId": null,
+      "space": "SB007TempleWorld",
+      "cell": null,
+      "pos": [
+        143.2,
+        178.3,
+        9.8
+      ]
+    },
+    {
+      "formKey": "3E4871:Starfield.esm",
+      "editorId": null,
+      "space": "OEOB007World",
+      "cell": null,
+      "pos": [
+        74.5,
+        140,
+        28
+      ]
+    },
+    {
+      "formKey": "03FC99:Starfield.esm",
+      "editorId": null,
+      "space": "PCMGenericLandingUndiscoveredOverlay",
+      "cell": null,
+      "pos": [
+        50.2,
+        49.6,
+        3.4
+      ]
+    },
+    {
+      "formKey": "311772:Starfield.esm",
+      "editorId": null,
+      "space": "OEDB511World",
+      "cell": null,
+      "pos": [
+        51.8,
+        -52.5,
+        47.8
+      ]
+    },
+    {
+      "formKey": "2305CE:Starfield.esm",
+      "editorId": null,
+      "space": "OEDB509World",
+      "cell": null,
+      "pos": [
+        48.9,
+        -66.5,
+        9.3
+      ]
+    },
+    {
+      "formKey": "27EA30:Starfield.esm",
+      "editorId": null,
+      "space": "OEDB508World",
+      "cell": null,
+      "pos": [
+        30.6,
+        -67,
+        29.1
+      ]
+    },
+    {
+      "formKey": "133662:Starfield.esm",
+      "editorId": null,
+      "space": "DR029World",
+      "cell": null,
+      "pos": [
+        149.8,
+        -47.4,
+        4.8
+      ]
+    },
+    {
+      "formKey": "211DF5:Starfield.esm",
+      "editorId": null,
+      "space": "OEDB507World",
+      "cell": null,
+      "pos": [
+        21.4,
+        61.4,
+        9.9
+      ]
+    },
+    {
+      "formKey": "27E9A1:Starfield.esm",
+      "editorId": null,
+      "space": "OEDB506World",
+      "cell": null,
+      "pos": [
+        91.4,
+        58.6,
+        8.5
+      ]
+    },
+    {
+      "formKey": "27E985:Starfield.esm",
+      "editorId": null,
+      "space": "OEDB503World",
+      "cell": null,
+      "pos": [
+        34.1,
+        84.5,
+        12.7
+      ]
+    },
+    {
+      "formKey": "093DCD:Starfield.esm",
+      "editorId": null,
+      "space": "LandingOverlay02",
+      "cell": null,
+      "pos": [
+        48.8,
+        49.5,
+        0.5
+      ]
+    },
+    {
+      "formKey": "093DD0:Starfield.esm",
+      "editorId": null,
+      "space": "LandingOverlay03",
+      "cell": null,
+      "pos": [
+        51.9,
+        52.7,
+        13.4
+      ]
+    },
+    {
+      "formKey": "093DD2:Starfield.esm",
+      "editorId": null,
+      "space": "LandingOverlay04",
+      "cell": null,
+      "pos": [
+        51,
+        50.4,
+        4
+      ]
+    },
+    {
+      "formKey": "093DD7:Starfield.esm",
+      "editorId": null,
+      "space": "LandingOverlay05",
+      "cell": null,
+      "pos": [
+        49.9,
+        50.4,
+        4.3
+      ]
+    },
+    {
+      "formKey": "3E441A:Starfield.esm",
+      "editorId": null,
+      "space": "OEOB008World",
+      "cell": null,
+      "pos": [
+        16.7,
+        9.9,
+        9.3
+      ]
+    },
+    {
+      "formKey": "2E18A4:Starfield.esm",
+      "editorId": null,
+      "space": "OEJP033World",
+      "cell": null,
+      "pos": [
+        73.6,
+        -70.7,
+        8.7
+      ]
+    },
+    {
+      "formKey": "16D54D:Starfield.esm",
+      "editorId": null,
+      "space": "OEJP031World",
+      "cell": null,
+      "pos": [
+        33.5,
+        -1.5,
+        11.5
+      ]
+    },
+    {
+      "formKey": "239DB3:Starfield.esm",
+      "editorId": null,
+      "space": "OEJP032World",
+      "cell": null,
+      "pos": [
+        57.8,
+        62.2,
+        29.6
+      ]
+    },
+    {
+      "formKey": "2DE46E:Starfield.esm",
+      "editorId": null,
+      "space": "OEJP030World",
+      "cell": null,
+      "pos": [
+        53.6,
+        -49.2,
+        15.1
+      ]
+    },
+    {
+      "formKey": "3E4675:Starfield.esm",
+      "editorId": null,
+      "space": "OEJP029World",
+      "cell": null,
+      "pos": [
+        41.8,
+        39.7,
+        3.2
+      ]
+    },
+    {
+      "formKey": "31C2FA:Starfield.esm",
+      "editorId": null,
+      "space": "OEJM012World",
+      "cell": null,
+      "pos": [
+        40.6,
+        63.3,
+        32.7
+      ]
+    },
+    {
+      "formKey": "3E460F:Starfield.esm",
+      "editorId": null,
+      "space": "OESD015World",
+      "cell": null,
+      "pos": [
+        -44.3,
+        -15.7,
+        21
+      ]
+    },
+    {
+      "formKey": "02C14D:Starfield.esm",
+      "editorId": "HopetownLandingMarker_Player",
+      "space": "settlehopetownworld",
+      "cell": null,
+      "pos": [
+        275.3,
+        272.1,
+        7
+      ]
+    },
+    {
+      "formKey": "26A52E:Starfield.esm",
+      "editorId": null,
+      "space": "OEAF026World",
+      "cell": null,
+      "pos": [
+        48.1,
+        -50.4,
+        11.2
+      ]
+    },
+    {
+      "formKey": "212EA1:Starfield.esm",
+      "editorId": null,
+      "space": "OEJP017World",
+      "cell": null,
+      "pos": [
+        79.2,
+        79.1,
+        8
+      ]
+    },
+    {
+      "formKey": "368432:Starfield.esm",
+      "editorId": null,
+      "space": "OEJP020World",
+      "cell": null,
+      "pos": [
+        22.2,
+        47.6,
+        1.4
+      ]
+    },
+    {
+      "formKey": "344CF0:Starfield.esm",
+      "editorId": null,
+      "space": "OEAF020World",
+      "cell": null,
+      "pos": [
+        24,
+        82.4,
+        0.9
+      ]
+    },
+    {
+      "formKey": "01712A:Starfield.esm",
+      "editorId": null,
+      "space": "DR010World",
+      "cell": null,
+      "pos": [
+        -51.1,
+        -50.3,
+        35.4
+      ]
+    },
+    {
+      "formKey": "2FE141:Starfield.esm",
+      "editorId": null,
+      "space": "RL005MuybridgeWorld",
+      "cell": null,
+      "pos": [
+        -42.1,
+        -34.2,
+        22.7
+      ]
+    },
+    {
+      "formKey": "2804FA:Starfield.esm",
+      "editorId": null,
+      "space": "OEJM008World",
+      "cell": null,
+      "pos": [
+        70.8,
+        -65,
+        3.5
+      ]
+    },
+    {
+      "formKey": "04BD1C:Starfield.esm",
+      "editorId": null,
+      "space": "oedebugoverlay",
+      "cell": null,
+      "pos": [
+        52.3,
+        -52,
+        13.3
+      ]
+    },
+    {
+      "formKey": "2DF8A9:Starfield.esm",
+      "editorId": null,
+      "space": "OEKMK002SupplyMissionWorld",
+      "cell": null,
+      "pos": [
+        21.2,
+        -74.9,
+        7.8
+      ]
+    },
+    {
+      "formKey": "280D29:Starfield.esm",
+      "editorId": null,
+      "space": "OEZW009World",
+      "cell": null,
+      "pos": [
+        -35.3,
+        43.6,
+        6.4
+      ]
+    },
+    {
+      "formKey": "326BDD:Starfield.esm",
+      "editorId": null,
+      "space": "OEBB023World",
+      "cell": null,
+      "pos": [
+        -65.9,
+        57.1,
+        4.3
+      ]
+    },
+    {
+      "formKey": "32472F:Starfield.esm",
+      "editorId": null,
+      "space": "OEBB022World",
+      "cell": null,
+      "pos": [
+        13.6,
+        -55.6,
+        21.1
+      ]
+    },
+    {
+      "formKey": "16770E:Starfield.esm",
+      "editorId": null,
+      "space": "OverlayPOIBiomeCraterGrove01",
+      "cell": null,
+      "pos": [
+        151.5,
+        -49.9,
+        17.5
+      ]
+    },
+    {
+      "formKey": "158498:Starfield.esm",
+      "editorId": null,
+      "space": "OEBB021World",
+      "cell": null,
+      "pos": [
+        65.2,
+        63.7,
+        3.5
+      ]
+    },
+    {
+      "formKey": "3E48D4:Starfield.esm",
+      "editorId": null,
+      "space": "OEOB001World",
+      "cell": null,
+      "pos": [
+        153.5,
+        6,
+        2.3
+      ]
+    },
+    {
+      "formKey": "2BE013:Starfield.esm",
+      "editorId": null,
+      "space": "LC171World",
+      "cell": null,
+      "pos": [
+        32.4,
+        32.5,
+        -2.1
+      ]
+    },
+    {
+      "formKey": "38CF84:Starfield.esm",
+      "editorId": null,
+      "space": "SB010TempleWorld",
+      "cell": null,
+      "pos": [
+        -63.3,
+        121.3,
+        64.6
+      ]
+    },
+    {
+      "formKey": "34A56B:Starfield.esm",
+      "editorId": null,
+      "space": "SB015TempleWorld",
+      "cell": null,
+      "pos": [
+        127.1,
+        -34.4,
+        4.3
+      ]
+    },
+    {
+      "formKey": "34A567:Starfield.esm",
+      "editorId": null,
+      "space": "SB009TempleWorld",
+      "cell": null,
+      "pos": [
+        148.6,
+        -51.5,
+        1
+      ]
+    },
+    {
+      "formKey": "34A56A:Starfield.esm",
+      "editorId": null,
+      "space": "SB013TempleWorld",
+      "cell": null,
+      "pos": [
+        -16.3,
+        160.2,
+        4.5
+      ]
+    },
+    {
+      "formKey": "377D33:Starfield.esm",
+      "editorId": null,
+      "space": "SB014TempleWorld",
+      "cell": null,
+      "pos": [
+        157.5,
+        -48.2,
+        0.1
+      ]
+    },
+    {
+      "formKey": "34A56C:Starfield.esm",
+      "editorId": null,
+      "space": "SB016TempleWorld",
+      "cell": null,
+      "pos": [
+        -30,
+        -47,
+        3.9
+      ]
+    },
+    {
+      "formKey": "0078DD:Starfield.esm",
+      "editorId": null,
+      "space": "SB008TempleWorld",
+      "cell": null,
+      "pos": [
+        156,
+        -55.8,
+        4.8
+      ]
+    },
+    {
+      "formKey": "34A569:Starfield.esm",
+      "editorId": null,
+      "space": "SB012TempleWorld",
+      "cell": null,
+      "pos": [
+        132.5,
+        -53.5,
+        16.4
+      ]
+    },
+    {
+      "formKey": "10ADDA:Starfield.esm",
+      "editorId": null,
+      "space": "PCMGenericLandingOverlay",
+      "cell": null,
+      "pos": [
+        50.2,
+        49.6,
+        3.4
+      ]
+    },
+    {
+      "formKey": "093DC9:Starfield.esm",
+      "editorId": null,
+      "space": "LandingOverlay01",
+      "cell": null,
+      "pos": [
+        49.8,
+        51.8,
+        4.7
+      ]
+    },
+    {
+      "formKey": "136975:Starfield.esm",
+      "editorId": null,
+      "space": "RL032World",
+      "cell": null,
+      "pos": [
+        136.6,
+        -17,
+        15.1
+      ]
+    },
+    {
+      "formKey": "136C00:Starfield.esm",
+      "editorId": "LC165AdversaryLandingPadMarkerRef",
+      "space": "LC165World",
+      "cell": null,
+      "pos": [
+        204.2,
+        251,
+        160.9
+      ]
+    },
+    {
+      "formKey": "248D7E:Starfield.esm",
+      "editorId": null,
+      "space": "settleredmile",
+      "cell": null,
+      "pos": [
+        -1.5,
+        420.5,
+        13.5
+      ]
+    },
+    {
+      "formKey": "1281A8:Starfield.esm",
+      "editorId": null,
+      "space": "OEDB002World",
+      "cell": null,
+      "pos": [
+        -35.7,
+        126.6,
+        19.4
+      ]
+    },
+    {
+      "formKey": "146BF5:Starfield.esm",
+      "editorId": null,
+      "space": "SB003TempleWorld02",
+      "cell": null,
+      "pos": [
+        131.7,
+        -50.6,
+        4.6
+      ]
+    },
+    {
+      "formKey": "14B4DB:Starfield.esm",
+      "editorId": null,
+      "space": "LC028AbandonedMines",
+      "cell": null,
+      "pos": [
+        14.7,
+        93.2,
+        20
+      ]
+    },
+    {
+      "formKey": "39A3BA:Starfield.esm",
+      "editorId": null,
+      "space": "OESD018World",
+      "cell": null,
+      "pos": [
+        -11.2,
+        64,
+        27.2
+      ]
+    },
+    {
+      "formKey": "171463:Starfield.esm",
+      "editorId": null,
+      "space": "SB006TempleWorld",
+      "cell": null,
+      "pos": [
+        -51.6,
+        144.8,
+        30.9
+      ]
+    },
+    {
+      "formKey": "168F6B:Starfield.esm",
+      "editorId": null,
+      "space": "SB004TempleWorld",
+      "cell": null,
+      "pos": [
+        -43.3,
+        -57.2,
+        27.4
+      ]
+    },
+    {
+      "formKey": "173081:Starfield.esm",
+      "editorId": null,
+      "space": "SB002TempleWorld",
+      "cell": null,
+      "pos": [
+        -43.8,
+        94.9,
+        0.1
+      ]
+    },
+    {
+      "formKey": "172FCB:Starfield.esm",
+      "editorId": null,
+      "space": "SB005TempleWorld",
+      "cell": null,
+      "pos": [
+        145,
+        -45.2,
+        1.9
+      ]
+    },
+    {
+      "formKey": "168366:Starfield.esm",
+      "editorId": "Hopetown_NPCShipLandingMarkerRef008",
+      "space": "settletheeleosretreatworld",
+      "cell": null,
+      "pos": [
+        20.9,
+        114.2,
+        21.8
+      ]
+    },
+    {
+      "formKey": "09B1FD:Starfield.esm",
+      "editorId": null,
+      "space": "lc160world",
+      "cell": null,
+      "pos": [
+        -41.2,
+        39.8,
+        1.4
+      ]
+    },
+    {
+      "formKey": "184DCB:Starfield.esm",
+      "editorId": null,
+      "space": "lc133world",
+      "cell": null,
+      "pos": [
+        60,
+        129.8,
+        93.3
+      ]
+    },
+    {
+      "formKey": "2BDFD1:Starfield.esm",
+      "editorId": null,
+      "space": "LC161World",
+      "cell": null,
+      "pos": [
+        -3,
+        -25.6,
+        -50.6
+      ]
+    },
+    {
+      "formKey": "14E2FB:Starfield.esm",
+      "editorId": null,
+      "space": "LC119TheMantisLairWorld",
+      "cell": null,
+      "pos": [
+        -35,
+        23.3,
+        11.8
+      ]
+    },
+    {
+      "formKey": "31E0E6:Starfield.esm",
+      "editorId": null,
+      "space": "DR009World",
+      "cell": null,
+      "pos": [
+        -19.3,
+        -62,
+        6.7
+      ]
+    },
+    {
+      "formKey": "17C9AF:Starfield.esm",
+      "editorId": null,
+      "space": "LC132World",
+      "cell": null,
+      "pos": [
+        -19,
+        -56,
+        -22.3
+      ]
+    },
+    {
+      "formKey": "1E807A:Starfield.esm",
+      "editorId": null,
+      "space": "DR027World",
+      "cell": null,
+      "pos": [
+        55.8,
+        -56.9,
+        4.3
+      ]
+    },
+    {
+      "formKey": "280884:Starfield.esm",
+      "editorId": null,
+      "space": "OESC002World",
+      "cell": null,
+      "pos": [
+        62.4,
+        -46.8,
+        11
+      ]
+    },
+    {
+      "formKey": "1FA7F6:Starfield.esm",
+      "editorId": null,
+      "space": "DR006World03",
+      "cell": null,
+      "pos": [
+        60.6,
+        72.4,
+        5.9
+      ]
+    },
+    {
+      "formKey": "0D29E0:Starfield.esm",
+      "editorId": null,
+      "space": "LC071World",
+      "cell": null,
+      "pos": [
+        125.8,
+        104.2,
+        20.5
+      ]
+    },
+    {
+      "formKey": "19EC24:Starfield.esm",
+      "editorId": null,
+      "space": "POIJP012World",
+      "cell": null,
+      "pos": [
+        82.1,
+        119.1,
+        41.3
+      ]
+    },
+    {
+      "formKey": "19F0B3:Starfield.esm",
+      "editorId": null,
+      "space": "POIJP011World",
+      "cell": null,
+      "pos": [
+        -74.4,
+        10.1,
+        11.5
+      ]
+    },
+    {
+      "formKey": "28061F:Starfield.esm",
+      "editorId": null,
+      "space": "POIJP013World",
+      "cell": null,
+      "pos": [
+        -55.1,
+        40.4,
+        27.2
+      ]
+    },
+    {
+      "formKey": "19D4B7:Starfield.esm",
+      "editorId": null,
+      "space": "POIJP015World",
+      "cell": null,
+      "pos": [
+        -24.7,
+        -69.4,
+        3.2
+      ]
+    },
+    {
+      "formKey": "1243CB:Starfield.esm",
+      "editorId": null,
+      "space": "LC131World",
+      "cell": null,
+      "pos": [
+        249.9,
+        31.3,
+        2.1
+      ]
+    },
+    {
+      "formKey": "09092B:Starfield.esm",
+      "editorId": null,
+      "space": "OEJM006World",
+      "cell": null,
+      "pos": [
+        40,
+        -15.1,
+        17
+      ]
+    },
+    {
+      "formKey": "014EDE:Starfield.esm",
+      "editorId": null,
+      "space": "lc001world",
+      "cell": null,
+      "pos": [
+        23.2,
+        70.1,
+        112
+      ]
+    },
+    {
+      "formKey": "147801:Starfield.esm",
+      "editorId": null,
+      "space": "lc136world",
+      "cell": null,
+      "pos": [
+        -195.7,
+        -165,
+        53.6
+      ]
+    },
+    {
+      "formKey": "20AE24:Starfield.esm",
+      "editorId": null,
+      "space": "lc123world",
+      "cell": null,
+      "pos": [
+        -66.7,
+        -131.7,
+        102.4
+      ]
+    },
+    {
+      "formKey": "125427:Starfield.esm",
+      "editorId": "MQ104BBarrettDungeonLandingMarker",
+      "space": "LC127World",
+      "cell": null,
+      "pos": [
+        55.5,
+        -47.1,
+        21.2
+      ]
+    },
+    {
+      "formKey": "1C2F46:Starfield.esm",
+      "editorId": "LC124_Ship05_Landing",
+      "space": "LC124World",
+      "cell": null,
+      "pos": [
+        -7.9,
+        -56.1,
+        35.1
+      ]
+    },
+    {
+      "formKey": "22519C:Starfield.esm",
+      "editorId": null,
+      "space": "lc126world",
+      "cell": null,
+      "pos": [
+        -59.8,
+        -29.8,
+        49.9
+      ]
+    },
+    {
+      "formKey": "031662:Starfield.esm",
+      "editorId": null,
+      "space": "PCMShipLanding03",
+      "cell": null,
+      "pos": [
+        55.6,
+        55.5,
+        13.4
+      ]
+    },
+    {
+      "formKey": "0314FB:Starfield.esm",
+      "editorId": null,
+      "space": "PCMShipLanding02",
+      "cell": null,
+      "pos": [
+        48.9,
+        53.2,
+        4.8
+      ]
+    },
+    {
+      "formKey": "0314F2:Starfield.esm",
+      "editorId": null,
+      "space": "PCMShipLanding01",
+      "cell": null,
+      "pos": [
+        49.6,
+        49.7,
+        4.3
+      ]
+    },
+    {
+      "formKey": "031675:Starfield.esm",
+      "editorId": null,
+      "space": "PCMShipLanding04",
+      "cell": null,
+      "pos": [
+        58.8,
+        53,
+        16.1
+      ]
+    },
+    {
+      "formKey": "1A0CD0:Starfield.esm",
+      "editorId": null,
+      "space": "POIJP007World",
+      "cell": null,
+      "pos": [
+        20.7,
+        79.7,
+        0.8
+      ]
+    },
+    {
+      "formKey": "1583D2:Starfield.esm",
+      "editorId": null,
+      "space": "OEBB010World",
+      "cell": null,
+      "pos": [
+        21.6,
+        78.1,
+        1.7
+      ]
+    },
+    {
+      "formKey": "0B6E6B:Starfield.esm",
+      "editorId": null,
+      "space": "OEBB008World",
+      "cell": null,
+      "pos": [
+        74.9,
+        75.5,
+        3.4
+      ]
+    },
+    {
+      "formKey": "1A0DA2:Starfield.esm",
+      "editorId": null,
+      "space": "POIJP003World",
+      "cell": null,
+      "pos": [
+        18.4,
+        28.4,
+        5.4
+      ]
+    },
+    {
+      "formKey": "15836C:Starfield.esm",
+      "editorId": null,
+      "space": "OEBB004World",
+      "cell": null,
+      "pos": [
+        20.9,
+        18.6,
+        0.8
+      ]
+    },
+    {
+      "formKey": "07933A:Starfield.esm",
+      "editorId": null,
+      "space": "OEBB002World",
+      "cell": null,
+      "pos": [
+        79,
+        81.3,
+        13.1
+      ]
+    },
+    {
+      "formKey": "0B82EC:Starfield.esm",
+      "editorId": null,
+      "space": "OEBB001World",
+      "cell": null,
+      "pos": [
+        -57.8,
+        -66.1,
+        5.4
+      ]
+    },
+    {
+      "formKey": "23B8A5:Starfield.esm",
+      "editorId": "MQ207CLandingMarkerRef",
+      "space": "lc116world",
+      "cell": null,
+      "pos": [
+        -54,
+        54,
+        49.6
+      ]
+    },
+    {
+      "formKey": "1D42E7:Starfield.esm",
+      "editorId": null,
+      "space": "DR022World",
+      "cell": null,
+      "pos": [
+        -25.7,
+        -50,
+        18
+      ]
+    },
+    {
+      "formKey": "23F5C0:Starfield.esm",
+      "editorId": null,
+      "space": "RL010World",
+      "cell": null,
+      "pos": [
+        151.5,
+        152,
+        33.2
+      ]
+    },
+    {
+      "formKey": "1F8856:Starfield.esm",
+      "editorId": null,
+      "space": "LC092World",
+      "cell": null,
+      "pos": [
+        -41.7,
+        -66,
+        77.3
+      ]
+    },
+    {
+      "formKey": "06AE9D:Starfield.esm",
+      "editorId": null,
+      "space": "settleparadisoworld",
+      "cell": null,
+      "pos": [
+        -296.8,
+        -93.2,
+        82
+      ]
+    },
+    {
+      "formKey": "246BB9:Starfield.esm",
+      "editorId": null,
+      "space": "LC135World",
+      "cell": null,
+      "pos": [
+        -7.4,
+        45.9,
+        102
+      ]
+    },
+    {
+      "formKey": "13F57A:Starfield.esm",
+      "editorId": null,
+      "space": "LC179World",
+      "cell": null,
+      "pos": [
+        -60,
+        8.1,
+        3.2
+      ]
+    },
+    {
+      "formKey": "1E1928:Starfield.esm",
+      "editorId": null,
+      "space": "RL037World",
+      "cell": null,
+      "pos": [
+        152.6,
+        128.1,
+        4.8
+      ]
+    },
+    {
+      "formKey": "161063:Starfield.esm",
+      "editorId": "MQ302_EmissaryShipLanding",
+      "space": "lc017world",
+      "cell": null,
+      "pos": [
+        199.3,
+        -39.2,
+        5
+      ]
+    },
+    {
+      "formKey": "1F9844:Starfield.esm",
+      "editorId": null,
+      "space": "LC030World",
+      "cell": null,
+      "pos": [
+        98.1,
+        170.1,
+        3.8
+      ]
+    },
+    {
+      "formKey": "2639BD:Starfield.esm",
+      "editorId": null,
+      "space": "LC006World",
+      "cell": null,
+      "pos": [
+        118.2,
+        -64.5,
+        7
+      ]
+    },
+    {
+      "formKey": "168F9F:Starfield.esm",
+      "editorId": null,
+      "space": "SB001TempleWorld",
+      "cell": null,
+      "pos": [
+        -61,
+        -58.1,
+        47.8
+      ]
+    },
+    {
+      "formKey": "202370:Starfield.esm",
+      "editorId": null,
+      "space": "LC042BattleofNiira",
+      "cell": null,
+      "pos": [
+        106.8,
+        -151.8,
+        77.4
+      ]
+    },
+    {
+      "formKey": "2239D3:Starfield.esm",
+      "editorId": "RDHQShipLandingMarker",
+      "space": "LC028FreightElevatorExit",
+      "cell": null,
+      "pos": [
+        24.8,
+        32.6,
+        7
+      ]
+    },
+    {
+      "formKey": "177C80:Starfield.esm",
+      "editorId": null,
+      "space": "LC164World",
+      "cell": null,
+      "pos": [
+        42.8,
+        -59.4,
+        3.6
+      ]
+    },
+    {
+      "formKey": "27A4F8:Starfield.esm",
+      "editorId": null,
+      "space": "PCMOverlayREShip01",
+      "cell": null,
+      "pos": [
+        69,
+        63.9,
+        12.6
+      ]
+    },
+    {
+      "formKey": "1A98FD:Starfield.esm",
+      "editorId": null,
+      "space": "NeonCity",
+      "cell": null,
+      "pos": [
+        248.2,
+        -81.1,
+        290
+      ]
+    },
+    {
+      "formKey": "21E670:Starfield.esm",
+      "editorId": null,
+      "space": "akilacity",
+      "cell": null,
+      "pos": [
+        -70.7,
+        -11.4,
+        36.6
+      ]
+    },
+    {
+      "formKey": "1FE661:Starfield.esm",
+      "editorId": null,
+      "space": "DR014GarageWorldB",
+      "cell": null,
+      "pos": [
+        -59,
+        55.6,
+        14.6
+      ]
+    },
+    {
+      "formKey": "2090AD:Starfield.esm",
+      "editorId": null,
+      "space": "RL089WorldNEW",
+      "cell": null,
+      "pos": [
+        57.1,
+        -58.9,
+        12.8
+      ]
+    },
+    {
+      "formKey": "2961EB:Starfield.esm",
+      "editorId": null,
+      "space": "LC125World",
+      "cell": null,
+      "pos": [
+        65.3,
+        205.4,
+        74
+      ]
+    },
+    {
+      "formKey": "2990F8:Starfield.esm",
+      "editorId": null,
+      "space": "lc070world01",
+      "cell": null,
+      "pos": [
+        -96,
+        148,
+        32.9
+      ]
+    },
+    {
+      "formKey": "12A0DD:Starfield.esm",
+      "editorId": null,
+      "space": "SettleCrucibleWorld",
+      "cell": null,
+      "pos": [
+        158,
+        -57.4,
+        4.9
+      ]
+    },
+    {
+      "formKey": "168367:Starfield.esm",
+      "editorId": "NewHomesteadPlayerLandingMarkerRef",
+      "space": "SettleNewHomesteadWorld",
+      "cell": null,
+      "pos": [
+        150.6,
+        -93.2,
+        184.5
+      ]
+    },
+    {
+      "formKey": "27AF84:Starfield.esm",
+      "editorId": null,
+      "space": "LC024World",
+      "cell": null,
+      "pos": [
+        51.5,
+        -15.5,
+        15.1
+      ]
+    },
+    {
+      "formKey": "2147E9:Starfield.esm",
+      "editorId": "GagarinLanding_NPCLandingMarkerRef",
+      "space": "settlegagarinworld",
+      "cell": null,
+      "pos": [
+        -15.6,
+        -52,
+        30.9
+      ]
+    },
+    {
+      "formKey": "29EC87:Starfield.esm",
+      "editorId": null,
+      "space": "DR025World",
+      "cell": null,
+      "pos": [
+        -53.4,
+        51.2,
+        13.8
+      ]
+    },
+    {
+      "formKey": "2C66E6:Starfield.esm",
+      "editorId": null,
+      "space": "DefaultSpaceshipLandingOverlay",
+      "cell": null,
+      "pos": [
+        50.9,
+        49.5,
+        10.2
+      ]
+    },
+    {
+      "formKey": "025FB5:Starfield.esm",
+      "editorId": null,
+      "space": "DR018World01",
+      "cell": null,
+      "pos": [
+        76.7,
+        90.5,
+        12.9
+      ]
+    },
+    {
+      "formKey": "208B56:Starfield.esm",
+      "editorId": null,
+      "space": "RL012World",
+      "cell": null,
+      "pos": [
+        19.5,
+        133,
+        16.1
+      ]
+    },
+    {
+      "formKey": "2147BB:Starfield.esm",
+      "editorId": "SettleWaggonerFarm_NPCShipLandingMarkerRef",
+      "space": "SettleWaggonerFarm",
+      "cell": null,
+      "pos": [
+        -390,
+        -257,
+        71.5
+      ]
+    },
+    {
+      "formKey": "2B23C8:Starfield.esm",
+      "editorId": null,
+      "space": "DR023World",
+      "cell": null,
+      "pos": [
+        53.3,
+        -56.3,
+        5
+      ]
+    },
+    {
+      "formKey": "145C2F:Starfield.esm",
+      "editorId": null,
+      "space": "DR001World",
+      "cell": null,
+      "pos": [
+        49.4,
+        52.1,
+        21.2
+      ]
+    },
+    {
+      "formKey": "2B6034:Starfield.esm",
+      "editorId": null,
+      "space": "DR024World",
+      "cell": null,
+      "pos": [
+        50,
+        17,
+        20
+      ]
+    },
+    {
+      "formKey": "1F36BB:Starfield.esm",
+      "editorId": null,
+      "space": "LC062TauGourmetWorld",
+      "cell": null,
+      "pos": [
+        155.2,
+        45.4,
+        106.3
+      ]
+    },
+    {
+      "formKey": "208B58:Starfield.esm",
+      "editorId": null,
+      "space": "RL039World",
+      "cell": null,
+      "pos": [
+        94.8,
+        -36,
+        40.2
+      ]
+    },
+    {
+      "formKey": "2838AD:Starfield.esm",
+      "editorId": "BarrettLandingMarkerREF008",
+      "space": "DR011World",
+      "cell": null,
+      "pos": [
+        56.6,
+        37.8,
+        16.6
+      ]
+    },
+    {
+      "formKey": "00485A:Starfield.esm",
+      "editorId": null,
+      "space": "DR020WorldNew",
+      "cell": null,
+      "pos": [
+        -51,
+        50,
+        12
+      ]
+    },
+    {
+      "formKey": "17F3C2:Starfield.esm",
+      "editorId": null,
+      "space": "LC093KazaalSulfurMineWorldB",
+      "cell": null,
+      "pos": [
+        139.4,
+        -43.4,
+        2.1
+      ]
+    },
+    {
+      "formKey": "1D5127:Starfield.esm",
+      "editorId": null,
+      "space": "DR015World",
+      "cell": null,
+      "pos": [
+        -50.8,
+        -52.3,
+        12.9
+      ]
+    },
+    {
+      "formKey": "20AB7D:Starfield.esm",
+      "editorId": null,
+      "space": "RL003World",
+      "cell": null,
+      "pos": [
+        -51,
+        150.1,
+        11.7
+      ]
+    },
+    {
+      "formKey": "2C88F0:Starfield.esm",
+      "editorId": "BarrettLandingMarkerREF009",
+      "space": "DR021World",
+      "cell": null,
+      "pos": [
+        -38,
+        -44,
+        34.3
+      ]
+    },
+    {
+      "formKey": "2FB29B:Starfield.esm",
+      "editorId": null,
+      "space": "DR016World",
+      "cell": null,
+      "pos": [
+        -8.2,
+        -46.8,
+        18
+      ]
+    },
+    {
+      "formKey": "1F8852:Starfield.esm",
+      "editorId": null,
+      "space": "LC074World",
+      "cell": null,
+      "pos": [
+        -56.2,
+        67.8,
+        4
+      ]
+    },
+    {
+      "formKey": "2BE0E7:Starfield.esm",
+      "editorId": null,
+      "space": "DR026World",
+      "cell": null,
+      "pos": [
+        55.5,
+        39.1,
+        8.7
+      ]
+    },
+    {
+      "formKey": "2C8F9D:Starfield.esm",
+      "editorId": null,
+      "space": "RL040World",
+      "cell": null,
+      "pos": [
+        -75,
+        63.9,
+        29.2
+      ]
+    },
+    {
+      "formKey": "2BE014:Starfield.esm",
+      "editorId": null,
+      "space": "RL067World",
+      "cell": null,
+      "pos": [
+        -22,
+        -39.5,
+        25.9
+      ]
+    },
+    {
+      "formKey": "0D6126:Starfield.esm",
+      "editorId": null,
+      "space": "CydoniaCity",
+      "cell": null,
+      "pos": [
+        174,
+        266.6,
+        10.2
+      ]
+    },
+    {
+      "formKey": "325910:Starfield.esm",
+      "editorId": null,
+      "space": "LC003KreetBase",
+      "cell": null,
+      "pos": [
+        262.5,
+        190.8,
+        2.8
+      ]
+    },
+    {
+      "formKey": "239577:Starfield.esm",
+      "editorId": null,
+      "space": "OEAH002World",
+      "cell": null,
+      "pos": [
+        68.5,
+        35.6,
+        22.9
+      ]
+    }
+  ]
+}

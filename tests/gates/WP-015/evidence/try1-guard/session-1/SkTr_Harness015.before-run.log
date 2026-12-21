@@ -1,0 +1,21 @@
+[12:47:02] SkTr_Harness015 log opened (PC-64)
+[12:47:02] SKTR|H015|START when=Start session=1
+[12:47:02] SKTR|H015|ready|p3d=Yes waited=0.000000
+[12:47:13] SKTR|H015|forms|aliases=10 a=FD091100 a_count=14 b=FD0A1180 b_count=4 travel=4 landing=8 mode=040011F0 program=2 pilotkw=00005627 engine=001EF0CD crew=00040CE0 npckw=00013794
+[12:47:21] SKTR|H015|space|ok=Yes how=debug_go_to_space waited=0.000000 ship=0003F7E8 aboard=Yes sit=2
+[12:47:22] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF020F67 alias=Yes jumped=Yes persist=No
+[12:47:30] SKTR|H015|dock|tag=g20 result1=Yes docked=Yes how=Hunter home_docked_with=Yes hunter_docked_with=Yes
+[12:47:51] SKTR|H015|vanilla_boarders|count=0 docked=Yes
+[12:47:51] SKTR|H015|dockentry|found=no doors=0
+[12:47:51] SKTR|H015|boarder_placed|i=0 ref=FF020F86
+[12:47:51] SKTR|H015|boarder_placed|i=1 ref=FF020F89
+[12:47:51] SKTR|H015|boarder_placed|i=2 ref=FF020F8C
+[12:47:51] SKTR|H015|boarder_placed|i=3 ref=FF020F8F
+[12:48:04] SKTR|H015|boarder|i=0 ref=FF020F86 route=Player in_home=Yes same_loc=Yes hostile=Yes combat=No dist=6.881913
+[12:48:04] SKTR|H015|boarder|i=1 ref=FF020F89 route=Player in_home=Yes same_loc=Yes hostile=Yes combat=No dist=4.258799
+[12:48:04] SKTR|H015|boarder|i=2 ref=FF020F8C route=Player in_home=Yes same_loc=Yes hostile=Yes combat=No dist=8.954660
+[12:48:04] SKTR|H015|boarder|i=3 ref=FF020F8F route=Player in_home=Yes same_loc=Yes hostile=Yes combat=No dist=6.047299
+[12:48:08] SKTR|H015|undock|tag=g20 docked=No
+[12:48:08] SKTR|H015|release|tag=g20 ref=FF020F67 released=yes
+[12:48:13] SKTR|H015|audit|phase=dock_end kw=0 live=0 aliases=0 persist=0 vars=0
+[12:48:13] SKTR|DONE|H015|program=Dock session=1 next=End

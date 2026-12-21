@@ -113,6 +113,7 @@ String sWhen = "start"
 String sPersistA = ""
 String sPersistB = ""
 Int iLandAttempts = 0
+Int iLoads = 0
 
 ; ---------------------------------------------------------------- forms resolved each session (not refs)
 FormList formsA
@@ -166,6 +167,7 @@ EndEvent
 Event Actor.OnPlayerLoadGame(Actor akSender)
 	Debug.OpenUserLog(LogName)
 	sWhen = "load"
+	iLoads += 1
 	bRunning = False
 	StartTimer(1.0, TIMER_BOOT)
 EndEvent
@@ -243,6 +245,17 @@ Function SaveAs(String asName)
 	Game.RequestSaveByName(asName)
 	Utility.Wait(8.0)
 	Line("SKTR|H015|save|name=" + asName)
+EndFunction
+
+; Saves for the next session and ends this one. The save holds this waiting function: in the next session it goes on
+; here, and must then stop, or it would log DONE and quit that session (WP-005 handbook notes).
+Function SaveAndDone(String asProgram, String asNext)
+	Int loads = iLoads
+	SaveAs(asNext)
+	If iLoads != loads
+		Return
+	EndIf
+	Done(asProgram, asNext)
 EndFunction
 
 ; Reads the forms of plugins A, B and the mode plugin; returns the program number (0 when the mode plugin is missing).
@@ -623,6 +636,9 @@ Function RunShips()
 	SpawnAndDescribe("cutter_b", ListEntry(formsB, F_CUTTER))
 	Fight("copy_a", Entry(F_CAMULUS), Entry(F_CAMULUS_CAPTAIN))
 	Fight("copy_b", ListEntry(formsB, F_CAMULUS), ListEntry(formsB, F_CAMULUS_CAPTAIN))
+	; b23 (bor): controls: the vanilla Camulus and our small ship in the same fight
+	Fight("vanilla_camulus", Entry(F_VANILLA_CAMULUS), None)
+	Fight("cutter_a", Entry(F_CUTTER), None)
 	Utility.Wait(5.0)
 	Audit("ships_end")
 	Done("ships", "end")
@@ -662,6 +678,10 @@ Function Fight(String asTag, Form akShip, Form akCaptain)
 	While waited < FightSeconds * 3.0 && !t.IsDead()
 		Utility.Wait(1.0)
 		waited += 1.0
+		If (waited as Int) % 10 == 0
+			; b23 (bor): moved read 0.0 after 60 s of combat: a trace shows whether the ship, the target or only the reading stands still
+			Line("SKTR|H015|fighttrace|tag=" + asTag + " t=" + waited + " x=" + s.GetPositionX() + " y=" + s.GetPositionY() + " z=" + s.GetPositionZ() + " to_target=" + s.GetDistance(t) + " to_home=" + s.GetDistance(Home()) + " target_to_home=" + t.GetDistance(Home()) + " combat=" + YN(s.IsInCombat()) + " target_combat=" + YN(t.IsInCombat()) + " hull=" + s.GetValue(healthAV) + " target_hull=" + t.GetValue(healthAV))
+		EndIf
 	EndWhile
 	Float dx = s.GetPositionX() - x0
 	Float dy = s.GetPositionY() - y0
@@ -859,8 +879,7 @@ Function RunGuard()
 	Line("SKTR|H015|guard|case=pilot step=after_paths enabled=" + YN(!s.IsDisabled()) + " deleted=" + YN(s.IsDeleted()) + " cargo=" + s.GetItemCount(Game.GetCredits()) + " alias=" + YN(HunterAlias.GetReference() == s) + " home=" + YN(Home() == s) + " owned=" + YN(InOwned(s)))
 	s = None
 	Audit("guard_before_save")
-	SaveAs("wp015-guard-next")
-	Done("guard", "wp015-guard-next")
+	SaveAndDone("guard", "wp015-guard-next")
 EndFunction
 
 Function DisableEngines(String asTag, SpaceshipReference s)
@@ -927,8 +946,7 @@ Function RunSoak(Int aiProgram)
 	MeasureSaves(name, iBlock)
 	If iBlock < SoakBlocks
 		String nextSave = "wp015-" + name + "-next" + iBlock
-		SaveAs(nextSave)
-		Done(name, nextSave)
+		SaveAndDone(name, nextSave)
 	Else
 		Done(name, "end")
 	EndIf
@@ -1073,8 +1091,7 @@ Function RunG60()
 		Return
 	EndIf
 	String nextSave = "wp015-g60-next" + iRound
-	SaveAs(nextSave)
-	Done("g60", nextSave)
+	SaveAndDone("g60", nextSave)
 EndFunction
 
 ; Two persistent ship refs, parked disabled (stage 1 hull and stage 2 hull).

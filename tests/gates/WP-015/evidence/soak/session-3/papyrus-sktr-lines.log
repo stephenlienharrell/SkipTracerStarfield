@@ -1,0 +1,400 @@
+[15:22:57] warning: Failed to load script order file - initial load time may be slow
+[15:22:58] error: Unable to bind script TestElectrifiedWaterTriggerScript to  (001E9B90) because their base types do not match
+[15:22:58] error: Unable to bind script JS_TestScript_DeleteThis to  (0020D270) because their base types do not match
+[15:23:00] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000007) because their base types do not match
+[15:23:00] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip02_Template (00219042) because their base types do not match
+[15:23:00] error: Unable to bind script LC088_DefensiveBatteryScript to DefensiveBattery_Laser_Template (002251EE) because their base types do not match
+[15:23:00] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip01_Template (00255CC6) because their base types do not match
+[15:23:03] error: Unable to bind script SQ_ENV_OnHit_Burns to SQ_ENV (00248D20) because their base types do not match
+[15:23:03] error: Unable to bind script City_NA_Well01_QuestScript to City_NA_Well01 (0027071C) because their base types do not match
+[15:23:07] error: Unable to bind script OutpostShipbuilderTerminalScript to  (00299418) because their base types do not match
+[15:23:07] error: Unable to bind script dlc001:SFBGS001_ZGField_HazardEffectScript to  (0112A286) because their base types do not match
+[15:23:07] error: Unable to bind script NewScript_MP_Test to  (0103B732) because their base types do not match
+[15:23:07] error: Unable to bind script dlc001:SFBGS001_VaruunWokButtonScript to  (01158076) because their base types do not match
+[15:23:08] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_LvlShip_ShieldAmplifier (0302AD87) because their base types do not match
+[15:23:08] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
+[15:23:08] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_LvlShip_ShieldAmplifier_Destroyed (030ABD4B) because their base types do not match
+[15:23:09] error: Unable to bind script SFTA03:SFTA03_MantisSpawnScript to  (FD045BDE) because their base types do not match
+[15:23:09] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
+[15:23:13] error: Unable to bind script SFTA06:SFTA06OpenRefOnActivate to  (FD07712C) because their base types do not match
+[15:23:18] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[15:23:18] error: Unable to bind script BQ01_BarrettSceneBackupScript to alias Barrett on quest COM_Quest_Barrett_Q02 (00002FAE) because their base types do not match
+[15:23:18] warning: Property RewardAmount on script COM_CoraBookRemovalScript attached to alias Cora on quest COM_Companion_SamCoe_CoraCoe_Handler (00187BF1) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property iStageToSet on script RI07_OperatingTableAliasScript attached to alias InternalNeuroampCase on quest RI07 (0018B718) cannot be initialized because the script no longer contains that property
+[15:23:18] error: Unable to bind script MQ305PlayerShipPilotSeatScript to alias PlayerShipPilotSeat on quest MQ305 (0024EF9C) because their base types do not match
+[15:23:18] error: Unable to bind script SQ_GenericCrewAliasScript to alias SpawnedGenericCrew on quest SQ_Crew (002A567D) because their base types do not match
+[15:23:18] error: Property StorageContainer on script dlc001:SFBGS001_Z03_HoarderScript attached to alias Trash on quest SFBGS001_VkaiZ03b (01040788) cannot be bound because  (0103E178) is not the right type
+[15:23:18] warning: Property SFBGS001LC60Int02 on script dlc001:SFBGS001_MQIN_FollowerWaitScript attached to alias Player on quest SFBGS001_MQIN (0110AAD5) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property JemisonOrbit on script SFBGS00D:SSFL_SE_EC07_PlayerAliasScript attached to alias Player on quest SFFL_SE_EC07 (0205CE32) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property myQuest on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property iStageToSet on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[15:23:18] error: Unable to bind script SFTA03:SFTA03_ZeroGDeathScript to alias Mantis on quest sfta03 (FD0421BE) because their base types do not match
+[15:23:18] error: Property CombatTargets on script bescript attached to SFFL_BE_RS03 (02070178) cannot be bound because <nullptr alias> (51) on quest SFFL_BE_RS03 (02070178) is not the right type
+[15:23:18] warning: Property MQ305Delay on script SFBGS00D:SQ_StarbornContainerScript attached to SQ_StarbornContainer (020522D4) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property iResetStage on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property AllQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property MajorQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:23:18] error: Property HailingShip on script SEScript attached to SFFL_SE_RS03 (02080D2E) cannot be bound because <nullptr alias> (38) on quest SFFL_SE_RS03 (02080D2E) is not the right type
+[15:23:18] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to andrejaRef (000059A9) cannot be initialized because the script no longer contains that property
+[15:23:18] error: Property StopFollowConditions on script DefaultFollowerToggleQuestScript attached to FFCydoniaZ05 (000D6927) cannot be bound because  (000E6F6F) is not the right type
+[15:23:18] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to BarrettREF (00005788) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to SarahMorganREF (00005986) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property VendorContainerKeyword01 on script sq_groups_questscript attached to SQ_Groups (001A9565) cannot be initialized because the script no longer contains that property
+[15:23:18] error: Struct variable of property ChangeLocationStages on script defaultquestchangelocationscript attached to SFFL_SE_KT01_MoldBlobs (02063A89) cannot be bound because <nullptr alias> (97) on quest SFFL_SE_KT01_MoldBlobs (02063A89) is not the right type
+[15:23:18] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property PlayerAllyFaction on script SFBGS050:SecretDoorAutoTrigger attached to SecretDoor_AutomaticTrigger (03071FE3) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[15:23:18] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr form> (0112A290) is not the right type
+[15:23:18] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_01 (010D262B) is not the right type
+[15:23:18] warning: Property SFFL_MS01_CrimeDialogue_Vote on script SFBGS00D:SFFL_MS01_QuestScript attached to SFFL_MS01_Quest (0202123F) cannot be initialized because the script no longer contains that property
+[15:23:18] error: Property SceneScientistMarker on script SFBGS050:SFTER_MS02QuestScript attached to SFTER_MS02 (03043828) cannot be bound because <nullptr form> (03061715) is not the right type
+[15:23:18] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property CF03 on script CFSD01_QuestScript attached to CFSD01 (001E8E2A) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[15:23:18] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[15:23:18] error: Property SFBGS001MasterQuest_KillAtBlack on script dlc001:sfbgs001masterquestscript attached to SFBGS001MasterQuest (0100081B) cannot be bound because  (01001CD5) is not the right type
+[15:23:18] warning: Property SFBGS001_WwiseEvent_QST_MQ06_VortexGate_Burst on script dlc001:sfbgs001lc06questscript attached to SFBGS001LC06 (0101D3C6) cannot be initialized because the script no longer contains that property
+[15:23:18] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr form> (0112A294) is not the right type
+[15:23:18] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_00 (010D2626) is not the right type
+[15:23:18] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local (010D2623) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local (010D2623) is not the right type
+[15:23:18] error: Unable to bind script NewScript_MP_Test to  (0103B732) because their base types do not match
+[15:23:18] error: Unable to bind script SQ_ENV_OnHit_Burns to SQ_ENV (00248D20) because their base types do not match
+[15:23:18] error: Unable to bind script City_NA_Well01_QuestScript to City_NA_Well01 (0027071C) because their base types do not match
+[15:23:18] error: Unable to bind script OutpostShipbuilderTerminalScript to  (00299418) because their base types do not match
+[15:23:18] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[15:23:18] error: Unable to bind script dlc001:SFBGS001_VaruunWokButtonScript to  (01158076) because their base types do not match
+[15:23:18] error: Unable to bind script JS_TestScript_DeleteThis to  (0020D270) because their base types do not match
+[15:23:18] error: Unable to bind script dlc001:SFBGS001_ZGField_HazardEffectScript to  (0112A286) because their base types do not match
+[15:23:18] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000007) because their base types do not match
+[15:23:18] error: Unable to bind script TestElectrifiedWaterTriggerScript to  (001E9B90) because their base types do not match
+[15:23:18] error: Unable to bind script SFTA06:SFTA06OpenRefOnActivate to  (FD07712C) because their base types do not match
+[15:23:18] error: Unable to bind script SFTA03:SFTA03_MantisSpawnScript to  (FD045BDE) because their base types do not match
+[15:23:23] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[15:23:23] error: Unable to bind script SQ_GenericCrewAliasScript to alias SpawnedGenericCrew on quest SQ_Crew (002A567D) because their base types do not match
+[15:23:23] error: Unable to bind script BQ01_BarrettSceneBackupScript to alias Barrett on quest COM_Quest_Barrett_Q02 (00002FAE) because their base types do not match
+[15:23:23] error: Unable to bind script MQ305PlayerShipPilotSeatScript to alias PlayerShipPilotSeat on quest MQ305 (0024EF9C) because their base types do not match
+[15:23:23] error: Unable to bind script SFTA03:SFTA03_ZeroGDeathScript to alias Mantis on quest sfta03 (FD0421BE) because their base types do not match
+[15:23:23] error: Property StopFollowConditions on script DefaultFollowerToggleQuestScript attached to FFCydoniaZ05 (000D6927) cannot be bound because  (000E6F6F) is not the right type
+[15:23:23] warning: Property SFFL_MS01_CrimeDialogue_Vote on script SFBGS00D:SFFL_MS01_QuestScript attached to SFFL_MS01_Quest (0202123F) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property SFBGS001LC60Int02 on script dlc001:SFBGS001_MQIN_FollowerWaitScript attached to alias Player on quest SFBGS001_MQIN (0110AAD5) cannot be initialized because the script no longer contains that property
+[15:23:23] error: Property CombatTargets on script bescript attached to SFFL_BE_RS03 (02070178) cannot be bound because <nullptr alias> (51) on quest SFFL_BE_RS03 (02070178) is not the right type
+[15:23:23] warning: Property RewardAmount on script COM_CoraBookRemovalScript attached to alias Cora on quest COM_Companion_SamCoe_CoraCoe_Handler (00187BF1) cannot be initialized because the script no longer contains that property
+[15:23:23] error: Property SceneScientistMarker on script SFBGS050:SFTER_MS02QuestScript attached to SFTER_MS02 (03043828) cannot be bound because <nullptr form> (03061715) is not the right type
+[15:23:23] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[15:23:23] error: Property StorageContainer on script dlc001:SFBGS001_Z03_HoarderScript attached to alias Trash on quest SFBGS001_VkaiZ03b (01040788) cannot be bound because  (0103E178) is not the right type
+[15:23:23] warning: Property MQ305Delay on script SFBGS00D:SQ_StarbornContainerScript attached to SQ_StarbornContainer (020522D4) cannot be initialized because the script no longer contains that property
+[15:23:23] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local (010D2623) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local (010D2623) is not the right type
+[15:23:23] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to andrejaRef (000059A9) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property VendorContainerKeyword01 on script sq_groups_questscript attached to SQ_Groups (001A9565) cannot be initialized because the script no longer contains that property
+[15:23:23] error: Struct variable of property ChangeLocationStages on script defaultquestchangelocationscript attached to SFFL_SE_KT01_MoldBlobs (02063A89) cannot be bound because <nullptr alias> (97) on quest SFFL_SE_KT01_MoldBlobs (02063A89) is not the right type
+[15:23:23] warning: Property iResetStage on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property AllQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property MajorQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property iStageToSet on script RI07_OperatingTableAliasScript attached to alias InternalNeuroampCase on quest RI07 (0018B718) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property myQuest on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property iStageToSet on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property SFBGS001_WwiseEvent_QST_MQ06_VortexGate_Burst on script dlc001:sfbgs001lc06questscript attached to SFBGS001LC06 (0101D3C6) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to SarahMorganREF (00005986) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property PlayerAllyFaction on script SFBGS050:SecretDoorAutoTrigger attached to SecretDoor_AutomaticTrigger (03071FE3) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[15:23:23] error: Property SFBGS001MasterQuest_KillAtBlack on script dlc001:sfbgs001masterquestscript attached to SFBGS001MasterQuest (0100081B) cannot be bound because  (01001CD5) is not the right type
+[15:23:23] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[15:23:23] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr form> (0112A290) is not the right type
+[15:23:23] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_01 (010D262B) is not the right type
+[15:23:23] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to BarrettREF (00005788) cannot be initialized because the script no longer contains that property
+[15:23:23] error: Property HailingShip on script SEScript attached to SFFL_SE_RS03 (02080D2E) cannot be bound because <nullptr alias> (38) on quest SFFL_SE_RS03 (02080D2E) is not the right type
+[15:23:23] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[15:23:23] warning: Property JemisonOrbit on script SFBGS00D:SSFL_SE_EC07_PlayerAliasScript attached to alias Player on quest SFFL_SE_EC07 (0205CE32) cannot be initialized because the script no longer contains that property
+[15:23:23] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr form> (0112A294) is not the right type
+[15:23:23] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_00 (010D2626) is not the right type
+[15:23:23] warning: Property CF03 on script CFSD01_QuestScript attached to CFSD01 (001E8E2A) cannot be initialized because the script no longer contains that property
+[15:23:23] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[15:23:23] error: Cannot call AllowPCDialogue() on a None object, aborting function call
+[15:23:24] SkTr_Proto015_Harness SKTR|H015|START when=load session=3
+[15:23:24] SkTr_Proto015_Harness SKTR|H015|ready|p3d=Yes waited=0.000000
+[15:23:31] SkTr_Proto015_Harness SKTR|H015|save|name=wp015-soak-next2
+[15:23:35] SkTr_Proto015_Harness SKTR|H015|forms|aliases=10 a=FD091100 a_count=14 b=FD0A1180 b_count=4 travel=4 landing=8 mode=040011F0 program=4 pilotkw=00005627 engine=001EF0CD crew=00040CE0 npckw=00013794
+[15:23:40] SkTr_Proto015_Harness SKTR|H015|block|program=soak block=3 start_cycle=21
+[15:23:40] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF01D959 alias=Yes jumped=Yes persist=No
+[15:23:41] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF01D961 alias=Yes jumped=Yes persist=No
+[15:24:05] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.ReleaseWait() - "SkTr_Proto015_Harness.psc" Line 1010
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 989
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:24:05] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle21 ref=FF01D959 released=yes
+[15:24:05] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 990
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:24:05] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle21_t ref=FF01D961 released=yes
+[15:24:05] SkTr_Proto015_Harness SKTR|H015|cycle|n=21 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:24:07] SkTr_Proto015_Harness SKTR|H015|audit|phase=Cycle21 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:24:08] SkTr_Proto015_Harness SKTR|H015|probe|phase=Cycle21 ff=FF01E919
+[15:24:08] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF01E91A alias=Yes jumped=Yes persist=No
+[15:24:09] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF01E921 alias=Yes jumped=Yes persist=No
+[15:24:33] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.ReleaseWait() - "SkTr_Proto015_Harness.psc" Line 1010
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 989
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:24:33] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle22 ref=FF01E91A released=yes
+[15:24:33] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 990
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:24:33] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle22_t ref=FF01E921 released=yes
+[15:24:33] SkTr_Proto015_Harness SKTR|H015|cycle|n=22 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:24:35] SkTr_Proto015_Harness SKTR|H015|audit|phase=Cycle22 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:24:35] SkTr_Proto015_Harness SKTR|H015|probe|phase=Cycle22 ff=FF01F8E1
+[15:24:36] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF01F8E2 alias=Yes jumped=Yes persist=No
+[15:24:37] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF01F8E9 alias=Yes jumped=Yes persist=No
+[15:25:01] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.ReleaseWait() - "SkTr_Proto015_Harness.psc" Line 1010
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 989
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:25:01] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle23 ref=FF01F8E2 released=yes
+[15:25:01] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 990
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:25:01] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle23_t ref=FF01F8E9 released=yes
+[15:25:01] SkTr_Proto015_Harness SKTR|H015|cycle|n=23 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:25:03] SkTr_Proto015_Harness SKTR|H015|audit|phase=Cycle23 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:25:03] SkTr_Proto015_Harness SKTR|H015|probe|phase=Cycle23 ff=FF020796
+[15:25:04] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF020797 alias=Yes jumped=Yes persist=No
+[15:25:05] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF02079E alias=Yes jumped=Yes persist=No
+[15:25:29] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.ReleaseWait() - "SkTr_Proto015_Harness.psc" Line 1010
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 989
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:25:29] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle24 ref=FF020797 released=yes
+[15:25:29] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 990
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:25:29] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle24_t ref=FF02079E released=yes
+[15:25:29] SkTr_Proto015_Harness SKTR|H015|cycle|n=24 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:25:31] SkTr_Proto015_Harness SKTR|H015|audit|phase=Cycle24 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:25:31] SkTr_Proto015_Harness SKTR|H015|probe|phase=Cycle24 ff=FF021646
+[15:25:32] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF021647 alias=Yes jumped=Yes persist=No
+[15:25:33] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF02164E alias=Yes jumped=Yes persist=No
+[15:25:53] SkTr_Proto015_Harness SKTR|H015|engines|tag=Cycle25 engine_health=-99738.000000 av=001EF0CD
+[15:25:56] SkTr_Proto015_Harness SKTR|H015|dock|tag=Cycle25 result1=Yes docked=Yes how=Hunter home_docked_with=Yes hunter_docked_with=Yes
+[15:25:56] error: Cannot check location against a None location
+[15:25:56] error: Cannot check location against a None location
+[15:25:56] error: Cannot check location against a None location
+[15:25:56] error: Cannot check location against a None location
+[15:25:56] error: Cannot check location against a None location
+[15:25:56] error: Cannot check location against a None location
+[15:25:56] error: Cannot check location against a None location
+[15:25:56] error: Cannot check location against a None location
+[15:25:56] error: Cannot check location against a None location
+[15:25:56] error: Cannot check location against a None location
+[15:26:03] SkTr_Proto015_Harness SKTR|H015|board|tag=Cycle25 aboard=Yes ship=FF021647
+[15:26:08] SkTr_Proto015_Harness SKTR|H015|crew|tag=Cycle25 aboard=0 killed=0
+[15:26:09] error: Cannot check location against a None location
+[15:26:09] error: Cannot check location against a None location
+[15:26:09] error: Cannot check location against a None location
+[15:26:09] error: Cannot check location against a None location
+[15:26:09] error: Cannot check location against a None location
+[15:26:09] error: Cannot check location against a None location
+[15:26:09] error:  (0527D91C): cannot be moved.
+[15:26:09] error:  (0527D958): cannot be moved.
+[15:26:09] error:  (0527D99D): cannot be moved.
+[15:26:09] error: Cannot check location against a None location
+[15:26:22] SkTr_Proto015_Harness SKTR|H015|undock|tag=Cycle25 docked=No
+[15:26:26] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.ReleaseWait() - "SkTr_Proto015_Harness.psc" Line 1010
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 989
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:26:26] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle25 ref=FF021647 released=yes
+[15:26:26] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 990
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:26:26] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle25_t ref=FF02164E released=yes
+[15:26:26] SkTr_Proto015_Harness SKTR|H015|cycle|n=25 spawned=yes fought=Yes boarded=Yes crew_killed=0 released=Yes
+[15:26:28] SkTr_Proto015_Harness SKTR|H015|audit|phase=Cycle25 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:26:28] SkTr_Proto015_Harness SKTR|H015|probe|phase=Cycle25 ff=FF0226F4
+[15:26:29] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF0226F5 alias=Yes jumped=Yes persist=No
+[15:26:29] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF0226FC alias=Yes jumped=Yes persist=No
+[15:26:53] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.ReleaseWait() - "SkTr_Proto015_Harness.psc" Line 1010
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 989
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:26:53] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle26 ref=FF0226F5 released=yes
+[15:26:53] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 990
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:26:53] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle26_t ref=FF0226FC released=yes
+[15:26:53] SkTr_Proto015_Harness SKTR|H015|cycle|n=26 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:26:56] SkTr_Proto015_Harness SKTR|H015|audit|phase=Cycle26 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:26:56] SkTr_Proto015_Harness SKTR|H015|probe|phase=Cycle26 ff=FF02369F
+[15:26:56] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF0236A0 alias=Yes jumped=Yes persist=No
+[15:26:57] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF0236A7 alias=Yes jumped=Yes persist=No
+[15:27:21] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.ReleaseWait() - "SkTr_Proto015_Harness.psc" Line 1010
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 989
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:27:21] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle27 ref=FF0236A0 released=yes
+[15:27:21] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 990
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:27:21] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle27_t ref=FF0236A7 released=yes
+[15:27:21] SkTr_Proto015_Harness SKTR|H015|cycle|n=27 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:27:23] SkTr_Proto015_Harness SKTR|H015|audit|phase=Cycle27 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:27:23] SkTr_Proto015_Harness SKTR|H015|probe|phase=Cycle27 ff=FF024596
+[15:27:24] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF024597 alias=Yes jumped=Yes persist=No
+[15:27:25] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF02459E alias=Yes jumped=Yes persist=No
+[15:27:49] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.ReleaseWait() - "SkTr_Proto015_Harness.psc" Line 1010
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 989
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:27:49] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle28 ref=FF024597 released=yes
+[15:27:49] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 990
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:27:49] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle28_t ref=FF02459E released=yes
+[15:27:49] SkTr_Proto015_Harness SKTR|H015|cycle|n=28 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:27:51] SkTr_Proto015_Harness SKTR|H015|audit|phase=Cycle28 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:27:51] SkTr_Proto015_Harness SKTR|H015|probe|phase=Cycle28 ff=FF02550C
+[15:27:52] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF02550D alias=Yes jumped=Yes persist=No
+[15:27:53] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF025514 alias=Yes jumped=Yes persist=No
+[15:28:17] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.ReleaseWait() - "SkTr_Proto015_Harness.psc" Line 1010
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 989
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:28:17] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle29 ref=FF02550D released=yes
+[15:28:17] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 990
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:28:17] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle29_t ref=FF025514 released=yes
+[15:28:17] SkTr_Proto015_Harness SKTR|H015|cycle|n=29 spawned=yes fought=Yes boarded=No crew_killed=0 released=Yes
+[15:28:19] SkTr_Proto015_Harness SKTR|H015|audit|phase=Cycle29 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:28:19] SkTr_Proto015_Harness SKTR|H015|probe|phase=Cycle29 ff=FF0263B1
+[15:28:20] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF0263B2 alias=Yes jumped=Yes persist=No
+[15:28:21] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF0263B9 alias=Yes jumped=Yes persist=No
+[15:28:41] SkTr_Proto015_Harness SKTR|H015|engines|tag=Cycle30 engine_health=-99738.000000 av=001EF0CD
+[15:28:44] SkTr_Proto015_Harness SKTR|H015|dock|tag=Cycle30 result1=Yes docked=Yes how=Hunter home_docked_with=Yes hunter_docked_with=Yes
+[15:28:45] error: Cannot check location against a None location
+[15:28:45] error: Cannot check location against a None location
+[15:28:45] error: Cannot check location against a None location
+[15:28:45] error: Cannot check location against a None location
+[15:28:45] error: Cannot check location against a None location
+[15:28:45] error: Cannot check location against a None location
+[15:28:45] error: Cannot check location against a None location
+[15:28:45] error: Cannot check location against a None location
+[15:28:45] error: Cannot check location against a None location
+[15:28:45] error: Cannot check location against a None location
+[15:28:51] SkTr_Proto015_Harness SKTR|H015|board|tag=Cycle30 aboard=Yes ship=FF0263B2
+[15:28:56] SkTr_Proto015_Harness SKTR|H015|crew|tag=Cycle30 aboard=0 killed=0
+[15:28:57] error: Cannot check location against a None location
+[15:28:57] error: Cannot check location against a None location
+[15:28:57] error: Cannot check location against a None location
+[15:28:57] error: Cannot check location against a None location
+[15:28:57] error: Cannot check location against a None location
+[15:28:57] error: Cannot check location against a None location
+[15:28:57] error:  (0527D958): cannot be moved.
+[15:28:57] error:  (0527D91C): cannot be moved.
+[15:28:57] error:  (0527D99D): cannot be moved.
+[15:28:57] error: Cannot check location against a None location
+[15:29:10] SkTr_Proto015_Harness SKTR|H015|undock|tag=Cycle30 docked=No
+[15:29:14] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.ReleaseWait() - "SkTr_Proto015_Harness.psc" Line 1010
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 989
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:29:14] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle30 ref=FF0263B2 released=yes
+[15:29:14] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Cycle() - "SkTr_Proto015_Harness.psc" Line 990
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunSoak() - "SkTr_Proto015_Harness.psc" Line 936
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 210
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
+[15:29:14] SkTr_Proto015_Harness SKTR|H015|release|tag=Cycle30_t ref=FF0263B9 released=yes
+[15:29:14] SkTr_Proto015_Harness SKTR|H015|cycle|n=30 spawned=yes fought=Yes boarded=Yes crew_killed=0 released=Yes
+[15:29:16] SkTr_Proto015_Harness SKTR|H015|audit|phase=Cycle30 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:29:16] SkTr_Proto015_Harness SKTR|H015|probe|phase=Cycle30 ff=FF027261
+[15:29:18] error: Cannot register for an event from a None object
+[15:29:18] error: Cannot register for an event from a None object
+[15:29:18] error: Cannot register for an event from a None object
+[15:29:18] error: Cannot call SetValue() on a None object, aborting function call
+[15:29:18] error: Cannot call AddKeyword() on a None object, aborting function call
+[15:29:18] error: Cannot call AddKeyword() on a None object, aborting function call
+[15:29:19] warning: Property TestMessage on script Fragments:Quests:QF_Achievements_PlayerLevelT_0029E181 attached to Achievements_PlayerLevelTracking (0029E181) cannot be initialized because the script no longer contains that property
+[15:29:19] error: Cannot call Enable() on a None object, aborting function call
+[15:29:19] warning: Assigning None to a non-object variable named "::temp21"
+[15:29:37] SkTr_Proto015_Harness SKTR|H015|travel|block=3 ok=Yes dest=00208E87 idx=2 loc_changed=No in_space=Yes
+[15:30:37] SkTr_Proto015_Harness SKTR|H015|audit|phase=soak_measure_b3 kw=0 live=0 aliases=0 persist=0 vars=0
+[15:30:38] SkTr_Proto015_Harness SKTR|H015|probe|phase=soak_measure_b3 ff=FF02A153
+[15:30:46] SkTr_Proto015_Harness SKTR|H015|save|name=wp015-soak-b3-m1
+[15:30:56] SkTr_Proto015_Harness SKTR|H015|save|name=wp015-soak-b3-m2
+[15:31:06] SkTr_Proto015_Harness SKTR|H015|save|name=wp015-soak-b3-m3
+[15:31:08] SkTr_Proto015_Harness SKTR|H015|measure|program=soak block=3 cycle=30 saves=3
+[15:31:17] SkTr_Proto015_Harness SKTR|H015|save|name=wp015-soak-next3
+[15:31:17] SkTr_Proto015_Harness SKTR|DONE|H015|program=soak session=3 next=wp015-soak-next3

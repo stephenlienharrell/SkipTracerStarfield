@@ -1,0 +1,5 @@
+COMMAND=E:\SkipTracerDev\Tools\dotnet\dotnet.exe run --project E:\SkipTracerDev\wt-wp015\tools\gates\wp-015\ships -c Release -- build --plan E:\SkipTracerDev\wt-wp015\tests\gates\WP-015\bor\ships\ships.plan.json --data "E:\SkipTracerDev\Stock Game\Data" --out-dir E:\SkipTracerDev\scratch\WP015\out --report E:\SkipTracerDev\wt-wp015\tests\gates\WP-015\evidence\build-ships.json --source winner
+EXIT=0
+PLUGIN SkTr_Proto_WP015_Ships.esm records=11 masters=["Starfield.esm"] stale=0
+PLUGIN BlueprintShips-SkTr_Proto_WP015.esm records=9 masters=["Starfield.esm"] stale=0
+BUILD SHIPS OK plugins=2 source=winner

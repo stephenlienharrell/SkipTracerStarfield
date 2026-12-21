@@ -1,0 +1,139 @@
+{
+ "control": {
+  "b1": {
+   "median": 1498320,
+   "saves": [
+    "wp015-Control-b1-m1.sfs",
+    "wp015-Control-b1-m2.sfs",
+    "wp015-Control-b1-m3.sfs"
+   ],
+   "sizes": [
+    1468160,
+    1498528,
+    1498320
+   ]
+  },
+  "b2": {
+   "median": 1449072,
+   "saves": [
+    "wp015-Control-b2-m1.sfs",
+    "wp015-Control-b2-m2.sfs",
+    "wp015-Control-b2-m3.sfs"
+   ],
+   "sizes": [
+    1449072,
+    1448992,
+    1449088
+   ]
+  },
+  "b3": {
+   "median": 1649824,
+   "saves": [
+    "wp015-Control-b3-m1.sfs",
+    "wp015-Control-b3-m2.sfs",
+    "wp015-Control-b3-m3.sfs"
+   ],
+   "sizes": [
+    1649776,
+    1649904,
+    1649824
+   ]
+  },
+  "b4": {
+   "median": 1982256,
+   "saves": [
+    "wp015-Control-b4-m1.sfs",
+    "wp015-Control-b4-m2.sfs",
+    "wp015-Control-b4-m3.sfs"
+   ],
+   "sizes": [
+    1982256,
+    1983584,
+    1953936
+   ]
+  },
+  "b5": {
+   "median": 1630512,
+   "saves": [
+    "wp015-Control-b5-m1.sfs",
+    "wp015-Control-b5-m2.sfs",
+    "wp015-Control-b5-m3.sfs"
+   ],
+   "sizes": [
+    1630464,
+    1630512,
+    1630784
+   ]
+  }
+ },
+ "format": "sktr-wp015-sizes/1",
+ "method": "plan/03: 60 s idle, three saves, median",
+ "recorded_utc": "2026-12-21T23:11:35Z",
+ "soak": {
+  "b1": {
+   "median": 1603376,
+   "saves": [
+    "wp015-soak-b1-m1.sfs",
+    "wp015-soak-b1-m2.sfs",
+    "wp015-soak-b1-m3.sfs"
+   ],
+   "sizes": [
+    1603232,
+    1603440,
+    1603376
+   ]
+  },
+  "b2": {
+   "median": 1767904,
+   "saves": [
+    "wp015-soak-b2-m1.sfs",
+    "wp015-soak-b2-m2.sfs",
+    "wp015-soak-b2-m3.sfs"
+   ],
+   "sizes": [
+    1767904,
+    1767856,
+    1768016
+   ]
+  },
+  "b3": {
+   "median": 1693328,
+   "saves": [
+    "wp015-soak-b3-m1.sfs",
+    "wp015-soak-b3-m2.sfs",
+    "wp015-soak-b3-m3.sfs"
+   ],
+   "sizes": [
+    1693120,
+    1693568,
+    1693328
+   ]
+  },
+  "b4": {
+   "median": 2205280,
+   "saves": [
+    "wp015-soak-b4-m1.sfs",
+    "wp015-soak-b4-m2.sfs",
+    "wp015-soak-b4-m3.sfs"
+   ],
+   "sizes": [
+    2183488,
+    2210928,
+    2205280
+   ]
+  },
+  "b5": {
+   "median": 1805152,
+   "saves": [
+    "wp015-soak-b5-m1.sfs",
+    "wp015-soak-b5-m2.sfs",
+    "wp015-soak-b5-m3.sfs"
+   ],
+   "sizes": [
+    1804976,
+    1805152,
+    1805264
+   ]
+  }
+ }
+}

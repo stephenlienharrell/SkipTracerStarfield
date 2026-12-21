@@ -1,0 +1,17 @@
+[14:45:30] SkTr_Harness015 log opened (PC-64)
+[14:45:30] SKTR|H015|START when=load session=5
+[14:45:31] SKTR|H015|ready|p3d=Yes waited=0.000000
+[14:45:38] SKTR|H015|save|name=wp015-g60-next4
+[14:45:41] SKTR|H015|forms|aliases=10 a=FD091100 a_count=14 b=FD0A1180 b_count=4 travel=4 landing=8 mode=040011F0 program=6 pilotkw=00005627 engine=001EF0CD crew=00040CE0 npckw=00013794
+[14:45:46] SKTR|H015|g60|round=5 stage=1 a=FF018BBF b=FF018BC1 same_a=No same_b=No active_disabled=Yes
+[14:45:52] SKTR|H015|g60|round=5 step=arrive jumped=Yes enabled=Yes essential=Yes
+[14:45:52] SKTR|H015|engines|tag=g60 engine_health=-100000.000000 av=001EF0CD
+[14:45:55] SKTR|H015|dock|tag=g60 result1=Yes docked=Yes how=Hunter home_docked_with=Yes hunter_docked_with=Yes
+[14:46:02] SKTR|H015|board|tag=g60 aboard=Yes ship=FF018BBF
+[14:46:12] SKTR|H015|g60|aboard count=0 bases= pilot=FF017FF1 pilotbase=FD09110A
+[14:46:12] SKTR|H015|g60|captain placed=no seat=None base=FD09110A
+[14:46:26] SKTR|H015|undock|tag=g60 docked=No
+[14:46:34] SKTR|H015|g60|round=5 step=bleedout seen=Yes dead=No hull=0.000000 waited=7.000000
+[14:46:38] SKTR|H015|g60|round=5 step=escape disabled=Yes deleted=No dead=No
+[14:46:46] SKTR|H015|save|name=wp015-g60-next5
+[14:46:46] SKTR|DONE|H015|program=g60 session=5 next=wp015-g60-next5

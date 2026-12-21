@@ -11,9 +11,12 @@ export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 export const BASE = "a68793d"; // origin/claude/project-thread-ali0ob when wave 2 was integrated
 
 // The wave-2 branches as merged (tips pinned: the PC run adds evidence commits to some of them later).
+// 2026-12-21: WP-201 re-pinned 198e471 -> 45b6b90 (b22 evidence 9905111 + the cloud fix: vanilla-shaped generated scenes,
+// so the WP-201 prototype plugin's hash changes on purpose: G4 compares it at the new tip) and WP-018 re-pinned
+// 881a36c -> 677aeaf (b22 evidence ba15cda + the engine-value allow-list of the vanilla-key checker; prototype unchanged).
 export const BRANCHES = [
-  ["wp-006-fixes-b21", "f632d37"], ["wp-201-quest-lifecycle", "198e471"], ["wp-016-ship-reads", "0e1d174"],
-  ["wp-018-security-scanner-bounty", "881a36c"], ["wp-012-persist-names", "7346511"], ["wp-013-crime-events", "393309a"],
+  ["wp-006-fixes-b21", "f632d37"], ["wp-201-quest-lifecycle", "45b6b90"], ["wp-016-ship-reads", "0e1d174"],
+  ["wp-018-security-scanner-bounty", "677aeaf"], ["wp-012-persist-names", "7346511"], ["wp-013-crime-events", "393309a"],
   ["wp-014-capture", "ad4c1c6"], ["wp-019-cruise-pcm", "74a643f"], ["wp-011-tracker-terminal", "7e0d037"],
   ["wp-017-boards", "76fcb06"], ["wp-015-ships", "6b7c678"], ["wp-023-tone", "eca9b7d"], ["wp-023-voice", "578ded6"],
 ];

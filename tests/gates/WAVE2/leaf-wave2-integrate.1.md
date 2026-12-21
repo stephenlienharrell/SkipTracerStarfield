@@ -11,64 +11,64 @@ Gate -> requirement: G1/G1c every branch's cloud ledger ALL MET on the merged tr
 - [x] G0: this ledger passes strict lint (no manual gates)
   CHECK: node tools/gates/wp-004/lint-ledger.mjs .unlazy/m0/gates/leaf-wave2-integrate.1.md
   EXPECT: LEDGER LINT OK manual=0
-  EVIDENCE: automatic-evidence=v1; definition-sha256=32167aae4ce47bcbd9c4a5b6e0bca6943fb96be0af9ed5a51645a44d9439843e; exit=0; EXPECT=matched; output-sha256=c149a60212c8393ba9c59aa91d7f084d1b271398bbb7c1d7d79c26c55318f227; output-bytes=24; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=32167aae4ce47bcbd9c4a5b6e0bca6943fb96be0af9ed5a51645a44d9439843e; exit=0; EXPECT=matched; output-sha256=c149a60212c8393ba9c59aa91d7f084d1b271398bbb7c1d7d79c26c55318f227; output-bytes=24; shell=/bin/sh; cwd=/home/user/w2int; path=24a909f5c65e/17 entries
 
 - [x] G1: every ledger of tools/gates/wave2/ledgers.mjs (006.1, 044.1, 141.1-141.3, 206.1, 005.1, fix-b21.1, 201.1, 016.1, 018.1, 012.1, 013.1, 014.1, 019.1, 011.1, 017.1, 015.1, 023.1, 023.4, and prep-b1.1 and 004.1 for their known gaps) was re-run on this tree by tools/gates/wave2/run-ledgers.mjs (gate-check --reverify --approve --timeout 900 through tools/gates/wp-200/redact-gate-check.mjs, committed ledgers left byte-identical), the evidence is for this tree (source hash) and each ends ALL MET with its committed gate count, or unmet only on gates already unmet on a68793d (141.1 G4, 141.2 G9/G16, prep-b1.1 G3, 004.1 G17/G21)
   CHECK: node tools/gates/wave2/check-ledgers.mjs
   EXPECT: /^LEDGERS ALL MET n=22 gates=\d+ preexisting=leaf-wp-141\.1:G4,leaf-wp-141\.2:G9\+G16,leaf-prep-b1\.1:G3,leaf-wp-004\.1:G17\+G21$/m
-  EVIDENCE: automatic-evidence=v1; definition-sha256=48d667e8b6e83dc69d552d1c1110a9a1be7e8c798e27b67495f6611273ad34ea; exit=0; EXPECT=matched; output-sha256=ac272625c7f3184c83f5590682dbe336c240ae1b426e7dd54f05733a00fbfa77; output-bytes=770; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=48d667e8b6e83dc69d552d1c1110a9a1be7e8c798e27b67495f6611273ad34ea; exit=0; EXPECT=matched; output-sha256=2d9b38479ac1276c30fafff5241e7c4c0500600932522667a8d9d657d6267c1b; output-bytes=770; shell=/bin/sh; cwd=/home/user/w2int; path=24a909f5c65e/17 entries
 
 - [x] G1c: positive controls: the same judge flags a real output edited to end UNMET on a gate that was met before wave 2, an output whose gate count is one off the ledger's, and an index whose source hash no longer matches after a one-byte edit of a file the ledgers ran over
   CHECK: node tools/gates/wave2/check-ledgers.mjs --control
   EXPECT: LEDGERS CONTROL FLAGGED E_UNMET,E_COUNT,E_STALE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=cc92182bcae523f586e1d2962aa5434ce18e76a8a0ca90722ec78514f0e8d80c; exit=0; EXPECT=matched; output-sha256=424577482646b4e1caf85878a010763a110e99418df958fb916b2d8b852b27ea; output-bytes=48; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=cc92182bcae523f586e1d2962aa5434ce18e76a8a0ca90722ec78514f0e8d80c; exit=0; EXPECT=matched; output-sha256=424577482646b4e1caf85878a010763a110e99418df958fb916b2d8b852b27ea; output-bytes=48; shell=/bin/sh; cwd=/home/user/w2int; path=24a909f5c65e/17 entries
 
 - [x] G2: wave2-integrate holds a68793d and a --no-ff merge of each pinned wave-2 tip (wp-023-voice inside wp-023-tone), and no docs/parts/WP-*/ or tests/gates/WP-*/ file differs from the base and every merged tip except the listed ones the merge needed (each printed with its reason)
   CHECK: node tools/gates/wave2/check-merges.mjs
   EXPECT: MERGES OK branches=13 evidence-edits=8
-  EVIDENCE: automatic-evidence=v1; definition-sha256=9830c9d9cfb60004d500db338de64caaa799a1c675384220077f1b8549c38c9f; exit=0; EXPECT=matched; output-sha256=341b34574e06e71a212323764ab7182d5c859514fb2f07404ddb5b448e5b148d; output-bytes=1276; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=9830c9d9cfb60004d500db338de64caaa799a1c675384220077f1b8549c38c9f; exit=0; EXPECT=matched; output-sha256=341b34574e06e71a212323764ab7182d5c859514fb2f07404ddb5b448e5b148d; output-bytes=1276; shell=/bin/sh; cwd=/home/user/w2int; path=24a909f5c65e/17 entries
 
 - [x] G2c: positive controls: an edited evidence file left off the list and a tip that is not merged are flagged
   CHECK: node tools/gates/wave2/check-merges.mjs --control
   EXPECT: MERGES CONTROL FLAGGED E_EVIDENCE_EDIT,E_NOT_MERGED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e097e33d01d5c4c1d99e173cb6c499cb57b87cbe3c1176a95a5602b4d19650f9; exit=0; EXPECT=matched; output-sha256=f41f12484157907f130d093072a863d4ca40aeb51ae1404c3bc6cb04d09feaf9; output-bytes=52; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e097e33d01d5c4c1d99e173cb6c499cb57b87cbe3c1176a95a5602b4d19650f9; exit=0; EXPECT=matched; output-sha256=f41f12484157907f130d093072a863d4ca40aeb51ae1404c3bc6cb04d09feaf9; output-bytes=52; shell=/bin/sh; cwd=/home/user/w2int; path=24a909f5c65e/17 entries
 
 - [x] G3: the records Python suite passes with "Ran" equal to a separately collected count (tools/gates/wp-006/run-py-tests.mjs), the .NET suite passes in a copy of this tree with the run total equal to `dotnet test --list-tests`, and the committed WP-141 .NET evidence holds that same total with 0 failed
   CHECK: node tools/gates/wave2/check-suites.mjs
   EXPECT: /^SUITES OK python-records=(\d+)\/\1 dotnet=(\d+)\/\2 evidence=\2$/m
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e9b1b8e54675fd1ad90efe88735cce882fc7de70b852d51f7b9d9da4ef6515c1; exit=0; EXPECT=matched; output-sha256=f3b9e2815a56dc36e06badcb2e7d395d79856d8eac38159f47d28b2063ee60de; output-bytes=58; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e9b1b8e54675fd1ad90efe88735cce882fc7de70b852d51f7b9d9da4ef6515c1; exit=0; EXPECT=matched; output-sha256=75ce7740ffbe7fd31d7839efcba7f23fa7bc80f992f75a1cf8af3713e9401801; output-bytes=58; shell=/bin/sh; cwd=/home/user/w2int; path=24a909f5c65e/17 entries
 
 - [x] G3c: positive controls: one deliberately failing [Fact] added to a copy is flagged as the only failure; the Python count judge flags a floor above the measured count, a suite with a module that fails to import and an empty suite
   CHECK: node tools/gates/wave2/check-suites.mjs --control && node tools/gates/wp-006/run-py-tests.mjs --control
   EXPECT: PY TESTS CONTROL FLAGGED E_FLOOR,E_SUITE,E_EMPTY
-  EVIDENCE: automatic-evidence=v1; definition-sha256=53f516cc9dec6baca02248518cd41cd3739bbf15460106b644114e0160e261c7; exit=0; EXPECT=matched; output-sha256=eea474e15b76c7d9586f67aeeba92b68fed5e393bb46d92e2280954fba3de09e; output-bytes=88; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=53f516cc9dec6baca02248518cd41cd3739bbf15460106b644114e0160e261c7; exit=0; EXPECT=matched; output-sha256=eea474e15b76c7d9586f67aeeba92b68fed5e393bb46d92e2280954fba3de09e; output-bytes=88; shell=/bin/sh; cwd=/home/user/w2int; path=24a909f5c65e/17 entries
 
-- [x] G4: every wave-2 dev-only prototype plugin tools/records builds (WP-201, 016, 018, 012 proto and generator fixture, 013, 014 harness, 019, 011 proto and auto, 017 proto and protob, 015) has the same sha256 per output plugin when built from its branch tip's tree with that tree's generator and from this tree with the merged generator (same specs, locks and data: none, WP-017's stand-in masters, or a stand-in Starfield.esm for the WP-011/012 copies); the WP-015 and WP-016 ship tools and their inputs are unchanged
+- [x] G4: every wave-2 dev-only prototype plugin tools/records builds (WP-201, 016, 018, 012 proto and generator fixture, 013, 014 harness, 019, 011 proto and auto, 017 proto and protob, 015) has the same sha256 per output plugin when built from its branch tip's tree with that tree's generator and from this tree with the merged generator (same specs, locks and data: none, WP-017's stand-in masters, or a stand-in Starfield.esm for the WP-011/012 copies); the WP-015 and WP-016 ship tools and their inputs are unchanged (2026-12-21: WP-201 re-pinned to 45b6b90 and WP-018 to 677aeaf in tools/gates/wave2/lib.mjs after their b22 cloud fixes; the WP-201 prototype's hash changed on purpose, vanilla-shaped scenes, and is compared at the new tip)
   CHECK: node tools/gates/wave2/check-proto-hashes.mjs --table tests/gates/WAVE2/evidence/proto-hashes.json
   EXPECT: /^PROTO HASHES IDENTICAL plugins=26 configs=13$/m
-  EVIDENCE: automatic-evidence=v1; definition-sha256=9e8b88782843d177a220703be8488dc1a5254c33d08cf306aeb00266710d748c; exit=0; EXPECT=matched; output-sha256=0ac7541f4fa862d2afe7a6eac4377bf1d92ce2e3a64bc7a222796712a80377f4; output-bytes=3665; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=9e8b88782843d177a220703be8488dc1a5254c33d08cf306aeb00266710d748c; exit=0; EXPECT=matched; output-sha256=bdfb88982c7929376f65fc210bec2176c066d41347e226c5328df121e047aa9c; output-bytes=3665; shell=/bin/sh; cwd=/home/user/w2int; path=24a909f5c65e/17 entries
 
 - [x] G4c: positive controls: a one-value edit of the WP-201 prototype spec on the merged side changes the hash and is flagged, and a generator run that fails is flagged rather than read as "nothing differs"
   CHECK: node tools/gates/wave2/check-proto-hashes.mjs --control
   EXPECT: PROTO HASH CONTROL FLAGGED E_HASH_DIFF,E_BUILD
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e2ae359d102c9ab821c2d0a76057946061ec0e2f637455e6ce866ed5621ce386; exit=0; EXPECT=matched; output-sha256=2897adb4f47fc869558b4aaafe647a94b5c6015e67ac5bf2dca2d88689070d11; output-bytes=47; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e2ae359d102c9ab821c2d0a76057946061ec0e2f637455e6ce866ed5621ce386; exit=0; EXPECT=matched; output-sha256=2897adb4f47fc869558b4aaafe647a94b5c6015e67ac5bf2dca2d88689070d11; output-bytes=47; shell=/bin/sh; cwd=/home/user/w2int; path=24a909f5c65e/17 entries
 
 - [x] G5: the shipping plugin: plugin/ byte-identical to a68793d, the frozen plan of the merged generator equal to the base generator's (records=81, lock unchanged), the plugin both build from it identical, tools/build.ps1 and the example config's navmeshFrom/navmeshBlock exactly wp-006-fixes-b21's; records.config.json blocks inside the FormID range, none overlapping, every branch's block kept
   CHECK: node tools/gates/wave2/check-shipping.mjs
   EXPECT: /^SHIPPING UNCHANGED records=81 blocks=10 overlaps=0$/m
-  EVIDENCE: automatic-evidence=v1; definition-sha256=671f7774521d72b2111b770902c930831d76fbbab08a6602525c7420f4fdf279; exit=0; EXPECT=matched; output-sha256=e33ffaafe2ec578ce31192fad207af5d148aeb7739ae361bfe4496ce28ec83e7; output-bytes=919; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=671f7774521d72b2111b770902c930831d76fbbab08a6602525c7420f4fdf279; exit=0; EXPECT=matched; output-sha256=e33ffaafe2ec578ce31192fad207af5d148aeb7739ae361bfe4496ce28ec83e7; output-bytes=919; shell=/bin/sh; cwd=/home/user/w2int; path=24a909f5c65e/17 entries
 
 - [x] G5c: positive controls: WP-012's block moved onto WP-011's is flagged as an overlap, and a one-value edit of plugin/records/core.yaml in a copy changes the plan
   CHECK: node tools/gates/wave2/check-shipping.mjs --control
   EXPECT: SHIPPING CONTROL FLAGGED E_OVERLAP,E_PLAN_DIFF
-  EVIDENCE: automatic-evidence=v1; definition-sha256=d413db3fcbd760bceac7197c306e8553e2146bbdaf38c7ad546923d49f9c8086; exit=0; EXPECT=matched; output-sha256=77215eb56e0729c96b0c3d9d0eb5810495464dbd9a4776a9dc0aa647d2692b41; output-bytes=47; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=d413db3fcbd760bceac7197c306e8553e2146bbdaf38c7ad546923d49f9c8086; exit=0; EXPECT=matched; output-sha256=77215eb56e0729c96b0c3d9d0eb5810495464dbd9a4776a9dc0aa647d2692b41; output-bytes=47; shell=/bin/sh; cwd=/home/user/w2int; path=24a909f5c65e/17 entries
 
 - [x] G6: hygiene over every file wave 2 changed or added (banned word, Windows user folders other than the made-up names of redaction self-tests, Steam IDs, e-mail addresses) and no tracked binary in the repo
   CHECK: node tools/gates/wave2/check-hygiene.mjs
   EXPECT: /^WAVE2 HYGIENE OK files=\d+ fixtures=\d+$/m
-  EVIDENCE: automatic-evidence=v1; definition-sha256=a0a5cf160d8576f8cd11388f9c655a4d00cfdbe5398b06c96b4c0668372b55b9; exit=0; EXPECT=matched; output-sha256=9efcc77327075c3a5eb44e4c6b78d922cc071afc5691d3de8a804ee6f4013a73; output-bytes=39; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=a0a5cf160d8576f8cd11388f9c655a4d00cfdbe5398b06c96b4c0668372b55b9; exit=0; EXPECT=matched; output-sha256=41feeb36211d7b0bfa49545b7df13404239330f46e9a908529fbccddcb7e1fa2; output-bytes=39; shell=/bin/sh; cwd=/home/user/w2int; path=24a909f5c65e/17 entries
 
 - [x] G6c: positive controls: the fixture rule passes only a made-up name in a test or redaction script (a real-looking name, a doc file and an e-mail are refused), the hygiene checker flags a planted user folder, the banned-word checker its fixture, and the binary scan a force-added fake plugin
   CHECK: node tools/gates/wave2/check-hygiene.mjs --control
   EXPECT: WAVE2 HYGIENE CONTROL FLAGGED E_USER_FOLDER,E_EMAIL,BANNED_WORD,BINARY
-  EVIDENCE: automatic-evidence=v1; definition-sha256=ef407e26f4e08a62190f64877abea0fabcf859020c9646b4dd1a6cde13340885; exit=0; EXPECT=matched; output-sha256=5580a0f633034f4c0512ec89242581f36d340bae922472603b64b3b50b7fdab0; output-bytes=71; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ef407e26f4e08a62190f64877abea0fabcf859020c9646b4dd1a6cde13340885; exit=0; EXPECT=matched; output-sha256=5580a0f633034f4c0512ec89242581f36d340bae922472603b64b3b50b7fdab0; output-bytes=71; shell=/bin/sh; cwd=/home/user/w2int; path=24a909f5c65e/17 entries

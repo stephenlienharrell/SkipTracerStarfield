@@ -81,7 +81,12 @@ import wp023_esm as esm  # noqa: E402
 import wp023_spec as spec  # noqa: E402
 
 WP = HERE.parent
-EVIDENCE = WP / "evidence"
+# SKTR_WP023_EVIDENCE=evidence-tone: the tone run (docs/parts/WP-023/bor-run-tone.md) keeps its own text evidence, so
+# leaf-wp-023.2's evidence stays what its gates checked. Only a folder name under tests/gates/WP-023/ is accepted.
+_EV = os.environ.get("SKTR_WP023_EVIDENCE", "evidence")
+if not re.fullmatch(r"evidence(-[a-z0-9]+)?", _EV):
+    raise SystemExit("SKTR_WP023_EVIDENCE must be evidence or evidence-<name>, got %r" % _EV)
+EVIDENCE = WP / _EV
 PROTO = HERE / "proto"
 PROTO_CONFIG = PROTO / "records.config.json"
 HASH_RECORD = WP / "proto" / "SkTr_Proto_WP023.esm.sha256"

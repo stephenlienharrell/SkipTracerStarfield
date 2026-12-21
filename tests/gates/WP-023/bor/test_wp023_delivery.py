@@ -71,7 +71,8 @@ class MeasureTests(unittest.TestCase):
 
 class WordTests(unittest.TestCase):
     def test_stop_of(self):
-        for w, want in (("go", ""), ("it's", ""), ("go.", "."), ("What?", "."), ("\"Now!\"", "."), ("now.\u201d", "."),
+        # Since the tone rework a question keeps its own stop ('?'): a piece from a question never ends a statement (R_TYPE)
+        for w, want in (("go", ""), ("it's", ""), ("go.", "."), ("What?", "?"), ("\"Now!\"", "."), ("now.\u201d", "."),
                         ("well,", ","), ("wait\u2026", ","), ("no\u2014", ",")):
             self.assertEqual(dl.stop_of(w), want, w)
 

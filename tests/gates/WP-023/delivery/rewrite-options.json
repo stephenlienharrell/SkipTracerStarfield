@@ -1,0 +1,309 @@
+{
+ "format": "sktr-wp023-rewrite-options/1",
+ "note": "Story text is Stephen's to pick (plan/asks/2026-12-21-voice-rewrite-options.md). 'estimate' is the cloud picker's (file-level delivery classes, cuts not measured: tests/gates/WP-023/bor/wp023_pick.py, mode off); bor's select builds and measures each option (sentence delivery, measured cuts) and renders option-<X>.wav. 'need': needed = the line has no single-delivery set; fallback = only if the tone run finds no clean cut for the line as written.",
+ "lines": [
+  {
+   "n": 1,
+   "line_key": "Mags_a1",
+   "speaker": "Mags",
+   "voice_type": "crimsonfleetfemale01",
+   "staging": "in-person",
+   "text": "You're not crew yet.",
+   "need": "fallback",
+   "why": "one tone exists; only needed if the tone run finds no clean cut",
+   "intent": "At the locked Key door.",
+   "options": [
+    {
+     "option": "A",
+     "text": "You're not crew.",
+     "note": "",
+     "classes": [
+      "normal"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 2
+     }
+    },
+    {
+     "option": "B",
+     "text": "Not yet.",
+     "note": "",
+     "classes": [
+      "normal"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 2
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "line_key": "Brask_k1",
+   "speaker": "Brask",
+   "voice_type": "crimsonfleetmale01",
+   "staging": "in-person",
+   "text": "Make yourself at home.",
+   "need": "fallback",
+   "why": "one tone exists; only needed if the tone run finds no clean cut",
+   "intent": "Through the bars, calm.",
+   "options": [
+    {
+     "option": "A",
+     "text": "Get used to it.",
+     "note": "",
+     "classes": [
+      "normal"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 3
+     }
+    },
+    {
+     "option": "B",
+     "text": "Stay put.",
+     "note": "",
+     "classes": [
+      "normal"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 2
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "line_key": "Harrow_p5",
+   "speaker": "Harrow",
+   "voice_type": "eclipticfemale01",
+   "staging": "in-person",
+   "text": "Stand down. You're done.",
+   "need": "needed",
+   "why": "b20: no set of one tone (her pieces lie too far apart)",
+   "intent": "Accepting, to her own crew: her contract is over.",
+   "options": [
+    {
+     "option": "A",
+     "text": "Stand down. Area secure.",
+     "note": "one whole recording, no cut (the same INFO the old build sheet cut 'stand down' from)",
+     "classes": [
+      "normal",
+      "raised"
+     ],
+     "estimate": {
+      "delivery": "raised",
+      "pieces": 1
+     }
+    },
+    {
+     "option": "B",
+     "text": "Enough. Stand down.",
+     "note": "two whole sentences, each from the start of its recording",
+     "classes": [
+      "normal",
+      "raised"
+     ],
+     "estimate": {
+      "delivery": "raised",
+      "pieces": 2
+     }
+    },
+    {
+     "option": "C",
+     "text": "Stand down.",
+     "note": "the first sentence of that recording, one cut",
+     "classes": [
+      "normal",
+      "raised"
+     ],
+     "estimate": {
+      "delivery": "raised",
+      "pieces": 1
+     }
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "line_key": "Mags_h1",
+   "speaker": "Mags",
+   "voice_type": "crimsonfleetfemale01",
+   "staging": "comms",
+   "text": "Get in, get the cargo, get out.",
+   "need": "fallback",
+   "why": "one tone exists; only needed if the tone run finds no clean cut",
+   "intent": "Comms only.",
+   "options": [
+    {
+     "option": "A",
+     "text": "Get the cargo and get out.",
+     "note": "",
+     "classes": [
+      "normal",
+      "raised"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 4
+     }
+    },
+    {
+     "option": "B",
+     "text": "In and out.",
+     "note": "",
+     "classes": [
+      "normal",
+      "raised"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 3
+     }
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "line_key": "Plumb_s4",
+   "speaker": "Plumb",
+   "voice_type": "genericmale02",
+   "staging": "comms",
+   "text": "Dead pays faster.",
+   "need": "fallback",
+   "why": "one tone exists; only needed if the tone run finds no clean cut",
+   "intent": "Comms.",
+   "options": [
+    {
+     "option": "A",
+     "text": "Dead pays better.",
+     "note": "",
+     "classes": [
+      "normal"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 3
+     }
+    },
+    {
+     "option": "B",
+     "text": "Dead pays.",
+     "note": "",
+     "classes": [
+      "normal"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 2
+     }
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "line_key": "Brask_s1",
+   "speaker": "Brask",
+   "voice_type": "crimsonfleetmale01",
+   "staging": "PA",
+   "text": "The last one made it this far.",
+   "need": "needed",
+   "why": "b20 and the cloud picker: 'far' exists only yelled",
+   "intent": "PA. The last target got this far (and no further).",
+   "options": [
+    {
+     "option": "A",
+     "text": "The last one made it here.",
+     "note": "'far' swapped for 'here'",
+     "classes": [
+      "normal",
+      "raised"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 3
+     }
+    },
+    {
+     "option": "B",
+     "text": "The last one never made it out.",
+     "note": "says the threat out loud; 4 pieces, fine behind the PA filter",
+     "classes": [
+      "normal",
+      "raised"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 4
+     }
+    },
+    {
+     "option": "C",
+     "text": "You're not walking out.",
+     "note": "one cut from one recording",
+     "classes": [
+      "normal",
+      "raised"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 1
+     }
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "line_key": "Marrick_m2",
+   "speaker": "Marrick",
+   "voice_type": "genericmalerough",
+   "staging": "helmet",
+   "text": "You're wearing her name.",
+   "need": "needed",
+   "why": "b20: 'wearing' exists only quiet",
+   "intent": "His thesis line: the title was Doriane's, not the player's.",
+   "options": [
+    {
+     "option": "A",
+     "text": "That's her name.",
+     "note": "keeps 'her'",
+     "classes": [
+      "normal"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 3
+     }
+    },
+    {
+     "option": "B",
+     "text": "That's not your name.",
+     "note": "two pieces; pairs with m3 'It's the name. Not you.'",
+     "classes": [
+      "normal"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 2
+     }
+    },
+    {
+     "option": "C",
+     "text": "You've got her name.",
+     "note": "keeps 'her'",
+     "classes": [
+      "normal"
+     ],
+     "estimate": {
+      "delivery": "normal",
+      "pieces": 3
+     }
+    }
+   ]
+  }
+ ]
+}

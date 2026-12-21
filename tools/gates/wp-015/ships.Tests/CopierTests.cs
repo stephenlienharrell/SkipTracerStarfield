@@ -287,7 +287,10 @@ public class CopierTests
             Assert.Equal("ShipLandingMarker_80m_Large", big["editorId"]!.GetValue<string>());
             Assert.StartsWith("largest", big["rule"]!.GetValue<string>());
         }
-        Directory.Delete(dir, true);
+        // Temp cleanup only: on Windows Mutagen's overlay can keep the stand-in .esm open after dispose
+        // (bor b23). The asserts above are the test; a failed temp delete must not fail it.
+        GC.Collect(); GC.WaitForPendingFinalizers();
+        try { Directory.Delete(dir, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
     }
 
     [Fact]

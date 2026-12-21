@@ -1,0 +1,106 @@
+{
+ "format": "sktr-records-plan/1",
+ "plugin": "SkTr_Proto_WP017b.esp",
+ "esm": "SkTr_Proto_WP017b.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "mutagen": "0.54.4",
+ "masters": [
+  "Starfield.esm",
+  "SFBGS003.esm"
+ ],
+ "masterStyles": {
+  "Starfield.esm": "Full",
+  "SFBGS003.esm": "Medium"
+ },
+ "records": [
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017b_KW_TA",
+   "formId": "001300",
+   "recordType": "Keyword",
+   "copyFrom": "0024AF:SFBGS003.esm",
+   "copyFromProperty": null,
+   "name": null,
+   "dropScripts": null,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017b_KW_Key",
+   "formId": "001301",
+   "recordType": "Keyword",
+   "copyFrom": "19B986:Starfield.esm",
+   "copyFromProperty": null,
+   "name": null,
+   "dropScripts": null,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017b_MissionTA",
+   "formId": "001302",
+   "recordType": "Quest",
+   "copyFrom": "00004A:SFBGS003.esm",
+   "copyFromProperty": null,
+   "name": "SkTr Test Job B (Trackers)",
+   "dropScripts": null,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017b_MissionKey",
+   "formId": "001303",
+   "recordType": "Quest",
+   "copyFrom": "19B984:Starfield.esm",
+   "copyFromProperty": null,
+   "name": "SkTr Test Job B (The Key)",
+   "dropScripts": null,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017b_NodeTA",
+   "formId": "001304",
+   "recordType": "StoryManagerQuestNode",
+   "copyFrom": "000058:SFBGS003.esm",
+   "copyFromProperty": null,
+   "name": null,
+   "dropScripts": null,
+   "parent": "000057:SFBGS003.esm",
+   "previousSibling": "000058:SFBGS003.esm",
+   "quests": [
+    "001302:SkTr_Proto_WP017b.esp"
+   ],
+   "eventKeyword": "001300:SkTr_Proto_WP017b.esp"
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017b_NodeKey",
+   "formId": "001305",
+   "recordType": "StoryManagerQuestNode",
+   "copyFrom": "19B985:Starfield.esm",
+   "copyFromProperty": null,
+   "name": null,
+   "dropScripts": null,
+   "parent": "015302:Starfield.esm",
+   "previousSibling": "1941F8:Starfield.esm",
+   "quests": [
+    "001303:SkTr_Proto_WP017b.esp"
+   ],
+   "eventKeyword": "001301:SkTr_Proto_WP017b.esp"
+  }
+ ],
+ "fragmentSources": []
+}

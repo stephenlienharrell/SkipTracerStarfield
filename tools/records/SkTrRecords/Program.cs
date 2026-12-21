@@ -38,7 +38,8 @@ public static class Program
                         var mod = RecordWriter.Build(plan, data == null ? null : CopySource(data, plan),
                             data == null ? null : TerminalSource(data), data == null ? null : WeaponSource(data),
                             data == null ? null : IngestibleSource(data),
-                            data == null ? null : ActorValueSource(data), data == null ? null : BookSource(data));
+                            data == null ? null : ActorValueSource(data), data == null ? null : BookSource(data),
+                            data == null ? null : AnySource(data));
                         var navFrom = Opt("--navmesh-from");
                         if (navFrom != null)
                         {
@@ -108,7 +109,10 @@ public static class Program
         return 2;
     }
 
-    static readonly Dictionary<ModKey, IStarfieldModDisposableGetter> Open = new();
+    // Keyed by Data folder and plugin (wave-2 integration): one process may open masters from two Data folders (the
+    // .NET tests do: WP-011's lookup and WP-017's prototype builds), and a cache keyed by plugin alone served the first
+    // folder's Starfield.esm to the second.
+    static readonly Dictionary<(string Data, ModKey Key), IStarfieldModDisposableGetter> Open = new();
 
     /// <summary>Vanilla weapon and aid item lookups for an item's copyFrom (WP-011).</summary>
     static Func<FormKey, IWeaponGetter?> WeaponSource(string data) =>
@@ -122,13 +126,14 @@ public static class Program
     /// <summary>Opens an allowed master from the game's Data folder once (null when the file is not there).</summary>
     static IStarfieldModDisposableGetter? Master(string data, ModKey key)
     {
-        if (!Open.TryGetValue(key, out var m))
+        var cacheKey = (Path.GetFullPath(data), key);
+        if (!Open.TryGetValue(cacheKey, out var m))
         {
             var path = Path.Combine(data, key.FileName.String);
             if (!File.Exists(path)) return null;
             m = StarfieldMod.Create(StarfieldRelease.Starfield).FromPath(path)
                 .WithLoadOrderFromHeaderMasters().WithDataFolder(data).Construct();
-            Open[key] = m;
+            Open[cacheKey] = m;
         }
         return m;
     }
@@ -144,6 +149,24 @@ public static class Program
     /// <summary>Vanilla book or slate lookup for a Book's copyFrom (WP-012).</summary>
     static Func<FormKey, IBookGetter?> BookSource(string data) =>
         fk => Master(data, fk.ModKey)?.Books.FirstOrDefault(b => b.FormKey == fk);
+
+    /// <summary>Vanilla record lookup by type for a Copy (WP-017; the types of RecordWriter.CopyTypes).</summary>
+    static Func<string, FormKey, IMajorRecordGetter?> AnySource(string data) => (type, fk) =>
+    {
+        var m = Master(data, fk.ModKey);
+        if (m == null) return null;
+        IEnumerable<IMajorRecordGetter> g = type switch
+        {
+            "Keyword" => m.Keywords,
+            "MiscItem" => m.MiscItems,
+            "Activator" => m.Activators,
+            "Container" => m.Containers,
+            "Quest" => m.Quests,
+            "StoryManagerQuestNode" => m.StoryManagerQuestNodes,
+            _ => throw new InvalidDataException($"E_ENUM: copy type {type}"),
+        };
+        return g.FirstOrDefault(x => x.FormKey == fk);
+    };
 
     /// <summary>Vanilla terminal base lookup for a Terminal's copyFrom (WP-006).</summary>
     static Func<FormKey, ITerminalGetter?> TerminalSource(string data) =>

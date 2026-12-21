@@ -1,0 +1,22 @@
+{
+ "format": "sktr-wp017-mutations/1",
+ "note": "Positive controls of tools/gates/wp-017/check-harness.mjs --controls: the real harness tests/gates/WP-017/bor/proto/SkTr_Proto017.psc with one committed text edit (first occurrence of find -> replace); expect = the code that must be flagged, or pass.",
+ "mutations": [
+  {"id": "notification", "expect": "E_UI", "find": "Function L(String asLine)\n", "replace": "Function L(String asLine)\n\tDebug.Notification(asLine)\n"},
+  {"id": "fail-word", "expect": "E_FAIL_WORD", "find": "result=anchor_off\")", "replace": "result=anchor_off FAIL\")"},
+  {"id": "done-renamed", "expect": "E_DONE", "find": "\"SKTR|DONE|P017|phase=loaded cycles=\"", "replace": "\"SKTR|END|P017|phase=loaded cycles=\""},
+  {"id": "quit-before-save", "expect": "E_DONE", "find": "\tL(\"SKTR|P017|save|name=\" + SaveName)\n\tGame.RequestSaveByName(SaveName)\n", "replace": "\tL(\"SKTR|P017|save|name=\" + SaveName)\n"},
+  {"id": "shot-renamed", "expect": "E_SHOTS", "find": "\"key_after\"", "replace": "\"key_later\""},
+  {"id": "not-persistent", "expect": "E_PLACE", "find": "akAnchor.PlaceAtMe(akBase, 1, True, True, False)", "replace": "akAnchor.PlaceAtMe(akBase, 1, False, True, False)"},
+  {"id": "no-anchor-check", "expect": "E_PLACE", "find": "\tIf akAnchor == None || akAnchor.IsDisabled()\n", "replace": "\tIf akAnchor == None\n"},
+  {"id": "handle-not-kept", "expect": "E_PLACE", "find": "\tSlots[aiSlot] = placed\n", "replace": ""},
+  {"id": "probe-persistent", "expect": "E_PROBE", "find": "HQBoard.PlaceAtMe(ProbeBase, 1, False, False, False)", "replace": "HQBoard.PlaceAtMe(ProbeBase, 1, True, False, False)"},
+  {"id": "register-first", "expect": "E_REG", "find": "\tReportRegistration(\"ta\", \"afterload\")\n\tReportRegistration(\"key\", \"afterload\")\n", "replace": "\tBoardTest(\"key\", 1, True)\n\tReportRegistration(\"ta\", \"afterload\")\n\tReportRegistration(\"key\", \"afterload\")\n"},
+  {"id": "no-types-add", "expect": "E_REG", "find": "\t\takParent.MissionTypes.Add(mt)\n", "replace": ""},
+  {"id": "oninit", "expect": "E_INIT", "find": "Event OnQuestInit()", "replace": "Event OnInit()"},
+  {"id": "big-array", "expect": "E_INIT", "find": "Slots = new ObjectReference[5]", "replace": "Slots = new ObjectReference[200]"},
+  {"id": "length-var", "expect": "E_LENGTH", "find": "Int Phase = 0\n", "replace": "Int Phase = 0\nInt Length = 0\n"},
+  {"id": "unread-tag", "expect": "E_TAGS", "find": "\"SKTR|P017|move|to=\"", "replace": "\"SKTR|P017|moved|to=\""},
+  {"id": "comment", "expect": "pass", "find": "; ------------------------------------------------------------------ session S1", "replace": "; ------------------------------------------------------------------ session S1 (control comment)"}
+ ]
+}

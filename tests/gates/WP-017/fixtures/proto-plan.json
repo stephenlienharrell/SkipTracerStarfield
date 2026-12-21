@@ -1,0 +1,556 @@
+{
+ "format": "sktr-records-plan/1",
+ "plugin": "SkTr_Proto_WP017.esp",
+ "esm": "SkTr_Proto_WP017.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "mutagen": "0.54.4",
+ "masters": [
+  "Starfield.esm",
+  "SFBGS003.esm"
+ ],
+ "masterStyles": {
+  "Starfield.esm": "Full",
+  "SFBGS003.esm": "Medium"
+ },
+ "records": [
+  {
+   "kind": "Quest",
+   "editorId": "SkTr_Proto017_Harness",
+   "formId": "001300",
+   "name": "SkTr harness WP-017 (dev only)",
+   "flags": [
+    "StartGameEnabled"
+   ],
+   "priority": 50,
+   "questType": "None",
+   "scripts": [
+    {
+     "name": "SkTr_Proto017",
+     "properties": [
+      {
+       "name": "BKwKeyId",
+       "type": "int",
+       "value": 4865
+      },
+      {
+       "name": "BKwTAId",
+       "type": "int",
+       "value": 4864
+      },
+      {
+       "name": "BMissionKeyId",
+       "type": "int",
+       "value": 4867
+      },
+      {
+       "name": "BMissionTAId",
+       "type": "int",
+       "value": 4866
+      },
+      {
+       "name": "ButtonBase",
+       "type": "object",
+       "value": "001305:SkTr_Proto_WP017.esp"
+      },
+      {
+       "name": "DisplayBase",
+       "type": "object",
+       "value": "001304:SkTr_Proto_WP017.esp"
+      },
+      {
+       "name": "GameDaysPassedId",
+       "type": "int",
+       "value": 57
+      },
+      {
+       "name": "HQBoard",
+       "type": "object",
+       "value": "00F9CE:SFBGS003.esm"
+      },
+      {
+       "name": "KeyAnchor",
+       "type": "object",
+       "value": "08CBD1:Starfield.esm"
+      },
+      {
+       "name": "KwKey",
+       "type": "object",
+       "value": "001308:SkTr_Proto_WP017.esp"
+      },
+      {
+       "name": "KwTA",
+       "type": "object",
+       "value": "001307:SkTr_Proto_WP017.esp"
+      },
+      {
+       "name": "LogName",
+       "type": "string",
+       "value": "SkTr_Proto017"
+      },
+      {
+       "name": "MiscPointer",
+       "type": "object",
+       "value": "000CF2:SFBGS003.esm"
+      },
+      {
+       "name": "MissionKey",
+       "type": "object",
+       "value": "00130B:SkTr_Proto_WP017.esp"
+      },
+      {
+       "name": "MissionKeyShared",
+       "type": "object",
+       "value": "00130C:SkTr_Proto_WP017.esp"
+      },
+      {
+       "name": "MissionTA",
+       "type": "object",
+       "value": "001309:SkTr_Proto_WP017.esp"
+      },
+      {
+       "name": "MissionTAShared",
+       "type": "object",
+       "value": "00130A:SkTr_Proto_WP017.esp"
+      },
+      {
+       "name": "PlaceRadius",
+       "type": "float",
+       "value": 10.0
+      },
+      {
+       "name": "PluginB",
+       "type": "string",
+       "value": "SkTr_Proto_WP017b.esm"
+      },
+      {
+       "name": "Poster",
+       "type": "object",
+       "value": "001302:SkTr_Proto_WP017.esp"
+      },
+      {
+       "name": "PosterDone",
+       "type": "object",
+       "value": "001303:SkTr_Proto_WP017.esp"
+      },
+      {
+       "name": "PosterQuest",
+       "type": "object",
+       "value": "001301:SkTr_Proto_WP017.esp"
+      },
+      {
+       "name": "ProbeBase",
+       "type": "object",
+       "value": "001306:SkTr_Proto_WP017.esp"
+      },
+      {
+       "name": "QuitWhenDone",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "ReadyTimeout",
+       "type": "float",
+       "value": 300.0
+      },
+      {
+       "name": "RefreshAdvanceHours",
+       "type": "float",
+       "value": 25.0
+      },
+      {
+       "name": "Refreshes",
+       "type": "int",
+       "value": 20
+      },
+      {
+       "name": "RefreshesAfterLoad",
+       "type": "int",
+       "value": 5
+      },
+      {
+       "name": "ResetDays",
+       "type": "float",
+       "value": 31.0
+      },
+      {
+       "name": "SaveName",
+       "type": "string",
+       "value": "SkTr_WP017_S1"
+      },
+      {
+       "name": "SettleSeconds",
+       "type": "float",
+       "value": 4.0
+      },
+      {
+       "name": "SFTA00",
+       "type": "object",
+       "value": "00492D:SFBGS003.esm"
+      },
+      {
+       "name": "ShotSeconds",
+       "type": "float",
+       "value": 6.0
+      },
+      {
+       "name": "SystemQuest",
+       "type": "object",
+       "value": "007A0E:SFBGS003.esm"
+      },
+      {
+       "name": "VanillaKey1",
+       "type": "object",
+       "value": "19B984:Starfield.esm"
+      },
+      {
+       "name": "VanillaKey2",
+       "type": "object",
+       "value": "1611B3:Starfield.esm"
+      },
+      {
+       "name": "VanillaKwKey",
+       "type": "object",
+       "value": "19B986:Starfield.esm"
+      },
+      {
+       "name": "VanillaKwTA",
+       "type": "object",
+       "value": "0024AF:SFBGS003.esm"
+      },
+      {
+       "name": "VanillaTA1",
+       "type": "object",
+       "value": "00004A:SFBGS003.esm"
+      },
+      {
+       "name": "VanillaTA2",
+       "type": "object",
+       "value": "00283B:SFBGS003.esm"
+      },
+      {
+       "name": "VanillaTASpace1",
+       "type": "object",
+       "value": "000051:SFBGS003.esm"
+      },
+      {
+       "name": "VanillaTASpace2",
+       "type": "object",
+       "value": "000054:SFBGS003.esm"
+      }
+     ]
+    }
+   ],
+   "fragmentScript": null,
+   "fragments": [],
+   "stages": [],
+   "objectives": [],
+   "aliases": []
+  },
+  {
+   "kind": "Quest",
+   "editorId": "SkTr_Proto017_PosterQuest",
+   "formId": "001301",
+   "name": "SkTr test poster quest (dev only)",
+   "flags": [],
+   "priority": 50,
+   "questType": "None",
+   "scripts": [
+    {
+     "name": "SFBGS003:SFBGS003_WantedPosterQuestScript",
+     "properties": [
+      {
+       "name": "AddPosterStage",
+       "type": "int",
+       "value": 10
+      },
+      {
+       "name": "BountyAcceptedStage",
+       "type": "int",
+       "value": 20
+      },
+      {
+       "name": "BountyCompletedStage",
+       "type": "int",
+       "value": 100
+      },
+      {
+       "name": "CompletedPoster",
+       "type": "object",
+       "value": "001303:SkTr_Proto_WP017.esp"
+      },
+      {
+       "name": "SFBGS003_SQ_WantedPosters",
+       "type": "object",
+       "value": "007A0E:SFBGS003.esm"
+      },
+      {
+       "name": "WantedPoster",
+       "type": "object",
+       "value": "001302:SkTr_Proto_WP017.esp"
+      }
+     ]
+    }
+   ],
+   "fragmentScript": null,
+   "fragments": [],
+   "stages": [
+    {
+     "index": 10,
+     "flags": [],
+     "logEntries": [
+      {
+       "flags": [],
+       "entry": null,
+       "note": "AddPosterStage"
+      }
+     ]
+    },
+    {
+     "index": 20,
+     "flags": [],
+     "logEntries": [
+      {
+       "flags": [],
+       "entry": null,
+       "note": "BountyAcceptedStage"
+      }
+     ]
+    },
+    {
+     "index": 100,
+     "flags": [],
+     "logEntries": [
+      {
+       "flags": [
+        "CompleteQuest"
+       ],
+       "entry": null,
+       "note": "BountyCompletedStage"
+      }
+     ]
+    }
+   ],
+   "objectives": [],
+   "aliases": []
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_Poster",
+   "formId": "001302",
+   "recordType": "MiscItem",
+   "copyFrom": "000CF2:SFBGS003.esm",
+   "copyFromProperty": "WantedPoster",
+   "name": "Bounty: SkTr Test Poster",
+   "dropScripts": null,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_PosterDone",
+   "formId": "001303",
+   "recordType": "MiscItem",
+   "copyFrom": "000CF2:SFBGS003.esm",
+   "copyFromProperty": "CompletedPoster",
+   "name": "Bounty: SkTr Test Poster (closed)",
+   "dropScripts": null,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_Display",
+   "formId": "001304",
+   "recordType": "Container",
+   "copyFrom": "00F8ED:SFBGS003.esm",
+   "copyFromProperty": null,
+   "name": "SkTr Test Poster Display",
+   "dropScripts": null,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_Button",
+   "formId": "001305",
+   "recordType": "Activator",
+   "copyFrom": "006C08:SFBGS003.esm",
+   "copyFromProperty": null,
+   "name": null,
+   "dropScripts": true,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_Probe",
+   "formId": "001306",
+   "recordType": "MiscItem",
+   "copyFrom": "1E78FB:Starfield.esm",
+   "copyFromProperty": null,
+   "name": "SkTr reset probe",
+   "dropScripts": true,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_KW_TA",
+   "formId": "001307",
+   "recordType": "Keyword",
+   "copyFrom": "0024AF:SFBGS003.esm",
+   "copyFromProperty": null,
+   "name": null,
+   "dropScripts": null,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_KW_Key",
+   "formId": "001308",
+   "recordType": "Keyword",
+   "copyFrom": "19B986:Starfield.esm",
+   "copyFromProperty": null,
+   "name": null,
+   "dropScripts": null,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_MissionTA",
+   "formId": "001309",
+   "recordType": "Quest",
+   "copyFrom": "00004A:SFBGS003.esm",
+   "copyFromProperty": null,
+   "name": "SkTr Test Job (Trackers)",
+   "dropScripts": null,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_MissionTAShared",
+   "formId": "00130A",
+   "recordType": "Quest",
+   "copyFrom": "00004A:SFBGS003.esm",
+   "copyFromProperty": null,
+   "name": "SkTr Test Job (Trackers, shared event)",
+   "dropScripts": null,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_MissionKey",
+   "formId": "00130B",
+   "recordType": "Quest",
+   "copyFrom": "19B984:Starfield.esm",
+   "copyFromProperty": null,
+   "name": "SkTr Test Job (The Key)",
+   "dropScripts": null,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_MissionKeyShared",
+   "formId": "00130C",
+   "recordType": "Quest",
+   "copyFrom": "19B984:Starfield.esm",
+   "copyFromProperty": null,
+   "name": "SkTr Test Job (The Key, shared event)",
+   "dropScripts": null,
+   "parent": null,
+   "previousSibling": null,
+   "quests": [],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_NodeTA",
+   "formId": "00130D",
+   "recordType": "StoryManagerQuestNode",
+   "copyFrom": "000058:SFBGS003.esm",
+   "copyFromProperty": null,
+   "name": null,
+   "dropScripts": null,
+   "parent": "000057:SFBGS003.esm",
+   "previousSibling": "000058:SFBGS003.esm",
+   "quests": [
+    "001309:SkTr_Proto_WP017.esp"
+   ],
+   "eventKeyword": "001307:SkTr_Proto_WP017.esp"
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_NodeTAShared",
+   "formId": "00130E",
+   "recordType": "StoryManagerQuestNode",
+   "copyFrom": "000058:SFBGS003.esm",
+   "copyFromProperty": null,
+   "name": null,
+   "dropScripts": null,
+   "parent": "000057:SFBGS003.esm",
+   "previousSibling": "00130D:SkTr_Proto_WP017.esp",
+   "quests": [
+    "00130A:SkTr_Proto_WP017.esp"
+   ],
+   "eventKeyword": null
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_NodeKey",
+   "formId": "00130F",
+   "recordType": "StoryManagerQuestNode",
+   "copyFrom": "19B985:Starfield.esm",
+   "copyFromProperty": null,
+   "name": null,
+   "dropScripts": null,
+   "parent": "015302:Starfield.esm",
+   "previousSibling": "1941F8:Starfield.esm",
+   "quests": [
+    "00130B:SkTr_Proto_WP017.esp"
+   ],
+   "eventKeyword": "001308:SkTr_Proto_WP017.esp"
+  },
+  {
+   "kind": "Copy",
+   "editorId": "SkTr_Proto017_NodeKeyShared",
+   "formId": "001310",
+   "recordType": "StoryManagerQuestNode",
+   "copyFrom": "19B985:Starfield.esm",
+   "copyFromProperty": null,
+   "name": null,
+   "dropScripts": null,
+   "parent": "015302:Starfield.esm",
+   "previousSibling": "00130F:SkTr_Proto_WP017.esp",
+   "quests": [
+    "00130C:SkTr_Proto_WP017.esp"
+   ],
+   "eventKeyword": null
+  }
+ ],
+ "fragmentSources": []
+}

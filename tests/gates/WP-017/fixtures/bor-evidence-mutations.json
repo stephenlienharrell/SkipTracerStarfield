@@ -1,0 +1,17 @@
+{
+ "format": "sktr-wp017-mutations/1",
+ "note": "Positive controls of tools/gates/wp-017/check-bor-evidence.mjs --controls: one text edit (first occurrence) of one file of fixtures/bor-evidence/good; the copy must be flagged in exactly the named mode. The good set is a fixture: its build text and read-backs come from the cloud stand-in build (tools/gates/wp-017/check-cloud-build.mjs), the rest is hand-made in the runner's formats.",
+ "mutations": [
+  {"id": "source-hash", "file": "sources.json", "mode": "sources", "find": "\"MissionParentScript.psc\": \"7", "replace": "\"MissionParentScript.psc\": \"8"},
+  {"id": "override", "file": "build-a.txt", "mode": "build", "find": "records=17 own=17 ownPrefix", "replace": "records=17 own=16 ownPrefix"},
+  {"id": "readback-middle", "file": "readback-a.json", "mode": "build", "find": "\"previousSibling\": \"1941F8:Starfield.esm\"", "replace": "\"previousSibling\": \"19B985:Starfield.esm\""},
+  {"id": "release", "file": "compile.json", "mode": "compile", "find": "\"release_flag\": false", "replace": "\"release_flag\": true"},
+  {"id": "stale-deploy", "file": "deploy.json", "mode": "deploy", "find": "\"SkTr-Proto017/Scripts/SkTr_Proto017.pex\": \"ab", "replace": "\"SkTr-Proto017/Scripts/SkTr_Proto017.pex\": \"cd"},
+  {"id": "xedit-override", "file": "headergate.txt", "mode": "xedit", "find": "COUNTS RECORDS=6 OWN=6 OVERRIDES=0", "replace": "COUNTS RECORDS=6 OWN=5 OVERRIDES=1"},
+  {"id": "xedit-outside-block", "file": "headergate.txt", "mode": "xedit", "find": "MINOBJ=001300 MAXOBJ=001305", "replace": "MINOBJ=001300 MAXOBJ=001400"},
+  {"id": "modlist-kept", "file": "xedit-console.txt", "mode": "xedit", "find": "MODLIST_RESTORED=True", "replace": "MODLIST_RESTORED=False"},
+  {"id": "s1-shot-black", "file": "session-s1/run.json", "mode": "s1", "find": "\"shots_ok\": 4", "replace": "\"shots_ok\": 3"},
+  {"id": "s2-timeout", "file": "session-s2/exit.txt", "mode": "s2", "find": "EXIT_REASON=SELF", "replace": "EXIT_REASON=TIMEOUT"},
+  {"id": "s3-same-order", "file": "session-s3/run.json", "mode": "s3", "find": "\"SkTr_Proto_WP017b.esm\",\n  \"SkTr_Proto_WP017.esm\"", "replace": "\"SkTr_Proto_WP017.esm\",\n  \"SkTr_Proto_WP017b.esm\""}
+ ]
+}

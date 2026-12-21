@@ -20,7 +20,8 @@ public static class RecordWriter
     public static StarfieldMod Build(JsonObject plan, Func<FormKey, INpcGetter?>? copySource = null,
         Func<FormKey, ITerminalGetter?>? terminalSource = null, Func<FormKey, IWeaponGetter?>? weaponSource = null,
         Func<FormKey, IIngestibleGetter?>? ingestibleSource = null,
-        Func<FormKey, IActorValueInformationGetter?>? avSource = null, Func<FormKey, IBookGetter?>? bookSource = null)
+        Func<FormKey, IActorValueInformationGetter?>? avSource = null, Func<FormKey, IBookGetter?>? bookSource = null,
+        Func<string, FormKey, IMajorRecordGetter?>? anySource = null)
     {
         var modKey = ModKey.FromFileName(Plan.Str(plan, "plugin")!);
         var mod = new StarfieldMod(modKey, Release);
@@ -64,6 +65,7 @@ public static class RecordWriter
                 case "Book": WriteBook(mod, r, fk, edid, bookSource); break;            // adds itself (WP-012)
                 case "Weapon": WriteWeapon(mod, r, fk, edid, weaponSource); break; // adds itself (a copy, WP-011)
                 case "Ingestible": WriteIngestible(mod, r, fk, edid, ingestibleSource); break; // adds itself (a copy, WP-011)
+                case "Copy": WriteCopy(mod, r, fk, edid, anySource); break; // adds itself (DuplicateInAsNewRecord)
                 case "DialogTopic":
                 case "DialogResponses":
                 case "PlacedObject":
@@ -119,8 +121,127 @@ public static class RecordWriter
             else CellWriter.Place(c, WritePlacedNpc(r, fk, Plan.Str(r, "editorId"))); // WP-012: a placed actor (ACHR)
         }
         mod.ModHeader.Stats.NextFormID = maxId + 1;
+        // D26: records are always new. A copy that dragged a vanilla record along (a quest's nested topic, a scene)
+        // would be an override; refuse the build instead of writing it.
+        var foreign = mod.EnumerateMajorRecords().Where(x => x.FormKey.ModKey != modKey).Select(x => x.FormKey.ToString()).Take(5).ToList();
+        if (foreign.Count > 0)
+            throw new InvalidDataException($"E_OVERRIDE: the build holds records of another plugin: {string.Join(", ", foreign)}");
         return mod;
     }
+
+    // ------------------------------------------------------------ copies of vanilla records (WP-017)
+
+    /// <summary>The record types a Copy may duplicate (tools/records/recordslib/planner.py COPY_TYPES).</summary>
+    public static readonly string[] CopyTypes = { "Keyword", "MiscItem", "Activator", "Container", "Quest", "StoryManagerQuestNode" };
+
+    /// <summary>The object a vanilla quest's script property points at (copyFromProperty), or null.</summary>
+    public static FormKey? PropertyTarget(IQuestGetter q, string property)
+    {
+        foreach (var sc in q.VirtualMachineAdapter?.Scripts ?? Enumerable.Empty<IScriptEntryGetter>())
+            foreach (var p in sc.Properties)
+                if (string.Equals(p.Name, property, StringComparison.OrdinalIgnoreCase) && p is IScriptObjectPropertyGetter o && !o.Object.IsNull)
+                    return o.Object.FormKey;
+        return null;
+    }
+
+    static void WriteCopy(StarfieldMod mod, JsonObject r, FormKey fk, string? edid, Func<string, FormKey, IMajorRecordGetter?>? source)
+    {
+        var type = Plan.Str(r, "recordType") ?? throw new InvalidDataException($"E_REQUIRED: {edid} recordType");
+        if (!CopyTypes.Contains(type)) throw new InvalidDataException($"E_ENUM: {edid} recordType {type}");
+        var from = Plan.Key(r, "copyFrom");
+        if (source == null)
+            throw new InvalidDataException($"E_NO_DATA: {edid} copies {from}; give --data <game Data folder> (bor) to copy a vanilla record");
+        var prop = Plan.Str(r, "copyFromProperty");
+        if (prop != null)
+        {
+            var holder = source("Quest", from) as IQuestGetter
+                ?? throw new InvalidDataException($"E_NO_SOURCE: {edid}: quest {from} (copyFrom.record) not found in the game data");
+            from = PropertyTarget(holder, prop)
+                ?? throw new InvalidDataException($"E_NO_SOURCE: {edid}: quest {from} has no object property {prop}");
+        }
+        var src = source(type, from) ?? throw new InvalidDataException($"E_NO_SOURCE: {edid}: {type} {from} not found in the game data");
+        var name = Plan.Str(r, "name");
+        var remap = new Dictionary<FormKey, FormKey> { [from] = fk }; // the copy's links to its own source point at the copy
+        switch (type)
+        {
+            case "Keyword":
+                {
+                    var k = mod.Keywords.DuplicateInAsNewRecord((IKeywordGetter)src, edid, fk);
+                    k.RemapLinks(remap);
+                    if (name != null) k.Name = name;
+                    break;
+                }
+            case "MiscItem":
+                {
+                    var m = mod.MiscItems.DuplicateInAsNewRecord((IMiscItemGetter)src, edid, fk);
+                    m.RemapLinks(remap);
+                    if (name != null) m.Name = name;
+                    if (Plan.Bool(r, "dropScripts")) m.VirtualMachineAdapter = null;
+                    break;
+                }
+            case "Activator":
+                {
+                    var a = mod.Activators.DuplicateInAsNewRecord((IActivatorGetter)src, edid, fk);
+                    a.RemapLinks(remap);
+                    if (name != null) a.Name = name;
+                    if (Plan.Bool(r, "dropScripts")) a.VirtualMachineAdapter = null;
+                    break;
+                }
+            case "Container":
+                {
+                    var c = mod.Containers.DuplicateInAsNewRecord((IContainerGetter)src, edid, fk);
+                    c.RemapLinks(remap);
+                    if (name != null) c.Name = name;
+                    if (Plan.Bool(r, "dropScripts")) c.VirtualMachineAdapter = null;
+                    break;
+                }
+            case "Quest":
+                {
+                    var q = mod.Quests.DuplicateInAsNewRecord((IQuestGetter)src, edid, fk);
+                    // Nested records keep their vanilla FormIDs in a deep copy: dropped, never written as overrides.
+                    q.DialogTopics.Clear();
+                    q.DialogBranches.Clear();
+                    q.Scenes.Clear();
+                    q.RemapLinks(remap);
+                    if (name != null) q.Name = name;
+                    break;
+                }
+            case "StoryManagerQuestNode":
+                {
+                    var n = mod.StoryManagerQuestNodes.DuplicateInAsNewRecord((IStoryManagerQuestNodeGetter)src, edid, fk);
+                    n.RemapLinks(remap);
+                    // Our node is a new child of a vanilla branch, chained after the branch's last child: the record
+                    // names its parent and previous sibling, so no vanilla node is edited (G-02).
+                    n.Parent.SetTo(Plan.Key(r, "parent"));
+                    n.PreviousSibling.SetTo(Plan.Key(r, "previousSibling"));
+                    n.Quests.Clear();
+                    foreach (var qn in Plan.Arr(r, "quests"))
+                    {
+                        var sq = new StoryManagerQuest();
+                        sq.Quest.SetTo(FormKey.Factory(qn!.GetValue<string>()));
+                        n.Quests.Add(sq);
+                    }
+                    var kw = Plan.KeyOrNull(r, "eventKeyword");
+                    if (kw != null)
+                    {
+                        var hit = 0;
+                        foreach (var c in n.Conditions)
+                            if (c.Data is GetEventDataConditionData g && IsKeywordMember(g.Member) && g.Function == GetEventDataConditionData.EventFunction.GetIsID)
+                            {
+                                g.Record.SetTo(kw.Value);
+                                hit++;
+                            }
+                        if (hit == 0)
+                            throw new InvalidDataException($"E_NO_EVENT_KEYWORD: {edid}: the source node {from} has no GetEventData(GetIsID) keyword condition to point at {kw}");
+                    }
+                    break;
+                }
+        }
+    }
+
+    static bool IsKeywordMember(GetEventDataConditionData.EventMember m) =>
+        m == GetEventDataConditionData.EventMember.Keyword1 || m == GetEventDataConditionData.EventMember.Keyword2
+        || m == GetEventDataConditionData.EventMember.Keyword3;
 
     static Global WriteGlobal(JsonObject r, FormKey fk, string? edid)
     {

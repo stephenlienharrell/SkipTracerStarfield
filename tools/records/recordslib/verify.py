@@ -75,6 +75,15 @@ def verify(plan, dump, schema=None):
         if d is None:
             out.append(("E_RECORD_MISSING", where, fid, None))
             continue
+        if kind == "Copy" and rec.get("recordType") in ("Quest", "Keyword"):
+            # WP-017: a copied quest or keyword is read back by the dumper's Quest/Keyword reader; only the copy's
+            # EditorID and (when the spec sets one) its name are ours, the rest is the vanilla source's data.
+            if d.get("kind") != rec["recordType"]:
+                out.append(("E_KIND_DIFF", where, rec["recordType"], d.get("kind")))
+                continue
+            for field in ("editorId", "name"):
+                _cmp(f"{where}.{field}", rec.get(field), d.get(field), out, skip_null=True)
+            continue
         if d.get("kind") != kind:
             out.append(("E_KIND_DIFF", where, kind, d.get("kind")))
             continue

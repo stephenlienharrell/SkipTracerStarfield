@@ -34,7 +34,13 @@ LOCK_FORMAT = "sktr-records-lock/1"
 _BANNED = ("".join(("ne", "mesis")),)  # join, not "+": CPython folds "a" + "b" into one constant in the .pyc
 
 KNOWN_KINDS = ("Global", "Keyword", "Faction", "Message", "Quest", "Npc", "TerminalMenu", "Terminal", "LeveledNpc", "Outfit",
-               "Cell", "ActorValue", "Book", "Weapon", "Ingestible")
+               "Cell", "ActorValue", "Book", "Weapon", "Ingestible", "Copy")
+# Copy (WP-017): a new record duplicated from a vanilla record of one of these types (needs --data on bor, like a
+# copied NPC); the copy keeps the source's data except the fields the spec sets. Story Manager quest nodes are
+# written only as copies, re-parented as the last child of a vanilla branch (no parent or sibling is overridden).
+COPY_TYPES = ("Keyword", "MiscItem", "Activator", "Container", "Quest", "StoryManagerQuestNode")
+COPY_NAMED = ("Keyword", "MiscItem", "Activator", "Container", "Quest")
+COPY_SCRIPTED = ("MiscItem", "Activator", "Container")
 NESTED_KINDS = ("DialogTopic", "DialogResponses")
 # Placed references exist only inside one of our own interior Cell specs ("refs"; WP-006, D26: never in a vanilla
 # cell). A placed reference at the top level, an exterior cell or a worldspace is rejected. Inside a cell a ref is a
@@ -929,6 +935,87 @@ class Planner:
             raw = raw if isinstance(raw, list) else []
         return {"items": [self.ref(f"{w}.items[{i}]", it, "item", ("Armor", "LeveledItem"), nullable=False) for i, it in enumerate(raw)]}
 
+    def build_copy(self, w, s):
+        """Copy (WP-017): duplicate a vanilla record as a new record of ours (Mutagen DuplicateInAsNewRecord; needs --data
+        on bor). copyFrom is the source's FormKey, or {record: <a vanilla quest>, property: <script property>} for the
+        object a vanilla quest's script property points at (the SFTA00 poster of the Trackers' prerequisite quest).
+        The writer drops a copied quest's nested topics, branches and scenes (they would be vanilla overrides), remaps
+        the copy's links to its source onto the copy, and refuses any record of another plugin in the output. Off unless
+        the config sets "allowCopy": true."""
+        self.check_keys(w, "Copy", s, {"kind", "editorId", "recordType", "copyFrom", "name", "dropScripts", "parent",
+                                        "previousSibling", "quests", "eventKeyword", "notes"},
+                        unsupported_keys={"scripts", "conditions", "model", "keywords", "flags", "aliases", "stages"})
+        if not self.cfg.get("allowCopy"):
+            self.err("E_UNSUPPORTED", w, "kind Copy needs \"allowCopy\": true in the config (WP-017: only the prototype configs "
+                     "set it until a WP that ships copies turns it on in records.config.json)")
+        rtype = s.get("recordType")
+        if rtype not in COPY_TYPES:
+            self.err("E_ENUM" if rtype is not None else "E_REQUIRED", w, f"recordType '{rtype}' must be one of {', '.join(COPY_TYPES)}")
+        raw, prop = s.get("copyFrom"), None
+        if isinstance(raw, dict):
+            self.check_keys(f"{w}.copyFrom", "CopyFrom", raw, {"record", "property"})
+            prop = self.text(f"{w}.copyFrom", raw.get("property"), "copyFrom.property", required=True)
+            if prop is not None and not re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", prop):
+                self.err("E_TYPE", w, f"copyFrom.property '{prop}' is not a Papyrus property name")
+            raw = raw.get("record")
+        if not (isinstance(raw, str) and FORMKEY_RE.match(raw)):
+            self.err("E_TYPE" if raw is not None else "E_REQUIRED", w,
+                     "copyFrom names a vanilla record by FormKey ('XXXXXX:Starfield.esm'), or {record, property}")
+        name = self.text(w, s.get("name"), "name")
+        if name is not None and rtype not in COPY_NAMED:
+            self.err("E_UNKNOWN_FIELD", w, f"a {rtype} copy has no name")
+        drop = True if self.boolean(w, s.get("dropScripts"), "dropScripts") else None  # None: keep the source's scripts
+        if drop and rtype not in COPY_SCRIPTED:
+            self.err("E_UNKNOWN_FIELD", w, f"dropScripts is for {', '.join(COPY_SCRIPTED)} copies")
+        sm = rtype == "StoryManagerQuestNode"
+        for f in ("parent", "previousSibling", "quests", "eventKeyword"):
+            if not sm and s.get(f) is not None:
+                self.err("E_UNKNOWN_FIELD", w, f"{f} is for StoryManagerQuestNode copies")
+        quests = []
+        if sm:
+            qs = s.get("quests")
+            if not isinstance(qs, list) or not qs:
+                self.err("E_REQUIRED", w, "a quest node copy needs its own quests (quests: [our quest EditorIDs]); vanilla quests stay on vanilla nodes")
+                qs = qs if isinstance(qs, list) else []
+            quests = [self.ref(f"{w}.quests[{i}]", q, "quest", ("Quest", "Copy"), nullable=False) for i, q in enumerate(qs)]
+            for i, q in enumerate(qs):
+                if isinstance(q, str) and FORMKEY_RE.match(q):
+                    self.err("E_REF_KIND", f"{w}.quests[{i}]", "a node of ours starts only our own quests (EditorIDs)")
+        return {"recordType": rtype,
+                "copyFrom": self.ref(w, raw if isinstance(raw, str) and FORMKEY_RE.match(raw) else None, "copyFrom"),
+                "copyFromProperty": prop, "name": name, "dropScripts": drop,
+                "parent": self.ref(w, s.get("parent"), "parent", ("Copy",), nullable=not sm),
+                "previousSibling": self.ref(w, s.get("previousSibling"), "previousSibling", ("Copy",), nullable=not sm),
+                "quests": quests,
+                "eventKeyword": self.ref(w, s.get("eventKeyword"), "eventKeyword", ("Keyword", "Copy"))}
+
+    def check_copies(self, plan_records):
+        """After references resolve: a Copy's own-record links name records of the right type."""
+        by_fk = {f"{r['formId']}:{self.plugin}": r for r in plan_records}
+
+        def own_type(fk):
+            r = by_fk.get(fk)
+            if r is None:
+                return None
+            return r["recordType"] if r["kind"] == "Copy" else r["kind"]
+        for r in plan_records:
+            if r["kind"] != "Copy" or r.get("recordType") != "StoryManagerQuestNode":
+                continue
+            w = f"Copy {r['editorId']}"
+            for f, want in (("parent", ("StoryManagerQuestNode",)), ("previousSibling", ("StoryManagerQuestNode",)),
+                            ("eventKeyword", ("Keyword",))):
+                t = own_type(r.get(f))
+                if t is not None and t not in want:
+                    self.err("E_REF_KIND", w, f"{f} names our {t}, expected {' or '.join(want)}")
+            if r.get("parent") in by_fk:
+                self.err("E_REF_KIND", w, "parent must be a vanilla branch: our nodes hang under vanilla branches only")
+            for q in r.get("quests") or []:
+                t = own_type(q)
+                if t is not None and t != "Quest":
+                    self.err("E_REF_KIND", w, f"quests names our {t}, expected a Quest")
+            if r.get("previousSibling") == f"{r['formId']}:{self.plugin}":
+                self.err("E_REF_KIND", w, "a node cannot be its own previous sibling")
+
     def build_terminal_menu(self, w, s):
         self.check_keys(w, "TerminalMenu", s, {"kind", "editorId", "name", "style", "showBodyText", "buttonStyle", "bodyTexts",
                                                 "items", "notes"}, unsupported_keys={"scripts", "fragments"})
@@ -1137,7 +1224,8 @@ class Planner:
                     "Message": self.build_message, "Npc": self.build_npc, "TerminalMenu": self.build_terminal_menu,
                     "Terminal": self.build_terminal, "LeveledNpc": self.build_leveled_npc, "Outfit": self.build_outfit,
                     "Cell": self.build_cell, "ActorValue": self.build_actor_value, "Book": self.build_book,
-                    "Weapon": self.build_item("Weapon"), "Ingestible": self.build_item("Ingestible")}
+                    "Weapon": self.build_item("Weapon"), "Ingestible": self.build_item("Ingestible"),
+                    "Copy": self.build_copy}
         out = []
         for r in self.records:
             w, s, kind = r["where"], r["spec"], r["kind"]
@@ -1164,6 +1252,7 @@ class Planner:
         masters_used = set(masters_declared)
         out = [self.resolve(rec, masters_used) for rec in out]
         self.fragment_sources = [self.resolve(f, masters_used) for f in self.fragment_sources]
+        self.check_copies(out)
         if self.errors:
             raise PlanError(self.errors)
         order = list(self.allowed_masters)

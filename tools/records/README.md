@@ -69,6 +69,7 @@ has one of everything. Unknown fields are errors, so a typo never silently drops
 | `PlacedNpc` | only in a cell's `refs`, with `kind: PlacedNpc` (an ACHR, WP-012: parked hunters in the holding cell): the PlacedObject keys, `base`* our `Npc` or a vanilla NPC by FormKey |
 | `ActorValue` | `name`, `copyFrom` (a vanilla AVIF by FormKey: keeps its data, drops its scripts; needs game data) (WP-012) |
 | `Book` | `name`, `text`* (slate body; alias and token tags pass through), `copyFrom`* (a vanilla BOOK by FormKey: keeps its model and data, drops its scripts; needs game data) (WP-012) |
+| `Copy` | (WP-017; refused unless the config sets `"allowCopy": true`, which only the WP-017 prototype configs do) a new record duplicated from a vanilla one (needs `--data` on bor): `recordType`* (`Keyword`, `MiscItem`, `Activator`, `Container`, `Quest`, `StoryManagerQuestNode`), `copyFrom`* (a vanilla FormKey, or {`record`: a vanilla quest, `property`: a script property name} for the object that property points at), `name`, `dropScripts` (MiscItem/Activator/Container), and for a quest node `parent`* (a vanilla branch), `previousSibling`* (the branch's last child, vanilla or our own node copy), `quests`* (our quests only), `eventKeyword` (our keyword replaces every GetEventData(GetIsID) keyword of the copied conditions). The writer drops a copied quest's nested topics, branches and scenes, points the copy's links to its own source at the copy, and refuses any record of another plugin in the build (E_OVERRIDE) |
 
 **Alias layout (WP-206).** Every alias is written in the vanilla Starfield layout: `ALST`/`ALLS`, `ALID`, `FNAM`,
 `ALFG` (Orbit Altitude Mult, 0.0) right after `FNAM`, the fill subrecords, and for a reference alias `VTCK` (Voice
@@ -91,6 +92,10 @@ script's `ReferenceAlias`/`LocationAlias` properties are filled (for example the
 config lists none; only the WP-018 test plugin's config (`tests/gates/WP-018/bor/proto/records.config.json`) lists
 `SFBGS003_SQ_Bounty_QuestScript`. Byte-level read of every script property of a built plugin against its plan:
 `node tools/gates/wp-018/check-plugin.mjs --plugin <file>` (the WP-018 test plugin's plan).
+
+**Vanilla scripts (WP-017).** The same `vanillaScripts` list (above) also admits
+`SFBGS003:SFBGS003_WantedPosterQuestScript` (the Trackers' additive poster hook) on a quest of ours in the WP-017
+prototype configs. Copies of vanilla records keep their source's scripts unless `dropScripts` is set.
 
 Enum and flag names are Mutagen's (`schema/enums.json`, extracted from Mutagen 0.54.4 by
 `schema/extract_enums.py`). Flags are lists of single-bit names. Conditions (INFO only): `function` one of
@@ -134,7 +139,7 @@ boxes for player text with buttons (console-safe UI); unknown fields, kinds and 
 | `objective-targets` | Quest objective targets (QSTA) | later leaf; the CK meanwhile |
 | `other-conditions` | Condition functions outside the six above | add the function to `Conditions.cs` with a test, or the CK |
 | `packages` | AI packages (PACK) | the CK |
-| `story-manager` | Story Manager nodes | later leaf; the CK meanwhile |
+| `story-manager` | Story Manager nodes written from scratch (kind `StoryManagerQuestNode`), branch and event nodes | quest nodes as a `Copy` of a vanilla node (WP-017); the rest a later leaf or the CK |
 | `leveled-npcs` | Leveled NPC list parts beyond plain entries: entry conditions, a chance-none global, filter keyword chances, an override name, a model (plain lists: kind `LeveledNpc`, WP-044) | later leaf; the CK meanwhile |
 | `faction-crime-vendor` | Faction crime values, vendor data, prisons | later leaf; the CK meanwhile |
 | `message-button-conditions` | Conditions on message buttons | later leaf; the CK meanwhile |

@@ -18,6 +18,7 @@
     "Cell": {"group": "Cells (interior cell blocks; WP-006)", "fields": ["editorId", "formId", "name", "lightingTemplate", "navmesh"], "verifyFalse": ["navmesh"]},
     "Weapon": {"group": "Weapons (a copy of a vanilla weapon; WP-011)", "fields": ["editorId", "formId", "name", "copyFrom"], "verifyFalse": ["copyFrom"]},
     "Ingestible": {"group": "Ingestibles (a copy of a vanilla aid item; WP-011)", "fields": ["editorId", "formId", "name", "copyFrom"], "verifyFalse": ["copyFrom"]},
+    "Copy": {"group": "by recordType: Keywords, MiscItems, Activators, Containers, Quests, StoryManagerQuestNodes (WP-017)", "fields": ["editorId", "formId", "recordType", "copyFrom", "copyFromProperty", "name", "dropScripts", "parent", "previousSibling", "quests", "eventKeyword"], "verifyFalse": ["copyFrom", "copyFromProperty"]},
     "PlacedObject": {"group": "Cells (persistent or temporary children of their cell; WP-006)", "fields": ["editorId", "formId", "cell", "base", "position", "rotation", "scale", "flags"]},
     "PlacedNpc": {"group": "Cells (persistent or temporary actor children of their cell; WP-012)", "fields": ["editorId", "formId", "cell", "base", "position", "rotation", "scale", "flags"]},
     "ActorValue": {"group": "ActorValueInformation (custom actor values; WP-012)", "fields": ["editorId", "formId", "name", "copyFrom"], "verifyFalse": ["copyFrom"]},

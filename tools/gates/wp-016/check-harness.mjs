@@ -16,7 +16,7 @@ import path from "node:path";
 import { argv, P, BLOCK, REPO, read, yamlProps, pscProps, hexOf } from "./lib.mjs";
 
 const a = argv();
-const src = { yaml: read(P.yaml), psc: read(P.psc), ships: read(P.ships), facts: read(P.facts), config: read(P.config), lock: read(P.lock) };
+const src = { yaml: read(P.yaml), psc: read(P.psc).replace(/\r\n/g, "\n"), ships: read(P.ships), facts: read(P.facts), config: read(P.config), lock: read(P.lock) };
 const fx = a.opt("--fixture");
 if (fx) {
   const f = JSON.parse(fs.readFileSync(path.resolve(REPO, fx), "utf8"));

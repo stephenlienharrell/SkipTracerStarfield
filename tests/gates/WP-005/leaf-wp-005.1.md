@@ -91,9 +91,9 @@ Acceptance clause -> gate: compiles clean -> leaf-wp-005.2 B7, B23 (Papyrus lint
   EXPECT: CONTROL FLAGGED E_BLOCK
   EVIDENCE: automatic-evidence=v1; definition-sha256=5ccbd32e4bf31bbc0ab4cce70ef7ca4bdc1734f78b4745e8d52fd86cff9521c3; exit=0; EXPECT=matched; output-sha256=c8250288792a26e92e1e77f4abac7712fc83a448fe9ed41aae4ed2220b5982ee; output-bytes=255; shell=/bin/sh; cwd=/root/k006; path=2f8aee4df09c/17 entries
 
-- [x] G15: the Python suites stay green: tools/records (with the FormID-block tests), tools/pc and the WP-005 run driver (counts re-measured 2026-12-20 at the WP-006 integration: the pin said records=130 pc=118 and was already stale on the base at records=143 pc=122; the merged WP-006 record and PC tests make records=153 pc=123)
+- [x] G15: the Python suites stay green: tools/records (with the FormID-block tests), tools/pc and the WP-005 run driver (counts re-measured 2026-12-20 at the WP-006 integration: the pin said records=130 pc=118 and was already stale on the base at records=143 pc=122; the merged WP-006 record and PC tests make records=153 pc=123); wave-2 integration 2026-12-21: the pin became floors plus an independently collected count, as in WP-006 b21 fix 5, because every wave-2 branch that adds a records test broke it (control: leaf-wave2-integrate.1)
   CHECK: node tools/gates/wp-005/run-py-tests.mjs
-  EXPECT: PY TESTS OK records=153 pc=123 wp005=17
+  EXPECT: PY TESTS OK floors=records>=153,pc>=123,wp005>=17 ran=collected
   EVIDENCE: automatic-evidence=v1; definition-sha256=605fdc246ab5aab25a195f0900c14d203e52b690df48d84627897b75c8bc8f1b; exit=0; EXPECT=matched; output-sha256=393957531fa3a0e89f441bdaff08c3630c54f0f1519a82e1a438274f45b66009; output-bytes=40; shell=/bin/sh; cwd=/root/k006; path=2f8aee4df09c/17 entries
 
 - [x] G16: every engine function the shipped scripts call is in the engine-call citation table with its vanilla source

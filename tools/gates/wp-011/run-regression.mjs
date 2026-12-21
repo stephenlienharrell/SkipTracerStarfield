@@ -14,7 +14,9 @@ const ledgers = given.length ? given : ["tests/gates/WP-141/leaf-wp-141.3.md", "
 // EXPECT lines that this leaf changes on purpose, each with its reason (reported to the orchestrator, who owns those
 // ledgers): the check must print the new text instead.
 const DRIFT = {
-  "leaf-wp-006.1.md G22": { expect: "PY TESTS OK records=161 pc=123 wp005=17 wp006=12", why: "WP-011 adds 8 records tests (tools/records/tests/test_items_terminal.py): 153 -> 161" },
+  // Applies only while the ledger still pins the old count (from): WP-006 b21 fix 5 replaced that pin with floors plus an
+  // independently collected count, which the 8 new tests satisfy as written (wave-2 integration, 2026-12-21).
+  "leaf-wp-006.1.md G22": { from: "PY TESTS OK records=153 pc=123 wp005=17 wp006=12", expect: "PY TESTS OK records=161 pc=123 wp005=17 wp006=12", why: "WP-011 adds 8 records tests (tools/records/tests/test_items_terminal.py): 153 -> 161" },
 };
 const bad = [];
 const drifted = [];
@@ -23,7 +25,8 @@ for (const L of ledgers) {
   const text = fs.readFileSync(L, "utf8");
   for (const m of text.matchAll(/^- \[[ x]\] (\w+):[^\n]*\n\s+CHECK: ([^\n]+)\n\s+EXPECT: ([^\n]+)/gm)) {
     const [, id, check, expect0] = m;
-    const d = DRIFT[`${L.split("/").pop()} ${id}`];
+    const d0 = DRIFT[`${L.split("/").pop()} ${id}`];
+    const d = d0 && d0.from === expect0.trim() ? d0 : null;
     const expect = d ? d.expect : expect0;
     if (d) drifted.push(`${L.split("/").pop()} ${id}`);
     if (/lint-ledger\.mjs \.unlazy\//.test(check)) { skipped++; continue; }

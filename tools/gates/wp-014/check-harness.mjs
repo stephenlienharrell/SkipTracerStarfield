@@ -171,7 +171,10 @@ export function judgeScripts(driver, core) {
 }
 
 function main() {
-  const driver = readText(fromRoot(...DRIVER_PSC.split("/"))), core = readText(fromRoot(...CORE_PSC.split("/")));
+  // .psc is checked out CRLF (.gitattributes); the control finds are written with LF (wave-2 integration: they failed in
+  // every fresh checkout), so judge the LF form.
+  const lf = (t) => t.replace(/\r\n/g, "\n");
+  const driver = lf(readText(fromRoot(...DRIVER_PSC.split("/")))), core = lf(readText(fromRoot(...CORE_PSC.split("/"))));
   if (has("--controls")) {
     const muts = loadJson(path.join(FIXTURES, "harness-controls.json")).controls;
     const fails = [], out = [];

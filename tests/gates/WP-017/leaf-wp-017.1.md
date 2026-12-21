@@ -49,9 +49,9 @@ Scope: every WP-017 clause that can be decided in the cloud (MASTER-PLAN block c
   EXPECT: lockChanged=false
   EVIDENCE: automatic-evidence=v1; definition-sha256=facb532ccb0396f643e87fddc957e5a98bd837a74df41405c7644ec609b7ced4; exit=0; EXPECT=matched; output-sha256=6d02db02523542c428dbda31f8221b2749f88583c2cb89a8e768f5c7c5d4b274; output-bytes=198; shell=/bin/sh; cwd=/root/w017; path=92240483d9cb/17 entries
 
-- [x] G6: the C# side: the .NET evidence is bound to the current C# sources, builds and tests exit 0, and every CopyTests test and ProtoBuildTests passed
+- [x] G6: the C# side: the .NET evidence is bound to the current C# sources, builds and tests exit 0, and every CopyTests test and ProtoBuildTests passed (wave-2 integration 2026-12-21: the suite total is a floor of 37 in the script, no longer pinned in EXPECT; the merged suite has 54)
   CHECK: node tools/gates/wp-141/records/check-dotnet-evidence.mjs && node tools/gates/wp-017/check-dotnet.mjs
-  EXPECT: DOTNET COPY TESTS PASSED total=37 copy=7
+  EXPECT: DOTNET COPY TESTS PASSED total=\d+ copy=7
   EVIDENCE: automatic-evidence=v1; definition-sha256=fad49b54447048e0c51198a4eb95495121f4a67016ac0106087df40639ab1e8c; exit=0; EXPECT=matched; output-sha256=2274cb3fb3dad214bccd43200dcd7046f4df6021e648cd7b2a7709286f08f7af; output-bytes=69; shell=/bin/sh; cwd=/root/w017; path=92240483d9cb/17 entries
 
 - [x] G6c: positive control: the .NET evidence from before WP-017 (no Copy tests) is flagged

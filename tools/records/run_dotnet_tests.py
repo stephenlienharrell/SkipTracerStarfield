@@ -80,6 +80,15 @@ def main():
             summary = {"failed": count("Failed"), "passed": count("Passed"), "skipped": count("Skipped"),
                        "total": int(tot.group(1))}
     tail = lambda s: "\n".join(s.strip().splitlines()[-40:])  # noqa: E731
+
+    def test_tail(s):
+        # The last 40 lines, extended back to the first per-test result line, so every "Passed/Failed <test>" line is
+        # kept: several gates look up their own tests by name, and once the suite outgrew 40 tests the plain tail lost
+        # some of them (wave-2 integration, 54 tests).
+        lines = s.strip().splitlines()
+        first = next((i for i, ln in enumerate(lines) if re.match(r"^\s*(Passed|Failed|Skipped) \S+\.Tests\.", ln)), None)
+        start = max(len(lines) - 40, 0)
+        return "\n".join(lines[min(start, first) if first is not None else start:])
     ev = {
         "format": "sktr-records-dotnet-evidence/1",
         "utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -91,7 +100,7 @@ def main():
         "testExit": t_exit,
         "summary": summary,
         "buildTail": tail(b_out),
-        "testTail": tail(t_out),
+        "testTail": test_tail(t_out),
     }
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)

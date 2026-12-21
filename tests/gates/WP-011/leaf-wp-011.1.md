@@ -168,9 +168,9 @@ Acceptance clause -> gate: item opens the terminal on foot in a city, in combat,
   EXPECT: HYGIENE CONTROL FLAGGED
   EVIDENCE: automatic-evidence=v1; definition-sha256=fda898d902d4ce8450ed8b8e6fb59f7e8b8744a274eb3afadf6821aac0f15f6e; exit=0; EXPECT=matched; output-sha256=d72c647bf445e0d65f863d1294d77692d3a39b7677e27fecc634b61a3cd54d34; output-bytes=24; shell=/bin/sh; cwd=/root/w011; path=92240483d9cb/17 entries
 
-- [x] G19: regression: every gate of the leaves whose code this leaf changed passes again (WP-141 leaf 141.3, WP-206 leaf 206.1, WP-006 leaf 006.1; their .unlazy lint copies skipped), with the one EXPECT this leaf changes on purpose named (WP-006 G22: records tests 153 -> 161)
+- [x] G19: regression: every gate of the leaves whose code this leaf changed passes again (WP-141 leaf 141.3, WP-206 leaf 206.1, WP-006 leaf 006.1; their .unlazy lint copies skipped), with the one EXPECT this leaf changes on purpose named (WP-006 G22: records tests 153 -> 161) (wave-2 integration 2026-12-21: WP-006 b21 fix 5 replaced the G22 pin with floors, which the 8 new tests meet as written, so no drift remains)
   CHECK: node tools/gates/wp-011/run-regression.mjs
-  EXPECT: REGRESSION OK ledgers=3 checks=90 skipped=1 drift=leaf-wp-006.1.md G22
+  EXPECT: REGRESSION OK ledgers=3 checks=90 skipped=1 drift=none
   EVIDENCE: automatic-evidence=v1; definition-sha256=025310f86353e3ab416aed6d360d989ef7a7dd772c9fd5a91cd469dfd9ad969d; exit=0; EXPECT=matched; output-sha256=667b956f3456eff695119635cede68e3e539a829aed738051e7cbba77a4de35f; output-bytes=71; shell=/bin/sh; cwd=/root/w011; path=92240483d9cb/17 entries
 
 - [x] G19c: positive control: a fixture ledger with a CHECK whose EXPECT is not printed is flagged

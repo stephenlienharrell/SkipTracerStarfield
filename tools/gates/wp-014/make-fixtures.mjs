@@ -156,7 +156,7 @@ function main() {
     const files = { [USER_LOG]: f.log, "exit.txt": f.exit };
     for (const [fn, text] of Object.entries(files)) {
       const p = path.join(dir, fn);
-      if (has("--check")) { if (!existsSync(p) || readFileSync(p, "utf8") !== text) stale.push(path.relative(REPO_ROOT, p)); }
+      if (has("--check")) { if (!existsSync(p) || readFileSync(p, "utf8").replace(/\r\n/g, "\n") !== text.replace(/\r\n/g, "\n")) stale.push(path.relative(REPO_ROOT, p)); }
       else { mkdirSync(dir, { recursive: true }); writeFileSync(p, text, "utf8"); }
     }
   }

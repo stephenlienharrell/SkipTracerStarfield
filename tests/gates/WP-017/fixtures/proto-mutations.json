@@ -1,0 +1,15 @@
+{
+ "format": "sktr-wp017-mutations/1",
+ "note": "Positive controls of tools/gates/wp-017/check-proto.mjs --controls: each entry is the real prototype specs (and harness script) with one committed edit; target a = tests/gates/WP-017/bor/proto/records, b = .../protob/records, harness = the harness script text. expect = the code that must be flagged, or pass.",
+ "mutations": [
+  {"id": "middle-child", "expect": "E_LAST", "edits": [{"target": "a", "file": "proto017.yaml", "find": "previousSibling: 1941F8:Starfield.esm", "replace": "previousSibling: 19B985:Starfield.esm"}]},
+  {"id": "ta-not-last", "expect": "E_LAST", "edits": [{"target": "b", "file": "proto017b.yaml", "find": "previousSibling: 000058:SFBGS003.esm", "replace": "previousSibling: 1941F8:Starfield.esm"}]},
+  {"id": "no-own-keyword", "expect": "E_KW", "edits": [{"target": "a", "file": "proto017.yaml", "find": "    eventKeyword: SkTr_Proto017_KW_TA\n", "replace": ""}]},
+  {"id": "b-elsewhere", "expect": "E_AB", "edits": [{"target": "b", "file": "proto017b.yaml", "find": "    parent: 015302:Starfield.esm           # MissionBranch\n    previousSibling: 1941F8:Starfield.esm", "replace": "    parent: 015302:Starfield.esm           # MissionBranch\n    previousSibling: 19B985:Starfield.esm"}]},
+  {"id": "b-id-off", "expect": "E_BID", "edits": [{"target": "a", "file": "proto017.yaml", "find": "{name: BKwTAId, type: int, value: 4864}", "replace": "{name: BKwTAId, type: int, value: 4868}"}]},
+  {"id": "undeclared-prop", "expect": "E_PROPS", "edits": [{"target": "harness", "find": "Quest Property PosterQuest Auto Const\n", "replace": ""}]},
+  {"id": "prop-order", "expect": "E_ORDER", "edits": [{"target": "a", "file": "proto017.yaml", "find": "          - {name: BKwTAId, type: int, value: 4864}\n          - {name: BMissionKeyId, type: int, value: 4867}", "replace": "          - {name: BMissionKeyId, type: int, value: 4867}\n          - {name: BKwTAId, type: int, value: 4864}"}]},
+  {"id": "poster-mandatory", "expect": "E_POSTER", "edits": [{"target": "a", "file": "proto017.yaml", "find": "          - {name: AddPosterStage, type: int, value: 10}\n", "replace": ""}]},
+  {"id": "comment-only", "expect": "pass", "edits": [{"target": "a", "file": "proto017.yaml", "find": "# Properties in name order (PE-3).", "replace": "# Properties in name order (PE-3), control comment."}]}
+ ]
+}

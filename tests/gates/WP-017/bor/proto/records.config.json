@@ -1,0 +1,34 @@
+{
+ "format": "sktr-records-config/1",
+ "note": "WP-017 throwaway prototype plugin A (leaf-wp-017.2; MASTER-PLAN WP-017 Outputs: built only on bor, never committed as a binary, enabled only for the WP-017 sessions in its own MO2 mod SkTr-Proto017). Records as code: copies of vanilla records (kind Copy, needs the game Data folder) plus the harness and poster quests. Masters Starfield.esm and SFBGS003.esm only. FormIDs inside WP-017's block 001300-0013FF (own lock in this folder).",
+ "plugin": "SkTr_Proto_WP017.esp",
+ "esm": "SkTr_Proto_WP017.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "tests/gates/WP-017/bor/proto/records",
+ "lockFile": "tests/gates/WP-017/bor/proto/formids.lock.json",
+ "outDir": "tools/records/out/proto017",
+ "allowedMasters": {
+  "Starfield.esm": "Full",
+  "SFBGS003.esm": "Medium"
+ },
+ "mastersExact": true,
+ "firstFormId": "001300",
+ "lastFormId": "0013FF",
+ "allowCopy": true,
+ "vanillaScripts": [
+  "SFBGS003:SFBGS003_WantedPosterQuestScript"
+ ],
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {
+  "version": "0.41.0",
+  "package": "Spriggit.Yaml.Starfield",
+  "exportDir": "tools/records/out/proto017/spriggit"
+ },
+ "bor": {
+  "note": "Defaults for Stephen's PC (MASTER-PLAN section 2.11 layout). Override any of them with the matching command-line option or SKTR_* environment variable.",
+  "gameData": "E:\\SkipTracerDev\\Stock Game\\Data",
+  "dotnetRoot": "E:\\SkipTracerDev\\Tools\\dotnet",
+  "spriggitCli": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe"
+ }
+}

@@ -1,0 +1,43 @@
+# Dev-only record spec for the WP-017 prototype plugin B, SkTr_Proto_WP017b.esm (leaf-wp-017.2, G-02 "a second test
+# plugin that also appends a node to MissionBranch_TA and MissionBranch"). Never shipped, never in plugin/records/.
+# Built on bor with tests/gates/WP-017/bor/protob/records.config.json (frozen lock in this folder) and --data (copies).
+# Its two nodes name the same parent and previous sibling as plugin A's own-keyword nodes, so the two plugins claim
+# the same place in each branch; the sessions run with A before B and with B before A. Plugin A's harness registers
+# B's keywords and quests (B has no scripts of its own); the local IDs it uses are kept equal to this lock by
+# tools/gates/wp-017/check-proto.mjs.
+masters: [Starfield.esm, SFBGS003.esm]
+records:
+  - kind: Copy
+    editorId: SkTr_Proto017b_KW_TA
+    recordType: Keyword
+    copyFrom: 0024AF:SFBGS003.esm          # MissionStoryKeywordBounty_TA
+  - kind: Copy
+    editorId: SkTr_Proto017b_KW_Key
+    recordType: Keyword
+    copyFrom: 19B986:Starfield.esm         # MissionStoryKeywordSteal
+  - kind: Copy
+    editorId: SkTr_Proto017b_MissionTA
+    recordType: Quest
+    copyFrom: 00004A:SFBGS003.esm          # SFBGS003_MB_EliteBounty01_WantedDead
+    name: "SkTr Test Job B (Trackers)"
+  - kind: Copy
+    editorId: SkTr_Proto017b_MissionKey
+    recordType: Quest
+    copyFrom: 19B984:Starfield.esm         # MB_Steal01Far_CFR03
+    name: "SkTr Test Job B (The Key)"
+  - kind: Copy
+    editorId: SkTr_Proto017b_NodeTA
+    recordType: StoryManagerQuestNode
+    copyFrom: 000058:SFBGS003.esm          # MissionNodeBounty_TA (flags and conditions kept)
+    parent: 000057:SFBGS003.esm            # MissionBranch_TA
+    previousSibling: 000058:SFBGS003.esm   # its last child (research/xedit-lookups/5_sm_nodes_all.csv)
+    quests: [SkTr_Proto017b_MissionTA]
+    eventKeyword: SkTr_Proto017b_KW_TA
+  - kind: Copy
+    editorId: SkTr_Proto017b_NodeKey
+    recordType: StoryManagerQuestNode
+    copyFrom: 19B985:Starfield.esm         # MissionNodeSteal (keyword AND MB_PlayerInTheKey)
+    parent: 015302:Starfield.esm           # MissionBranch
+    previousSibling: 1941F8:Starfield.esm  # MissionNodeSupplyOptional: the last child among Starfield.esm + SFBGS003.esm
+    quests: [SkTr_Proto017b_MissionKey]
+    eventKeyword: SkTr_Proto017b_KW_Key

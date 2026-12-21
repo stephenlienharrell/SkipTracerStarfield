@@ -1,0 +1,90 @@
+{
+  "format": "sktr-records-dump/1",
+  "plugin": "SkTr_Proto_WP017b.esm",
+  "headerFlags": "401",
+  "author": "Skip Tracer: Settled Systems (records generator)",
+  "masters": [
+    "Starfield.esm",
+    "SFBGS003.esm"
+  ],
+  "records": [
+    {
+      "kind": "Keyword",
+      "editorId": "SkTr_Proto017b_KW_TA",
+      "formId": "001300",
+      "name": null,
+      "keywordType": "None",
+      "notes": null
+    },
+    {
+      "kind": "Keyword",
+      "editorId": "SkTr_Proto017b_KW_Key",
+      "formId": "001301",
+      "name": null,
+      "keywordType": "None",
+      "notes": null
+    },
+    {
+      "kind": "Quest",
+      "editorId": "SkTr_Proto017b_MissionTA",
+      "formId": "001302",
+      "name": "SkTr Test Job B (Trackers)",
+      "flags": [],
+      "priority": 0,
+      "questType": "None",
+      "scripts": [],
+      "fragmentScript": null,
+      "fragments": [],
+      "stages": [],
+      "objectives": [],
+      "aliases": []
+    },
+    {
+      "kind": "Quest",
+      "editorId": "SkTr_Proto017b_MissionKey",
+      "formId": "001303",
+      "name": "SkTr Test Job B (The Key)",
+      "flags": [],
+      "priority": 0,
+      "questType": "None",
+      "scripts": [],
+      "fragmentScript": null,
+      "fragments": [],
+      "stages": [],
+      "objectives": [],
+      "aliases": []
+    },
+    {
+      "kind": "Copy",
+      "editorId": "SkTr_Proto017b_NodeTA",
+      "formId": "001304",
+      "recordType": "StoryManagerQuestNode",
+      "copyFrom": null,
+      "copyFromProperty": null,
+      "name": null,
+      "dropScripts": false,
+      "parent": "000057:SFBGS003.esm",
+      "previousSibling": "000058:SFBGS003.esm",
+      "quests": [
+        "001302:SkTr_Proto_WP017b.esm"
+      ],
+      "eventKeyword": "001300:SkTr_Proto_WP017b.esm"
+    },
+    {
+      "kind": "Copy",
+      "editorId": "SkTr_Proto017b_NodeKey",
+      "formId": "001305",
+      "recordType": "StoryManagerQuestNode",
+      "copyFrom": null,
+      "copyFromProperty": null,
+      "name": null,
+      "dropScripts": false,
+      "parent": "015302:Starfield.esm",
+      "previousSibling": "1941F8:Starfield.esm",
+      "quests": [
+        "001303:SkTr_Proto_WP017b.esm"
+      ],
+      "eventKeyword": "001301:SkTr_Proto_WP017b.esm"
+    }
+  ]
+}

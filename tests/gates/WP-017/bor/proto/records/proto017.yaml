@@ -1,0 +1,168 @@
+# Dev-only record spec for the WP-017 prototype plugin A, SkTr_Proto_WP017.esm (leaf-wp-017.2; MASTER-PLAN WP-017:
+# "throwaway plugin SkTr_Proto_WP017.esm on bor only, never committed"). Never shipped, never in plugin/records/.
+# Built on bor with tests/gates/WP-017/bor/proto/records.config.json (frozen lock in this folder) and --data: the
+# Copy records duplicate vanilla records from the game data. Zero vanilla overrides: every record is new (the
+# writer refuses a record of another plugin, E_OVERRIDE; the SF1Edit read-back counts overrides again on bor).
+# What each record is for: docs/parts/WP-017/prototype.md. Vanilla FormIDs: research/xedit-lookups/README.md
+# sections 4-5, 5_sm_nodes_all.csv and 7_second_pass.csv (local IDs; SFBGS003.esm is a medium master).
+# The harness reaches plugin B through Game.GetFormFromFile with B's local IDs (tools/gates/wp-017/check-proto.mjs
+# keeps them equal to tests/gates/WP-017/bor/protob/formids.lock.json):
+#   BKwTAId 4864 = 001300 SkTr_Proto017b_KW_TA        BKwKeyId 4865 = 001301 SkTr_Proto017b_KW_Key
+#   BMissionTAId 4866 = 001302 SkTr_Proto017b_MissionTA  BMissionKeyId 4867 = 001303 SkTr_Proto017b_MissionKey
+# Properties in name order (PE-3).
+masters: [Starfield.esm, SFBGS003.esm]
+records:
+  - kind: Quest
+    editorId: SkTr_Proto017_Harness
+    name: SkTr harness WP-017 (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    scripts:
+      - name: SkTr_Proto017
+        properties:
+          - {name: BKwKeyId, type: int, value: 4865}
+          - {name: BKwTAId, type: int, value: 4864}
+          - {name: BMissionKeyId, type: int, value: 4867}
+          - {name: BMissionTAId, type: int, value: 4866}
+          - {name: ButtonBase, type: object, value: SkTr_Proto017_Button}
+          - {name: DisplayBase, type: object, value: SkTr_Proto017_Display}
+          - {name: GameDaysPassedId, type: int, value: 57}
+          - {name: HQBoard, type: object, value: "00F9CE:SFBGS003.esm"}
+          - {name: KeyAnchor, type: object, value: "08CBD1:Starfield.esm"}
+          - {name: KwKey, type: object, value: SkTr_Proto017_KW_Key}
+          - {name: KwTA, type: object, value: SkTr_Proto017_KW_TA}
+          - {name: LogName, type: string, value: SkTr_Proto017}
+          - {name: MiscPointer, type: object, value: "000CF2:SFBGS003.esm"}
+          - {name: MissionKey, type: object, value: SkTr_Proto017_MissionKey}
+          - {name: MissionKeyShared, type: object, value: SkTr_Proto017_MissionKeyShared}
+          - {name: MissionTA, type: object, value: SkTr_Proto017_MissionTA}
+          - {name: MissionTAShared, type: object, value: SkTr_Proto017_MissionTAShared}
+          - {name: PlaceRadius, type: float, value: 10.0}
+          - {name: PluginB, type: string, value: SkTr_Proto_WP017b.esm}
+          - {name: Poster, type: object, value: SkTr_Proto017_Poster}
+          - {name: PosterDone, type: object, value: SkTr_Proto017_PosterDone}
+          - {name: PosterQuest, type: object, value: SkTr_Proto017_PosterQuest}
+          - {name: ProbeBase, type: object, value: SkTr_Proto017_Probe}
+          - {name: QuitWhenDone, type: bool, value: true}
+          - {name: ReadyTimeout, type: float, value: 300.0}
+          - {name: RefreshAdvanceHours, type: float, value: 25.0}
+          - {name: Refreshes, type: int, value: 20}
+          - {name: RefreshesAfterLoad, type: int, value: 5}
+          - {name: ResetDays, type: float, value: 31.0}
+          - {name: SaveName, type: string, value: SkTr_WP017_S1}
+          - {name: SettleSeconds, type: float, value: 4.0}
+          - {name: SFTA00, type: object, value: "00492D:SFBGS003.esm"}
+          - {name: ShotSeconds, type: float, value: 6.0}
+          - {name: SystemQuest, type: object, value: "007A0E:SFBGS003.esm"}
+          - {name: VanillaKey1, type: object, value: "19B984:Starfield.esm"}
+          - {name: VanillaKey2, type: object, value: "1611B3:Starfield.esm"}
+          - {name: VanillaKwKey, type: object, value: "19B986:Starfield.esm"}
+          - {name: VanillaKwTA, type: object, value: "0024AF:SFBGS003.esm"}
+          - {name: VanillaTA1, type: object, value: "00004A:SFBGS003.esm"}
+          - {name: VanillaTA2, type: object, value: "00283B:SFBGS003.esm"}
+          - {name: VanillaTASpace1, type: object, value: "000051:SFBGS003.esm"}
+          - {name: VanillaTASpace2, type: object, value: "000054:SFBGS003.esm"}
+  # G-01: the additive poster hook on a quest of ours (the same script sfta01-06 put on their quests).
+  - kind: Quest
+    editorId: SkTr_Proto017_PosterQuest
+    name: SkTr test poster quest (dev only)
+    priority: 50
+    stages:
+      - {index: 10, note: AddPosterStage}
+      - {index: 20, note: BountyAcceptedStage}
+      - {index: 100, note: BountyCompletedStage, completeQuest: true}
+    scripts:
+      - name: SFBGS003:SFBGS003_WantedPosterQuestScript
+        properties:
+          - {name: AddPosterStage, type: int, value: 10}
+          - {name: BountyAcceptedStage, type: int, value: 20}
+          - {name: BountyCompletedStage, type: int, value: 100}
+          - {name: CompletedPoster, type: object, value: SkTr_Proto017_PosterDone}
+          - {name: SFBGS003_SQ_WantedPosters, type: object, value: "007A0E:SFBGS003.esm"}
+          - {name: WantedPoster, type: object, value: SkTr_Proto017_Poster}
+  - kind: Copy
+    editorId: SkTr_Proto017_Poster
+    recordType: MiscItem
+    copyFrom: {record: "000CF2:SFBGS003.esm", property: WantedPoster}       # the SFTA00 poster (keeps its poster ref script)
+    name: "Bounty: SkTr Test Poster"
+  - kind: Copy
+    editorId: SkTr_Proto017_PosterDone
+    recordType: MiscItem
+    copyFrom: {record: "000CF2:SFBGS003.esm", property: CompletedPoster}
+    name: "Bounty: SkTr Test Poster (closed)"
+  # G-29 and the Key copy of the board: our own display and button bases.
+  - kind: Copy
+    editorId: SkTr_Proto017_Display
+    recordType: Container
+    copyFrom: 00F8ED:SFBGS003.esm          # SFBGS003_BountyBoard01_ "Wanted Poster Display" (no script of its own)
+    name: SkTr Test Poster Display
+  - kind: Copy
+    editorId: SkTr_Proto017_Button
+    recordType: Activator
+    copyFrom: 006C08:SFBGS003.esm          # SFBGS003_BountyBoard01_ButtonRight01 (its RotateCarousel script names the HQ display)
+    dropScripts: true
+  - kind: Copy
+    editorId: SkTr_Proto017_Probe
+    recordType: MiscItem
+    copyFrom: 1E78FB:Starfield.esm         # FFDenR01_PosterMiscItem: a plain misc item, the cell-reset control
+    name: SkTr reset probe
+    dropScripts: true
+  # G-02: own event keywords, mission quests copied from vanilla board quests, and nodes as last children.
+  - kind: Copy
+    editorId: SkTr_Proto017_KW_TA
+    recordType: Keyword
+    copyFrom: 0024AF:SFBGS003.esm          # MissionStoryKeywordBounty_TA
+  - kind: Copy
+    editorId: SkTr_Proto017_KW_Key
+    recordType: Keyword
+    copyFrom: 19B986:Starfield.esm         # MissionStoryKeywordSteal
+  - kind: Copy
+    editorId: SkTr_Proto017_MissionTA
+    recordType: Quest
+    copyFrom: 00004A:SFBGS003.esm          # SFBGS003_MB_EliteBounty01_WantedDead
+    name: "SkTr Test Job (Trackers)"
+  - kind: Copy
+    editorId: SkTr_Proto017_MissionTAShared
+    recordType: Quest
+    copyFrom: 00004A:SFBGS003.esm
+    name: "SkTr Test Job (Trackers, shared event)"
+  - kind: Copy
+    editorId: SkTr_Proto017_MissionKey
+    recordType: Quest
+    copyFrom: 19B984:Starfield.esm         # MB_Steal01Far_CFR03
+    name: "SkTr Test Job (The Key)"
+  - kind: Copy
+    editorId: SkTr_Proto017_MissionKeyShared
+    recordType: Quest
+    copyFrom: 19B984:Starfield.esm
+    name: "SkTr Test Job (The Key, shared event)"
+  - kind: Copy
+    editorId: SkTr_Proto017_NodeTA
+    recordType: StoryManagerQuestNode
+    copyFrom: 000058:SFBGS003.esm          # MissionNodeBounty_TA
+    parent: 000057:SFBGS003.esm            # MissionBranch_TA
+    previousSibling: 000058:SFBGS003.esm   # the branch's last child
+    quests: [SkTr_Proto017_MissionTA]
+    eventKeyword: SkTr_Proto017_KW_TA
+  - kind: Copy
+    editorId: SkTr_Proto017_NodeTAShared
+    recordType: StoryManagerQuestNode
+    copyFrom: 000058:SFBGS003.esm          # keeps the vanilla event keyword: shares the vanilla event (no registration)
+    parent: 000057:SFBGS003.esm
+    previousSibling: SkTr_Proto017_NodeTA
+    quests: [SkTr_Proto017_MissionTAShared]
+  - kind: Copy
+    editorId: SkTr_Proto017_NodeKey
+    recordType: StoryManagerQuestNode
+    copyFrom: 19B985:Starfield.esm         # MissionNodeSteal (keyword AND MB_PlayerInTheKey)
+    parent: 015302:Starfield.esm           # MissionBranch
+    previousSibling: 1941F8:Starfield.esm  # MissionNodeSupplyOptional: the last child among Starfield.esm + SFBGS003.esm
+    quests: [SkTr_Proto017_MissionKey]
+    eventKeyword: SkTr_Proto017_KW_Key
+  - kind: Copy
+    editorId: SkTr_Proto017_NodeKeyShared
+    recordType: StoryManagerQuestNode
+    copyFrom: 19B985:Starfield.esm
+    parent: 015302:Starfield.esm
+    previousSibling: SkTr_Proto017_NodeKey
+    quests: [SkTr_Proto017_MissionKeyShared]

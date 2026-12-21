@@ -1,0 +1,69 @@
+[12/20/2026 - 10:00:00 AM] SKTR|P017|START phase=loaded fallback=False pluginb=True gametime=43.500000
+[12/20/2026 - 10:00:01 AM] SKTR|P017|ready|p3d=True waited=0.000000 cell=[Cell <StationTheKeyShipInterior (00234E05)>] loc=[Location <CityTheKeyLocation (0016C0C0)>]
+[12/20/2026 - 10:00:02 AM] SKTR|P017|reg|board=ta when=afterload mp=[MissionParentScript <SFBGS003_MB_Parent_TA (FD00004F)>] types=6 quests=12 vanilla=types1/quests1 own=types0/quests0 b=types0/quests0
+[12/20/2026 - 10:00:03 AM] SKTR|P017|reg|board=key when=afterload mp=[MissionParentScript <MB_Parent_CF (0019B97F)>] types=6 quests=12 vanilla=types1/quests1 own=types0/quests0 b=types0/quests0
+[12/20/2026 - 10:00:04 AM] SKTR|P017|slot|when=afterload slot=0 ref=[ObjectReference < (FF000A01)>] deleted=False disabled=False samecell=True moved=0.000000 linked=na items=0
+[12/20/2026 - 10:00:05 AM] SKTR|P017|slot|when=afterload slot=1 ref=[ObjectReference < (FF000A02)>] deleted=False disabled=False samecell=True moved=0.000000 linked=na items=3
+[12/20/2026 - 10:00:06 AM] SKTR|P017|slot|when=afterload slot=2 ref=[ObjectReference < (FF000A03)>] deleted=False disabled=False samecell=True moved=0.000000 linked=True items=0
+[12/20/2026 - 10:00:07 AM] SKTR|P017|slot|when=afterload slot=3 ref=[ObjectReference < (FF000A04)>] deleted=False disabled=False samecell=True moved=0.000000 linked=True items=0
+[12/20/2026 - 10:00:08 AM] SKTR|P017|slot|when=afterload slot=4 ref=none
+[12/20/2026 - 10:00:09 AM] SKTR|P017|placecount|tag=afterload hq=0 key=1 buttons=2
+[12/20/2026 - 10:00:10 AM] SKTR|P017|probe|cell=key when=afterload count=1 loaded=True
+[12/20/2026 - 10:00:11 AM] SKTR|P017|cycle|button=right linked=True samedisplay=True n=3
+[12/20/2026 - 10:00:12 AM] SKTR|P017|cyclecheck|when=afterload slot=3 button=[ObjectReference < (FF000A04)>] fired=1
+[12/20/2026 - 10:00:13 AM] SKTR|P017|posterboard|when=afterload count=1 done=0 questrunning=True
+[12/20/2026 - 10:00:14 AM] SKTR|P017|reg|board=key when=before mp=[MissionParentScript <MB_Parent_CF (0019B97F)>] types=6 quests=12 vanilla=types1/quests1 own=types0/quests0 b=types0/quests0
+[12/20/2026 - 10:00:15 AM] SKTR|P017|reg|board=key when=registered mp=[MissionParentScript <MB_Parent_CF (0019B97F)>] types=8 quests=14 vanilla=types1/quests1 own=types1/quests1 b=types1/quests1
+[12/20/2026 - 10:00:16 AM] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.041667 route=gdp
+[12/20/2026 - 10:00:17 AM] SKTR|P017|board|key|i=1 vanilla=1 vlist=10 own=1 shared=0 b=0 loc=[Location <CityTheKeyLocation (0016C0C0)>]
+[12/20/2026 - 10:00:18 AM] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.041667 route=gdp
+[12/20/2026 - 10:00:19 AM] SKTR|P017|board|key|i=2 vanilla=1 vlist=10 own=0 shared=0 b=1 loc=[Location <CityTheKeyLocation (0016C0C0)>]
+[12/20/2026 - 10:00:20 AM] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.041667 route=gdp
+[12/20/2026 - 10:00:21 AM] SKTR|P017|board|key|i=3 vanilla=1 vlist=10 own=1 shared=0 b=1 loc=[Location <CityTheKeyLocation (0016C0C0)>]
+[12/20/2026 - 10:00:22 AM] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.041667 route=gdp
+[12/20/2026 - 10:00:23 AM] SKTR|P017|board|key|i=4 vanilla=1 vlist=10 own=1 shared=0 b=1 loc=[Location <CityTheKeyLocation (0016C0C0)>]
+[12/20/2026 - 10:00:24 AM] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.041667 route=gdp
+[12/20/2026 - 10:00:25 AM] SKTR|P017|board|key|i=5 vanilla=1 vlist=10 own=1 shared=0 b=1 loc=[Location <CityTheKeyLocation (0016C0C0)>]
+[12/20/2026 - 10:00:26 AM] SKTR|P017|move|to=hq
+[12/20/2026 - 10:00:27 AM] SKTR|P017|slot|when=hq1 slot=0 ref=[ObjectReference < (FF000A01)>] deleted=False disabled=False samecell=True moved=0.000000 linked=na items=0
+[12/20/2026 - 10:00:28 AM] SKTR|P017|slot|when=hq1 slot=1 ref=[ObjectReference < (FF000A02)>] deleted=False disabled=False samecell=True moved=0.000000 linked=na items=3
+[12/20/2026 - 10:00:29 AM] SKTR|P017|slot|when=hq1 slot=2 ref=[ObjectReference < (FF000A03)>] deleted=False disabled=False samecell=True moved=0.000000 linked=True items=0
+[12/20/2026 - 10:00:30 AM] SKTR|P017|slot|when=hq1 slot=3 ref=[ObjectReference < (FF000A04)>] deleted=False disabled=False samecell=True moved=0.000000 linked=True items=0
+[12/20/2026 - 10:00:31 AM] SKTR|P017|slot|when=hq1 slot=4 ref=none
+[12/20/2026 - 10:00:32 AM] SKTR|P017|placecount|tag=hq1 hq=1 key=0 buttons=0
+[12/20/2026 - 10:00:33 AM] SKTR|P017|probe|cell=hq when=hq1 count=1 loaded=True
+[12/20/2026 - 10:00:34 AM] SKTR|P017|posterboard|when=hq1 count=1 done=0 questrunning=True
+[12/20/2026 - 10:00:35 AM] SKTR|P017|reg|board=ta when=before mp=[MissionParentScript <SFBGS003_MB_Parent_TA (FD00004F)>] types=6 quests=12 vanilla=types1/quests1 own=types0/quests0 b=types0/quests0
+[12/20/2026 - 10:00:36 AM] SKTR|P017|reg|board=ta when=registered mp=[MissionParentScript <SFBGS003_MB_Parent_TA (FD00004F)>] types=8 quests=14 vanilla=types1/quests1 own=types1/quests1 b=types1/quests1
+[12/20/2026 - 10:00:37 AM] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.041667 route=gdp
+[12/20/2026 - 10:00:38 AM] SKTR|P017|board|ta|i=1 vanilla=1 vlist=1010 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000A31)>]
+[12/20/2026 - 10:00:39 AM] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.041667 route=gdp
+[12/20/2026 - 10:00:40 AM] SKTR|P017|board|ta|i=2 vanilla=1 vlist=1010 own=0 shared=0 b=1 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000A31)>]
+[12/20/2026 - 10:00:41 AM] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.041667 route=gdp
+[12/20/2026 - 10:00:42 AM] SKTR|P017|board|ta|i=3 vanilla=1 vlist=1010 own=1 shared=0 b=1 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000A31)>]
+[12/20/2026 - 10:00:43 AM] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.041667 route=gdp
+[12/20/2026 - 10:00:44 AM] SKTR|P017|board|ta|i=4 vanilla=1 vlist=1010 own=1 shared=0 b=1 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000A31)>]
+[12/20/2026 - 10:00:45 AM] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.041667 route=gdp
+[12/20/2026 - 10:00:46 AM] SKTR|P017|board|ta|i=5 vanilla=1 vlist=1010 own=1 shared=0 b=1 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000A31)>]
+[12/20/2026 - 10:00:47 AM] SKTR|P017|skip|tag=reset-key want=31.000000 moved=31.000000 route=gdp
+[12/20/2026 - 10:00:48 AM] SKTR|P017|move|to=key
+[12/20/2026 - 10:00:49 AM] SKTR|P017|slot|when=key2 slot=0 ref=[ObjectReference < (FF000A01)>] deleted=False disabled=False samecell=True moved=0.000000 linked=na items=0
+[12/20/2026 - 10:00:50 AM] SKTR|P017|slot|when=key2 slot=1 ref=[ObjectReference < (FF000A02)>] deleted=False disabled=False samecell=True moved=0.000000 linked=na items=3
+[12/20/2026 - 10:00:51 AM] SKTR|P017|slot|when=key2 slot=2 ref=[ObjectReference < (FF000A03)>] deleted=False disabled=False samecell=True moved=0.000000 linked=True items=0
+[12/20/2026 - 10:00:52 AM] SKTR|P017|slot|when=key2 slot=3 ref=[ObjectReference < (FF000A04)>] deleted=False disabled=False samecell=True moved=0.000000 linked=True items=0
+[12/20/2026 - 10:00:53 AM] SKTR|P017|slot|when=key2 slot=4 ref=none
+[12/20/2026 - 10:00:54 AM] SKTR|P017|placecount|tag=key2 hq=0 key=1 buttons=2
+[12/20/2026 - 10:00:55 AM] SKTR|P017|probe|cell=key when=key2 count=0 loaded=True
+[12/20/2026 - 10:00:56 AM] SKTR|P017|cycle|button=left linked=True samedisplay=True n=4
+[12/20/2026 - 10:00:57 AM] SKTR|P017|cyclecheck|when=key2 slot=2 button=[ObjectReference < (FF000A03)>] fired=1
+[12/20/2026 - 10:00:58 AM] SKTR|P017|skip|tag=reset-hq want=31.000000 moved=31.000000 route=gdp
+[12/20/2026 - 10:00:59 AM] SKTR|P017|move|to=hq
+[12/20/2026 - 10:01:00 AM] SKTR|P017|slot|when=hq2 slot=0 ref=[ObjectReference < (FF000A01)>] deleted=False disabled=False samecell=True moved=0.000000 linked=na items=0
+[12/20/2026 - 10:01:01 AM] SKTR|P017|slot|when=hq2 slot=1 ref=[ObjectReference < (FF000A02)>] deleted=False disabled=False samecell=True moved=0.000000 linked=na items=3
+[12/20/2026 - 10:01:02 AM] SKTR|P017|slot|when=hq2 slot=2 ref=[ObjectReference < (FF000A03)>] deleted=False disabled=False samecell=True moved=0.000000 linked=True items=0
+[12/20/2026 - 10:01:03 AM] SKTR|P017|slot|when=hq2 slot=3 ref=[ObjectReference < (FF000A04)>] deleted=False disabled=False samecell=True moved=0.000000 linked=True items=0
+[12/20/2026 - 10:01:04 AM] SKTR|P017|slot|when=hq2 slot=4 ref=none
+[12/20/2026 - 10:01:05 AM] SKTR|P017|placecount|tag=hq2 hq=1 key=0 buttons=0
+[12/20/2026 - 10:01:06 AM] SKTR|P017|probe|cell=hq when=hq2 count=0 loaded=True
+[12/20/2026 - 10:01:07 AM] SKTR|P017|posterboard|when=hq2 count=1 done=0 questrunning=True
+[12/20/2026 - 10:01:08 AM] SKTR|DONE|P017|phase=loaded cycles=4

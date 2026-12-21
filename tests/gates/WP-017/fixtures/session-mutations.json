@@ -1,0 +1,21 @@
+{
+ "format": "sktr-wp017-session-mutations/1",
+ "note": "Positive controls of tools/gates/wp-017/check-session.mjs --controls: one regex line edit (find -> replace) of fixtures/session/good-<session>.user.log; the edited log must be flagged in exactly the named part.",
+ "mutations": [
+  {"id": "poster-before", "session": "s1", "part": "poster", "find": "stage=pre sfta00=False started=False count=0", "replace": "stage=pre sfta00=False started=False count=1"},
+  {"id": "poster-none", "session": "s1", "part": "poster", "find": "stage=post sfta00=True started=True count=1", "replace": "stage=post sfta00=True started=True count=0"},
+  {"id": "ta-vanilla-gone", "session": "s1", "part": "board-ta", "find": "board\\|ta\\|i=17 vanilla=1", "replace": "board|ta|i=17 vanilla=0"},
+  {"id": "key-b-never", "session": "s1", "part": "board-key", "find": "(board=key when=registered .*) b=types1/quests1", "replace": "$1 b=types0/quests0"},
+  {"id": "placed-twice", "session": "s1", "part": "place", "find": "placecount\\|tag=hq count=1", "replace": "placecount|tag=hq count=2"},
+  {"id": "anchor-off-placed", "session": "s1", "part": "place", "find": "tag=anchoroff slot=4 result=anchor_off", "replace": "tag=anchoroff slot=4 result=placed ref=[ObjectReference < (FF000A05)>]"},
+  {"id": "unlinked", "session": "s1", "part": "place", "find": "cycle\\|button=left linked=True", "replace": "cycle|button=left linked=False"},
+  {"id": "fallback", "session": "s2", "part": "loaded", "find": "START phase=loaded fallback=False", "replace": "START phase=loaded fallback=True"},
+  {"id": "button-gone", "session": "s2", "part": "persist", "find": "when=afterload slot=2 ref=\\[ObjectReference < \\(FF000A03\\)>\\]", "replace": "when=afterload slot=2 ref=none"},
+  {"id": "cycle-lost", "session": "s2", "part": "persist", "find": "when=afterload slot=3 button=(.*) fired=1", "replace": "when=afterload slot=3 button=$1 fired=0"},
+  {"id": "reg-line-missing", "session": "s2", "part": "registration", "find": "^.*reg\\|board=key when=afterload.*$", "replace": ""},
+  {"id": "no-reset", "session": "s2", "part": "reset", "find": "probe\\|cell=key when=key2 count=0", "replace": "probe|cell=key when=key2 count=1"},
+  {"id": "reset-lost-display", "session": "s2", "part": "reset", "find": "when=hq2 slot=0 ref=\\[ObjectReference < \\(FF000A01\\)>\\]", "replace": "when=hq2 slot=0 ref=none"},
+  {"id": "s3-b-not-loaded", "session": "s3", "part": "fresh", "find": "START phase=fresh pluginb=True", "replace": "START phase=fresh pluginb=False"},
+  {"id": "s3-own-never", "session": "s3", "part": "board-ta", "find": "(board=ta when=registered .*) own=types1/quests1", "replace": "$1 own=types0/quests0"}
+ ]
+}

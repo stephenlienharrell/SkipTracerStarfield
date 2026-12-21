@@ -45,6 +45,12 @@ public static class RecordDumper
         foreach (var t in mod.Terminals) Add(DumpTerminal(t), t);
         foreach (var l in mod.LeveledNpcs) Add(DumpLeveledNpc(l), l);
         foreach (var o in mod.Outfits) Add(DumpOutfit(o), o);
+        // WP-017: copies of vanilla records. Copied quests and keywords come back through DumpQuest/DumpKeyword
+        // (verify.py compares only their EditorID and name); these four types exist only as copies.
+        foreach (var m in mod.MiscItems) Add(DumpCopy("MiscItem", m, m.Name, m.VirtualMachineAdapter), m);
+        foreach (var a in mod.Activators) Add(DumpCopy("Activator", a, a.Name, a.VirtualMachineAdapter), a);
+        foreach (var c in mod.Containers) Add(DumpCopy("Container", c, c.Name, c.VirtualMachineAdapter), c);
+        foreach (var n in mod.StoryManagerQuestNodes) Add(DumpCopy("StoryManagerQuestNode", n, null, null, n), n);
         // WP-006: our interior cells, their placed references (persistent and temporary) and the navmeshes they carry.
         foreach (var b in mod.Cells.Records)
             foreach (var sb in b.SubBlocks)
@@ -72,6 +78,27 @@ public static class RecordDumper
             ["masters"] = new JsonArray(mod.ModHeader.MasterReferences.Select(m => (JsonNode)JsonValue.Create(m.Master.FileName.String)!).ToArray()),
             ["records"] = new JsonArray(sorted.Cast<JsonNode>().ToArray()),
         };
+    }
+
+    static JsonObject DumpCopy(string type, IMajorRecordGetter r, ITranslatedStringGetter? name, IVirtualMachineAdapterGetter? vmad,
+        IStoryManagerQuestNodeGetter? node = null)
+    {
+        var o = Head("Copy", r);
+        o["recordType"] = type;
+        o["copyFrom"] = null; // planner-only (fields.json verifyFalse)
+        o["copyFromProperty"] = null; // planner-only (fields.json verifyFalse)
+        o["name"] = Text(name);
+        o["dropScripts"] = node == null && (vmad == null || vmad.Scripts.Count == 0);
+        o["parent"] = node == null ? null : Link(node.Parent);
+        o["previousSibling"] = node == null ? null : Link(node.PreviousSibling);
+        o["quests"] = node == null ? new JsonArray()
+            : new JsonArray(node.Quests.Select(q => Link(q.Quest)).ToArray());
+        o["eventKeyword"] = node?.Conditions.Select(c => c.Data).OfType<IGetEventDataConditionDataGetter>()
+            .Where(g => g.Function == GetEventDataConditionData.EventFunction.GetIsID
+                && (g.Member == GetEventDataConditionData.EventMember.Keyword1 || g.Member == GetEventDataConditionData.EventMember.Keyword2
+                    || g.Member == GetEventDataConditionData.EventMember.Keyword3))
+            .Select(g => Link(g.Record)).FirstOrDefault();
+        return o;
     }
 
     static JsonObject DumpGlobal(IGlobalGetter g)

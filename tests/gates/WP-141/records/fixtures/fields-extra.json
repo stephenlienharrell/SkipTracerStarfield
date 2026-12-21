@@ -168,6 +168,26 @@
     "navmesh"
    ]
   },
+  "Copy": {
+   "group": "by recordType: Keywords, MiscItems, Activators, Containers, Quests, StoryManagerQuestNodes (WP-017)",
+   "fields": [
+    "editorId",
+    "formId",
+    "recordType",
+    "copyFrom",
+    "copyFromProperty",
+    "name",
+    "dropScripts",
+    "parent",
+    "previousSibling",
+    "quests",
+    "eventKeyword"
+   ],
+   "verifyFalse": [
+    "copyFrom",
+    "copyFromProperty"
+   ]
+  },
   "PlacedObject": {
    "group": "Cells (persistent or temporary children of their cell; WP-006)",
    "fields": [

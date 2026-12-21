@@ -1,0 +1,31 @@
+{
+ "format": "sktr-records-config/1",
+ "note": "WP-017 throwaway prototype plugin B (leaf-wp-017.2): a second plugin that appends its own quest nodes to the same vanilla branches after the same last child as plugin A (G-02 load-order test). No scripts; plugin A's harness registers B's keywords and quests. Built only on bor, never committed as a binary.",
+ "plugin": "SkTr_Proto_WP017b.esp",
+ "esm": "SkTr_Proto_WP017b.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "tests/gates/WP-017/bor/protob/records",
+ "lockFile": "tests/gates/WP-017/bor/protob/formids.lock.json",
+ "outDir": "tools/records/out/protob017",
+ "allowedMasters": {
+  "Starfield.esm": "Full",
+  "SFBGS003.esm": "Medium"
+ },
+ "mastersExact": true,
+ "firstFormId": "001300",
+ "lastFormId": "0013FF",
+ "allowCopy": true,
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {
+  "version": "0.41.0",
+  "package": "Spriggit.Yaml.Starfield",
+  "exportDir": "tools/records/out/protob017/spriggit"
+ },
+ "bor": {
+  "note": "Defaults for Stephen's PC (MASTER-PLAN section 2.11 layout). Override any of them with the matching command-line option or SKTR_* environment variable.",
+  "gameData": "E:\\SkipTracerDev\\Stock Game\\Data",
+  "dotnetRoot": "E:\\SkipTracerDev\\Tools\\dotnet",
+  "spriggitCli": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe"
+ }
+}

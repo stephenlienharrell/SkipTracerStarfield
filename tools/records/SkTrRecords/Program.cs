@@ -33,7 +33,7 @@ public static class Program
                         var plan = Plan.Load(Opt("--plan") ?? throw new ArgumentException("--plan"));
                         var outPath = Opt("--out") ?? throw new ArgumentException("--out");
                         var mod = RecordWriter.Build(plan, data == null ? null : CopySource(data, plan),
-                            data == null ? null : TerminalSource(data));
+                            data == null ? null : TerminalSource(data), data == null ? null : AnySource(data));
                         var navFrom = Opt("--navmesh-from");
                         if (navFrom != null)
                         {
@@ -110,6 +110,24 @@ public static class Program
     /// <summary>Vanilla NPC lookup for copyFrom.</summary>
     static Func<FormKey, INpcGetter?> CopySource(string data, JsonObject plan) =>
         fk => Master(data, fk.ModKey)?.Npcs.FirstOrDefault(n => n.FormKey == fk);
+
+    /// <summary>Vanilla record lookup by type for a Copy (WP-017; the types of RecordWriter.CopyTypes).</summary>
+    static Func<string, FormKey, IMajorRecordGetter?> AnySource(string data) => (type, fk) =>
+    {
+        var m = Master(data, fk.ModKey);
+        if (m == null) return null;
+        IEnumerable<IMajorRecordGetter> g = type switch
+        {
+            "Keyword" => m.Keywords,
+            "MiscItem" => m.MiscItems,
+            "Activator" => m.Activators,
+            "Container" => m.Containers,
+            "Quest" => m.Quests,
+            "StoryManagerQuestNode" => m.StoryManagerQuestNodes,
+            _ => throw new InvalidDataException($"E_ENUM: copy type {type}"),
+        };
+        return g.FirstOrDefault(x => x.FormKey == fk);
+    };
 
     /// <summary>Vanilla terminal base lookup for a Terminal's copyFrom (WP-006).</summary>
     static Func<FormKey, ITerminalGetter?> TerminalSource(string data) =>

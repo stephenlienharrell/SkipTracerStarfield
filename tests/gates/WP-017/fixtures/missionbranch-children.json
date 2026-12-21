@@ -1,0 +1,232 @@
+{
+ "format": "sktr-wp017-smchildren/1",
+ "source": "research/xedit-lookups/5_sm_nodes_all.csv (xEdit export, load-order FormIDs; PREVIOUS is the winning record's value)",
+ "branches": {
+  "MissionBranch": {
+   "formId": "00015302",
+   "children": [
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodeSurveyConstellation",
+     "formId": "00137575",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "001A6C4C",
+     "previousEditorId": "MissionNodePiracy"
+    },
+    {
+     "sig": "SMBN",
+     "editorId": "MissionBranch_RIR",
+     "formId": "0013F72E",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "0021FD34",
+     "previousEditorId": "MissionNodeSurveyTrait_Constellation"
+    },
+    {
+     "sig": "SMBN",
+     "editorId": "MissionBranch_FCR",
+     "formId": "0014C1B2",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "0013F72E",
+     "previousEditorId": "MissionBranch_RIR"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodeSupplyOptional",
+     "formId": "001941F8",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "0038B5E8",
+     "previousEditorId": "MissionNodeGetallPlanets"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodeSteal",
+     "formId": "0019B985",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "001B1DD1",
+     "previousEditorId": "MissionNodeCargo_Smuggling"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodePiracy",
+     "formId": "001A6C4C",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "0019B985",
+     "previousEditorId": "MissionNodeSteal"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodeCargoDestinationFinder_CF",
+     "formId": "001B1DCE",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "002199F4",
+     "previousEditorId": "MissionNodeCargoDestinationFinderLocal"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodeCargo_Smuggling",
+     "formId": "001B1DD1",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "003303AB",
+     "previousEditorId": "MissionBranch_UC"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodePassengerDestinationFinderLocal",
+     "formId": "002199F2",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "002199F3",
+     "previousEditorId": "MissionNodePassengerDestinationFinderFar"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodePassengerDestinationFinderFar",
+     "formId": "002199F3",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "001B1DCE",
+     "previousEditorId": "MissionNodeCargoDestinationFinder_CF"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodeCargoDestinationFinderLocal",
+     "formId": "002199F4",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "002199F5",
+     "previousEditorId": "MissionNodeCargoDestinationFinderFar"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodeCargoDestinationFinderFar",
+     "formId": "002199F5",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "0014C1B2",
+     "previousEditorId": "MissionBranch_FCR"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodeSurveyTrait_Constellation",
+     "formId": "0021FD34",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "00137575",
+     "previousEditorId": "MissionNodeSurveyConstellation"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodeSurveyOLD",
+     "formId": "00225599",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "002199F2",
+     "previousEditorId": "MissionNodePassengerDestinationFinderLocal"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodeCargoRAD03DUPLICATE000",
+     "formId": "0023CA74",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "003BD8C2",
+     "previousEditorId": "MissionNodePassenger_Stroud"
+    },
+    {
+     "sig": "SMBN",
+     "editorId": "MissionBranchGeneric",
+     "formId": "002516EB",
+     "master": "Starfield.esm",
+     "winning": "SFBGS003.esm",
+     "previous": "FD000057",
+     "previousEditorId": "MissionBranch_TA"
+    },
+    {
+     "sig": "SMBN",
+     "editorId": "MissionBranchLocal",
+     "formId": "002CB078",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "002516EB",
+     "previousEditorId": "MissionBranchGeneric"
+    },
+    {
+     "sig": "SMBN",
+     "editorId": "MissionBranch_UC",
+     "formId": "003303AB",
+     "master": "Starfield.esm",
+     "winning": "SFBGS003.esm",
+     "previous": "002CB078",
+     "previousEditorId": "MissionBranchLocal"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodeGetallPlanets",
+     "formId": "0038B5E8",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": "00225599",
+     "previousEditorId": "MissionNodeSurveyOLD"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodePassenger_Stroud",
+     "formId": "003BD8C2",
+     "master": "Starfield.esm",
+     "winning": "Starfield.esm",
+     "previous": null,
+     "previousEditorId": null
+    },
+    {
+     "sig": "SMBN",
+     "editorId": "SFBGS001_MissionBranch_HV",
+     "formId": "010D2522",
+     "master": "ShatteredSpace.esm",
+     "winning": "ShatteredSpace.esm",
+     "previous": "001941F8",
+     "previousEditorId": "MissionNodeSupplyOptional"
+    },
+    {
+     "sig": "SMBN",
+     "editorId": "MissionBranch_TA",
+     "formId": "FD000057",
+     "master": "SFBGS003.esm",
+     "winning": "SFBGS003.esm",
+     "previous": "0023CA74",
+     "previousEditorId": "MissionNodeCargoRAD03DUPLICATE000"
+    }
+   ]
+  },
+  "MissionBranch_TA": {
+   "formId": "FD000057",
+   "children": [
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodeBounty_TA",
+     "formId": "FD000058",
+     "master": "SFBGS003.esm",
+     "winning": "SFBGS003.esm",
+     "previous": "FD00005A",
+     "previousEditorId": "MissionNodeBountySpace_TA"
+    },
+    {
+     "sig": "SMQN",
+     "editorId": "MissionNodeBountySpace_TA",
+     "formId": "FD00005A",
+     "master": "SFBGS003.esm",
+     "winning": "SFBGS003.esm",
+     "previous": null,
+     "previousEditorId": null
+    }
+   ]
+  }
+ }
+}

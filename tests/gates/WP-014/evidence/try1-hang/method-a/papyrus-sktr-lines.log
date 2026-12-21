@@ -1,0 +1,316 @@
+[21:04:49] warning: Failed to load script order file - initial load time may be slow
+[21:04:50] error: Unable to bind script TestElectrifiedWaterTriggerScript to  (001E9B90) because their base types do not match
+[21:04:50] error: Unable to bind script JS_TestScript_DeleteThis to  (0020D270) because their base types do not match
+[21:04:52] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000007) because their base types do not match
+[21:04:52] error: Unable to bind script LC088_DefensiveBatteryScript to LC088_LvlShip_DefenseBattery_Gamma (00046F61) because their base types do not match
+[21:04:52] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip02_Template (00219042) because their base types do not match
+[21:04:52] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip01_Template (00255CC6) because their base types do not match
+[21:04:54] error: Unable to bind script SQ_ENV_OnHit_Burns to SQ_ENV (00248D20) because their base types do not match
+[21:04:54] error: Unable to bind script City_NA_Well01_QuestScript to City_NA_Well01 (0027071C) because their base types do not match
+[21:04:58] error: Unable to bind script OutpostShipbuilderTerminalScript to  (00299418) because their base types do not match
+[21:04:59] error: Unable to bind script dlc001:SFBGS001_ZGField_HazardEffectScript to  (0112A286) because their base types do not match
+[21:04:59] error: Unable to bind script NewScript_MP_Test to  (0103B732) because their base types do not match
+[21:04:59] error: Unable to bind script dlc001:SFBGS001_VaruunWokButtonScript to  (01158076) because their base types do not match
+[21:04:59] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
+[21:04:59] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_LvlShip_ShieldAmplifier_Destroyed (030ABD4B) because their base types do not match
+[21:05:00] error: Unable to bind script SFTA03:SFTA03_MantisSpawnScript to  (FD045BDE) because their base types do not match
+[21:05:00] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip01_Template (00255CC6) because their base types do not match
+[21:05:00] error: Unable to bind script LC088_DefensiveBatteryScript to DefensiveBattery_Laser_Template (002251EE) because their base types do not match
+[21:05:00] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip02_Template (00219042) because their base types do not match
+[21:05:05] error: Unable to bind script SFTA06:SFTA06OpenRefOnActivate to  (FD07712C) because their base types do not match
+[21:05:10] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
+[21:05:10] error: Unable to bind script BQ01_BarrettSceneBackupScript to alias Barrett on quest COM_Quest_Barrett_Q02 (00002FAE) because their base types do not match
+[21:05:10] warning: Property RewardAmount on script COM_CoraBookRemovalScript attached to alias Cora on quest COM_Companion_SamCoe_CoraCoe_Handler (00187BF1) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property iStageToSet on script RI07_OperatingTableAliasScript attached to alias InternalNeuroampCase on quest RI07 (0018B718) cannot be initialized because the script no longer contains that property
+[21:05:10] error: Unable to bind script MQ305PlayerShipPilotSeatScript to alias PlayerShipPilotSeat on quest MQ305 (0024EF9C) because their base types do not match
+[21:05:10] error: Unable to bind script SQ_GenericCrewAliasScript to alias SpawnedGenericCrew on quest SQ_Crew (002A567D) because their base types do not match
+[21:05:10] error: Property StorageContainer on script dlc001:SFBGS001_Z03_HoarderScript attached to alias Trash on quest SFBGS001_VkaiZ03b (01040788) cannot be bound because  (0103E178) is not the right type
+[21:05:10] warning: Property SFBGS001LC60Int02 on script dlc001:SFBGS001_MQIN_FollowerWaitScript attached to alias Player on quest SFBGS001_MQIN (0110AAD5) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property JemisonOrbit on script SFBGS00D:SSFL_SE_EC07_PlayerAliasScript attached to alias Player on quest SFFL_SE_EC07 (0205CE32) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property myQuest on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property iStageToSet on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
+[21:05:10] error: Unable to bind script SFTA03:SFTA03_ZeroGDeathScript to alias Mantis on quest sfta03 (FD0421BE) because their base types do not match
+[21:05:10] error: Property CombatTargets on script bescript attached to SFFL_BE_RS03 (02070178) cannot be bound because <nullptr alias> (51) on quest SFFL_BE_RS03 (02070178) is not the right type
+[21:05:10] warning: Property MQ305Delay on script SFBGS00D:SQ_StarbornContainerScript attached to SQ_StarbornContainer (020522D4) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property iResetStage on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property AllQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property MajorQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
+[21:05:10] error: Property HailingShip on script SEScript attached to SFFL_SE_RS03 (02080D2E) cannot be bound because <nullptr alias> (38) on quest SFFL_SE_RS03 (02080D2E) is not the right type
+[21:05:10] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to AndrejaREF (000059A9) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property SFBGS001_WwiseEvent_QST_MQ06_VortexGate_Burst on script dlc001:sfbgs001lc06questscript attached to SFBGS001LC06 (0101D3C6) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to BarrettREF (00005788) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to SarahMorganREF (00005986) cannot be initialized because the script no longer contains that property
+[21:05:10] error: Property StopFollowConditions on script DefaultFollowerToggleQuestScript attached to FFCydoniaZ05 (000D6927) cannot be bound because  (000E6F6F) is not the right type
+[21:05:10] warning: Property VendorContainerKeyword01 on script sq_groups_questscript attached to SQ_Groups (001A9565) cannot be initialized because the script no longer contains that property
+[21:05:10] error: Struct variable of property ChangeLocationStages on script defaultquestchangelocationscript attached to SFFL_SE_KT01_MoldBlobs (02063A89) cannot be bound because <nullptr alias> (97) on quest SFFL_SE_KT01_MoldBlobs (02063A89) is not the right type
+[21:05:10] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property PlayerAllyFaction on script SFBGS050:SecretDoorAutoTrigger attached to SecretDoor_AutomaticTrigger (03071FE3) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property SFFL_MS01_CrimeDialogue_Vote on script SFBGS00D:SFFL_MS01_QuestScript attached to SFFL_MS01_Quest (0202123F) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
+[21:05:10] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr form> (0112A290) is not the right type
+[21:05:10] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_01 (010D262B) is not the right type
+[21:05:10] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local (010D2623) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local (010D2623) is not the right type
+[21:05:10] error: Property SceneScientistMarker on script SFBGS050:SFTER_MS02QuestScript attached to SFTER_MS02 (03043828) cannot be bound because <nullptr form> (03061715) is not the right type
+[21:05:10] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property CF03 on script CFSD01_QuestScript attached to CFSD01 (001E8E2A) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[21:05:10] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
+[21:05:10] error: Property SFBGS001MasterQuest_KillAtBlack on script dlc001:sfbgs001masterquestscript attached to SFBGS001MasterQuest (0100081B) cannot be bound because  (01001CD5) is not the right type
+[21:05:10] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr form> (0112A294) is not the right type
+[21:05:10] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_00 (010D2626) is not the right type
+[21:05:23] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[21:05:23] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[21:05:23] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[21:05:23] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[21:05:23] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[21:05:23] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[21:05:23] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[21:05:23] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
+[21:05:23] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[21:05:23] error:  (00055F2D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F23): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F29): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F28): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F2C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F22): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F24): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F2F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F25): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F20): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F2E): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F33): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F27): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F32): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F26): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F21): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F2B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F1F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F2A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F31): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F30): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F0D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F1A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F0C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F1B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F12): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F13): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F0B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F0A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F16): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F17): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F0F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F0E): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F1D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F1C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F19): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F14): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F18): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F15): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F11): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error:  (00055F10): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:05:23] error: Cannot call Enable() on a None object, aborting function call
+[21:05:23] warning: Assigning None to a non-object variable named "::temp10"
+[21:05:23] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[21:05:23] error: Cannot call Enable() on a None object, aborting function call
+[21:05:23] warning: Assigning None to a non-object variable named "::temp10"
+[21:05:23] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[21:05:23] error: Cannot call Enable() on a None object, aborting function call
+[21:05:23] warning: Assigning None to a non-object variable named "::temp10"
+[21:05:23] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[21:05:23] error: Cannot call Enable() on a None object, aborting function call
+[21:05:23] warning: Assigning None to a non-object variable named "::temp10"
+[21:05:23] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[21:05:23] error: Cannot call Enable() on a None object, aborting function call
+[21:05:23] warning: Assigning None to a non-object variable named "::temp10"
+[21:05:23] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[21:05:23] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
+[21:05:23] error: Cannot call AssignButtonName() on a None object, aborting function call
+[21:05:23] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
+[21:05:23] error: Cannot call AssignButtonName() on a None object, aborting function call
+[21:05:23] error:  (FF015540): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:05:23] error:  (FF01553F): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:05:25] error: Property Alias_Wilkes on script Fragments:Quests:QF_FFNewAtlantis03_000A47F2 attached to FFNewAtlantis03 (000A47F2) cannot be bound because <nullptr alias> (6) on quest FFNewAtlantis03 (000A47F2) is not the right type
+[21:05:25] error: Property Alias_Chisolm on script Fragments:Quests:QF_FFNewAtlantis03_000A47F2 attached to FFNewAtlantis03 (000A47F2) cannot be bound because <nullptr alias> (5) on quest FFNewAtlantis03 (000A47F2) is not the right type
+[21:05:25] error: Property MansionTerrormorphDeadScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAF) is not the right type
+[21:05:25] error: Property RikuMansionOfficeScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB1) is not the right type
+[21:05:25] error: Property RikuMansionIntercomIntro on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAD) is not the right type
+[21:05:25] error: Property Alias_UCSupportEnableMarker on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (116) on quest sfta05 (FD0618A0) is not the right type
+[21:05:25] error: Property VillaBasementOpen on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAE) is not the right type
+[21:05:25] error: Property MansionMinigunBoss on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB2) is not the right type
+[21:05:25] error: Property Alias_DealerArrestFurniture on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (14) on quest sfta05 (FD0618A0) is not the right type
+[21:05:25] error: Property MansionTerrormorphIntroScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB0) is not the right type
+[21:05:25] error: Property FECell on script SFTA04:Fragments:Quests:QF_SFTA04_FD010461 attached to sfta04 (FD050461) cannot be bound because <nullptr form> (FD050051) is not the right type
+[21:05:25] warning: Property Alias_ShipHatchDoor on script Fragments:Quests:QF_SE_AC01_EliteCrewEncounte_0005B4B0 attached to SE_AC01 (0005B4B0) cannot be initialized because the script no longer contains that property
+[21:05:25] warning: Property Player on script SFBGS050:Fragments:Quests:QF_SFBGS050_CommonWeaponPerk_0205E463 attached to SFBGS050_CommonWeaponPerk_Quest (0305E463) cannot be initialized because the script no longer contains that property
+[21:05:25] error: Cannot call Is3DLoaded() on a None object, aborting function call
+[21:05:25] warning: Assigning None to a non-object variable named "::temp1"
+[21:05:25] error: Cannot call GetBaseObject() on a None object, aborting function call
+[21:05:25] error: None: is not a valid inventory item.
+[21:05:26] error: Cannot call GetSize() on a None object, aborting function call
+[21:05:26] warning: Assigning None to a non-object variable named "::temp21"
+[21:05:26] error:  (FF01C827): is not a map marker.
+[21:05:26] error: None: is not a valid inventory item.
+[21:05:26] error:  (FF01C827): is not a map marker.
+[21:05:26] error: EminMacarREF (0029A5F6): cannot enable an object with an enable state parent.
+[21:05:26] error: None: is not a valid inventory item.
+[21:05:26] error: "LooksMenu" is not a valid menu name.
+[21:05:26] error:  (FF01C827): is not a map marker.
+[21:05:26] error: Cannot register for an event from a None object
+[21:05:26] error:  (FF01C827): is not a map marker.
+[21:05:26] error: Cannot calculate distance between and object and None
+[21:05:26] error:  (0024D02A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[21:05:26] error:  (0016E1D6): cannot be moved to a None object's location.
+[21:05:26] error: Cannot calculate distance between and object and None
+[21:05:26] error: Cannot call IsInLocation() on a None object, aborting function call
+[21:05:26] warning: Assigning None to a non-object variable named "::temp84"
+[21:05:26] error:  (0024D02F): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[21:05:26] error:  (000D87A3): cannot be moved to a None object's location.
+[21:05:26] [Core] init SkTr_Core
+[21:05:26] error: Cannot calculate distance between and object and None
+[21:05:26] error: Cannot call AllowPCDialogue() on a None object, aborting function call
+[21:05:26] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[21:05:26] error:  (0015CF3C): cannot be moved to a None object's location.
+[21:05:26] warning: Assigning None to a non-object variable named "::temp30"
+[21:05:26] error:  (0024D02B): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[21:05:26] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[21:05:26] SkTr_Proto014 SKTR|H014|core|init loadreg=Yes
+[21:05:26] SkTr_Proto014 SKTR|H014|START plan= plan=methods method= method=A trials=20 repeats=5 row=None
+[21:05:26] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[21:05:27] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[21:05:27] SkTr_Proto014 SKTR|H014|ready|p3d=true waited=0.000000
+[21:05:27] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[21:05:27] error:  (0024D02E): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[21:05:27] error: Cannot call SetValue() on a None object, aborting function call
+[21:05:27] error: Cannot call AddKeyword() on a None object, aborting function call
+[21:05:27] error: Cannot call AddKeyword() on a None object, aborting function call
+[21:05:27] error: Cannot register for an event from a None object
+[21:05:27] error: Cannot register for an event from a None object
+[21:05:27] error: Cannot register for an event from a None object
+[21:05:27] error:  (0024D02D): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[21:05:27] error: Cannot call Enable() on a None object, aborting function call
+[21:05:27] warning: Assigning None to a non-object variable named "::temp21"
+[21:05:27] error: Cannot calculate distance between and object and None
+[21:05:27] error:  (00064EEA): cannot be moved to a None object's location.
+[21:05:27] error: Cannot calculate distance between and object and None
+[21:05:27] error: ShipServices_ClinicRef (0014A7FF): cannot be moved to a None object's location.
+[21:05:27] error:  (0024D02C): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[21:05:27] error: Cannot calculate distance between and object and None
+[21:05:27] error:  (001433E7): cannot be moved to a None object's location.
+[21:05:35] SkTr_Proto014 SKTR|H014|forms|core=[SkTr_Proto014Core <SkTr_Proto014_Core (FD090F01)>] hunter=[ActorBase < (FD080B0D)>] hostile=[ActorBase < (FD080B0C)>] mate=[ActorBase < (FD080B0E)>] nonhunter=[ActorBase < (FD080A01)>] kw=[Keyword <SkTr_KW_Spawned (FD080A14)>] expl=[Form < (000E574F)>] brig=[Cell <SkTr_Proto014_Brig (FD090F05)>] marker=[ObjectReference <SkTr_Proto014_Brig_Marker (FD090F07)>] chest=[ObjectReference <SkTr_Proto014_Brig_GearChest (FD090F09)>] ok=Yes
+[21:05:35] SkTr_Proto014 SKTR|H014|where|when=Start interior=No cell=[Cell <NewAtlantisSpaceport (000125B6)>] planet=[Planet < (0003F5A1)>] space=No ship=None sit=0
+[21:05:36] SkTr_Proto014 SKTR|H014|trial|n=1 tag= tag=methods method=A threat= threat=hostiles maxhp=205.000000 net=No
+[21:06:02] SkTr_Proto014 SKTR|H014|defeat|n=1 defeat=Yes detect= detect=bleedout hp=-5.678024 by= by=driver driver=Yes dead=No secs=25.700005 bleedafter=No hpnow=-5.678024
+[21:06:03] SkTr_Proto014 SKTR|H014|lock|on owner=capture created=Yes layers=1 move=false
+[21:06:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[21:06:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[21:06:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[21:06:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[21:06:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[21:06:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[21:06:06] error: Cannot check location against a None location
+[21:06:06] error: Cannot check location against a None location
+[21:06:06] error: Cannot check location against a None location
+[21:06:06] error: Cannot check location against a None location
+[21:06:06] error: Cannot check location against a None location
+[21:06:06] error: Cannot check location against a None location
+[21:06:06] error: Cannot check location against a None location
+[21:06:06] error: Cannot check location against a None location
+[21:06:06] error: Cannot check location against a None location
+[21:06:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[21:06:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[21:06:06] error: Cannot check location against a None location
+[21:06:06] error: Cannot call IsSameLocation() on a None object, aborting function call
+[21:06:06] warning: Assigning None to a non-object variable named "::temp20"
+[21:06:10] SkTr_Proto014 SKTR|H014|lock|off reason= reason=capture-end had=Yes layers=0 move=true
+[21:06:11] SkTr_Proto014 SKTR|H014|capture|n=1 tag= tag=methods method=A threat= threat=hostiles ghost=Yes faded=yes hostiles=3 left=0 items=504 onplayer=0 chest=504 qitem= qitem=na health=200.000000 incell=Yes bleeding=No dead=No ghostend=No move=true lock=No essential=No secs=6.541000
+[21:06:19] error:  (000383A3): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "TurnOffFull".
+[21:06:19] error:  (000383A5): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "TurnOffFull".
+[21:06:19] error:  (000383A1): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "TurnOffFull".
+[21:06:19] error:  (000383A4): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "TurnOffFull".
+[21:06:19] error:  (00055F2C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F2D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F23): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F22): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F29): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F28): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F2E): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F2F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F24): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F20): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F25): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F21): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F27): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F26): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F33): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F32): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F1F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F2B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F2A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F31): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F30): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F1B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F0D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F0C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F1A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F13): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F12): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F17): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F0A): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F0B): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F16): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F0F): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F0E): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F1D): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F1C): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F19): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F18): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F14): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F11): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F15): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error:  (00055F10): model was not loaded when we tried to play an animation on it (but it was disabled).
+[21:06:19] error: Cannot check location against a None location
+[21:06:19] error: Cannot check location against a None location
+[21:06:19] error: Cannot check location against a None location
+[21:06:19] error: Cannot check location against a None location
+[21:06:19] error: Cannot check location against a None location
+[21:06:19] error: Cannot check location against a None location
+[21:06:19] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[21:06:19] error: Cannot call IsSameLocation() on a None object, aborting function call
+[21:06:19] warning: Assigning None to a non-object variable named "::temp20"
+[21:06:19] error: Cannot check location against a None location
+[21:06:19] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
+[21:06:19] error: Cannot call AssignButtonName() on a None object, aborting function call
+[21:06:19] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
+[21:06:19] error: Cannot call AssignButtonName() on a None object, aborting function call
+[21:06:19] error:  (FF015547): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:19] error:  (FF015544): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:19] error: Na_Terminal_SSNNRef (0025E05A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:21] error:  (FD000EA0): Cannot call SnapIntoInteraction on actors without 3D.
+[21:06:21] error:  (FF015544): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:21] error: Na_Terminal_SSNNRef (0025E05A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:21] error:  (FF015547): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:21] error:  (0024D02A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[21:06:21] error:  (0024D02F): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[21:06:22] error: Na_Terminal_SSNNRef (0025E05A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:22] error:  (FF015544): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:22] error:  (FF015547): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:22] error:  (0024D02B): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[21:06:22] error:  (0024D02E): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[21:06:22] error:  (0024D02D): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[21:06:22] error:  (FF015544): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:22] error: Na_Terminal_SSNNRef (0025E05A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:22] error:  (FF015547): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:22] error:  (0024D02C): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[21:06:22] error: Na_Terminal_SSNNRef (0025E05A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:22] error:  (FF015547): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:22] error:  (FF015544): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:22] error: Na_Terminal_SSNNRef (0025E05A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:22] error:  (FF015544): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[21:06:22] error:  (FF015547): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".

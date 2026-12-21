@@ -1,0 +1,38 @@
+[10:14:27] SkTr_Proto014 log opened (PC-64)
+[10:14:27] SKTR|H014|START plan= plan=capture method= method=A trials=5 repeats=5 row=None
+[10:14:27] SKTR|H014|ready|p3d=true waited=0.000000
+[10:14:28] SKTR|H014|core|init loadreg=Yes
+[10:14:35] SKTR|H014|forms|core=[SkTr_Proto014Core <SkTr_Proto014_Core (FD090F01)>] hunter=[ActorBase < (FD080B0D)>] hostile=[ActorBase < (FD080B0C)>] mate=[ActorBase < (FD080B0E)>] nonhunter=[ActorBase < (FD080A01)>] kw=[Keyword <SkTr_KW_Spawned (FD080A14)>] expl=[Form < (000E574F)>] brig=[Cell <SkTr_Proto014_Brig (FD090F05)>] marker=[ObjectReference <SkTr_Proto014_Brig_Marker (FD090F07)>] chest=[ObjectReference <SkTr_Proto014_Brig_GearChest (FD090F09)>] ok=Yes
+[10:14:35] SKTR|H014|where|when=Start interior=Yes cell=[Cell <SkTr_TestCell (FD080A02)>] planet=None space=No ship=None sit=0
+[10:14:45] SKTR|H014|where|when=chest emptied loot=2586 left=0 interior=Yes cell=[Cell <SkTr_TestCell (FD080A02)>] planet=None space=No ship=None sit=0
+[10:14:46] SKTR|H014|trial|n=1 tag= tag=capture method=A threat= threat=hostiles maxhp=205.000000 net=No
+[10:15:13] SKTR|H014|defeat|n=1 defeat=Yes detect= detect=bleedout hp=-15.674026 by= by=hostile driver=Yes dead=No secs=26.033001 bleedafter=No hpnow=-15.674026
+[10:15:13] SKTR|H014|lock|on owner=capture created=Yes layers=1 move=false
+[10:15:20] SKTR|H014|lock|off reason= reason=capture-end had=Yes layers=0 move=true
+[10:15:21] SKTR|H014|capture|n=1 tag= tag=capture method=A threat= threat=hostiles ghost=Yes faded=yes hostiles=3 left=0 items=504 onplayer=0 chest=504 qitem= qitem=na health=200.000000 incell=Yes bleeding=No dead=No ghostend=No move=true lock=No essential=No secs=6.218994
+[10:15:24] SKTR|H014|return|n=1 back=504 want=504 ok=Yes
+[10:15:25] SKTR|H014|trial|n=2 tag= tag=capture method=A threat= threat=hostiles maxhp=200.000000 net=No
+[10:15:46] SKTR|H014|defeat|n=2 defeat=Yes detect= detect=bleedout hp=-9.000000 by= by=hostile driver=No dead=No secs=20.399994 bleedafter=No hpnow=-9.000000
+[10:15:46] SKTR|H014|lock|on owner=capture created=Yes layers=1 move=false
+[10:15:53] SKTR|H014|lock|off reason= reason=capture-end had=Yes layers=0 move=true
+[10:15:55] SKTR|H014|capture|n=2 tag= tag=capture method=A threat= threat=hostiles ghost=Yes faded=yes hostiles=3 left=0 items=504 onplayer=0 chest=504 qitem= qitem=na health=200.000000 incell=Yes bleeding=No dead=No ghostend=No move=true lock=No essential=No secs=6.168999
+[10:15:57] SKTR|H014|return|n=2 back=504 want=504 ok=Yes
+[10:15:58] SKTR|H014|trial|n=3 tag= tag=capture method=A threat= threat=hostiles maxhp=200.000000 net=No
+[10:16:18] SKTR|H014|defeat|n=3 defeat=Yes detect= detect=bleedout hp=-24.000000 by= by=hostile driver=No dead=No secs=19.067001 bleedafter=No hpnow=-24.000000
+[10:16:18] SKTR|H014|lock|on owner=capture created=Yes layers=1 move=false
+[10:16:25] SKTR|H014|lock|off reason= reason=capture-end had=Yes layers=0 move=true
+[10:16:26] SKTR|H014|capture|n=3 tag= tag=capture method=A threat= threat=hostiles ghost=Yes faded=yes hostiles=3 left=0 items=504 onplayer=0 chest=504 qitem= qitem=na health=200.000000 incell=Yes bleeding=No dead=No ghostend=No move=true lock=No essential=No secs=6.166992
+[10:16:29] SKTR|H014|return|n=3 back=504 want=504 ok=Yes
+[10:16:30] SKTR|H014|trial|n=4 tag= tag=capture method=A threat= threat=hostiles maxhp=200.000000 net=No
+[10:16:56] SKTR|H014|defeat|n=4 defeat=Yes detect= detect=bleedout hp=-14.000000 by= by=driver driver=Yes dead=No secs=25.533997 bleedafter=No hpnow=-14.000000
+[10:16:56] SKTR|H014|lock|on owner=capture created=Yes layers=1 move=false
+[10:17:03] SKTR|H014|lock|off reason= reason=capture-end had=Yes layers=0 move=true
+[10:17:05] SKTR|H014|capture|n=4 tag= tag=capture method=A threat= threat=hostiles ghost=Yes faded=yes hostiles=3 left=0 items=504 onplayer=0 chest=504 qitem= qitem=na health=200.000000 incell=Yes bleeding=No dead=No ghostend=No move=true lock=No essential=No secs=6.182999
+[10:17:08] SKTR|H014|return|n=4 back=504 want=504 ok=Yes
+[10:17:08] SKTR|H014|trial|n=5 tag= tag=capture method=A threat= threat=hostiles maxhp=200.000000 net=No
+[10:17:29] SKTR|H014|defeat|n=5 defeat=Yes detect= detect=bleedout hp=-1.000000 by= by=hostile driver=No dead=No secs=19.434006 bleedafter=No hpnow=-1.000000
+[10:17:29] SKTR|H014|lock|on owner=capture created=Yes layers=1 move=false
+[10:17:36] SKTR|H014|lock|off reason= reason=capture-end had=Yes layers=0 move=true
+[10:17:37] SKTR|H014|capture|n=5 tag= tag=capture method=A threat= threat=hostiles ghost=Yes faded=yes hostiles=3 left=0 items=504 onplayer=0 chest=504 qitem= qitem=na health=200.000000 incell=Yes bleeding=No dead=No ghostend=No move=true lock=No essential=No secs=6.167007
+[10:17:40] SKTR|H014|return|n=5 back=504 want=504 ok=Yes
+[10:17:40] SKTR|DONE|H014|plan=capture trials=5 defeats=5 captures=5 deaths=0

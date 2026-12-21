@@ -99,6 +99,7 @@ reads them; check-harness H_READS keeps every read field printed and H_DESIGN ke
   row (ready waited).
 - `menu|` name opening: a menu opened or closed during a menu row.
 - `hunter|` n mode spawned essential; `escape|` n mode bleed lasthit dead ghost hitsafter disabled standing driver secs.
+- `join|` n was matecombat huntercombat hostile reaction dist: b23, the teammate and the hunter told to fight each other.
 - `yield|` n indialogue talking target others otherscombat huntercombat playercombat.
 - `save|` name kind live lock; `load|` kind (resumed, stale or none) and move lock ghost bleeding dead essential incell.
 - `space|` n ship hullbefore hullafter bleed dead secs: the pilot-space row.

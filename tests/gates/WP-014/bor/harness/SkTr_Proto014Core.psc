@@ -65,7 +65,13 @@ Function UnlockControls(String asReason)
 		CaptureLayer.Delete()
 		CaptureLayer = None
 	EndIf
-	Line("SKTR|H014|lock|off reason=" + asReason + " had=" + YesNo(had) + " layers=" + Layers() + " move=" + Game.IsMovementControlsEnabled())
+	String reason = "=" + asReason
+	If asReason == "load" ; whole "=word" literals: the game prints a known word in the case it first met (b22, bor)
+		reason = "=load"
+	ElseIf asReason == "shutdown"
+		reason = "=shutdown"
+	EndIf
+	Line("SKTR|H014|lock|off reason= reason" + reason + " had=" + YesNo(had) + " layers=" + Layers() + " move=" + Game.IsMovementControlsEnabled())
 EndFunction
 
 Function SetCaptureLive(Bool abLive)

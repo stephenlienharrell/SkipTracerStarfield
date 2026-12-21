@@ -1,0 +1,19 @@
+PLUGIN_SHA256=88d56eaf0608347af7878b8d4e719f7c1b732bcd81165705c2d9034ccfa17b2d
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\pc\sktr_game.py run --id wp014-yield --profile SkTr-dev --user-log SkTr_Proto014 --done SKTR\|DONE\|H014\| --timeout 1200 --out E:\SkipTracerDev\repo\tests\gates\WP-014\evidence\session-yield --bat-line "coc NewAtlantisSpaceport" --mod SkipTracer-work --mod SkTr-Proto014 --plugin SkipTracer.esm --plugin SkTr_Proto_WP014.esm --ini Papyrus:bEnableLogging=1 --ini Papyrus:bEnableTrace=1 --ini Papyrus:bLoadDebugInformation=1 --ini General:bAlwaysActive=1 --ini General:bPauseOnAltTab=0
+EXIT=0
+mod organizer done
+bat=coc NewAtlantisSpaceport
+command=E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run -e "Starfield (dev)"
+started_utc=2026-12-21T16:58:44.968Z
+game_started_s=2.3
+done_seen_s=147.9
+game_exit_s=150.3
+finished_utc=2026-12-21T17:01:16.097Z
+exit_reason=SELF
+log_done=1
+log_pass=0
+log_fail=0
+restored_utc=2026-12-21T17:01:16.174Z
+restore_ok=yes
+overwrite_after=EMPTY
+EXIT_REASON=SELF

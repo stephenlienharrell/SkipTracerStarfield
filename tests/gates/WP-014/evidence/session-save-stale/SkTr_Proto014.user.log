@@ -1,0 +1,10 @@
+[11:15:04] SkTr_Proto014 log opened (PC-64)
+[11:15:04] SKTR|H014|core|init loadreg=Yes
+[11:15:04] SKTR|H014|START plan= plan=savestale method= method=A trials=20 repeats=5 row=None
+[11:15:04] SKTR|H014|ready|p3d=true waited=0.000000
+[11:15:12] SKTR|H014|forms|core=[SkTr_Proto014Core <SkTr_Proto014_Core (FD090F01)>] hunter=[ActorBase < (FD080B0D)>] hostile=[ActorBase < (FD080B0C)>] mate=[ActorBase < (FD080B0E)>] nonhunter=[ActorBase < (FD080A01)>] kw=[Keyword <SkTr_KW_Spawned (FD080A14)>] expl=[Form < (000E574F)>] brig=[Cell <SkTr_Proto014_Brig (FD090F05)>] marker=[ObjectReference <SkTr_Proto014_Brig_Marker (FD090F07)>] chest=[ObjectReference <SkTr_Proto014_Brig_GearChest (FD090F09)>] ok=Yes
+[11:15:13] SKTR|H014|where|when=Start interior=No cell=[Cell <NewAtlantisSpaceport (000125B6)>] planet=[Planet < (0003F5A1)>] space=No ship=None sit=0
+[11:15:32] SKTR|H014|where|when=chest emptied loot=3522 left=0 interior=No cell=[Cell <NewAtlantisSpaceport (000125B6)>] planet=[Planet < (0003F5A1)>] space=No ship=None sit=0
+[11:15:32] SKTR|H014|lock|on owner=stale created=Yes layers=1 move=false
+[11:15:38] SKTR|H014|save|name=SkTr_WP014_stale kind= kind=stale live=No lock=Yes
+[11:15:38] SKTR|DONE|H014|plan=savestale trials=0 defeats=0 captures=0 deaths=0

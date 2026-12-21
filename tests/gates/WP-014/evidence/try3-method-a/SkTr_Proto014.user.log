@@ -1,0 +1,14 @@
+[09:09:23] SkTr_Proto014 log opened (PC-64)
+[09:09:23] SKTR|H014|core|init loadreg=Yes
+[09:09:23] SKTR|H014|START plan= plan=methods method= method=A trials=20 repeats=5 row=None
+[09:09:24] SKTR|H014|ready|p3d=true waited=0.000000
+[09:09:32] SKTR|H014|forms|core=[SkTr_Proto014Core <SkTr_Proto014_Core (FD090F01)>] hunter=[ActorBase < (FD080B0D)>] hostile=[ActorBase < (FD080B0C)>] mate=[ActorBase < (FD080B0E)>] nonhunter=[ActorBase < (FD080A01)>] kw=[Keyword <SkTr_KW_Spawned (FD080A14)>] expl=[Form < (000E574F)>] brig=[Cell <SkTr_Proto014_Brig (FD090F05)>] marker=[ObjectReference <SkTr_Proto014_Brig_Marker (FD090F07)>] chest=[ObjectReference <SkTr_Proto014_Brig_GearChest (FD090F09)>] ok=Yes
+[09:09:32] SKTR|H014|where|when=Start interior=No cell=[Cell <NewAtlantisSpaceport (000125B6)>] planet=[Planet < (0003F5A1)>] space=No ship=None sit=0
+[09:09:33] SKTR|H014|trial|n=1 tag= tag=methods method=A threat= threat=hostiles maxhp=205.000000 net=No
+[09:10:09] SKTR|H014|defeat|n=1 defeat=Yes detect= detect=bleedout hp=-16.223007 by= by=hostile driver=Yes dead=No secs=35.265003 bleedafter=No hpnow=-16.223007
+[09:10:09] SKTR|H014|lock|on owner=capture created=Yes layers=1 move=false
+[09:10:16] SKTR|H014|lock|off reason= reason=capture-end had=Yes layers=0 move=true
+[09:10:18] SKTR|H014|capture|n=1 tag= tag=methods method=A threat= threat=hostiles ghost=Yes faded=yes hostiles=3 left=0 items=504 onplayer=0 chest=504 qitem= qitem=na health=200.000000 incell=Yes bleeding=No dead=No ghostend=No move=true lock=No essential=No secs=6.547005
+[09:10:18] SKTR|H014|where|when=backstart interior=Yes cell=[Cell <SkTr_Proto014_Brig (FD090F05)>] planet=None space=No ship=None sit=0
+[09:10:32] SKTR|H014|where|when=backmoved interior=No cell=[Cell <NewAtlantisSpaceport (000125B6)>] planet=[Planet < (0003F5A1)>] space=No ship=None sit=0
+[09:10:39] SKTR|H014|where|when=backgear interior=No cell=[Cell <NewAtlantisSpaceport (000125B6)>] planet=[Planet < (0003F5A1)>] space=No ship=None sit=0

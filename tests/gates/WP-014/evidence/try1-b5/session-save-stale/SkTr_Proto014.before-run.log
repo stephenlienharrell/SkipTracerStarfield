@@ -1,0 +1,13 @@
+[10:59:32] SkTr_Proto014 log opened (PC-64)
+[10:59:32] SKTR|H014|core|init loadreg=Yes
+[10:59:32] SKTR|H014|START plan= plan=yield method= method=A trials=20 repeats=5 row=None
+[10:59:32] SKTR|H014|ready|p3d=true waited=0.000000
+[10:59:40] SKTR|H014|forms|core=[SkTr_Proto014Core <SkTr_Proto014_Core (FD090F01)>] hunter=[ActorBase < (FD080B0D)>] hostile=[ActorBase < (FD080B0C)>] mate=[ActorBase < (FD080B0E)>] nonhunter=[ActorBase < (FD080A01)>] kw=[Keyword <SkTr_KW_Spawned (FD080A14)>] expl=[Form < (000E574F)>] brig=[Cell <SkTr_Proto014_Brig (FD090F05)>] marker=[ObjectReference <SkTr_Proto014_Brig_Marker (FD090F07)>] chest=[ObjectReference <SkTr_Proto014_Brig_GearChest (FD090F09)>] ok=Yes
+[10:59:41] SKTR|H014|where|when=Start interior=No cell=[Cell <NewAtlantisSpaceport (000125B6)>] planet=[Planet < (0003F5A1)>] space=No ship=None sit=0
+[11:00:00] SKTR|H014|where|when=chest emptied loot=3142 left=0 interior=No cell=[Cell <NewAtlantisSpaceport (000125B6)>] planet=[Planet < (0003F5A1)>] space=No ship=None sit=0
+[11:00:11] SKTR|H014|yield|n=1 indialogue=No talking=No target=No others=1 otherscombat=1 huntercombat=Yes playercombat=Yes
+[11:00:25] SKTR|H014|yield|n=2 indialogue=No talking=Yes target=No others=2 otherscombat=2 huntercombat=Yes playercombat=Yes
+[11:00:39] SKTR|H014|yield|n=3 indialogue=No talking=No target=No others=2 otherscombat=2 huntercombat=Yes playercombat=Yes
+[11:00:53] SKTR|H014|yield|n=4 indialogue=No talking=No target=No others=2 otherscombat=2 huntercombat=Yes playercombat=Yes
+[11:01:07] SKTR|H014|yield|n=5 indialogue=No talking=No target=No others=2 otherscombat=2 huntercombat=Yes playercombat=Yes
+[11:01:11] SKTR|DONE|H014|plan=Yield trials=5 defeats=0 captures=0 deaths=0

@@ -1,0 +1,251 @@
+PLAN=method-a VALUES={"Method": "A", "Plan": "methods"}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\method-a\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\method-a\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\method-a\out\SkTr_Proto_WP014.esp records=10 bytes=2745
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\method-a\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\method-a\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2745
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\method-a\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\method-a\out\SkTr_Proto_WP014.esm
+
+PLAN=method-b VALUES={"Method": "B", "Plan": "methods"}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\method-b\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\method-b\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\method-b\out\SkTr_Proto_WP014.esp records=10 bytes=2745
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\method-b\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\method-b\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2745
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\method-b\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\method-b\out\SkTr_Proto_WP014.esm
+
+PLAN=capture-planet VALUES={"Method": "A", "Plan": "capture", "Trials": 20}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\capture-planet\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\capture-planet\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\capture-planet\out\SkTr_Proto_WP014.esp records=10 bytes=2745
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\capture-planet\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\capture-planet\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2745
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\capture-planet\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\capture-planet\out\SkTr_Proto_WP014.esm
+
+PLAN=capture-cell VALUES={"Method": "A", "Plan": "capture", "Trials": 5}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\capture-cell\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\capture-cell\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\capture-cell\out\SkTr_Proto_WP014.esp records=10 bytes=2745
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\capture-cell\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\capture-cell\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2745
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\capture-cell\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\capture-cell\out\SkTr_Proto_WP014.esm
+
+PLAN=rows VALUES={"Method": "A", "Plan": "rows"}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\rows\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\rows\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\rows\out\SkTr_Proto_WP014.esp records=10 bytes=2742
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\rows\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\rows\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2742
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\rows\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\rows\out\SkTr_Proto_WP014.esm
+
+PLAN=survival VALUES={"Method": "A", "Plan": "survival", "Trials": 20}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\survival\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\survival\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\survival\out\SkTr_Proto_WP014.esp records=10 bytes=2746
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\survival\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\survival\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2746
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\survival\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\survival\out\SkTr_Proto_WP014.esm
+
+PLAN=yield VALUES={"Method": "A", "Plan": "yield"}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\yield\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\yield\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\yield\out\SkTr_Proto_WP014.esp records=10 bytes=2743
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\yield\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\yield\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2743
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\yield\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\yield\out\SkTr_Proto_WP014.esm
+
+PLAN=save-stale VALUES={"Method": "A", "Plan": "savestale"}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\save-stale\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\save-stale\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\save-stale\out\SkTr_Proto_WP014.esp records=10 bytes=2747
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\save-stale\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\save-stale\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2747
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\save-stale\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\save-stale\out\SkTr_Proto_WP014.esm
+
+PLAN=load-stale VALUES={"Method": "A", "Plan": "loadcheck"}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\load-stale\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\load-stale\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\load-stale\out\SkTr_Proto_WP014.esp records=10 bytes=2747
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\load-stale\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\load-stale\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2747
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\load-stale\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\load-stale\out\SkTr_Proto_WP014.esm
+
+PLAN=save-fade VALUES={"Method": "A", "Plan": "savefade"}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\save-fade\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\save-fade\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\save-fade\out\SkTr_Proto_WP014.esp records=10 bytes=2746
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\save-fade\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\save-fade\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2746
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\save-fade\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\save-fade\out\SkTr_Proto_WP014.esm
+
+PLAN=load-fade VALUES={"Method": "A", "Plan": "loadcheck"}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\load-fade\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\load-fade\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\load-fade\out\SkTr_Proto_WP014.esp records=10 bytes=2747
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\load-fade\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\load-fade\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2747
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\load-fade\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\load-fade\out\SkTr_Proto_WP014.esm
+
+PLAN=row-pilot-ground VALUES={"Method": "A", "Plan": "row", "RowTag": "pilot-ground", "Trials": 1}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\row-pilot-ground\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\row-pilot-ground\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\row-pilot-ground\out\SkTr_Proto_WP014.esp records=10 bytes=2749
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-pilot-ground\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\row-pilot-ground\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2749
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-pilot-ground\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\row-pilot-ground\out\SkTr_Proto_WP014.esm
+
+PLAN=row-pilot-space VALUES={"Method": "A", "Plan": "row", "RowTag": "pilot-space", "Trials": 1}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\row-pilot-space\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\row-pilot-space\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\row-pilot-space\out\SkTr_Proto_WP014.esp records=10 bytes=2748
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-pilot-space\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\row-pilot-space\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2748
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-pilot-space\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\row-pilot-space\out\SkTr_Proto_WP014.esm
+
+PLAN=row-dialogue VALUES={"Method": "A", "Plan": "row", "RowTag": "dialogue", "Trials": 1}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\row-dialogue\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\row-dialogue\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\row-dialogue\out\SkTr_Proto_WP014.esp records=10 bytes=2745
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-dialogue\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\row-dialogue\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2745
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-dialogue\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\row-dialogue\out\SkTr_Proto_WP014.esm
+
+PLAN=row-menu VALUES={"Method": "A", "Plan": "row", "RowTag": "menu", "Trials": 1}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\row-menu\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\row-menu\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\row-menu\out\SkTr_Proto_WP014.esp records=10 bytes=2741
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-menu\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\row-menu\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2741
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-menu\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\row-menu\out\SkTr_Proto_WP014.esm
+
+PLAN=row-zerog VALUES={"Method": "A", "Plan": "row", "RowTag": "zerog", "Trials": 1}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\row-zerog\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\row-zerog\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\row-zerog\out\SkTr_Proto_WP014.esp records=10 bytes=2742
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-zerog\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\row-zerog\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2742
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-zerog\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\row-zerog\out\SkTr_Proto_WP014.esm
+
+PLAN=row-companion-crew VALUES={"Method": "A", "Plan": "row", "RowTag": "companion-crew", "Trials": 1}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\row-companion-crew\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\row-companion-crew\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\row-companion-crew\out\SkTr_Proto_WP014.esp records=10 bytes=2751
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-companion-crew\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\row-companion-crew\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2751
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-companion-crew\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\row-companion-crew\out\SkTr_Proto_WP014.esm
+
+PLAN=row-ship-interior VALUES={"Method": "A", "Plan": "row", "RowTag": "ship-interior", "Trials": 1}
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\scratch\WP014\out\row-ship-interior\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP014\out\row-ship-interior\out --data none
+EXIT=0
+PLAN OK records=10 masters=Starfield.esm lockChanged=false Cell=1 DialogResponses=1 DialogTopic=1 Global=1 PlacedObject=4 Quest=2
+WRITE OK E:\SkipTracerDev\scratch\WP014\out\row-ship-interior\out\SkTr_Proto_WP014.esp records=10 bytes=2750
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-ship-interior\out\dump.json records=10
+VERIFY OK records=10
+ESM OK E:\SkipTracerDev\scratch\WP014\out\row-ship-interior\out\SkTr_Proto_WP014.esm records=10 own=10 ownPrefix=FD00 bytes=2750
+REENCODE OK {"records": 10, "own": 10, "ownPrefix": "FD00xxxx", "reencodedHeaders": 10, "reencodedGroupLabels": 5, "reencodedFieldIds": 2, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP014\out\row-ship-interior\out\dump-esm.json records=10
+VERIFY OK records=10
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 21, "nextObjectId": 3850}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP014\out\row-ship-interior\out\SkTr_Proto_WP014.esm

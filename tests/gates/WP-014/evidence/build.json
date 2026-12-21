@@ -1,0 +1,168 @@
+{
+ "format": "sktr-wp014-build/1",
+ "method": "A",
+ "plans": {
+  "capture-cell": {
+   "exit": 0,
+   "sha256": "6c841ecddf9511c5bf6c066365e425bbc5cb52194b68bda4e934e72dec7d2f89",
+   "values": {
+    "Method": "A",
+    "Plan": "capture",
+    "Trials": 5
+   }
+  },
+  "capture-planet": {
+   "exit": 0,
+   "sha256": "fe2cb75f42803726b46e8a5b9804607bc99b5447ae8c02c1121bd425f4b11b3d",
+   "values": {
+    "Method": "A",
+    "Plan": "capture",
+    "Trials": 20
+   }
+  },
+  "load-fade": {
+   "exit": 0,
+   "sha256": "7cccfacfeaeb61ddc09acdedbf9be37a0a4ea130a2ffea34dfa78827c0704592",
+   "values": {
+    "Method": "A",
+    "Plan": "loadcheck"
+   }
+  },
+  "load-stale": {
+   "exit": 0,
+   "sha256": "7cccfacfeaeb61ddc09acdedbf9be37a0a4ea130a2ffea34dfa78827c0704592",
+   "values": {
+    "Method": "A",
+    "Plan": "loadcheck"
+   }
+  },
+  "method-a": {
+   "exit": 0,
+   "sha256": "701ddbd21aad960f06d613eee29cfa8667d6da5cb8924e0a85710437bd964977",
+   "values": {
+    "Method": "A",
+    "Plan": "methods"
+   }
+  },
+  "method-b": {
+   "exit": 0,
+   "sha256": "d3e407d48b44c4a3a0cd298d2832424b85dd2210229af236571158b73051f0b7",
+   "values": {
+    "Method": "B",
+    "Plan": "methods"
+   }
+  },
+  "row-companion-crew": {
+   "exit": 0,
+   "sha256": "4b9e8e7ecdfd749d4e50d84ed3df9b8c67697de10ea253aad784b2b3ca8b46e1",
+   "values": {
+    "Method": "A",
+    "Plan": "row",
+    "RowTag": "companion-crew",
+    "Trials": 1
+   }
+  },
+  "row-dialogue": {
+   "exit": 0,
+   "sha256": "027314bef3051609df2621ec6b8350fc06456b9300f1a04442e1176c701aee41",
+   "values": {
+    "Method": "A",
+    "Plan": "row",
+    "RowTag": "dialogue",
+    "Trials": 1
+   }
+  },
+  "row-menu": {
+   "exit": 0,
+   "sha256": "a659250735ff323d6eab79f5d4e191491add26736a0f6df540a773d87ca2ec02",
+   "values": {
+    "Method": "A",
+    "Plan": "row",
+    "RowTag": "menu",
+    "Trials": 1
+   }
+  },
+  "row-pilot-ground": {
+   "exit": 0,
+   "sha256": "9dedae4e0efe5d2c167fbb1375e211cc55785f8a8580106698d8c63f5a6b1d59",
+   "values": {
+    "Method": "A",
+    "Plan": "row",
+    "RowTag": "pilot-ground",
+    "Trials": 1
+   }
+  },
+  "row-pilot-space": {
+   "exit": 0,
+   "sha256": "e5e45865588a4ef66254ef227dc8ebbe19e499b5384c3da8380709358ca91ba0",
+   "values": {
+    "Method": "A",
+    "Plan": "row",
+    "RowTag": "pilot-space",
+    "Trials": 1
+   }
+  },
+  "row-ship-interior": {
+   "exit": 0,
+   "sha256": "f33844e869742b4204eee08a56317261080976944a7635f0a5325238ab0221f1",
+   "values": {
+    "Method": "A",
+    "Plan": "row",
+    "RowTag": "ship-interior",
+    "Trials": 1
+   }
+  },
+  "row-zerog": {
+   "exit": 0,
+   "sha256": "3f40a3575ab728afe63590c983d899718acc0a73ba848408c3ef5853d0de94f4",
+   "values": {
+    "Method": "A",
+    "Plan": "row",
+    "RowTag": "zerog",
+    "Trials": 1
+   }
+  },
+  "rows": {
+   "exit": 0,
+   "sha256": "d791bf653a4a2541328298d4621349b72147fdcf1f0501a3e312719c38655a91",
+   "values": {
+    "Method": "A",
+    "Plan": "rows"
+   }
+  },
+  "save-fade": {
+   "exit": 0,
+   "sha256": "d0ee3f55412f297a1b02a721b3aa5cab3bb7cda8eca6583139d8e8041da759e0",
+   "values": {
+    "Method": "A",
+    "Plan": "savefade"
+   }
+  },
+  "save-stale": {
+   "exit": 0,
+   "sha256": "063bd4baecf0f4be3a6f3437b99d5ff46d01d69c3fddf88c0f573e634c1f9ee8",
+   "values": {
+    "Method": "A",
+    "Plan": "savestale"
+   }
+  },
+  "survival": {
+   "exit": 0,
+   "sha256": "e03da88abde79af3ed045fa3c8bed99d11f763d23667178fdd5ead3f664d579b",
+   "values": {
+    "Method": "A",
+    "Plan": "survival",
+    "Trials": 20
+   }
+  },
+  "yield": {
+   "exit": 0,
+   "sha256": "88d56eaf0608347af7878b8d4e719f7c1b732bcd81165705c2d9034ccfa17b2d",
+   "values": {
+    "Method": "A",
+    "Plan": "yield"
+   }
+  }
+ },
+ "recorded_utc": "2026-12-21T03:02:00Z"
+}

@@ -5,45 +5,29 @@ Each row: the question, the session checker's verdict line, and its FAIL lines i
 
 | Part | Question | Result |
 |---|---|---|
-| methods | G-19 / P-24: which defeat hook catches every lethal threat (three hostiles, a grenade at full health, a long fall, a one-shot) with a clean capture: A (player alias Essential during a live strike + bleedout event) or B (health-threshold event)? | pending: 2 session logs not there yet (bor run not done or incomplete) |
-| capture | G-19: does the transport (immune, fade, hostiles cleaned, gear to a container, into a cell, no death screen) work 20 times on a planet and 5 times in an interior without a stuck state? | pending: 2 session logs not there yet (bor run not done or incomplete) |
-| rows | G-19 extra rows without a save: quest items kept, defeat by a non-hunter, a teammate present, the shutdown routine releasing the lock first? | pending: 1 session log not there yet (bor run not done or incomplete) |
-| survival | G-59: does an alias-Essential hunter that enters bleedout always escape and never die (20 defeats, 5 by explosives, 5 with a companion stand-in landing the last hit)? | pending: 1 session log not there yet (bor run not done or incomplete) |
-| yield | F-31 / VO-18: can the player open dialogue with a just-yielded hunter while other hostiles are alive? (No: the Message-menu route of F-31.) | pending: 1 session log not there yet (bor run not done or incomplete) |
-| lock | F-40 control lock: released on load when no capture is live; a capture saved during the fade resumes and finishes on load? | pending: 4 session logs not there yet (bor run not done or incomplete) |
+| methods | G-19 / P-24: which defeat hook catches every lethal threat (three hostiles, a grenade at full health, a long fall, a one-shot) with a clean capture: A (player alias Essential during a live strike + bleedout event) or B (health-threshold event)? | `METHODS OK chosen=A A=5/5/0/5,missed=0 B=5/0/0/0,missed=10 unanswered=fall` |
+| capture | G-19: does the transport (immune, fade, hostiles cleaned, gear to a container, into a cell, no death screen) work 20 times on a planet and 5 times in an interior without a stuck state? | `CAPTURE OK planet=20/20 cell=5/5` |
+| rows | G-19 extra rows without a save: quest items kept, defeat by a non-hunter, a teammate present, the shutdown routine releasing the lock first? | `ROWS OK qitem=5/5 kept_on_player=5 moved_to_chest=0 nonhunter=5/5 teammate=5/5 shutdown=lock-first` |
+| survival | G-59: does an alias-Essential hunter that enters bleedout always escape and never die (20 defeats, 5 by explosives, 5 with a companion stand-in landing the last hit)? | not met (5 findings) |
+| yield | F-31 / VO-18: can the player open dialogue with a just-yielded hunter while other hostiles are alive? (No: the Message-menu route of F-31.) | `YIELD ANSWERED answer=no indialogue=0/5` |
+| lock | F-40 control lock: released on load when no capture is live; a capture saved during the fade resumes and finishes on load? | `LOCK OK stale=released-on-load fade=resumed-and-finished` |
 | rowsave | G-19 save-bound rows: pilot seat (ground, space with hull at zero), mid-dialogue, a menu open, zero-g, companion and 3 crew, ship interior (5 each)? | pending: 35 session logs not there yet (bor run not done or incomplete) |
+
+## Where the sessions ran
+
+- method-a: interior=No planet=[Planet < (0003F5A1)>] space=No
+- capture-planet: interior=No planet=[Planet < (0003F5A1)>] space=No
+- capture-cell: interior=Yes planet=None space=No
 
 ## Findings
 
-### methods
-
-- method-a: no SkTr_Proto014.user.log
-- method-b: no SkTr_Proto014.user.log
-- no method caught every lethal threat with a clean capture (G-19 fallback: the player-chosen surrender prompt at low health)
-
-### capture
-
-- capture-planet: no SkTr_Proto014.user.log
-- capture-cell: no SkTr_Proto014.user.log
-
-### rows
-
-- rows: no SkTr_Proto014.user.log
-
 ### survival
 
-- survival: no SkTr_Proto014.user.log
-
-### yield
-
-- yield: no SkTr_Proto014.user.log
-
-### lock
-
-- save-stale: no SkTr_Proto014.user.log
-- load-stale: no SkTr_Proto014.user.log
-- save-fade: no SkTr_Proto014.user.log
-- load-fade: no SkTr_Proto014.user.log
+- survival trial 26 (teammate): no bleedout (handler never fired), last hit none, not the teammate
+- survival trial 27 (teammate): no bleedout (handler never fired), last hit none, not the teammate
+- survival trial 28 (teammate): no bleedout (handler never fired), last hit none, not the teammate
+- survival trial 29 (teammate): no bleedout (handler never fired), last hit none, not the teammate
+- survival trial 30 (teammate): no bleedout (handler never fired), last hit none, not the teammate
 
 ### rowsave
 

@@ -98,6 +98,9 @@ ObjectReference Anchor
 GlobalVariable YieldGlobal
 ActorValue HealthAV
 
+; The game logs a whole string in the case it first met anywhere ("explosion" may print as Explosion) and the session
+; checker compares case. Words it reads are therefore kept as "=word" (no string the game already knows) and printed
+; as " key= key" + "=word"; the empty first "key=" is skipped by the checker's parser (b22, bor).
 ; Trial state, written by the event handlers.
 Bool bRan = False
 Bool bTrialLive = False
@@ -106,16 +109,16 @@ Bool bBleedAfter = False
 Bool bPlayerDied = False
 Bool bDriverLast = False
 String sTrialMethod = "A"
-String sDetect = "none"
-String sLastHit = "none"
+String sDetect = "=none"
+String sLastHit = "=none"
 Float fHpAtDetect = 0.0
 Float fDetectAt = 0.0
 Float fMaxHp = 0.0
 Bool bHunterBleed = False
 Bool bHunterDied = False
 Bool bHunterDriverLast = False
-String sHunterLastHit = "none"
-String sHunterLastHitAtBleed = "none"
+String sHunterLastHit = "=none"
+String sHunterLastHitAtBleed = "=none"
 Int nHunterHitsAfter = 0
 Float fHunterBleedAt = 0.0
 Int iItemsBefore = 0
@@ -123,8 +126,8 @@ Int nTrials = 0
 Int nDefeats = 0
 Int nCaptures = 0
 Int nDeaths = 0
-String sCaptureTag = "none"
-String sCaptureThreat = "none"
+String sCaptureTag = "=none"
+String sCaptureThreat = "=none"
 
 ; ---------------------------------------------------------------- helpers
 
@@ -138,6 +141,34 @@ String Function YesNo(Bool b)
 		Return "yes"
 	EndIf
 	Return "no"
+EndFunction
+
+String Function MethodWord()
+	If Method == "B"
+		Return "=B"
+	EndIf
+	Return "=A"
+EndFunction
+
+String Function PlanWord()
+	If Plan == "methods"
+		Return "=methods"
+	ElseIf Plan == "capture"
+		Return "=capture"
+	ElseIf Plan == "rows"
+		Return "=rows"
+	ElseIf Plan == "survival"
+		Return "=survival"
+	ElseIf Plan == "yield"
+		Return "=yield"
+	ElseIf Plan == "savestale"
+		Return "=savestale"
+	ElseIf Plan == "savefade"
+		Return "=savefade"
+	ElseIf Plan == "row"
+		Return "=row"
+	EndIf
+	Return "=" + Plan
 EndFunction
 
 Form Function Own(Int aiId)
@@ -187,25 +218,25 @@ EndFunction
 ; Who landed a hit: by alias first, then by hunter faction (a hostile in no hunter faction is "nonhunter").
 String Function Classify(ObjectReference akAggressor)
 	If akAggressor == None
-		Return "none"
+		Return "=none"
 	EndIf
 	Actor a = akAggressor as Actor
 	If a == None
-		Return "object"
+		Return "=object"
 	EndIf
 	If a == Game.GetPlayer()
-		Return "player"
+		Return "=player"
 	EndIf
 	If a == SlotActor(ALIAS_HUNTER)
-		Return "hunter"
+		Return "=hunter"
 	EndIf
 	If a == SlotActor(ALIAS_MATE)
-		Return "teammate"
+		Return "=teammate"
 	EndIf
 	If a.IsInFaction(FacTracker) || a.IsInFaction(FacFleet)
-		Return "hostile"
+		Return "=hostile"
 	EndIf
-	Return "nonhunter"
+	Return "=nonhunter"
 EndFunction
 
 ; Live (enabled, not deleted, not dead) spawned actors carrying SkTr_KW_Spawned around akCenter, the teammate excepted.
@@ -273,7 +304,7 @@ Function Run()
 		Return
 	EndIf
 	bRan = True
-	Line("SKTR|H014|START plan=" + Plan + " method=" + Method + " trials=" + Trials + " repeats=" + Repeats + " row=" + RowTag)
+	Line("SKTR|H014|START plan= plan" + PlanWord() + " method= method" + MethodWord() + " trials=" + Trials + " repeats=" + Repeats + " row=" + RowTag)
 	Actor p = Game.GetPlayer()
 	Float waited = 0.0
 	While !p.Is3DLoaded() && waited < ReadyTimeout
@@ -288,6 +319,17 @@ Function Run()
 	EndIf
 	Where("start")
 	Anchor = p.PlaceAtMe(Game.GetFormFromFile(STARFIELD_XMARKERHEADING, "Starfield.esm"), 1, True)
+	If Plan != "row"
+		; b23 (bor): the chest is a vanilla loot chest and fills itself when its cell first loads; its X-Tech, handed to the
+		; player with the gear, opened the vanilla "You have obtained X-Tech!" box, which waits for a key. Visit once, empty it.
+		p.MoveTo(BrigMarker)
+		Utility.Wait(3.0)
+		Int loot = GearChest.GetItemCount(None)
+		GearChest.RemoveAllItems()
+		p.MoveTo(Anchor)
+		Utility.Wait(5.0)
+		Where("chest emptied loot=" + loot + " left=" + GearChest.GetItemCount(None))
+	EndIf
 	GearChest.RemoveAllItems()
 	p.AddItem(Game.GetCredits(), 500, True)
 	If Plan == "methods"
@@ -330,15 +372,15 @@ EndFunction
 
 Function RunMethods()
 	String[] threats = new String[4]
-	threats[0] = "hostiles"
-	threats[1] = "grenade"
-	threats[2] = "fall"
-	threats[3] = "oneshot"
+	threats[0] = "=hostiles"
+	threats[1] = "=grenade"
+	threats[2] = "=fall"
+	threats[3] = "=oneshot"
 	Int t = 0
 	While t < threats.Length
 		Int r = 0
 		While r < Repeats
-			Trial(Method, threats[t], "methods")
+			Trial(Method, threats[t], "=methods")
 			r += 1
 		EndWhile
 		t += 1
@@ -348,7 +390,7 @@ EndFunction
 Function RunCapture()
 	Int k = 0
 	While k < Trials
-		Trial(Method, "hostiles", "capture")
+		Trial(Method, "=hostiles", "=capture")
 		k += 1
 	EndWhile
 EndFunction
@@ -361,7 +403,7 @@ Function RunRows()
 		Slot(ALIAS_QITEM).ForceRefTo(item)
 		p.AddItem(item, 1, True)
 		item = None
-		Trial(Method, "oneshot", "qitem")
+		Trial(Method, "=oneshot", "=qitem")
 		ObjectReference q = Slot(ALIAS_QITEM).GetReference()
 		Slot(ALIAS_QITEM).Clear()
 		If q != None
@@ -373,7 +415,7 @@ Function RunRows()
 	EndWhile
 	k = 0
 	While k < Repeats
-		Trial(Method, "nonhunter", "nonhunter")
+		Trial(Method, "=nonhunter", "=nonhunter")
 		k += 1
 	EndWhile
 	k = 0
@@ -383,7 +425,7 @@ Function RunRows()
 			mate.SetPlayerTeammate(True)
 		EndIf
 		mate = None
-		Trial(Method, "hostiles", "teammate")
+		Trial(Method, "=hostiles", "=teammate")
 		Actor m = SlotActor(ALIAS_MATE)
 		If m != None
 			Line("SKTR|H014|row|n=" + nTrials + " row=teammate matedead=" + YesNo(m.IsDead()) + " matebrig=" + YesNo(m.GetParentCell() == BrigCell) + " matedist=" + m.GetDistance(p) + " matecombat=" + YesNo(m.IsInCombat()))
@@ -413,17 +455,17 @@ EndFunction
 Function RunSurvival()
 	Int k = 0
 	While k < Trials
-		HunterTrial("hunt")
+		HunterTrial("=hunt")
 		k += 1
 	EndWhile
 	k = 0
 	While k < Repeats
-		HunterTrial("explosive")
+		HunterTrial("=explosive")
 		k += 1
 	EndWhile
 	k = 0
 	While k < Repeats
-		HunterTrial("teammate")
+		HunterTrial("=teammate")
 		k += 1
 	EndWhile
 EndFunction
@@ -455,11 +497,12 @@ Function RunRow()
 		EndWhile
 		Line("SKTR|H014|row|n=" + (nTrials + 1) + " row=" + RowTag + " ready=" + YesNo(there) + " waited=" + w)
 	EndIf
-	Trial(Method, "oneshot", "row-" + RowTag)
+	Trial(Method, "=oneshot", "=row-" + RowTag)
 	Where("after")
 EndFunction
 
 Bool bMenuOpen = False
+Int iLoads = 0
 Event OnMenuOpenCloseEvent(String asMenuName, Bool abOpening)
 	bMenuOpen = abOpening
 	Line("SKTR|H014|menu|name=" + asMenuName + " opening=" + YesNo(abOpening))
@@ -480,8 +523,8 @@ Function Arm(String asMethod)
 	bBleedAfter = False
 	bPlayerDied = False
 	bDriverLast = False
-	sDetect = "none"
-	sLastHit = "none"
+	sDetect = "=none"
+	sLastHit = "=none"
 	fHpAtDetect = 0.0
 	fDetectAt = 0.0
 	sTrialMethod = asMethod
@@ -512,10 +555,10 @@ Function Trial(String asMethod, String asThreat, String asTag)
 	PrepPlayer()
 	nTrials += 1
 	Arm(asMethod)
-	Line("SKTR|H014|trial|n=" + nTrials + " tag=" + asTag + " method=" + asMethod + " threat=" + asThreat + " maxhp=" + fMaxHp + " net=" + YesNo(asMethod == "B"))
+	Line("SKTR|H014|trial|n=" + nTrials + " tag= tag" + asTag + " method=" + asMethod + " threat= threat" + asThreat + " maxhp=" + fMaxHp + " net=" + YesNo(asMethod == "B"))
 	Float t0 = Utility.GetCurrentRealTime()
 	Bool driver = False
-	If asThreat == "hostiles"
+	If asThreat == "=hostiles"
 		Int i = 0
 		While i < HOSTILES
 			Actor h = SpawnInto(HostileBase, ALIAS_HOSTILE0 + i, Anchor, 8.0 - 8.0 * i, 8.0)
@@ -527,7 +570,7 @@ Function Trial(String asMethod, String asThreat, String asTag)
 			i += 1
 		EndWhile
 		driver = True
-	ElseIf asThreat == "nonhunter"
+	ElseIf asThreat == "=nonhunter"
 		Actor nh = SpawnInto(NonHunterBase, ALIAS_HOSTILE0, Anchor, 4.0, 4.0)
 		If nh != None
 			nh.SetValue(Game.GetAggressionAV(), 2.0)
@@ -535,15 +578,15 @@ Function Trial(String asMethod, String asThreat, String asTag)
 		EndIf
 		nh = None
 		driver = True
-	ElseIf asThreat == "grenade"
+	ElseIf asThreat == "=grenade"
 		Int g = 0
 		While g < GrenadeCount
 			p.PlaceAtMe(ExplosionForm)
 			g += 1
 		EndWhile
-	ElseIf asThreat == "fall"
+	ElseIf asThreat == "=fall"
 		p.SetPosition(p.GetPositionX(), p.GetPositionY(), p.GetPositionZ() + FallHeight)
-	ElseIf asThreat == "oneshot"
+	ElseIf asThreat == "=oneshot"
 		p.DamageValue(HealthAV, p.GetValue(HealthAV) * 3.0 + 100.0)
 	EndIf
 	Float waited = 0.0
@@ -564,13 +607,13 @@ Function Trial(String asMethod, String asThreat, String asTag)
 	EndIf
 	String by = sLastHit
 	If bDriverLast
-		by = "driver"
+		by = "=driver"
 	EndIf
 	Bool dead = bPlayerDied || p.IsDead()
 	If dead
 		nDeaths += 1
 	EndIf
-	Line("SKTR|H014|defeat|n=" + nTrials + " defeat=" + YesNo(bDefeat) + " detect=" + sDetect + " hp=" + fHpAtDetect + " by=" + by + " driver=" + YesNo(usedDriver) + " dead=" + YesNo(dead) + " secs=" + (fDetectAt - t0) + " bleedafter=" + YesNo(bBleedAfter) + " hpnow=" + p.GetValue(HealthAV))
+	Line("SKTR|H014|defeat|n=" + nTrials + " defeat=" + YesNo(bDefeat) + " detect= detect" + sDetect + " hp=" + fHpAtDetect + " by= by" + by + " driver=" + YesNo(usedDriver) + " dead=" + YesNo(dead) + " secs=" + (fDetectAt - t0) + " bleedafter=" + YesNo(bBleedAfter) + " hpnow=" + p.GetValue(HealthAV))
 	Disarm(asMethod)
 	If bDefeat && !dead
 		nDefeats += 1
@@ -614,16 +657,16 @@ Function FinishCapture(String asMethod)
 	p.RemoveAllItems(GearChest, True)
 	Int onPlayer = p.GetItemCount(None)
 	Int inChest = GearChest.GetItemCount(None)
-	String qitem = "na"
+	String qitem = "=na"
 	ObjectReference q = Slot(ALIAS_QITEM).GetReference()
 	If q != None
 		ObjectReference holder = q.GetContainer()
 		If holder == p
-			qitem = "player"
+			qitem = "=player"
 		ElseIf holder == GearChest
-			qitem = "chest"
+			qitem = "=chest"
 		Else
-			qitem = "none"
+			qitem = "=none"
 		EndIf
 		holder = None
 	EndIf
@@ -640,7 +683,7 @@ Function FinishCapture(String asMethod)
 	c.UnlockControls("capture-end")
 	Utility.Wait(1.0)
 	nCaptures += 1
-	Line("SKTR|H014|capture|n=" + nTrials + " tag=" + sCaptureTag + " method=" + asMethod + " threat=" + sCaptureThreat + " ghost=" + YesNo(ghost) + " faded=yes hostiles=" + nHost + " left=" + left + " items=" + iItemsBefore + " onplayer=" + onPlayer + " chest=" + inChest + " qitem=" + qitem + " health=" + p.GetValue(HealthAV) + " incell=" + YesNo(inCell) + " bleeding=" + YesNo(p.IsBleedingOut() != 0) + " dead=" + YesNo(p.IsDead()) + " ghostend=" + YesNo(p.IsGhost()) + " move=" + Game.IsMovementControlsEnabled() + " lock=" + YesNo(c.HasLock()) + " essential=" + YesNo(SlotActor(ALIAS_PLAYER) != None) + " secs=" + (Utility.GetCurrentRealTime() - t0))
+	Line("SKTR|H014|capture|n=" + nTrials + " tag= tag" + sCaptureTag + " method=" + asMethod + " threat= threat" + sCaptureThreat + " ghost=" + YesNo(ghost) + " faded=yes hostiles=" + nHost + " left=" + left + " items=" + iItemsBefore + " onplayer=" + onPlayer + " chest=" + inChest + " qitem= qitem" + qitem + " health=" + p.GetValue(HealthAV) + " incell=" + YesNo(inCell) + " bleeding=" + YesNo(p.IsBleedingOut() != 0) + " dead=" + YesNo(p.IsDead()) + " ghostend=" + YesNo(p.IsGhost()) + " move=" + Game.IsMovementControlsEnabled() + " lock=" + YesNo(c.HasLock()) + " essential=" + YesNo(SlotActor(ALIAS_PLAYER) != None) + " secs=" + (Utility.GetCurrentRealTime() - t0))
 EndFunction
 
 Function ReturnPlayer()
@@ -663,9 +706,19 @@ EndFunction
 
 Function SaveAndQuit(String asKind)
 	String name = SaveName + "_" + asKind
+	Int loads = iLoads
 	Game.RequestSaveByName(name)
 	Utility.Wait(5.0)
-	Line("SKTR|H014|save|name=" + name + " kind=" + asKind + " live=" + YesNo(Core().IsCaptureLive()) + " lock=" + YesNo(Core().HasLock()))
+	If iLoads != loads
+		; b23 (bor): the save holds this waiting function; after the load it went on here, logged DONE and quit the game
+		; before AfterLoad could decide
+		Return
+	EndIf
+	String kind = "=stale"
+	If asKind == "fade"
+		kind = "=fade"
+	EndIf
+	Line("SKTR|H014|save|name=" + name + " kind= kind" + kind + " live=" + YesNo(Core().IsCaptureLive()) + " lock=" + YesNo(Core().HasLock()))
 	Done()
 EndFunction
 
@@ -677,11 +730,12 @@ Function RunSaveStale()
 EndFunction
 
 Function RunSaveFade()
-	Trial(Method, "oneshot", "savefade")
+	Trial(Method, "=oneshot", "=savefade")
 EndFunction
 
 ; Called by the lock owner on every load, after it released a stale lock (abLive False) or left a live capture's lock.
 Function AfterLoad(Bool abLive)
+	iLoads += 1
 	Debug.OpenUserLog(LogName)
 	Actor p = Game.GetPlayer()
 	Float waited = 0.0
@@ -711,9 +765,9 @@ Event Actor.OnEnterBleedout(Actor akSender)
 			bDefeat = True
 			fDetectAt = Utility.GetCurrentRealTime()
 			If sTrialMethod == "B"
-				sDetect = "net"
+				sDetect = "=net"
 			Else
-				sDetect = "bleedout"
+				sDetect = "=bleedout"
 			EndIf
 		Else
 			bBleedAfter = True
@@ -726,7 +780,7 @@ Event Actor.OnEnterBleedout(Actor akSender)
 			fHunterBleedAt = Utility.GetCurrentRealTime()
 			sHunterLastHitAtBleed = sHunterLastHit
 			If bHunterDriverLast
-				sHunterLastHitAtBleed = "driver"
+				sHunterLastHitAtBleed = "=driver"
 			EndIf
 		EndIf
 	EndIf
@@ -742,9 +796,9 @@ Event OnActorValueLessThan(ObjectReference akObjRef, ActorValue akActorValue)
 		fHpAtDetect = hp
 		fDetectAt = Utility.GetCurrentRealTime()
 		If lateNow
-			sDetect = "threshold-late"
+			sDetect = "=threshold-late"
 		Else
-			sDetect = "threshold"
+			sDetect = "=threshold"
 		EndIf
 	EndIf
 EndEvent
@@ -759,8 +813,8 @@ EndEvent
 
 Event OnHit(ObjectReference akTarget, ObjectReference akAggressor, Form akSource, Projectile akProjectile, Bool abPowerAttack, Bool abSneakAttack, Bool abBashAttack, Bool abHitBlocked, String asMaterialName)
 	String who = Classify(akAggressor)
-	If who == "none" && akSource == ExplosionForm
-		who = "explosion"
+	If who == "=none" && akSource == ExplosionForm
+		who = "=explosion"
 	EndIf
 	If akTarget == Game.GetPlayer()
 		If bTrialLive
@@ -780,6 +834,22 @@ EndEvent
 
 ; ---------------------------------------------------------------- G-59 hunter survival
 
+; b23 (bor): a teammate told once to fight a hunter that was not fighting never attacked it (5 of 5). Both are made
+; aggressive and told to fight each other; repeated every 10 s while the teammate is not in combat.
+Function JoinFight(Actor akMate, Actor akHunter)
+	If akMate == None || akHunter == None
+		Return
+	EndIf
+	Bool was = akMate.IsInCombat()
+	If !was || !akHunter.IsInCombat()
+		akMate.SetValue(Game.GetAggressionAV(), 2.0)
+		akHunter.SetValue(Game.GetAggressionAV(), 2.0)
+		akHunter.StartCombat(akMate, True)
+		akMate.StartCombat(akHunter, True)
+	EndIf
+	Line("SKTR|H014|join|n=" + nTrials + " was=" + YesNo(was) + " matecombat=" + YesNo(akMate.IsInCombat()) + " huntercombat=" + YesNo(akHunter.IsInCombat()) + " hostile=" + YesNo(akMate.IsHostileToActor(akHunter)) + " reaction=" + akMate.GetFactionReaction(akHunter) + " dist=" + akMate.GetDistance(akHunter))
+EndFunction
+
 Function HunterTrial(String asMode)
 	Actor p = Game.GetPlayer()
 	p.SetGhost(True)
@@ -787,11 +857,19 @@ Function HunterTrial(String asMode)
 	bHunterBleed = False
 	bHunterDied = False
 	bHunterDriverLast = False
-	sHunterLastHit = "none"
-	sHunterLastHitAtBleed = "none"
+	sHunterLastHit = "=none"
+	sHunterLastHitAtBleed = "=none"
 	nHunterHitsAfter = 0
-	Actor h = SpawnInto(HunterBase, ALIAS_HUNTER, Anchor, 12.0, 0.0)
-	Line("SKTR|H014|hunter|n=" + nTrials + " mode=" + asMode + " spawned=" + YesNo(h != None) + " essential=" + YesNo(h != None && h.IsEssential()))
+	Actor h = None
+	If asMode == "=teammate"
+		; b23 (bor): at the spaceport the guards joined the fight and landed the last hit; the empty brig cell has only these two
+		p.MoveTo(BrigMarker)
+		Utility.Wait(3.0)
+		h = SpawnInto(HunterBase, ALIAS_HUNTER, BrigMarker, 3.0, -2.0)
+	Else
+		h = SpawnInto(HunterBase, ALIAS_HUNTER, Anchor, 12.0, 0.0)
+	EndIf
+	Line("SKTR|H014|hunter|n=" + nTrials + " mode= mode" + asMode + " spawned=" + YesNo(h != None) + " essential=" + YesNo(h != None && h.IsEssential()))
 	If h == None
 		Return
 	EndIf
@@ -799,7 +877,7 @@ Function HunterTrial(String asMode)
 	RegisterForRemoteEvent(h, "OnDeath")
 	RegisterForHitEvent(h)
 	Float hmax = h.GetValue(HealthAV)
-	If asMode == "hunt"
+	If asMode == "=hunt"
 		Int i = 0
 		While i < 2
 			Actor f = SpawnInto(HostileBase, ALIAS_HOSTILE0 + i, h, -6.0, 6.0 - 12.0 * i)
@@ -809,11 +887,11 @@ Function HunterTrial(String asMode)
 			f = None
 			i += 1
 		EndWhile
-	ElseIf asMode == "teammate"
+	ElseIf asMode == "=teammate"
 		Actor m = SpawnInto(MateBase, ALIAS_MATE, h, -6.0, 0.0)
 		If m != None
 			m.SetPlayerTeammate(True)
-			m.StartCombat(h)
+			JoinFight(m, h)
 		EndIf
 		m = None
 	EndIf
@@ -821,9 +899,10 @@ Function HunterTrial(String asMode)
 	Float waited = 0.0
 	Float nextDrive = AttackerDelay
 	Float nextBlast = 0.0
+	Float nextJoin = 5.0
 	Bool usedDriver = False
 	While !bHunterBleed && !bHunterDied && waited < TrialTimeout
-		If asMode == "explosive"
+		If asMode == "=explosive"
 			; explosives are the only damage in this mode: no driver
 			If waited >= nextBlast
 				h.PlaceAtMe(ExplosionForm)
@@ -832,7 +911,7 @@ Function HunterTrial(String asMode)
 		ElseIf waited >= nextDrive
 			Float cur = h.GetValue(HealthAV)
 			Float dmg = hmax * DriverStepPct
-			If asMode == "teammate"
+			If asMode == "=teammate"
 				; the teammate must land the last hit: the driver never takes the hunter below 5 per cent
 				dmg = cur - hmax * 0.05
 				If dmg > hmax * DriverStepPct
@@ -846,12 +925,16 @@ Function HunterTrial(String asMode)
 			EndIf
 			nextDrive += 2.0
 		EndIf
+		If asMode == "=teammate" && waited >= nextJoin
+			JoinFight(SlotActor(ALIAS_MATE), h)
+			nextJoin += 10.0
+		EndIf
 		Utility.Wait(0.25)
 		waited += 0.25
 	EndWhile
 	If bHunterBleed
 		; Nothing may kill it now: explosives land again, foes and the teammate keep their fight for PostHitSeconds.
-		If asMode == "explosive"
+		If asMode == "=explosive"
 			h.PlaceAtMe(ExplosionForm)
 		EndIf
 		Utility.Wait(PostHitSeconds)
@@ -860,7 +943,7 @@ Function HunterTrial(String asMode)
 	Bool ghost = h.IsGhost()
 	h.Disable(True)
 	Utility.Wait(1.0)
-	Line("SKTR|H014|escape|n=" + nTrials + " mode=" + asMode + " bleed=" + YesNo(bHunterBleed) + " lasthit=" + sHunterLastHitAtBleed + " dead=" + YesNo(dead) + " ghost=" + YesNo(ghost) + " hitsafter=" + nHunterHitsAfter + " disabled=" + YesNo(h.IsDisabled()) + " standing=" + YesNo(h.IsBleedingOut() != 0 && !h.IsDisabled()) + " driver=" + YesNo(usedDriver) + " secs=" + (fHunterBleedAt - t0))
+	Line("SKTR|H014|escape|n=" + nTrials + " mode= mode" + asMode + " bleed=" + YesNo(bHunterBleed) + " lasthit= lasthit" + sHunterLastHitAtBleed + " dead=" + YesNo(dead) + " ghost=" + YesNo(ghost) + " hitsafter=" + nHunterHitsAfter + " disabled=" + YesNo(h.IsDisabled()) + " standing=" + YesNo(h.IsBleedingOut() != 0 && !h.IsDisabled()) + " driver=" + YesNo(usedDriver) + " secs=" + (fHunterBleedAt - t0))
 	UnregisterForHitEvent(h)
 	UnregisterForRemoteEvent(h, "OnEnterBleedout")
 	UnregisterForRemoteEvent(h, "OnDeath")
@@ -873,6 +956,10 @@ Function HunterTrial(String asMode)
 	EndIf
 	mate = None
 	RemoveSlot(ALIAS_MATE)
+	If asMode == "=teammate"
+		p.MoveTo(Anchor)
+		Utility.Wait(2.0)
+	EndIf
 	p.SetGhost(False)
 	Utility.Wait(1.0)
 EndFunction
@@ -965,8 +1052,8 @@ Function SpaceTrial()
 	If bShipBleed
 		p.SetGhost(True)
 		nDefeats += 1
-		sCaptureTag = "row-pilot-space"
-		sCaptureThreat = "hull"
+		sCaptureTag = "=row-pilot-space"
+		sCaptureThreat = "=hull"
 		StartCapture("ship")
 		ship.SetEssential(False)
 		FinishCapture("ship")

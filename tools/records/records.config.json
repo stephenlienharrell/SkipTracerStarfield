@@ -36,6 +36,11 @@
    "last": "000DFF",
    "allocated": "2026-12-20 by the orchestrator (WP-012 wave-2 brief); used so far only by the dev-only test plugin SkTr_Proto_WP012 (tests/gates/WP-012/bor/proto), which never ships"
   },
+  "WP-013": {
+   "first": "000E00",
+   "last": "000EFF",
+   "allocated": "2026-12-20 by the orchestrator (WAVE2-BRIEF, WP-013 FormID block); so far used only by the throwaway bor plugin SkTr_Proto_WP013 (tests/gates/WP-013/bor/proto, own config and lock), never shipped"
+  },
   "WP-018": {
    "first": "001400",
    "last": "0014FF",

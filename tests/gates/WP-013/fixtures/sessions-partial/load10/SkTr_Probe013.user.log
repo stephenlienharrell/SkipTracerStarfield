@@ -1,0 +1,6 @@
+[12:00:10] SKTR|EV|LOADGAME|ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] src=na e=1 rt=110.000 gt=1.502315
+[12:00:10] SKTR|EV|LOCCHANGE|old=None new=[Location < (00012345)>] src=na e=2 rt=110.200 gt=1.502361
+[12:00:12] SKTR|WAKE|n=1 reasons=loc+load bounty=0 price=0 rt=112.400 gt=1.502870
+[12:00:22] SKTR|DRIVER|start mode=LOAD session=load10 when=load waited=1.0 place=na cell=[Cell < (00012345)>] rt=122.400 gt=1.505185
+[12:00:22] SKTR|TRIAL|kind=load n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=122.400 gt=1.505185
+[12:00:27] SKTR|DONE|P013|mode=LOAD session=load10 when=start rt=127.400 gt=1.506343

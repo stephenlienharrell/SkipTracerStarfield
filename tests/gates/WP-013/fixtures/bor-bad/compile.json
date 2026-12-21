@@ -1,0 +1,17 @@
+{
+ "format": "sktr-wp013-compile/1",
+ "scripts": [
+  {
+   "exit": 0,
+   "pex": "148de9c5a7a44d19e56cd9ae1a554bf67847afb0c58f6e12fa29ac7ddfca9940",
+   "release_flag": true,
+   "script": "SkTr_Proto013_Probe.psc"
+  },
+  {
+   "exit": 0,
+   "pex": "18ac3e7343f016890c510e93f935261169d9e3f565436429830faf0934f4f8e4",
+   "release_flag": false,
+   "script": "SkTr_Proto013_Driver.psc"
+  }
+ ]
+}

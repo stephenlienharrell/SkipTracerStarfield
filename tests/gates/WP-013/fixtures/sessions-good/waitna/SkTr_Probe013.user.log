@@ -1,0 +1,9 @@
+[12:00:00] SKTR|PROBE|init fallback=30.0 debounce=2.0 rt=100.000 gt=1.500000
+[12:00:00] SKTR|SHIP|repoint why=init from=None to=None alias=true rt=100.000 gt=1.500000
+[12:00:12] SKTR|DRIVER|start mode=WAIT session=waitna when=start waited=3.0 place=na cell=[Cell <NewAtlantisSpaceport (00012345)>] rt=112.000 gt=1.502778
+[12:00:12] SKTR|WAITT|place=na phase=before gh=10.000000 rt=112.000 gt=1.502778
+[12:00:18] SKTR|WAITT|place=na phase=after1 hours=1 gh=10.020000 timer24=0 rt=118.000 gt=1.545833
+[12:00:24] SKTR|WAITT|place=na timer24 fired count=1 rt=124.000 gt=2.630556
+[12:00:34] SKTR|WAITT|place=na phase=after26 hours=26 gh=12.000000 timer24=1 rt=134.000 gt=2.632870
+[12:00:44] SKTR|WAITT|place=na phase=final timer24=1 rt=144.000 gt=2.635185
+[12:00:44] SKTR|DONE|P013|mode=WAIT session=waitna when=start rt=144.000 gt=2.635185

@@ -1,0 +1,208 @@
+[12:00:00] SKTR|PROBE|init fallback=30.0 debounce=2.0 rt=100.000 gt=1.500000
+[12:00:00] SKTR|SHIP|repoint why=init from=None to=None alias=true rt=100.000 gt=1.500000
+[12:00:12] SKTR|DRIVER|start mode=FT session=ft when=start waited=3.0 place=na cell=[Cell <NewAtlantisSpaceport (00012345)>] rt=112.000 gt=1.502778
+[12:00:12] SKTR|EV|HOMESHIPSET|ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] previous=None src=na e=1 rt=112.000 gt=1.502778
+[12:00:12] SKTR|SHIP|repoint why=homeshipset from=None to=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] alias=true rt=112.200 gt=1.502824
+[12:00:14] SKTR|WAKE|n=1 reasons=homeship bounty=0 price=0 rt=114.200 gt=1.503287
+[12:00:19] SKTR|DRIVER|homeship given=true ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] cell=[Cell < (0001ABCD)>] rt=119.200 gt=1.504444
+[12:00:19] SKTR|TRIAL|kind=ft-ship n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=119.200 gt=1.504444
+[12:00:25] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=2 rt=125.200 gt=1.505833
+[12:00:25] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=3 rt=125.400 gt=1.505880
+[12:00:27] SKTR|WAKE|n=2 reasons=loc+teleport bounty=0 price=0 rt=127.600 gt=1.506389
+[12:00:37] SKTR|ARRIVE|kind=ft-ship n=1 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=137.600 gt=1.508704
+[12:00:37] SKTR|TRIAL|kind=ft-interior n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=137.600 gt=1.508704
+[12:00:43] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=4 rt=143.600 gt=1.510093
+[12:00:43] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=5 rt=143.800 gt=1.510139
+[12:00:46] SKTR|WAKE|n=3 reasons=loc+teleport bounty=0 price=0 rt=146.000 gt=1.510648
+[12:00:56] SKTR|ARRIVE|kind=ft-interior n=1 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=156.000 gt=1.512963
+[12:00:56] SKTR|TRIAL|kind=ft-ship n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=156.000 gt=1.512963
+[12:01:02] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=6 rt=162.000 gt=1.514352
+[12:01:02] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=7 rt=162.200 gt=1.514398
+[12:01:04] SKTR|WAKE|n=4 reasons=loc+teleport bounty=0 price=0 rt=164.400 gt=1.514907
+[12:01:14] SKTR|ARRIVE|kind=ft-ship n=2 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=174.400 gt=1.517222
+[12:01:14] SKTR|TRIAL|kind=ft-interior n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=174.400 gt=1.517222
+[12:01:20] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=8 rt=180.400 gt=1.518611
+[12:01:20] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=9 rt=180.600 gt=1.518657
+[12:01:22] SKTR|WAKE|n=5 reasons=loc+teleport bounty=0 price=0 rt=182.800 gt=1.519167
+[12:01:32] SKTR|ARRIVE|kind=ft-interior n=2 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=192.800 gt=1.521481
+[12:01:32] SKTR|TRIAL|kind=ft-ship n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=192.800 gt=1.521481
+[12:01:38] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=10 rt=198.800 gt=1.522870
+[12:01:39] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=11 rt=199.000 gt=1.522917
+[12:01:41] SKTR|WAKE|n=6 reasons=loc+teleport bounty=0 price=0 rt=201.200 gt=1.523426
+[12:01:51] SKTR|ARRIVE|kind=ft-ship n=3 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=211.200 gt=1.525741
+[12:01:51] SKTR|TRIAL|kind=ft-interior n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=211.200 gt=1.525741
+[12:01:57] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=12 rt=217.200 gt=1.527130
+[12:01:57] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=13 rt=217.400 gt=1.527176
+[12:01:59] SKTR|WAKE|n=7 reasons=loc+teleport bounty=0 price=0 rt=219.600 gt=1.527685
+[12:02:09] SKTR|ARRIVE|kind=ft-interior n=3 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=229.600 gt=1.530000
+[12:02:09] SKTR|TRIAL|kind=ft-ship n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=229.600 gt=1.530000
+[12:02:15] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=14 rt=235.600 gt=1.531389
+[12:02:15] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=15 rt=235.800 gt=1.531435
+[12:02:18] SKTR|WAKE|n=8 reasons=loc+teleport bounty=0 price=0 rt=238.000 gt=1.531944
+[12:02:28] SKTR|ARRIVE|kind=ft-ship n=4 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=248.000 gt=1.534259
+[12:02:28] SKTR|TRIAL|kind=ft-interior n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=248.000 gt=1.534259
+[12:02:34] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=16 rt=254.000 gt=1.535648
+[12:02:34] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=17 rt=254.200 gt=1.535694
+[12:02:36] SKTR|WAKE|n=9 reasons=loc+teleport bounty=0 price=0 rt=256.400 gt=1.536204
+[12:02:46] SKTR|ARRIVE|kind=ft-interior n=4 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=266.400 gt=1.538519
+[12:02:46] SKTR|TRIAL|kind=ft-ship n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=266.400 gt=1.538519
+[12:02:52] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=18 rt=272.400 gt=1.539907
+[12:02:52] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=19 rt=272.600 gt=1.539954
+[12:02:54] SKTR|WAKE|n=10 reasons=loc+teleport bounty=0 price=0 rt=274.800 gt=1.540463
+[12:03:04] SKTR|ARRIVE|kind=ft-ship n=5 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=284.800 gt=1.542778
+[12:03:04] SKTR|TRIAL|kind=ft-interior n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=284.800 gt=1.542778
+[12:03:10] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=20 rt=290.800 gt=1.544167
+[12:03:10] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=21 rt=291.000 gt=1.544213
+[12:03:13] SKTR|WAKE|n=11 reasons=loc+teleport bounty=0 price=0 rt=293.200 gt=1.544722
+[12:03:23] SKTR|ARRIVE|kind=ft-interior n=5 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=303.200 gt=1.547037
+[12:03:23] SKTR|TRIAL|kind=ft-ship n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=303.200 gt=1.547037
+[12:03:29] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=22 rt=309.200 gt=1.548426
+[12:03:29] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=23 rt=309.400 gt=1.548472
+[12:03:31] SKTR|WAKE|n=12 reasons=loc+teleport bounty=0 price=0 rt=311.600 gt=1.548981
+[12:03:41] SKTR|ARRIVE|kind=ft-ship n=6 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=321.600 gt=1.551296
+[12:03:41] SKTR|TRIAL|kind=ft-interior n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=321.600 gt=1.551296
+[12:03:47] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=24 rt=327.600 gt=1.552685
+[12:03:47] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=25 rt=327.800 gt=1.552731
+[12:03:49] SKTR|WAKE|n=13 reasons=loc+teleport bounty=0 price=0 rt=330.000 gt=1.553241
+[12:03:59] SKTR|ARRIVE|kind=ft-interior n=6 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=340.000 gt=1.555556
+[12:03:59] SKTR|TRIAL|kind=ft-ship n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=340.000 gt=1.555556
+[12:04:05] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=26 rt=346.000 gt=1.556944
+[12:04:06] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=27 rt=346.200 gt=1.556991
+[12:04:08] SKTR|WAKE|n=14 reasons=loc+teleport bounty=0 price=0 rt=348.400 gt=1.557500
+[12:04:18] SKTR|ARRIVE|kind=ft-ship n=7 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=358.400 gt=1.559815
+[12:04:18] SKTR|TRIAL|kind=ft-interior n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=358.400 gt=1.559815
+[12:04:24] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=28 rt=364.400 gt=1.561204
+[12:04:24] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=29 rt=364.600 gt=1.561250
+[12:04:26] SKTR|WAKE|n=15 reasons=loc+teleport bounty=0 price=0 rt=366.800 gt=1.561759
+[12:04:36] SKTR|ARRIVE|kind=ft-interior n=7 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=376.800 gt=1.564074
+[12:04:36] SKTR|TRIAL|kind=ft-ship n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=376.800 gt=1.564074
+[12:04:42] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=30 rt=382.800 gt=1.565463
+[12:04:42] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=31 rt=383.000 gt=1.565509
+[12:04:45] SKTR|WAKE|n=16 reasons=loc+teleport bounty=0 price=0 rt=385.200 gt=1.566019
+[12:04:55] SKTR|ARRIVE|kind=ft-ship n=8 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=395.200 gt=1.568333
+[12:04:55] SKTR|TRIAL|kind=ft-interior n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=395.200 gt=1.568333
+[12:05:01] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=32 rt=401.200 gt=1.569722
+[12:05:01] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=33 rt=401.400 gt=1.569769
+[12:05:03] SKTR|WAKE|n=17 reasons=loc+teleport bounty=0 price=0 rt=403.600 gt=1.570278
+[12:05:13] SKTR|ARRIVE|kind=ft-interior n=8 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=413.600 gt=1.572593
+[12:05:13] SKTR|TRIAL|kind=ft-ship n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=413.600 gt=1.572593
+[12:05:19] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=34 rt=419.600 gt=1.573981
+[12:05:19] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=35 rt=419.800 gt=1.574028
+[12:05:21] SKTR|WAKE|n=18 reasons=loc+teleport bounty=0 price=0 rt=422.000 gt=1.574537
+[12:05:31] SKTR|ARRIVE|kind=ft-ship n=9 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=432.000 gt=1.576852
+[12:05:31] SKTR|TRIAL|kind=ft-interior n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=432.000 gt=1.576852
+[12:05:37] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=36 rt=438.000 gt=1.578241
+[12:05:38] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=37 rt=438.200 gt=1.578287
+[12:05:40] SKTR|WAKE|n=19 reasons=loc+teleport bounty=0 price=0 rt=440.400 gt=1.578796
+[12:05:50] SKTR|ARRIVE|kind=ft-interior n=9 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=450.400 gt=1.581111
+[12:05:50] SKTR|TRIAL|kind=ft-ship n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=450.400 gt=1.581111
+[12:05:56] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=38 rt=456.400 gt=1.582500
+[12:05:56] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=39 rt=456.600 gt=1.582546
+[12:05:58] SKTR|WAKE|n=20 reasons=loc+teleport bounty=0 price=0 rt=458.800 gt=1.583056
+[12:06:08] SKTR|ARRIVE|kind=ft-ship n=10 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=468.800 gt=1.585370
+[12:06:08] SKTR|TRIAL|kind=ft-interior n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=468.800 gt=1.585370
+[12:06:14] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=40 rt=474.800 gt=1.586759
+[12:06:14] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=41 rt=475.000 gt=1.586806
+[12:06:17] SKTR|WAKE|n=21 reasons=loc+teleport bounty=0 price=0 rt=477.200 gt=1.587315
+[12:06:27] SKTR|ARRIVE|kind=ft-interior n=10 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=487.200 gt=1.589630
+[12:06:27] SKTR|TRIAL|kind=ft-ship n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=487.200 gt=1.589630
+[12:06:33] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=42 rt=493.200 gt=1.591019
+[12:06:33] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=43 rt=493.400 gt=1.591065
+[12:06:35] SKTR|WAKE|n=22 reasons=loc+teleport bounty=0 price=0 rt=495.600 gt=1.591574
+[12:06:45] SKTR|ARRIVE|kind=ft-ship n=11 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=505.600 gt=1.593889
+[12:06:45] SKTR|TRIAL|kind=ft-interior n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=505.600 gt=1.593889
+[12:06:51] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=44 rt=511.600 gt=1.595278
+[12:06:51] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=45 rt=511.800 gt=1.595324
+[12:06:53] SKTR|WAKE|n=23 reasons=loc+teleport bounty=0 price=0 rt=514.000 gt=1.595833
+[12:07:03] SKTR|ARRIVE|kind=ft-interior n=11 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=524.000 gt=1.598148
+[12:07:03] SKTR|TRIAL|kind=ft-ship n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=524.000 gt=1.598148
+[12:07:09] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=46 rt=530.000 gt=1.599537
+[12:07:10] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=47 rt=530.200 gt=1.599583
+[12:07:12] SKTR|WAKE|n=24 reasons=loc+teleport bounty=0 price=0 rt=532.400 gt=1.600093
+[12:07:22] SKTR|ARRIVE|kind=ft-ship n=12 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=542.400 gt=1.602407
+[12:07:22] SKTR|TRIAL|kind=ft-interior n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=542.400 gt=1.602407
+[12:07:28] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=48 rt=548.400 gt=1.603796
+[12:07:28] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=49 rt=548.600 gt=1.603843
+[12:07:30] SKTR|WAKE|n=25 reasons=loc+teleport bounty=0 price=0 rt=550.800 gt=1.604352
+[12:07:40] SKTR|ARRIVE|kind=ft-interior n=12 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=560.800 gt=1.606667
+[12:07:40] SKTR|TRIAL|kind=ft-ship n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=560.800 gt=1.606667
+[12:07:46] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=50 rt=566.800 gt=1.608056
+[12:07:46] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=51 rt=567.000 gt=1.608102
+[12:07:49] SKTR|WAKE|n=26 reasons=loc+teleport bounty=0 price=0 rt=569.200 gt=1.608611
+[12:07:59] SKTR|ARRIVE|kind=ft-ship n=13 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=579.200 gt=1.610926
+[12:07:59] SKTR|TRIAL|kind=ft-interior n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=579.200 gt=1.610926
+[12:08:05] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=52 rt=585.200 gt=1.612315
+[12:08:05] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=53 rt=585.400 gt=1.612361
+[12:08:07] SKTR|WAKE|n=27 reasons=loc+teleport bounty=0 price=0 rt=587.600 gt=1.612870
+[12:08:17] SKTR|ARRIVE|kind=ft-interior n=13 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=597.600 gt=1.615185
+[12:08:17] SKTR|TRIAL|kind=ft-ship n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=597.600 gt=1.615185
+[12:08:23] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=54 rt=603.600 gt=1.616574
+[12:08:23] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=55 rt=603.800 gt=1.616620
+[12:08:25] SKTR|WAKE|n=28 reasons=loc+teleport bounty=0 price=0 rt=606.000 gt=1.617130
+[12:08:35] SKTR|ARRIVE|kind=ft-ship n=14 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=616.000 gt=1.619444
+[12:08:35] SKTR|TRIAL|kind=ft-interior n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=616.000 gt=1.619444
+[12:08:41] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=56 rt=622.000 gt=1.620833
+[12:08:42] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=57 rt=622.200 gt=1.620880
+[12:08:44] SKTR|WAKE|n=29 reasons=loc+teleport bounty=0 price=0 rt=624.400 gt=1.621389
+[12:08:54] SKTR|ARRIVE|kind=ft-interior n=14 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=634.400 gt=1.623704
+[12:08:54] SKTR|TRIAL|kind=ft-ship n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=634.400 gt=1.623704
+[12:09:00] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=58 rt=640.400 gt=1.625093
+[12:09:00] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=59 rt=640.600 gt=1.625139
+[12:09:02] SKTR|WAKE|n=30 reasons=loc+teleport bounty=0 price=0 rt=642.800 gt=1.625648
+[12:09:12] SKTR|ARRIVE|kind=ft-ship n=15 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=652.800 gt=1.627963
+[12:09:12] SKTR|TRIAL|kind=ft-interior n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=652.800 gt=1.627963
+[12:09:18] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=60 rt=658.800 gt=1.629352
+[12:09:18] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=61 rt=659.000 gt=1.629398
+[12:09:21] SKTR|WAKE|n=31 reasons=loc+teleport bounty=0 price=0 rt=661.200 gt=1.629907
+[12:09:31] SKTR|ARRIVE|kind=ft-interior n=15 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=671.200 gt=1.632222
+[12:09:31] SKTR|TRIAL|kind=ft-ship n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=671.200 gt=1.632222
+[12:09:37] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=62 rt=677.200 gt=1.633611
+[12:09:37] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=63 rt=677.400 gt=1.633657
+[12:09:39] SKTR|WAKE|n=32 reasons=loc+teleport bounty=0 price=0 rt=679.600 gt=1.634167
+[12:09:49] SKTR|ARRIVE|kind=ft-ship n=16 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=689.600 gt=1.636481
+[12:09:49] SKTR|TRIAL|kind=ft-interior n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=689.600 gt=1.636481
+[12:09:55] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=64 rt=695.600 gt=1.637870
+[12:09:55] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=65 rt=695.800 gt=1.637917
+[12:09:58] SKTR|WAKE|n=33 reasons=loc+teleport bounty=0 price=0 rt=698.000 gt=1.638426
+[12:10:08] SKTR|ARRIVE|kind=ft-interior n=16 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=708.000 gt=1.640741
+[12:10:08] SKTR|TRIAL|kind=ft-ship n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=708.000 gt=1.640741
+[12:10:14] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=66 rt=714.000 gt=1.642130
+[12:10:14] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=67 rt=714.200 gt=1.642176
+[12:10:16] SKTR|WAKE|n=34 reasons=loc+teleport bounty=0 price=0 rt=716.400 gt=1.642685
+[12:10:26] SKTR|ARRIVE|kind=ft-ship n=17 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=726.400 gt=1.645000
+[12:10:26] SKTR|TRIAL|kind=ft-interior n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=726.400 gt=1.645000
+[12:10:32] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=68 rt=732.400 gt=1.646389
+[12:10:32] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=69 rt=732.600 gt=1.646435
+[12:10:34] SKTR|WAKE|n=35 reasons=loc+teleport bounty=0 price=0 rt=734.800 gt=1.646944
+[12:10:44] SKTR|ARRIVE|kind=ft-interior n=17 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=744.800 gt=1.649259
+[12:10:44] SKTR|TRIAL|kind=ft-ship n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=744.800 gt=1.649259
+[12:10:50] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=70 rt=750.800 gt=1.650648
+[12:10:51] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=71 rt=751.000 gt=1.650694
+[12:10:53] SKTR|WAKE|n=36 reasons=loc+teleport bounty=0 price=0 rt=753.200 gt=1.651204
+[12:11:03] SKTR|ARRIVE|kind=ft-ship n=18 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=763.200 gt=1.653519
+[12:11:03] SKTR|TRIAL|kind=ft-interior n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=763.200 gt=1.653519
+[12:11:09] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=72 rt=769.200 gt=1.654907
+[12:11:09] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=73 rt=769.400 gt=1.654954
+[12:11:11] SKTR|WAKE|n=37 reasons=loc+teleport bounty=0 price=0 rt=771.600 gt=1.655463
+[12:11:21] SKTR|ARRIVE|kind=ft-interior n=18 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=781.600 gt=1.657778
+[12:11:21] SKTR|TRIAL|kind=ft-ship n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=781.600 gt=1.657778
+[12:11:27] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=74 rt=787.600 gt=1.659167
+[12:11:27] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=75 rt=787.800 gt=1.659213
+[12:11:30] SKTR|WAKE|n=38 reasons=loc+teleport bounty=0 price=0 rt=790.000 gt=1.659722
+[12:11:40] SKTR|ARRIVE|kind=ft-ship n=19 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=800.000 gt=1.662037
+[12:11:40] SKTR|TRIAL|kind=ft-interior n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=800.000 gt=1.662037
+[12:11:46] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=76 rt=806.000 gt=1.663426
+[12:11:46] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=77 rt=806.200 gt=1.663472
+[12:11:48] SKTR|WAKE|n=39 reasons=loc+teleport bounty=0 price=0 rt=808.400 gt=1.663981
+[12:11:58] SKTR|ARRIVE|kind=ft-interior n=19 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=818.400 gt=1.666296
+[12:11:58] SKTR|TRIAL|kind=ft-ship n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=818.400 gt=1.666296
+[12:12:04] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=78 rt=824.400 gt=1.667685
+[12:12:04] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=79 rt=824.600 gt=1.667731
+[12:12:06] SKTR|WAKE|n=40 reasons=loc+teleport bounty=0 price=0 rt=826.800 gt=1.668241
+[12:12:16] SKTR|ARRIVE|kind=ft-ship n=20 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=836.800 gt=1.670556
+[12:12:16] SKTR|TRIAL|kind=ft-interior n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=836.800 gt=1.670556
+[12:12:22] SKTR|EV|TELEPORT|loc=[Location < (00012345)>] src=na e=80 rt=842.800 gt=1.671944
+[12:12:23] SKTR|EV|LOCCHANGE|old=[Location < (1)>] new=[Location < (2)>] src=na e=81 rt=843.000 gt=1.671991
+[12:12:25] SKTR|WAKE|n=41 reasons=loc+teleport bounty=0 price=0 rt=845.200 gt=1.672500
+[12:12:35] SKTR|ARRIVE|kind=ft-interior n=20 waited=5.0 dist=12.0 cell=[Cell < (1)>] rt=855.200 gt=1.674815
+[12:12:35] SKTR|DONE|P013|mode=FT session=ft when=start rt=855.200 gt=1.674815

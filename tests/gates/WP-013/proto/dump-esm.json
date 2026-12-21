@@ -1,0 +1,236 @@
+{
+  "format": "sktr-records-dump/1",
+  "plugin": "SkTr_Proto_WP013.esm",
+  "headerFlags": "401",
+  "author": "Skip Tracer: Settled Systems (records generator)",
+  "masters": [
+    "Starfield.esm"
+  ],
+  "records": [
+    {
+      "kind": "Global",
+      "editorId": "SkTr_Proto013_Mute",
+      "formId": "000E00",
+      "value": 0,
+      "constant": false
+    },
+    {
+      "kind": "Global",
+      "editorId": "SkTr_Proto013_Price",
+      "formId": "000E01",
+      "value": 0,
+      "constant": false
+    },
+    {
+      "kind": "Quest",
+      "editorId": "SkTr_Proto013_Probe",
+      "formId": "000E02",
+      "name": "SkTr WP-013 event probe (dev only)",
+      "flags": [
+        "StartGameEnabled"
+      ],
+      "priority": 50,
+      "questType": "None",
+      "scripts": [
+        {
+          "name": "SkTr_Proto013_Probe",
+          "properties": [
+            {
+              "name": "CrimeFleet",
+              "type": "object",
+              "value": "010B30:Starfield.esm"
+            },
+            {
+              "name": "CrimeFreestar",
+              "type": "object",
+              "value": "0638E5:Starfield.esm"
+            },
+            {
+              "name": "CrimeUC",
+              "type": "object",
+              "value": "05BD93:Starfield.esm"
+            },
+            {
+              "name": "DebounceSeconds",
+              "type": "float",
+              "value": 2
+            },
+            {
+              "name": "FallbackSeconds",
+              "type": "float",
+              "value": 30
+            },
+            {
+              "name": "FleetGroup",
+              "type": "object",
+              "value": "04CE24:Starfield.esm"
+            },
+            {
+              "name": "LogName",
+              "type": "string",
+              "value": "SkTr_Probe013"
+            },
+            {
+              "name": "MuteEvents",
+              "type": "object",
+              "value": "000E00:SkTr_Proto_WP013.esm"
+            },
+            {
+              "name": "Price",
+              "type": "object",
+              "value": "000E01:SkTr_Proto_WP013.esm"
+            },
+            {
+              "name": "PricePerFleetKill",
+              "type": "int",
+              "value": 100
+            }
+          ]
+        }
+      ],
+      "fragmentScript": null,
+      "fragments": [],
+      "stages": [],
+      "objectives": [],
+      "aliases": [
+        {
+          "type": "reference",
+          "id": 0,
+          "name": "P013_HomeShip",
+          "flags": [
+            "AllowDisabled",
+            "AllowReserved",
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        }
+      ]
+    },
+    {
+      "kind": "Quest",
+      "editorId": "SkTr_Proto013_Driver",
+      "formId": "000E03",
+      "name": "SkTr WP-013 session driver (dev only)",
+      "flags": [
+        "StartGameEnabled"
+      ],
+      "priority": 50,
+      "questType": "None",
+      "scripts": [
+        {
+          "name": "SkTr_Proto013_Driver",
+          "properties": [
+            {
+              "name": "CfNpc",
+              "type": "object",
+              "value": "15E25F:Starfield.esm"
+            },
+            {
+              "name": "CrimeFreestar",
+              "type": "object",
+              "value": "0638E5:Starfield.esm"
+            },
+            {
+              "name": "CrimeUC",
+              "type": "object",
+              "value": "05BD93:Starfield.esm"
+            },
+            {
+              "name": "FrontierTemplate",
+              "type": "object",
+              "value": "00B730:Starfield.esm"
+            },
+            {
+              "name": "GameHour",
+              "type": "object",
+              "value": "000038:Starfield.esm"
+            },
+            {
+              "name": "GiveHomeShip",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "HomeShipQuestId",
+              "type": "int",
+              "value": 95394
+            },
+            {
+              "name": "LogName",
+              "type": "string",
+              "value": "SkTr_Probe013"
+            },
+            {
+              "name": "Marker",
+              "type": "object",
+              "value": "00003B:Starfield.esm"
+            },
+            {
+              "name": "Mode",
+              "type": "string",
+              "value": "API"
+            },
+            {
+              "name": "MuteEvents",
+              "type": "object",
+              "value": "000E00:SkTr_Proto_WP013.esm"
+            },
+            {
+              "name": "Place",
+              "type": "string",
+              "value": "na"
+            },
+            {
+              "name": "Probe",
+              "type": "object",
+              "value": "000E02:SkTr_Proto_WP013.esm"
+            },
+            {
+              "name": "QuitWhenDone",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "ReadyTimeout",
+              "type": "float",
+              "value": 300
+            },
+            {
+              "name": "SaveName",
+              "type": "string",
+              "value": "SkTr013_api"
+            },
+            {
+              "name": "SessionId",
+              "type": "string",
+              "value": "api"
+            },
+            {
+              "name": "SettleSeconds",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "SpacerNpc",
+              "type": "object",
+              "value": "1691E2:Starfield.esm"
+            },
+            {
+              "name": "Trials",
+              "type": "int",
+              "value": 20
+            }
+          ]
+        }
+      ],
+      "fragmentScript": null,
+      "fragments": [],
+      "stages": [],
+      "objectives": [],
+      "aliases": []
+    }
+  ]
+}

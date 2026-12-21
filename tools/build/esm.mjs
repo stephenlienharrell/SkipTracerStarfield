@@ -92,7 +92,8 @@ export function checkPlugin(file, opts = {}) {
   const p = readPlugin(file);
   const problems = [];
   const want = opts.masters || ["Starfield.esm", "SFBGS003.esm"];
-  if (p.masters.join(",") !== want.join(",")) problems.push("masters " + (p.masters.join(",") || "(none)") + ", want exactly " + want.join(","));
+  // Master names compare without case: Windows file names (the game's SFBGS003.esm says "starfield.esm", wp-017 b23).
+  if (p.masters.join(",").toLowerCase() !== want.join(",").toLowerCase()) problems.push("masters " + (p.masters.join(",") || "(none)") + ", want exactly " + want.join(","));
   if (!(p.flags & FLAG_ESM)) problems.push("ESM flag not set (flags 0x" + hex8(p.flags) + ")");
   if (!(p.flags & FLAG_MEDIUM)) problems.push("medium flag 0x400 not set (flags 0x" + hex8(p.flags) + ")");
   if (p.flags & FLAG_LOCALIZED) problems.push("LOCALIZED flag set (v1 is not localized, P-06)");

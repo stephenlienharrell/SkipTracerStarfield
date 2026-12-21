@@ -40,6 +40,29 @@ class Verify(unittest.TestCase):
         d["masters"] = ["Starfield.esm", "SFBGS003.esm"]
         self.assertEqual([c for c, *_ in verify.verify(self.plan, d)], ["E_MASTERS_DIFF"])
 
+    def test_master_case_is_not_a_diff(self):
+        # wp-017 b23: the game's SFBGS003.esm spells "starfield.esm"; a read-back in that spelling is the same plugin.
+        d = copy.deepcopy(self.dump)
+        d["masters"] = [m.lower() for m in d["masters"]]
+        p = copy.deepcopy(self.plan)
+        p["masters"] = [m.upper() for m in p["masters"]]
+        self.assertEqual(verify.verify(p, d), [])
+
+    def test_formkey_plugin_case_is_not_a_diff(self):
+        self.assertEqual(verify.fold_formkey("015302:starfield.esm"), verify.fold_formkey("015302:Starfield.esm"))
+        out = []
+        verify._cmp("x", {"parent": "015302:Starfield.esm"}, {"parent": "015302:starfield.esm"}, out, False)
+        self.assertEqual(out, [])
+
+    def test_control_other_master_or_id_still_differs(self):
+        d = copy.deepcopy(self.dump)
+        d["masters"] = ["starfield.esm", "BlueprintShips-Starfield.esm"]
+        self.assertEqual([c for c, *_ in verify.verify(self.plan, d)], ["E_MASTERS_DIFF"])
+        for got in ("015302:sfbgs003.esm", "015303:starfield.esm", "015302:starfield.esp"):
+            out = []
+            verify._cmp("x", "015302:Starfield.esm", got, out, False)
+            self.assertEqual([c for c, *_ in out], ["E_VALUE_DIFF"], got)
+
     def test_extra_list_item(self):
         d = copy.deepcopy(self.dump)
         q = next(r for r in d["records"] if r["kind"] == "Quest")

@@ -31,6 +31,21 @@ class Convert(unittest.TestCase):
         rep = esp.convert(src, src.with_suffix(".esm"), ALLOWED)
         self.assertEqual(rep["flagsAfter"], "0x481")
 
+    def test_lower_case_master_passes_header_check(self):
+        # wp-017 b23: the game's SFBGS003.esm says "starfield.esm"; the same file for Windows.
+        info = esp.read_header(esp.synth_plugin(masters=["starfield.esm", "sfbgs003.esm"], flags=0x401))
+        esp.check_header(info, ALLOWED, expect_esm=True, exact=True)
+
+    def test_control_lower_case_other_master_refused(self):
+        info = esp.read_header(esp.synth_plugin(masters=["starfield.esm", "blueprintships-starfield.esm"], flags=0x401))
+        with self.assertRaises(esp.HeaderError) as cm:
+            esp.check_header(info, ALLOWED, expect_esm=True)
+        self.assertEqual(cm.exception.code, "E_MASTER_NOT_ALLOWED")
+        info = esp.read_header(esp.synth_plugin(masters=["sfbgs003.esm", "starfield.esm"], flags=0x401))
+        with self.assertRaises(esp.HeaderError) as cm:
+            esp.check_header(info, ALLOWED, expect_esm=True)
+        self.assertEqual(cm.exception.code, "E_MASTER_ORDER")
+
     def test_third_master_refused(self):
         src = self.write("SkipTracer.esp", masters=["Starfield.esm", "sfta01.esm"])
         with self.assertRaises(esp.HeaderError) as cm:

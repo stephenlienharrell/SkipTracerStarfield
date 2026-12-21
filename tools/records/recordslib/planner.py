@@ -944,9 +944,10 @@ class Planner:
             m = FORMKEY_RE.match(raw)
             if m:
                 local, plug = int(m.group(1), 16), m.group(2)
-                if plug in (self.plugin, self.cfg["esm"]):
+                if plug.lower() in (self.plugin.lower(), self.cfg["esm"].lower()):
                     self.err("E_SELF_FORMKEY", where, f"{field}: refer to our own records by EditorID, not FormKey")
                     return None
+                plug = self.canonical_master(plug)
                 if plug not in self.allowed_masters:
                     self.err("E_MASTER_NOT_ALLOWED", where, f"{field}: {plug} is not an allowed master "
                              f"({', '.join(self.allowed_masters)}; D214, runtime detection for everything else)")
@@ -973,6 +974,10 @@ class Planner:
             return [self.resolve(v, masters_used) for v in value]
         return value
 
+    def canonical_master(self, name):
+        """The config's spelling of an allowed master named in any case (Windows file names; wp-017 b23), else the name."""
+        return next((a for a in self.allowed_masters if a.lower() == name.lower()), name)
+
     # ------------------------------------------------------------ main
     def declared(self, declared_masters):
         """Masters declared by spec files (top-level "masters"); each must be an allowed master."""
@@ -982,6 +987,7 @@ class Planner:
                 self.err("E_TYPE", src, "masters must be a list of plugin file names")
                 continue
             for m in value:
+                m = self.canonical_master(m)
                 if m not in self.allowed_masters:
                     self.err("E_MASTER_NOT_ALLOWED", src, f"masters: {m} is not an allowed master "
                              f"({', '.join(self.allowed_masters)}; D214, runtime detection for everything else)")

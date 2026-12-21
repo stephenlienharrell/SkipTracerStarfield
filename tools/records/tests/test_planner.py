@@ -193,6 +193,24 @@ class SpecFiles(unittest.TestCase):
         plan, _, _ = planner.make_plan(d, config(), None)
         self.assertEqual(plan["masters"], ["Starfield.esm", "SFBGS003.esm"])
 
+    def test_master_names_in_any_case_take_the_config_spelling(self):
+        # wp-017 b23: Windows file names are case-insensitive; the plan always carries the config's spelling.
+        d = tmpdir()
+        (d / "plugin.yaml").write_text("masters: [sfbgs003.ESM]\nrecords: []\n", encoding="utf-8")
+        write_spec(d, "a.json", [{"kind": "Faction", "editorId": "SkTr_F_A",
+                                  "relations": [{"target": "01A3E2:starfield.esm", "reaction": "Enemy"}]}])
+        plan, _, _ = planner.make_plan(d, config(), None)
+        self.assertEqual(plan["masters"], ["Starfield.esm", "SFBGS003.esm"])
+        self.assertEqual(plan["records"][0]["relations"][0]["target"], "01A3E2:Starfield.esm")
+
+    def test_control_other_master_any_case_still_refused(self):
+        d = tmpdir()
+        write_spec(d, "a.json", [{"kind": "Faction", "editorId": "SkTr_F_A",
+                                  "relations": [{"target": "01A3E2:blueprintships-starfield.esm", "reaction": "Enemy"}]}])
+        with self.assertRaises(planner.PlanError) as cm:
+            planner.make_plan(d, config(), None)
+        self.assertEqual(cm.exception.codes(), ["E_MASTER_NOT_ALLOWED"])
+
     def test_declared_master_not_allowed(self):
         d = tmpdir()
         (d / "plugin.yaml").write_text("masters: [Starfield.esm, SFBGS003.esm, sfta01.esm]\nrecords: []\n", encoding="utf-8")

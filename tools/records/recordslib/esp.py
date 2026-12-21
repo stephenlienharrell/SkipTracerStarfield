@@ -72,14 +72,16 @@ def read_header(data: bytes):
 
 def check_header(info, allowed_masters, expect_esm, exact=False):
     """Raise HeaderError on the first broken rule. allowed_masters: ordered names (Starfield.esm, SFBGS003.esm).
-    exact=True (records.config.json mastersExact, PE-6) also requires the masters to be the whole list, in order."""
+    exact=True (records.config.json mastersExact, PE-6) also requires the masters to be the whole list, in order.
+    Master names compare without case (Windows file names; the game's SFBGS003.esm says "starfield.esm", wp-017 b23)."""
+    allowed_l = [a.lower() for a in allowed_masters]
     for m in info["masters"]:
-        if m not in allowed_masters:
+        if m.lower() not in allowed_l:
             raise HeaderError("E_MASTER_NOT_ALLOWED", f"master {m} is not allowed (only {', '.join(allowed_masters)}; D214)")
-    order = [allowed_masters.index(m) for m in info["masters"]]
+    order = [allowed_l.index(m.lower()) for m in info["masters"]]
     if order != sorted(order) or len(set(order)) != len(order):
         raise HeaderError("E_MASTER_ORDER", f"masters {info['masters']} are not in the order {allowed_masters}")
-    if exact and list(info["masters"]) != list(allowed_masters):
+    if exact and [m.lower() for m in info["masters"]] != allowed_l:
         raise HeaderError("E_MASTERS_EXACT", f"masters {info['masters']} must be exactly {list(allowed_masters)} (PE-6)")
     if info["light"]:
         raise HeaderError("E_FLAGS", "the Light (small master) flag is set; SkipTracer is a medium master")
@@ -254,7 +256,7 @@ def check_reencode(esp_bytes, esm_bytes, medium_masters, allowed_masters=None):
     report dict; raises HeaderError E_REENCODE on the first file with problems."""
     hp, hm = read_header(esp_bytes), read_header(esm_bytes)
     problems = []
-    if hp["masters"] != hm["masters"]:
+    if [m.lower() for m in hp["masters"]] != [m.lower() for m in hm["masters"]]:
         problems.append(f"masters {hp['masters']} -> {hm['masters']}")
     if hp["medium"] or hp["master"]:
         problems.append(f"the work file already has flags 0x{hp['flags']:X}")

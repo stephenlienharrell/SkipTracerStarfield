@@ -30,6 +30,7 @@ public class ProtoBuildTests
         StarfieldMod Of(FormKey fk) => fk.ModKey.FileName.String == "Starfield.esm" ? sf : dlc;
         var made = new HashSet<FormKey>();
         uint spare = 0xF000;
+        sf.Keywords.Add(new Keyword(new FormKey(sf.ModKey, 0x0BA5E0), StarfieldRelease.Starfield) { EditorID = "StandInBaseGameKW" });
         foreach (var plan in plans)
             foreach (var n in plan["records"]!.AsArray())
             {
@@ -74,6 +75,12 @@ public class ProtoBuildTests
                     case "Quest":
                         var q = new Quest(from, StarfieldRelease.Starfield) { EditorID = "StandInMission" + from.ID.ToString("X"), Name = "Wanted" };
                         q.DialogTopics.Add(new DialogTopic(new FormKey(from.ModKey, spare++), StarfieldRelease.Starfield) { EditorID = "StandInTopic" });
+                        // b23: a DLC record links a Starfield.esm record, so its copy carries that link (the real
+                        // SFBGS003.esm spells the master "starfield.esm": the link's ModKey comes out lower case).
+                        q.VirtualMachineAdapter = new QuestAdapter();
+                        q.VirtualMachineAdapter.Scripts.Add(new ScriptEntry { Name = "StandIn:MissionScript" });
+                        q.VirtualMachineAdapter.Scripts[0].Properties.Add(new ScriptObjectProperty
+                        { Name = "BaseGameLink", Object = new FormLink<IStarfieldMajorRecordGetter>(new FormKey(sf.ModKey, 0x0BA5E0)) });
                         m.Quests.Add(q);
                         break;
                     case "StoryManagerQuestNode":
@@ -93,6 +100,9 @@ public class ProtoBuildTests
         dlc.BeginWrite.ToPath(Path.Combine(dir, "SFBGS003.esm"))
             .WithLoadOrder(ModKey.FromFileName("Starfield.esm"), ModKey.FromFileName("SFBGS003.esm"))
             .WithDataFolder(dir).Write();
+        // b23: the game's SFBGS003.esm names its master "starfield.esm" (lower case); the stand-in does the same, so
+        // the copies of its records carry lower-case links as on the PC (A2 E_MASTERS_DIFF, wp-017 b23).
+        Assert.Equal(1, MasterCase.Respell(Path.Combine(dir, "SFBGS003.esm"), new[] { "starfield.esm" }));
         return dir;
     }
 
@@ -111,6 +121,9 @@ public class ProtoBuildTests
         // The .esm is read back under its own name: own links say <plugin>.esm where the plan says .esp (verify.py rekey).
         string K(JsonNode? v) => (v?.ToJsonString() ?? "null").Replace(":" + plugin + ".esp", ":" + plugin + ".esm");
         Assert.Equal(plan["masters"]!.ToJsonString(), dump["masters"]!.ToJsonString());
+        // Our header spells every master as the config does (Starfield.esm), whatever the DLC's spelling.
+        Assert.Equal(new[] { "Starfield.esm", "SFBGS003.esm" }, MasterCase.Read(esm));
+        Assert.Equal(new[] { "Starfield.esm", "SFBGS003.esm" }, MasterCase.Read(esp));
         var got = dump["records"]!.AsArray().ToDictionary(r => r!["formId"]!.GetValue<string>(), r => r!.AsObject());
         Assert.Equal(plan["records"]!.AsArray().Count, got.Count); // nothing extra: no vanilla record came along
         foreach (var n in plan["records"]!.AsArray())

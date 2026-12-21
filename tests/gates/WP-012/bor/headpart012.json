@@ -1,0 +1,8 @@
+{
+ "format": "sktr-wp012-headpart/1",
+ "why": "Starfield.esm has no scar head part (0 of 230 HDPT on bor; scars are AVMD materials under ComplexGroup_Scars 008743, which Papyrus cannot set). A visible vanilla head part stands in for the ChangeHeadPart persistence test; real hunter scars come from authored NPC face variants.",
+ "use": "female",
+ "female": {"form_id": "1F7EF3", "editor_id": "Human_Female_Jewelry_Bridge_01_F"},
+ "male": {"form_id": "1227D4", "editor_id": "Human_Male_Jewelry_Bridge_01_M"},
+ "use_note": "hunter A copies a female face first (CopyAppearance), so the female part is used; a male-face case uses the male part the same way"
+}

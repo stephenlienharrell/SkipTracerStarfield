@@ -11,7 +11,7 @@
 #   (WP-006 holding cell); 000039 GameDaysPassed; 00178CA4 csCrimsonFleet_LowLevel; 1F3C3A MQ305JumpedToUnity (AVIF
 #   copied for the "copied AV" variant); 1ED06D Fleet suit (WP-044); 19F266 TerminalSittingActivatorA01_Desk;
 #   1CCFB0 MS04_LeonSlate2 (BOOK, research/xedit-lookups/2_mantis_records.csv: the model a slate copy keeps).
-#   The scar head part (HDPT) comes from tests/gates/WP-012/bor/SkTr_Lookup012.pas on bor (picks.json).
+#   The head part (HDPT) is the stand-in of bor/headpart012.json (no scar HDPT exists), confirmed by SkTr_Lookup012.pas.
 # Properties in name order (PE-3).
 masters: [Starfield.esm]
 records:

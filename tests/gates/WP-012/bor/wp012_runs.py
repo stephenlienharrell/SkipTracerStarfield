@@ -5,10 +5,10 @@ Run through the venv (never a bare python3):
 
 Commands ("run" starts the game through tools\\pc\\sktr_game.py: "PC free" only; the rest are windowless):
   picks    read the SF1Edit lookup report (tests\\gates\\WP-012\\evidence\\lookup012.txt, made by
-           tests\\gates\\WP-012\\bor\\SkTr_Lookup012.pas) and write evidence\\picks.json: the scar head part
-           (HDPT) the harness gives hunter A, and the vanilla IDs the spec uses, re-read from the game data.
+           tests\\gates\\WP-012\\bor\\SkTr_Lookup012.pas) and write evidence\\picks.json: the head part
+           (HDPT) the harness gives hunter A (the stand-in named in bor\\headpart012.json: Starfield has no scar HDPT), and the vanilla IDs the spec uses, re-read from the game data.
   render   write one spec copy per session (bor\\proto\\records\\proto012.tmpl.yaml with the session's Mode,
-           SessionId, SaveName, HoldSeconds, the 40 struct rows and the scar pick; the v2 variant adds an alias).
+           SessionId, SaveName, HoldSeconds, the 40 struct rows and the head-part pick; the v2 variant adds an alias).
            --cloud: into bor\\proto\\rendered\\cloud with the fixture picks (plan only, never built).
   build    render, then build every variant with the records generator against the same frozen lock (the copied
            actor value, slate and terminal read the game data) into <dev root>\\scratch\\WP012\\variants\\<id>\\out;
@@ -53,6 +53,7 @@ HARNESS_PSC = PROTO_DIR / "SkTr_Harness012.psc"
 WP_DIR = REPO / "tests" / "gates" / "WP-012"
 EVIDENCE = WP_DIR / "evidence"
 CLOUD_PICKS = WP_DIR / "fixtures" / "picks-cloud.json"
+HEADPART_CONFIG = HERE / "headpart012.json"
 
 PLUGIN = "SkTr_Proto_WP012.esm"
 MOD = "SkTr-Proto-WP012"
@@ -105,15 +106,15 @@ def rows_yaml(n: int = ROW_COUNT) -> str:
 def render(template: str, s: Session, picks: dict) -> str:
     """The spec for one session variant. Every token must be in the template exactly once."""
     values = {"@MODE@": s.mode, "@SESSION_ID@": json.dumps(s.id), "@SAVE_NAME@": json.dumps(s.save),
-              "@HOLD_SECONDS@": repr(s.hold), "@SCAR_HDPT@": picks["scar_hdpt"], "@ROWS@": rows_yaml()}
+              "@HOLD_SECONDS@": repr(s.hold), "@SCAR_HDPT@": picks["headpart_hdpt"], "@ROWS@": rows_yaml()}
     out = template
     for tok, val in values.items():
         n = out.count(tok)
         if n != 1:
             raise ValueError("template: %s found %d times (want 1)" % (tok, n))
         out = out.replace(tok, val)
-    if not re.match(r"^[0-9A-F]{6}:Starfield\.esm$", picks["scar_hdpt"]):
-        raise ValueError("picks: scar_hdpt %r is not a Starfield.esm FormKey" % picks["scar_hdpt"])
+    if not re.match(r"^[0-9A-F]{6}:Starfield\.esm$", picks["headpart_hdpt"]):
+        raise ValueError("picks: headpart_hdpt %r is not a Starfield.esm FormKey" % picks["headpart_hdpt"])
     v2 = [l for l in out.splitlines() if l.startswith("#V2#")]
     if len(v2) != 1:
         raise ValueError("template: %d #V2# lines (want 1)" % len(v2))
@@ -122,17 +123,21 @@ def render(template: str, s: Session, picks: dict) -> str:
     return out
 
 
-def parse_lookup(text: str) -> dict:
-    """picks.json from the SF1Edit report: the scar HDPT (EditorID holds 'scar'; PNAM naming a scar first, then
-    EditorID order), the checked vanilla IDs, and the counts. Raises ValueError when the report is incomplete."""
+def parse_lookup(text: str, config: dict | None = None) -> dict:
+    """picks.json from the SF1Edit report: the head part named in headpart012.json (its "use" entry; the report must
+    list it as an HDPT with that EditorID, a PNAM type and a model, i.e. a visible part), the checked vanilla IDs, and
+    the counts. Raises ValueError when the report is incomplete. Starfield.esm has no scar HDPT (bor, WP-012)."""
+    cfg = config if config is not None else json.loads(HEADPART_CONFIG.read_text(encoding="utf-8"))
+    want = cfg[cfg["use"]]
     end = re.search(r"LOOKUP012 END hdpt=(\d+) book=(\d+) csty=(\d+) glob=(\d+)", text)
     if not end:
         raise ValueError("lookup report has no LOOKUP012 END line")
     recs = [l.split("|") for l in text.splitlines() if l.startswith("REC|")]
-    hdpt = [r for r in recs if r[1] == "hdpt" and len(r) >= 6 and "scar" in r[3].lower()]
-    if not hdpt:
-        raise ValueError("lookup report lists no HDPT with 'scar' in its EditorID")
-    hdpt.sort(key=lambda r: ("scar" not in r[4].lower(), r[3].lower()))
+    hdpt = [r for r in recs if r[1] == "hdpt" and len(r) >= 7 and r[2].upper() == want["form_id"].upper()]
+    if not hdpt or hdpt[0][3].lower() != want["editor_id"].lower():
+        raise ValueError("lookup report lists no HDPT %s %s" % (want["form_id"], want["editor_id"]))
+    if not hdpt[0][4].strip() or not hdpt[0][6].strip():
+        raise ValueError("HDPT %s has no PNAM type or no model (not a visible part)" % want["form_id"])
     csty = {r[2].upper(): r[3] for r in recs if r[1] == "csty" and len(r) >= 4}
     glob = {r[2].upper(): r[3] for r in recs if r[1] == "glob" and len(r) >= 4}
     book = {r[2].upper(): r[3] for r in recs if r[1] == "book" and len(r) >= 4}
@@ -140,8 +145,8 @@ def parse_lookup(text: str) -> dict:
     missing = [k for k, v in checks.items() if not v]
     if missing:
         raise ValueError("lookup report does not confirm " + ", ".join(missing))
-    return {"format": "sktr-wp012-picks/1", "scar_hdpt": hdpt[0][2].upper() + ":Starfield.esm", "scar_editor_id": hdpt[0][3],
-            "scar_candidates": len(hdpt), "confirmed": checks,
+    return {"format": "sktr-wp012-picks/1", "headpart_hdpt": hdpt[0][2].upper() + ":Starfield.esm",
+            "headpart_editor_id": hdpt[0][3], "headpart_type": hdpt[0][4], "headpart_model": hdpt[0][6], "confirmed": checks,
             "counts": {"hdpt": int(end.group(1)), "book": int(end.group(2)), "csty": int(end.group(3)), "glob": int(end.group(4))}}
 
 
@@ -269,7 +274,7 @@ def cmd_picks(a) -> int:
     rep = Path(a.report)
     picks = parse_lookup(rep.read_text(encoding="utf-8", errors="replace"))
     save_json(EVIDENCE / "picks.json", picks)
-    print("PICKS OK scar=%s (%s, %d candidates)" % (picks["scar_hdpt"], picks["scar_editor_id"], picks["scar_candidates"]))
+    print("PICKS OK headpart=%s (%s, %s)" % (picks["headpart_hdpt"], picks["headpart_editor_id"], picks["headpart_type"]))
     return 0
 
 

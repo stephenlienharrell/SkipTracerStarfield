@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // WP-012 leaf-wp-012.2: the bor evidence files written by tests/gates/WP-012/bor/wp012_runs.py.
-//   --picks    evidence/lookup012.txt (SF1Edit, read-only) has its END line; evidence/picks.json names a Starfield.esm
-//              HDPT for the scar and confirms 178CA4 (CSTY), 000039 (GLOB) and 1CCFB0 (BOOK)
+//   --picks    evidence/lookup012.txt (SF1Edit, read-only) has its END line and lists the head part named in
+//              tests/gates/WP-012/bor/headpart012.json (Starfield has no scar HDPT) as an HDPT with that EditorID, a PNAM
+//              type and a model (a visible part); evidence/picks.json names that part and confirms 178CA4 (CSTY),
+//              000039 (GLOB) and 1CCFB0 (BOOK)
 //   --build    evidence/build.json: all five variants exit 0 with five different hashes; BUILD OK five times in build.txt
 //   --compile  evidence/compile.json: exit 0, no -release, a .pex hash
 //   --deploy   evidence/deploy.json: the deployed .pex equals the compiled one
@@ -25,9 +27,16 @@ const H = /^[0-9a-f]{64}$/;
 let part = "";
 if (argv.includes("--picks")) {
   part = "PICKS";
-  if (!/LOOKUP012 END hdpt=\d+ book=\d+ csty=\d+ glob=\d+/.test(txt("lookup012.txt"))) fails.push("lookup012.txt has no END line");
+  const lk = txt("lookup012.txt");
+  if (!/LOOKUP012 END hdpt=\d+ book=\d+ csty=\d+ glob=\d+/.test(lk)) fails.push("lookup012.txt has no END line");
   const p = j("picks.json");
-  if (!/^[0-9A-F]{6}:Starfield\.esm$/.test(p.scar_hdpt || "")) fails.push("picks.json: no scar_hdpt FormKey");
+  const cfg = JSON.parse(fs.readFileSync(path.join(REPO, "tests/gates/WP-012/bor/headpart012.json"), "utf8"));
+  const want = cfg[cfg.use] || {};
+  const rec = lk.split(/\r?\n/).map((l) => l.split("|")).find((r) => r[0] === "REC" && r[1] === "hdpt" && (r[2] || "").toUpperCase() === want.form_id);
+  if (!rec || (rec[3] || "").toLowerCase() !== (want.editor_id || "").toLowerCase()) fails.push(`lookup012.txt: no HDPT ${want.form_id} ${want.editor_id}`);
+  else if (!(rec[4] || "").trim() || !(rec[6] || "").trim()) fails.push(`lookup012.txt: HDPT ${want.form_id} has no PNAM type or no model`);
+  if (p.headpart_hdpt !== `${want.form_id}:Starfield.esm`) fails.push(`picks.json: headpart_hdpt ${p.headpart_hdpt} is not ${want.form_id}:Starfield.esm`);
+  if ((p.headpart_editor_id || "").toLowerCase() !== (want.editor_id || "").toLowerCase() || !p.headpart_type || !p.headpart_model) fails.push("picks.json: head part EditorID, type or model missing");
   for (const k of ["csty_178CA4", "glob_000039", "book_1CCFB0"]) if (!((p.confirmed || {})[k])) fails.push(`picks.json: ${k} not confirmed`);
   if ((p.confirmed || {}).glob_000039 && p.confirmed.glob_000039 !== "GameDaysPassed") fails.push("000039 is not GameDaysPassed");
 } else if (argv.includes("--build")) {

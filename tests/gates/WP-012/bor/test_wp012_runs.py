@@ -7,15 +7,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wp012_runs as w  # noqa: E402
 
-PICKS = {"scar_hdpt": "0ABCDE:Starfield.esm"}
+PICKS = {"headpart_hdpt": "0ABCDE:Starfield.esm"}
 TEMPLATE = w.TEMPLATE.read_text(encoding="utf-8")
 
 LOOKUP = "\n".join([
     "SkTr_Lookup012 report (read-only lookup of Starfield.esm for WP-012)",
     "FILE=Starfield.esm",
-    "REC|hdpt|011111|BeardFull01|Facial Hair|Playable",
-    "REC|hdpt|022222|ZFaceScarOld|Misc|Playable",
-    "REC|hdpt|033333|FaceScar01|Scar|Playable",
+    "REC|hdpt|011111|BeardFull01|Facial Hair|Playable|Beards\\BeardFull01.nif",
+    "REC|hdpt|1227D4|Human_Male_Jewelry_Bridge_01_M|Misc|Playable|Jewelry\\BridgeM.nif",
+    "REC|hdpt|1F7EF3|Human_Female_Jewelry_Bridge_01_F|Misc|Playable|Jewelry\\BridgeF.nif",
     "REC|book|1CCFB0|MS04_LeonSlate2|Leon Voclain - Mantis Revealed|Items\\Slate.nif",
     "REC|csty|178CA4|csCrimsonFleet_LowLevel",
     "REC|glob|000039|GameDaysPassed",
@@ -49,7 +49,7 @@ class Render(unittest.TestCase):
 
     def test_bad_pick_is_refused(self):
         with self.assertRaises(ValueError):
-            w.render(TEMPLATE, w.BY_ID["apply"], {"scar_hdpt": "SkTr_Scar"})
+            w.render(TEMPLATE, w.BY_ID["apply"], {"headpart_hdpt": "SkTr_Scar"})
 
     def test_token_twice_is_refused(self):
         with self.assertRaises(ValueError):
@@ -61,19 +61,25 @@ class Render(unittest.TestCase):
 
 
 class Lookup(unittest.TestCase):
-    def test_scar_pick_prefers_a_scar_type(self):
+    def test_pick_is_the_configured_stand_in(self):
         p = w.parse_lookup(LOOKUP)
-        self.assertEqual(p["scar_hdpt"], "033333:Starfield.esm")
-        self.assertEqual(p["scar_candidates"], 2)
+        self.assertEqual(p["headpart_hdpt"], "1F7EF3:Starfield.esm")
+        self.assertEqual(p["headpart_editor_id"], "Human_Female_Jewelry_Bridge_01_F")
         self.assertEqual(p["confirmed"]["glob_000039"], "GameDaysPassed")
+        cfg = json.loads(w.HEADPART_CONFIG.read_text(encoding="utf-8"))
+        self.assertEqual(w.parse_lookup(LOOKUP, dict(cfg, use="male"))["headpart_hdpt"], "1227D4:Starfield.esm")
 
     def test_no_end_line_is_refused(self):
         with self.assertRaises(ValueError):
             w.parse_lookup(LOOKUP.replace("LOOKUP012 END", "x"))
 
-    def test_no_scar_is_refused(self):
-        with self.assertRaises(ValueError):
-            w.parse_lookup(LOOKUP.replace("Scar", "Brow").replace("scar", "brow"))
+    def test_missing_stand_in_is_refused(self):
+        for bad in (LOOKUP.replace("REC|hdpt|1F7EF3", "REC|hdpt|1F7EF4"),
+                    LOOKUP.replace("Human_Female_Jewelry_Bridge_01_F", "Human_Female_Jewelry_Brow_01_F"),
+                    LOOKUP.replace("|Jewelry\\BridgeF.nif", "|"),
+                    LOOKUP.replace("Jewelry_Bridge_01_F|Misc|", "Jewelry_Bridge_01_F||")):
+            with self.assertRaises(ValueError):
+                w.parse_lookup(bad)
 
     def test_unconfirmed_vanilla_id_is_refused(self):
         with self.assertRaises(ValueError):

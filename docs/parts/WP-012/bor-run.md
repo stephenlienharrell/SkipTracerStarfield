@@ -19,7 +19,7 @@ The two saves `SkTr012_apply` and `SkTr012_aged` are test saves in the SkTr-dev 
 
 | Question | Session, gate | Yes | Fallback if not Yes (a question for Stephen) |
 |---|---|---|---|
-| G-11: runtime changes (new AV, copied AV, keyword, outfit on default and space slot, CopyAppearance, scar head part, combat style, items) survive save, quit, load on a parked hunter | apply + reload, B11; eyes E, B15 | read-backs kept and suit, appearance, scar seen | alternate pre-built actors per stage |
+| G-11: runtime changes (new AV, copied AV, keyword, outfit on default and space slot, CopyAppearance, head part (stand-in 1F7EF3, no scar HDPT exists), combat style, items) survive save, quit, load on a parked hunter | apply + reload, B11; eyes E, B15 | read-backs kept and suit, appearance, head part seen | alternate pre-built actors per stage |
 | G-06: SetOverrideName with an alias token shows on HUD, scanner, dialogue, terminal after a reload | eyes, B14s, B15 | all seen | fixed names |
 | G-27: notice and slate show alias names and numbers (also terminal, subtitle) | eyes, B14s, B15 | all seen | pre-authored text variants |
 | Alias fill on parked hunters (start-game quest, dead actor, flags off, alias added by plugin v2) | apply + aliasv2, B9 | flagged aliases hold their actors | (recorded; F-19 flags stay required) |
@@ -79,11 +79,12 @@ node tools\gates\wp-012\check-bor-evidence.mjs --compile
 .venv\Scripts\python.exe tests\gates\WP-012\bor\wp012_runs.py deploy
 node tools\gates\wp-012\check-bor-evidence.mjs --deploy
 ```
-Expected: `PICKS OK scar=<6 hex>:Starfield.esm (<EditorID>, <n> candidates)`, `PICKS EVIDENCE OK`; `BUILD OK 5
+Expected: `PICKS OK headpart=1F7EF3:Starfield.esm (Human_Female_Jewelry_Bridge_01_F, <PNAM type>)`, `PICKS EVIDENCE OK`; `BUILD OK 5
 variants`, `BUILD EVIDENCE OK` (the build reads `E:\SkipTracerDev\Stock Game\Data` for the copied actor value 1F3C3A,
 slate 1CCFB0 and terminal 19F266); `COMPILE OK`, `COMPILE EVIDENCE OK`; `DEPLOY OK SkTr-Proto-WP012`, `DEPLOY
-EVIDENCE OK`. If `picks` refuses (no HDPT with "scar" in its EditorID, or an ID not confirmed), stop and report
-`lookup012.txt`: a different scar or ID is a decision, not a guess. If the generator refuses the spec, report
+EVIDENCE OK`. If `picks` refuses (the stand-in of `tests\gates\WP-012\bor\headpart012.json` not listed with
+its EditorID, PNAM type and model, or an ID not confirmed), stop and report `lookup012.txt`: a different part or ID is
+a decision, not a guess (headpart012.json: Starfield.esm has no scar HDPT, so a visible jewelry part stands in). If the generator refuses the spec, report
 `tests\gates\WP-012\evidence\build.txt`. A compile error is reported with `compile.txt`, not fixed here (the cloud
 checker passed it). Gates: B3, B4, B5, B6
 
@@ -130,7 +131,7 @@ stay on bor):
 (the values above are placeholders: write what was seen; `--by stephen` when Stephen looked; `--note "..."` for
 anything odd). `notice-alias-number` and `subtitle-alias` come from the captures `eyes-notice` and
 `eyes-say-subtitle` (subtitles must be on in the game settings; if they are off, `unclear`); `outfit-suit`,
-`appearance-copied` (hunter A looks like the female crowd actor) and `scar-visible` from `eyes-hud-A-token` and the
+`appearance-copied` (hunter A looks like the female crowd actor) and `scar-visible` (the item keeps its name: the nose-bridge jewelry stand-in is on hunter A's face) from `eyes-hud-A-token` and the
 reload captures. The last line printed is `EYES RECORDED 13/13`. Gates: B14, B14s
 
 ## Part F: windowless, about 5 min

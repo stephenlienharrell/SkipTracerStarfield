@@ -5,7 +5,10 @@
   <SF1Edit folder>\SkTr-reports\SkTr_Lookup012.txt, copied to the evidence folder by tools\pc\sktr_xedit.py --out.
 
   Lists records of Starfield.esm only, one line each ('|' in a value becomes '/'):
-    REC|hdpt|<local FormID, 6 hex>|<EditorID>|<PNAM type>|<playable flag text>     HDPT whose EditorID holds 'scar' or 'beard'
+    REC|hdpt|<local FormID, 6 hex>|<EditorID>|<PNAM type>|<playable flag text>|<MODL model>
+                                                         HDPT whose EditorID holds 'scar', 'beard' or 'jewelry' (the
+                                                         head-part stand-in of bor\headpart012.json, e.g. 1F7EF3
+                                                         Human_Female_Jewelry_Bridge_01_F; Starfield.esm has no scar HDPT)
     REC|book|<local FormID>|<EditorID>|<FULL name>|<MODL model>                     BOOK whose EditorID holds 'slate'
     REC|csty|<local FormID>|<EditorID>                                              every CSTY (the picks are 178CA4, 2C5636)
     REC|glob|<local FormID>|<EditorID>                                              GLOB GameDaysPassed (expected 000039)
@@ -43,8 +46,8 @@ begin
     edid := EditorID(e);
     low := LowerCase(edid);
     if sig = 'HDPT' then begin
-      if (Pos('scar', low) > 0) or (Pos('beard', low) > 0) then begin
-        Report.Add('REC|hdpt|' + Hex(e) + '|' + edid + '|' + Txt(e, 'PNAM') + '|' + Txt(e, 'DATA'));
+      if (Pos('scar', low) > 0) or (Pos('beard', low) > 0) or (Pos('jewelry', low) > 0) then begin
+        Report.Add('REC|hdpt|' + Hex(e) + '|' + edid + '|' + Txt(e, 'PNAM') + '|' + Txt(e, 'DATA') + '|' + Txt(e, 'Model\MODL'));
         Inc(CntHdpt);
       end;
     end else if sig = 'BOOK' then begin

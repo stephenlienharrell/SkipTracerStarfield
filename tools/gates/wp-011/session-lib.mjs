@@ -3,7 +3,9 @@
 //
 // Line format (tests/gates/WP-011/bor/scripts/*.psc headers): "... SKTR|H011|<kind>|k=v k=v ..." or
 // "... SKTR|DONE|H011|..." / "SKTR|DONE|H011D|...". Values hold no spaces. Bools are compared without regard to case
-// (the game prints true/false; handbook, WP-206).
+// (the game prints true/false; handbook, WP-206). Every token is read without regard to case: the game logs a string
+// literal in the case it first met anywhere in the Papyrus VM ("ref" printed as "Ref", bor b22, WP-016/WP-018), so
+// kinds and keys and values are lower-cased here (DONE kinds upper-cased) and compared in lower case.
 import fs from "node:fs";
 
 export const SCRIPTED = ["city", "combat", "zerog", "captured"];
@@ -19,22 +21,23 @@ export function readLog(file) {
 export function parse(text) {
   const lines = [];
   for (const raw of text.split(/\r?\n/)) {
-    const i = raw.indexOf("SKTR|");
+    const i = raw.toUpperCase().indexOf("SKTR|");
     if (i < 0) continue;
     const s = raw.slice(i).trim();
     const parts = s.split("|");
+    const p1 = (parts[1] || "").toUpperCase();
     let kind, rest;
-    if (parts[1] === "DONE") { kind = "DONE:" + parts[2]; rest = parts.slice(3).join("|"); }
-    else if (parts[1] === "H011") {
+    if (p1 === "DONE") { kind = "DONE:" + (parts[2] || "").toUpperCase(); rest = parts.slice(3).join("|"); }
+    else if (p1 === "H011") {
       // "SKTR|H011|START when=x" has no "|" after its kind; every other kind is followed by "|".
       const head = (parts[2] || "").split(/\s+/);
-      kind = head[0]; rest = [head.slice(1).join(" "), ...parts.slice(3)].join(" ");
+      kind = head[0].toLowerCase(); rest = [head.slice(1).join(" "), ...parts.slice(3)].join(" ");
     }
     else continue;
     const kv = {};
     for (const tok of rest.split(/\s+/)) {
       const m = tok.match(/^([A-Za-z0-9_]+)=(.*)$/);
-      if (m) kv[m[1]] = m[2];
+      if (m) kv[m[1].toLowerCase()] = m[2].toLowerCase();
     }
     lines.push({ kind, kv, raw: s });
   }
@@ -84,7 +87,7 @@ export function scenarioVerdict(f, scenario) {
 /** Every successful open (any route) started with the terminal ref in an unloaded cell other than the player's. */
 export function unloadedVerdict(f) {
   const ok = f.opens.filter((o) => bool(o.kv.menu));
-  const bad = ok.filter((o) => bool(o.kv.termLoaded) || bool(o.kv.sameCell));
+  const bad = ok.filter((o) => bool(o.kv.termloaded) || bool(o.kv.samecell));
   return { opens: ok.length, bad: bad.length, ok: ok.length > 0 && bad.length === 0 };
 }
 

@@ -305,7 +305,7 @@ Function Combat()
 	Actor enemy = p.PlaceActorAtMe(CombatBase, 4, None, False, False, True, None, True)
 	Float waited = 0.0
 	If enemy != None
-		enemy.MoveTo(p, 600.0, 0.0, 0.0, True, False)
+		enemy.MoveTo(p, 8.0, 0.0, 0.0, True, False)
 		enemy.StartCombat(p, True)
 		While !p.IsInCombat() && waited < 15.0
 			Utility.Wait(0.5)

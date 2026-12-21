@@ -73,7 +73,15 @@ const papyrusBad = papyrusGood + T("error: Cannot call AddDynamicMenuItem() on a
 const papyrusVanillaOnly = papyrusGood + T("error: Unable to bind script SomeVanillaScript to SomeRef because their base types do not match") + "\n"
   + T("SkTr_Proto011_Device SKTR|H011|built|seq=1") + "\n";
 
+// The game logs a string literal in the case it first met anywhere in the Papyrus VM (bor b22: "ref" printed "Ref"):
+// the same good logs with their value tokens (and two keys) in other cases must pass; the folded S1 log with one
+// genuinely wrong scenario token ("Kombat") must still be refused (the control).
+const fold = (t) => t.replace(/scenario=city/g, "scenario=City").replace(/scenario=combat/g, "scenario=COMBAT")
+  .replace(/route=item_aid/g, "route=Item_Aid").replace(/route=item_weapon/g, "route=ITEM_WEAPON").replace(/scenario=person/g, "scenario=Person")
+  .replace(/how=person/g, "how=Person").replace(/menu=page1/g, "menu=Page1").replace(/menu=dossier/g, "menu=Dossier")
+  .replace(/ship=other/g, "ship=Other").replace(/termLoaded=/g, "TermLoaded=").replace(/SKTR\|H011\|START/g, "SKTR|H011|Start");
 const files = {
+  "s1-casefold.log": fold(s1()), "s1-casefold-wrong.log": fold(s1()).replace(/scenario=COMBAT/g, "scenario=Kombat"), "d-casefold.log": fold(d()),
   "s1-good.log": s1(), "s1-no-device.log": s1({ noDevice: true }), "s1-no-done.log": s1({ noDone: true }),
   "s1-no-combat.log": s1({ noCombat: true }), "s1-loaded.log": s1({ loaded: true }), "s1-short.log": s1({ shortEntries: true }),
   "s1-few-cycles.log": s1({ fewCycles: true }), "d-good.log": d(), "d-no-space.log": d({ noSpace: true }),

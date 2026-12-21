@@ -80,13 +80,13 @@ if (argv.includes("--vanilla")) {
   }
   token = "DEPLOY EVIDENCE OK";
 } else if (argv.includes("--s1")) {
-  session("s1", /SKTR\|DONE\|H011\|/);
+  session("s1", /SKTR\|DONE\|H011\|/i);
   const sh = json("s1-shots.json");
   const ok = (sh.shots || []).filter((s) => s.exit === 0 && HEX.test(s.sha256 || ""));
   if (!ok.length) fails.push("s1-shots.json: no screenshot was captured");
   token = `S1 EVIDENCE OK shots=${ok.length}`;
 } else if (argv.includes("--d")) {
-  session("d", /SKTR\|DONE\|H011D\|/);
+  session("d", /SKTR\|DONE\|H011D\|/i);
   token = "D EVIDENCE OK";
 } else { console.error("FAIL: --vanilla | --build | --compile | --deploy | --s1 | --d"); process.exit(2); }
 if (argv.includes("--must-flag")) {

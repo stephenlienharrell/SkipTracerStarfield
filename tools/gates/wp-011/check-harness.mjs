@@ -93,6 +93,12 @@ for (const [label, psc] of [["device", devPsc], ["auto", autoPsc]]) {
   want(!/Debug\.(Notification|MessageBox)/i.test(code), `E_DEBUG_UI: ${label}: Debug.Notification/MessageBox shows text on screen in screenshots`);
   want(!/"[^"]*\bFAIL\b[^"]*"/.test(code), `E_FAIL_LITERAL: ${label}: a FAIL string (sktr_game.py treats it as a harness failure)`);
   want(/Event OnQuestInit\(\)/i.test(code), `E_INIT: ${label}: no OnQuestInit`);
+  // Starfield positions are metres (bor b22, WP-016/WP-018): an offset of 100 or more in a MoveTo/Place line is a
+  // Skyrim-unit distance (70 times too far)
+  for (const ln of code.split(/\r?\n/).filter((l) => /\.(MoveTo|MoveToOffset|PlaceAtMe|PlaceActorAtMe|PlaceShipAtMeOffset)\(/.test(l))) {
+    const big = [...ln.matchAll(/(?<![\w.])(\d+\.\d+)/g)].map((m) => Number(m[1])).filter((n) => n >= 100);
+    want(!big.length, `E_METRES: ${label}: offset ${big[0]} in "${ln.trim().slice(0, 80)}" is not metres`);
+  }
 }
 for (const b of bad) console.log(b);
 if (a.includes("--must-flag")) { if (bad.length) { console.log(`HARNESS CONTROL FLAGGED ${bad.map((b) => b.split(":")[0]).join(",")}`); process.exit(0); } console.error("FAIL control: the harness passes"); process.exit(1); }

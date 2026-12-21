@@ -13,8 +13,10 @@ Phases (each step logs facts; tools/gates/wp-011/check-session.mjs decides):
      session D does the open/close work by hand);
   P1 city on foot: the aid item, the weapon item and the direct route, each with the first terminal/way that opened
      in P0 (the "best" pair) and with every other pair that opened;
-  P2 combat (city): a hostile vanilla NPC (CombatBase) placed near the player, who is a ghost for the scenario
-     (combat is the state under test, not damage); waits until the player is in combat; aid, weapon and direct;
+  P2 combat (city): a hostile vanilla NPC (CombatBase), unarmed, placed 8 m from the player (distances are metres,
+     bor b22), the player's health raised for the scenario (combat is the state under test, not damage; a ghosted
+     player is no combat target, bor b22 WP-018 try 1); combat is ordered until the player is in combat (at most
+     15 s); aid, weapon and direct;
   P3 cycles (city): Cycles open/close cycles through the aid item with the best pair and its closer;
   P4 zero-g: the player moved to the device plugin's zero-g cell, gravity scale 0 on that cell; aid, weapon, direct;
   P5 captured: the player moved to the capture cell, all gear to a locker actor, the two device items given back,
@@ -301,15 +303,18 @@ Function Combat()
 	EndIf
 	Actor p = Game.GetPlayer()
 	Line("SKTR|H011|phase|name=P2 scenario=combat")
-	p.SetGhost(True)
+	ActorValue hp = Game.GetHealthAV()
+	p.ModValue(hp, 100000.0)
 	Actor enemy = p.PlaceActorAtMe(CombatBase, 4, None, False, False, True, None, True)
 	Float waited = 0.0
 	If enemy != None
-		enemy.MoveTo(p, 600.0, 0.0, 0.0, True, False)
-		enemy.StartCombat(p, True)
+		enemy.RemoveAllItems()
+		enemy.MoveTo(p, 8.0, 0.0, 0.0, True, False)
+		enemy.SetValue(Game.GetAggressionAV(), 2.0)
 		While !p.IsInCombat() && waited < 15.0
-			Utility.Wait(0.5)
-			waited += 0.5
+			enemy.StartCombat(p, True)
+			Utility.Wait(1.0)
+			waited += 1.0
 		EndWhile
 	EndIf
 	Line("SKTR|H011|scene|name=combat enemy=" + (enemy != None) + " playerCombat=" + p.IsInCombat() + " waited=" + waited)
@@ -319,7 +324,8 @@ Function Combat()
 		enemy.Disable(False)
 		enemy.Delete()
 	EndIf
-	p.SetGhost(False)
+	p.ModValue(hp, -100000.0)
+	p.RestoreValue(hp, 100000.0)
 	Utility.Wait(3.0)
 EndFunction
 

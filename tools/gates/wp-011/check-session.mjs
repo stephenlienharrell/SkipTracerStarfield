@@ -37,7 +37,7 @@ let token = "";
 
 if (check === "s1") {
   token = "S1 SESSION OK";
-  if (!lines.some((l) => l.kind === "START")) problems.push("E_NO_START: no SKTR|H011|START line");
+  if (!lines.some((l) => l.kind === "start")) problems.push("E_NO_START: no SKTR|H011|START line");
   if (!f.ready || !bool(f.ready.kv.device)) problems.push("E_NO_DEVICE: the ready line does not show the device quest found");
   if (!f.done) problems.push("E_NO_DONE: no SKTR|DONE|H011| line");
   out.push(`done=${f.done ? f.done.raw : "none"}`, `best=${f.best ? f.best.raw : "none"}`, `noclose=${f.noclose.length}`);

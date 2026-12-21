@@ -1,0 +1,1496 @@
+{
+  "format": "sktr-records-dump/1",
+  "plugin": "SkTr_Proto_WP018.esm",
+  "headerFlags": "401",
+  "author": "Skip Tracer: Settled Systems (records generator)",
+  "masters": [
+    "Starfield.esm",
+    "SFBGS003.esm"
+  ],
+  "records": [
+    {
+      "kind": "Faction",
+      "editorId": "SkTr_Proto018_FacHunter",
+      "formId": "001400",
+      "name": null,
+      "flags": [
+        "HiddenFromPC"
+      ],
+      "relations": [
+        {
+          "target": "001401:SkTr_Proto_WP018.esm",
+          "reaction": "Enemy",
+          "modifier": 0
+        }
+      ],
+      "ranks": []
+    },
+    {
+      "kind": "Faction",
+      "editorId": "SkTr_Proto018_FacQuarry",
+      "formId": "001401",
+      "name": null,
+      "flags": [
+        "HiddenFromPC"
+      ],
+      "relations": [
+        {
+          "target": "001400:SkTr_Proto_WP018.esm",
+          "reaction": "Enemy",
+          "modifier": 0
+        }
+      ],
+      "ranks": []
+    },
+    {
+      "kind": "Global",
+      "editorId": "SkTr_Proto018_G_SpawnChance",
+      "formId": "001402",
+      "value": 50,
+      "constant": false
+    },
+    {
+      "kind": "Global",
+      "editorId": "SkTr_Proto018_G_BountiesTotal",
+      "formId": "001403",
+      "value": 0,
+      "constant": false
+    },
+    {
+      "kind": "Global",
+      "editorId": "SkTr_Proto018_G_Timestamp",
+      "formId": "001404",
+      "value": 0,
+      "constant": false
+    },
+    {
+      "kind": "Global",
+      "editorId": "SkTr_Proto018_G_Cooldown",
+      "formId": "001405",
+      "value": 24,
+      "constant": false
+    },
+    {
+      "kind": "Npc",
+      "editorId": "SkTr_Proto018_Hunter",
+      "formId": "001406",
+      "name": null,
+      "shortName": null,
+      "race": "00347D:Starfield.esm",
+      "template": "375AA4:Starfield.esm",
+      "useTemplateActors": [
+        "AiData",
+        "AiPackages",
+        "AttackData",
+        "BaseData",
+        "DefPackList",
+        "Inventory",
+        "ModelOrAnimation",
+        "Script",
+        "SpellList",
+        "Stats",
+        "Traits"
+      ],
+      "copyFrom": null,
+      "flags": [],
+      "factions": [
+        {
+          "faction": "001400:SkTr_Proto_WP018.esm",
+          "rank": 0
+        }
+      ],
+      "keywords": [],
+      "voice": null
+    },
+    {
+      "kind": "Npc",
+      "editorId": "SkTr_Proto018_Quarry",
+      "formId": "001407",
+      "name": null,
+      "shortName": null,
+      "race": "00347D:Starfield.esm",
+      "template": "375AA4:Starfield.esm",
+      "useTemplateActors": [
+        "AiData",
+        "AiPackages",
+        "AttackData",
+        "BaseData",
+        "DefPackList",
+        "Inventory",
+        "ModelOrAnimation",
+        "Script",
+        "SpellList",
+        "Stats",
+        "Traits"
+      ],
+      "copyFrom": null,
+      "flags": [],
+      "factions": [
+        {
+          "faction": "001401:SkTr_Proto_WP018.esm",
+          "rank": 0
+        }
+      ],
+      "keywords": [],
+      "voice": null
+    },
+    {
+      "kind": "Npc",
+      "editorId": "SkTr_Proto018_Target",
+      "formId": "001408",
+      "name": "Bounty Test Target",
+      "shortName": null,
+      "race": "00347D:Starfield.esm",
+      "template": "1691E2:Starfield.esm",
+      "useTemplateActors": [
+        "AiPackages",
+        "AttackData",
+        "DefPackList",
+        "Inventory",
+        "ModelOrAnimation",
+        "Script",
+        "SpellList",
+        "Stats",
+        "Traits"
+      ],
+      "copyFrom": null,
+      "flags": [],
+      "factions": [],
+      "keywords": [],
+      "voice": null
+    },
+    {
+      "kind": "Npc",
+      "editorId": "SkTr_Proto018_ScanA",
+      "formId": "001409",
+      "name": "Scan Test A",
+      "shortName": null,
+      "race": "00347D:Starfield.esm",
+      "template": "1691E2:Starfield.esm",
+      "useTemplateActors": [
+        "AiPackages",
+        "AttackData",
+        "DefPackList",
+        "Inventory",
+        "ModelOrAnimation",
+        "Script",
+        "SpellList",
+        "Stats",
+        "Traits"
+      ],
+      "copyFrom": null,
+      "flags": [],
+      "factions": [],
+      "keywords": [],
+      "voice": null
+    },
+    {
+      "kind": "Npc",
+      "editorId": "SkTr_Proto018_ScanB",
+      "formId": "00140A",
+      "name": "Scan Test B",
+      "shortName": null,
+      "race": "00347D:Starfield.esm",
+      "template": "1691E2:Starfield.esm",
+      "useTemplateActors": [
+        "AiPackages",
+        "AttackData",
+        "DefPackList",
+        "Inventory",
+        "ModelOrAnimation",
+        "Script",
+        "SpellList",
+        "Stats",
+        "Traits"
+      ],
+      "copyFrom": null,
+      "flags": [],
+      "factions": [],
+      "keywords": [],
+      "voice": null
+    },
+    {
+      "kind": "Npc",
+      "editorId": "SkTr_Proto018_ScanC",
+      "formId": "00140B",
+      "name": "Scan Test C",
+      "shortName": null,
+      "race": "00347D:Starfield.esm",
+      "template": "1691E2:Starfield.esm",
+      "useTemplateActors": [
+        "AiPackages",
+        "AttackData",
+        "DefPackList",
+        "Inventory",
+        "ModelOrAnimation",
+        "Script",
+        "SpellList",
+        "Stats",
+        "Traits"
+      ],
+      "copyFrom": null,
+      "flags": [],
+      "factions": [],
+      "keywords": [],
+      "voice": null
+    },
+    {
+      "kind": "Npc",
+      "editorId": "SkTr_Proto018_ScanD",
+      "formId": "00140C",
+      "name": "Scan Test D",
+      "shortName": null,
+      "race": "00347D:Starfield.esm",
+      "template": "1691E2:Starfield.esm",
+      "useTemplateActors": [
+        "AiPackages",
+        "AttackData",
+        "DefPackList",
+        "Inventory",
+        "ModelOrAnimation",
+        "Script",
+        "SpellList",
+        "Stats",
+        "Traits"
+      ],
+      "copyFrom": null,
+      "flags": [],
+      "factions": [],
+      "keywords": [],
+      "voice": null
+    },
+    {
+      "kind": "Message",
+      "editorId": "SkTr_Proto018_Msg_ScanIntro",
+      "formId": "00140D",
+      "name": "Skip Tracer test (WP-018)",
+      "text": "Four test people stand in a row in front of you: Scan Test A on the left, then B, C and D. Open the hand scanner (hold F) and look at all four before you scan anyone: note which ones show as a red silhouette. Then aim at each one until its scan finishes. Close the scanner. The questions come when all four are scanned, or after three minutes.",
+      "flags": [
+        "MessageBox"
+      ],
+      "ownerQuest": "001413:SkTr_Proto_WP018.esm",
+      "displayTime": null,
+      "buttons": [
+        "Continue"
+      ]
+    },
+    {
+      "kind": "Message",
+      "editorId": "SkTr_Proto018_Msg_ScanA",
+      "formId": "00140E",
+      "name": "Skip Tracer test (WP-018)",
+      "text": "Scan Test A (far left): before you scanned, did the hand scanner show this person as a red silhouette?",
+      "flags": [
+        "MessageBox"
+      ],
+      "ownerQuest": "001413:SkTr_Proto_WP018.esm",
+      "displayTime": null,
+      "buttons": [
+        "Yes: red",
+        "No: not red",
+        "Not sure"
+      ]
+    },
+    {
+      "kind": "Message",
+      "editorId": "SkTr_Proto018_Msg_ScanB",
+      "formId": "00140F",
+      "name": "Skip Tracer test (WP-018)",
+      "text": "Scan Test B (second from left): before you scanned, did the hand scanner show this person as a red silhouette?",
+      "flags": [
+        "MessageBox"
+      ],
+      "ownerQuest": "001413:SkTr_Proto_WP018.esm",
+      "displayTime": null,
+      "buttons": [
+        "Yes: red",
+        "No: not red",
+        "Not sure"
+      ]
+    },
+    {
+      "kind": "Message",
+      "editorId": "SkTr_Proto018_Msg_ScanC",
+      "formId": "001410",
+      "name": "Skip Tracer test (WP-018)",
+      "text": "Scan Test C (second from right): before you scanned, did the hand scanner show this person as a red silhouette?",
+      "flags": [
+        "MessageBox"
+      ],
+      "ownerQuest": "001413:SkTr_Proto_WP018.esm",
+      "displayTime": null,
+      "buttons": [
+        "Yes: red",
+        "No: not red",
+        "Not sure"
+      ]
+    },
+    {
+      "kind": "Message",
+      "editorId": "SkTr_Proto018_Msg_ScanD",
+      "formId": "001411",
+      "name": "Skip Tracer test (WP-018)",
+      "text": "Scan Test D (far right): before you scanned, did the hand scanner show this person as a red silhouette?",
+      "flags": [
+        "MessageBox"
+      ],
+      "ownerQuest": "001413:SkTr_Proto_WP018.esm",
+      "displayTime": null,
+      "buttons": [
+        "Yes: red",
+        "No: not red",
+        "Not sure"
+      ]
+    },
+    {
+      "kind": "Message",
+      "editorId": "SkTr_Proto018_Msg_ScanDetail",
+      "formId": "001412",
+      "name": "Skip Tracer test (WP-018)",
+      "text": "When you scanned the people who were red, did the scanner show bounty details (crimes, a bounty amount, Wanted)?",
+      "flags": [
+        "MessageBox"
+      ],
+      "ownerQuest": "001413:SkTr_Proto_WP018.esm",
+      "displayTime": null,
+      "buttons": [
+        "Yes: details",
+        "No details",
+        "No one was red"
+      ]
+    },
+    {
+      "kind": "Quest",
+      "editorId": "SkTr_Proto018_Harness",
+      "formId": "001413",
+      "name": "SkTr WP-018 harness (dev only)",
+      "flags": [
+        "RunOnce",
+        "StartGameEnabled"
+      ],
+      "priority": 50,
+      "questType": "None",
+      "scripts": [
+        {
+          "name": "SkTr_Proto018_Harness",
+          "properties": [
+            {
+              "name": "AggressionAV",
+              "type": "object",
+              "value": "0002BC:Starfield.esm"
+            },
+            {
+              "name": "AkilaMarker",
+              "type": "object",
+              "value": "2CFDEE:Starfield.esm"
+            },
+            {
+              "name": "AmountAV",
+              "type": "object",
+              "value": "00F56B:SFBGS003.esm"
+            },
+            {
+              "name": "BountiesTotal",
+              "type": "object",
+              "value": "001403:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "BountyAlive",
+              "type": "object",
+              "value": "001414:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "BountyControl",
+              "type": "object",
+              "value": "001416:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "BountyDead",
+              "type": "object",
+              "value": "001415:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "CaptiveFurniture",
+              "type": "object",
+              "value": "047707:Starfield.esm"
+            },
+            {
+              "name": "Credits",
+              "type": "object",
+              "value": "00000F:Starfield.esm"
+            },
+            {
+              "name": "CrimesCommon",
+              "type": "object",
+              "value": "000426:SFBGS003.esm"
+            },
+            {
+              "name": "FacHunter",
+              "type": "object",
+              "value": "001400:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "FacQuarry",
+              "type": "object",
+              "value": "001401:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "FreestarSecurity",
+              "type": "object",
+              "value": "096529:Starfield.esm"
+            },
+            {
+              "name": "KwSurrendered",
+              "type": "object",
+              "value": "00BA6C:SFBGS003.esm"
+            },
+            {
+              "name": "KwWantedAlive",
+              "type": "object",
+              "value": "00F568:SFBGS003.esm"
+            },
+            {
+              "name": "KwWantedDead",
+              "type": "object",
+              "value": "00F566:SFBGS003.esm"
+            },
+            {
+              "name": "MsgScanA",
+              "type": "object",
+              "value": "00140E:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "MsgScanB",
+              "type": "object",
+              "value": "00140F:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "MsgScanC",
+              "type": "object",
+              "value": "001410:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "MsgScanD",
+              "type": "object",
+              "value": "001411:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "MsgScanDetail",
+              "type": "object",
+              "value": "001412:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "MsgScanIntro",
+              "type": "object",
+              "value": "00140D:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "NewAtlantisMarker",
+              "type": "object",
+              "value": "023605:Starfield.esm"
+            },
+            {
+              "name": "NpcHunter",
+              "type": "object",
+              "value": "001406:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "NpcQuarry",
+              "type": "object",
+              "value": "001407:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "NpcScanA",
+              "type": "object",
+              "value": "001409:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "NpcScanB",
+              "type": "object",
+              "value": "00140A:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "NpcScanC",
+              "type": "object",
+              "value": "00140B:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "NpcScanD",
+              "type": "object",
+              "value": "00140C:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "NpcTarget",
+              "type": "object",
+              "value": "001408:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "PlayerEnemyFaction",
+              "type": "object",
+              "value": "106C2F:Starfield.esm"
+            },
+            {
+              "name": "SFTA00",
+              "type": "object",
+              "value": "00492D:SFBGS003.esm"
+            },
+            {
+              "name": "ScannedAV",
+              "type": "object",
+              "value": "006796:SFBGS003.esm"
+            },
+            {
+              "name": "SpawnChance",
+              "type": "object",
+              "value": "001402:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "UCSecurity",
+              "type": "object",
+              "value": "052ADC:Starfield.esm"
+            },
+            {
+              "name": "WantedAliveAV",
+              "type": "object",
+              "value": "00578A:SFBGS003.esm"
+            }
+          ]
+        }
+      ],
+      "fragmentScript": null,
+      "fragments": [],
+      "stages": [],
+      "objectives": [],
+      "aliases": []
+    },
+    {
+      "kind": "Quest",
+      "editorId": "SkTr_Proto018_BountyAlive",
+      "formId": "001414",
+      "name": "SkTr WP-018 contract, wanted alive (dev only)",
+      "flags": [],
+      "priority": 50,
+      "questType": "None",
+      "scripts": [
+        {
+          "name": "SFBGS003_SQ_Bounty_QuestScript",
+          "properties": [
+            {
+              "name": "Aggression",
+              "type": "object",
+              "value": "0002BC:Starfield.esm"
+            },
+            {
+              "name": "AlwaysAlive",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "ArrestFurniture",
+              "type": "alias",
+              "value": {
+                "quest": "001414:SkTr_Proto_WP018.esm",
+                "alias": 1
+              }
+            },
+            {
+              "name": "BountyTargetAlias",
+              "type": "alias",
+              "value": {
+                "quest": "001414:SkTr_Proto_WP018.esm",
+                "alias": 0
+              }
+            },
+            {
+              "name": "BountyTargetLocation",
+              "type": "alias",
+              "value": {
+                "quest": "001414:SkTr_Proto_WP018.esm",
+                "alias": 4
+              }
+            },
+            {
+              "name": "Companion",
+              "type": "alias",
+              "value": {
+                "quest": "001414:SkTr_Proto_WP018.esm",
+                "alias": 3
+              }
+            },
+            {
+              "name": "Credits",
+              "type": "object",
+              "value": "00000F:Starfield.esm"
+            },
+            {
+              "name": "GuardAlias",
+              "type": "alias",
+              "value": {
+                "quest": "001414:SkTr_Proto_WP018.esm",
+                "alias": 2
+              }
+            },
+            {
+              "name": "NPCSitFloorCaptive_Kneeling",
+              "type": "object",
+              "value": "047707:Starfield.esm"
+            },
+            {
+              "name": "PlayerEnemyFaction",
+              "type": "object",
+              "value": "106C2F:Starfield.esm"
+            },
+            {
+              "name": "SFBGS003_Bounties_Total",
+              "type": "object",
+              "value": "001403:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "SFBGS003_BountyScanner_Timestamp",
+              "type": "object",
+              "value": "001404:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "SFBGS003_BountyWantedAliveAV",
+              "type": "object",
+              "value": "00578A:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_CooldownNextBounty",
+              "type": "object",
+              "value": "001405:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "SFBGS003_Global_BountySpawnChance",
+              "type": "object",
+              "value": "001402:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "SFBGS003_Keyword_WantedAlive",
+              "type": "object",
+              "value": "00F568:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_Keyword_WantedDead",
+              "type": "object",
+              "value": "00F566:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_SQ_BGS003_Actor_Flee_Keyword",
+              "type": "object",
+              "value": "000490:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_SQ_BGS003_Actor_Surrendered_Keyword",
+              "type": "object",
+              "value": "00BA6C:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_SQ_Bounty_AmountAV",
+              "type": "object",
+              "value": "00F56B:SFBGS003.esm"
+            }
+          ]
+        }
+      ],
+      "fragmentScript": null,
+      "fragments": [],
+      "stages": [
+        {
+          "index": 5,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 90,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 100,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 600,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 700,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 750,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 800,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 900,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 950,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 999,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        }
+      ],
+      "objectives": [],
+      "aliases": [
+        {
+          "type": "reference",
+          "id": 0,
+          "name": "BountyTarget",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 1,
+          "name": "ArrestFurniture",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 2,
+          "name": "Guard",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 3,
+          "name": "Companion",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "location",
+          "id": 4,
+          "name": "BountyTargetLocation",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        }
+      ]
+    },
+    {
+      "kind": "Quest",
+      "editorId": "SkTr_Proto018_BountyDead",
+      "formId": "001415",
+      "name": "SkTr WP-018 contract, wanted dead (dev only)",
+      "flags": [],
+      "priority": 50,
+      "questType": "None",
+      "scripts": [
+        {
+          "name": "SFBGS003_SQ_Bounty_QuestScript",
+          "properties": [
+            {
+              "name": "Aggression",
+              "type": "object",
+              "value": "0002BC:Starfield.esm"
+            },
+            {
+              "name": "AlwaysAlive",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "AlwaysDead",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "ArrestFurniture",
+              "type": "alias",
+              "value": {
+                "quest": "001415:SkTr_Proto_WP018.esm",
+                "alias": 1
+              }
+            },
+            {
+              "name": "BountyTargetAlias",
+              "type": "alias",
+              "value": {
+                "quest": "001415:SkTr_Proto_WP018.esm",
+                "alias": 0
+              }
+            },
+            {
+              "name": "BountyTargetLocation",
+              "type": "alias",
+              "value": {
+                "quest": "001415:SkTr_Proto_WP018.esm",
+                "alias": 4
+              }
+            },
+            {
+              "name": "Companion",
+              "type": "alias",
+              "value": {
+                "quest": "001415:SkTr_Proto_WP018.esm",
+                "alias": 3
+              }
+            },
+            {
+              "name": "Credits",
+              "type": "object",
+              "value": "00000F:Starfield.esm"
+            },
+            {
+              "name": "GuardAlias",
+              "type": "alias",
+              "value": {
+                "quest": "001415:SkTr_Proto_WP018.esm",
+                "alias": 2
+              }
+            },
+            {
+              "name": "NPCSitFloorCaptive_Kneeling",
+              "type": "object",
+              "value": "047707:Starfield.esm"
+            },
+            {
+              "name": "PlayerEnemyFaction",
+              "type": "object",
+              "value": "106C2F:Starfield.esm"
+            },
+            {
+              "name": "SFBGS003_Bounties_Total",
+              "type": "object",
+              "value": "001403:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "SFBGS003_BountyScanner_Timestamp",
+              "type": "object",
+              "value": "001404:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "SFBGS003_BountyWantedAliveAV",
+              "type": "object",
+              "value": "00578A:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_CooldownNextBounty",
+              "type": "object",
+              "value": "001405:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "SFBGS003_Global_BountySpawnChance",
+              "type": "object",
+              "value": "001402:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "SFBGS003_Keyword_WantedAlive",
+              "type": "object",
+              "value": "00F568:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_Keyword_WantedDead",
+              "type": "object",
+              "value": "00F566:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_SQ_BGS003_Actor_Flee_Keyword",
+              "type": "object",
+              "value": "000490:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_SQ_BGS003_Actor_Surrendered_Keyword",
+              "type": "object",
+              "value": "00BA6C:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_SQ_Bounty_AmountAV",
+              "type": "object",
+              "value": "00F56B:SFBGS003.esm"
+            }
+          ]
+        }
+      ],
+      "fragmentScript": null,
+      "fragments": [],
+      "stages": [
+        {
+          "index": 5,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 90,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 100,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 600,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 700,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 750,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 800,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 900,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 950,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 999,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        }
+      ],
+      "objectives": [],
+      "aliases": [
+        {
+          "type": "reference",
+          "id": 0,
+          "name": "BountyTarget",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 1,
+          "name": "ArrestFurniture",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 2,
+          "name": "Guard",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 3,
+          "name": "Companion",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "location",
+          "id": 4,
+          "name": "BountyTargetLocation",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        }
+      ]
+    },
+    {
+      "kind": "Quest",
+      "editorId": "SkTr_Proto018_BountyControl",
+      "formId": "001416",
+      "name": "SkTr WP-018 contract, wanted alive, killed (control) (dev only)",
+      "flags": [],
+      "priority": 50,
+      "questType": "None",
+      "scripts": [
+        {
+          "name": "SFBGS003_SQ_Bounty_QuestScript",
+          "properties": [
+            {
+              "name": "Aggression",
+              "type": "object",
+              "value": "0002BC:Starfield.esm"
+            },
+            {
+              "name": "AlwaysAlive",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "ArrestFurniture",
+              "type": "alias",
+              "value": {
+                "quest": "001416:SkTr_Proto_WP018.esm",
+                "alias": 1
+              }
+            },
+            {
+              "name": "BountyTargetAlias",
+              "type": "alias",
+              "value": {
+                "quest": "001416:SkTr_Proto_WP018.esm",
+                "alias": 0
+              }
+            },
+            {
+              "name": "BountyTargetLocation",
+              "type": "alias",
+              "value": {
+                "quest": "001416:SkTr_Proto_WP018.esm",
+                "alias": 4
+              }
+            },
+            {
+              "name": "Companion",
+              "type": "alias",
+              "value": {
+                "quest": "001416:SkTr_Proto_WP018.esm",
+                "alias": 3
+              }
+            },
+            {
+              "name": "Credits",
+              "type": "object",
+              "value": "00000F:Starfield.esm"
+            },
+            {
+              "name": "GuardAlias",
+              "type": "alias",
+              "value": {
+                "quest": "001416:SkTr_Proto_WP018.esm",
+                "alias": 2
+              }
+            },
+            {
+              "name": "NPCSitFloorCaptive_Kneeling",
+              "type": "object",
+              "value": "047707:Starfield.esm"
+            },
+            {
+              "name": "PlayerEnemyFaction",
+              "type": "object",
+              "value": "106C2F:Starfield.esm"
+            },
+            {
+              "name": "SFBGS003_Bounties_Total",
+              "type": "object",
+              "value": "001403:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "SFBGS003_BountyScanner_Timestamp",
+              "type": "object",
+              "value": "001404:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "SFBGS003_BountyWantedAliveAV",
+              "type": "object",
+              "value": "00578A:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_CooldownNextBounty",
+              "type": "object",
+              "value": "001405:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "SFBGS003_Global_BountySpawnChance",
+              "type": "object",
+              "value": "001402:SkTr_Proto_WP018.esm"
+            },
+            {
+              "name": "SFBGS003_Keyword_WantedAlive",
+              "type": "object",
+              "value": "00F568:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_Keyword_WantedDead",
+              "type": "object",
+              "value": "00F566:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_SQ_BGS003_Actor_Flee_Keyword",
+              "type": "object",
+              "value": "000490:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_SQ_BGS003_Actor_Surrendered_Keyword",
+              "type": "object",
+              "value": "00BA6C:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_SQ_Bounty_AmountAV",
+              "type": "object",
+              "value": "00F56B:SFBGS003.esm"
+            }
+          ]
+        }
+      ],
+      "fragmentScript": null,
+      "fragments": [],
+      "stages": [
+        {
+          "index": 5,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 90,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 100,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 600,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 700,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 750,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 800,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 900,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 950,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        },
+        {
+          "index": 999,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": null
+            }
+          ]
+        }
+      ],
+      "objectives": [],
+      "aliases": [
+        {
+          "type": "reference",
+          "id": 0,
+          "name": "BountyTarget",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 1,
+          "name": "ArrestFurniture",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 2,
+          "name": "Guard",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 3,
+          "name": "Companion",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "location",
+          "id": 4,
+          "name": "BountyTargetLocation",
+          "flags": [
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        }
+      ]
+    }
+  ]
+}

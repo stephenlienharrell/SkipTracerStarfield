@@ -75,8 +75,12 @@ Gates: B3, B3c
 ```
 node tools\gates\wp-018\check-vanilla-keys.mjs --data "E:\SkipTracerDev\Stock Game\Data" --out tests\gates\WP-018\evidence\vanilla-keys-bor.txt
 ```
-`VANILLA KEYS CONFIRMED keys=18 refs_skipped=2`. A key with another EditorID or no record is reported as found; do not
-change the list or the spec: report it (the session would then test a wrong form). Gates: B4
+`VANILLA KEYS CONFIRMED keys=17 engine=1 refs_skipped=2` (b22 found that Aggression 0002BC has no record in
+Starfield.esm: it is an engine value, used so by 213 vanilla records, and it resolved in the session; it is now on the
+explicit list `tests\gates\WP-018\vanilla\engine-values.txt` with that source and is reported as an `ENGINE` line).
+A key with another EditorID, or with no record and not on that list, is reported as found; do not change the lists or
+the spec: report it (the session would then test a wrong form). After b22 only this step (and C2's gate check) needs
+re-running for B4: it is windowless and reads nothing else. Gates: B4
 
 ### A5 Compile the harness (the build's compiler; flags and vanilla imports from E:\SkipTracerDev\build.config.json)
 ```

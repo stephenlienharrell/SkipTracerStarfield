@@ -1,0 +1,18 @@
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\pc\sktr_game.py run --id wp018-sec --profile SkTr-dev --user-log SkTr_Harness018 --done "SKTR\|DONE\|H018\|mode=sec " --timeout 1500 --out E:\SkipTracerDev\repo\tests\gates\WP-018\evidence\session-sec --bat-line "coc NewAtlantisSpaceport" --mod SkTr-Proto-WP018 --plugin SkTr_Proto_WP018.esm --ini Papyrus:bEnableLogging=1 --ini Papyrus:bEnableTrace=1 --ini Papyrus:bLoadDebugInformation=1 --ini General:bAlwaysActive=1 --ini General:bPauseOnAltTab=0
+EXIT=0
+mod organizer done
+bat=coc NewAtlantisSpaceport
+command=E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run -e "Starfield (dev)"
+started_utc=2026-12-21T01:24:30.520Z
+game_started_s=2.3
+done_seen_s=556.8
+game_exit_s=559.2
+finished_utc=2026-12-21T01:33:50.596Z
+exit_reason=SELF
+log_done=1
+log_pass=0
+log_fail=0
+restored_utc=2026-12-21T01:33:50.657Z
+restore_ok=yes
+overwrite_after=EMPTY
+EXIT_REASON=SELF

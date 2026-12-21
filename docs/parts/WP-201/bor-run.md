@@ -1,6 +1,6 @@
 # WP-201 on bor: the run for leaf-wp-201.2
 
-Written by leaf-wp-201.1 (cloud, 2026-12-20). Ledger: `tests/gates/WP-201/leaf-wp-201.2.md`. Every command runs in
+Written by leaf-wp-201.1 (cloud, 2026-12-20), revised 2026-12-21 after b22. Ledger: `tests/gates/WP-201/leaf-wp-201.2.md`. Every command runs in
 **cmd.exe** from `E:\SkipTracerDev\repo`, Python only through `.venv\Scripts\python.exe`.
 Part A and Part C are windowless (Stephen may use the PC). Part B is **one** game session of about 15-20 minutes that
 quits itself; it runs **only after Stephen says "PC free"**. Nothing here starts the Creation Kit or SF1Edit, and no
@@ -12,6 +12,27 @@ Rules: binaries never enter git (only hashes); `Starfield.esm` is only read; MO2
 only for the session (sktr_game.py turns it on and restores the lists); every gate's evidence is under
 `tests\gates\WP-201\evidence\`. Gate-check output goes into the repo only through the redacting wrapper (C2).
 
+## b23: what to re-run after b22 (2026-12-21)
+
+b22 (commit 9905111) answered Partial: the generated timer-only scene never played (0/50), everything else was clean.
+The cloud then changed the generator's scene writer (an actor bound to a quest alias, ALID + FNAM on the timer action,
+WNAM on the phase: the vanilla shape b22 measured), the test plugin spec (alias 2 = the player in each test quest,
+bound as the scene's actor) and the session checks (words compared without case; a Start() before the quest had
+stopped is flagged). The scripts did not change. Re-run, in this order:
+
+- **Part A in full** (A0-A5, windowless): A1 because the C# source changed (B1 needs Windows evidence of the new
+  source), A2 because the plugin changes (new hash), A3 because B3/B4/B4c changed (B4c is now a real gate: missing and
+  extra must both be none), A4 and A5 because the deploy must hold the new plugin (A4 recompiles the same six scripts;
+  it is quick and keeps compile.json beside the new build).
+- **Part B** (one session, PC free).
+- **Part C** in full (C1-C3).
+
+Expected changes from b22: B1 `facts=4`; B3 `SCENES VANILLA-SHAPED count=5`; B4 `SCENE STATS RECORDED scenes=7613
+timerScenes=<n> timerActions=<k>` (b22 counted 856 timer actions); B4c `SCENE LAYOUT MATCHED scenes=5 ... missing=none
+extra=none`; B8 `... quick=20`; the quick row of the table now reads (b22's log, re-read: accepted 20/20, 5 not set up).
+If B4c prints `FAIL SCENE LAYOUT DIFFERS`, keep going (the session still answers whether the scene plays) and report
+the `missing=` and `extra=` lists and the `VALUE` lines of `scene-compare.txt`.
+
 ## What the session tests
 
 The question (MASTER-PLAN WP-201): does a repeatable quest holding an alias, a timer, a remote registration and a
@@ -22,10 +43,12 @@ two identical encounter quests used in turn); `docs\parts\WP-201\gate-results.md
 The test plugin (`tests\gates\WP-201\bor\proto\records\`, FormIDs 001600-00160B of the WP-201 block) holds:
 `SkTr_Proto201_Raw` (set up in OnQuestInit, plain Stop/Start, no stages: what Stop leaves behind),
 `SkTr_Proto201_Routine` (the start routine), `SkTr_Proto201_Quick` (Start right after Stop), `SkTr_Proto201_EncA` and
-`SkTr_Proto201_EncB` (the fallback pair and the busy-hunter case), each with two aliases, a timer, a remote
-`OnStageSet` registration on the beacon quest and a timer-only scene; the beacon quest `SkTr_Proto201_Beacon` (stages
+`SkTr_Proto201_EncB` (the fallback pair and the busy-hunter case), each with its aliases (Hold, the routine quests also
+Spot, and since b23 alias 2 = the player as the scene's actor), a timer, a remote `OnStageSet` registration on the
+beacon quest and a scene (one actor, one phase, one 3600 s timer action bound to the actor); the beacon quest `SkTr_Proto201_Beacon` (stages
 1-400, the harness sets one per ping) and the harness quest `SkTr_Proto201_Harness` (start-game enabled). The scenes
 are the first the records generator writes (`allowSceneProbe`, test config only); B3/B4/B4c look at their bytes.
+b22 showed the first, timer-only shape never plays and no vanilla scene has it; b23 tests the vanilla shape.
 
 Expected numbers when all is well: B8 `cycles=50 complete=50`, B9 `cycles=50 failed=0`, B10 `cases=3 after=ok`,
 B11 `cycles=20 passed=20`, B12 `ANSWER RECORDED Yes routine=50/50 forced=clean pair=20/20`. B9 or B10 may fail: that
@@ -51,9 +74,11 @@ node tools\gates\wp-201\check-dotnet-scene.mjs --evidence tests\gates\WP-201\fix
 node tools\gates\wp-141\records\check-dotnet-evidence.mjs --evidence tests\gates\WP-141\records\evidence\dotnet-test.json --root tools\records
 ```
 The first rewrites `tests\gates\WP-141\records\evidence\dotnet-test.json` on this PC (the cloud copy says Linux, so B1
-fails until this runs). Then `DOTNET SCENE TESTS PASSED facts=3`, `DOTNET SCENE CONTROL FLAGGED ...`,
+fails until this runs). Then `DOTNET SCENE TESTS PASSED facts=4`, `DOTNET SCENE CONTROL FLAGGED ...`,
 `RECORDS DOTNET TESTS PASSED`. If a test fails, stop and report the `testTail` of the JSON (most likely
-`TimerSceneIsWrittenInItsQuestsChildGroup`, which names the subrecord order Mutagen wrote). Gates: B1, B1c, B13
+`TimerSceneIsWrittenInItsQuestsChildGroup`, which names the subrecord order Mutagen wrote; the cloud run of 2026-12-21
+wrote `EDID FNAM HNAM NAM0 NEXT NEXT WNAM HNAM ALID LNAM DNAM ANAM NAM0 ALID INAM FNAM SNAM ENAM SNAM TNAM ANAM PNAM
+INAM`). Gates: B1, B1c, B13
 
 ### A2 Build the test plugin (frozen lock, no game data)
 ```
@@ -67,13 +92,15 @@ same spec printed `BUILD OK` with 12 records. If the generator refuses the spec,
 
 ### A3 Scene bytes: ours, then vanilla (Starfield.esm read-only)
 ```
-node tools\gates\wp-201\scene-layout.mjs --plugin E:\SkipTracerDev\scratch\WP201\out\SkTr_Proto_WP201.esm --expect-sha256-file tests\gates\WP-201\proto\SkTr_Proto_WP201.esm.sha256 --min-scenes 5 --timer-only --out tests\gates\WP-201\evidence\proto-scenes.txt
+node tools\gates\wp-201\scene-layout.mjs --plugin E:\SkipTracerDev\scratch\WP201\out\SkTr_Proto_WP201.esm --expect-sha256-file tests\gates\WP-201\proto\SkTr_Proto_WP201.esm.sha256 --min-scenes 5 --vanilla-shaped --out tests\gates\WP-201\evidence\proto-scenes.txt
 node tools\gates\wp-201\scene-layout.mjs --plugin "E:\SkipTracerDev\Stock Game\Data\Starfield.esm" --stats --out tests\gates\WP-201\evidence\vanilla-scene-stats.json
 node tools\gates\wp-201\scene-layout.mjs --plugin E:\SkipTracerDev\scratch\WP201\out\SkTr_Proto_WP201.esm --compare tests\gates\WP-201\evidence\vanilla-scene-stats.json --out tests\gates\WP-201\evidence\scene-compare.txt
 ```
-Expect `SCENES LISTED count=5`, `SCENE STATS RECORDED scenes=<n> timerOnly=<k>` (k at least 1) and
-`SCENE LAYOUT COMPARED scenes=5 ... missing=<list or none> extra=<list or none>`. A non-empty `missing` list is a fact
-for the report (it may explain a scene that does not play in B1), not a stop. Gates: B3, B4, B4c
+Expect `SCENES VANILLA-SHAPED count=5`, `SCENE STATS RECORDED scenes=<n> timerScenes=<k> timerActions=<m>` (k at
+least 1; the stats now cover every vanilla scene that holds a timer action, not only timer-only ones, of which there
+are none) and `SCENE LAYOUT MATCHED scenes=5 vanillaTimerScenes=<k> missing=none extra=none`. A `FAIL SCENE LAYOUT
+DIFFERS` line is reported with its lists and the `VALUE` lines (our value beside vanilla's most common ones), not a
+stop: the session still runs. Gates: B3, B4, B4c
 
 ### A4 Compile the six scripts (flags and vanilla imports from E:\SkipTracerDev\build.config.json)
 ```
@@ -118,13 +145,19 @@ node tools\gates\wp-201\check-session.mjs --log tests\gates\WP-201\evidence\sess
 node tools\gates\wp-201\check-session.mjs --log tests\gates\WP-201\evidence\session\SkTr_Harness201.user.log --pair --out tests\gates\WP-201\evidence\pair-result.txt
 node tools\gates\wp-201\record-answer.mjs
 ```
-Expect `BEHAVIOUR TABLE RECORDED cycles=50 complete=50`, `START ROUTINE OK cycles=50 failed=0`,
+Then the case control (the game folds equal string literals to one case, b22: QUICK and Quick):
+```
+node tools\gates\wp-201\check-session.mjs --log tests\gates\WP-201\evidence\session\SkTr_Harness201.user.log --table --mutate fold-case --same-unmutated
+node tools\gates\wp-201\check-session.mjs --log tests\gates\WP-201\evidence\session\SkTr_Harness201.user.log --pair --mutate fold-case --same-unmutated
+```
+Expect `BEHAVIOUR TABLE RECORDED cycles=50 complete=50 quick=20`, `START ROUTINE OK cycles=50 failed=0`,
 `FORCED FAILURES CLEAN cases=3 after=ok`, `PAIR RECORDED cycles=20 passed=<k>` and
 `ANSWER RECORDED <Yes|Partial|No> routine=<k>/50 forced=<clean|not clean> pair=<k>/20`. The routine and forced
 checks may fail (one line per failed cycle): that is the result, keep going to `record-answer.mjs`, which writes
 `tests\gates\WP-201\evidence\answer.json` and the answer and table into `docs\parts\WP-201\gate-results.md`. Do not
 edit the evidence. If a log line format surprises a checker (a cast printing differently), report the line, do not
-change the checker. Gates: B8, B9, B9c, B9d, B10, B10c, B11, B12
+change the checker. The two case commands print `TABLE SAME UNDER fold-case ...` and `PAIR SAME UNDER fold-case ...`.
+Gates: B8, B8c, B9, B9c, B9d, B10, B10c, B11, B12
 
 ### C2 Gate check (through the redacting wrapper: the repo is public)
 ```
@@ -154,7 +187,9 @@ while he uses the PC. No Creation Kit step.
   repeatable-quest scenes in the CK (WP-205 harvest route)? (answer Partial)
 - B9 fails on timers, registrations or aliases left behind: use the fallback, two identical encounter quests used in
   turn (B11 shows whether it holds), or add a settle wait after `IsStopped()` before `Start()`?
-- `Start()` right after `Stop()` is accepted while the quest is still stopping (quick block): should every director
-  wait for `IsStopped()` (the routine already does), and is that a rule for docs/save-rules.md?
+- `Start()` right after `Stop()` is accepted while the quest is still stopping (b22: accepted 20/20, 5 of 20 not set
+  up for the new request): recorded as save rule L11 in `docs/parts/WP-201/save-rules.md` (wait for `IsStopped()`
+  first; the routine and the pair path do, and the routine check now flags a start made before the stop).
+- The vanilla-shaped scene still never plays (b23): put repeatable-quest scenes in the CK (WP-205 harvest route)?
 - B10 fails (a forced skip leaves the quest running or something placed): may the skip path call `Stop()` directly
   instead of asking for the cleanup stage?

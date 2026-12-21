@@ -126,7 +126,7 @@ Expect `BEHAVIOUR TABLE RECORDED cycles=50 complete=50`, `START ROUTINE OK cycle
 checks may fail (one line per failed cycle): that is the result, keep going to `record-answer.mjs`, which writes
 `tests\gates\WP-201\evidence\answer.json` and the answer and table into `docs\parts\WP-201\gate-results.md`. Do not
 edit the evidence. If a log line format surprises a checker (a cast printing differently), report the line, do not
-change the checker. Gates: B8, B9, B9c, B9d, B10, B10c, B11, B12
+change the checker. Gates: B8, B8c, B9, B9c, B9d, B10, B10c, B11, B12
 
 ### C2 Gate check (through the redacting wrapper: the repo is public)
 ```

@@ -33,7 +33,7 @@ harness's own listener count (a ping that reached nobody says nothing).
 | Timer (StartTimer, re-armed in OnTimer) | still ticking after the stop: 50/50 | ticking after the start: 50/50 | ticked after the stop: 0; did not tick: 0; stale events during a run: 0 |
 | Remote registration (Beacon.OnStageSet) | a ping is still handled after the stop: 50/50 (pings the control saw) | handled per ping after the restart: once 50, twice or more 0, never 0 (of 50) | handled after the cleanup request or the stop: 1; not once per ping: 0 |
 | Reference alias | still filled after the stop: 0/50 | still filled when OnQuestInit ran: 0/49 | filled after the stop: 1; wrong or empty in a run: 0 |
-| Scene (timer-only, 3600 s) | still playing after the stop: 0/50 | playing after the start: 50/50 | not playing in a run: 0; playing after the stop: 1 |
+| Scene (one actor, one timer action, 3600 s) | still playing after the stop: 0/50 | playing after the start: 50/50 | not playing in a run: 0; playing after the stop: 1 |
 | Start() right after Stop() (quick, 20 cycles) | IsStopping right after Stop(): 20/20; already stopped: 0/20 | refused (false): 20; accepted and set up: 0; accepted but not set up for the new request: 0 | the routine waits for IsStopped() before Start() |
 <!-- WP201-TABLE-END -->
 

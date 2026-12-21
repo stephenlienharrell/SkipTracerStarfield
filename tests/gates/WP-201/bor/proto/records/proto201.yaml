@@ -6,7 +6,11 @@
 # Test quests (not start-game enabled; the harness starts and stops each). Each holds the four things WP-201 asks
 # about: a reference alias (ID 0 Hold; the routine quests also ID 1 Spot, the spawn marker), a repeating timer, a remote
 # registration (SkTr_Proto201_Beacon.OnStageSet) and a scene (one phase, one 3600 s timer action; it plays until it is
-# stopped). Script SkTr_Proto201_Life, mode by the Routine property:
+# stopped). b22: the timer-only scene never played and no vanilla scene is timer-only (0 of 7613); every vanilla timer
+# action holds ALID and FNAM and every vanilla phase WNAM. So each scene now has one actor, alias ID 2 <Tag>_Actor (the
+# player: forced reference 000014:Starfield.esm PlayerRef, the anchor=[Actor < (00000014)>] of the b22 log), the timer
+# action is bound to it (ALID 2) with FNAM 0, and the phase holds WNAM 350 (the editor width; editor-only). The actor's
+# behaviour flags are the four Pause flags (a pause keeps IsPlaying() true; no End flag can end the scene early). Script SkTr_Proto201_Life, mode by the Routine property:
 #   SkTr_Proto201_Raw      Routine false: set up in OnQuestInit, no startup/shutdown stage, no handler guard
 #   SkTr_Proto201_Routine  Routine true: stage 0 RunOnStart -> OnStartup() (ResetState first, then Setup), stage 900
 #                          cleanup -> OnCleanup() (Stop()), stage 1000 RunOnStop -> OnShutdown()
@@ -37,12 +41,15 @@ records:
           - {name: TickSeconds, type: float, value: 0.25}
     aliases:
       - {id: 0, name: P201_Raw_Hold, flags: [Optional]}
+      - {id: 2, name: P201_Raw_Actor, forcedReference: "000014:Starfield.esm"}
     scenes:
       - editorId: SkTr_Proto201_Raw_Scene
+        actors:
+          - {alias: P201_Raw_Actor, behaviorFlags: [CombatPause, DeathPause, DialoguePause, ObsComPause]}
         phases:
-          - {name: Hold}
+          - {name: Hold, editorWidth: 350}
         actions:
-          - {type: timer, index: 1, name: Hold, startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
+          - {type: timer, index: 1, name: Hold, alias: P201_Raw_Actor, flags: [], startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
   - kind: Quest
     editorId: SkTr_Proto201_Routine
     name: SkTr WP-201 routine lifecycle quest (dev only)
@@ -65,12 +72,15 @@ records:
     aliases:
       - {id: 0, name: P201_Routine_Hold, flags: [Optional]}
       - {id: 1, name: P201_Routine_Spot, flags: [Optional]}
+      - {id: 2, name: P201_Routine_Actor, forcedReference: "000014:Starfield.esm"}
     scenes:
       - editorId: SkTr_Proto201_Routine_Scene
+        actors:
+          - {alias: P201_Routine_Actor, behaviorFlags: [CombatPause, DeathPause, DialoguePause, ObsComPause]}
         phases:
-          - {name: Hold}
+          - {name: Hold, editorWidth: 350}
         actions:
-          - {type: timer, index: 1, name: Hold, startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
+          - {type: timer, index: 1, name: Hold, alias: P201_Routine_Actor, flags: [], startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
   - kind: Quest
     editorId: SkTr_Proto201_Quick
     name: SkTr WP-201 stop then start at once (dev only)
@@ -93,12 +103,15 @@ records:
     aliases:
       - {id: 0, name: P201_Quick_Hold, flags: [Optional]}
       - {id: 1, name: P201_Quick_Spot, flags: [Optional]}
+      - {id: 2, name: P201_Quick_Actor, forcedReference: "000014:Starfield.esm"}
     scenes:
       - editorId: SkTr_Proto201_Quick_Scene
+        actors:
+          - {alias: P201_Quick_Actor, behaviorFlags: [CombatPause, DeathPause, DialoguePause, ObsComPause]}
         phases:
-          - {name: Hold}
+          - {name: Hold, editorWidth: 350}
         actions:
-          - {type: timer, index: 1, name: Hold, startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
+          - {type: timer, index: 1, name: Hold, alias: P201_Quick_Actor, flags: [], startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
   - kind: Quest
     editorId: SkTr_Proto201_EncA
     name: SkTr WP-201 encounter A (dev only)
@@ -122,12 +135,15 @@ records:
     aliases:
       - {id: 0, name: P201_EncA_Hold, flags: [Optional]}
       - {id: 1, name: P201_EncA_Spot, flags: [Optional]}
+      - {id: 2, name: P201_EncA_Actor, forcedReference: "000014:Starfield.esm"}
     scenes:
       - editorId: SkTr_Proto201_EncA_Scene
+        actors:
+          - {alias: P201_EncA_Actor, behaviorFlags: [CombatPause, DeathPause, DialoguePause, ObsComPause]}
         phases:
-          - {name: Hold}
+          - {name: Hold, editorWidth: 350}
         actions:
-          - {type: timer, index: 1, name: Hold, startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
+          - {type: timer, index: 1, name: Hold, alias: P201_EncA_Actor, flags: [], startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
   - kind: Quest
     editorId: SkTr_Proto201_EncB
     name: SkTr WP-201 encounter B (dev only)
@@ -151,12 +167,15 @@ records:
     aliases:
       - {id: 0, name: P201_EncB_Hold, flags: [Optional]}
       - {id: 1, name: P201_EncB_Spot, flags: [Optional]}
+      - {id: 2, name: P201_EncB_Actor, forcedReference: "000014:Starfield.esm"}
     scenes:
       - editorId: SkTr_Proto201_EncB_Scene
+        actors:
+          - {alias: P201_EncB_Actor, behaviorFlags: [CombatPause, DeathPause, DialoguePause, ObsComPause]}
         phases:
-          - {name: Hold}
+          - {name: Hold, editorWidth: 350}
         actions:
-          - {type: timer, index: 1, name: Hold, startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
+          - {type: timer, index: 1, name: Hold, alias: P201_EncB_Actor, flags: [], startPhase: 0, endPhase: 0, minSeconds: 3600.0, maxSeconds: 3600.0}
   - kind: Quest
     editorId: SkTr_Proto201_Harness
     name: SkTr WP-201 harness (dev only)

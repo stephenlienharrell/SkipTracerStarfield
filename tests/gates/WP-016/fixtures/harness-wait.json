@@ -1,0 +1,1 @@
+{"note": "positive control for check-harness.mjs: a plain Utility.Wait, which stops while a vanilla message box is open", "file": "psc", "find": "\t\tUtility.WaitMenuPause(0.5)\n\t\twaited += 0.5\n\tEndWhile\n\tLine(\"SKTR|H016|ready", "replace": "\t\tUtility.Wait(0.5)\n\t\twaited += 0.5\n\tEndWhile\n\tLine(\"SKTR|H016|ready"}

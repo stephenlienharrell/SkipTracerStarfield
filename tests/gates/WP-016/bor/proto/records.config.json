@@ -1,0 +1,28 @@
+{
+ "format": "sktr-records-config/1",
+ "note": "WP-016 throwaway test plugin SkTr_Proto_WP016 (leaf-wp-016.2; MASTER-PLAN section 1.1 rule 4: built only on bor, in its own MO2 mod SkTr-Proto-WP016, enabled only for the WP-016 session, never shipped): the harness quest only. The ship records (an AVIF, two module copies, three ship copies) are added after this build by tests/gates/WP-016/bor/shiptool from ships.json. FormIDs only from the WP-016 block 001200-0012FF: 001200-00120F for the generator, 001210-0012FF for the ship tool. Masters: Starfield.esm only.",
+ "plugin": "SkTr_Proto_WP016.esp",
+ "esm": "SkTr_Proto_WP016.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "tests/gates/WP-016/bor/proto/records",
+ "lockFile": "tests/gates/WP-016/bor/proto/formids.lock.json",
+ "outDir": "tools/records/out/proto016",
+ "allowedMasters": {
+  "Starfield.esm": "Full"
+ },
+ "firstFormId": "001200",
+ "lastFormId": "00120F",
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {
+  "version": "0.41.0",
+  "package": "Spriggit.Yaml.Starfield",
+  "exportDir": "tools/records/out/proto016/spriggit"
+ },
+ "bor": {
+  "note": "Defaults for Stephen's PC (MASTER-PLAN section 2.11 layout). Override any of them with the matching command-line option or SKTR_* environment variable.",
+  "gameData": "E:\\SkipTracerDev\\Stock Game\\Data",
+  "dotnetRoot": "E:\\SkipTracerDev\\Tools\\dotnet",
+  "spriggitCli": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "format": "sktr-wp016-ships/1",
+ "note": "WP-016 ship records of the throwaway plugin SkTr_Proto_WP016.esm (leaf-wp-016.2; never shipped). Added by tests/gates/WP-016/bor/shiptool (Mutagen 0.54.4) after the records generator built the harness quest. Vanilla FormKeys and EditorIDs from research/xedit-lookups (README section 2, 2_mantis_full_dumps.txt, 2_mantis_condition_forms.txt, 3_legendary_ships.csv, raw/dumps.txt.gz); every one is re-checked against the game's own masters on bor (facts).",
+ "plugin": "SkTr_Proto_WP016.esm",
+ "sources": ["Starfield.esm", "BlueprintShips-Starfield.esm"],
+ "allowedMasters": ["Starfield.esm"],
+ "block": ["001200", "0012FF"],
+ "facts": [
+  {"formKey": "057F53:Starfield.esm", "sig": "AVIF", "editorId": "MS04_MantisShip_PartCount"},
+  {"formKey": "057F54:Starfield.esm", "sig": "CNDF", "editorId": "MS04_Player_MantisCheck"},
+  {"formKey": "0C55B1:Starfield.esm", "sig": "AVIF", "editorId": "SpaceshipRegistration"},
+  {"formKey": "278988:Starfield.esm", "sig": "AVIF", "editorId": "SpaceshipEnginePartMaxForwardSpeed"},
+  {"formKey": "02CC6C:Starfield.esm", "sig": "GBFM", "editorId": "MantisShip_Template"},
+  {"formKey": "054511:Starfield.esm", "sig": "GBFM", "editorId": "SE_ZW15LegendaryEclipticShipBuilt_Template"},
+  {"formKey": "26512F:Starfield.esm", "sig": "GBFM", "editorId": "SMS_CargoShielded_Sextant_100CM_Ballast"}
+ ],
+ "records": [
+  {"op": "copyAvif", "editorId": "SkTr_Proto016_ModuleAV", "formId": "001210", "from": "057F53:Starfield.esm", "name": "SkTr Proto016 module AV",
+   "note": "a plain counter actor value of our own (copied from the vanilla Mantis counter so its flags are those of a working ship AV); stands in for the jammer/transponder AV of F-16/F-59"},
+  {"op": "copyModule", "editorId": "SkTr_Proto016_ModTestAV", "formId": "001211", "from": "26512F:Starfield.esm", "name": "SkTr Proto016 test module (own AV)",
+   "setProperties": [{"av": "SkTr_Proto016_ModuleAV", "value": 1.0}],
+   "note": "G-22: the shielded cargo hold of the Razorleaf with our AV = 1 added to its property sheet"},
+  {"op": "copyModule", "editorId": "SkTr_Proto016_ModMantis", "formId": "001212", "from": "26512F:Starfield.esm", "name": "SkTr Proto016 test module (Mantis AV)",
+   "setProperties": [{"av": "057F53:Starfield.esm", "value": 1.0}],
+   "note": "F-59 transponder: the same hold with the vanilla MS04_MantisShip_PartCount = 1"},
+  {"op": "copyShip", "editorId": "SkTr_Proto016_ShipPlain", "formId": "001213", "from": "02CC6C:Starfield.esm", "name": "SkTr Proto016 ship plain",
+   "removeProperties": ["057F53:Starfield.esm"],
+   "note": "control: the Razorleaf without its ship-level Mantis AV and with no part of ours; must read 0 for both AVs"},
+  {"op": "copyShip", "editorId": "SkTr_Proto016_ShipModAV", "formId": "001214", "from": "02CC6C:Starfield.esm", "name": "SkTr Proto016 ship with own-AV module",
+   "removeProperties": ["057F53:Starfield.esm"],
+   "swapPart": {"from": "26512F:Starfield.esm", "to": "SkTr_Proto016_ModTestAV", "count": 1}},
+  {"op": "copyShip", "editorId": "SkTr_Proto016_ShipModMantis", "formId": "001215", "from": "02CC6C:Starfield.esm", "name": "SkTr Proto016 ship with Mantis-AV module",
+   "removeProperties": ["057F53:Starfield.esm"],
+   "swapPart": {"from": "26512F:Starfield.esm", "to": "SkTr_Proto016_ModMantis", "count": 1}}
+ ]
+}

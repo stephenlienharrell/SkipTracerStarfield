@@ -1,0 +1,89 @@
+{
+ "format": "sktr-wp016-facts/1",
+ "note": "Vanilla records the WP-016 harness and ship tool use. Each row cites the research lookup (read-only SF1Edit pass, research/xedit-lookups/ in project files) by file and line with the exact text found there; tools/gates/wp-016/check-facts.mjs re-reads those lines (--research), and the ship tool re-checks FormKey, signature and EditorID against the game's own masters on bor (ships.json facts).",
+ "rows": [
+  {
+   "formKey": "057F53:Starfield.esm",
+   "sig": "AVIF",
+   "editorId": "MS04_MantisShip_PartCount",
+   "use": "the Mantis marker AV (G-03, F-59)",
+   "source": "xedit-lookups/2_mantis_records.csv",
+   "line": 37,
+   "quote": "AVIF,MS04_MantisShip_PartCount,00057F53,,Starfield.esm,Starfield.esm,"
+  },
+  {
+   "formKey": "057F54:Starfield.esm",
+   "sig": "CNDF",
+   "editorId": "MS04_Player_MantisCheck",
+   "use": "vanilla condition form: the AV >= 1 on the Player Home Ship or on PlayerRef",
+   "source": "xedit-lookups/2_mantis_condition_forms.txt",
+   "line": 703,
+   "quote": "==== CNDF MS04_Player_MantisCheck [00057F54] \"\" (Starfield.esm -> Starfield.esm)"
+  },
+  {
+   "formKey": "057F54:Starfield.esm",
+   "sig": "CNDF",
+   "editorId": "MS04_Player_MantisCheck",
+   "use": "its first condition runs on the Player Home Ship",
+   "source": "xedit-lookups/2_mantis_condition_forms.txt",
+   "line": 724,
+   "quote": "        Run On = Player Home Ship",
+   "header": 703
+  },
+  {
+   "formKey": "0C55B1:Starfield.esm",
+   "sig": "AVIF",
+   "editorId": "SpaceshipRegistration",
+   "use": "registered (1) or not (0) (G-21)",
+   "source": "xedit-lookups/raw/dumps.txt.gz",
+   "line": 92215,
+   "quote": "                    FormID = SpaceshipRegistration [AVIF:000C55B1]   -> AVIF SpaceshipRegistration [000C55B1]"
+  },
+  {
+   "formKey": "278988:Starfield.esm",
+   "sig": "AVIF",
+   "editorId": "SpaceshipEnginePartMaxForwardSpeed",
+   "use": "design max speed (G-05 context)",
+   "source": "xedit-lookups/raw/dumps.txt.gz",
+   "line": 303665,
+   "quote": "            Actor Value = SpaceshipEnginePartMaxForwardSpeed \"Max Speed\" [AVIF:00278988]   -> AVIF SpaceshipEnginePartMaxForwardSpeed [00278988]"
+  },
+  {
+   "formKey": "02CC6C:Starfield.esm",
+   "sig": "GBFM",
+   "editorId": "MantisShip_Template",
+   "use": "the Razorleaf (winning record in BlueprintShips-Starfield.esm)",
+   "source": "xedit-lookups/2_mantis_full_dumps.txt",
+   "line": 9599,
+   "quote": "==== GBFM MantisShip_Template [0002CC6C] \"Razorleaf\" (Starfield.esm -> BlueprintShips-Starfield.esm)"
+  },
+  {
+   "formKey": "02CC6C:Starfield.esm",
+   "sig": "GBFM",
+   "editorId": "MantisShip_Template",
+   "use": "its ship-level property sheet carries the Mantis AV (removed in our copies)",
+   "source": "xedit-lookups/2_mantis_full_dumps.txt",
+   "line": 10440,
+   "quote": "            Actor Value = MS04_MantisShip_PartCount [AVIF:00057F53]   -> AVIF MS04_MantisShip_PartCount [00057F53]",
+   "header": 9599
+  },
+  {
+   "formKey": "26512F:Starfield.esm",
+   "sig": "GBFM",
+   "editorId": "SMS_CargoShielded_Sextant_100CM_Ballast",
+   "use": "a Razorleaf blueprint part (once), copied as our test module",
+   "source": "xedit-lookups/2_mantis_full_dumps.txt",
+   "line": 10713,
+   "quote": "            Base Item = SMS_CargoShielded_Sextant_100CM_Ballast [GBFM:0026512F]   -> GBFM SMS_CargoShielded_Sextant_100CM_Ballast [0026512F]"
+  },
+  {
+   "formKey": "054511:Starfield.esm",
+   "sig": "GBFM",
+   "editorId": "SE_ZW15LegendaryEclipticShipBuilt_Template",
+   "use": "a vanilla ship that is not the Mantis (G-03 control)",
+   "source": "xedit-lookups/3_legendary_ships.csv",
+   "line": 2,
+   "quote": "GBFM,SE_ZW15LegendaryEclipticShipBuilt_Template,00054511,Ecliptic Battleship Camulus,Starfield.esm,BlueprintShips-Starfield.esm,"
+  }
+ ]
+}

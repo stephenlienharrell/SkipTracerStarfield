@@ -1,0 +1,67 @@
+FormKey: 000B11:SkipTracer.esm
+EditorID: SkTr_Test_GruntSlots
+VirtualMachineAdapter:
+  Scripts:
+  - Name: SkTr:Encounters:GruntSlots
+    Properties:
+    - MutagenObjectType: ScriptIntProperty
+      Name: FirstSlotAliasId
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Grunt_T1_Fleet
+      Object: 000B0C:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Grunt_T1_Tracker
+      Object: 000B0B:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Grunt_T2_Fleet
+      Object: 000B0E:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Grunt_T2_Tracker
+      Object: 000B0D:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Log
+      Object: 000800:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Outfit_Fleet
+      Object: 000B10:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: Outfit_Tracker
+      Object: 000B0F:SkipTracer.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SkTr_KW_Spawned
+      Object: 000A14:SkipTracer.esm
+    - MutagenObjectType: ScriptIntProperty
+      Name: SlotCount
+      Data: 4
+  Script:
+    Name: ''
+Data:
+  Unused: 0x000000
+Aliases:
+- MutagenObjectType: QuestReferenceAlias
+  Name: GruntSlot0
+  Flags:
+  - Optional
+  ALFG: 0
+  VoiceTypes: Null
+- MutagenObjectType: QuestReferenceAlias
+  ID: 1
+  Name: GruntSlot1
+  Flags:
+  - Optional
+  ALFG: 0
+  VoiceTypes: Null
+- MutagenObjectType: QuestReferenceAlias
+  ID: 2
+  Name: GruntSlot2
+  Flags:
+  - Optional
+  ALFG: 0
+  VoiceTypes: Null
+- MutagenObjectType: QuestReferenceAlias
+  ID: 3
+  Name: GruntSlot3
+  Flags:
+  - Optional
+  ALFG: 0
+  VoiceTypes: Null

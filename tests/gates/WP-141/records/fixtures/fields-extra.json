@@ -129,7 +129,11 @@
     "editorId",
     "formId",
     "name",
-    "menu"
+    "menu",
+    "copyFrom"
+   ],
+   "verifyFalse": [
+    "copyFrom"
    ]
   },
   "LeveledNpc": {
@@ -149,6 +153,32 @@
     "editorId",
     "formId",
     "items"
+   ]
+  },
+  "Cell": {
+   "group": "Cells (interior cell blocks; WP-006)",
+   "fields": [
+    "editorId",
+    "formId",
+    "name",
+    "lightingTemplate",
+    "navmesh"
+   ],
+   "verifyFalse": [
+    "navmesh"
+   ]
+  },
+  "PlacedObject": {
+   "group": "Cells (persistent or temporary children of their cell; WP-006)",
+   "fields": [
+    "editorId",
+    "formId",
+    "cell",
+    "base",
+    "position",
+    "rotation",
+    "scale",
+    "flags"
    ]
   }
  },

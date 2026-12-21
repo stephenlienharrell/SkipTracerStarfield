@@ -1,0 +1,52 @@
+{
+ "format": "sktr-wp006-picks/1",
+ "provisional": false,
+ "note": "Made by tools/gates/wp-006/render-cells.mjs pick from the SF1Edit lookup report (read-only); do not edit by hand.",
+ "lookupSha256": "b0d6d6ef527a3b873dd8fc1933aca972bb7c304ba98646c87d9a89155014991d",
+ "marker": {
+  "coc": "000032:Starfield.esm",
+  "spawn": "000034:Starfield.esm"
+ },
+ "seed": {
+  "formKey": "0001F8:Starfield.esm",
+  "editorId": "NavMeshSeedMarker"
+ },
+ "light": {
+  "formKey": "011F23:Starfield.esm",
+  "editorId": "GenLight1_Shadow",
+  "radius": 10,
+  "rgb": [
+   220,
+   242,
+   250
+  ]
+ },
+ "floor": {
+  "formKey": "042591:Starfield.esm",
+  "editorId": "AK_Hard_Floor_1x16_01",
+  "box": [
+   -8,
+   -8,
+   -0.5,
+   8,
+   8,
+   0
+  ]
+ },
+ "terminal": {
+  "formKey": "19F266:Starfield.esm",
+  "editorId": "TerminalSittingActivatorA01_Desk"
+ },
+ "lighting": {
+  "formKey": "0300E2:Starfield.esm",
+  "editorId": "DefaultLightingTemplate"
+ },
+ "race": {
+  "formKey": "00347D:Starfield.esm",
+  "editorId": "HumanRace"
+ },
+ "npc": {
+  "formKey": "06631A:Starfield.esm",
+  "editorId": "Crowd_NA_Man_Coffee"
+ }
+}

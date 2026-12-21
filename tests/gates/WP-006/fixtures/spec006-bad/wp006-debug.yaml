@@ -1,0 +1,164 @@
+# WP-006 positive control for tools/gates/wp-006/check-spec006.mjs: a copy of plugin/records/wp006-debug.yaml broken on
+# purpose (start game enabled, no repeated stages, a wrong fragment, restart filled true, an argument global at 1).
+# WP-006 debug records: the debug terminal menus, the console fallback quest SkTr_DebugCmd and its test helpers, the
+# debug argument globals and SkTr_KW_Spawned (MASTER-PLAN section 2.6; plan/03 section 8.1; WP-006 block).
+# Source of truth for these records (records as code, MASTER-PLAN section 2.2, PE-8); built by tools/records.
+# FormID block WP-006 = 000A00..000AFF (orchestrator, 2026-12-10; tools/records/records.config.json "blocks").
+# The cells, the terminal base, its placed ref and the dbg audit probe NPC are rendered into wp006-cells.json by
+# tools/gates/wp-006/render-cells.mjs (vanilla bases picked on bor). Rules kept here (tools/gates/wp-006/check-spec006.mjs):
+# - SkTr_DebugCmd: not start game enabled, not a section 2.10 quest, no init line (TP-34); AllowRepeatedStages, so
+#   'setstage SkTr_DebugCmd <code*10>' runs twice in a row; one stage per code of the cheat sheet, each fragment one
+#   call RunStage(<stage>); it carries SkTr:Test:DebugCmd and the three helpers SkTr:Debug reaches by property;
+# - terminal: item IDs are the codes (1..27), page and back items use IDs 100 and up (SkTr:Debug ignores them);
+#   every code is on exactly one page; display texts only say where the result goes (no story text);
+# - properties in name order (PE-3).
+notes: WP-006 debug terminal, console fallback quest and debug globals
+block: WP-006
+records:
+  - kind: Global
+    editorId: SkTr_G_DbgArg1
+    value: 0
+    notes: "argument 1 of the debug terminal items and of the SkTr_DebugCmd fallback (plan/03 section 8.1, TP-34); set from the console"
+
+  - kind: Global
+    editorId: SkTr_G_DbgArg2
+    value: 1
+    notes: "argument 2 of the debug terminal items and of the SkTr_DebugCmd fallback (plan/03 section 8.1, TP-34); set from the console"
+
+  - kind: Global
+    editorId: SkTr_G_DbgArg3
+    value: 0
+    notes: "argument 3 of the debug terminal items and of the SkTr_DebugCmd fallback (plan/03 section 8.1, TP-34); set from the console"
+
+  - kind: Global
+    editorId: SkTr_G_DebugSay
+    value: 0
+    notes: "dbg say: the line's debug_say_id while it plays, 0 when idle; every voiced INFO ORs GetGlobalValue SkTr_G_DebugSay == <id> (docs/dialogue-records.md section 4, VO-16)"
+
+  - kind: Keyword
+    editorId: SkTr_KW_Spawned
+    notes: "carried by every ref we spawn (E-10); dbg audit counts loaded refs with it (P-29, TP-18)"
+
+  - kind: TerminalMenu
+    editorId: SkTr_TMLM_Debug
+    name: SKIP TRACER DEBUG
+    bodyTexts:
+      - "Test cell only. Every action refuses unless SkTr_G_DebugMode is 1. Arguments come from SkTr_G_DbgArg1, SkTr_G_DbgArg2 and SkTr_G_DbgArg3 (set them from the console). Results go to the Papyrus log (SKTR lines)."
+    items:
+      - {id: 101, text: "State", action: submenu, submenu: SkTr_TMLM_DebugState}
+      - {id: 102, text: "Ledger", action: submenu, submenu: SkTr_TMLM_DebugLedger}
+      - {id: 103, text: "Director", action: submenu, submenu: SkTr_TMLM_DebugDirector}
+      - {id: 104, text: "Tests", action: submenu, submenu: SkTr_TMLM_DebugTests}
+      - {id: 199, text: "Exit", action: returnToDesktop}
+
+  - kind: TerminalMenu
+    editorId: SkTr_TMLM_DebugState
+    name: DEBUG STATE
+    bodyTexts:
+      - "Each item runs one debug verb through SkTr:Debug (the same code path as the console). Arguments: SkTr_G_DbgArg1..3."
+    items:
+      - {id: 1, text: "Dump state", displayText: "Sent: dump. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 2, text: "Audit spawned refs", displayText: "Sent: audit. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 3, text: "Dump held refs", displayText: "Sent: dump-refs. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 4, text: "Probe FormID", displayText: "Sent: probe. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 25, text: "Heartbeat on (Arg1 1) or off (Arg1 0)", displayText: "Sent: hb. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 26, text: "Reload log level", displayText: "Sent: loglevel. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 199, text: "Back", action: returnToPrevious}
+
+  - kind: TerminalMenu
+    editorId: SkTr_TMLM_DebugLedger
+    name: DEBUG LEDGER
+    bodyTexts:
+      - "Each item runs one debug verb through SkTr:Debug (the same code path as the console). Arguments: SkTr_G_DbgArg1..3."
+    items:
+      - {id: 5, text: "Set band to Arg1", displayText: "Sent: band. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 6, text: "Add Fleet price Arg1", displayText: "Sent: price fleet. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 7, text: "Add Tracker price Arg1", displayText: "Sent: price tracker. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 8, text: "Set UC crime to Arg1", displayText: "Sent: crime uc. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 9, text: "Set side Arg1", displayText: "Sent: side. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 10, text: "Set layer flag Arg1 to Arg2", displayText: "Sent: flag. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 11, text: "Set leader Arg1", displayText: "Sent: leader. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 18, text: "Set contracts done to Arg1", displayText: "Sent: contracts_done. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 199, text: "Back", action: returnToPrevious}
+
+  - kind: TerminalMenu
+    editorId: SkTr_TMLM_DebugDirector
+    name: DEBUG DIRECTOR
+    bodyTexts:
+      - "Each item runs one debug verb through SkTr:Debug (the same code path as the console). Arguments: SkTr_G_DbgArg1..3."
+    items:
+      - {id: 12, text: "Spawn hunter Arg1", displayText: "Sent: spawn. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 13, text: "Force strike", displayText: "Sent: force strike. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 14, text: "Force capture", displayText: "Sent: force capture. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 15, text: "Start Open Season", displayText: "Sent: openseason. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 16, text: "Tell Arg1", displayText: "Sent: tell. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 17, text: "Set hunter Arg1 stage to Arg2", displayText: "Sent: stage. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 21, text: "Verify mirrors", displayText: "Sent: verify-mirrors. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 22, text: "Force director phase Arg1", displayText: "Sent: phase. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 199, text: "Back", action: returnToPrevious}
+
+  - kind: TerminalMenu
+    editorId: SkTr_TMLM_DebugTests
+    name: DEBUG TESTS
+    bodyTexts:
+      - "Each item runs one debug verb through SkTr:Debug (the same code path as the console). Arguments: SkTr_G_DbgArg1..3."
+    items:
+      - {id: 19, text: "Say line Arg1", displayText: "Sent: say. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 20, text: "Run sequence Arg1", displayText: "Sent: seq. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 23, text: "Audit control: place probe", displayText: "Sent: audit-control. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 24, text: "Audit control: clear probes", displayText: "Sent: audit-clear. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 27, text: "Pass Arg1 hours", displayText: "Sent: wait. The result is in the Papyrus log (SKTR lines)."}
+      - {id: 199, text: "Back", action: returnToPrevious}
+
+  - kind: Quest
+    editorId: SkTr_DebugCmd
+    flags: [StartGameEnabled]
+    notes: "console fallback when cgf fails (plan/03 section 8.1, TP-34): set SkTr_G_DbgArg1..3, then setstage SkTr_DebugCmd <code*10>; not start game enabled, no init line"
+    fragmentCastTo: SkTr:Test:DebugCmd
+    scripts:
+      - name: SkTr:Test:Audit
+        properties:
+          - {name: SkTr_Debug_AuditProbe, type: object, value: SkTr_Debug_AuditProbe}
+          - {name: SkTr_KW_Spawned, type: object, value: SkTr_KW_Spawned}
+      - name: SkTr:Test:DebugCmd
+        properties:
+          - {name: DebugQuest, type: object, value: SkTr_Debug}
+          - {name: Log, type: object, value: SkTr_Core}
+          - {name: RestartAfterRun, type: bool, value: true}
+          - {name: SkTr_G_DbgArg1, type: object, value: SkTr_G_DbgArg1}
+          - {name: SkTr_G_DbgArg2, type: object, value: SkTr_G_DbgArg2}
+          - {name: SkTr_G_DbgArg3, type: object, value: SkTr_G_DbgArg3}
+      - name: SkTr:Test:SayTable
+        properties:
+          - {name: SkTr_G_DebugSay, type: object, value: SkTr_G_DebugSay}
+      - name: SkTr:Test:Sequences
+        properties:
+          - {name: SkTr_G_DebugMode, type: object, value: SkTr_G_DebugMode}
+    stages:
+      - {index: 10, fragment: "RunStage(10)"}
+      - {index: 20, fragment: "RunStage(20)"}
+      - {index: 30, fragment: "RunStage(30)"}
+      - {index: 40, fragment: "RunStage(40)"}
+      - {index: 50, fragment: "RunStage(60)"}
+      - {index: 60, fragment: "RunStage(60)"}
+      - {index: 70, fragment: "RunStage(70)"}
+      - {index: 80, fragment: "RunStage(80)"}
+      - {index: 90, fragment: "RunStage(90)"}
+      - {index: 100, fragment: "RunStage(100)"}
+      - {index: 110, fragment: "RunStage(110)"}
+      - {index: 120, fragment: "RunStage(120)"}
+      - {index: 130, fragment: "RunStage(130)"}
+      - {index: 140, fragment: "RunStage(140)"}
+      - {index: 150, fragment: "RunStage(150)"}
+      - {index: 160, fragment: "RunStage(160)"}
+      - {index: 170, fragment: "RunStage(170)"}
+      - {index: 180, fragment: "RunStage(180)"}
+      - {index: 190, fragment: "RunStage(190)"}
+      - {index: 200, fragment: "RunStage(200)"}
+      - {index: 210, fragment: "RunStage(210)"}
+      - {index: 220, fragment: "RunStage(220)"}
+      - {index: 230, fragment: "RunStage(230)"}
+      - {index: 240, fragment: "RunStage(240)"}
+      - {index: 250, fragment: "RunStage(250)"}
+      - {index: 260, fragment: "RunStage(260)"}
+      - {index: 270, fragment: "RunStage(270)"}

@@ -1,0 +1,11 @@
+@@RECORD SIG=REFR OBJ=010A03 FID=FD010A03 OWN=1 DELETED=0 MASTERFILE=SkipTracer.esm EDID=SkTr_TestCell_Floor01
+Cell = @REF CELL:SkipTracer.esm:010A02 SkTr_TestCell
+DATA - Position/Rotation\Position\X = -8.000000
+DATA - Position/Rotation\Position\Y = -8.000000
+DATA - Position/Rotation\Position\Z = 0.000000
+DATA - Position/Rotation\Rotation\X = 0.0000
+DATA - Position/Rotation\Rotation\Y = 0.0000
+DATA - Position/Rotation\Rotation\Z = 0.0000
+EDID - Editor ID = SkTr_TestCell_Floor01
+NAME - Base = @REF STAT:Starfield.esm:042591 AK_Hard_Floor_1x16_01
+Record Flags = 0000000000000000000000000000000000000000000000000000000000000000

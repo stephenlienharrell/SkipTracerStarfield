@@ -27,6 +27,23 @@ class ParseTests(unittest.TestCase):
         m = sktr_log.TS_RE.match("[01/02/2026 - 12:05:01AM] x")
         self.assertEqual(sktr_log.parse_ts(m).hour, 0)
 
+    def test_retail_timestamp_form(self):
+        # WP-006: the retail game writes "[hh:mm:ss] text" (WP-005 bor evidence); dumps in that form must read too.
+        m = sktr_log.TS_RE.match("[16:37:29] SKTR|MARK|X")
+        self.assertIsNotNone(m)
+        self.assertEqual(m.group(8), "SKTR|MARK|X")
+        self.assertEqual((sktr_log.parse_ts(m).hour, sktr_log.parse_ts(m).minute), (16, 37))
+        with TempDir() as d:
+            log = d / "Papyrus.0.log"
+            lines = ["[16:36:51] Papyrus log opened (PC-64)"]
+            for i in (1, 2):
+                lines += ["[16:37:%02d] SKTR|STATE|BEGIN|id=%d" % (i, i), "[16:37:%02d] SKTR|STATE|band=%d" % (i, i),
+                          "[16:37:%02d] SKTR|STATE|END|id=%d|lines=1" % (i, i)]
+            write(log, "\n".join(lines) + "\n", crlf=True)
+            code, out, err = L("diff-state", "--log", str(log))
+            self.assertEqual(code, 0, out + err)
+            self.assertIn("DIFF a=1 b=2 changed=1", out)
+
     def test_spec_dump(self):
         entries = sktr_log.read_entries(FIX / "sktr-format" / "spec.log")
         dumps = sktr_log.extract_dumps(entries)

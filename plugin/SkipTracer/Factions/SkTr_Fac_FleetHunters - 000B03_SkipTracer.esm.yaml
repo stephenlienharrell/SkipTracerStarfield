@@ -1,0 +1,7 @@
+FormKey: 000B03:SkipTracer.esm
+EditorID: SkTr_Fac_FleetHunters
+Relations:
+- Target: 000B02:SkipTracer.esm
+  Reaction: Enemy
+Flags:
+- HiddenFromPC

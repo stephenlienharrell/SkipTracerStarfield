@@ -131,11 +131,8 @@ Function RegisterAll()
 	RegisterForRemoteEvent(MenuPage1, "OnTerminalMenuEnter")
 	RegisterForRemoteEvent(MenuPage2, "OnTerminalMenuEnter")
 	RegisterForRemoteEvent(MenuDossier, "OnTerminalMenuEnter")
-	; candidate names of the terminal menu (not known from a source; whichever the game sends is logged)
-	RegisterForMenuOpenCloseEvent("TerminalMenu")
-	RegisterForMenuOpenCloseEvent("TerminalMenuButtons")
-	RegisterForMenuOpenCloseEvent("Terminal")
-	RegisterForMenuOpenCloseEvent("TerminalHolotapeMenu")
+	; b23 (bor): the game refused all four candidate names of the terminal menu (TerminalMenu, TerminalMenuButtons,
+	; Terminal, TerminalHolotapeMenu) as "not a valid menu name"; OnTerminalMenuEnter tells an open terminal instead
 EndFunction
 
 ; ---------------------------------------------------------------- the harness's interface (auto mode)
@@ -300,6 +297,41 @@ Bool Function OpenDirect(Int aiTerm, Int aiWay)
 	Return bLastOpen
 EndFunction
 
+Bool bAct = False
+Function ActivateTerm(Int aiTerm)
+	bAct = TermRef(aiTerm).Activate(Game.GetPlayer())
+	Line("SKTR|H011|step|seq=" + iOpenSeq + " at=activate-returned act=" + bAct)
+EndFunction
+
+Int iResumedSeq = 0
+; b23 (bor): with the terminal open, Utility.WaitMenuPause did not return for 200 s in S1. This probe uses no latent wait: it
+; counts native calls instead, says whether scripts run at all in the open terminal, then tries each close call.
+Function SpinProbe(Int aiSeq, Int aiTerm)
+	Spin(aiSeq, 100)
+	Spin(aiSeq, 900)
+	Int how = 1
+	While how <= 3 && iResumedSeq != aiSeq
+		Var[] params = new Var[2]
+		params[0] = how
+		params[1] = aiTerm
+		CallFunctionNoWait("CloseProbe", params)
+		Line("SKTR|H011|step|seq=" + aiSeq + " at=spin-close how=" + CloseName(how))
+		Spin(aiSeq, 1000)
+		how += 1
+	EndWhile
+EndFunction
+
+Function Spin(Int aiSeq, Int aiCalls)
+	Actor p = Game.GetPlayer()
+	Int i = 0
+	Float x = 0.0
+	While i < aiCalls && iResumedSeq != aiSeq
+		x = p.GetPositionX()
+		i += 1
+	EndWhile
+	Line("SKTR|H011|step|seq=" + aiSeq + " at=spin calls=" + i + " real=" + Utility.GetCurrentRealTime() + " resumed=" + (iResumedSeq == aiSeq))
+EndFunction
+
 Bool Function TryOpen(Int aiTerm, Int aiWay, String asRoute)
 	iOpenSeq += 1
 	Int seq = iOpenSeq
@@ -314,14 +346,26 @@ Bool Function TryOpen(Int aiTerm, Int aiWay, String asRoute)
 		bMovedOut = True
 	EndIf
 	Float t0 = Utility.GetCurrentRealTime()
-	Bool act = t.Activate(p)
+	String ctx = Context()
+	bAct = False
+	; b23 (bor): in S1 this thread stopped at Activate with the terminal open on screen; Activate now has its own thread
+	Var[] params = new Var[1]
+	params[0] = aiTerm
+	CallFunctionNoWait("ActivateTerm", params)
+	Line("SKTR|H011|step|seq=" + seq + " at=asked")
+	Var[] spinParams = new Var[2]
+	spinParams[0] = seq
+	spinParams[1] = aiTerm
+	CallFunctionNoWait("SpinProbe", spinParams)
 	; a menu that opens late (an unloaded cell's ref) is still seen: up to four checks over about 6 s
 	Bool menu = False
 	Int checks = 0
 	While !menu && checks < 4
 		Utility.WaitMenuPause(0.5)
+		iResumedSeq = seq
 		menu = MenuModeNow()
 		checks += 1
+		Line("SKTR|H011|step|seq=" + seq + " at=checked n=" + checks + " menu=" + menu + " returned=" + bAct)
 	EndWhile
 	Int ms = ((Utility.GetCurrentRealTime() - t0) * 1000.0) as Int
 	If menu
@@ -329,7 +373,7 @@ Bool Function TryOpen(Int aiTerm, Int aiWay, String asRoute)
 	ElseIf bMovedOut
 		GoHome(t)
 	EndIf
-	Line("SKTR|H011|open|seq=" + seq + " route=" + asRoute + " scenario=" + sScenario + " term=" + TermName(aiTerm) + " method=" + WayName(aiWay) + " act=" + act + " menu=" + menu + " entered=" + (iEnteredSeq == seq) + " checks=" + checks + " ms=" + ms + " termLoaded=" + termLoaded + " sameCell=" + sameCell + " " + Context())
+	Line("SKTR|H011|open|seq=" + seq + " route=" + asRoute + " scenario=" + sScenario + " term=" + TermName(aiTerm) + " method=" + WayName(aiWay) + " act=" + bAct + " menu=" + menu + " entered=" + (iEnteredSeq == seq) + " checks=" + checks + " ms=" + ms + " termLoaded=" + termLoaded + " sameCell=" + sameCell + " " + ctx)
 	Return menu
 EndFunction
 

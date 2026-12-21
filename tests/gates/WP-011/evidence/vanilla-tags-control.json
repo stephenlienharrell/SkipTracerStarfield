@@ -1,0 +1,99 @@
+{
+ "format": "sktr-wp011-vanilla-tags/1",
+ "vanillaSha256": "c1433f52d6ba7e177e092aa77decb532831d946d8c3ee949b059bce26e485a9a",
+ "counts": {
+  "menus": 3,
+  "templateMenus": 0,
+  "taggedMenus": 2,
+  "menusListed": 2,
+  "weapons": 5,
+  "ingestibles": 4,
+  "terminals": 1,
+  "stringsOk": 20,
+  "stringsFailed": 0
+ },
+ "shapes": [
+  {
+   "shape": "<Global=*>",
+   "count": 1,
+   "templateBody": 0,
+   "plainBody": 0,
+   "templateItem": 0,
+   "plainItem": 1
+  },
+  {
+   "shape": "<N.Name>",
+   "count": 1,
+   "templateBody": 0,
+   "plainBody": 1,
+   "templateItem": 0,
+   "plainItem": 0
+  },
+  {
+   "shape": "<N>",
+   "count": 1,
+   "templateBody": 0,
+   "plainBody": 0,
+   "templateItem": 0,
+   "plainItem": 1
+  },
+  {
+   "shape": "<Token.Value=*>",
+   "count": 1,
+   "templateBody": 0,
+   "plainBody": 1,
+   "templateItem": 0,
+   "plainItem": 0
+  },
+  {
+   "shape": "<X.Name>",
+   "count": 1,
+   "templateBody": 0,
+   "plainBody": 1,
+   "templateItem": 0,
+   "plainItem": 0
+  }
+ ],
+ "ours": [
+  {
+   "shape": "<Global=*>",
+   "inVanilla": true,
+   "count": 1
+  },
+  {
+   "shape": "<N.Name>",
+   "inVanilla": true,
+   "count": 1
+  },
+  {
+   "shape": "<N.Value>",
+   "inVanilla": false,
+   "count": 0
+  },
+  {
+   "shape": "<N>",
+   "inVanilla": true,
+   "count": 1
+  },
+  {
+   "shape": "<Token.Name=*>",
+   "inVanilla": false,
+   "count": 0
+  },
+  {
+   "shape": "<Token.Value=*>",
+   "inVanilla": true,
+   "count": 1
+  },
+  {
+   "shape": "<X.Name>",
+   "inVanilla": true,
+   "count": 1
+  },
+  {
+   "shape": "<X>",
+   "inVanilla": false,
+   "count": 0
+  }
+ ]
+}

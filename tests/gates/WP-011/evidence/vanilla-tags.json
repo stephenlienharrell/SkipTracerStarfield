@@ -1,0 +1,147 @@
+{
+ "format": "sktr-wp011-vanilla-tags/1",
+ "vanillaSha256": "d902b5e579e55680e5fa6a1299bdcf428de0442a22289d27cfb7dcb272e9385a",
+ "counts": {
+  "menus": 700,
+  "templateMenus": 9,
+  "taggedMenus": 47,
+  "menusListed": 47,
+  "weapons": 406,
+  "ingestibles": 353,
+  "terminals": 368,
+  "stringsOk": 5671,
+  "stringsFailed": 0
+ },
+ "shapes": [
+  {
+   "shape": "<Alias=*>",
+   "count": 86,
+   "templateBody": 0,
+   "plainBody": 16,
+   "templateItem": 0,
+   "plainItem": 70
+  },
+  {
+   "shape": "<Token=*>",
+   "count": 64,
+   "templateBody": 0,
+   "plainBody": 29,
+   "templateItem": 0,
+   "plainItem": 35
+  },
+  {
+   "shape": "<Token.Name=*>",
+   "count": 62,
+   "templateBody": 0,
+   "plainBody": 21,
+   "templateItem": 0,
+   "plainItem": 41
+  },
+  {
+   "shape": "<Token.Value=*>",
+   "count": 56,
+   "templateBody": 0,
+   "plainBody": 24,
+   "templateItem": 0,
+   "plainItem": 32
+  },
+  {
+   "shape": "<Alias.X=*>",
+   "count": 53,
+   "templateBody": 0,
+   "plainBody": 0,
+   "templateItem": 0,
+   "plainItem": 53
+  },
+  {
+   "shape": "<Token.X=*>",
+   "count": 46,
+   "templateBody": 0,
+   "plainBody": 0,
+   "templateItem": 0,
+   "plainItem": 46
+  },
+  {
+   "shape": "<N.Name>",
+   "count": 40,
+   "templateBody": 40,
+   "plainBody": 0,
+   "templateItem": 0,
+   "plainItem": 0
+  },
+  {
+   "shape": "<Global=*>",
+   "count": 30,
+   "templateBody": 0,
+   "plainBody": 9,
+   "templateItem": 0,
+   "plainItem": 21
+  },
+  {
+   "shape": "<N.X>",
+   "count": 15,
+   "templateBody": 15,
+   "plainBody": 0,
+   "templateItem": 0,
+   "plainItem": 0
+  },
+  {
+   "shape": "<X>",
+   "count": 5,
+   "templateBody": 0,
+   "plainBody": 4,
+   "templateItem": 0,
+   "plainItem": 1
+  },
+  {
+   "shape": "<N.X=*>",
+   "count": 3,
+   "templateBody": 3,
+   "plainBody": 0,
+   "templateItem": 0,
+   "plainItem": 0
+  }
+ ],
+ "ours": [
+  {
+   "shape": "<Global=*>",
+   "inVanilla": true,
+   "count": 30
+  },
+  {
+   "shape": "<N.Name>",
+   "inVanilla": true,
+   "count": 40
+  },
+  {
+   "shape": "<N.Value>",
+   "inVanilla": false,
+   "count": 0
+  },
+  {
+   "shape": "<N>",
+   "inVanilla": false,
+   "count": 0
+  },
+  {
+   "shape": "<Token.Name=*>",
+   "inVanilla": true,
+   "count": 62
+  },
+  {
+   "shape": "<Token.Value=*>",
+   "inVanilla": true,
+   "count": 56
+  },
+  {
+   "shape": "<X.Name>",
+   "inVanilla": false,
+   "count": 0
+  },
+  {
+   "shape": "<X>",
+   "inVanilla": true,
+   "count": 5
+  }
+ ]
+}

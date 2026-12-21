@@ -1,0 +1,18 @@
+[13:31:39] SkTr_Harness011 log opened (PC-64)
+[13:31:39] SKTR|H011|START when=Start
+[13:31:39] SKTR|H011|init|weapon=1 aid=1
+[13:31:49] SKTR|H011|ready|p3d=true waited=0.000000 device=true
+[13:31:49] SKTR|H011|auto|on=true
+[13:31:49] SKTR|H011|phase|name=P0
+[13:31:52] SKTR|H011|built|seq=1 term=copy entries=40 page1=20 page2=20 bodies=4 lastnum=40.000000 ms=3067
+[13:31:53] SKTR|H011|step|seq=1 at=asked
+[13:31:53] SKTR|H011|enter|seq=1 menu=Home term=copy
+[13:31:53] SKTR|H011|step|seq=1 at=activate-returned act=true
+[13:31:56] SKTR|H011|step|seq=1 at=spin calls=100 real=64.191002 resumed=false
+[13:32:27] SKTR|H011|step|seq=1 at=spin calls=900 real=94.224007 resumed=false
+[13:32:27] SKTR|H011|step|seq=1 at=spin-close how=Disable
+[13:33:00] SKTR|H011|step|seq=1 at=spin calls=1000 real=127.657005 resumed=false
+[13:33:00] SKTR|H011|step|seq=1 at=spin-close how=movehome
+[13:33:33] SKTR|H011|step|seq=1 at=spin calls=1000 real=161.090012 resumed=false
+[13:33:33] SKTR|H011|step|seq=1 at=spin-close how=reactivate
+[13:34:07] SKTR|H011|step|seq=1 at=spin calls=1000 real=194.523010 resumed=false

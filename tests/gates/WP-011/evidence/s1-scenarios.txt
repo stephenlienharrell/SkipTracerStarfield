@@ -1,0 +1,8 @@
+SCENARIO city tried=0 opened=0 closed=0 inContext=0 routes=-
+SCENARIO combat tried=0 opened=0 closed=0 inContext=0 routes=-
+SCENARIO zerog tried=0 opened=0 closed=0 inContext=0 routes=-
+SCENARIO captured tried=0 opened=0 closed=0 inContext=0 routes=-
+E_SCENARIO: city: no item open in that state that a script closed
+E_SCENARIO: combat: no item open in that state that a script closed
+E_SCENARIO: zerog: no item open in that state that a script closed
+E_SCENARIO: captured: no item open in that state that a script closed

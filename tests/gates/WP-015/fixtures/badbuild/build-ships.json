@@ -1,0 +1,22 @@
+{
+ "format": "sktr-wp015-build/1",
+ "plugins": [
+  {
+   "label": "A",
+   "file": "SkTr_Proto_WP015_Ships.esm",
+   "idsUsed": 129,
+   "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+   "copies": [
+    {
+     "key": "camulus"
+    }
+   ],
+   "unresolved": [
+    "resolved:landingMarker"
+   ],
+   "masters": [
+    "Starfield.esm"
+   ]
+  }
+ ]
+}

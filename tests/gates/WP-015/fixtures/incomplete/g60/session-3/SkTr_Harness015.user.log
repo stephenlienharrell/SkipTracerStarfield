@@ -1,0 +1,10 @@
+[12:51:41] SkTr_Harness015 log opened (PC-64)
+[12:51:48] SKTR|H015|START when=load session=3
+[12:51:55] SKTR|H015|ready|p3d=yes waited=3.000000
+[12:52:02] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=6 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
+[12:52:09] SKTR|H015|g60|round=3 stage=1 a=FF0011A0 b=FF0011A1 same_a=yes same_b=yes active_disabled=yes
+[12:52:16] SKTR|H015|g60|round=3 step=arrive jumped=yes enabled=yes essential=yes
+[12:52:23] SKTR|H015|g60|round=3 step=bleedout seen=yes dead=no hull=0.000000 waited=4.000000
+[12:52:30] SKTR|H015|g60|round=3 step=escape disabled=yes deleted=no dead=no
+[12:52:37] SKTR|H015|save|name=wp015-g60-next3
+[12:52:44] SKTR|DONE|H015|program=g60 session=3 next=wp015-g60-next3

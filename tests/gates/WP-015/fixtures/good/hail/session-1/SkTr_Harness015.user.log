@@ -1,0 +1,11 @@
+[13:45:49] SkTr_Harness015 log opened (PC-64)
+[13:45:56] SKTR|H015|START when=start session=1
+[13:46:03] SKTR|H015|ready|p3d=yes waited=3.000000
+[13:46:10] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=8 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
+[13:46:17] SKTR|H015|space|ok=yes how=debug_go_to_space waited=6.000000 ship=FF000D2A aboard=yes sit=3
+[13:46:24] SKTR|H015|spawn|ok=yes base=FD010102 ref=FF0010F5 alias=yes jumped=yes persist=no
+[13:46:31] SKTR|H015|hail|shown=yes kind=message ship=FF0010F5
+[13:46:38] SKTR|H015|hail|reply=1
+[13:46:45] SKTR|H015|release|tag=hail ref=FF0010F5 released=yes
+[13:46:52] SKTR|H015|audit|phase=hail_end kw=0 live=0 aliases=0 persist=0 vars=0
+[13:46:59] SKTR|DONE|H015|program=hail session=1 next=end

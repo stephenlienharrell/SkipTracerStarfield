@@ -1,0 +1,262 @@
+#!/usr/bin/env node
+// WP-015 leaf-wp-015.1: writes the synthetic evidence trees the deciders are tested on, shaped exactly as the bor
+// runner writes them (tests/gates/WP-015/bor/wp015_runs.py) and with the harness's own line formats
+// (SkTr_Proto015_Harness.psc: yes/no words, Papyrus floats as 12.000000, FormIDs from Utility.IntToHex):
+//   tests/gates/WP-015/fixtures/good/        every question answered Yes
+//   tests/gates/WP-015/fixtures/bad/         every question answered No (each a realistic failure, named below)
+//   tests/gates/WP-015/fixtures/incomplete/  sessions cut short (no DONE, missing sessions): no answer at all
+//   tests/gates/WP-015/fixtures/badbuild/    the windowless bor steps gone wrong (controls of check-bor-evidence.mjs)
+// The fixtures are generated, committed and checked for freshness: node tools/gates/wp-015/fixtures.mjs --check
+// prints FIXTURES FRESH trees=4 files=<n>; without --check it rewrites them.
+import fs from "node:fs";
+import path from "node:path";
+import { FIXTURES, USER_LOG, rel } from "./lib.mjs";
+
+const F = (x) => Number(x).toFixed(6);
+const files = new Map();
+let clock = 0;
+const ts = () => { clock += 7; const s = clock % 60, m = Math.floor(clock / 60) % 60, h = 12 + Math.floor(clock / 3600); return `[${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}]`; };
+
+class Log {
+  constructor() { this.out = [`${ts()} SkTr_Harness015 log opened (PC-64)`]; }
+  l(s) { this.out.push(`${ts()} SKTR|H015|${s}`); return this; }
+  done(program, session, next) { this.out.push(`${ts()} SKTR|DONE|H015|program=${program} session=${session} next=${next}`); return this; }
+  text() { return this.out.join("\n") + "\n"; }
+}
+
+function put(tree, rp, content) { files.set(path.join(tree, rp), typeof content === "string" ? content : JSON.stringify(content, null, 1) + "\n"); }
+function session(tree, program, k, log, plugins) {
+  const text = log.text();
+  const done = /SKTR\|DONE\|H015\|/.test(text);
+  const bat = k === 1 ? (program === "long" ? "load LONG-WP009A" : "coc NewAtlantisSpaceport") : program === "guard" ? "load wp015-guard-next" : `load wp015-${program}-next${k - 1}`;
+  put(tree, `${program}/session-${k}/${USER_LOG}`, text);
+  put(tree, `${program}/session-${k}/exit.txt`, `EXIT_REASON=${done ? "SELF" : "KILLED_AT_TIMEOUT"}\n`);
+  put(tree, `${program}/session-${k}/session.json`, { format: "sktr-wp015-session/1", program, session: k, bat,
+    plugins: plugins || ["SkTr_Proto_WP015.esm", "SkTr_Proto_WP015_Ships.esm", "SkTr_Proto_WP015_Mode.esm"],
+    mods: ["SkTr-Proto-WP015", "SkTr-Proto-WP015-Mode"], exit: done ? 0 : 7 });
+}
+
+function boot(log, when, k, program) {
+  log.l(`START when=${when} session=${k}`).l(`ready|p3d=yes waited=${F(3)}`)
+    .l(`forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=${program} pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794`);
+}
+const space = (log) => log.l(`space|ok=yes how=debug_go_to_space waited=${F(6)} ship=FF000D2A aboard=yes sit=3`);
+
+function buildReport(bad) {
+  const plugin = (label, file, masters, extra = {}) => ({ label, file, blueprint: label === "B", records: 41, own: 41, idsUsed: 38, masters,
+    headerFlags: label === "B" ? "0xC01" : "0x401", linkOrigins: { "Starfield.esm": 900 }, staleLinks: [], formLists: [], unresolved: [], copies: [], sha256: "0".repeat(64), ...extra });
+  return { format: "sktr-wp015-build/1", source: "winner", resolved: {}, travel: [0, 1, 2, 3, 4].map((i) => ({ formKey: `0${i}0001:Starfield.esm`, space: `System${i}`, editorId: `ArrivalMarker${i}` })),
+    landing: [
+      { formKey: "100001:Starfield.esm", space: "JemisonFlatlands", editorId: null },
+      { formKey: "100002:Starfield.esm", space: "AkilaHills", editorId: null },
+      { formKey: "100003:Starfield.esm", space: "MarsCydoniaPlain", editorId: null },
+      { formKey: "100004:Starfield.esm", space: "PlanetJaffaIII", editorId: null },
+    ],
+    plugins: bad
+      ? [plugin("A", "SkTr_Proto_WP015_Ships.esm", ["Starfield.esm", "BlueprintShips-Starfield.esm"], { staleLinks: ["CELL 0426CDF7:BlueprintShips-Starfield.esm"] }),
+        plugin("B", "BlueprintShips-SkTr_Proto_WP015.esm", ["Starfield.esm", "BlueprintShips-Starfield.esm"], { own: 40 })]
+      : [plugin("A", "SkTr_Proto_WP015_Ships.esm", ["Starfield.esm"]), plugin("B", "BlueprintShips-SkTr_Proto_WP015.esm", ["Starfield.esm"])] };
+}
+
+function ships(tree, bad, cut) {
+  const log = new Log();
+  boot(log, "start", 1, 1); space(log);
+  const ship = (tag, ok) => log.l(`spawn|ok=yes base=X ref=FF0010A0 alias=yes jumped=yes persist=no`)
+    .l(ok ? `ship|tag=${tag} ref=FF0010A0 base=FD010101 enabled=yes p3d=yes weapons=4 engines=2 shields=1 gravdrives=1 reactors=1 hull=${F(1520)} crew=${F(4)} doors=1 ramps=1 cargo=${F(1200)} pilot=FF0010A1 pilotbase=FD010103 length=${F(4600)}`
+      : `ship|tag=${tag} ref=none base=FD010101`)
+    .l(`release|tag=${tag} ref=FF0010A0 released=yes`);
+  for (const t of ["vanilla_camulus", "copy_a", "copy_b", "vanilla_cutter", "cutter_a", "cutter_b"]) ship(t, !bad || t.startsWith("vanilla"));
+  for (const t of ["copy_a", "copy_b"]) {
+    if (bad) log.l(`fight|tag=${t} ran=no`);
+    else log.l(`fight|tag=${t} ran=yes seconds=${F(31)} combat=yes target_hull_start=${F(900)} target_hull_end=${F(120)} target_dead=no moved=${F(5321.5)} pilot=FF0010A1 pilotbase=FD010103 captain=FD010103 captain_ours=yes`);
+  }
+  log.l(`audit|phase=ships_end kw=0 live=0 aliases=0 persist=0 vars=0`);
+  if (!cut) log.done("ships", 1, "end");
+  session(tree, "ships", 1, log);
+}
+
+function dock(tree, bad, cut) {
+  const log = new Log(); boot(log, "start", 1, 2); space(log);
+  log.l(`spawn|ok=yes base=FD010102 ref=FF0010B0 alias=yes jumped=yes persist=no`);
+  if (bad) log.l(`dock|tag=g20 try=home result=no`).l(`dock|tag=g20 result1=no docked=no how=home home_docked_with=no hunter_docked_with=no`);
+  else log.l(`dock|tag=g20 result1=yes docked=yes how=hunter home_docked_with=yes hunter_docked_with=yes`);
+  log.l(`vanilla_boarders|count=0 docked=${bad ? "no" : "yes"}`).l(`dockentry|door=FF0010B5 linked=FF000D31 marker=FF000D32 linked_ship=FF000D2A`);
+  for (let i = 0; i < 4; i++) log.l(`boarder_placed|i=${i} ref=FF0010C${i}`);
+  for (let i = 0; i < 4; i++) log.l(`boarder|i=${i} ref=FF0010C${i} route=door in_home=${bad ? "no" : "yes"} same_loc=${bad ? "no" : "yes"} hostile=yes combat=yes dist=${F(420)}`);
+  log.l(`undock|tag=g20 docked=no`).l(`release|tag=g20 ref=FF0010B0 released=yes`).l(`audit|phase=dock_end kw=0 live=0 aliases=0 persist=0 vars=0`);
+  if (!cut) log.done("dock", 1, "end");
+  session(tree, "dock", 1, log);
+}
+
+function guard(tree, bad, cut) {
+  const a = new Log(); boot(a, "start", 1, 3); space(a);
+  const g = (s) => a.l(`guard|${s}`);
+  g(`case=docked step=docked can_release=${bad ? "yes" : "no"} released=${bad ? "yes" : "no"}`);
+  g(`case=docked step=undocked can_release=yes released=yes`);
+  g(`case=aboard step=aboard can_release=no released=no`);
+  g(`case=aboard step=back_home_docked can_release=no released=no`);
+  g(`case=aboard step=undocked can_release=yes released=yes`);
+  g(`case=pilot step=seat seat=FF0010D9 sit=3 in_ship=yes home=yes owned=yes`);
+  for (const p of ["cleanup", "watchdog", "shutdown"]) g(`case=pilot step=${p} can_release=no enabled=yes deleted=no alias=no`);
+  g(`case=pilot step=after_paths enabled=yes deleted=no cargo=777 alias=no home=yes owned=yes`);
+  a.l(`audit|phase=guard_before_save kw=1 live=1 aliases=0 persist=0 vars=0`).l(`save|name=wp015-guard-next`);
+  a.done("guard", 1, "wp015-guard-next");
+  session(tree, "guard", 1, a);
+  if (cut) return;
+  const b = new Log(); boot(b, "load", 2, 3);
+  b.l(`guard|case=pilot step=after_load home=FF0010D0 home_is_cutter=yes enabled=yes cargo=777 owned_count=2`).l(`audit|phase=guard_after_load kw=1 live=1 aliases=0 persist=0 vars=0`);
+  b.done("guard", 2, "end");
+  session(tree, "guard", 2, b);
+}
+
+function soakLike(tree, program, bad, cut) {
+  let ff = 0x0001a000, cycle = 0;
+  const n = cut ? 3 : 5;
+  for (let k = 1; k <= n; k++) {
+    if (bad && program === "soak" && k > 1) ff -= 0x100; // the bad tree: the counter goes back after each load
+    const log = new Log(); boot(log, k === 1 ? "start" : "load", k, program === "soak" ? 4 : 5);
+    if (k === 1) space(log);
+    log.l(`block|program=${program} block=${k} start_cycle=${cycle + 1}`);
+    for (let c = 1; c <= 10; c++) {
+      cycle++;
+      if (program === "control") log.l(`cycle|n=${cycle} spawned=no boarded=no`);
+      else {
+        const boarded = c % 5 === 0;
+        if (boarded) log.l(`engines|tag=cycle${cycle} engine_health=${F(0)} av=2B1F3A`).l(`dock|tag=cycle${cycle} result1=yes docked=yes how=hunter home_docked_with=yes hunter_docked_with=yes`)
+          .l(`board|tag=cycle${cycle} aboard=yes ship=FF0010E0`).l(`crew|tag=cycle${cycle} aboard=3 killed=3`).l(`undock|tag=cycle${cycle} docked=no`);
+        log.l(`release|tag=cycle${cycle} ref=FF0010E0 released=yes`).l(`release|tag=cycle${cycle}_t ref=FF0010E1 released=yes`)
+          .l(`cycle|n=${cycle} spawned=yes fought=yes boarded=${boarded ? "yes" : "no"} crew_killed=${boarded ? 3 : 0} released=yes`);
+      }
+      const leak = bad && program === "soak" && cycle > 40;
+      log.l(`audit|phase=cycle${cycle} kw=${leak ? 1 : 0} live=${leak ? 1 : 0} aliases=0 persist=0 vars=0`);
+      ff += program === "soak" ? 0x40 : 0x2;
+      log.l(`probe|phase=cycle${cycle} ff=${ff.toString(16).toUpperCase()}`);
+    }
+    log.l(`travel|block=${k} ok=yes dest=FF00${k}001 idx=${k === 5 ? 0 : k - 1} loc_changed=yes in_space=yes`);
+    log.l(`audit|phase=${program}_measure_b${k} kw=0 live=0 aliases=0 persist=0 vars=0`).l(`probe|phase=${program}_measure_b${k} ff=${(ff + 1).toString(16).toUpperCase()}`);
+    for (let m = 1; m <= 3; m++) log.l(`save|name=wp015-${program}-b${k}-m${m}`);
+    log.l(`measure|program=${program} block=${k} cycle=${cycle} saves=3`);
+    const next = k < 5 ? `wp015-${program}-next${k}` : "end";
+    if (k < 5) log.l(`save|name=${next}`);
+    log.done(program, k, next);
+    session(tree, program, k, log);
+  }
+}
+
+function longRun(tree, bad, cut) {
+  const log = new Log(); boot(log, "load", 1, 9); space(log);
+  log.l(`measure|program=long block=0 cycle=0 saves=3`).l(`block|program=long block=1 start_cycle=1`);
+  for (let c = 1; c <= (cut ? 4 : 10); c++) {
+    log.l(`release|tag=cycle${c} ref=FF0010E0 released=yes`).l(`cycle|n=${c} spawned=yes fought=yes boarded=no crew_killed=0 released=yes`)
+      .l(`audit|phase=cycle${c} kw=0 live=${bad && c === 7 ? 1 : 0} aliases=0 persist=0 vars=0`).l(`probe|phase=cycle${c} ff=${(0x0002a000 + c * 0x40).toString(16).toUpperCase()}`);
+  }
+  if (cut) { session(tree, "long", 1, log); return; }
+  log.l(`measure|program=long block=1 cycle=10 saves=3`).done("long", 1, "end");
+  session(tree, "long", 1, log);
+}
+
+function sizes(tree, bad) {
+  const blk = (base, step) => Object.fromEntries([1, 2, 3, 4, 5].map((b) => {
+    const m = [0, 1, 2].map((i) => base + step * b + i * 10);
+    return [`b${b}`, { saves: m.map((_, i) => `wp015-x-b${b}-m${i + 1}`), sizes: m, median: m[1] }];
+  }));
+  const lg = (b0, b1) => ({ b0: { sizes: [b0 - 10, b0, b0 + 10], median: b0 }, b1: { sizes: [b1 - 10, b1, b1 + 10], median: b1 } });
+  put(tree, "sizes.json", { format: "sktr-wp015-sizes/1", soak: blk(9_000_000, bad ? 60_000 : 4_000), control: blk(8_950_000, 2_000),
+    long: lg(31_000_000, bad ? 31_050_000 : 31_008_000) });
+}
+
+function g60(tree, bad, cut) {
+  const n = cut ? 4 : 20;
+  for (let k = 1; k <= n; k++) {
+    const log = new Log(); boot(log, k === 1 ? "start" : "load", k, 6);
+    if (k === 1) { space(log); log.l(`g60|setup a=FF0011A0 b=FF0011A1 a_disabled=yes b_disabled=yes`); }
+    if (k === 11) log.l(`g60|swap round=11 from=FF0011A0 to=FF0011A1 a_disabled=yes`);
+    const lost = bad && k >= 8;
+    log.l(`g60|round=${k} stage=${k > 10 ? 2 : 1} a=FF0011A0 b=${lost ? "none" : "FF0011A1"} same_a=yes same_b=${lost ? "no" : "yes"} active_disabled=yes`);
+    log.l(`g60|round=${k} step=arrive jumped=yes enabled=yes essential=yes`);
+    if (k === 5) {
+      log.l(`g60|aboard count=3 bases=FD010103,2B4F11,2B4F12, pilot=FF0011A9 pilotbase=FD010103`)
+        .l(`g60|captain placed=yes ref=FF0011B0 in_ship=yes dist_seat=${F(35)} sit=3`)
+        .l(`g60|captain_killed dead=yes alias=yes ship_dead=no ship_essential=yes pilot_after=none pilot_changed=yes ship_hull=${F(800)}`);
+    }
+    log.l(`g60|round=${k} step=bleedout seen=yes dead=no hull=${F(0)} waited=${F(4)}`);
+    log.l(`g60|round=${k} step=escape disabled=yes deleted=no dead=no`);
+    if (k === 20) {
+      log.l(`release|tag=g60_a ref=FF0011A0 released=yes`).l(`release|tag=g60_b ref=FF0011A1 released=yes`).l(`audit|phase=g60_end kw=0 live=0 aliases=0 persist=0 vars=0`);
+      log.done("g60", k, "end");
+    } else { log.l(`save|name=wp015-g60-next${k}`); log.done("g60", k, `wp015-g60-next${k}`); }
+    session(tree, "g60", k, log);
+  }
+}
+
+function g61(tree, bad, cut) {
+  const log = new Log(); boot(log, "start", 1, 7);
+  const upm = 64;
+  log.l(`g61|units player_h=${F(115.2)} upm=${F(upm)} source=height`);
+  const reliefs = [2, 35, 10, 8];
+  for (let i = 0; i < 4; i++) {
+    log.l(`g61|site=${i} ref=FF00${i}001 at_site=yes space=no marker_base=2C5F01`);
+    log.l(`g61|cand site=${i} d=${F(200 * upm)} ang=0 real=${F(200 * upm)} dz=${F(3)} can=${bad ? "no" : "yes"}`);
+    if (!bad) {
+      log.l(`g61|land site=${i} started=yes landed=yes waited=${F(22)} dist=${F(205 * upm)} ship_dz=${F(1)} ramps=1 p3d=yes`)
+        .l(`g61|crew site=${i} placed=yes dist_start=${F(203 * upm)} dist_after=${F(150 * upm)} closer=yes`)
+        .l(`g61|takeoff site=${i} airborne=yes waited=${F(14)}`).l(`release|tag=g61 ref=FF0010F0 released=yes`);
+    } else log.l(`release|tag=g61 ref=FF0010F0 released=yes`);
+    log.l(`g61|site=${i} done landed=${bad ? "no" : "yes"} tries=${bad ? 32 : 1} relief=${F(reliefs[i] * upm)} minz=${F(100)} maxz=${F(100 + reliefs[i] * upm)}`);
+  }
+  log.l(`audit|phase=g61_end kw=0 live=0 aliases=0 persist=0 vars=0`);
+  if (!cut) log.done("g61", 1, "end");
+  session(tree, "g61", 1, log);
+}
+
+function hail(tree, bad, cut) {
+  const log = new Log(); boot(log, "start", 1, 8); space(log);
+  log.l(`spawn|ok=yes base=FD010102 ref=FF0010F5 alias=yes jumped=yes persist=no`).l(`hail|shown=yes kind=message ship=FF0010F5`);
+  if (!cut) log.l(`hail|reply=${bad ? -1 : 1}`).l(`release|tag=hail ref=FF0010F5 released=yes`).l(`audit|phase=hail_end kw=0 live=0 aliases=0 persist=0 vars=0`).done("hail", 1, "end");
+  session(tree, "hail", 1, log);
+}
+
+function tree(name, bad, cut) {
+  clock = 0;
+  put(name, "build-ships.json", buildReport(bad));
+  ships(name, bad, cut); dock(name, bad, cut); guard(name, bad, cut);
+  soakLike(name, "soak", bad, cut); soakLike(name, "control", false, cut);
+  if (!cut) sizes(name, bad);
+  g60(name, bad, cut); g61(name, bad, cut); hail(name, bad, cut); longRun(name, bad, cut);
+  // companion: in the bad tree the companion did not load (no forms B)
+  if (bad) {
+    const p = path.join(name, `ships/session-1/${USER_LOG}`);
+    files.set(p, files.get(p).replace(/b=FD020180 b_count=4/, "b=none b_count=0"));
+  }
+}
+
+// the windowless steps gone wrong (controls of check-bor-evidence.mjs): a refused build, an unresolved entry, a
+// release compile, a stale deploy, an inspect that found nothing
+put("badbuild", "inspect.txt", "COMMAND=dotnet run\nEXIT=1\nE_NO_SHIP: 054511:Starfield.esm not found\n");
+put("badbuild", "inspect.json", { ships: [], travel: [], landing: [] });
+put("badbuild", "build-ships.txt", "COMMAND=dotnet run\nEXIT=1\nE_BLOCK_FULL: plugin A used 129 IDs\n");
+put("badbuild", "build-ships.json", { format: "sktr-wp015-build/1", plugins: [{ label: "A", file: "SkTr_Proto_WP015_Ships.esm", idsUsed: 129, sha256: "1".repeat(64), copies: [{ key: "camulus" }], unresolved: ["resolved:landingMarker"], masters: ["Starfield.esm"] }] });
+put("badbuild", "build-proto.txt", "COMMAND=python\nEXIT=1\nE_LOCK: the lock would change\n");
+put("badbuild", "compile.json", { exit: 0, pex: "2".repeat(64), release_flag: true });
+put("badbuild", "compile.txt", "COMMAND=PapyrusCompiler.exe SkTr_Proto015_Harness.psc -release\nEXIT=0\n");
+put("badbuild", "deploy.json", { files: { "SkTr_Proto_WP015.esm": "3".repeat(64), "Scripts/SkTr_Proto015_Harness.pex": "4".repeat(64) } });
+put("badbuild", "sizes.json", { format: "sktr-wp015-sizes/1", soak: { b1: { sizes: [1, 2, 3], median: 2 } } });
+
+tree("good", false, false);
+tree("bad", true, false);
+tree("incomplete", false, true);
+
+const check = process.argv.includes("--check");
+const stale = [];
+for (const [rp, content] of files) {
+  const p = path.join(FIXTURES, rp);
+  if (check) { if (!fs.existsSync(p) || fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n") !== content.replace(/\r\n/g, "\n")) stale.push(rel(p)); }
+  else { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, content); }
+}
+if (check) {
+  const want = new Set([...files.keys()].map((k) => path.join(FIXTURES, k)));
+  const walk = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]) : [];
+  for (const t of ["good", "bad", "incomplete", "badbuild"]) for (const f of walk(path.join(FIXTURES, t))) if (!want.has(f)) stale.push(rel(f) + " (extra)");
+  if (stale.length) { for (const s of stale.slice(0, 20)) console.error("FAIL stale " + s); process.exit(1); }
+  console.log(`FIXTURES FRESH trees=4 files=${files.size}`);
+} else console.log(`FIXTURES WRITTEN trees=4 files=${files.size}`);

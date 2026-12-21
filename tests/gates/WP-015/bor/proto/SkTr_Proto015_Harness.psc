@@ -39,6 +39,8 @@ Int Property BoardEvery = 5 Auto Const
 Int Property G60Rounds = 20 Auto Const
 Int Property G60SwapRound = 10 Auto Const
 Int Property G60BoardRound = 5 Auto Const
+Int Property MaxLandAttempts = 4 Auto Const
+{G-61: landings tried per site (candidates that pass CanLandAtMarker); each costs up to 150 s}
 Float Property DefaultUnitsPerMeter = 100.0 Auto Const
 
 String Property ShipsA = "SkTr_Proto_WP015_Ships.esm" AutoReadOnly
@@ -109,6 +111,7 @@ Bool bBleedout = False
 String sWhen = "start"
 String sPersistA = ""
 String sPersistB = ""
+Int iLandAttempts = 0
 
 ; ---------------------------------------------------------------- forms resolved each session (not refs)
 FormList formsA
@@ -836,6 +839,11 @@ Function RunGuard()
 	s.AddItem(Game.GetCredits(), 777)
 	DisableEngines("pilot", s)
 	Bool ok = Dock("pilot", s) && Board("pilot", s)
+	If ok
+		; as a player would: the crew aboard is killed before the seat is taken
+		Utility.Wait(5.0)
+		KillAboard("pilot", s)
+	EndIf
 	ObjectReference seat = PilotSeat(s)
 	If ok && seat
 		seat.Activate(Game.GetPlayer())
@@ -1220,10 +1228,11 @@ Function LandingSite(Int aiSite, ObjectReference akSite)
 	dists[1] = 160.0 * upm
 	dists[2] = 250.0 * upm
 	dists[3] = 290.0 * upm
+	iLandAttempts = 0
 	Int di = 0
-	While di < 4 && !landed
+	While di < 4 && !landed && iLandAttempts < MaxLandAttempts
 		Int ang = 0
-		While ang < 8 && !landed
+		While ang < 8 && !landed && iLandAttempts < MaxLandAttempts
 			tries += 1
 			Float[] off = new Float[6]
 			off[0] = dists[di] * Math.cos(ang * 45.0)
@@ -1248,7 +1257,7 @@ Function LandingSite(Int aiSite, ObjectReference akSite)
 		EndWhile
 		di += 1
 	EndWhile
-	Line("SKTR|H015|g61|site=" + aiSite + " done landed=" + YN(landed) + " tries=" + tries + " relief=" + (maxZ - minZ) + " minz=" + minZ + " maxz=" + maxZ)
+	Line("SKTR|H015|g61|site=" + aiSite + " done landed=" + YN(landed) + " tries=" + tries + " attempts=" + iLandAttempts + " relief=" + (maxZ - minZ) + " minz=" + minZ + " maxz=" + maxZ)
 EndFunction
 
 Bool Function TryLanding(Int aiSite, ObjectReference m, Float afDist, Int aiAngle)
@@ -1265,6 +1274,7 @@ Bool Function TryLanding(Int aiSite, ObjectReference m, Float afDist, Int aiAngl
 		Release("g61", s, HunterAlias, True)
 		Return False
 	EndIf
+	iLandAttempts += 1
 	Bool started = s.EnableWithLanding()
 	Float waited = 0.0
 	While !s.IsLanded() && waited < 90.0
@@ -1277,7 +1287,8 @@ Bool Function TryLanding(Int aiSite, ObjectReference m, Float afDist, Int aiAngl
 		nRamps = ramps.Length
 	EndIf
 	Line("SKTR|H015|g61|land site=" + aiSite + " started=" + YN(started) + " landed=" + YN(s.IsLanded()) + " waited=" + waited + " dist=" + s.GetDistance(p) + " ship_dz=" + (s.GetPositionZ() - m.GetPositionZ()) + " ramps=" + nRamps + " p3d=" + YN(s.Is3DLoaded()))
-	If s.IsLanded()
+	Bool landedOk = s.IsLanded()
+	If landedOk
 		CrewWalksOut(aiSite, s, ramps)
 	EndIf
 	s.TakeOff()
@@ -1287,9 +1298,10 @@ Bool Function TryLanding(Int aiSite, ObjectReference m, Float afDist, Int aiAngl
 		waited += 1.0
 	EndWhile
 	Line("SKTR|H015|g61|takeoff site=" + aiSite + " airborne=" + YN(!s.IsLanded()) + " waited=" + waited)
-	Bool released = Release("g61", s, HunterAlias)
+	Release("g61", s, HunterAlias)
 	s = None
-	Return released || True
+	; a candidate that passed CanLandAtMarker but never landed is a failure: the site goes on to its next candidate
+	Return landedOk
 EndFunction
 
 Function CrewWalksOut(Int aiSite, SpaceshipReference s, ObjectReference[] ramps)

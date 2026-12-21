@@ -1,0 +1,248 @@
+# WP-015 on bor: the runs for leaf-wp-015.2 and leaf-wp-015.3
+
+Written by leaf-wp-015.1 (cloud, 2026-12-20). Ledgers: `tests/gates/WP-015/leaf-wp-015.2.md` (plan leaf 1: G-13,
+G-04, G-20, the release guard, the probe) and `tests/gates/WP-015/leaf-wp-015.3.md` (plan leaf 2: G-60, G-61, the ship
+records' file, the companion plugin, the hail). Every command runs in **cmd.exe** (the shell WP-002 recorded) from
+`E:\SkipTracerDev\repo`, Python only through `.venv\Scripts\python.exe`.
+
+| Part | What | Windows | Who | Time |
+|---|---|---|---|---|
+| A | tests, read the game files, build, compile, deploy | windowless | nobody at the PC | about 25 min (first .NET restore and the placed-ref scan of Starfield.esm are the slow parts) |
+| B | game sessions ships, dock, guard, soak, control, g60, g61 | **PC free** (the game runs windowed, quits itself) | nobody at the PC | about 3 h 30 min in all (at most 4 h 30 min); each step can run on its own day |
+| C | the hail session | **attended**: Stephen presses one of three buttons in the game | Stephen, about 3 min | about 5 min |
+| D | sizes, answers, gate check, commit | windowless | nobody at the PC | about 10 min |
+| E | the LONG repeat (B18) | PC free, after WP-009a made the LONG save | nobody at the PC | about 20 min |
+
+Rules: binaries never enter git (only hashes in `tests\gates\WP-015\proto\plugins.sha256`); `Starfield.esm`,
+`SFBGS003.esm` and `BlueprintShips-Starfield.esm` are only read; MO2 must be closed for `deploy` and `run`; the three
+dev-only plugins live only in the MO2 mod `SkTr-Proto-WP015` (and the one-Global mode plugin in `SkTr-Proto-WP015-Mode`),
+and are enabled only for each session (sktr_game.py turns them on and restores the lists); the companion
+`BlueprintShips-SkTr_Proto_WP015.esm` is never listed in plugins.txt (the ships session tests whether it loads with its
+parent). Saves the harness makes are named `wp015-*` and stay in the profile until `clean-saves` (Part D). Gate-check
+output goes into the repo only through the redacting wrapper (D3).
+
+## Why no Creation Kit
+
+The WP-015 block says "one new ship and one legendary copy built in the CK". This WP does it text-only
+(MASTER-PLAN 1.1: text first): `tools\gates\wp-015\ships` (Mutagen 0.54.4, as the records generator) copies the
+vanilla Camulus (GBFM 054511, whose winning version is in `BlueprintShips-Starfield.esm` and links two blueprint cells
+there, research/xedit-lookups/README.md section 3) and the Razorleaf (GBFM 02CC6C, the stand-in for a template hunter
+ship) **together with their blueprint cells, placed refs, navmeshes and the captain NPC**, re-keyed into the WP-015
+block, so no link to `BlueprintShips-Starfield.esm` should remain. It writes each copy twice: into plugin A (a plain
+medium master, the way SkipTracer.esm is) and plugin B (a `BlueprintShips-` companion with the 0x800 bit). The build
+report (`evidence\build-ships.json`) lists for each plugin the masters, every link's origin plugin and any stale link:
+that is the "which file, which masters" record the block asks of the CK. A truly new ship design (not a copy) still
+needs the CK's ship builder; that is a question for Stephen below.
+
+## Part A: windowless (start at once), about 25 min
+
+### A0 Branch and ledgers
+```
+git fetch origin
+git checkout wp-015-ships
+git pull --ff-only
+if not exist tests\gates\WP-015\evidence mkdir tests\gates\WP-015\evidence
+node tools\gates\wp-004\lint-ledger.mjs tests\gates\WP-015\leaf-wp-015.2.md
+node tools\gates\wp-004\lint-ledger.mjs tests\gates\WP-015\leaf-wp-015.3.md
+```
+Both print `LEDGER LINT OK manual=0`. Gates: B0, C0
+
+### A1 The ship tool's tests (.NET 10, no game files)
+```
+node tools\gates\wp-015\run-dotnet-tests.mjs
+node tools\gates\wp-015\run-dotnet-tests.mjs --mutant
+```
+`DOTNET SHIPS TESTS PASSED facts=6`, then `DOTNET SHIPS MUTANT FLAGGED failed=CopyTakesTheBlueprintCell...`. If `dotnet`
+is not on PATH, run `set DOTNET_ROOT=E:\SkipTracerDev\Tools\dotnet` first (the node script reads it; nothing else
+needs it). Gates: B1, B1c
+
+### A2 Read the vanilla ships (read-only)
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py inspect
+node tools\gates\wp-015\check-bor-evidence.mjs --inspect
+```
+`INSPECT EXIT 0`, then `INSPECT EVIDENCE OK ships=2 travel=<n> landing=<n>` (expected: travel 5 or more, landing 8 or
+more). `evidence\inspect.json` says for the Camulus which plugins hold a version, the winner (expected:
+BlueprintShips-Starfield.esm), its components and blueprint cells. Gates: B2
+
+### A3 Write the ship plugins A and B
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py build-ships
+node tools\gates\wp-015\check-bor-evidence.mjs --build-ships
+```
+`BUILD SHIPS OK`, then `SHIPS BUILD EVIDENCE OK plugins=2 masters=<list>`. Expected masters: `Starfield.esm` (maybe
+`+SFBGS003.esm`). If the list holds `BlueprintShips-Starfield.esm`, do not change anything: that is the RT-23 finding
+(the copy still links something there; `linkOrigins` and `staleLinks` in the report name it). If the tool stops with
+`E_BLOCK_FULL`, report it (the copies need more than the 128 IDs of plugin A's range). Gates: B3
+
+### A4 Build the harness plugin and check the bytes of all three
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py build-proto
+node tools\gates\wp-015\check-bor-evidence.mjs --build-proto
+node tools\gates\wp-206\qust-alias-layout.mjs --plugin E:\SkipTracerDev\scratch\WP015\out\SkTr_Proto_WP015.esm --quest SkTr_Proto015_Harness --min-aliases 10 --check
+node tools\gates\wp-015\check-plugins.mjs --dir E:\SkipTracerDev\scratch\WP015\out --only proto,A,B
+node tools\gates\wp-015\check-plugins.mjs --self-test
+```
+`BUILD PROTO OK ...`, `PROTO BUILD EVIDENCE OK`, `QUST ALIAS LAYOUT OK quests=1 aliases=10`,
+`PLUGINS OK files=3 masters=... blueprintMaster=no` (yes is the RT-23 finding, not a stop), `PLUGINS SELF-TEST OK
+good=pass bad=6/6`. Gates: B3p, B3c, B4, B4a
+
+### A5 Compile the harness (the build's compiler; flags and vanilla imports from E:\SkipTracerDev\build.config.json)
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py compile
+node tools\gates\wp-015\check-bor-evidence.mjs --compile
+```
+`COMPILE OK`, then `COMPILE EVIDENCE OK`. A compile error is reported with `tests\gates\WP-015\evidence\compile.txt`,
+not fixed here (the cloud checker passed it). Gates: B5
+
+### A6 Deploy (MO2 closed)
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py deploy
+node tools\gates\wp-015\check-bor-evidence.mjs --deploy
+```
+`DEPLOY OK SkTr-Proto-WP015`, then `DEPLOY EVIDENCE OK`. Gates: B6
+
+## Part B: PC free (only after Stephen says "PC free"), about 3 h 30 min
+
+Before each step: MO2, the game, the CK and SF1Edit closed; MO2 `overwrite` empty. Each `run` writes the mode plugin
+for its program, then runs the program's sessions back to back; every session starts the game through sktr_game.py
+(`coc NewAtlantisSpaceport` for the first, `load <the save the harness named>` for the next), and the harness quits
+the game itself. The harness puts the player in space as vanilla `DebugGoToSpaceQuest` does, makes the player a ghost
+and the home ship essential (never tgm), and prints facts only (never the word of a failing check). A step that ends
+`RUN STOPPED` is reported with its `evidence\<program>\session-<k>\` folder and not retried more than once. The steps
+may run on different days, in this order (B1 first: it also answers C4 and C5).
+
+### B1 ships: G-04, the ship records' file, the companion (1 session, about 6 min)
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program ships
+node tools\gates\wp-015\check-bor-evidence.mjs --sessions ships
+node tools\gates\wp-015\check-plugins.mjs --dir E:\SkipTracerDev\scratch\WP015\mode-ships --only mode
+```
+Spawns and describes the vanilla Camulus, the copies in A and B, the vanilla Razorleaf and its copies, then has each
+Camulus copy fight a vanilla Razorleaf for up to 60 s. `RUN DONE ships sessions=1`, `SESSIONS OK ships sessions=1`,
+`PLUGINS OK files=1`. Gates: B7, B7m
+
+### B2 dock: G-20 (1 session, about 4 min)
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program dock
+node tools\gates\wp-015\check-bor-evidence.mjs --sessions dock
+```
+A hunter Razorleaf copy docks with the home ship (`InstantDock` both ways), the harness waits 20 s for vanilla
+boarders, then places four hostile crew at the home ship's side of the dock and logs where they are. Gates: B8
+
+### B3 guard: the release guard (2 sessions, about 8 min)
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program guard
+node tools\gates\wp-015\check-bor-evidence.mjs --sessions guard
+```
+Docked only, aboard only, then the player disables, boards and takes the pilot seat of a hunter ship carrying 777
+credits; cleanup, watchdog and shutdown each go through `CanReleaseShip`; the harness saves, quits, and the second
+session loads and looks at the ship again. Gates: B9
+
+### B4 soak and control: G-13 and the probe (10 sessions, about 1 h 40 min)
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program soak
+node tools\gates\wp-015\check-bor-evidence.mjs --sessions soak
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program control
+node tools\gates\wp-015\check-bor-evidence.mjs --sessions control
+```
+soak: 5 sessions x 10 cycles (spawn a hunter and a target, fight 20 s, clean up; every 5th cycle dock, board, kill the
+crew, leave), then travel to another system's arrival marker, wait 60 s, three measure saves, save, quit; the next
+session loads. control: the same sessions and saves with nothing spawned (the vanilla loop). Gates: B10, B11
+
+### B5 g60: G-60 (20 sessions, about 50 min)
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program g60
+node tools\gates\wp-015\check-bor-evidence.mjs --sessions g60
+```
+Two persistent parked ships; each session brings one in, makes it essential, damages it into bleedout, lets it escape
+with a grav jump and saves; round 5 boards it and seats then kills our captain; round 11 swaps to the stage-2 ship.
+Gates: C1
+
+### B6 g61: G-61 (1 session, usually about 25 min, at most 90 min)
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program g61
+node tools\gates\wp-015\check-bor-evidence.mjs --sessions g61
+```
+At up to eight vanilla landing sites (one per worldspace, from the build report) the player is moved there, the
+harness places a landing marker 160-290 m away (metres from the player's own height), asks `CanLandAtMarker`, lands
+a hunter ship with `EnableWithLanding`, sends two crew at the player, takes off and releases. A site stops at its
+first real landing or after 4 landings that never touched down (each waits up to 150 s), so a site where every try
+fails costs about 10 min. Gates: C2
+
+## Part C: attended (Stephen at the PC), about 5 min
+
+### C1 hail: the Message-form hail (1 session)
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program hail
+node tools\gates\wp-015\check-bor-evidence.mjs --sessions hail
+```
+When the box "Incoming hail" shows in space (about a minute after the game starts), Stephen presses any one of its
+three buttons; the game then quits itself. Nothing else is needed. Gates: C3
+
+## Part D: windowless, about 10 min
+
+### D1 Save sizes, answers
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py sizes
+node tools\gates\wp-015\check-bor-evidence.mjs --sizes
+node tools\gates\wp-015\record-answer.mjs --write
+node tools\gates\wp-015\record-answer.mjs --question g04,g20,guard,g13,probe --check
+node tools\gates\wp-015\record-answer.mjs --question records,companion,g60,g61,hail --check
+node tools\gates\wp-015\check-hygiene.mjs
+```
+`SIZES soak=5 control=5`, `SIZES RECORDED soak=5 control=5`, one line per question (`g04=Yes`, ... or `missing: ...`),
+`ANSWER RECORDED ...` twice, `HYGIENE OK`. Any answer may be No: that is the result (a well-evidenced No meets a
+verify gate); never edit the evidence. Read the facts with `node tools\gates\wp-015\check-session.mjs --question g13`
+(any question name) when a number is wanted. Gates: B12, B13, B14, B15, B16, B17, C4, C5, C6, C7, C8, B19, C9
+
+### D2 Remove this WP's saves (after D1 has read the sizes)
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py clean-saves
+```
+`CLEAN SAVES removed=<n>` (only files named `wp015-*` in the SkTr-dev profile's saves folder).
+
+### D3 Gate check (through the redacting wrapper: the repo is public)
+```
+node tools\gates\wp-200\redact-gate-check.mjs --root . --cwd . --reverify --approve tests\gates\WP-015\leaf-wp-015.2.md --out tests\gates\WP-015\evidence\gate-check-leaf-wp-015.2.txt
+node tools\gates\wp-200\redact-gate-check.mjs --root . --cwd . --reverify --approve tests\gates\WP-015\leaf-wp-015.3.md --out tests\gates\WP-015\evidence\gate-check-leaf-wp-015.3.txt
+```
+Approve only after reading every CHECK of the ledgers and the scripts they call (`tools\gates\wp-015\*.mjs`,
+`tools\gates\wp-206\qust-alias-layout.mjs`, `tools\gates\wp-004\lint-ledger.mjs`). B18 stays unmet until Part E.
+
+### D4 Commit and push the evidence (branch wp-015-ships)
+```
+git add tests\gates\WP-015
+git commit -m "WP-015 leaf-wp-015.2/.3 (bor): ship plugins, sessions, save sizes, answers"
+git push origin wp-015-ships
+```
+(with the commit trailer lines of the session). Never commit a plugin, .pex, save or anything under
+`E:\SkipTracerDev\scratch\`.
+
+## Part E: PC free, after WP-009a (the LONG save), about 20 min
+
+```
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program long --start-save LONG
+node tools\gates\wp-015\check-bor-evidence.mjs --sessions long
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py sizes
+node tools\gates\wp-015\record-answer.mjs --write
+node tools\gates\wp-015\record-answer.mjs --question long --check
+```
+(`LONG` is the save name WP-009a gives; pass its exact name.) Ten cycles from the LONG save with the measure saves
+before and after. Then D3 and D4 again. Gates: B18
+
+## Questions for Stephen
+
+1. **The dialogue hail.** The block wants our quest to hail the player in space with a text-only line and three
+   replies. The records generator cannot write dialogue branches with player replies (E_UNSUPPORTED; WP-201 showed
+   Mutagen writes timer-only scenes, not player topics), so that needs about 30 minutes of Creation Kit work in a
+   PC-free block, or a later text-only DIAL/INFO writer. Part C tests the pre-approved-style fallback, a Message-form hail
+   with three buttons (RT-33). Do you want the CK dialogue hail built, or is the Message hail the v1 route?
+2. **A truly new ship design.** The text-only route copies existing ships (the Razorleaf stands in for a template
+   hunter ship). A new design needs the CK's ship builder. Needed for v1, or are copied vanilla designs enough?
+3. **RT-23**, only if B3p prints `blueprintMaster=yes`: a ship copy then needs `BlueprintShips-Starfield.esm` as a
+   master, a change of D214 (masters Starfield.esm and SFBGS003.esm only). Accept the extra master, or keep legendary
+   ships as the vanilla records placed with our captain (the WP-015 fallback)?
+4. **G-61 "near water".** Papyrus has no water query, so the harness decides flat, hilly and beside a settlement
+   but not near water; a Yes from C7 says "near water untested". Accept that, or name a coastal landing site to add
+   to the run (or a few minutes of watching one landing there)?

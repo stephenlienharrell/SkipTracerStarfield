@@ -1,0 +1,96 @@
+{
+ "format": "sktr-wp015-build/1",
+ "source": "winner",
+ "resolved": {},
+ "travel": [
+  {
+   "formKey": "000001:Starfield.esm",
+   "space": "System0",
+   "editorId": "ArrivalMarker0"
+  },
+  {
+   "formKey": "010001:Starfield.esm",
+   "space": "System1",
+   "editorId": "ArrivalMarker1"
+  },
+  {
+   "formKey": "020001:Starfield.esm",
+   "space": "System2",
+   "editorId": "ArrivalMarker2"
+  },
+  {
+   "formKey": "030001:Starfield.esm",
+   "space": "System3",
+   "editorId": "ArrivalMarker3"
+  },
+  {
+   "formKey": "040001:Starfield.esm",
+   "space": "System4",
+   "editorId": "ArrivalMarker4"
+  }
+ ],
+ "landing": [
+  {
+   "formKey": "100001:Starfield.esm",
+   "space": "JemisonFlatlands",
+   "editorId": null
+  },
+  {
+   "formKey": "100002:Starfield.esm",
+   "space": "AkilaHills",
+   "editorId": null
+  },
+  {
+   "formKey": "100003:Starfield.esm",
+   "space": "MarsCydoniaPlain",
+   "editorId": null
+  },
+  {
+   "formKey": "100004:Starfield.esm",
+   "space": "PlanetJaffaIII",
+   "editorId": null
+  }
+ ],
+ "plugins": [
+  {
+   "label": "A",
+   "file": "SkTr_Proto_WP015_Ships.esm",
+   "blueprint": false,
+   "records": 41,
+   "own": 41,
+   "idsUsed": 38,
+   "masters": [
+    "Starfield.esm"
+   ],
+   "headerFlags": "0x401",
+   "linkOrigins": {
+    "Starfield.esm": 900
+   },
+   "staleLinks": [],
+   "formLists": [],
+   "unresolved": [],
+   "copies": [],
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "label": "B",
+   "file": "BlueprintShips-SkTr_Proto_WP015.esm",
+   "blueprint": true,
+   "records": 41,
+   "own": 41,
+   "idsUsed": 38,
+   "masters": [
+    "Starfield.esm"
+   ],
+   "headerFlags": "0xC01",
+   "linkOrigins": {
+    "Starfield.esm": 900
+   },
+   "staleLinks": [],
+   "formLists": [],
+   "unresolved": [],
+   "copies": [],
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ]
+}

@@ -1,0 +1,323 @@
+{
+ "format": "sktr-wp015-answers/1",
+ "evidence": "tests/gates/WP-015/fixtures/good",
+ "answers": {
+  "g04": {
+   "answer": "Yes",
+   "branch": "copy in plugin A (plain medium master): spawns, flies, fights, our captain pilots, masters Starfield.esm+SFBGS003.esm only, no override",
+   "facts": {
+    "copy_a": {
+     "spawns": true,
+     "flies": true,
+     "fights": true,
+     "ours": true,
+     "plugin": {
+      "file": "SkTr_Proto_WP015_Ships.esm",
+      "masters": [
+       "Starfield.esm"
+      ],
+      "extraMasters": [],
+      "ownOnly": true,
+      "stale": 0,
+      "headerFlags": "0x401",
+      "unresolved": 0
+     },
+     "cleanFile": true
+    },
+    "copy_b": {
+     "spawns": true,
+     "flies": true,
+     "fights": true,
+     "ours": true,
+     "plugin": {
+      "file": "BlueprintShips-SkTr_Proto_WP015.esm",
+      "masters": [
+       "Starfield.esm"
+      ],
+      "extraMasters": [],
+      "ownOnly": true,
+      "stale": 0,
+      "headerFlags": "0xC01",
+      "unresolved": 0
+     },
+     "cleanFile": true
+    },
+    "vanilla_camulus": true
+   },
+   "notes": [],
+   "missing": []
+  },
+  "records": {
+   "answer": "Yes",
+   "branch": "ship records live in a plain medium master with Starfield.esm (+SFBGS003.esm) as masters: SkipTracer.esm can hold them",
+   "facts": {
+    "A": {
+     "plugin": {
+      "file": "SkTr_Proto_WP015_Ships.esm",
+      "masters": [
+       "Starfield.esm"
+      ],
+      "extraMasters": [],
+      "ownOnly": true,
+      "stale": 0,
+      "headerFlags": "0x401",
+      "unresolved": 0
+     },
+     "camulusSpawns": true,
+     "cutterSpawns": true
+    },
+    "B": {
+     "plugin": {
+      "file": "BlueprintShips-SkTr_Proto_WP015.esm",
+      "masters": [
+       "Starfield.esm"
+      ],
+      "extraMasters": [],
+      "ownOnly": true,
+      "stale": 0,
+      "headerFlags": "0xC01",
+      "unresolved": 0
+     },
+     "camulusSpawns": true,
+     "cutterSpawns": true
+    }
+   },
+   "notes": [],
+   "missing": []
+  },
+  "companion": {
+   "answer": "Yes",
+   "branch": "BlueprintShips-SkTr_Proto_WP015.esm loaded with no plugins.txt entry (auto-activates with its parent)",
+   "facts": {
+    "listedInPlugins": false,
+    "companionLoaded": true,
+    "b_count": 4
+   },
+   "notes": [],
+   "missing": []
+  },
+  "g20": {
+   "answer": "Yes",
+   "branch": "NPC ship docks (hunter), 4/4 hostile crew board the player's ship (route door), cleanup leaves nothing",
+   "facts": {
+    "docked": true,
+    "how": "hunter",
+    "boarders": 4,
+    "inside": 4,
+    "route": "door",
+    "vanillaBoarders": 0,
+    "released": true,
+    "audit": {
+     "live": 0,
+     "aliases": 0
+    }
+   },
+   "notes": [],
+   "missing": []
+  },
+  "guard": {
+   "answer": "Yes",
+   "branch": "CanReleaseShip holds while docked, aboard and piloting; cleanup, watchdog and shutdown leave a player-held ship (cargo kept) through save/load",
+   "facts": {
+    "checks": {
+     "docked_while_docked": true,
+     "docked_after_undock": true,
+     "aboard_inside": true,
+     "aboard_back_home_docked": true,
+     "aboard_after_undock": true,
+     "pilot_seated": true,
+     "pilot_cleanup_left_alone": true,
+     "pilot_watchdog_left_alone": true,
+     "pilot_shutdown_left_alone": true,
+     "pilot_after_paths": true,
+     "after_load_ship_kept": true
+    },
+    "seat": {
+     "case": "pilot",
+     "step": "seat",
+     "seat": "FF0010D9",
+     "sit": "3",
+     "in_ship": "yes",
+     "home": "yes",
+     "owned": "yes"
+    },
+    "after_load": {
+     "case": "pilot",
+     "step": "after_load",
+     "home": "FF0010D0",
+     "home_is_cutter": "yes",
+     "enabled": "yes",
+     "cargo": "777",
+     "owned_count": "2"
+    }
+   },
+   "notes": [],
+   "missing": []
+  },
+  "g13": {
+   "answer": "Yes",
+   "branch": "50 cycles, 10 boardings, 5 travel/save/quit/load blocks; dbg audit 0 after every cycle; dev minus vanilla 60000 B (limit 100 KB)",
+   "facts": {
+    "cycles": 50,
+    "cyclesOk": 50,
+    "boarded": 10,
+    "dirtyAudits": [],
+    "travelOk": 5,
+    "travelLines": 5,
+    "loads": 4,
+    "sizes": {
+     "soak_b1": 9004010,
+     "soak_b5": 9020010,
+     "control_b1": 8952010,
+     "control_b5": 8960010,
+     "devMinusVanilla": 60000,
+     "growthOverControl": 8000,
+     "limit": 102400
+    }
+   },
+   "notes": [],
+   "missing": []
+  },
+  "probe": {
+   "answer": "Yes",
+   "branch": "dynamic FormID counter monotonic over 55 probes across 5 save/load sessions (growth 3137)",
+   "facts": {
+    "probes": 55,
+    "valid": 55,
+    "first": "1A040",
+    "last": "1AC81",
+    "drops": 0,
+    "growth": 3137
+   },
+   "notes": [],
+   "missing": []
+  },
+  "long": {
+   "answer": "Yes",
+   "branch": "last 10 cycles on LONG: 10 ok, 0 dirty audits, growth 8000 B (limit 20 KB = 100 KB/50 x 10)",
+   "facts": {
+    "cycles": 10,
+    "dirtyAudits": 0,
+    "growth": 8000
+   },
+   "notes": [],
+   "missing": []
+  },
+  "g60": {
+   "answer": "Yes",
+   "branch": "20 lifecycle rounds over 20 save/load sessions: the same persistent refs each round, arrive, bleed out, escape, stage swap at round 11; the end releases both",
+   "facts": {
+    "rounds": 20,
+    "bad": [],
+    "badCount": 0,
+    "aboard": {
+     "count": "3",
+     "bases": "FD010103,2B4F11,2B4F12,",
+     "pilot": "FF0011A9",
+     "pilotbase": "FD010103"
+    },
+    "captain": {
+     "placed": "yes",
+     "ref": "FF0011B0",
+     "in_ship": "yes",
+     "dist_seat": "35.000000",
+     "sit": "3"
+    },
+    "captainKilled": {
+     "dead": "yes",
+     "alias": "yes",
+     "ship_dead": "no",
+     "ship_essential": "yes",
+     "pilot_after": "none",
+     "pilot_changed": "yes",
+     "ship_hull": "800.000000"
+    },
+    "swap": {
+     "round": "11",
+     "from": "FF0011A0",
+     "to": "FF0011A1",
+     "a_disabled": "yes"
+    },
+    "endAudit": {
+     "phase": "g60_end",
+     "kw": "0",
+     "live": "0",
+     "aliases": "0",
+     "persist": "0",
+     "vars": "0"
+    }
+   },
+   "notes": [],
+   "missing": []
+  },
+  "g61": {
+   "answer": "Yes",
+   "branch": "lands 150-300 m from the player on 4 worldspaces (flat, hilly, settlement), crew walk out and close in, takes off; near water untested (no Papyrus water query; bor-run.md question 4)",
+   "facts": {
+    "upm": 64,
+    "upmSource": "height",
+    "sites": [
+     {
+      "site": 0,
+      "space": "JemisonFlatlands",
+      "landed": true,
+      "metres": 205,
+      "crewCloser": true,
+      "tookOff": true,
+      "reliefM": 2,
+      "settlement": true
+     },
+     {
+      "site": 1,
+      "space": "AkilaHills",
+      "landed": true,
+      "metres": 205,
+      "crewCloser": true,
+      "tookOff": true,
+      "reliefM": 35,
+      "settlement": true
+     },
+     {
+      "site": 2,
+      "space": "MarsCydoniaPlain",
+      "landed": true,
+      "metres": 205,
+      "crewCloser": true,
+      "tookOff": true,
+      "reliefM": 10,
+      "settlement": true
+     },
+     {
+      "site": 3,
+      "space": "PlanetJaffaIII",
+      "landed": true,
+      "metres": 205,
+      "crewCloser": true,
+      "tookOff": true,
+      "reliefM": 8,
+      "settlement": false
+     }
+    ],
+    "good": 4,
+    "planets": 4,
+    "flat": true,
+    "hilly": true,
+    "settlement": true
+   },
+   "notes": [
+    "water is not decided by the harness (no swim/water query is used); it stays for the listening/visual session"
+   ],
+   "missing": []
+  },
+  "hail": {
+   "answer": "Yes",
+   "branch": "Message-form hail (RT-33) shown in space, reply 1 read by the script; the dialogue hail (scene + player replies) needs the CK (Stephen)",
+   "facts": {
+    "shown": true,
+    "reply": 1
+   },
+   "notes": [],
+   "missing": []
+  }
+ }
+}

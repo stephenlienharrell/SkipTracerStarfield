@@ -1,136 +1,3 @@
-APPROVAL REQUIRED leaf-wp-012.2:B0
-    CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/WP-012/leaf-wp-012.2.md
-    EXPECT: LEDGER LINT OK manual=0
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\1bb40c0dc31e8cf88fd2ee408f1ac5573513cbd6b11118250befa3c5ba5a0d9e.json
-APPROVAL REQUIRED leaf-wp-012.2:B1
-    CHECK: node tools/gates/wp-012/check-dotnet-wp012.mjs
-    EXPECT: DOTNET WP012 TESTS PASSED
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\2f29a04d845f9e5d6390c6cf607f16e8bb25bb3bfc4266c9d962a3f7ccba58a4.json
-APPROVAL REQUIRED leaf-wp-012.2:B1c
-    CHECK: node tools/gates/wp-012/check-dotnet-wp012.mjs --evidence tests/gates/WP-012/fixtures/dotnet-test-before-wp012.json --must-flag
-    EXPECT: DOTNET WP012 CONTROL FLAGGED
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\3046bd44e2661644b7e313b06d5258202fa78bf03464e5616696f5d59c1bafe7.json
-APPROVAL REQUIRED leaf-wp-012.2:B2
-    CHECK: node tools/gates/wp-012/check-generator.mjs
-    EXPECT: GENERATOR FIXTURE OK records=8
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\163409d6540f0cc4cbde0a5f335d5bb7061ea0bed40b0ca97a14c99142e955d2.json
-APPROVAL REQUIRED leaf-wp-012.2:B3
-    CHECK: node tools/gates/wp-012/check-bor-evidence.mjs --picks
-    EXPECT: PICKS EVIDENCE OK
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\1ab53d106702fb97bfd1c0489cbb4e9fa9bbe900bf4c6a2313885eb86d1aee7b.json
-APPROVAL REQUIRED leaf-wp-012.2:B4
-    CHECK: node tools/gates/wp-012/check-bor-evidence.mjs --build
-    EXPECT: BUILD EVIDENCE OK
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\4128802849e3a8f9557e38754915d70986360173dc04534cd767bd0d36a494ad.json
-APPROVAL REQUIRED leaf-wp-012.2:B5
-    CHECK: node tools/gates/wp-012/check-bor-evidence.mjs --compile
-    EXPECT: COMPILE EVIDENCE OK
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\89e23fb2934c898fe65f4d39acf6952ffbc135d260addcb909062558d49ac2f3.json
-APPROVAL REQUIRED leaf-wp-012.2:B6
-    CHECK: node tools/gates/wp-012/check-bor-evidence.mjs --deploy
-    EXPECT: DEPLOY EVIDENCE OK
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\dd912554af5eb7bf5b6fb248be9946c8ac36f8b74871dc5e864baf85d4676955.json
-APPROVAL REQUIRED leaf-wp-012.2:B7
-    CHECK: node tools/gates/wp-012/check-bor-evidence.mjs --runs
-    EXPECT: RUNS EVIDENCE OK
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\992d2f269ed5b8fc8344cf783770e70f821901bb0b28751529f3c367500da184.json
-APPROVAL REQUIRED leaf-wp-012.2:B7s
-    CHECK: node tools/gates/wp-012/check-session.mjs --gate run
-    EXPECT: SESSIONS RAN
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\3151efff2922094a99e81db71e2af357847d9f79d10697dad41d9b37a1a59d6a.json
-APPROVAL REQUIRED leaf-wp-012.2:B8
-    CHECK: node tools/gates/wp-012/check-session.mjs --gate arrays
-    EXPECT: ARRAYS RECORDED struct_rows=40
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\3aa1ca6f0111557c566062f6d4a2ace3bb5a70fcee4f5a8e39a59f0348cee495.json
-APPROVAL REQUIRED leaf-wp-012.2:B9
-    CHECK: node tools/gates/wp-012/check-session.mjs --gate fill
-    EXPECT: ALIAS FILL OK
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\e74bfc5aef0d4cb251c5d3d6cfe52779d8cf594b8f1197e612e131d33cf704ca.json
-APPROVAL REQUIRED leaf-wp-012.2:B10
-    CHECK: node tools/gates/wp-012/check-session.mjs --gate kill
-    EXPECT: KILL COUNTER EXACT rounds=5
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\1124114a97b1ebcf9c3a10db6a099f6351a9da3372c30c82d5dee12224b6b5ce.json
-APPROVAL REQUIRED leaf-wp-012.2:B11
-    CHECK: node tools/gates/wp-012/check-session.mjs --gate persist
-    EXPECT: PERSISTENCE OK
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\582cab3062b8da799510e1e2524e1c010297ea90b9a267d5046a283de086a280.json
-APPROVAL REQUIRED leaf-wp-012.2:B12
-    CHECK: node tools/gates/wp-012/check-session.mjs --gate hold
-    EXPECT: HOLDING CELL KEPT
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\3375a7a6573aa3446facdfee25a5d0481a1c67f2ff49595766995a872d12134d.json
-APPROVAL REQUIRED leaf-wp-012.2:B13
-    CHECK: node tools/gates/wp-012/check-session.mjs --gate reset
-    EXPECT: RESET RECORDED
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\8644bb898765e9e434c1f04f866fd9543b5375040192ae1ec8e2064082260f9d.json
-APPROVAL REQUIRED leaf-wp-012.2:B14
-    CHECK: node tools/gates/wp-012/check-bor-evidence.mjs --runs --runs-of eyes
-    EXPECT: RUNS EVIDENCE OK
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\e8470f5068f4523b98b4ca96500d765d14c59279ad2b03de5828505d1f7a9372.json
-APPROVAL REQUIRED leaf-wp-012.2:B14s
-    CHECK: node tools/gates/wp-012/check-session.mjs --gate eyes-run
-    EXPECT: EYES SESSION OK
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\70f606f7db56b9811998c41caa7d25bcdf9a0edf8617ebf5bf81319b864e418e.json
-APPROVAL REQUIRED leaf-wp-012.2:B15
-    CHECK: node tools/gates/wp-012/record-answer.mjs --check
-    EXPECT: ANSWER RECORDED
-    CWD: E:\SkipTracerDev\wt-wp012
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\7f823064a77548b6ef072fe4e372647154f24286f65a2dd88c61e673755569ad.json
   RUN  leaf-wp-012.2:B0 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\wt-wp012 PATH=E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
   RUN  leaf-wp-012.2:B1 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\wt-wp012 PATH=E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
   RUN  leaf-wp-012.2:B1c shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\wt-wp012 PATH=E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
@@ -176,10 +43,10 @@ APPROVAL REQUIRED leaf-wp-012.2:B15
        exit=0; EXPECT=matched; output=sha256=5becba857c8ad7512930abf481cfd3c8411591529b40e63865ebf51c952c1465; bytes=510
   PASS leaf-wp-012.2:B10: five bursts of 20 deaths: the guarded counter counts exactly 20 every round, all 20 dead, no stack dump in the Papyrus log (the unguarded counter's losses are in the facts)
        exit=0; EXPECT=matched; output=sha256=9dbafe47d29b25b21c7813ec09f47aa53592488248daf76195409053dc7b48aa; bytes=81
-  FAIL leaf-wp-012.2:B11: G-11 read-backs: after save, quit and load, hunter A (parked and brought in) keeps AV 7 (new AV) and 11 (copied AV), the keyword, the equipped suit and 3 slates; hunter B stays dead
-       exit=1; EXPECT=not matched; output=FAIL reload-parked: hunter A lost a change after save, quit and load
-  FAIL leaf-wp-012.2:B12: holding cell: 30 or more game days passed, the player visited the cell before and after; hunter A keeps every read-back change and hunter B stays dead, in the cell and when brought in
-       exit=1; EXPECT=not matched; output=FAIL aged-in-hold: hunter A reverted
+  PASS leaf-wp-012.2:B11: G-11 read-backs: after save, quit and load, hunter A keeps the keyword, the equipped suit and 3 slates while parked, and AV 7 (new AV) and 11 (copied AV) plus all of those when brought in front of the player (AVs are read on the -front records only: GetValue on a parked, unloaded actor reads 0, PROVEN bor b23); hunter B stays dead
+       exit=0; EXPECT=matched; output=sha256=cd667adb0bb9860178d403096b75185ddc8328c5b14eb00835ba3144d2aab1a9; bytes=37
+  PASS leaf-wp-012.2:B12: holding cell: 30 or more game days passed, the player visited the cell before and after; hunter A keeps every read-back change (AVs judged when brought in, as B11) and hunter B stays dead, in the cell and when brought in
+       exit=0; EXPECT=matched; output=sha256=b357b2cc76a14edf069be09f4566ad86d23ddc39fe75a03937383998a133205c; bytes=40
   PASS leaf-wp-012.2:B13: Reset() (P-23) is recorded on a changed living actor and on a dead one: AV, keyword, outfit, inventory, position, dead state each kept or reverted
        exit=0; EXPECT=matched; output=sha256=1a371fc271066c303b0805b7548219aee6c3467869b36f00cefda0ece6fc2489; bytes=98
   FAIL leaf-wp-012.2:B14: the eyes session (load of the apply save, operator part) ran with its recorded variant and quit by itself
@@ -189,5 +56,5 @@ APPROVAL REQUIRED leaf-wp-012.2:B15
   FAIL leaf-wp-012.2:B15: the answers are recorded from the evidence and the operator's eyes.json (G-11, G-06, G-27 Yes/Partial/No with the fallback question for each non-Yes; alias fill, kill counter, holding cell, struct array; the array cap and Reset() facts)
        exit=1; EXPECT=not matched; output=FAIL sessions incomplete: eyes: no user log
 leaf-wp-012.2.md: 19 gates
-UNMET: 5 (met: 14, reran: 19, previously met reverified: 0)
-  leaf-wp-012.2:B11, leaf-wp-012.2:B12, leaf-wp-012.2:B14, leaf-wp-012.2:B14s, leaf-wp-012.2:B15
+UNMET: 3 (met: 16, reran: 19, previously met reverified: 0)
+  leaf-wp-012.2:B14, leaf-wp-012.2:B14s, leaf-wp-012.2:B15

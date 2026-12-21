@@ -1,0 +1,27 @@
+SkTr_Lookup006 report (FIXTURE, no seed and no usable light: invented FormIDs and EditorIDs shaped like the real report; not game data)
+FILE=Starfield.esm
+REC|marker|STAT|0F0032|COCMarkerHeading|-1|-1|0|1|1|0
+REC|marker|STAT|0F0034|XMarkerHeading|-1|-1|0|1|1|0
+REC|marker|STAT|0F003B|XMarker|-1|-1|0|1|1|0
+REC|floor|STAT|0F1001|FxFloorTile4x4|-2|-2|-0.25|2|2|0
+REC|floor|STAT|0F1002|FxFloorTile4x8|-2|-4|-0.25|2|4|0
+REC|floor|STAT|0F1003|FxShipFloor4x4|-2|-2|-0.25|2|2|0
+REC|floor|STAT|0F1004|FxFloorTall|-2|-2|-3|2|2|0
+REC|floor|STAT|0F1005|FxFloorBig|-20|-20|-0.25|20|20|0
+REC|floor|STAT|0F1006|FxFloorPlate3x3|-1.5|-1.5|-0.1|1.5|1.5|0
+REC|terminal|TERM|0F2001|FxShipTerminal|-1|-1|0|1|1|2
+REC|terminal|TERM|0F2002|FxTerminalWall01|-1|-0.2|0|1|0.2|1.5
+REC|terminal|TERM|0F2003|FxTerminal|-1|-1|0|1|1|2
+REC|terminal|TERM|0F2004|FxKioskTerminal|-1|-1|0|1|1|2
+REC|lighting|LGTM|0F3001|FxCaveLighting|0|0|0|0|0|0
+REC|lighting|LGTM|0F3002|FxInteriorOffice|0|0|0|0|0|0
+REC|lighting|LGTM|0F3003|FxBasement|0|0|0|0|0|0
+REC|race|RACE|0F4001|HumanRace|0|0|0|0|0|0
+REC|npc|NPC_|0F5001|CrowdGuard01|0|0|0|0|0|0
+REC|npc|NPC_|0F5002|CrowdCitizenMale|0|0|0|0|0|0
+REC|npc|NPC_|0F5003|CrowdCitizen|0|0|0|0|0|0
+LIT|0F6001|FxLightRedOmni|Omnidirectional|16|255|0|0|0000000000000|0|
+LIT|0F6002|FxLightShadowCast01|Shadow Spotlight|16|255|255|255|0000000000000|0|
+LIT|0F6007|FxLightOmniUnlit|Omnidirectional|16|255|255|255|0000100000000|0|
+LIT|0F6008|FxLightOmniWobble|Omnidirectional|16|255|255|255|0000000000000|0.3|
+LOOKUP006 END marker=3 floor=6 terminal=4 lighting=3 race=1 npc=3 seed=2 light=8

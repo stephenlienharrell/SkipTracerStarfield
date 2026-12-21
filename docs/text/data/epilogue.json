@@ -1,0 +1,398 @@
+[
+ {
+  "id": "SkTr_TXT_Epilogue_T1",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "The Fleet table goes quiet. The board posts your codename beside the founders'.\nRank 4: Collector. The Collector's Office is yours.\nFinale pay: 115,000 credits.\nThe Fleet War Chest Key opens the leader's cache.\nBand after: 1.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:585",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "The Fleet table goes quiet.",
+  "basis": "derived",
+  "title": "Collected",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 110,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_T1"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_T2",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "The leader buys his way out and stays at his post, owing you.\nRank 4: Collector. The Collector's Office is yours.\nFinale pay: 115,000 credits, plus 50,000 from the Deal.\nBought Quiet: the Fleet's price on you stops growing for 30 days.\nBand after: 2.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:586",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "The leader buys his way out and stays at his post, owing you.",
+  "basis": "derived",
+  "title": "The Deal",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 120,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_T2"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_T2M",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "Mags Coyle, speaking as Delgado's voice, made the deal in his name. Delgado stays at his post, owing you.\nRank 4: Collector. The Collector's Office is yours.\nFinale pay: 115,000 credits, plus 50,000 from the Deal.\nBought Quiet: the Fleet's price on you stops growing for 30 days.\nBand after: 2.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220",
+   "D171"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:586",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "Mags makes the deal in Delgado",
+  "basis": "derived",
+  "title": "The Deal",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 121,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_T2M"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_T3",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "You lowered your weapon and left the leader at their post. Neither promise will hold.\nRank 4: Collector. The Collector's Office is yours.\nFinale pay: 115,000 credits.\nThe Leader's Marker: wipe the Fleet's price on you once, when you choose.\nBand after: 1.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:357",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "with a promise on both sides that you each know won't hold",
+  "basis": "derived",
+  "title": "Mercy",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 130,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_T3"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_T3M",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "Mags Coyle, Delgado's voice for the night, walked out with his terms unsigned.\nRank 4: Collector. The Collector's Office is yours.\nFinale pay: 115,000 credits.\nThe Leader's Marker: wipe the Fleet's price on you once, when you choose.\nBand after: 1.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220",
+   "D171"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:384",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "the T2 and T3 epilogue text names her as Delgado",
+  "basis": "derived",
+  "title": "Mercy",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 131,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_T3M"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_T4",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "Agent No. 1 files the collection. A record in the Alliance archive closes: the only one that ever does.\nRank 4: Collector. The Collector's Office is yours.\nFinale pay: 115,000 credits.\nAlliance Commendation: 10% off every kiosk paydown, for good.\nBand after: 0, or your vanilla bounty's band if higher.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:588",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "Agent No. 1 files the collection.",
+  "basis": "derived",
+  "title": "Brought In",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 140,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_T4"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_T5",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "Your Tracker file is stamped collected. Your Fleet file is opened.\nRank 3: Captain, after Delivery. The Captain's Berth is yours.\nFinale pay: 115,000 credits, held until your debt is paid.\nBand after: 2, then 1 once the debt is paid.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220",
+   "D155",
+   "D188"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:589",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "Your Tracker file is stamped collected; your Fleet file is opened.",
+  "basis": "derived",
+  "title": "Turned",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 150,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_T5"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_S1",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "Captain Sayle is dead. The regrouped Fleet scatters.\nRank 4: Collector. The Collector's Office is yours.\nFinale pay: 115,000 credits.\nThe Fleet War Chest Key opens the leader's cache.\nBand after: 1.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220",
+   "D212"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:590",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "with the regrouped Fleet scattered",
+  "basis": "derived",
+  "title": "Collected",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 210,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_S1"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_S2",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "Captain Sayle took the red book and walked to her ship. The regrouped Fleet scatters.\nRank 4: Collector. The Collector's Office is yours.\nFinale pay: 115,000 credits.\nThe Leader's Marker: wipe the Fleet's price on you once, when you choose.\nBand after: 1.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220",
+   "D212"
+  ],
+  "src": [
+   "story/content/juno-sayle.md:111",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "She takes the red book and walks to *Unpaid Debt*",
+  "basis": "derived",
+  "title": "Mercy",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 220,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_S2"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_S3",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "Captain Sayle is taken to Akila. Agent No. 1 files the collection. The regrouped Fleet scatters.\nRank 4: Collector. The Collector's Office is yours.\nFinale pay: 115,000 credits.\nAlliance Commendation: 10% off every kiosk paydown, for good.\nBand after: 0, or your vanilla bounty's band if higher.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220",
+   "D212"
+  ],
+  "src": [
+   "story/content/juno-sayle.md:112",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "She's taken to Akila.",
+  "basis": "derived",
+  "title": "Brought In",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 230,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_S3"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_F1",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "The Alliance's board goes dark for a week. The Key throws you a party.\nRank 4: Corsair. The Captain's Berth is yours.\nFinale pay: 115,000 credits.\nWarrant Stock: burn it once for band -1, whenever you want.\nBand after: 2.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:591",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "The Alliance's board goes dark for a week.",
+  "basis": "derived",
+  "title": "Records Burned",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 310,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_F1"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_F2",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "Agent No. 1 buys their way out, stays at their post, and owes you.\nRank 4: Corsair. The Captain's Berth is yours.\nFinale pay: 115,000 credits, plus 50,000 from the Deal.\nBought Quiet: no new Alliance warrants on you for 30 days.\nBand after: 2.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:592",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "Agent No. 1 buys their way out, stays at their post, and owes you.",
+  "basis": "derived",
+  "title": "The Deal",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 320,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_F2"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_F3",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "The Fleet holds the Alliance's files and you hold the Fleet's copy.\nRank 4: Corsair. The Captain's Berth is yours.\nFinale pay: 115,000 credits.\nThe Fleet's Copy: your device shows the next named hunter coming.\nBand after: 1.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:593",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "The Fleet holds the Alliance's files and you hold the Fleet's copy.",
+  "basis": "derived",
+  "title": "Leverage",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 330,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_F3"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_F4",
+  "cat": "epilogue",
+  "record": "MESG.DESC",
+  "text": "Your Fleet career is stamped collected.\nRank 3: Senior Agent, after Cache. The Collector's Office is yours.\nFinale pay: 115,000 credits, held until your debt is paid.\nBand after: 2, then 1 once the debt is paid.",
+  "d": [
+   "D112",
+   "D187",
+   "D183",
+   "D197",
+   "D209",
+   "D220",
+   "D155",
+   "D188"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:594",
+   "repo:docs/rewards.md"
+  ],
+  "quote": "Your Fleet career is stamped collected.",
+  "basis": "derived",
+  "title": "Turned",
+  "speaker": "system",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 340,
+  "when": "right after the confrontation resolves (G-13); the Broker card follows one in-game day later",
+  "edid": "SkTr_MESG_Epilogue_F4"
+ },
+ {
+  "id": "SkTr_TXT_Epilogue_T3_LeaderSlate",
+  "cat": "epilogue",
+  "record": "BOOK.DESC",
+  "text": "You left me standing. I noticed.\nDon't mistake it for a debt. I don't carry those.\nNext time you're in my sky, I won't be standing still.",
+  "d": [
+   "D112",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:36",
+   "plan/asks/2026-12-17-story-text-questions.md:159",
+   "story/narrative/v1-narrative.md:379"
+  ],
+  "quote": "You left me standing. I noticed.",
+  "basis": "approved",
+  "quest": "SkTr_Story_Epilogue",
+  "stage": 130,
+  "speaker": "leader",
+  "edid": "SkTr_BOOK_Epilogue_T3_LeaderSlate",
+  "when": "T3 Mercy: arrives months later in the leader's handwriting; not a thank-you (narrative section 10)",
+  "notes": "Q-14 a: drafted by Claude, approved by Stephen 2026-12-20. Placed on stage 130 only; whether stage 131 (Mags in Delgado's seat) also gets it is not decided."
+ }
+]

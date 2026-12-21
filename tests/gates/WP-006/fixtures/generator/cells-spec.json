@@ -1,0 +1,17 @@
+{
+  "notes": "WP-006 generator fixture: two of our interior cells with placed references and a terminal base (no game data: the terminal is not a copy). tests/gates/WP-006/fixtures/generator/make_plan.py plans it into plan.json, which SkTrRecords.Tests/CellTests.cs writes, reads back and diffs on bor.",
+  "masters": ["Starfield.esm", "SFBGS003.esm"],
+  "records": [
+    {"kind": "TerminalMenu", "editorId": "SkTr_Fx6_Menu", "name": "FIXTURE MENU", "bodyTexts": ["Fixture."], "items": [{"id": 1, "text": "Dump state"}, {"id": 2, "text": "Audit"}]},
+    {"kind": "Terminal", "editorId": "SkTr_Fx6_Term", "name": "Fixture Terminal", "menu": "SkTr_Fx6_Menu"},
+    {"kind": "Cell", "editorId": "SkTr_Fx6_CellA", "name": "Fixture Cell A", "navmesh": true, "refs": [
+      {"editorId": "SkTr_Fx6_CellA_COC", "base": "000032:Starfield.esm", "persistent": true},
+      {"editorId": "SkTr_Fx6_CellA_Term", "base": "SkTr_Fx6_Term", "position": [150, -200.5, 0], "rotation": [0, 0, 90], "persistent": true},
+      {"editorId": "SkTr_Fx6_CellA_Spawn01", "base": "00003B:Starfield.esm", "position": [-1000, -1000, 0], "rotation": [0, 0, 45]},
+      {"editorId": "SkTr_Fx6_CellA_Off", "base": "00003B:Starfield.esm", "position": [10, 20, 30], "scale": 2, "initiallyDisabled": true, "persistent": true}
+    ]},
+    {"kind": "Cell", "editorId": "SkTr_Fx6_CellB", "refs": [
+      {"editorId": "SkTr_Fx6_CellB_COC", "base": "000032:Starfield.esm"}
+    ]}
+  ]
+}

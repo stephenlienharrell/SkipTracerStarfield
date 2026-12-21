@@ -1,0 +1,8 @@
+PLAN OK records=81 masters=Starfield.esm,SFBGS003.esm lockChanged=false Cell=2 Faction=5 Global=19 Keyword=3 LeveledNpc=4 Message=2 Npc=5 Outfit=2 PlacedObject=20 Quest=13 Terminal=1 TerminalMenu=5
+NAVMESH SkTr_TestCell count=1 ids=000A36
+NAVMESH SkTr_HoldingCell count=1 ids=000A35
+WRITE OK E:\SkipTracerDev\repo\tools\records\out\integ006\SkipTracer.esp records=83 bytes=20757
+DUMP OK E:\SkipTracerDev\repo\tools\records\out\integ006\dump.json records=81
+VERIFY OK records=81
+ESM OK E:\SkipTracerDev\repo\tools\records\out\integ006\SkipTracer.esm records=83 own=83 ownPrefix=FD01 bytes=20760
+E_REENCODE: NAVM at offset 5956: own FormID left in the full style 01000B00 at data offset 2182

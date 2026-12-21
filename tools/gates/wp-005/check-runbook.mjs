@@ -2,7 +2,7 @@
 // agree, and the runbook keeps the window part short and batched:
 //  E_PARTS   the runbook has "## Part A" (windowless), "## Part B" (PC free), "## Part C" (windowless), each heading
 //            with a minutes estimate "about <n> min";
-//  E_LABEL   every gate of the ledger starts "(windowless)" or "(PC free)";
+//  E_LABEL   every gate of the ledger starts "(windowless)", "(PC free)" or "(PC free, Stephen)";
 //  E_COVER   every gate of the ledger is named on some "Gates:" line of the runbook, and every gate a "Gates:" line
 //            names is in the ledger;
 //  E_WINDOW  no "(windowless)" gate is named in Part B (its evidence would need the window session), and every gate
@@ -28,7 +28,9 @@ for (const l of led.split(/\r?\n/)) {
   if (m) { cur = { id: m[1], title: m[2], check: false }; gates.push(cur); continue; }
   if (cur && /^\s+CHECK:/.test(l)) cur.check = true;
 }
-const label = (g) => (/^\(windowless\)/.test(g.title) ? "windowless" : /^\(PC free\)/.test(g.title) ? "pcfree" : null);
+// "(PC free, Stephen)": a PC-free gate whose window steps need Stephen himself (WP-006 B34: the terminal menu cannot be
+// driven by a script); it counts as PC free.
+const label = (g) => (/^\(windowless\)/.test(g.title) ? "windowless" : /^\(PC free(?:, Stephen)?\)/.test(g.title) ? "pcfree" : null);
 for (const g of gates) if (!label(g)) add("E_LABEL", `${g.id} has no (windowless) / (PC free) label`);
 
 const parts = {};

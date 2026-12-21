@@ -20,6 +20,16 @@
    "first": "000800",
    "last": "0009FF",
    "allocated": "2026-12-10 by the orchestrator (WP-005 brief)"
+  },
+  "WP-006": {
+   "first": "000A00",
+   "last": "000AFF",
+   "allocated": "2026-12-10 by the orchestrator (WP-006 brief)"
+  },
+  "WP-044": {
+   "first": "000B00",
+   "last": "000BFF",
+   "allocated": "2026-12-17 proposed by the WP-044 builder (next free 256-ID block after WP-006's 000A00-000AFF; no WP-044 block was in the config); the orchestrator confirms or moves it before any hand-off save"
   }
  },
  "mutagen": "0.54.4",

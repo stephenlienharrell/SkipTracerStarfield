@@ -1,0 +1,30 @@
+[
+ {
+  "quest": "SkTr_Story_FX",
+  "title": null,
+  "journal": false,
+  "giver": "fixture",
+  "d": [
+   "D220"
+  ],
+  "src": "story/content/misc-gaps.md:89",
+  "quote": "One more chance",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "fixture",
+    "lines": [
+     "Mags_m9",
+     "Brask_c1",
+     "Nope_x1",
+     "FX_whole_noinfo",
+     "FX_splice_wrongref",
+     "FX_splice_notdialogue",
+     "FX_vanilla_splice"
+    ],
+    "texts": []
+   }
+  ]
+ }
+]

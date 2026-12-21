@@ -1,0 +1,85 @@
+[
+ {
+  "quest": "SkTr_Story_FX",
+  "title": null,
+  "journal": false,
+  "giver": "fixture",
+  "d": [
+   "D220"
+  ],
+  "src": "story/content/misc-gaps.md:89",
+  "quote": "One more chance",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "ok",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Probation_Retry",
+     "SkTr_TXT_FX_Missing"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "dup a",
+    "lines": [],
+    "texts": []
+   },
+   {
+    "stage": 40,
+    "beat": "wrong stage home",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_FX_WrongStage"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_FXNoTitle",
+  "title": null,
+  "journal": true,
+  "giver": "fixture",
+  "d": [
+   "D220"
+  ],
+  "src": "story/content/misc-gaps.md:89",
+  "quote": "One more chance",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "journal quest with no title",
+    "lines": [],
+    "texts": []
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_FXDup",
+  "title": null,
+  "journal": false,
+  "giver": "fixture",
+  "d": [
+   "D220"
+  ],
+  "src": "story/content/misc-gaps.md:89",
+  "quote": "One more chance",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "a",
+    "lines": [],
+    "texts": []
+   },
+   {
+    "stage": 10,
+    "beat": "b",
+    "lines": [],
+    "texts": []
+   }
+  ]
+ }
+]

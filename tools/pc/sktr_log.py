@@ -44,7 +44,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sktr_common import SafetyError, dev_path, die, guard_write, read_lines, write_text_lf  # noqa: E402
 
 LOG_NAME_RE = re.compile(r"^papyrus\.(\d+)\.log$", re.I)
-TS_RE = re.compile(r"^\[(\d{1,2})/(\d{1,2})/(\d{4}) - (\d{1,2}):(\d{2}):(\d{2})\s*([AP]M)?\]\s?(.*)$", re.I)
+# Two timestamp forms: "[12/09/2026 - 10:20:11PM] text" (older builds, the WP-037 fixtures) and "[16:37:29] text", which
+# the retail game writes (WP-005 bor evidence, 2026-12-10; WP-006 edit). The date groups are None in the retail form.
+TS_RE = re.compile(r"^\[(?:(\d{1,2})/(\d{1,2})/(\d{4}) - )?(\d{1,2}):(\d{2}):(\d{2})\s*([AP]M)?\]\s?(.*)$", re.I)
 SKTR_RE = re.compile(r"SKTR\|", re.I)
 OURS_RE = re.compile(r"sktr", re.I)
 # The per-system tags SkTr:Log writes at the start of a line (plan/03 §12; F-02). [Proto] is the gate prototypes'.
@@ -105,6 +107,10 @@ def parse_ts(m) -> _dt.datetime | None:
             hh += 12
         if ampm == "AM" and hh == 12:
             hh = 0
+    if year is None:
+        # retail form: time of day only; dated today (a log that runs past midnight is read as one day)
+        today = _dt.date.today()
+        year, month, day = today.year, today.month, today.day
     try:
         return _dt.datetime(int(year), int(month), int(day), hh, int(mm), int(ss))
     except ValueError:

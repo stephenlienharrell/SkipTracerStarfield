@@ -1,0 +1,163 @@
+# WP-044 Hunter factions and grunt templates (tiers 1-2): our factions (F-23), our leveled NPC lists and the tier
+# templates spawned into fixed alias slots (F-22), their outfits (D78), and the test quest whose alias slots the
+# harness session fills (MASTER-PLAN section 2.7). Source of truth for these records (records as code, section 2.2).
+# FormID block WP-044 = 000B00..000BFF (tools/records/records.config.json "blocks"; proposed by the builder, see there).
+#
+# Rules kept here (tools/gates/wp-044/check-spec.mjs):
+# - zero vanilla edits: every record is new; vanilla NPCs, lists, races and apparel are only referenced by FormKey,
+#   never overridden, and no vanilla leveled list gets an entry of ours (D26; F-22 "no edits to vanilla lists");
+# - every grunt template carries SkTr_KW_Spawned (final audit P-29) and its tier keyword, and takes neither factions nor
+#   keywords from its template (useTemplateActors leaves out Factions and Keywords), so the spawned actor holds ours;
+# - grunts are fresh spawns from these fixed templates (D24): a template never names a named hunter, and nothing here
+#   promotes or replaces anyone;
+# - factions: our own only, relations only between our factions (vanilla relations are set at run time, F-23, P-33);
+#   the one relation is the Tracker-side vs Fleet-side hostility of D64 (crossfire); no relation names PlayerFaction;
+# - the test quest is not start-game enabled (section 2.6 release gate) and its aliases are Optional slots;
+# - script properties in name order (PE-3).
+#
+# Vanilla FormKeys (never from memory): read from SF1Edit dumps of Starfield.esm and SFBGS003.esm under
+# research/xedit-lookups/raw/ (2026-12-08; dumps.txt.gz, pass2_dumps.txt.gz, sfta_quests.txt.gz):
+#   00347D:Starfield.esm  HumanRace "Human" (RACE)
+#   1691E2 / 1691E3 / 1691E5:Starfield.esm  LvlSpacer_Recruit_Aggro / LvlSpacer_Charger_Aggro / LvlSpacer_Assault_Aggro (NPC_)
+#   375AA4 / 375AA6 / 375AB9 / 375ABD:Starfield.esm  LvlHumanHostile_Assault / _Charger / _Heavy / _Support (NPC_)
+#   15E25F / 15E262 / 15E264:Starfield.esm  LvlCrimsonFleet_Recruit_Aggro / _Charger_Aggro / _Assault_Aggro (NPC_)
+#   15E261 / 15E25E / 15E25D:Starfield.esm  LvlCrimsonFleet_Heavy_Aggro / _Sniper_Aggro / _Support_Aggro (NPC_)
+#   1ED06D / 1ED06C:Starfield.esm  Spacesuit_CrimsonFleet_Assault_NOTPLAYABLE "Pirate Assault Spacesuit" / its helmet (ARMO)
+#   5441:SFBGS003.esm  SFBGS003_Inevitable_Apparel_BountyHunter_02 "Trackers Alliance Spacesuit" (ARMO; FD005441 in the
+#                      dump's load order, where SFBGS003.esm is medium index 00)
+# Which vanilla templates and suits stand for which tier and pool is the builder's proposal [Proposed], for Stephen
+# (docs/parts/WP-044/grunts.md "Open questions"): tier 1 Opportunist = Spacer and Crimson Fleet recruit/charger/assault,
+# tier 2 Professional = hostile-human mercenaries and Crimson Fleet assault/heavy/sniper/support (D07, minor-hunters.md
+# tier names). The outfits are vanilla suits, not yet recoloured: a recolour needs new material assets (art step,
+# docs/parts/WP-044/grunts.md "Recolour").
+notes: WP-044 hunter factions, grunt tier templates (tiers 1-2), their leveled lists and outfits, the grunt slot test quest
+block: WP-044
+records:
+  # ---------------------------------------------------------------- keywords (tier markers; SkTr_KW_Spawned is WP-006's)
+  - kind: Keyword
+    editorId: SkTr_KW_GruntTier1
+    notes: "carried by every tier-1 grunt template (F-22); lets the audit and the encounter scripts tell the tiers apart"
+  - kind: Keyword
+    editorId: SkTr_KW_GruntTier2
+    notes: "carried by every tier-2 grunt template (F-22)"
+
+  # ---------------------------------------------------------------- factions (F-23)
+  - kind: Faction
+    editorId: SkTr_Fac_TrackerHunters
+    flags: [HiddenFromPC]
+    relations:
+      - {target: SkTr_Fac_FleetHunters, reaction: Enemy}
+  - kind: Faction
+    editorId: SkTr_Fac_FleetHunters
+    flags: [HiddenFromPC]
+    relations:
+      - {target: SkTr_Fac_TrackerHunters, reaction: Enemy}
+  - kind: Faction
+    editorId: SkTr_Fac_Freelancers
+    flags: [HiddenFromPC]
+  - kind: Faction
+    editorId: SkTr_Fac_MantisPool
+    flags: [HiddenFromPC]
+  - kind: Faction
+    editorId: SkTr_Fac_Recruited
+    flags: [HiddenFromPC]
+
+  # ---------------------------------------------------------------- leveled NPC lists (our own; vanilla lists untouched)
+  - kind: LeveledNpc
+    editorId: SkTr_LL_Grunt_T1_Tracker
+    flags: [CalculateFromAllLevelsLessThanOrEqualPlayer]
+    entries:
+      - {reference: "1691E2:Starfield.esm", level: 1}
+      - {reference: "1691E3:Starfield.esm", level: 1}
+      - {reference: "1691E5:Starfield.esm", level: 1}
+  - kind: LeveledNpc
+    editorId: SkTr_LL_Grunt_T1_Fleet
+    flags: [CalculateFromAllLevelsLessThanOrEqualPlayer]
+    entries:
+      - {reference: "15E25F:Starfield.esm", level: 1}
+      - {reference: "15E262:Starfield.esm", level: 1}
+      - {reference: "15E264:Starfield.esm", level: 1}
+  - kind: LeveledNpc
+    editorId: SkTr_LL_Grunt_T2_Tracker
+    flags: [CalculateFromAllLevelsLessThanOrEqualPlayer]
+    entries:
+      - {reference: "375AA4:Starfield.esm", level: 1}
+      - {reference: "375AA6:Starfield.esm", level: 1}
+      - {reference: "375AB9:Starfield.esm", level: 1}
+      - {reference: "375ABD:Starfield.esm", level: 1}
+  - kind: LeveledNpc
+    editorId: SkTr_LL_Grunt_T2_Fleet
+    flags: [CalculateFromAllLevelsLessThanOrEqualPlayer]
+    entries:
+      - {reference: "15E264:Starfield.esm", level: 1}
+      - {reference: "15E261:Starfield.esm", level: 1}
+      - {reference: "15E25E:Starfield.esm", level: 1}
+      - {reference: "15E25D:Starfield.esm", level: 1}
+
+  # ---------------------------------------------------------------- grunt tier templates (F-22, D24: fixed templates)
+  # Everything but Factions and Keywords comes from the list (face, stats, AI, packages, inventory, name), so the spawn
+  # is a vanilla leveled actor that is in our faction and carries our keywords.
+  - kind: Npc
+    editorId: SkTr_Grunt_T1_Tracker
+    template: SkTr_LL_Grunt_T1_Tracker
+    race: "00347D:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiData, AiPackages, ModelOrAnimation, BaseData, Inventory, Script, DefPackList, AttackData]
+    factions: [{faction: SkTr_Fac_TrackerHunters, rank: 0}]
+    keywords: [SkTr_KW_Spawned, SkTr_KW_GruntTier1]
+  - kind: Npc
+    editorId: SkTr_Grunt_T1_Fleet
+    template: SkTr_LL_Grunt_T1_Fleet
+    race: "00347D:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiData, AiPackages, ModelOrAnimation, BaseData, Inventory, Script, DefPackList, AttackData]
+    factions: [{faction: SkTr_Fac_FleetHunters, rank: 0}]
+    keywords: [SkTr_KW_Spawned, SkTr_KW_GruntTier1]
+  - kind: Npc
+    editorId: SkTr_Grunt_T2_Tracker
+    template: SkTr_LL_Grunt_T2_Tracker
+    race: "00347D:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiData, AiPackages, ModelOrAnimation, BaseData, Inventory, Script, DefPackList, AttackData]
+    factions: [{faction: SkTr_Fac_TrackerHunters, rank: 0}]
+    keywords: [SkTr_KW_Spawned, SkTr_KW_GruntTier2]
+  - kind: Npc
+    editorId: SkTr_Grunt_T2_Fleet
+    template: SkTr_LL_Grunt_T2_Fleet
+    race: "00347D:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiData, AiPackages, ModelOrAnimation, BaseData, Inventory, Script, DefPackList, AttackData]
+    factions: [{faction: SkTr_Fac_FleetHunters, rank: 0}]
+    keywords: [SkTr_KW_Spawned, SkTr_KW_GruntTier2]
+
+  # ---------------------------------------------------------------- outfits (D78: faction suits; recolour is an art step)
+  # Put on at spawn by SkTr:Encounters:GruntSlots (Actor.SetOutfit, the vanilla setOutfitForRefAlias pattern), because the
+  # template's Inventory (weapons, vanilla loot) is kept and the default outfit belongs to that template flag.
+  - kind: Outfit
+    editorId: SkTr_Outfit_Grunt_Tracker
+    items: ["5441:SFBGS003.esm"]
+  - kind: Outfit
+    editorId: SkTr_Outfit_Grunt_Fleet
+    items: ["1ED06D:Starfield.esm", "1ED06C:Starfield.esm"]
+
+  # ---------------------------------------------------------------- grunt slot test quest (section 2.7; dev harness only)
+  # Four fixed Optional alias slots, IDs 0-3; SkTr:Encounters:GruntSlots spawns into them and deletes at cleanup. Not start
+  # game enabled; started only by the WP-044 harness session (tests/gates/WP-044/bor/harness/). WP-048's encounter quests
+  # carry the same script with their own slots.
+  - kind: Quest
+    editorId: SkTr_Test_GruntSlots
+    notes: "test quest of WP-044 (section 2.7): four fixed grunt alias slots for the harness session; never start-game enabled"
+    scripts:
+      - name: SkTr:Encounters:GruntSlots
+        properties:
+          - {name: FirstSlotAliasId, type: int, value: 0}
+          - {name: Grunt_T1_Fleet, type: object, value: SkTr_Grunt_T1_Fleet}
+          - {name: Grunt_T1_Tracker, type: object, value: SkTr_Grunt_T1_Tracker}
+          - {name: Grunt_T2_Fleet, type: object, value: SkTr_Grunt_T2_Fleet}
+          - {name: Grunt_T2_Tracker, type: object, value: SkTr_Grunt_T2_Tracker}
+          - {name: Log, type: object, value: SkTr_Core}
+          - {name: Outfit_Fleet, type: object, value: SkTr_Outfit_Grunt_Fleet}
+          - {name: Outfit_Tracker, type: object, value: SkTr_Outfit_Grunt_Tracker}
+          - {name: SkTr_KW_Spawned, type: object, value: SkTr_KW_Spawned}
+          - {name: SlotCount, type: int, value: 4}
+    aliases:
+      - {id: 0, name: GruntSlot0, flags: [Optional]}
+      - {id: 1, name: GruntSlot1, flags: [Optional]}
+      - {id: 2, name: GruntSlot2, flags: [Optional]}
+      - {id: 3, name: GruntSlot3, flags: [Optional]}

@@ -1,0 +1,301 @@
+[
+ {
+  "quest": "SkTr_Story_TrackerFinale",
+  "title": null,
+  "journal": false,
+  "giver": "none: driven by FollowTheMoney stages 80-82",
+  "d": [
+   "D13",
+   "D152",
+   "D165",
+   "D169",
+   "D171",
+   "D212",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:345",
+  "quote": "**The confrontation** [D13, D96, D152",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 20,
+    "beat": "the invoice prints (and Juno's invoice on SysDef saves)",
+    "lines": [
+     "TEXT_Broker_B13_1",
+     "TEXT_Broker_B13_2",
+     "Juno_j2",
+     "Juno_j3"
+    ],
+    "texts": [
+     "SkTr_TXT_Juno_Invoice"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "Delgado: the invoice and the choice (Rook Meets King done)",
+    "lines": [
+     "Delgado_d1",
+     "PLAYER_Delgado_d2",
+     "Delgado_d13",
+     "Delgado_d14",
+     "PLAYER_Delgado_d15",
+     "Delgado_d16",
+     "Delgado_d5",
+     "Delgado_d6",
+     "Delgado_d17",
+     "Delgado_d3",
+     "Delgado_d18"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 40,
+    "beat": "DS-1 the Deal with Delgado",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Deal_DS1_Panel"
+    ]
+   },
+   {
+    "stage": 41,
+    "beat": "DS-1 counter-offer won",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Deal_DS1_CounterWin"
+    ]
+   },
+   {
+    "stage": 42,
+    "beat": "DS-1 counter-offer refused (text only)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Deal_DS1_CounterFail"
+    ]
+   },
+   {
+    "stage": 50,
+    "beat": "Mags in Delgado's seat (T2): opener and the Deal",
+    "lines": [
+     "Mags_m1",
+     "Mags_m2",
+     "PLAYER_Mags_m3",
+     "Mags_m4",
+     "Mags_m5",
+     "Mags_m6",
+     "Mags_m7"
+    ],
+    "texts": [
+     "SkTr_TXT_Deal_DS2_Panel"
+    ]
+   },
+   {
+    "stage": 51,
+    "beat": "Mags in Delgado's seat (T5): the player's contract",
+    "lines": [
+     "Mags_m10",
+     "Mags_m11"
+    ],
+    "texts": [
+     "SkTr_TXT_Deal_DS2_PanelT5"
+    ]
+   },
+   {
+    "stage": 52,
+    "beat": "Mags in Delgado's seat (T3 Mercy): her only line",
+    "lines": [
+     "Mags_m9",
+     "Mags_m1"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 60,
+    "beat": "Delgado kill (questline resolved): W5-D",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Warn_W5D_KillDelgado"
+    ]
+   },
+   {
+    "stage": 61,
+    "beat": "Juno kill: W5-J",
+    "lines": [
+     "PLAYER_Juno_jc1",
+     "Juno_j4",
+     "Juno_j5"
+    ],
+    "texts": [
+     "SkTr_TXT_Warn_W5J_KillJuno"
+    ]
+   },
+   {
+    "stage": 62,
+    "beat": "Juno spared",
+    "lines": [
+     "Juno_j6"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 63,
+    "beat": "Juno arrested (no persuasion check)",
+    "lines": [
+     "Juno_j7",
+     "Juno_j8"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 70,
+    "beat": "T4 Brought In: Agent No. 1 files the collection",
+    "lines": [
+     "AgentNo1_a14"
+    ],
+    "texts": []
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_Burned",
+  "title": null,
+  "journal": false,
+  "giver": "side transitions (D92, D100, D101, D148)",
+  "d": [
+   "D111",
+   "D174",
+   "D220"
+  ],
+  "src": "story/narrative/v1-narrative.md:534",
+  "quote": "### Burned",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "the Broker first",
+    "lines": [
+     "TEXT_Broker_B11_1"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 20,
+    "beat": "way back = Trackers: Inevitable",
+    "lines": [
+     "Inevitable_i1",
+     "Inevitable_i2",
+     "Inevitable_i3"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 21,
+    "beat": "way back = Fleet: Shinya Voss",
+    "lines": [
+     "Shinya_s1",
+     "Shinya_s2"
+    ],
+    "texts": []
+   },
+   {
+    "stage": 25,
+    "beat": "no way back, Shinya available (The Key hostile): his only line",
+    "lines": [],
+    "texts": []
+   },
+   {
+    "stage": 30,
+    "beat": "no way back, Shinya not available: the Broker-only card",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Burned_NoWayBack"
+    ]
+   }
+  ]
+ },
+ {
+  "quest": "SkTr_Story_DeadLetter",
+  "title": "SkTr_TXT_Story_DeadLetter_Title",
+  "journal": true,
+  "giver": "Abram Lusk at The Well (G-2)",
+  "d": [
+   "D80",
+   "D189",
+   "D220"
+  ],
+  "src": "story/content/misc-gaps.md:27",
+  "quote": "## G-2 *Dead Letter*",
+  "notes": "",
+  "stages": [
+   {
+    "stage": 10,
+    "beat": "the body (blocked in arc step 3 and during a capture or kidnap)",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S010_Obj1",
+     "SkTr_TXT_Story_DeadLetter_S010_Log",
+     "SkTr_TXT_DeadLetter_BodyPrice",
+     "SkTr_TXT_GoToGround_TooLate",
+     "SkTr_TXT_GoToGround_Blocked"
+    ]
+   },
+   {
+    "stage": 20,
+    "beat": "the junk ship",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S020_Obj1"
+    ]
+   },
+   {
+    "stage": 30,
+    "beat": "registration",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S030_Obj1",
+     "SkTr_TXT_DeadLetter_Register"
+    ]
+   },
+   {
+    "stage": 40,
+    "beat": "Kryx",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S040_Obj1"
+    ]
+   },
+   {
+    "stage": 50,
+    "beat": "body and reactor",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S050_Obj1",
+     "SkTr_TXT_Story_DeadLetter_S050_Obj2"
+    ]
+   },
+   {
+    "stage": 60,
+    "beat": "get clear",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S060_Obj1"
+    ]
+   },
+   {
+    "stage": 70,
+    "beat": "the decoy blows",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_Story_DeadLetter_S070_Log"
+    ]
+   },
+   {
+    "stage": 80,
+    "beat": "next day: the Broker card",
+    "lines": [],
+    "texts": [
+     "SkTr_TXT_DeadLetter_BrokerCard"
+    ]
+   }
+  ]
+ }
+]

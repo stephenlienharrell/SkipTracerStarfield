@@ -94,7 +94,7 @@ public class RoundTripTests
     public void FixturePlanCoversEveryKind()
     {
         var kinds = FixturePlan()["records"]!.AsArray().Select(r => r!["kind"]!.GetValue<string>()).ToHashSet();
-        foreach (var k in new[] { "Global", "Keyword", "Faction", "Message", "Quest", "DialogTopic", "DialogResponses", "Npc", "TerminalMenu", "Terminal" })
+        foreach (var k in new[] { "Global", "Keyword", "Faction", "Message", "Quest", "DialogTopic", "DialogResponses", "Npc", "TerminalMenu", "Terminal", "LeveledNpc", "Outfit" })
             Assert.Contains(k, kinds);
     }
 

@@ -1,0 +1,159 @@
+[
+ {
+  "id": "SkTr_TXT_Story_Sworn_S030_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Narrow down the target with your scanner",
+  "d": [
+   "D133",
+   "D141",
+   "D65",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:282"
+  ],
+  "quote": "you narrow a target from a list of traits",
+  "basis": "derived",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Sworn"
+ },
+ {
+  "id": "SkTr_TXT_Settings_Layer_Cityshadows",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "City shadows: [on/off]",
+  "d": [
+   "D54",
+   "D88"
+  ],
+  "src": [
+   "plan/01-technical-features.md:92"
+  ],
+  "quote": "(space hunts, Open Season, kidnapping, city shadows, Mantis, voice)",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_Layer_Cityshadows",
+  "when": "settings page layer toggle (F-04)"
+ },
+ {
+  "id": "SkTr_TXT_Callsign_Pick",
+  "cat": "callsign",
+  "record": "MESG.DESC",
+  "text": "Pick the callsign the Fleet will know you by.",
+  "d": [
+   "D160",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:47"
+  ],
+  "quote": "Mags offers a one-time pick from the same 10 vanilla Starjacker callsigns",
+  "basis": "derived",
+  "title": "Callsign",
+  "buttons": [
+   "[callsign 1]",
+   "[callsign 2]",
+   "[callsign 3]",
+   "[callsign 4]",
+   "[callsign 5]",
+   "[callsign 6]",
+   "[callsign 7]",
+   "[callsign 8]",
+   "[callsign 9]",
+   "[callsign 10]"
+  ],
+  "speaker": "system",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 15,
+  "when": "Buy-In, a player with no vanilla Starjacker callsign; one-time pick (G-3)",
+  "edid": "SkTr_MESG_Callsign_Pick",
+  "notes": "The ten button texts are the vanilla SFTA00 callsigns, read in the CK (G-3 build check); no new callsign is written here."
+ },
+ {
+  "id": "SkTr_TXT_FX_LongObjective",
+  "cat": "misc",
+  "record": "QUST.NNAM",
+  "text": "Find the hunter who sold your landing, then follow the trail all the way to the end of the line",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_TokenObjective",
+  "cat": "misc",
+  "record": "QUST.NNAM",
+  "text": "Meet [hunter] at [location] in [system]",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_LongButton",
+  "cat": "misc",
+  "record": "MESG.DESC",
+  "text": "Pick.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture",
+  "buttons": [
+   "[Tell them you will think about it and come back later]"
+  ]
+ },
+ {
+  "id": "SkTr_TXT_FX_UnknownToken",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Bring it to [secret].",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture"
+ },
+ {
+  "id": "SkTr_TXT_FX_LongTitle",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Fixture text.",
+  "d": [
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "One more chance",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_BOOK_Fixture",
+  "title": "A slate title far too long for any book name"
+ }
+]

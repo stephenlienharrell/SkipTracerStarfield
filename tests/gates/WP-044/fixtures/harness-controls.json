@@ -1,0 +1,177 @@
+{
+ "format": "sktr-wp044-harness-controls/1",
+ "note": "Positive controls of tools/gates/wp-044/check-harness.mjs --controls: one committed edit each of the harness spec (yamlEdit) or script (pscEdit), first occurrence. Each must be flagged with its expect code; 'clean' must pass. A fixture may give pscFile (a whole script) instead of pscEdit, and a list of codes that must all be flagged.",
+ "fixtures": [
+  {
+   "id": "lock-id",
+   "expect": "E_LOCK_ID",
+   "why": "a harness id off by one from the lock",
+   "yamlEdit": {
+    "find": "{name: NpcT2FleetId, type: int, value: 2830}",
+    "replace": "{name: NpcT2FleetId, type: int, value: 2831}"
+   }
+  },
+  {
+   "id": "armor",
+   "expect": "E_ARMOR",
+   "why": "the Fleet suit id is not the outfit's item",
+   "yamlEdit": {
+    "find": "{name: ArmorFleetId, type: int, value: 2019437}",
+    "replace": "{name: ArmorFleetId, type: int, value: 2019436}"
+   }
+  },
+  {
+   "id": "props-order",
+   "expect": "E_PROPS",
+   "why": "a property the script does not declare",
+   "yamlEdit": {
+    "find": "          - {name: TestQuestId, type: int, value: 2833}",
+    "replace": "          - {name: TestQuestId, type: int, value: 2833}\n          - {name: Zspare, type: int, value: 0}"
+   }
+  },
+  {
+   "id": "plugin-start",
+   "expect": "E_PLUGIN",
+   "why": "the harness quest not start-game enabled",
+   "yamlEdit": {
+    "find": "    flags: [StartGameEnabled]",
+    "replace": "    flags: []"
+   }
+  },
+  {
+   "id": "no-cleanup",
+   "expect": "E_CALLS",
+   "why": "the script never cleans up",
+   "pscEdit": {
+    "find": "Int removed = gs.CleanupAll()",
+    "replace": "Int removed = 0"
+   }
+  },
+  {
+   "id": "no-tier2-fleet",
+   "expect": "E_CALLS",
+   "why": "slot 3 spawns tier 1 instead of tier 2 Fleet",
+   "pscEdit": {
+    "find": "tiers[3] = gs.TIER_2",
+    "replace": "tiers[3] = gs.TIER_1"
+   }
+  },
+  {
+   "id": "ui",
+   "expect": "E_UI",
+   "why": "a Debug.Notification (not console-safe)",
+   "pscEdit": {
+    "find": "Function Line(String s)\n",
+    "replace": "Function Line(String s)\n\tDebug.Notification(s)\n"
+   }
+  },
+  {
+   "id": "fail-word",
+   "expect": "E_FAIL_WORD",
+   "why": "a string literal with the failure word",
+   "pscEdit": {
+    "find": "Return \"no\"",
+    "replace": "Return \"FAIL\""
+   }
+  },
+  {
+   "id": "done",
+   "expect": "E_DONE",
+   "why": "the DONE line changed",
+   "pscEdit": {
+    "find": "Line(\"SKTR|DONE|H044|slots=\" + SLOTS",
+    "replace": "Line(\"SKTR|DONE|H44|slots=\" + SLOTS"
+   }
+  },
+  {
+   "id": "helmet-id",
+   "expect": "E_ARMOR",
+   "why": "the Fleet helmet id is not the outfit's second item",
+   "yamlEdit": {
+    "find": "{name: HelmetFleetId, type: int, value: 2019436}",
+    "replace": "{name: HelmetFleetId, type: int, value: 2019437}"
+   }
+  },
+  {
+   "id": "mortal",
+   "expect": "E_ALIVE",
+   "why": "bor run 1: grunts left mortal, so the D64 fight can kill one before the living-grunt cleanup",
+   "pscEdit": {
+    "find": "\t\t\ta.SetEssential(True)\n",
+    "replace": ""
+   }
+  },
+  {
+   "id": "gone-no-dead",
+   "expect": "E_ALIVE",
+   "why": "the gone line without IsDead (bor run 1 format: a dead grunt looks like a failed delete)",
+   "pscEdit": {
+    "find": " + \" deleted=\" + YesNo(del) + \" dead=\" + YesNo(spawned[i].IsDead()))",
+    "replace": " + \" deleted=\" + YesNo(del))"
+   }
+  },
+  {
+   "id": "audit-no-deleted",
+   "expect": "E_AUDIT",
+   "why": "the auditref line does not say whether the reference is deleted",
+   "pscEdit": {
+    "find": "\" deleted=\" + YesNo(del) + \" dead=\" + dead",
+    "replace": "\" dead=\" + dead"
+   }
+  },
+  {
+   "id": "audit-no-split",
+   "expect": "E_AUDIT",
+   "why": "the audit line logs only the raw count (no live/pending/kept)",
+   "pscEdit": {
+    "find": "\" count=\" + n + \" live=\" + live + \" pending=\" + pending + \" kept=\" + kept + asExtra)",
+    "replace": "\" count=\" + n + asExtra)"
+   }
+  },
+  {
+   "id": "held-in-run",
+   "expect": "E_RELEASE",
+   "why": "Run() keeps a grunt in a variable of its own across the after audit (the bor run 2 shape)",
+   "pscEdit": {
+    "find": "\tInt nGone = Exercise(",
+    "replace": "\tActor held = gs.SpawnGrunt(0, gs.TIER_1, gs.POOL_TRACKER, p)\n\tInt nGone = Exercise("
+   }
+  },
+  {
+   "id": "no-release-array",
+   "expect": "E_RELEASE",
+   "why": "Exercise() leaves the grunts in spawned[]",
+   "pscEdit": {
+    "find": "\t\tspawned[i] = None\n",
+    "replace": ""
+   }
+  },
+  {
+   "id": "no-release-local",
+   "expect": "E_RELEASE",
+   "why": "Exercise() leaves the last grunt in the loop-local a",
+   "pscEdit": {
+    "find": "\t\ta = None\n",
+    "replace": ""
+   }
+  },
+  {
+   "id": "bor-run2-harness",
+   "expect": [
+    "E_AUDIT",
+    "E_RELEASE"
+   ],
+   "why": "the harness exactly as bor run 2 ran it (commit 899817f): the after audit counted while Run() held slot 3's grunt, and it logged no detail",
+   "pscFile": "tests/gates/WP-044/fixtures/SkTr_Harness044-bor-run2.psc.txt"
+  },
+  {
+   "id": "clean",
+   "expect": "pass",
+   "why": "negative control: a comment edit",
+   "pscEdit": {
+    "find": "; control: slot 0 is filled",
+    "replace": "; control:  slot 0 is filled"
+   }
+  }
+ ]
+}

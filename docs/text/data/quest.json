@@ -1,0 +1,3677 @@
+[
+ {
+  "id": "SkTr_TXT_Story_Sworn_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Sworn",
+  "d": [
+   "D133",
+   "D141",
+   "D65",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:274"
+  ],
+  "quote": "Quest 1: Sworn",
+  "basis": "verbatim",
+  "quest": "SkTr_Story_Sworn",
+  "speaker": "journal",
+  "edid": "SkTr_Story_Sworn"
+ },
+ {
+  "id": "SkTr_TXT_Story_Sworn_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get your Sworn contract at Trackers HQ",
+  "d": [
+   "D133",
+   "D141",
+   "D65",
+   "D135",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:278",
+   "plan/asks/2026-12-17-story-text-questions.md:163"
+  ],
+  "quote": "Agent No. 1 has another target for you at HQ",
+  "basis": "derived",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Sworn",
+  "notes": "Q-18 a (Stephen 2026-12-20): Agent No. 1 offers Sworn at Trackers HQ and Plumb is introduced in the same scene; this replaces misc-gaps G-17's \"Plumb gives it in person\"."
+ },
+ {
+  "id": "SkTr_TXT_Story_Sworn_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "Agent No. 1 has a Fleet-linked target for me: a quartermaster running stolen Aurora out of a Freestar settlement. A Tracker called Plumb will handle me on comms.",
+  "d": [
+   "D133",
+   "D141",
+   "D65",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:278"
+  ],
+  "quote": "a quartermaster who runs stolen Aurora out of a Freestar settlement",
+  "basis": "derived",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Sworn"
+ },
+ {
+  "id": "SkTr_TXT_Story_Sworn_S030_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Narrow down the target with your scanner",
+  "d": [
+   "D133",
+   "D141",
+   "D65",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:282"
+  ],
+  "quote": "you narrow a target from a list of traits",
+  "basis": "derived",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Sworn"
+ },
+ {
+  "id": "SkTr_TXT_Story_Sworn_S040_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Find the target in the crowd",
+  "d": [
+   "D133",
+   "D141",
+   "D65",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:282"
+  ],
+  "quote": "find them in a crowd",
+  "basis": "derived",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 40,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Sworn"
+ },
+ {
+  "id": "SkTr_TXT_Story_Sworn_S040_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "Plumb is on comms. The target is somewhere in the settlement, and I have a list of traits to narrow it down. Alive pays better. Dead pays faster.",
+  "d": [
+   "D133",
+   "D141",
+   "D65",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:280"
+  ],
+  "quote": "Alive pays better. Dead pays faster.",
+  "basis": "derived",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 40,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Sworn"
+ },
+ {
+  "id": "SkTr_TXT_Story_Sworn_S050_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Bring the target in",
+  "d": [
+   "D133",
+   "D141",
+   "D65",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:282"
+  ],
+  "quote": "bring them in through a surrender scene for the alive bonus",
+  "basis": "derived",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Sworn"
+ },
+ {
+  "id": "SkTr_TXT_Story_Sworn_S050_Obj2",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "(Optional) Take the target alive",
+  "d": [
+   "D133",
+   "D141",
+   "D65",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:282"
+  ],
+  "quote": "bring them in through a surrender scene for the alive bonus",
+  "basis": "derived",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Sworn"
+ },
+ {
+  "id": "SkTr_TXT_Story_Sworn_S060_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Return to Plumb at Trackers HQ",
+  "d": [
+   "D133",
+   "D141",
+   "D65",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:280"
+  ],
+  "quote": "He rides along on comms, scores your work on a slate",
+  "basis": "derived",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 60,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Sworn"
+ },
+ {
+  "id": "SkTr_TXT_Story_Sworn_S060_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "Collected. Plumb scored my work and signed the collection with his codename under mine. The Fleet has a price on me now, small but real.",
+  "d": [
+   "D133",
+   "D141",
+   "D65",
+   "D135",
+   "D228"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:280"
+  ],
+  "quote": "signs your first Fleet collection with his codename under yours",
+  "basis": "derived",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 60,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Sworn"
+ },
+ {
+  "id": "SkTr_TXT_Story_CounterContract_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Counter-Contract",
+  "d": [
+   "D130",
+   "D34",
+   "D60",
+   "D99",
+   "D145",
+   "D157",
+   "D114"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:301"
+  ],
+  "quote": "Quest 2: Counter-Contract",
+  "basis": "verbatim",
+  "quest": "SkTr_Story_CounterContract",
+  "speaker": "journal",
+  "edid": "SkTr_Story_CounterContract"
+ },
+ {
+  "id": "SkTr_TXT_Story_CounterContract_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Read the slate on your pilot's seat",
+  "d": [
+   "D130",
+   "D34",
+   "D60",
+   "D99",
+   "D145",
+   "D157",
+   "D114"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:303"
+  ],
+  "quote": "a copy of it lands on your pilot's seat",
+  "basis": "derived",
+  "quest": "SkTr_Story_CounterContract",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_CounterContract"
+ },
+ {
+  "id": "SkTr_TXT_Story_CounterContract_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The Fleet has answered. A contract on me went up on the Key's bounty board, and a copy was left on my pilot's seat. The hunter is Teodor Brask.",
+  "d": [
+   "D130",
+   "D34",
+   "D60",
+   "D99",
+   "D145",
+   "D157",
+   "D114"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:303"
+  ],
+  "quote": "A slate appears on the Key's bounty board",
+  "basis": "derived",
+  "quest": "SkTr_Story_CounterContract",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_CounterContract"
+ },
+ {
+  "id": "SkTr_TXT_Story_CounterContract_S020_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Deal with Brask",
+  "d": [
+   "D130",
+   "D34",
+   "D60",
+   "D99",
+   "D145",
+   "D157",
+   "D114"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:310"
+  ],
+  "quote": "Tally Brask** hits you early, and he hits hard",
+  "basis": "derived",
+  "quest": "SkTr_Story_CounterContract",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_CounterContract"
+ },
+ {
+  "id": "SkTr_TXT_Story_CounterContract_S020_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "Brask hit me halfway through a board contract. He brought a crew, a jammer and the high ground.",
+  "d": [
+   "D130",
+   "D34",
+   "D60",
+   "D99",
+   "D145",
+   "D157",
+   "D114"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:310"
+  ],
+  "quote": "He brings a crew, a jammer of his own and the high ground.",
+  "basis": "derived",
+  "quest": "SkTr_Story_CounterContract",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_CounterContract"
+ },
+ {
+  "id": "SkTr_TXT_Story_CounterContract_S030_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Escape the Bad Penny's brig",
+  "d": [
+   "D130",
+   "D34",
+   "D60",
+   "D99",
+   "D145",
+   "D157",
+   "D114",
+   "D17",
+   "D185"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:312"
+  ],
+  "quote": "you wake up in the brig of his ship",
+  "basis": "derived",
+  "quest": "SkTr_Story_CounterContract",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_CounterContract"
+ },
+ {
+  "id": "SkTr_TXT_Story_CounterContract_S030_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "I woke up in the brig of Brask's ship, the Bad Penny. His helmet is on the table outside the bars, with Tracker codenames scratched into the side.",
+  "d": [
+   "D130",
+   "D34",
+   "D60",
+   "D99",
+   "D145",
+   "D157",
+   "D114"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:312"
+  ],
+  "quote": "His helmet sits on the table outside the bars",
+  "basis": "derived",
+  "quest": "SkTr_Story_CounterContract",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_CounterContract"
+ },
+ {
+  "id": "SkTr_TXT_Story_CounterContract_S035_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "Brask made it to an escape pod, laughing. He will be back.",
+  "d": [
+   "D130",
+   "D34",
+   "D60",
+   "D99",
+   "D145",
+   "D157",
+   "D114"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:313"
+  ],
+  "quote": "he gets to an escape pod with a laugh and a promise",
+  "basis": "derived",
+  "quest": "SkTr_Story_CounterContract",
+  "stage": 35,
+  "speaker": "journal",
+  "edid": "SkTr_Story_CounterContract"
+ },
+ {
+  "id": "SkTr_TXT_Story_CounterContract_S040_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Read the captor's books",
+  "d": [
+   "D130",
+   "D34",
+   "D60",
+   "D99",
+   "D145",
+   "D157",
+   "D114"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:317"
+  ],
+  "quote": "In a set of captor's books you find something that does not fit.",
+  "basis": "derived",
+  "quest": "SkTr_Story_CounterContract",
+  "stage": 40,
+  "speaker": "journal",
+  "edid": "SkTr_Story_CounterContract"
+ },
+ {
+  "id": "SkTr_TXT_Story_CounterContract_S040_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The lot numbers that sold me to the Fleet are also on the freelancers working my own board targets. The Broker sells both sides and takes a cut of every outcome.",
+  "d": [
+   "D130",
+   "D34",
+   "D60",
+   "D99",
+   "D145",
+   "D157",
+   "D114",
+   "D118"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:317"
+  ],
+  "quote": "The same lot numbers that sold your head to the Fleet also appear on the freelancers",
+  "basis": "derived",
+  "quest": "SkTr_Story_CounterContract",
+  "stage": 40,
+  "speaker": "journal",
+  "edid": "SkTr_Story_CounterContract"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Follow the Money",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D123"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:325"
+  ],
+  "quote": "Quest 3: Follow the Money",
+  "basis": "verbatim",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S005_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "(Optional) Meet Brask at the noodle counter at The Well",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:323"
+  ],
+  "quote": "a noodle counter at The Well",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 5,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S005_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "Brask wants to meet on neutral ground: a noodle counter at The Well. Both of us armed, neither of us reaching.",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:323"
+  ],
+  "quote": "both of you armed, neither of you reaching",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 5,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Find Dace Orrin's laundry in Neon",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:329"
+  ],
+  "quote": "runs Fleet credits through a laundry in Neon",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The counter-contract was paid, and payment leaves a trail. It starts with Dace Orrin, a Fleet bagman who runs credits through a laundry in Neon.",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:327"
+  ],
+  "quote": "Payment leaves a trail.",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S020_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get Dace Orrin's slate",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D157"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:329"
+  ],
+  "quote": "take his slate off his body",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S020_Obj2",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "(Optional) Take Dace Orrin alive",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:329"
+  ],
+  "quote": "You can take him alive and read his books",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S030_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Go to Ridgeback Relay",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:330"
+  ],
+  "quote": "a derelict customs relay in a non-aligned system",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S030_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "Orrin's slate names a meeting at Ridgeback Relay, a derelict customs relay where the season's account between the Fleet and the Broker is to be settled.",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:330"
+  ],
+  "quote": "where the season's account between the Fleet and the Broker is to be settled",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S040_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Survive the Open Season",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D63"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:331"
+  ],
+  "quote": "You get your twenty-four hours, and every seat is filled with Fleet money",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 40,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S040_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The Broker has opened the book on me. Every seat is paid for with Fleet money, and this one can't be cancelled or paid off.",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:331"
+  ],
+  "quote": "This one can't be cancelled or paid off",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 40,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S050_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Hunt down Brask inside Ridgeback Relay",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D55"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:333"
+  ],
+  "quote": "He stalks you through it on the PA",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S050_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "Brask is already inside the relay. He talks on the PA from deck to deck, and every line gives away where he is.",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D55"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:333"
+  ],
+  "quote": "He stalks you through it on the PA",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S060_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Corner Brask in the last pressurised ring",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:335"
+  ],
+  "quote": "You corner him in the last pressurised ring",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 60,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S070_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Decide how Brask's story ends",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D31",
+   "D181",
+   "D192"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:335"
+  ],
+  "quote": "This is where the rival's story ends, chosen in dialogue",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 70,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S080_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Take the ledger and docking code to Delgado's office",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:343"
+  ],
+  "quote": "the season's ledger and a docking code for The Key",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 80,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney",
+  "notes": "Saves where the Fleet holds The Key. Mags stands at the desk on saves without Rook Meets King or with Delgado dead (D171, D220)."
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S080_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The meeting table held the Fleet's half of the settlement: the season's ledger and a docking code for The Key. The account can be closed at the leader's own table.",
+  "d": [
+   "D33",
+   "D37",
+   "D114",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:343"
+  ],
+  "quote": "the meeting table carries the Fleet's half of the settlement",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 80,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S081_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Return to the meeting table at Ridgeback Relay",
+  "d": [
+   "D221",
+   "D171",
+   "D220"
+  ],
+  "src": [
+   "story/content/deal-scenes.md:80"
+  ],
+  "quote": "Ridgeback Relay's meeting table",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 81,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney",
+  "notes": "When The Key is hostile by vanilla events: Mags meets the player at the table (D221)."
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S082_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Face Captain Juno Sayle at the meeting table",
+  "d": [
+   "D212",
+   "D220",
+   "D96"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:349"
+  ],
+  "quote": "she is at the meeting table",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 82,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S090_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Settle the account",
+  "d": [
+   "D13",
+   "D165",
+   "D169",
+   "D171",
+   "D177",
+   "D213"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:353"
+  ],
+  "quote": "Then you choose. Every permanent choice states its cost",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 90,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S091_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "I left the table without settling it. The confrontation will wait for me.",
+  "d": [
+   "D213",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:360"
+  ],
+  "quote": "the confrontation stays open to come back to",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 91,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S100_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Trace the burst transmission",
+  "d": [
+   "D108"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:366"
+  ],
+  "quote": "Ridgeback's comms log has a burst transmission",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 100,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S110_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Board the Counting Room in [orbit]",
+  "d": [
+   "D108",
+   "D227"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:366"
+  ],
+  "quote": "a cargo container hollowed into an office, moored in a non-aligned orbit",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 110,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney",
+  "notes": "[orbit] stays a placeholder: WP-094 picks a non-aligned vanilla system per arc and the text prints its name (Q-02 a, Stephen 2026-12-20)."
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S110_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The burst transmission leads to the Counting Room: an office built into a cargo container, moored in [orbit].",
+  "d": [
+   "D108"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:366"
+  ],
+  "quote": "a cargo container hollowed into an office, moored in a non-aligned orbit",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 110,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney",
+  "notes": "[orbit] stays a placeholder: WP-094 picks a non-aligned vanilla system per arc and the text prints its name (Q-02 a, Stephen 2026-12-20)."
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S120_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Read the slate on the desk",
+  "d": [
+   "D108"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:368"
+  ],
+  "quote": "a slate on the desk with your codename on it",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 120,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_S120_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The chair was still warm and the cup still steaming. The Broker was already gone.",
+  "d": [
+   "D108",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:368"
+  ],
+  "quote": "There is a chair still warm, a cup still steaming",
+  "basis": "derived",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 120,
+  "speaker": "journal",
+  "edid": "SkTr_Story_FollowTheMoney"
+ },
+ {
+  "id": "SkTr_TXT_Story_BuyIn_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Buy-In",
+  "d": [
+   "D10",
+   "D159",
+   "D175",
+   "D180",
+   "D118",
+   "D158"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:396"
+  ],
+  "quote": "Quest 1: Buy-In",
+  "basis": "verbatim",
+  "quest": "SkTr_Story_BuyIn",
+  "speaker": "journal",
+  "edid": "SkTr_Story_BuyIn"
+ },
+ {
+  "id": "SkTr_TXT_Story_BuyIn_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Meet Mags Coyle at the coordinates",
+  "d": [
+   "D10",
+   "D159",
+   "D175",
+   "D180",
+   "D118",
+   "D158"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:245"
+  ],
+  "quote": "Mags's hail leads to a dead moon",
+  "basis": "derived",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BuyIn"
+ },
+ {
+  "id": "SkTr_TXT_Story_BuyIn_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "Mags Coyle hailed me with coordinates for a dead moon. She sponsors new blood for a cut of their first score.",
+  "d": [
+   "D10",
+   "D159",
+   "D175",
+   "D180",
+   "D118",
+   "D158"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:245"
+  ],
+  "quote": "She sponsors new blood for a cut of their first score",
+  "basis": "derived",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BuyIn"
+ },
+ {
+  "id": "SkTr_TXT_Story_BuyIn_S020_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Read Mags's terms",
+  "d": [
+   "D10",
+   "D159",
+   "D175",
+   "D180",
+   "D118",
+   "D158"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:245"
+  ],
+  "quote": "puts the terms on a slate she won't hand over until you've read it twice",
+  "basis": "derived",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BuyIn"
+ },
+ {
+  "id": "SkTr_TXT_Story_BuyIn_S025_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Bring down a Spacer bounty for the Fleet",
+  "d": [
+   "D10",
+   "D159",
+   "D175",
+   "D180",
+   "D118",
+   "D158",
+   "D48"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:249"
+  ],
+  "quote": "bring down a Spacer bounty for the Fleet",
+  "basis": "derived",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 25,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BuyIn",
+  "notes": "Mantis players only (D48)."
+ },
+ {
+  "id": "SkTr_TXT_Story_BuyIn_S030_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Buy a docking code at The Well",
+  "d": [
+   "D10",
+   "D159",
+   "D175",
+   "D180",
+   "D118",
+   "D158"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:398"
+  ],
+  "quote": "a docking code bought at The Well",
+  "basis": "derived",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BuyIn"
+ },
+ {
+  "id": "SkTr_TXT_Story_BuyIn_S030_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "My first job: the Due Process, a UC impound tender in a customs orbit with three holds of seized Fleet cargo. We are taking it back.",
+  "d": [
+   "D10",
+   "D159",
+   "D175",
+   "D180",
+   "D118",
+   "D158"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:398"
+  ],
+  "quote": "a UC impound tender, the *Due Process*",
+  "basis": "derived",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BuyIn"
+ },
+ {
+  "id": "SkTr_TXT_Story_BuyIn_S040_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get aboard the Due Process",
+  "d": [
+   "D10",
+   "D159",
+   "D175",
+   "D180",
+   "D118",
+   "D158"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:398"
+  ],
+  "quote": "a stolen uniform, a docking code bought at The Well",
+  "basis": "derived",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 40,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BuyIn"
+ },
+ {
+  "id": "SkTr_TXT_Story_BuyIn_S050_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Empty the hold before time runs out",
+  "d": [
+   "D10",
+   "D159",
+   "D175",
+   "D180",
+   "D118",
+   "D158"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:398"
+  ],
+  "quote": "a hold you have ninety seconds to empty",
+  "basis": "derived",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BuyIn"
+ },
+ {
+  "id": "SkTr_TXT_Story_BuyIn_S060_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Outrun the customs cutter",
+  "d": [
+   "D10",
+   "D159",
+   "D175",
+   "D180",
+   "D118",
+   "D158"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:398"
+  ],
+  "quote": "a ship that can outrun a customs cutter",
+  "basis": "derived",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 60,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BuyIn"
+ },
+ {
+  "id": "SkTr_TXT_Story_BuyIn_S070_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Report back to Mags",
+  "d": [
+   "D10",
+   "D159",
+   "D175",
+   "D180",
+   "D118",
+   "D158"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:404"
+  ],
+  "quote": "A card waits on your seat when you get back.",
+  "basis": "derived",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 70,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BuyIn"
+ },
+ {
+  "id": "SkTr_TXT_Story_BuyIn_S070_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The tender is clear. The heist raised the Trackers' price on me: posted in Akila, and resold by the Broker to everyone who isn't Alliance.",
+  "d": [
+   "D10",
+   "D159",
+   "D175",
+   "D180",
+   "D118",
+   "D158"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:400"
+  ],
+  "quote": "The heist raises the Trackers' price on you",
+  "basis": "derived",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 70,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BuyIn"
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Big Score",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:414"
+  ],
+  "quote": "Quest 2: Big Score",
+  "basis": "verbatim",
+  "quest": "SkTr_Story_BigScore",
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore"
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get the Big Score briefing",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:416"
+  ],
+  "quote": "Delgado's table wants the season's biggest take",
+  "basis": "derived",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore",
+  "notes": "From Delgado after Rook Meets King, from Mags at the dock before it (D147)."
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The biggest take of the season: a Freestar convoy moving a vault of Narion-era Astra from a sealed war depot to Akila. The route was bought from a broker.",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:416"
+  ],
+  "quote": "a vault of Narion-era Astra",
+  "basis": "derived",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore"
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_S020_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Land at the staging moon",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:418"
+  ],
+  "quote": "You land at the staging moon",
+  "basis": "derived",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore"
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_S030_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Deal with Patience",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:418"
+  ],
+  "quote": "she is already on the pad",
+  "basis": "derived",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore"
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_S030_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "Patience was already on the pad at the staging moon. She knew where I would land.",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:418"
+  ],
+  "quote": "because she knew where you would land",
+  "basis": "derived",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore"
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_S035_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Escape the Tracker holding cell",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135",
+   "D17",
+   "D185"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:420"
+  ],
+  "quote": "you wake in a Tracker holding cell in a Freestar outpost",
+  "basis": "derived",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 35,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore"
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_S040_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Board the Astra convoy",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:423"
+  ],
+  "quote": "a convoy boarding in a non-aligned system",
+  "basis": "derived",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 40,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore"
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_S050_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Take the Astra from the hold",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:423"
+  ],
+  "quote": "a hold full of Astra",
+  "basis": "derived",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore"
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_S050_Obj2",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get clear before Freestar responds",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:423"
+  ],
+  "quote": "a Freestar response clock",
+  "basis": "derived",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore"
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_S060_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Read the escort captain's slate",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:425"
+  ],
+  "quote": "In the escort captain's slate is the Broker's stamp",
+  "basis": "derived",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 60,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore"
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_S060_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The convoy was more guarded than it should have been. The escort captain's slate carries the Broker's stamp: a sale to the Alliance, dated the day before the Fleet bought the route.",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:425"
+  ],
+  "quote": "a sale to the Alliance, dated the day before the Fleet bought the route",
+  "basis": "derived",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 60,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore"
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_S070_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "My cut is 5 Astra. I can fence them at The Key.",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:423"
+  ],
+  "quote": "Your cut is 5 Astra, which you can fence at The Key",
+  "basis": "derived",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 70,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore"
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_S080_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "(Optional) Answer Patience's channel",
+  "d": [
+   "D114",
+   "D147",
+   "D34",
+   "D99",
+   "D145",
+   "D183",
+   "D135",
+   "D33",
+   "D37"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:429"
+  ],
+  "quote": "Patience opens a channel in a non-aligned system, ship to ship",
+  "basis": "derived",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 80,
+  "speaker": "journal",
+  "edid": "SkTr_Story_BigScore"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Top of the Board",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220",
+   "D123"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:431"
+  ],
+  "quote": "Quest 3: Top of the Board",
+  "basis": "verbatim",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get your orders for the heist",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220",
+   "D147"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:435"
+  ],
+  "quote": "Delgado's order (or Mags's, at the dock",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The Trackers keep every warrant on every Fleet member in the Wanted Poster Display at HQ, in The Core. The order is to take them.",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:433"
+  ],
+  "quote": "They live in the Wanted Poster Display at HQ, in The Core",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S020_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Buy a forged Tracker credential from Bart Quist",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220",
+   "D234"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:437",
+   "story/content/misc-gaps.md:167"
+  ],
+  "quote": "a forged Tracker credential bought from the Key",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S030_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Run the cargo into The Core",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:437"
+  ],
+  "quote": "a cargo run into The Core",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S040_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Wait for the power fault at the shift change",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:437"
+  ],
+  "quote": "a power fault timed to Akila security's shift change",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 40,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S050_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Copy the records from the display's core",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:437"
+  ],
+  "quote": "You copy the records out of the display's core and get out.",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S050_Obj2",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get out of The Core",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:437"
+  ],
+  "quote": "You copy the records out of the display's core and get out.",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S060_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Survive the Open Season",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220",
+   "D63"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:441"
+  ],
+  "quote": "with every seat paid for by the Alliance",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 60,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S060_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The Broker opened the book on me, every seat paid for by the Alliance. For the first time, hunters can reach me at The Key.",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220",
+   "D72"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:441"
+  ],
+  "quote": "For the first time, the hunters can reach you at The Key",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 60,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S070_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Go to Stillwater Listening Post",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:443"
+  ],
+  "quote": "a Freestar signals relay that nobody uses any more",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 70,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S070_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "To decrypt the records I need Stillwater Listening Post, a Freestar signals relay nobody uses any more, on a dead moon with a long dark ridge.",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:443"
+  ],
+  "quote": "on a dead moon with a long dark ridge",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 70,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S080_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Run Patience down in the relay hall",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220",
+   "D55"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:445"
+  ],
+  "quote": "You run her down in the relay hall",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 80,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S090_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Decide how Patience's story ends",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220",
+   "D31",
+   "D181",
+   "D192"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:445"
+  ],
+  "quote": "Her ending is chosen in dialogue",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 90,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S100_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Take the records to Agent No. 1 at Trackers HQ",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:455"
+  ],
+  "quote": "You bring the records to Agent No. 1's office at Trackers HQ",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 100,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S100_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "Agent No. 1 will talk about the records at their own post and nowhere else. I have one safe entry to Trackers HQ, for this meeting only.",
+  "d": [
+   "D115",
+   "D83",
+   "D157",
+   "D170",
+   "D146",
+   "D213",
+   "D110",
+   "D116",
+   "D77",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:453"
+  ],
+  "quote": "one safe entry to Trackers HQ, for this meeting only",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 100,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S110_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Settle the account",
+  "d": [
+   "D13",
+   "D153",
+   "D165",
+   "D169",
+   "D177",
+   "D213"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:457"
+  ],
+  "quote": "Then you choose. Every permanent choice states its cost",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 110,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S111_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "I left without settling it. The confrontation will wait for me.",
+  "d": [
+   "D213",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:463"
+  ],
+  "quote": "the confrontation stays open to come back to",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 111,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S120_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Board the Counting Room in [orbit]",
+  "d": [
+   "D108",
+   "D227"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:467"
+  ],
+  "quote": "drifting in a different orbit than any Tracker player would find it",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 120,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard",
+  "notes": "[orbit] stays a placeholder: WP-094 picks a non-aligned vanilla system per arc and the text prints its name (Q-02 a, Stephen 2026-12-20)."
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S130_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Read the slate on the desk",
+  "d": [
+   "D108"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:467"
+  ],
+  "quote": "His slate is on the desk",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 130,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_TopOfTheBoard_S130_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The records led to the Counting Room. The chair was warm and the cup was hot. The Broker was already gone.",
+  "d": [
+   "D108",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:467"
+  ],
+  "quote": "The chair is warm. The cup is hot.",
+  "basis": "derived",
+  "quest": "SkTr_Story_TopOfTheBoard",
+  "stage": 130,
+  "speaker": "journal",
+  "edid": "SkTr_Story_TopOfTheBoard"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationDelivery_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Delivery",
+  "d": [
+   "D124",
+   "D147",
+   "D149",
+   "D220"
+  ],
+  "src": [
+   "plan/MASTER-PLAN.md:1219"
+  ],
+  "quote": "probation jobs \"Delivery\" and \"Cache\"",
+  "basis": "verbatim",
+  "quest": "SkTr_Story_ProbationDelivery",
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationDelivery"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationDelivery_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get the Delivery briefing",
+  "d": [
+   "D124",
+   "D147",
+   "D149",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:504"
+  ],
+  "quote": "the job is given in Delgado's own words",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationDelivery",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationDelivery",
+  "notes": "From Delgado with Rook Meets King done, from Mags at the dock without it (D147)."
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationDelivery_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The Fleet wants a deserter the Alliance already holds: Ilya Marchetti, in a Tracker holding cell at a Freestar outpost. My old credentials still work for one more day.",
+  "d": [
+   "D124",
+   "D147",
+   "D149",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:504",
+   "story/content/misc-gaps.md:83"
+  ],
+  "quote": "which still work for exactly one more day",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationDelivery",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationDelivery"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationDelivery_S020_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Pick up Ilya Marchetti from the Tracker holding cell",
+  "d": [
+   "D124",
+   "D147",
+   "D149",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:83"
+  ],
+  "quote": "deliver deserter Ilya Marchetti",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationDelivery",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationDelivery"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationDelivery_S030_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Deliver Marchetti to The Key alive",
+  "d": [
+   "D124",
+   "D147",
+   "D149",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:504"
+  ],
+  "quote": "deliver him to The Key instead of Akila",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationDelivery",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationDelivery"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationDelivery_S050_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "I lost Marchetti. The Fleet gives me one more chance.",
+  "d": [
+   "D124",
+   "D147",
+   "D149",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:85"
+  ],
+  "quote": "Retry: Marchetti resurfaces at a second location",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationDelivery",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationDelivery"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationDelivery_S061_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Find Marchetti at [location]",
+  "d": [
+   "D124",
+   "D147",
+   "D149",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:85"
+  ],
+  "quote": "Marchetti resurfaces at a second location (Broker tip), once",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationDelivery",
+  "stage": 61,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationDelivery"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationDelivery_S070_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "Marchetti is delivered. The Fleet has taken me in.",
+  "d": [
+   "D124",
+   "D147",
+   "D149",
+   "D220",
+   "D197"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:507"
+  ],
+  "quote": "Pass, and you are in: rank 3 on the new side",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationDelivery",
+  "stage": 70,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationDelivery"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationDelivery_S080_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "I failed the second chance too. The Fleet has thrown me out.",
+  "d": [
+   "D124",
+   "D147",
+   "D149",
+   "D220",
+   "D100"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:82"
+  ],
+  "quote": "Fail twice = expelled to independent",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationDelivery",
+  "stage": 80,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationDelivery"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationCache_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Cache",
+  "d": [
+   "D124",
+   "D220"
+  ],
+  "src": [
+   "plan/MASTER-PLAN.md:1219"
+  ],
+  "quote": "probation jobs \"Delivery\" and \"Cache\"",
+  "basis": "verbatim",
+  "quest": "SkTr_Story_ProbationCache",
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationCache"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationCache_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get the Cache briefing",
+  "d": [
+   "D124",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:505"
+  ],
+  "quote": "The Alliance wants you to lead the raid on the Fleet cache",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationCache",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationCache"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationCache_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The Alliance wants me to lead the raid on the Fleet cache whose location I sold them. I know the door code. I know who keeps it.",
+  "d": [
+   "D124",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:505"
+  ],
+  "quote": "You know the door code. You know who keeps it.",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationCache",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationCache"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationCache_S020_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Lead the raid on the Fleet cache",
+  "d": [
+   "D124",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:86"
+  ],
+  "quote": "lead the raid on a Fleet cache and recover the ledger",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationCache",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationCache"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationCache_S030_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Recover the ledger",
+  "d": [
+   "D124",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:86"
+  ],
+  "quote": "lead the raid on a Fleet cache and recover the ledger",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationCache",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationCache"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationCache_S030_Obj2",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Keep your Tracker escorts alive",
+  "d": [
+   "D124",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:87"
+  ],
+  "quote": "all Tracker escorts die",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationCache",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationCache"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationCache_S050_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The raid failed. The Alliance gives me one more chance: a second cache.",
+  "d": [
+   "D124",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:88"
+  ],
+  "quote": "Retry: a second cache, once.",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationCache",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationCache"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationCache_S061_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Raid the second cache",
+  "d": [
+   "D124",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:88"
+  ],
+  "quote": "Retry: a second cache, once.",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationCache",
+  "stage": 61,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationCache"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationCache_S070_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The ledger is recovered. The Alliance has taken me in.",
+  "d": [
+   "D124",
+   "D220",
+   "D197"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:507"
+  ],
+  "quote": "Pass, and you are in: rank 3 on the new side",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationCache",
+  "stage": 70,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationCache"
+ },
+ {
+  "id": "SkTr_TXT_Story_ProbationCache_S080_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "I failed the second chance too. The Alliance has expelled me.",
+  "d": [
+   "D124",
+   "D220",
+   "D100"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:82"
+  ],
+  "quote": "Fail twice = expelled to independent",
+  "basis": "derived",
+  "quest": "SkTr_Story_ProbationCache",
+  "stage": 80,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ProbationCache"
+ },
+ {
+  "id": "SkTr_TXT_Story_DeadLetter_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Dead Letter",
+  "d": [
+   "D80",
+   "D189",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:27"
+  ],
+  "quote": "## G-2 *Dead Letter*",
+  "basis": "verbatim",
+  "quest": "SkTr_Story_DeadLetter",
+  "speaker": "journal",
+  "edid": "SkTr_Story_DeadLetter"
+ },
+ {
+  "id": "SkTr_TXT_Story_DeadLetter_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Buy an unclaimed body from Abram Lusk at The Well",
+  "d": [
+   "D80",
+   "D189",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:34"
+  ],
+  "quote": "Buy an unclaimed body from Lusk",
+  "basis": "derived",
+  "quest": "SkTr_Story_DeadLetter",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_DeadLetter"
+ },
+ {
+  "id": "SkTr_TXT_Story_DeadLetter_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "Abram Lusk, a mortician at The Well, sells unclaimed bodies quietly and asks no questions. With a body and a junk ship, I can stage my own death.",
+  "d": [
+   "D80",
+   "D189",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:32"
+  ],
+  "quote": "He sells \"unclaimed\" bodies quietly and asks no questions.",
+  "basis": "derived",
+  "quest": "SkTr_Story_DeadLetter",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_DeadLetter"
+ },
+ {
+  "id": "SkTr_TXT_Story_DeadLetter_S020_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get a junk ship",
+  "d": [
+   "D80",
+   "D189",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:35"
+  ],
+  "quote": "Buy or steal a junk ship",
+  "basis": "derived",
+  "quest": "SkTr_Story_DeadLetter",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_DeadLetter"
+ },
+ {
+  "id": "SkTr_TXT_Story_DeadLetter_S030_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Register the junk ship in your name",
+  "d": [
+   "D80",
+   "D189",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:35"
+  ],
+  "quote": "register it in your name at a ship services tech",
+  "basis": "derived",
+  "quest": "SkTr_Story_DeadLetter",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_DeadLetter"
+ },
+ {
+  "id": "SkTr_TXT_Story_DeadLetter_S040_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Fly the junk ship to Kryx",
+  "d": [
+   "D80",
+   "D189",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:36"
+  ],
+  "quote": "Fly it to **Kryx**",
+  "basis": "derived",
+  "quest": "SkTr_Story_DeadLetter",
+  "stage": 40,
+  "speaker": "journal",
+  "edid": "SkTr_Story_DeadLetter"
+ },
+ {
+  "id": "SkTr_TXT_Story_DeadLetter_S050_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Plant the body aboard",
+  "d": [
+   "D80",
+   "D189",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:36"
+  ],
+  "quote": "plant the body, set the reactor to fail",
+  "basis": "derived",
+  "quest": "SkTr_Story_DeadLetter",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_DeadLetter"
+ },
+ {
+  "id": "SkTr_TXT_Story_DeadLetter_S050_Obj2",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Set the reactor to fail",
+  "d": [
+   "D80",
+   "D189",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:36"
+  ],
+  "quote": "plant the body, set the reactor to fail",
+  "basis": "derived",
+  "quest": "SkTr_Story_DeadLetter",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_DeadLetter"
+ },
+ {
+  "id": "SkTr_TXT_Story_DeadLetter_S060_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get clear before the reactor blows",
+  "d": [
+   "D80",
+   "D189",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:37"
+  ],
+  "quote": "before the timer runs out; the decoy blows",
+  "basis": "derived",
+  "quest": "SkTr_Story_DeadLetter",
+  "stage": 60,
+  "speaker": "journal",
+  "edid": "SkTr_Story_DeadLetter"
+ },
+ {
+  "id": "SkTr_TXT_Story_DeadLetter_S070_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The decoy blew in Kryx with a body aboard. The hunts have stopped, for now. My file is sealed, not closed.",
+  "d": [
+   "D80",
+   "D189",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:40"
+  ],
+  "quote": "hunts pause, file sealed not closed, return at a lower band",
+  "basis": "derived",
+  "quest": "SkTr_Story_DeadLetter",
+  "stage": 70,
+  "speaker": "journal",
+  "edid": "SkTr_Story_DeadLetter"
+ },
+ {
+  "id": "SkTr_TXT_DeadLetter_BodyPrice",
+  "cat": "quest",
+  "record": "MESG.DESC",
+  "text": "Unclaimed body: 2,500 credits. No questions.",
+  "d": [
+   "D80",
+   "D189",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:34"
+  ],
+  "quote": "Buy an unclaimed body from Lusk (2,500 credits, or Persuasion for 1,500)",
+  "basis": "derived",
+  "buttons": [
+   "[Pay 2,500]",
+   "[Persuade: 1,500]",
+   "[Not now]"
+  ],
+  "quest": "SkTr_Story_DeadLetter",
+  "stage": 10,
+  "speaker": "system",
+  "edid": "SkTr_MESG_DeadLetter_BodyPrice",
+  "notes": "Values from SkTr_G_DeadLetter_BodyCost and SkTr_G_DeadLetter_BodyCostPersuaded (docs/rewards.md S-19); the prices are runtime fields in the build."
+ },
+ {
+  "id": "SkTr_TXT_DeadLetter_Register",
+  "cat": "quest",
+  "record": "MESG.DESC",
+  "text": "Register this ship in your name? 1,000 credits.",
+  "d": [
+   "D80",
+   "D189",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:35"
+  ],
+  "quote": "(TEXT prompt, 1,000 credits)",
+  "basis": "derived",
+  "buttons": [
+   "[Register]",
+   "[Not now]"
+  ],
+  "quest": "SkTr_Story_DeadLetter",
+  "stage": 30,
+  "speaker": "system",
+  "edid": "SkTr_MESG_DeadLetter_Register"
+ },
+ {
+  "id": "SkTr_TXT_Story_Escape_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get out of the cell",
+  "d": [
+   "D17",
+   "D18",
+   "D94",
+   "D185",
+   "D204",
+   "D184",
+   "D186"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:170"
+  ],
+  "quote": "get out, get your things, get gone",
+  "basis": "derived",
+  "quest": "SkTr_Story_Escape",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Escape"
+ },
+ {
+  "id": "SkTr_TXT_Story_Escape_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "I lost, and woke up in a cell. My gear is in a locker I can see through the bars. A slate on the wall shows my price and the hunter's cut.",
+  "d": [
+   "D17",
+   "D18",
+   "D94",
+   "D185",
+   "D204",
+   "D184",
+   "D186"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:170"
+  ],
+  "quote": "A slate on the wall shows your price and the hunter",
+  "basis": "derived",
+  "quest": "SkTr_Story_Escape",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Escape"
+ },
+ {
+  "id": "SkTr_TXT_Story_Escape_S020_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get your gear back",
+  "d": [
+   "D17",
+   "D18",
+   "D94",
+   "D185",
+   "D204",
+   "D184",
+   "D186"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:170"
+  ],
+  "quote": "You always get your gear back.",
+  "basis": "derived",
+  "quest": "SkTr_Story_Escape",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Escape"
+ },
+ {
+  "id": "SkTr_TXT_Story_Escape_S030_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Take one thing with you",
+  "d": [
+   "D17",
+   "D18",
+   "D94",
+   "D185",
+   "D204",
+   "D184",
+   "D186"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:170"
+  ],
+  "quote": "Then you take **one** thing with you",
+  "basis": "derived",
+  "quest": "SkTr_Story_Escape",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Escape"
+ },
+ {
+  "id": "SkTr_TXT_Story_Escape_S040_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get clear",
+  "d": [
+   "D17",
+   "D18",
+   "D94",
+   "D185",
+   "D204",
+   "D184",
+   "D186"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:170"
+  ],
+  "quote": "get out, get your things, get gone",
+  "basis": "derived",
+  "quest": "SkTr_Story_Escape",
+  "stage": 40,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Escape"
+ },
+ {
+  "id": "SkTr_TXT_Story_Escape_S050_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "They let me go, lighter: a fine and a bruise. I still have my gear.",
+  "d": [
+   "D17",
+   "D18",
+   "D94",
+   "D185",
+   "D204",
+   "D184",
+   "D186"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:179"
+  ],
+  "quote": "They let you go, lighter: a fine and a bruise.",
+  "basis": "derived",
+  "quest": "SkTr_Story_Escape",
+  "stage": 50,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Escape"
+ },
+ {
+  "id": "SkTr_TXT_Escape_ChoiceMenu",
+  "cat": "quest",
+  "record": "MESG.DESC",
+  "text": "You can take one thing with you.",
+  "d": [
+   "D17",
+   "D18",
+   "D94",
+   "D185",
+   "D204",
+   "D184",
+   "D186"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:170"
+  ],
+  "quote": "Then you take **one** thing with you",
+  "basis": "derived",
+  "title": "Take one thing",
+  "buttons": [
+   "[The captor's ship]",
+   "[The captor's books]",
+   "[A new contact]",
+   "[Slipped the Cuffs: next rank]",
+   "[The captor's purse]"
+  ],
+  "quest": "SkTr_Story_Escape",
+  "stage": 30,
+  "speaker": "system",
+  "edid": "SkTr_MESG_Escape_Choice",
+  "notes": "Used-up options are not shown; the purse button shows only when nothing else is left (D204; docs/rewards.md E-01..E-05)."
+ },
+ {
+  "id": "SkTr_TXT_Story_Kidnap_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Get [companion] back",
+  "d": [
+   "D107",
+   "D120",
+   "D71",
+   "D231",
+   "D94"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:187"
+  ],
+  "quote": "they stop coming for you and start coming for your people",
+  "basis": "derived",
+  "quest": "SkTr_Story_Kidnap",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Kidnap"
+ },
+ {
+  "id": "SkTr_TXT_Story_Kidnap_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "[companion] has been taken. The demand came on the Broker's stock, with a price at the bottom. Constellation's ransom insurance pays part of it. I always pay something.",
+  "d": [
+   "D107",
+   "D120",
+   "D71",
+   "D231",
+   "D94",
+   "D135"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:193"
+  ],
+  "quote": "It pays part of the ransom. You always pay something.",
+  "basis": "derived",
+  "quest": "SkTr_Story_Kidnap",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Kidnap"
+ },
+ {
+  "id": "SkTr_TXT_Story_Kidnap_S020_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Pay the ransom",
+  "d": [
+   "D107",
+   "D120",
+   "D71",
+   "D231",
+   "D94"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:193"
+  ],
+  "quote": "You can pay, trade yourself for them, or track the kidnapper down",
+  "basis": "derived",
+  "quest": "SkTr_Story_Kidnap",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Kidnap"
+ },
+ {
+  "id": "SkTr_TXT_Story_Kidnap_S020_Obj2",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Trade yourself for [companion]",
+  "d": [
+   "D107",
+   "D120",
+   "D71",
+   "D231",
+   "D94"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:193"
+  ],
+  "quote": "You can pay, trade yourself for them, or track the kidnapper down",
+  "basis": "derived",
+  "quest": "SkTr_Story_Kidnap",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Kidnap"
+ },
+ {
+  "id": "SkTr_TXT_Story_Kidnap_S020_Obj3",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Track down the kidnapper",
+  "d": [
+   "D107",
+   "D120",
+   "D71",
+   "D231",
+   "D94"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:193"
+  ],
+  "quote": "You can pay, trade yourself for them, or track the kidnapper down",
+  "basis": "derived",
+  "quest": "SkTr_Story_Kidnap",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Kidnap"
+ },
+ {
+  "id": "SkTr_TXT_Story_Kidnap_S030_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Free [companion]",
+  "d": [
+   "D107",
+   "D120",
+   "D71",
+   "D231",
+   "D94"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:193"
+  ],
+  "quote": "take them back",
+  "basis": "derived",
+  "quest": "SkTr_Story_Kidnap",
+  "stage": 30,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Kidnap"
+ },
+ {
+  "id": "SkTr_TXT_Story_Kidnap_S040_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "I left [companion] too long. They were released, and they won't forget that I left them there.",
+  "d": [
+   "D107",
+   "D120",
+   "D71",
+   "D231",
+   "D94"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:195"
+  ],
+  "quote": "they don't forget you left them there",
+  "basis": "derived",
+  "quest": "SkTr_Story_Kidnap",
+  "stage": 40,
+  "speaker": "journal",
+  "edid": "SkTr_Story_Kidnap"
+ },
+ {
+  "id": "SkTr_TXT_Story_ClosingRaid_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Track [hunter] to [place]",
+  "d": [
+   "D156",
+   "D60",
+   "D157",
+   "D220"
+  ],
+  "src": [
+   "story/content/closing-beats.md:16"
+  ],
+  "quote": "the device offers *Track*",
+  "basis": "derived",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ClosingRaid"
+ },
+ {
+  "id": "SkTr_TXT_Story_ClosingRaid_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "[hunter]'s books point to [place]. There is no escape for [hunter] from there.",
+  "d": [
+   "D156",
+   "D60",
+   "D157",
+   "D220"
+  ],
+  "src": [
+   "story/content/closing-beats.md:16"
+  ],
+  "quote": "The raid there is the closing beat: they can't escape from it.",
+  "basis": "derived",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ClosingRaid"
+ },
+ {
+  "id": "SkTr_TXT_Story_ClosingRaid_S020_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Settle [hunter]'s story",
+  "d": [
+   "D156",
+   "D60",
+   "D157",
+   "D220"
+  ],
+  "src": [
+   "story/content/closing-beats.md:16"
+  ],
+  "quote": "The raid there is the closing beat",
+  "basis": "derived",
+  "quest": "SkTr_Story_ClosingRaid",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Story_ClosingRaid"
+ },
+ {
+  "id": "SkTr_TXT_Contract_Eleos_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Find Lio Barras at Eleos Retreat",
+  "d": [
+   "D65",
+   "D163"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:296"
+  ],
+  "quote": "who has been at Eleos Retreat for four years",
+  "basis": "derived",
+  "quest": "SkTr_Contract_Eleos",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Contract_Eleos"
+ },
+ {
+  "id": "SkTr_TXT_Contract_Eleos_S020_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Bring Lio Barras in, take the bribe, or walk away",
+  "d": [
+   "D65",
+   "D163"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:296"
+  ],
+  "quote": "You can bring him in, take a bribe from the staff, or walk away",
+  "basis": "derived",
+  "quest": "SkTr_Contract_Eleos",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Contract_Eleos"
+ },
+ {
+  "id": "SkTr_TXT_Contract_Eleos_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "A warrant on Lio Barras, who has been at Eleos Retreat for four years and is, by every account, a different man. The warrant is real. So is the man.",
+  "d": [
+   "D65",
+   "D163"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:296"
+  ],
+  "quote": "is, by every account, a different man. The warrant is real. So is the man.",
+  "basis": "derived",
+  "quest": "SkTr_Contract_Eleos",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Contract_Eleos"
+ },
+ {
+  "id": "SkTr_TXT_Contract_HollowWake_S010_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Find the Spacer crew in the dead freighter",
+  "d": [
+   "D47",
+   "D138",
+   "D160",
+   "D139",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:156"
+  ],
+  "quote": "Spacer crew holed up in a dead freighter.",
+  "basis": "derived",
+  "quest": "SkTr_Contract_HollowWake",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Contract_HollowWake"
+ },
+ {
+  "id": "SkTr_TXT_Contract_HollowWake_S020_Obj1",
+  "cat": "quest",
+  "record": "QUST.NNAM",
+  "text": "Bring back the manifest",
+  "d": [
+   "D47",
+   "D138",
+   "D160",
+   "D139",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:156"
+  ],
+  "quote": "Bring back the manifest.",
+  "basis": "derived",
+  "quest": "SkTr_Contract_HollowWake",
+  "stage": 20,
+  "speaker": "journal",
+  "edid": "SkTr_Contract_HollowWake"
+ },
+ {
+  "id": "SkTr_TXT_Contract_HollowWake_S010_Log",
+  "cat": "quest",
+  "record": "QUST.CNAM",
+  "text": "The Hollow Wake are the Spacer clan the Mantis broke. The lair they never forgave was Doriane Voclain's, the Mantis before me. Leon was her son.",
+  "d": [
+   "D47",
+   "D138",
+   "D160",
+   "D139"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:297"
+  ],
+  "quote": "The lair they never forgave was Doriane Voclain's",
+  "basis": "derived",
+  "quest": "SkTr_Contract_HollowWake",
+  "stage": 10,
+  "speaker": "journal",
+  "edid": "SkTr_Contract_HollowWake"
+ },
+ {
+  "id": "SkTr_TXT_GoToGround_Fee",
+  "cat": "quest",
+  "record": "MESG.DESC",
+  "text": "Pay [fee] credits to go to ground? The hunts stop for a while. Any capture or kidnap ends first and your companions come home. You come back at a lower band.",
+  "d": [
+   "D80",
+   "D189",
+   "D94",
+   "D220"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:217"
+  ],
+  "quote": "Pay a fixer 25% of your price (at least 10,000)",
+  "basis": "derived",
+  "title": "Go to ground",
+  "buttons": [
+   "[Pay]",
+   "[Not now]"
+  ],
+  "speaker": "system",
+  "when": "the fixer fee; [fee] = 25% of your current price, at least 10,000 (D189)",
+  "edid": "SkTr_MESG_GoToGround_Fee"
+ },
+ {
+  "id": "SkTr_TXT_GoToGround_Sealed",
+  "cat": "quest",
+  "record": "TMLM.BODY",
+  "text": "FILE: sealed",
+  "d": [
+   "D80",
+   "D220"
+  ],
+  "src": [
+   "plan/MASTER-PLAN.md:1226"
+  ],
+  "quote": "file shows \"sealed\"",
+  "basis": "derived",
+  "speaker": "device",
+  "when": "device file status while gone to ground",
+  "edid": "SkTr_TMLM_Device_FileSealed"
+ },
+ {
+  "id": "SkTr_TXT_GoToGround_Blocked",
+  "cat": "quest",
+  "record": "MESG.DESC",
+  "text": "Not while a capture or kidnap is active.",
+  "d": [
+   "D80",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:41"
+  ],
+  "quote": "while a capture or kidnap is active",
+  "basis": "derived",
+  "speaker": "system",
+  "when": "the fee or Dead Letter chosen while a capture or kidnap is active",
+  "edid": "SkTr_MESG_GoToGround_Blocked"
+ },
+ {
+  "id": "SkTr_TXT_Arc3_Waiting",
+  "cat": "quest",
+  "record": "TMLM.BODY",
+  "text": "Arc on hold: resolve the active capture or kidnap first.",
+  "d": [
+   "D146",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:105"
+  ],
+  "quote": "the quest won't start until it does (a dossier note tells the player why)",
+  "basis": "derived",
+  "speaker": "device",
+  "when": "arc quest 3 is due while a capture or kidnap is active (G-10)",
+  "edid": "SkTr_TMLM_Device_Arc3Waiting"
+ },
+ {
+  "id": "SkTr_TXT_Story_Escape_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Out of the Cell",
+  "d": [
+   "D17",
+   "D18",
+   "D94",
+   "D185",
+   "D204",
+   "D184",
+   "D186"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:148"
+  ],
+  "quote": "Out of the Cell",
+  "basis": "approved",
+  "quest": "SkTr_Story_Escape",
+  "speaker": "journal",
+  "edid": "SkTr_Story_Escape",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20)."
+ },
+ {
+  "id": "SkTr_TXT_Story_Kidnap_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Held for Ransom",
+  "d": [
+   "D107",
+   "D120",
+   "D71",
+   "D231",
+   "D94"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:148"
+  ],
+  "quote": "Held for Ransom",
+  "basis": "approved",
+  "quest": "SkTr_Story_Kidnap",
+  "speaker": "journal",
+  "edid": "SkTr_Story_Kidnap",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20)."
+ },
+ {
+  "id": "SkTr_TXT_Story_ClosingRaid_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "Last Address: [hunter]",
+  "d": [
+   "D156",
+   "D60",
+   "D157",
+   "D220"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:148"
+  ],
+  "quote": "Last Address: [hunter]",
+  "basis": "approved",
+  "quest": "SkTr_Story_ClosingRaid",
+  "speaker": "journal",
+  "edid": "SkTr_Story_ClosingRaid",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20). [hunter] = the named hunter whose hideout or ship is raided."
+ },
+ {
+  "id": "SkTr_TXT_Contract_Eleos_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "The Eleos Warrant",
+  "d": [
+   "D65",
+   "D163"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:148"
+  ],
+  "quote": "The Eleos Warrant",
+  "basis": "approved",
+  "quest": "SkTr_Contract_Eleos",
+  "speaker": "journal",
+  "edid": "SkTr_Contract_Eleos",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20)."
+ },
+ {
+  "id": "SkTr_TXT_Contract_HollowWake_Title",
+  "cat": "quest",
+  "record": "QUST.FULL",
+  "text": "The Hollow Wake",
+  "d": [
+   "D47",
+   "D138",
+   "D160",
+   "D139",
+   "D220"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:148"
+  ],
+  "quote": "The Hollow Wake",
+  "basis": "approved",
+  "quest": "SkTr_Contract_HollowWake",
+  "speaker": "journal",
+  "edid": "SkTr_Contract_HollowWake",
+  "notes": "Journal title picked by Stephen (Q-03 a, 2026-12-20)."
+ },
+ {
+  "id": "SkTr_TXT_Story_Sworn_Dossier",
+  "cat": "quest",
+  "record": "BOOK.DESC",
+  "text": "TARGET: Halden Vane. Quartermaster, [Freestar settlement].\nWANTED FOR: moving stolen Aurora through the settlement's supply runs. Fleet buyers on the receiving end.\nNOTES: Keeps the books himself. Doesn't carry a weapon he can't explain. Locals like him; he pays the water bill.\nALIVE PAYS MORE. - Plumb",
+  "d": [
+   "D133",
+   "D141",
+   "D65",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:13",
+   "plan/asks/2026-12-17-story-text-questions.md:156",
+   "story/narrative/v1-narrative.md:278"
+  ],
+  "quote": "TARGET: Halden Vane. Quartermaster, [Freestar settlement].",
+  "basis": "approved",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 10,
+  "speaker": "Trackers",
+  "edid": "SkTr_BOOK_Sworn_Dossier_HollisVane",
+  "when": "the Sworn target's dossier slate, handed over with the contract at HQ; [Freestar settlement] = the settlement the target works in",
+  "notes": "Q-11 b (Stephen 2026-12-20): the target is Halden Vane; Corwin Ashe stays the Trackers' kit quartermaster (misc-gaps G-21). A Trackers dossier, signed by Plumb as handler."
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_EscortSlate",
+  "cat": "quest",
+  "record": "BOOK.DESC",
+  "text": "ESCORT ORDER - Capt. R. Dunmore\nRoute: [convoy route]. Cargo: as listed. Expect contact.\nRoute intelligence purchased [date - 1 day]. Seller's stamp: B.\nPaid in advance. No refunds if the run goes quiet.",
+  "d": [
+   "D114",
+   "D147",
+   "D135",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:19",
+   "plan/asks/2026-12-17-story-text-questions.md:157",
+   "story/narrative/v1-narrative.md:425"
+  ],
+  "quote": "ESCORT ORDER - Capt. R. Dunmore",
+  "basis": "approved",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 60,
+  "speaker": "Dunmore",
+  "edid": "SkTr_BOOK_BigScore_EscortSlate",
+  "when": "on Captain Rafe Dunmore (G-21) at the Big Score midpoint; [date - 1 day] = the day before the Fleet bought the route",
+  "notes": "Q-12 a: drafted by Claude, approved by Stephen 2026-12-20. The midpoint proof: the Broker's stamp on a sale to the Alliance."
+ },
+ {
+  "id": "SkTr_TXT_Story_FollowTheMoney_ParleyBrask",
+  "cat": "quest",
+  "record": "BOOK.DESC",
+  "text": "Noodle counter. The Well. Tomorrow, second shift.\nI'll be armed. So will you. Nobody reaches.\nYou've cost me enough credits that I'd like to see your face once. - Brask",
+  "d": [
+   "D33",
+   "D37",
+   "D139",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:26",
+   "plan/asks/2026-12-17-story-text-questions.md:158",
+   "story/narrative/v1-narrative.md:323"
+  ],
+  "quote": "Noodle counter. The Well. Tomorrow, second shift.",
+  "basis": "approved",
+  "quest": "SkTr_Story_FollowTheMoney",
+  "stage": 5,
+  "speaker": "Brask",
+  "hunter": "SkTr_Slot_Rival_Brask",
+  "edid": "SkTr_BOOK_Parley_Brask",
+  "when": "courier slate that opens the optional parley (G-12)",
+  "notes": "Q-13 a: drafted in Brask's own voice, self-only history (D139); approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_Story_BigScore_ParleyPatience",
+  "cat": "quest",
+  "record": "BOOK.DESC",
+  "text": "[system name]. Drift there with your weapons cold. I'll open a channel.\nOne question. Answer it straight and you fly home.\n- P.",
+  "d": [
+   "D33",
+   "D37",
+   "D139",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:31",
+   "plan/asks/2026-12-17-story-text-questions.md:158",
+   "story/narrative/v1-narrative.md:429"
+  ],
+  "quote": "[system name]. Drift there with your weapons cold. I'll open a channel.",
+  "basis": "approved",
+  "quest": "SkTr_Story_BigScore",
+  "stage": 80,
+  "speaker": "Patience",
+  "hunter": "SkTr_Slot_Rival_Varrick",
+  "edid": "SkTr_BOOK_Parley_Patience",
+  "when": "courier slate pointing at the channel (G-12); [system name] = the non-aligned system of the parley",
+  "notes": "Q-13 a: drafted in Patience's own voice, self-only history (D139); approved by Stephen 2026-12-20."
+ }
+]

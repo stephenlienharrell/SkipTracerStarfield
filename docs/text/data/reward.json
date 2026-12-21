@@ -1,0 +1,1460 @@
+[
+ {
+  "id": "SkTr_TXT_Perk_NotWorthTheBounty",
+  "cat": "reward",
+  "record": "PERK.DESC",
+  "text": "Tier-1 crews sent after you flee or pay you off on sight, at most one payoff a day.",
+  "d": [
+   "D179",
+   "D198",
+   "D222",
+   "D234",
+   "D178"
+  ],
+  "src": [
+   "repo:docs/rewards.md:137"
+  ],
+  "quote": "N-03 | Not Worth the Bounty",
+  "basis": "derived",
+  "title": "Not Worth the Bounty",
+  "speaker": "system",
+  "edid": "SkTr_PERK_NotWorthTheBounty",
+  "when": "perk description (effect only; values are the docs/rewards.md globals)"
+ },
+ {
+  "id": "SkTr_TXT_Perk_Cuffs1",
+  "cat": "reward",
+  "record": "PERK.DESC",
+  "text": "A hidden sidearm stays on you when you are captured.",
+  "d": [
+   "D185",
+   "D186",
+   "D178"
+  ],
+  "src": [
+   "repo:docs/rewards.md:240"
+  ],
+  "quote": "Slipped the Cuffs, rank 1: Holdout",
+  "basis": "derived",
+  "title": "Slipped the Cuffs: Holdout",
+  "speaker": "system",
+  "edid": "SkTr_PERK_Cuffs1",
+  "when": "perk description (effect only; values are the docs/rewards.md globals)"
+ },
+ {
+  "id": "SkTr_TXT_Perk_Cuffs2",
+  "cat": "reward",
+  "record": "PERK.DESC",
+  "text": "Cell doors and cuffs open as if their lock were one tier lower.",
+  "d": [
+   "D185",
+   "D186",
+   "D178"
+  ],
+  "src": [
+   "repo:docs/rewards.md:241"
+  ],
+  "quote": "Slipped the Cuffs, rank 2: Cell Reader",
+  "basis": "derived",
+  "title": "Slipped the Cuffs: Cell Reader",
+  "speaker": "system",
+  "edid": "SkTr_PERK_Cuffs2",
+  "when": "perk description (effect only; values are the docs/rewards.md globals)"
+ },
+ {
+  "id": "SkTr_TXT_Perk_Cuffs3",
+  "cat": "reward",
+  "record": "PERK.DESC",
+  "text": "After an escape, hunters reach you as if your tier were 1 lower, for 24 hours.",
+  "d": [
+   "D185",
+   "D186",
+   "D178"
+  ],
+  "src": [
+   "repo:docs/rewards.md:242"
+  ],
+  "quote": "Slipped the Cuffs, rank 3: Ghost Out",
+  "basis": "derived",
+  "title": "Slipped the Cuffs: Ghost Out",
+  "speaker": "system",
+  "edid": "SkTr_PERK_Cuffs3",
+  "when": "perk description (effect only; values are the docs/rewards.md globals)"
+ },
+ {
+  "id": "SkTr_TXT_Perk_AllianceCommendation",
+  "cat": "reward",
+  "record": "PERK.DESC",
+  "text": "Every kiosk paydown costs 10% less, for good.",
+  "d": [
+   "D187",
+   "D178"
+  ],
+  "src": [
+   "repo:docs/rewards.md:243"
+  ],
+  "quote": "| P-05 | Alliance Commendation",
+  "basis": "derived",
+  "title": "Alliance Commendation",
+  "speaker": "system",
+  "edid": "SkTr_PERK_AllianceCommendation",
+  "when": "perk description (effect only; values are the docs/rewards.md globals)"
+ },
+ {
+  "id": "SkTr_TXT_Perk_FleetsCopy",
+  "cat": "reward",
+  "record": "PERK.DESC",
+  "text": "Your device shows which named hunter is coming, and from where.",
+  "d": [
+   "D187",
+   "D229",
+   "D178"
+  ],
+  "src": [
+   "repo:docs/rewards.md:244"
+  ],
+  "quote": "| P-06 | The Fleet's Copy",
+  "basis": "derived",
+  "title": "The Fleet's Copy",
+  "speaker": "system",
+  "edid": "SkTr_PERK_FleetsCopy",
+  "when": "perk description (effect only; values are the docs/rewards.md globals)"
+ },
+ {
+  "id": "SkTr_TXT_Perk_FriendsInAccounting",
+  "cat": "reward",
+  "record": "PERK.DESC",
+  "text": "Kiosk paydowns and laundering cost a further 5% less.",
+  "d": [
+   "D209",
+   "D234",
+   "D178"
+  ],
+  "src": [
+   "repo:docs/rewards.md:245"
+  ],
+  "quote": "| P-07 | Friends in Accounting",
+  "basis": "derived",
+  "title": "Friends in Accounting",
+  "speaker": "system",
+  "edid": "SkTr_PERK_FriendsInAccounting",
+  "when": "perk description (effect only; values are the docs/rewards.md globals)"
+ },
+ {
+  "id": "SkTr_TXT_Perk_CrewTick",
+  "cat": "reward",
+  "record": "PERK.DESC",
+  "text": "While Tick is crew, your scan-sweep warning arrives 20 seconds earlier.",
+  "d": [
+   "D190",
+   "D234",
+   "D178"
+  ],
+  "src": [
+   "repo:docs/rewards.md:176"
+  ],
+  "quote": "| Doesn't Come Off | your scan-sweep warning arrives earlier",
+  "basis": "derived",
+  "title": "Doesn't Come Off",
+  "speaker": "system",
+  "edid": "SkTr_PERK_CrewTick",
+  "when": "perk description (effect only; values are the docs/rewards.md globals)"
+ },
+ {
+  "id": "SkTr_TXT_Perk_CrewHarrow",
+  "cat": "reward",
+  "record": "PERK.DESC",
+  "text": "While Harrow is crew, your live captures on the board pay 10% more.",
+  "d": [
+   "D190",
+   "D222",
+   "D178"
+  ],
+  "src": [
+   "repo:docs/rewards.md:177"
+  ],
+  "quote": "| Bring 'Em Breathing | your live captures",
+  "basis": "derived",
+  "title": "Bring 'Em Breathing",
+  "speaker": "system",
+  "edid": "SkTr_PERK_CrewHarrow",
+  "when": "perk description (effect only; values are the docs/rewards.md globals)"
+ },
+ {
+  "id": "SkTr_TXT_Perk_CrewPell",
+  "cat": "reward",
+  "record": "PERK.DESC",
+  "text": "While Pell is crew, your ship's shields are 10% stronger.",
+  "d": [
+   "D190",
+   "D234",
+   "D178"
+  ],
+  "src": [
+   "repo:docs/rewards.md:178"
+  ],
+  "quote": "| Old Soldier | your ship's shields are stronger",
+  "basis": "derived",
+  "title": "Old Soldier",
+  "speaker": "system",
+  "edid": "SkTr_PERK_CrewPell",
+  "when": "perk description (effect only; values are the docs/rewards.md globals)"
+ },
+ {
+  "id": "SkTr_TXT_Perk_CrewRhee",
+  "cat": "reward",
+  "record": "PERK.DESC",
+  "text": "While Rhee is crew, your board and kiosk-job pay is 10% higher.",
+  "d": [
+   "D190",
+   "D178"
+  ],
+  "src": [
+   "repo:docs/rewards.md:179"
+  ],
+  "quote": "| Outbid | your board and kiosk-job pay is 10% higher",
+  "basis": "derived",
+  "title": "Outbid",
+  "speaker": "system",
+  "edid": "SkTr_PERK_CrewRhee",
+  "when": "perk description (effect only; values are the docs/rewards.md globals)"
+ },
+ {
+  "id": "SkTr_TXT_Perk_CrewPatience",
+  "cat": "reward",
+  "record": "PERK.DESC",
+  "text": "Once per band, Patience tells you the next named hunter coming.",
+  "d": [
+   "D190",
+   "D234",
+   "D178"
+  ],
+  "src": [
+   "repo:docs/rewards.md:180"
+  ],
+  "quote": "| Already There | once per band, she tells you",
+  "basis": "derived",
+  "title": "Already There",
+  "speaker": "system",
+  "edid": "SkTr_PERK_CrewPatience",
+  "when": "perk description (effect only; values are the docs/rewards.md globals)"
+ },
+ {
+  "id": "SkTr_TXT_Perk_CrewBrask",
+  "cat": "reward",
+  "record": "PERK.DESC",
+  "text": "Once per band, Brask tells you the next named hunter coming.",
+  "d": [
+   "D190",
+   "D234",
+   "D178"
+  ],
+  "src": [
+   "repo:docs/rewards.md:181"
+  ],
+  "quote": "| Open Channel | once per band, he tells you",
+  "basis": "derived",
+  "title": "Open Channel",
+  "speaker": "system",
+  "edid": "SkTr_PERK_CrewBrask",
+  "when": "perk description (effect only; values are the docs/rewards.md globals)"
+ },
+ {
+  "id": "SkTr_TXT_RankUp_Trackers_1",
+  "cat": "reward",
+  "record": "MESG.DESC",
+  "text": "Rank 1: Sworn.\nAccess to our board (Trackers) or the kiosk jobs (Fleet).",
+  "d": [
+   "D180",
+   "D197",
+   "D209",
+   "D234"
+  ],
+  "src": [
+   "repo:docs/rewards.md:207"
+  ],
+  "quote": "| 1 | Sworn | Rook |",
+  "basis": "derived",
+  "title": "Rank up",
+  "speaker": "system",
+  "edid": "SkTr_MESG_RankUp_Trackers_1",
+  "when": "rank-up message (ranks 1-3 from board contracts, rank 4 only at your own finale)"
+ },
+ {
+  "id": "SkTr_TXT_RankUp_Fleet_1",
+  "cat": "reward",
+  "record": "MESG.DESC",
+  "text": "Rank 1: Rook.\nAccess to our board (Trackers) or the kiosk jobs (Fleet).",
+  "d": [
+   "D180",
+   "D197",
+   "D209",
+   "D234"
+  ],
+  "src": [
+   "repo:docs/rewards.md:207"
+  ],
+  "quote": "| 1 | Sworn | Rook |",
+  "basis": "derived",
+  "title": "Rank up",
+  "speaker": "system",
+  "edid": "SkTr_MESG_RankUp_Fleet_1",
+  "when": "rank-up message (ranks 1-3 from board contracts, rank 4 only at your own finale)"
+ },
+ {
+  "id": "SkTr_TXT_RankUp_Trackers_2",
+  "cat": "reward",
+  "record": "MESG.DESC",
+  "text": "Rank 2: Agent.\nKiosk paydowns and laundering cost 5% less.",
+  "d": [
+   "D180",
+   "D197",
+   "D209",
+   "D234"
+  ],
+  "src": [
+   "repo:docs/rewards.md:208"
+  ],
+  "quote": "| 2 | Agent | Raider |",
+  "basis": "derived",
+  "title": "Rank up",
+  "speaker": "system",
+  "edid": "SkTr_MESG_RankUp_Trackers_2",
+  "when": "rank-up message (ranks 1-3 from board contracts, rank 4 only at your own finale)"
+ },
+ {
+  "id": "SkTr_TXT_RankUp_Fleet_2",
+  "cat": "reward",
+  "record": "MESG.DESC",
+  "text": "Rank 2: Raider.\nKiosk paydowns and laundering cost 5% less.",
+  "d": [
+   "D180",
+   "D197",
+   "D209",
+   "D234"
+  ],
+  "src": [
+   "repo:docs/rewards.md:208"
+  ],
+  "quote": "| 2 | Agent | Raider |",
+  "basis": "derived",
+  "title": "Rank up",
+  "speaker": "system",
+  "edid": "SkTr_MESG_RankUp_Fleet_2",
+  "when": "rank-up message (ranks 1-3 from board contracts, rank 4 only at your own finale)"
+ },
+ {
+  "id": "SkTr_TXT_RankUp_Trackers_3",
+  "cat": "reward",
+  "record": "MESG.DESC",
+  "text": "Rank 3: Senior Agent.\nOne free \"who's hunting me\" intel ping per band.",
+  "d": [
+   "D180",
+   "D197",
+   "D209",
+   "D234"
+  ],
+  "src": [
+   "repo:docs/rewards.md:209"
+  ],
+  "quote": "| 3 | Senior Agent | Captain |",
+  "basis": "derived",
+  "title": "Rank up",
+  "speaker": "system",
+  "edid": "SkTr_MESG_RankUp_Trackers_3",
+  "when": "rank-up message (ranks 1-3 from board contracts, rank 4 only at your own finale)"
+ },
+ {
+  "id": "SkTr_TXT_RankUp_Fleet_3",
+  "cat": "reward",
+  "record": "MESG.DESC",
+  "text": "Rank 3: Captain.\nOne free \"who's hunting me\" intel ping per band.",
+  "d": [
+   "D180",
+   "D197",
+   "D209",
+   "D234"
+  ],
+  "src": [
+   "repo:docs/rewards.md:209"
+  ],
+  "quote": "| 3 | Senior Agent | Captain |",
+  "basis": "derived",
+  "title": "Rank up",
+  "speaker": "system",
+  "edid": "SkTr_MESG_RankUp_Fleet_3",
+  "when": "rank-up message (ranks 1-3 from board contracts, rank 4 only at your own finale)"
+ },
+ {
+  "id": "SkTr_TXT_RankUp_Trackers_4",
+  "cat": "reward",
+  "record": "MESG.DESC",
+  "text": "Rank 4: Collector.\nFriends in Accounting: kiosk paydowns and laundering cost a further 5% less.",
+  "d": [
+   "D180",
+   "D197",
+   "D209",
+   "D234"
+  ],
+  "src": [
+   "repo:docs/rewards.md:210"
+  ],
+  "quote": "| 4 | Collector | Corsair |",
+  "basis": "derived",
+  "title": "Rank up",
+  "speaker": "system",
+  "edid": "SkTr_MESG_RankUp_Trackers_4",
+  "when": "rank-up message (ranks 1-3 from board contracts, rank 4 only at your own finale)"
+ },
+ {
+  "id": "SkTr_TXT_RankUp_Fleet_4",
+  "cat": "reward",
+  "record": "MESG.DESC",
+  "text": "Rank 4: Corsair.\nFriends in Accounting: kiosk paydowns and laundering cost a further 5% less.",
+  "d": [
+   "D180",
+   "D197",
+   "D209",
+   "D234"
+  ],
+  "src": [
+   "repo:docs/rewards.md:210"
+  ],
+  "quote": "| 4 | Collector | Corsair |",
+  "basis": "derived",
+  "title": "Rank up",
+  "speaker": "system",
+  "edid": "SkTr_MESG_RankUp_Fleet_4",
+  "when": "rank-up message (ranks 1-3 from board contracts, rank 4 only at your own finale)"
+ },
+ {
+  "id": "SkTr_TXT_Commendation_CM01",
+  "cat": "reward",
+  "record": "TMLM.BODY",
+  "text": "Out the Back Door. You escaped a cell.",
+  "d": [
+   "D182",
+   "D196",
+   "D208",
+   "D222"
+  ],
+  "src": [
+   "repo:docs/rewards.md:292"
+  ],
+  "quote": "| CM-01 | Out the Back Door |",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Commendation_CM01",
+  "when": "Commendations list line on the device (D182)"
+ },
+ {
+  "id": "SkTr_TXT_Commendation_CM02",
+  "cat": "reward",
+  "record": "TMLM.BODY",
+  "text": "Three Locks. You escaped three times.",
+  "d": [
+   "D182",
+   "D196",
+   "D208",
+   "D222"
+  ],
+  "src": [
+   "repo:docs/rewards.md:293"
+  ],
+  "quote": "| CM-02 | Three Locks |",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Commendation_CM02",
+  "when": "Commendations list line on the device (D182)"
+ },
+ {
+  "id": "SkTr_TXT_Commendation_CM03",
+  "cat": "reward",
+  "record": "TMLM.BODY",
+  "text": "Paid in Full. You paid your price down from band 3 to 0.",
+  "d": [
+   "D182",
+   "D196",
+   "D208",
+   "D222"
+  ],
+  "src": [
+   "repo:docs/rewards.md:294"
+  ],
+  "quote": "| CM-03 | Paid in Full |",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Commendation_CM03",
+  "when": "Commendations list line on the device (D182)"
+ },
+ {
+  "id": "SkTr_TXT_Commendation_CM04",
+  "cat": "reward",
+  "record": "TMLM.BODY",
+  "text": "Talked Down. You talked down a boss hunter.",
+  "d": [
+   "D182",
+   "D196",
+   "D208",
+   "D222"
+  ],
+  "src": [
+   "repo:docs/rewards.md:295"
+  ],
+  "quote": "| CM-04 | Talked Down |",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Commendation_CM04",
+  "when": "Commendations list line on the device (D182)"
+ },
+ {
+  "id": "SkTr_TXT_Commendation_CM05",
+  "cat": "reward",
+  "record": "TMLM.BODY",
+  "text": "No Seat Left. You survived an Open Season to the last seat.",
+  "d": [
+   "D182",
+   "D196",
+   "D208",
+   "D222"
+  ],
+  "src": [
+   "repo:docs/rewards.md:296"
+  ],
+  "quote": "| CM-05 | No Seat Left |",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Commendation_CM05",
+  "when": "Commendations list line on the device (D182)"
+ },
+ {
+  "id": "SkTr_TXT_Commendation_CM06",
+  "cat": "reward",
+  "record": "TMLM.BODY",
+  "text": "Six-Figure Head. Your own price reached band 4.",
+  "d": [
+   "D182",
+   "D196",
+   "D208",
+   "D222"
+  ],
+  "src": [
+   "repo:docs/rewards.md:297"
+  ],
+  "quote": "| CM-06 | Six-Figure Head |",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Commendation_CM06",
+  "when": "Commendations list line on the device (D182)"
+ },
+ {
+  "id": "SkTr_TXT_Commendation_CM07",
+  "cat": "reward",
+  "record": "TMLM.BODY",
+  "text": "Closed Files. You ended all four tier bosses.",
+  "d": [
+   "D182",
+   "D196",
+   "D208",
+   "D222"
+  ],
+  "src": [
+   "repo:docs/rewards.md:298"
+  ],
+  "quote": "| CM-07 | Closed Files |",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Commendation_CM07",
+  "when": "Commendations list line on the device (D182)"
+ },
+ {
+  "id": "SkTr_TXT_Commendation_CM08",
+  "cat": "reward",
+  "record": "TMLM.BODY",
+  "text": "Settled Account. You finished your arc.",
+  "d": [
+   "D182",
+   "D196",
+   "D208",
+   "D222"
+  ],
+  "src": [
+   "repo:docs/rewards.md:299"
+  ],
+  "quote": "| CM-08 | Settled Account |",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Commendation_CM08",
+  "when": "Commendations list line on the device (D182)"
+ },
+ {
+  "id": "SkTr_TXT_Commendation_F4Records",
+  "cat": "reward",
+  "record": "TMLM.BODY",
+  "text": "Turned Evidence. You brought yourself in with the Fleet's records.",
+  "d": [
+   "D187",
+   "D234"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:155",
+   "repo:docs/rewards.md:319"
+  ],
+  "quote": "Q-10 (b) \"Turned Evidence\"",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Commendation_F4",
+  "when": "F4 betrayer: a Commendations line (D234 Q-05)",
+  "notes": "Line name \"Turned Evidence\" picked by Stephen (Q-10 b, 2026-12-20); the sentence after it restates D234 like the other Commendation lines."
+ },
+ {
+  "id": "SkTr_TXT_Item_WarrantStock",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Burn it once to drop your band by 1. One use.",
+  "d": [
+   "D187",
+   "D191"
+  ],
+  "src": [
+   "repo:docs/rewards.md:153"
+  ],
+  "quote": "| N-19 | Warrant Stock",
+  "basis": "derived",
+  "title": "Warrant Stock",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_WarrantStock",
+  "when": "item or device text (function text; its flavour line is SkTr_TXT_Item_WarrantStock_Flavour, Q-09 a)"
+ },
+ {
+  "id": "SkTr_TXT_Item_LotFile",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Burn it once to drop your band by 1. One use.",
+  "d": [
+   "D108",
+   "D191"
+  ],
+  "src": [
+   "repo:docs/rewards.md:152"
+  ],
+  "quote": "| N-18 | Your Lot File",
+  "basis": "derived",
+  "title": "Your Lot File",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_LotFile",
+  "when": "item or device text (function text; its flavour line is SkTr_TXT_Item_LotFile_Flavour, Q-09 a)"
+ },
+ {
+  "id": "SkTr_TXT_Item_LeadersMarker",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Use it once to wipe the Fleet's price on you.",
+  "d": [
+   "D187",
+   "D191"
+  ],
+  "src": [
+   "repo:docs/rewards.md:154"
+  ],
+  "quote": "| N-20 | The Leader's Marker",
+  "basis": "derived",
+  "title": "The Leader's Marker",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_LeadersMarker",
+  "when": "item or device text (function text; its flavour line is SkTr_TXT_Item_LeadersMarker_Flavour, Q-09 a)"
+ },
+ {
+  "id": "SkTr_TXT_Item_BrokersScale",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "A brass stamp: a balance scale, one pan lower than the other. Wall trophy.",
+  "d": [
+   "D108",
+   "D135",
+   "D191"
+  ],
+  "src": [
+   "repo:docs/rewards.md:151"
+  ],
+  "quote": "| N-17 | The Broker's Scale",
+  "basis": "derived",
+  "title": "The Broker's Scale",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_BrokersScale",
+  "when": "item or device text (function text; its flavour line is SkTr_TXT_Item_BrokersScale_Flavour, Q-09 a)"
+ },
+ {
+  "id": "SkTr_TXT_Item_FleetWarChestKey",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Opens the leader's war chest: a crew ship-parts unlock or 25,000 credits.",
+  "d": [
+   "D187",
+   "D234",
+   "D191"
+  ],
+  "src": [
+   "repo:docs/rewards.md:163"
+  ],
+  "quote": "| N-29 | Fleet War Chest Key",
+  "basis": "derived",
+  "title": "Fleet War Chest Key",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_FleetWarChestKey",
+  "when": "item or device text (function only; flavour text is Q-09)"
+ },
+ {
+  "id": "SkTr_TXT_Item_BoughtQuiet",
+  "cat": "reward",
+  "record": "TMLM.BODY",
+  "text": "Truce: [side] price frozen for [days] more days.",
+  "d": [
+   "D187",
+   "D220",
+   "D234",
+   "D191"
+  ],
+  "src": [
+   "repo:docs/rewards.md:164"
+  ],
+  "quote": "| N-30 | Bought Quiet",
+  "basis": "derived",
+  "title": "Bought Quiet",
+  "speaker": "device",
+  "edid": "SkTr_ITEM_BoughtQuiet",
+  "when": "item or device text (function only; flavour text is Q-09)"
+ },
+ {
+  "id": "SkTr_TXT_Item_LedgerWall",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Trophy wall for your outpost or your room.",
+  "d": [
+   "D182",
+   "D191"
+  ],
+  "src": [
+   "repo:docs/rewards.md:157"
+  ],
+  "quote": "| N-23 | The Ledger Wall",
+  "basis": "derived",
+  "title": "The Ledger Wall",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_LedgerWall",
+  "when": "item or device text (function text; its flavour line is SkTr_TXT_Item_LedgerWall_Flavour, Q-09 a)"
+ },
+ {
+  "id": "SkTr_TXT_Item_RecoveredEffects",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Signature items from a parked hunter's body.",
+  "d": [
+   "D225",
+   "D191"
+  ],
+  "src": [
+   "repo:docs/rewards.md:160"
+  ],
+  "quote": "| N-26 | Recovered effects",
+  "basis": "derived",
+  "title": "Recovered effects",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_RecoveredEffects",
+  "when": "item or device text (function only; flavour text is Q-09)"
+ },
+ {
+  "id": "SkTr_TXT_Confirm_BurnWarrantStock",
+  "cat": "reward",
+  "record": "MESG.DESC",
+  "text": "Burn Warrant Stock? Your band drops by 1. This uses it up.",
+  "d": [
+   "D187",
+   "D108",
+   "D177"
+  ],
+  "src": [
+   "repo:docs/rewards.md:153"
+  ],
+  "quote": "| N-19 | Warrant Stock",
+  "basis": "derived",
+  "buttons": [
+   "[Burn it]",
+   "[Keep it]"
+  ],
+  "speaker": "system",
+  "edid": "SkTr_MESG_Confirm_BurnWarrantStock",
+  "when": "one-use item, plain confirm (F-86 helper)"
+ },
+ {
+  "id": "SkTr_TXT_Confirm_BurnLotFile",
+  "cat": "reward",
+  "record": "MESG.DESC",
+  "text": "Burn Your Lot File? Your band drops by 1. This uses it up.",
+  "d": [
+   "D187",
+   "D108",
+   "D177"
+  ],
+  "src": [
+   "repo:docs/rewards.md:152"
+  ],
+  "quote": "| N-18 | Your Lot File",
+  "basis": "derived",
+  "buttons": [
+   "[Burn it]",
+   "[Keep it]"
+  ],
+  "speaker": "system",
+  "edid": "SkTr_MESG_Confirm_BurnLotFile",
+  "when": "one-use item, plain confirm (F-86 helper)"
+ },
+ {
+  "id": "SkTr_TXT_Confirm_LeadersMarker",
+  "cat": "reward",
+  "record": "MESG.DESC",
+  "text": "Use The Leader's Marker? The Fleet's price on you is wiped once. This uses it up.",
+  "d": [
+   "D187",
+   "D177"
+  ],
+  "src": [
+   "repo:docs/rewards.md:154"
+  ],
+  "quote": "| N-20 | The Leader's Marker",
+  "basis": "derived",
+  "buttons": [
+   "[Use it]",
+   "[Keep it]"
+  ],
+  "speaker": "system",
+  "edid": "SkTr_MESG_Confirm_LeadersMarker",
+  "when": "one-use item, plain confirm"
+ },
+ {
+  "id": "SkTr_TXT_Item_ShortLeash_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Never more than an arm's length from the mark.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:63",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Never more than an arm's length from the mark.",
+  "basis": "approved",
+  "title": "Short Leash",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_ShortLeash",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver"
+ },
+ {
+  "id": "SkTr_TXT_Item_DogDaysRig_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Patched so often there's no original left. Same as the man.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:64",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Patched so often there's no original left. Same as the man.",
+  "basis": "approved",
+  "title": "Dog Days Rig",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_DogDaysRig",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver"
+ },
+ {
+  "id": "SkTr_TXT_Item_FairWarning_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "She always hailed first. There was never a second warning.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:65",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "She always hailed first. There was never a second warning.",
+  "basis": "approved",
+  "title": "Fair Warning",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_FairWarning",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T2_Boss_Harrow"
+ },
+ {
+  "id": "SkTr_TXT_Item_TheCode_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Six lines etched inside the visor. Nobody read past the first.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:66",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Six lines etched inside the visor. Nobody read past the first.",
+  "basis": "approved",
+  "title": "The Code",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_TheCode",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T2_Boss_Harrow"
+ },
+ {
+  "id": "SkTr_TXT_Item_PeaceDividend_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Issued during the war. Kept to keep the peace.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:67",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Issued during the war. Kept to keep the peace.",
+  "basis": "approved",
+  "title": "Peace Dividend",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_PeaceDividend",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T3_Boss_Pell"
+ },
+ {
+  "id": "SkTr_TXT_Item_LastMuster_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Veteran stripes, worn down to the thread by a long peace.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:68",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Veteran stripes, worn down to the thread by a long peace.",
+  "basis": "approved",
+  "title": "Last Muster",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_LastMuster",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T3_Boss_Pell"
+ },
+ {
+  "id": "SkTr_TXT_Item_MarketRate_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Priced to the job. Never discounted.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:69",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Priced to the job. Never discounted.",
+  "basis": "approved",
+  "title": "Market Rate",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_MarketRate",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T4_Boss_Rhee"
+ },
+ {
+  "id": "SkTr_TXT_Item_PremiumContract_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Ecliptic quality. The sort of armour you bill for.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:70",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Ecliptic quality. The sort of armour you bill for.",
+  "basis": "approved",
+  "title": "Premium Contract",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_PremiumContract",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T4_Boss_Rhee"
+ },
+ {
+  "id": "SkTr_TXT_Item_BadPenny_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Always turns up. Usually at the door.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:71",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Always turns up. Usually at the door.",
+  "basis": "approved",
+  "title": "Bad Penny",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_BadPenny",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Rival_Brask"
+ },
+ {
+  "id": "SkTr_TXT_Item_TallyMarks_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Every scratch on the helmet is a codename. Count them if you like.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:72",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Every scratch on the helmet is a codename. Count them if you like.",
+  "basis": "approved",
+  "title": "Tally Marks",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_TallyMarks",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Rival_Brask"
+ },
+ {
+  "id": "SkTr_TXT_Item_LongWait_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Built for the shot you take once.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:73",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Built for the shot you take once.",
+  "basis": "approved",
+  "title": "Long Wait",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_LongWait",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Rival_Varrick"
+ },
+ {
+  "id": "SkTr_TXT_Item_QuietHours_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "No one saw their face. That was the point.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:74",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "No one saw their face. That was the point.",
+  "basis": "approved",
+  "title": "Quiet Hours",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_QuietHours",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Rival_Varrick"
+ },
+ {
+  "id": "SkTr_TXT_Item_Inheritance_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Came with the ship. So did the grudge.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:75",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Came with the ship. So did the grudge.",
+  "basis": "approved",
+  "title": "Inheritance",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_Inheritance",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Mantis_Marrick"
+ },
+ {
+  "id": "SkTr_TXT_Item_WakeCaptain_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Hollow Wake colours. Worn by whoever is left.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:76",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Hollow Wake colours. Worn by whoever is left.",
+  "basis": "approved",
+  "title": "Wake Captain",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_WakeCaptain",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Mantis_Marrick"
+ },
+ {
+  "id": "SkTr_TXT_Item_EvaluationRevised_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Standard issue. Standards revised.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:77",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Standard issue. Standards revised.",
+  "basis": "approved",
+  "title": "Evaluation Revised",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_EvaluationRevised",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Betrayed_Plumb"
+ },
+ {
+  "id": "SkTr_TXT_Item_CollectionNotice_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Alliance paperwork, cut to fit.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:78",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Alliance paperwork, cut to fit.",
+  "basis": "approved",
+  "title": "Collection Notice",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_CollectionNotice",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Betrayed_Plumb"
+ },
+ {
+  "id": "SkTr_TXT_Item_RooksDebt_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "You owe a ship. This is the interest.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:79",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "You owe a ship. This is the interest.",
+  "basis": "approved",
+  "title": "Rook's Debt",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_RooksDebt",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Betrayed_Coyle"
+ },
+ {
+  "id": "SkTr_TXT_Item_SponsorsDue_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "A captain's coat. The captain decides who wears it.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:80",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "A captain's coat. The captain decides who wears it.",
+  "basis": "approved",
+  "title": "Sponsor's Due",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_SponsorsDue",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_Betrayed_Coyle"
+ },
+ {
+  "id": "SkTr_TXT_Item_VenatorMask_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "The board's top mark, worn on the face.",
+  "d": [
+   "D179",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:83",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "The board's top mark, worn on the face.",
+  "basis": "approved",
+  "title": "Venator Mask",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_VenatorMask",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_VenatorLongcoat_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Made for walking into rooms that go quiet.",
+  "d": [
+   "D179",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:84",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Made for walking into rooms that go quiet.",
+  "basis": "approved",
+  "title": "Venator Longcoat",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_VenatorLongcoat",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_CamulusFireControl_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Rhee never missed a payment or a target.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:85",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Rhee never missed a payment or a target.",
+  "basis": "approved",
+  "title": "Camulus Fire Control",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_CamulusFireControl",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_HollowWakeRaider_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Clan armour. Nobody gave it back.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:86",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Clan armour. Nobody gave it back.",
+  "basis": "approved",
+  "title": "Hollow Wake Raider set",
+  "speaker": "system",
+  "edid": "SkTr_ARMO_HollowWakeRaider",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (ARMO.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_MantisPlaque_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "A legend with a ship, a grudge and an heir.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:87",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "A legend with a ship, a grudge and an heir.",
+  "basis": "approved",
+  "title": "Mantis Plaque",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_MantisPlaque",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_BrokersScale_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "It never balances. It was never meant to.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:88",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "It never balances. It was never meant to.",
+  "basis": "approved",
+  "title": "The Broker's Scale",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_BrokersScale",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_LotFile_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Your price, your history, your buyer list. Burns well.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:89",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Your price, your history, your buyer list. Burns well.",
+  "basis": "approved",
+  "title": "Your Lot File",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_LotFile",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_WarrantStock_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Blank warrant paper. Worth something to someone, once.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:90",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Blank warrant paper. Worth something to someone, once.",
+  "basis": "approved",
+  "title": "Warrant Stock",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_WarrantStock",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_LeadersMarker_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "A promise from someone who doesn't make them twice.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:91",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "A promise from someone who doesn't make them twice.",
+  "basis": "approved",
+  "title": "The Leader's Marker",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_LeadersMarker",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ },
+ {
+  "id": "SkTr_TXT_Item_LedgerWall_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Every name you closed, in your own hand.",
+  "d": [
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:92",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Every name you closed, in your own hand.",
+  "basis": "approved",
+  "title": "The Ledger Wall",
+  "speaker": "system",
+  "edid": "SkTr_ITEM_LedgerWall",
+  "when": "flavour line under the item's function text (Q-09 a); named item; goes in the item's own description field (BOOK, MISC or the device page), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied."
+ }
+]

@@ -1,0 +1,282 @@
+{
+ "about": "The WP-079 output list (MASTER-PLAN WP-079 'Outputs' bullet, read at gate time) split into items, each with where it is covered: cat:<category of docs/text/data>, id:<text row>, index:<line_key prefix in docs/dialogue-index.csv>, iquest:<quest column value in docs/dialogue-index.csv>, question:<Q-nn in docs/parts/WP-079/questions-for-stephen.md>, file:<repo path>, stagemaps:<min quests>. The gate checks every phrase is in the Outputs bullet, every cover resolves, and that the phrases leave nothing of the bullet uncovered but joining words. An item's optional note records an answer that leaves it with no text rows (Q-04 b).",
+ "items": [
+  {
+   "phrase": "quest objectives and journal text",
+   "covers": [
+    "cat:quest",
+    "stagemaps:20",
+    "question:Q-03",
+    "id:SkTr_TXT_Story_Escape_Title"
+   ]
+  },
+  {
+   "phrase": "minor-hunter bios and slates",
+   "covers": [
+    "cat:minor",
+    "index:MIN01"
+   ]
+  },
+  {
+   "phrase": "gossip/tell texts",
+   "covers": [
+    "cat:tells",
+    "question:Q-06"
+   ],
+   "note": "Q-06 b: SkTr_TXT_Tell_AskedAboutShip stays as the device text; the dialogue process looks for a whole vanilla bartender line."
+  },
+  {
+   "phrase": "settings and help text",
+   "covers": [
+    "cat:settings",
+    "cat:help",
+    "question:Q-08",
+    "id:SkTr_TXT_Settings_NotBefore_Vectera"
+   ]
+  },
+  {
+   "phrase": "Juno Sayle's finale scenes",
+   "covers": [
+    "cat:juno",
+    "index:Juno_",
+    "question:Q-17",
+    "id:SkTr_TXT_Juno_RedBook"
+   ]
+  },
+  {
+   "phrase": "slates and invoice (D212",
+   "covers": [
+    "id:SkTr_TXT_Juno_Invoice",
+    "id:SkTr_TXT_Juno_OpenSeasonCard",
+    "id:SkTr_TXT_Juno_Mercy"
+   ]
+  },
+  {
+   "phrase": "replacing D151's per-leader slates for Estelle and Rokov)",
+   "covers": [
+    "id:SkTr_TXT_Juno_ClientLine",
+    "question:Q-14",
+    "id:SkTr_TXT_Epilogue_T3_LeaderSlate"
+   ]
+  },
+  {
+   "phrase": "Mags's dock hand-off lines and her lines in Delgado's seat (D147",
+   "covers": [
+    "cat:mags",
+    "index:Mags_",
+    "iquest:SkTr_DLG_Mags",
+    "id:SkTr_TXT_Deal_DS2_Panel",
+    "question:Q-04"
+   ],
+   "note": "Q-04 b (Stephen 2026-12-20): no dock job slates; Mags's voiced lines (index Mags_) and the quest objectives carry the briefing, so no text rows are owed for the dock jobs or the arc briefings."
+  },
+  {
+   "phrase": "D152)",
+   "covers": [
+    "id:SkTr_TXT_Epilogue_T2M",
+    "id:SkTr_TXT_Epilogue_T3M"
+   ]
+  },
+  {
+   "phrase": "deal-and-truce scenes (D165)",
+   "covers": [
+    "cat:deal",
+    "index:Delgado_",
+    "question:Q-07",
+    "id:SkTr_TXT_Deal_DS1_BrokerCard"
+   ]
+  },
+  {
+   "phrase": "a closing beat per named hunter (D156)",
+   "covers": [
+    "cat:closing",
+    "stagemaps:1"
+   ]
+  },
+  {
+   "phrase": "Marrick's last message and tip-offs (D166)",
+   "covers": [
+    "cat:marrick",
+    "id:SkTr_TXT_Marrick_LastMessage",
+    "id:SkTr_TXT_Marrick_TipProbe"
+   ]
+  },
+  {
+   "phrase": "Merriday's run-1 lines limited to hindsight tells plus his buy-off line (D168)",
+   "covers": [
+    "cat:merriday",
+    "index:Merriday_",
+    "iquest:SkTr_DLG_Merriday"
+   ]
+  },
+  {
+   "phrase": "Mantis lore and callsign fixes (D160)",
+   "covers": [
+    "id:SkTr_TXT_Warn_W1_MantisLine",
+    "id:SkTr_TXT_Contract_HollowWake",
+    "cat:callsign",
+    "index:Marrick_"
+   ]
+  },
+  {
+   "phrase": "item and perk descriptions",
+   "covers": [
+    "id:SkTr_TXT_Item_BrokersScale",
+    "id:SkTr_TXT_Perk_NotWorthTheBounty",
+    "question:Q-09",
+    "id:SkTr_TXT_Item_ShortLeash_Flavour"
+   ]
+  },
+  {
+   "phrase": "rank-up messages",
+   "covers": [
+    "id:SkTr_TXT_RankUp_Trackers_1",
+    "id:SkTr_TXT_RankUp_Fleet_4",
+    "id:SkTr_TXT_RankUp_Trackers_1"
+   ]
+  },
+  {
+   "phrase": "Commendation lines",
+   "covers": [
+    "id:SkTr_TXT_Commendation_CM01",
+    "id:SkTr_TXT_Commendation_CM08",
+    "question:Q-10",
+    "id:SkTr_TXT_Commendation_F4Records",
+    "id:SkTr_TXT_FX_NoSuchRow"
+   ]
+  },
+  {
+   "phrase": "contact slates with real names for The Fixer",
+   "covers": [
+    "cat:contact",
+    "id:SkTr_TXT_Contact_Fixer"
+   ]
+  },
+  {
+   "phrase": "The Dock Clerk and The Informant",
+   "covers": [
+    "id:SkTr_TXT_Contact_DockClerk",
+    "id:SkTr_TXT_Contact_Informant"
+   ]
+  },
+  {
+   "phrase": "Venator slates and band-4 hails",
+   "covers": [
+    "cat:venator",
+    "question:Q-05",
+    "id:SkTr_TXT_Venator_BrokerCard"
+   ]
+  },
+  {
+   "phrase": "epilogue reward text",
+   "covers": [
+    "cat:epilogue",
+    "stagemaps:1"
+   ]
+  },
+  {
+   "phrase": "the \"no way back\" Burned variant (D174)",
+   "covers": [
+    "cat:burned",
+    "id:SkTr_TXT_Burned_NoWayBack",
+    "index:Shinya_"
+   ]
+  },
+  {
+   "phrase": "and a short crew set per convert built from their voice type's vanilla lines (whole",
+   "covers": [
+    "iquest:SkTr_Crew_Brask",
+    "iquest:SkTr_Crew_Patience",
+    "iquest:SkTr_Crew_Tick",
+    "iquest:SkTr_Crew_Harrow",
+    "iquest:SkTr_Crew_Pell",
+    "iquest:SkTr_Crew_Rhee"
+   ]
+  },
+  {
+   "phrase": "trim",
+   "covers": [
+    "iquest:SkTr_Crew_Brask"
+   ]
+  },
+  {
+   "phrase": "splice)",
+   "covers": [
+    "iquest:SkTr_Crew_Brask"
+   ]
+  },
+  {
+   "phrase": "through splice QA",
+   "covers": [
+    "iquest:SkTr_Crew_Brask"
+   ]
+  },
+  {
+   "phrase": "text only with Stephen's OK (D201",
+   "covers": [
+    "iquest:SkTr_Crew_Brask"
+   ]
+  },
+  {
+   "phrase": "D143)",
+   "covers": [
+    "iquest:SkTr_Crew_Brask"
+   ]
+  },
+  {
+   "phrase": "the D196 renames once Stephen picks them (from WP-036)",
+   "covers": [
+    "id:SkTr_TXT_Perk_NotWorthTheBounty",
+    "id:SkTr_TXT_Perk_CrewHarrow",
+    "id:SkTr_TXT_Commendation_CM08"
+   ]
+  },
+  {
+   "phrase": "per-quest stage maps (`docs/text/` in the repo or `story/`",
+   "covers": [
+    "stagemaps:22",
+    "file:docs/text/stage-maps.json",
+    "file:docs/text/stage-maps.md"
+   ]
+  },
+  {
+   "phrase": "per Stephen)",
+   "covers": [
+    "file:docs/text/README.md"
+   ]
+  },
+  {
+   "phrase": "a phantom output the plan never lists",
+   "covers": [
+    "cat:quest"
+   ]
+  }
+ ],
+ "allowed_residue": [
+  "only",
+  "what",
+  "the",
+  "narrative",
+  "dialogue",
+  "and",
+  "content",
+  "files",
+  "do",
+  "not",
+  "yet",
+  "hold",
+  "added",
+  "2026-12-09",
+  "for",
+  "rewards",
+  "D178-D191",
+  "Outputs",
+  "Story",
+  "changes",
+  "still",
+  "go",
+  "through",
+  "story/decisions",
+  "md"
+ ]
+}

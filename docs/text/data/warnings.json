@@ -1,0 +1,656 @@
+[
+ {
+  "id": "SkTr_TXT_Warn_W1_Sworn",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "The Fleet will put a price on you and send hunters after you. Our Fleet side, its jobs and its story close to you.\nVanilla bounties under 15,000 are cleared. Larger ones stay on your record.\nYour side is locked for this playthrough. You get one chance to switch, late in the story, at a high price.\nYou can play only one side's story per playthrough.",
+  "d": [
+   "D177",
+   "D12",
+   "D133",
+   "D141",
+   "D150"
+  ],
+  "src": [
+   "story/content/warnings.md:30",
+   "plan/asks/2026-12-17-story-text-questions.md:163"
+  ],
+  "quote": "The Fleet will put a price on you and send hunters after you. Our Fleet side, its jobs and its story close to you.",
+  "basis": "adapted",
+  "title": "Join the Trackers' war on the Crimson Fleet?",
+  "buttons": [
+   "[Sign]",
+   "[Not yet]"
+  ],
+  "speaker": "system",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 20,
+  "when": "accepting Sworn from Agent No. 1, with Plumb introduced in the same scene (normal saves, Q-18 a); confirm / back out",
+  "edid": "SkTr_MESG_Warn_W1_Sworn"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W1_MantisLine",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "The Alliance already knows you're the Mantis. Spacers on the board will surrender to you more easily.",
+  "d": [
+   "D177",
+   "D47"
+  ],
+  "src": [
+   "story/content/warnings.md:37"
+  ],
+  "quote": "The Alliance already knows you're the Mantis. Spacers on the board will surrender to you more easily.",
+  "basis": "verbatim",
+  "speaker": "system",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 20,
+  "when": "added to W1 for a Mantis player (D47)",
+  "edid": "SkTr_MESG_Warn_W1_MantisLine"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W1F_SwornFleetEnding",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "You sided with the Fleet in Legacy's End. If you join the Trackers now, the Fleet treats you as a traitor:\n- The Key becomes hostile. You can't dock there safely.\n- You lose the Key's mission kiosk, Fleet missions and Key vendors.\n- [room line]\nThe Fleet will also put a price on you and hunt you.\nThis can't be undone in this playthrough. You can choose differently in New Game Plus.",
+  "d": [
+   "D177",
+   "D176",
+   "D199",
+   "D105"
+  ],
+  "src": [
+   "story/content/warnings.md:44"
+  ],
+  "quote": "You sided with the Fleet in Legacy's End. If you join the Trackers now, the Fleet treats you as a traitor:",
+  "basis": "adapted",
+  "title": "This will turn the Crimson Fleet against you for the rest of this playthrough.",
+  "buttons": [
+   "[Join the Trackers anyway]",
+   "[Stay with the Fleet]"
+  ],
+  "speaker": "system",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 20,
+  "when": "accepting Sworn on a Fleet-ending save; replaces W1. [room line] is the next row or omitted",
+  "edid": "SkTr_MESG_Warn_W1F_SwornFleetEnding"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W1F_RoomLine",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "You lose access to your Captain's Berth at The Key. Your trophies will be moved to the Ledger Wall at your outpost (or held until you build one).",
+  "d": [
+   "D199",
+   "D207",
+   "D177"
+  ],
+  "src": [
+   "story/content/warnings.md:54"
+  ],
+  "quote": "You lose access to your Captain's Berth at The Key.",
+  "basis": "verbatim",
+  "speaker": "system",
+  "quest": "SkTr_Story_Sworn",
+  "stage": 20,
+  "when": "W1-F [room line] when the player has the Captain's Berth; omitted otherwise",
+  "edid": "SkTr_MESG_Warn_W1F_RoomLine"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W2_BuyIn",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "Everything the Trackers Alliance runs closes to you: Trackers HQ, the bounty board, Alliance quests and the paid Trackers missions. Missions you've already started can be finished first.\nThe Trackers' price on you becomes permanent business: every heist adds to it.\nYour side is locked for this playthrough. You get one chance to switch, late in the story, at a high price.\nYou can play only one side's story per playthrough.",
+  "d": [
+   "D177",
+   "D12",
+   "D83",
+   "D95",
+   "D150"
+  ],
+  "src": [
+   "story/content/warnings.md:64"
+  ],
+  "quote": "Everything the Trackers Alliance runs closes to you: Trackers HQ, the bounty board, Alliance quests and the paid Trackers missions. Missions you've already started can be finished first.",
+  "basis": "adapted",
+  "title": "Join the Crimson Fleet?",
+  "buttons": [
+   "[Buy in]",
+   "[Walk away]"
+  ],
+  "speaker": "system",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 20,
+  "when": "Mags's Buy-In terms, before the player agrees",
+  "edid": "SkTr_MESG_Warn_W2_BuyIn"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W2_MantisLine",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "As the Mantis, your buy-in is higher and comes with a loyalty test.",
+  "d": [
+   "D177",
+   "D48"
+  ],
+  "src": [
+   "story/content/warnings.md:71"
+  ],
+  "quote": "As the Mantis, your buy-in is higher and comes with a loyalty test.",
+  "basis": "verbatim",
+  "speaker": "system",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 20,
+  "when": "added to W2 for a Mantis player (D48)",
+  "edid": "SkTr_MESG_Warn_W2_MantisLine"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W2_EarlyKeyLine",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "Until the Fleet's own questline brings you to The Key, you can only use the dock and the route to Shinya Voss.",
+  "d": [
+   "D177",
+   "D132"
+  ],
+  "src": [
+   "story/content/warnings.md:73"
+  ],
+  "quote": "Until the Fleet's own questline brings you to The Key, you can only use the dock and the route to Shinya Voss.",
+  "basis": "verbatim",
+  "speaker": "system",
+  "quest": "SkTr_Story_BuyIn",
+  "stage": 20,
+  "when": "added to W2 before Rook Meets King (D132)",
+  "edid": "SkTr_MESG_Warn_W2_EarlyKeyLine"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W3_BetrayToFleet",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "You pay the Fleet's price on you plus a premium: [price] credits. You can carry it as a debt, but if it isn't paid within 7 days, the Fleet throws you out and you're on your own. There is no second betrayal.\nYou hand over Alliance intel, including the name of the Tracker who vouched for you. Someone from the Alliance will hunt you for it.\nThe Trackers close to you. You'll do one job to prove yourself before the Fleet takes you in.\nThis can't be undone in this playthrough.",
+  "d": [
+   "D177",
+   "D29",
+   "D100",
+   "D119",
+   "D124",
+   "D188"
+  ],
+  "src": [
+   "story/content/warnings.md:80"
+  ],
+  "quote": "You pay the Fleet's price on you plus a premium: [price] credits. You can carry it as a debt, but if it isn't paid within 7 days, the Fleet throws you out and you're on your own. There is no second betrayal.",
+  "basis": "adapted",
+  "title": "Turn yourself in to the Fleet?",
+  "buttons": [
+   "[Bring myself in]",
+   "[Step back]"
+  ],
+  "speaker": "system",
+  "quest": "SkTr_Story_Betrayal",
+  "stage": 10,
+  "when": "[Betray: bring yourself in] at the Tracker finale; [price] = current Fleet price + 10% per band (D188); not on SysDef saves",
+  "edid": "SkTr_MESG_Warn_W3_BetrayToFleet"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W4_BetrayToTrackers",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "You pay the Trackers' price on you plus a premium: [price] credits. You can carry it as a debt, but if it isn't paid within 7 days, the Alliance expels you and you're on your own. There is no second betrayal.\nYou hand over Fleet intel, including a cache and your sponsor's name. Someone from the Fleet will hunt you for it.\nThe Fleet closes to you. You'll do one job to prove yourself before the Alliance takes you in.\nThis can't be undone in this playthrough.",
+  "d": [
+   "D177",
+   "D29",
+   "D100",
+   "D119",
+   "D124",
+   "D188",
+   "D127"
+  ],
+  "src": [
+   "story/content/warnings.md:94"
+  ],
+  "quote": "You pay the Trackers' price on you plus a premium: [price] credits. You can carry it as a debt, but if it isn't paid within 7 days, the Alliance expels you and you're on your own. There is no second betrayal.",
+  "basis": "adapted",
+  "title": "Turn yourself in to the Trackers Alliance?",
+  "buttons": [
+   "[Surrender]",
+   "[Step back]"
+  ],
+  "speaker": "system",
+  "quest": "SkTr_Story_Betrayal",
+  "stage": 20,
+  "when": "surrender at the Fleet finale with Agent No. 1",
+  "edid": "SkTr_MESG_Warn_W4_BetrayToTrackers"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W5A_KillAgentNo1",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "Agent No. 1 dies. The Trackers Alliance will never take you in, for the rest of this playthrough: no joining, no rejoining.\nAny Trackers content that needs Agent No. 1 ends.",
+  "d": [
+   "D177",
+   "D153",
+   "D165"
+  ],
+  "src": [
+   "story/content/warnings.md:107"
+  ],
+  "quote": "Agent No. 1 dies. The Trackers Alliance will never take you in, for the rest of this playthrough: no joining, no rejoining.",
+  "basis": "adapted",
+  "title": "Kill Agent No. 1?",
+  "buttons": [
+   "[Do it]",
+   "[Lower the weapon]"
+  ],
+  "speaker": "system",
+  "quest": "SkTr_Story_FleetFinale",
+  "stage": 60,
+  "when": "only where the kill is offered (questline resolved)",
+  "edid": "SkTr_MESG_Warn_W5A_KillAgentNo1"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W5D_KillDelgado",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "Delgado dies. Any Crimson Fleet content that needs him ends for this playthrough.",
+  "d": [
+   "D177",
+   "D165",
+   "D220"
+  ],
+  "src": [
+   "story/content/warnings.md:114"
+  ],
+  "quote": "Delgado dies. Any Crimson Fleet content that needs him ends for this playthrough.",
+  "basis": "adapted",
+  "title": "Kill Delgado?",
+  "buttons": [
+   "[Do it]",
+   "[Lower the weapon]"
+  ],
+  "speaker": "system",
+  "quest": "SkTr_Story_TrackerFinale",
+  "stage": 60,
+  "when": "only where the kill is offered (questline resolved)",
+  "edid": "SkTr_MESG_Warn_W5D_KillDelgado"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W5J_KillJuno",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "The regrouped Fleet loses its captain and scatters. This can't be undone.",
+  "d": [
+   "D177",
+   "D212",
+   "D220"
+  ],
+  "src": [
+   "story/content/warnings.md:122"
+  ],
+  "quote": "The regrouped Fleet loses its captain and scatters. This can't be undone.",
+  "basis": "adapted",
+  "title": "Kill Captain Sayle?",
+  "buttons": [
+   "[Do it]",
+   "[Lower the weapon]"
+  ],
+  "speaker": "system",
+  "quest": "SkTr_Story_TrackerFinale",
+  "stage": 61,
+  "when": "SysDef saves, kill chosen (Q-J1)",
+  "edid": "SkTr_MESG_Warn_W5J_KillJuno"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W6_KillTracker",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "[name] is a Tracker. Killing a Tracker shuts the Alliance's door on you for good: you will never be able to join the Trackers in this playthrough.\n[stillwater line]",
+  "d": [
+   "D177",
+   "D106",
+   "D127",
+   "D145",
+   "D221"
+  ],
+  "src": [
+   "story/content/warnings.md:135"
+  ],
+  "quote": "[Name] is a Tracker. Killing a Tracker shuts the Alliance's door on you for good: you will never be able to join the Trackers in this playthrough.",
+  "basis": "adapted",
+  "title": "Kill [name]?",
+  "buttons": [
+   "[Fire]",
+   "[Lower the weapon]"
+  ],
+  "speaker": "system",
+  "quest": null,
+  "stage": null,
+  "when": "Patience or Plumb at their authored ending; [name] = Patience or Plumb; the Stillwater line only for a Fleet player at Stillwater",
+  "edid": "SkTr_MESG_Warn_W6_KillTracker"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W6_StillwaterLine",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "You can still turn yourself in to the Trackers when you face Agent No. 1.",
+  "d": [
+   "D177",
+   "D127",
+   "D221"
+  ],
+  "src": [
+   "story/content/warnings.md:136"
+  ],
+  "quote": "You can still turn yourself in to the Trackers when you face Agent No. 1.",
+  "basis": "verbatim",
+  "speaker": "system",
+  "when": "W6 [stillwater line] for a Fleet player at Stillwater only; omitted otherwise",
+  "edid": "SkTr_MESG_Warn_W6_StillwaterLine"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W6_HeadsUp",
+  "cat": "warnings",
+  "record": "TMLM.BODY",
+  "text": "Alliance agent. Killing a Tracker shuts the Alliance to you for good.",
+  "d": [
+   "D177",
+   "D106"
+  ],
+  "src": [
+   "story/content/warnings.md:142"
+  ],
+  "quote": "Alliance agent. Killing a Tracker shuts the Alliance to you for good.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "when": "dossier line at first contact with Patience or Plumb",
+  "edid": "SkTr_TMLM_Warn_W6_HeadsUp"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W7_1",
+  "cat": "warnings",
+  "record": "TMLM.BODY",
+  "text": "Warning: the Trackers' price on you is [price]. At 100,000 the Alliance closes to you for good, even if you pay it down later.",
+  "d": [
+   "D106",
+   "D177",
+   "D194",
+   "D220"
+  ],
+  "src": [
+   "story/content/warnings.md:150"
+  ],
+  "quote": "Warning: the Trackers' price on you is [price]. At 100,000 the Alliance closes to you for good, even if you pay it down later.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "when": "Trackers price first reaches 75,000",
+  "edid": "SkTr_TMLM_Warn_W7_1"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W7_2",
+  "cat": "warnings",
+  "record": "TMLM.BODY",
+  "text": "Final warning: 10,000 more and the Trackers will never take you in. Pay down at any kiosk to stay under.",
+  "d": [
+   "D106",
+   "D177",
+   "D194",
+   "D220"
+  ],
+  "src": [
+   "story/content/warnings.md:151"
+  ],
+  "quote": "Final warning: 10,000 more and the Trackers will never take you in. Pay down at any kiosk to stay under.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "when": "reaches 90,000",
+  "edid": "SkTr_TMLM_Warn_W7_2"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W7_3",
+  "cat": "warnings",
+  "record": "TMLM.BODY",
+  "text": "The Alliance has closed your file to membership. Paying down won't reopen it.",
+  "d": [
+   "D106",
+   "D177",
+   "D194",
+   "D220"
+  ],
+  "src": [
+   "story/content/warnings.md:152"
+  ],
+  "quote": "The Alliance has closed your file to membership. Paying down won't reopen it.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "when": "crosses 100,000 (notice, no confirm)",
+  "edid": "SkTr_TMLM_Warn_W7_3"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W7_4",
+  "cat": "warnings",
+  "record": "TMLM.BODY",
+  "text": "Pay down below 100,000 to keep the Alliance open to you.",
+  "d": [
+   "D106",
+   "D177",
+   "D194",
+   "D220"
+  ],
+  "src": [
+   "story/content/warnings.md:153"
+  ],
+  "quote": "Pay down below 100,000 to keep the Alliance open to you.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "when": "kiosk, any time at band 3 on the Trackers price",
+  "edid": "SkTr_TMLM_Warn_W7_4"
+ },
+ {
+  "id": "SkTr_TXT_Warn_H8_1_MagsSlate",
+  "cat": "warnings",
+  "record": "BOOK.DESC",
+  "text": "Rook. Word is SysDef's sniffing around you. Fleet's got a rule about that, and so do I. You hand them anything, you're not Fleet any more, and I can't answer for you. Think hard. - M.C.",
+  "d": [
+   "D177",
+   "D92",
+   "D150"
+  ],
+  "src": [
+   "story/content/warnings.md:162"
+  ],
+  "quote": "Rook. Word is SysDef's sniffing around you.",
+  "basis": "verbatim",
+  "speaker": "Mags",
+  "hunter": "SkTr_Slot_Betrayed_Coyle",
+  "when": "a player on our Fleet side starts Legacy's End (H8-1)",
+  "edid": "SkTr_BOOK_Mags_SysDefWarning"
+ },
+ {
+  "id": "SkTr_TXT_Warn_H8_2_Device",
+  "cat": "warnings",
+  "record": "TMLM.BODY",
+  "text": "If you side with SysDef in Legacy's End, you leave the Crimson Fleet for good. Our Fleet side and its story close on this save. The Trackers will offer you membership once, but not a second story.",
+  "d": [
+   "D177",
+   "D92",
+   "D150"
+  ],
+  "src": [
+   "story/content/warnings.md:165"
+  ],
+  "quote": "If you side with SysDef in Legacy",
+  "basis": "verbatim",
+  "speaker": "device",
+  "when": "same moment as H8-1",
+  "edid": "SkTr_TMLM_Warn_H8_2"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W9_1",
+  "cat": "warnings",
+  "record": "TMLM.BODY",
+  "text": "Debt: [amount] to [side]. Due in 7 days. If it isn't paid, you're thrown out, and there's no way back to either side's story.",
+  "d": [
+   "D100",
+   "D101",
+   "D144",
+   "D220"
+  ],
+  "src": [
+   "story/content/warnings.md:175"
+  ],
+  "quote": "Debt: [amount] to [side]. Due in 7 days. If it isn't paid, you're thrown out, and there's no way back to either side's story.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "quest": "SkTr_Story_Betrayal",
+  "stage": 40,
+  "when": "betrayal debt, day 1",
+  "edid": "SkTr_TMLM_Warn_W9_1"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W9_2",
+  "cat": "warnings",
+  "record": "TMLM.BODY",
+  "text": "Debt due in 2 days: [amount].",
+  "d": [
+   "D100",
+   "D101",
+   "D144",
+   "D220"
+  ],
+  "src": [
+   "story/content/warnings.md:176"
+  ],
+  "quote": "Debt due in 2 days: [amount].",
+  "basis": "verbatim",
+  "speaker": "device",
+  "quest": "SkTr_Story_Betrayal",
+  "stage": 40,
+  "when": "betrayal debt, day 5",
+  "edid": "SkTr_TMLM_Warn_W9_2"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W9_3",
+  "cat": "warnings",
+  "record": "TMLM.BODY",
+  "text": "Debt due in 12 hours. Pay at any kiosk.",
+  "d": [
+   "D100",
+   "D101",
+   "D144",
+   "D220"
+  ],
+  "src": [
+   "story/content/warnings.md:177"
+  ],
+  "quote": "Debt due in 12 hours. Pay at any kiosk.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "quest": "SkTr_Story_Betrayal",
+  "stage": 40,
+  "when": "betrayal debt, day 7 with 12 hours left",
+  "edid": "SkTr_TMLM_Warn_W9_3"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W9_4",
+  "cat": "warnings",
+  "record": "TMLM.BODY",
+  "text": "Your vanilla bounty is [amount]. Trackers can't carry members over 15,000. Pay it below 15,000 within 7 days or you'll be expelled.",
+  "d": [
+   "D100",
+   "D101",
+   "D144",
+   "D220"
+  ],
+  "src": [
+   "story/content/warnings.md:178"
+  ],
+  "quote": "Your vanilla bounty is [amount]. Trackers can't carry members over 15,000. Pay it below 15,000 within 7 days or you'll be expelled.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "quest": null,
+  "stage": null,
+  "when": "Tracker member, vanilla bounty 15,000+ (D101, D144)",
+  "edid": "SkTr_TMLM_Warn_W9_4"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W9_5",
+  "cat": "warnings",
+  "record": "TMLM.BODY",
+  "text": "Expulsion tomorrow unless your bounty is under 15,000.",
+  "d": [
+   "D100",
+   "D101",
+   "D144",
+   "D220"
+  ],
+  "src": [
+   "story/content/warnings.md:179"
+  ],
+  "quote": "Expulsion tomorrow unless your bounty is under 15,000.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "quest": null,
+  "stage": null,
+  "when": "D101 last day",
+  "edid": "SkTr_TMLM_Warn_W9_5"
+ },
+ {
+  "id": "SkTr_TXT_Warn_W10_Elusive",
+  "cat": "warnings",
+  "record": "MESG.DESC",
+  "text": "You get one attempt. Whatever happens is final.",
+  "d": [
+   "D76",
+   "D220"
+  ],
+  "src": [
+   "story/content/warnings.md:185"
+  ],
+  "quote": "You get one attempt. Whatever happens is final.",
+  "basis": "adapted",
+  "buttons": [
+   "[Commit]",
+   "[Keep scouting]"
+  ],
+  "speaker": "system",
+  "when": "committing to an Elusive contract (W10)",
+  "edid": "SkTr_MESG_Warn_W10_Elusive"
+ },
+ {
+  "id": "SkTr_TXT_Warn_Heads_SwornFleetEnding",
+  "cat": "warnings",
+  "record": "TMLM.BODY",
+  "text": "Joining the Trackers on this save turns The Key against you. Details when you sign.",
+  "d": [
+   "D177",
+   "D176"
+  ],
+  "src": [
+   "story/content/warnings.md:198"
+  ],
+  "quote": "Joining the Trackers on this save turns The Key against you. Details when you sign.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "when": "when Sworn is first offered on a Fleet-ending save",
+  "edid": "SkTr_TMLM_Heads_SwornFleetEnding"
+ },
+ {
+  "id": "SkTr_TXT_Warn_Heads_Betrayal",
+  "cat": "warnings",
+  "record": "TMLM.BODY",
+  "text": "There's one way across, at the end, and it costs.",
+  "d": [
+   "D177",
+   "D13"
+  ],
+  "src": [
+   "story/content/warnings.md:199"
+  ],
+  "quote": "There's one way across, at the end, and it costs.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "when": "arc midpoint",
+  "edid": "SkTr_TMLM_Heads_Betrayal"
+ }
+]

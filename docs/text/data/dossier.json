@@ -1,0 +1,1305 @@
+[
+ {
+  "id": "SkTr_TXT_Named_Tick_Dossier",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "TOLLIVER, Bram. \"Tick.\" Freelance. Ship: Dog Days, Class A, much repaired.\nSmall-time. Works the cheap end of the board: assault warrants, skipped fines, anyone worth under ten thousand. Not fast, not clever, not well equipped. Has never once let go of a mark he has been paid for. Known to follow a target for months over a few hundred credits. Escapes by pod; always comes back. Treat as persistent rather than dangerous, until he isn't.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:31"
+  ],
+  "quote": "TOLLIVER, Bram. \"Tick.\" Freelance. Ship: Dog Days, Class A, much repaired.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_Tick",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Named_Tick_Reason",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "REASON: Outstanding. Assault. Collect alive for full rate.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220",
+   "D117"
+  ],
+  "src": [
+   "story/content/dossiers.md:34"
+  ],
+  "quote": "Outstanding. Assault. Collect alive for full rate.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver",
+  "when": "contract slate REASON line; CLIENT from the player's state",
+  "edid": "SkTr_BOOK_Slate_Reason_Tick"
+ },
+ {
+  "id": "SkTr_TXT_Named_Tick_Weakness1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Shortest way's the best way",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:42"
+  ],
+  "quote": "Shortest way's the best way",
+  "basis": "verbatim",
+  "speaker": "Tick",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver",
+  "when": "weakness intel line in the hunter's books (D185, D157)",
+  "edid": "SkTr_BOOK_Weakness_Tick_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Tick_Weakness2",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "Approach: direct",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:42"
+  ],
+  "quote": "Approach: direct",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver",
+  "when": "device WEAKNESS line once the intel arrives",
+  "edid": "SkTr_TMLM_Weakness_Tick_2"
+ },
+ {
+  "id": "SkTr_TXT_Named_Tick_Log1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Welded the new turret on. Crooked. Shoots fine. Tolliver doesn't come off.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:38"
+  ],
+  "quote": "Welded the new turret on. Crooked. Shoots fine. Tolliver doesn't come off.",
+  "basis": "verbatim",
+  "speaker": "Tick",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver",
+  "when": "personal log: in his books",
+  "edid": "SkTr_BOOK_Log_Tick_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Tick_Log2",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Pod's got two more launches in it. Maybe three. That's three more tries.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:39"
+  ],
+  "quote": "Pod's got two more launches in it. Maybe three. That's three more tries.",
+  "basis": "verbatim",
+  "speaker": "Tick",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver",
+  "when": "personal log: in his hideout, if you reach it",
+  "edid": "SkTr_BOOK_Log_Tick_2"
+ },
+ {
+  "id": "SkTr_TXT_Named_Harrow_Dossier",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "HARROW, Ines. Freelance. Ex-Ecliptic. Ship: Fair Warning, Class B.\nLeft the Ecliptic over a contract she would not carry out; the details are not on file. Works to a personal code: she always identifies herself and warns before she fires, she never shoots a mark who has surrendered, and she takes one item from every mark she brings in. Professional, patient, hard to bribe. Do not mistake the warning for weakness. Mostly.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:54"
+  ],
+  "quote": "HARROW, Ines. Freelance. Ex-Ecliptic. Ship: Fair Warning, Class B.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T2_Boss_Harrow",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_Harrow",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Named_Harrow_Reason",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "REASON: Outstanding. Collect alive. Hunter will issue warning.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220",
+   "D117"
+  ],
+  "src": [
+   "story/content/dossiers.md:57"
+  ],
+  "quote": "Outstanding. Collect alive. Hunter will issue warning.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T2_Boss_Harrow",
+  "when": "contract slate REASON line; CLIENT from the player's state",
+  "edid": "SkTr_BOOK_Slate_Reason_Harrow"
+ },
+ {
+  "id": "SkTr_TXT_Named_Harrow_Weakness1",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "Pattern: hails first. Always.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:65"
+  ],
+  "quote": "Pattern: hails first. Always.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T2_Boss_Harrow",
+  "when": "device WEAKNESS line once the intel arrives",
+  "edid": "SkTr_TMLM_Weakness_Harrow_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Harrow_Log1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Hail first. Warn once. Never fire on a surrender. Take one thing.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:60"
+  ],
+  "quote": "Hail first. Warn once. Never fire on a surrender. Take one thing.",
+  "basis": "verbatim",
+  "speaker": "Harrow",
+  "hunter": "SkTr_Slot_T2_Boss_Harrow",
+  "when": "personal log: her code, etched inside her visor; text on the item and on a slate in her hideout",
+  "edid": "SkTr_BOOK_Log_Harrow_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Harrow_Log2",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Mark yielded at [location]. Took: [item]. Kept to the code.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:61"
+  ],
+  "quote": "Mark yielded at [location]. Took: [item]. Kept to the code.",
+  "basis": "verbatim",
+  "speaker": "Harrow",
+  "hunter": "SkTr_Slot_T2_Boss_Harrow",
+  "when": "personal log: in her books, after a surrender by the player",
+  "edid": "SkTr_BOOK_Log_Harrow_2"
+ },
+ {
+  "id": "SkTr_TXT_Named_Harrow_Log3",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Mark ran at [location] after the warning. That's their right. Next time the warning is shorter.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:62"
+  ],
+  "quote": "Mark ran at [location] after the warning. That's their right. Next time the warning is shorter.",
+  "basis": "verbatim",
+  "speaker": "Harrow",
+  "hunter": "SkTr_Slot_T2_Boss_Harrow",
+  "when": "personal log: in her books, after the player fled",
+  "edid": "SkTr_BOOK_Log_Harrow_3"
+ },
+ {
+  "id": "SkTr_TXT_Named_Pell_Dossier",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "PELL, Augustin. Freelance. UC Marines, retired. Colony War veteran (Narion). Ship: Remembrance, a refitted Narion-era UC hull.\nBelieves the Treaty of Narion was bought by people who never fought, and that the price is still being paid by people who did. Takes contracts on smugglers, pirates and anyone he considers to be living off the peace. Cannot be bribed. Can sometimes be argued with, by someone who shares his side. Leads a wing; boards in person.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:78"
+  ],
+  "quote": "PELL, Augustin. Freelance. UC Marines, retired. Colony War veteran (Narion). Ship: Remembrance, a refitted Narion-era UC hull.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T3_Boss_Pell",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_Pell",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Named_Pell_Reason",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "REASON: Outstanding. Collect alive. Hunter declines payment from target.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220",
+   "D117"
+  ],
+  "src": [
+   "story/content/dossiers.md:81"
+  ],
+  "quote": "Outstanding. Collect alive. Hunter declines payment from target.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T3_Boss_Pell",
+  "when": "contract slate REASON line; CLIENT from the player's state",
+  "edid": "SkTr_BOOK_Slate_Reason_Pell"
+ },
+ {
+  "id": "SkTr_TXT_Named_Pell_Weakness1",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "Shield unit: obsolete pattern",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:91"
+  ],
+  "quote": "Shield unit: obsolete pattern",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T3_Boss_Pell",
+  "when": "device WEAKNESS line once the intel arrives",
+  "edid": "SkTr_TMLM_Weakness_Pell_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Pell_Log1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Narion. Twenty years. They gave the ones who came home a medal and a pension. They gave the ones who paid for it a treaty.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:86"
+  ],
+  "quote": "Narion. Twenty years. They gave the ones who came home a medal and a pension. They gave the ones who paid for it a treaty.",
+  "basis": "verbatim",
+  "speaker": "Pell",
+  "hunter": "SkTr_Slot_T3_Boss_Pell",
+  "when": "personal log: in his books",
+  "edid": "SkTr_BOOK_Log_Pell_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Pell_Log2",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Target offered credits at [location]. Declined. Noted.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:87"
+  ],
+  "quote": "Target offered credits at [location]. Declined. Noted.",
+  "basis": "verbatim",
+  "speaker": "Pell",
+  "hunter": "SkTr_Slot_T3_Boss_Pell",
+  "when": "personal log: after the player tried to buy him off; he keeps it to himself",
+  "edid": "SkTr_BOOK_Log_Pell_2"
+ },
+ {
+  "id": "SkTr_TXT_Named_Pell_Log3",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Kept the old shield unit. It got us home once. It stays.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:88"
+  ],
+  "quote": "Kept the old shield unit. It got us home once. It stays.",
+  "basis": "verbatim",
+  "speaker": "Pell",
+  "hunter": "SkTr_Slot_T3_Boss_Pell",
+  "when": "personal log: in his hideout, a memorial wall",
+  "edid": "SkTr_BOOK_Log_Pell_3"
+ },
+ {
+  "id": "SkTr_TXT_Named_Rhee_Dossier",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "RHEE, Lasko. Ecliptic contractor (independent). Ship: a copy of the battleship Camulus, Class M, crewed thin.\nMoney only. Takes the biggest open contracts in the Settled Systems and will tell you the price to your face. Offers terms before he fires and cuts the price when it's going badly. Has been outbid before. Will be again. The ship is the most dangerous thing he owns and the least looked after.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:103"
+  ],
+  "quote": "RHEE, Lasko. Ecliptic contractor (independent). Ship: a copy of the battleship Camulus, Class M, crewed thin.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T4_Boss_Rhee",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_Rhee",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Named_Rhee_Reason",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "REASON: Open contract. Collect. Negotiable.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220",
+   "D117"
+  ],
+  "src": [
+   "story/content/dossiers.md:106"
+  ],
+  "quote": "Open contract. Collect. Negotiable.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_T4_Boss_Rhee",
+  "when": "contract slate REASON line; CLIENT from the player's state",
+  "edid": "SkTr_BOOK_Slate_Reason_Rhee"
+ },
+ {
+  "id": "SkTr_TXT_Named_Rhee_Weakness1",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "Weapons control: single point of failure",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:114"
+  ],
+  "quote": "Weapons control: single point of failure",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_T4_Boss_Rhee",
+  "when": "device WEAKNESS line once the intel arrives",
+  "edid": "SkTr_TMLM_Weakness_Rhee_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Rhee_Log1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Running her on a third of a crew. Fire control's held together with tape. Still cheaper than paying a full crew.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:109"
+  ],
+  "quote": "Running her on a third of a crew. Fire control's held together with tape. Still cheaper than paying a full crew.",
+  "basis": "verbatim",
+  "speaker": "Rhee",
+  "hunter": "SkTr_Slot_T4_Boss_Rhee",
+  "when": "personal log: in his books",
+  "edid": "SkTr_BOOK_Log_Rhee_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Rhee_Log2",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Target paid [amount] at [location]. Good business. Price goes up next time.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:110"
+  ],
+  "quote": "Target paid [amount] at [location]. Good business. Price goes up next time.",
+  "basis": "verbatim",
+  "speaker": "Rhee",
+  "hunter": "SkTr_Slot_T4_Boss_Rhee",
+  "when": "personal log: after a buy-off",
+  "edid": "SkTr_BOOK_Log_Rhee_2"
+ },
+ {
+  "id": "SkTr_TXT_Named_Rhee_Log3",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Took damage at [location]. Fire control dropped first. Again. Should fix that. Won't.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:111"
+  ],
+  "quote": "Took damage at [location]. Fire control dropped first. Again. Should fix that. Won't.",
+  "basis": "verbatim",
+  "speaker": "Rhee",
+  "hunter": "SkTr_Slot_T4_Boss_Rhee",
+  "when": "personal log: after the player beat him",
+  "edid": "SkTr_BOOK_Log_Rhee_3"
+ },
+ {
+  "id": "SkTr_TXT_Named_Patience_Dossier",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "VARRICK, Odile. \"Patience.\" Trackers Alliance, senior field agent. Fourteen years on the board.\nShip: Vantage. No file she has worked has closed unpaid. Never hails. Never chases. Gets where the target is going before the target does, takes a vantage and waits. Overcharged long rifle. Face rarely seen. Buys intel where intel is for sale, which on the Fleet side of the board means the Broker. Believes the board is the only law that reaches past treaty lines; behaves accordingly.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:128"
+  ],
+  "quote": "VARRICK, Odile. \"Patience.\" Trackers Alliance, senior field agent. Fourteen years on the board.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_Rival_Varrick",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_Patience",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Named_Patience_Reason",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "REASON: Crimson Fleet. Armed theft, UC impound. Collect alive for full rate.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220",
+   "D117"
+  ],
+  "src": [
+   "story/content/dossiers.md:131"
+  ],
+  "quote": "Crimson Fleet. Armed theft, UC impound. Collect alive for full rate.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_Rival_Varrick",
+  "when": "contract slate REASON line; CLIENT from the player's state",
+  "edid": "SkTr_BOOK_Slate_Reason_Patience"
+ },
+ {
+  "id": "SkTr_TXT_Named_Patience_Weakness1",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "Position: fixed after first shot",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:140"
+  ],
+  "quote": "Position: fixed after first shot",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_Rival_Varrick",
+  "when": "device WEAKNESS line once the intel arrives",
+  "edid": "SkTr_TMLM_Weakness_Patience_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Patience_Log1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Subject collected at [location]. Transfer to Akila pending. Cut: 15%.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:134"
+  ],
+  "quote": "Subject collected at [location]. Transfer to Akila pending. Cut: 15%.",
+  "basis": "verbatim",
+  "speaker": "Patience",
+  "hunter": "SkTr_Slot_Rival_Varrick",
+  "when": "personal log: holding-cell wall slate, capture",
+  "edid": "SkTr_BOOK_Log_Patience_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Patience_Log2",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Landing site bought for [amount]. Subject arrived [time] after me. Good intel.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:135"
+  ],
+  "quote": "Landing site bought for [amount]. Subject arrived [time] after me. Good intel.",
+  "basis": "verbatim",
+  "speaker": "Patience",
+  "hunter": "SkTr_Slot_Rival_Varrick",
+  "when": "personal log: her books",
+  "edid": "SkTr_BOOK_Log_Patience_2"
+ },
+ {
+  "id": "SkTr_TXT_Named_Patience_Log3",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Somebody sold me where they'd be. Somebody sold them to me. Thinking about that.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:136"
+  ],
+  "quote": "Somebody sold me where they'd be. Somebody sold them to me. Thinking about that.",
+  "basis": "verbatim",
+  "speaker": "Patience",
+  "hunter": "SkTr_Slot_Rival_Varrick",
+  "when": "personal log: after the parley, if the player told her the truth; her own slate, found at Stillwater",
+  "edid": "SkTr_BOOK_Log_Patience_3"
+ },
+ {
+  "id": "SkTr_TXT_Named_Brask_Dossier",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "BRASK, Teodor. \"Tally.\" Crimson Fleet captain. Ship: Bad Penny, a boarding frigate.\nWashed out of Tracker training years ago (the Alliance's file says \"temperament\"). Now hunts Trackers for the Fleet. Scratches the codename of every Tracker he retires into his helmet: twenty-two at last count. Calls every Tracker \"rook\". Talks constantly: on comms, on the PA of any station he's in, through the bars of his brig. Brings a crew and a jammer. Prefers to capture; the client usually wants a word.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:152"
+  ],
+  "quote": "BRASK, Teodor. \"Tally.\" Crimson Fleet captain. Ship: Bad Penny, a boarding frigate.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_Rival_Brask",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_Brask",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Named_Brask_Reason",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "REASON: Tracker. Interference with Fleet business. Collect alive. Client wants a word.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220",
+   "D117"
+  ],
+  "src": [
+   "story/content/dossiers.md:155"
+  ],
+  "quote": "Tracker. Interference with Fleet business. Collect alive. Client wants a word.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_Rival_Brask",
+  "when": "contract slate REASON line; CLIENT from the player's state",
+  "edid": "SkTr_BOOK_Slate_Reason_Brask"
+ },
+ {
+  "id": "SkTr_TXT_Named_Brask_Weakness1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Talks on open channel. Every time.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:164"
+  ],
+  "quote": "Talks on open channel. Every time.",
+  "basis": "verbatim",
+  "speaker": "Brask",
+  "hunter": "SkTr_Slot_Rival_Brask",
+  "when": "weakness intel line in the hunter's books (D185, D157)",
+  "edid": "SkTr_BOOK_Weakness_Brask_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Brask_Log1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Twenty-two lots. Every one paid. New one: [codename]. Room on the helmet.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:158"
+  ],
+  "quote": "Twenty-two lots. Every one paid. New one: [codename]. Room on the helmet.",
+  "basis": "verbatim",
+  "speaker": "Brask",
+  "hunter": "SkTr_Slot_Rival_Brask",
+  "when": "personal log: his books",
+  "edid": "SkTr_BOOK_Log_Brask_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Brask_Log2",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Rook got out of the Penny at [location]. Fixing the lock. Not fixing my mouth.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:159"
+  ],
+  "quote": "Rook got out of the Penny at [location]. Fixing the lock. Not fixing my mouth.",
+  "basis": "verbatim",
+  "speaker": "Brask",
+  "hunter": "SkTr_Slot_Rival_Brask",
+  "when": "personal log: after the player escaped his brig",
+  "edid": "SkTr_BOOK_Log_Brask_2"
+ },
+ {
+  "id": "SkTr_TXT_Named_Brask_Log3",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Took the pod at [location]. Rook's better than the last ones.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:160"
+  ],
+  "quote": "Took the pod at [location]. Rook's better than the last ones.",
+  "basis": "verbatim",
+  "speaker": "Brask",
+  "hunter": "SkTr_Slot_Rival_Brask",
+  "when": "personal log: after the player won",
+  "edid": "SkTr_BOOK_Log_Brask_3"
+ },
+ {
+  "id": "SkTr_TXT_Named_Merriday_Dossier",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "MERRIDAY, Hollis. Freelance. Ship: Class B, unnamed on the register.\nMid-priced, unremarkable, reliable. Store-bought gear. Takes survey-dispute contracts and the occasional bounty. No known associates. No complaints on file. Tends to be where his target is going rather than where they've been.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:178"
+  ],
+  "quote": "MERRIDAY, Hollis. Freelance. Ship: Class B, unnamed on the register.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_Starborn_Merriday",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_Merriday",
+  "notes": "Merriday: run-1 dossier only; the NG+ dossier is merriday.md n12."
+ },
+ {
+  "id": "SkTr_TXT_Named_Merriday_Reason",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "REASON: Interference with a survey contract.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220",
+   "D117"
+  ],
+  "src": [
+   "story/content/dossiers.md:181"
+  ],
+  "quote": "Interference with a survey contract.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_Starborn_Merriday",
+  "when": "contract slate REASON line; CLIENT from the player's state",
+  "edid": "SkTr_BOOK_Slate_Reason_Merriday"
+ },
+ {
+  "id": "SkTr_TXT_Named_Merriday_Weakness1",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "Pursuit: none. Reappears.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:188"
+  ],
+  "quote": "Pursuit: none. Reappears.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_Starborn_Merriday",
+  "when": "device WEAKNESS line once the intel arrives",
+  "edid": "SkTr_TMLM_Weakness_Merriday_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Marrick_Dossier",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "MARRICK, Joss. Captain, the Hollow Wake (Spacer clan). Ship: Wake, Class B.\nHunts whoever carries the Mantis name, not the person: comes only while the suit is worn or the transponder is aboard, and loses interest when it isn't. Inherited the grudge with the ship. Never wears or copies the suit. Wants it whole. Fights close with a cutter rifle.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:200"
+  ],
+  "quote": "MARRICK, Joss. Captain, the Hollow Wake (Spacer clan). Ship: Wake, Class B.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_Mantis_Marrick",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_Marrick",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Named_Marrick_Reason",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "REASON: Holder of a name.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220",
+   "D117"
+  ],
+  "src": [
+   "story/content/dossiers.md:205"
+  ],
+  "quote": "Holder of a name.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_Mantis_Marrick",
+  "when": "contract slate REASON line; CLIENT from the player's state",
+  "edid": "SkTr_BOOK_Slate_Reason_Marrick"
+ },
+ {
+  "id": "SkTr_TXT_Named_Marrick_Weakness1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Close range only. No charges.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:213"
+  ],
+  "quote": "Close range only. No charges.",
+  "basis": "verbatim",
+  "speaker": "Marrick",
+  "hunter": "SkTr_Slot_Mantis_Marrick",
+  "when": "weakness intel line in the hunter's books (D185, D157)",
+  "edid": "SkTr_BOOK_Weakness_Marrick_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Marrick_Log1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Name's back in the black. New holder. Took the suit off at [location]. Smart. Won't last.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:208"
+  ],
+  "quote": "Name's back in the black. New holder. Took the suit off at [location]. Smart. Won't last.",
+  "basis": "verbatim",
+  "speaker": "Marrick",
+  "hunter": "SkTr_Slot_Mantis_Marrick",
+  "when": "personal log: his books",
+  "edid": "SkTr_BOOK_Log_Marrick_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Marrick_Log2",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Holder paid [amount]. The name doesn't pay. The name gets collected.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:209"
+  ],
+  "quote": "Holder paid [amount]. The name doesn't pay. The name gets collected.",
+  "basis": "verbatim",
+  "speaker": "Marrick",
+  "hunter": "SkTr_Slot_Mantis_Marrick",
+  "when": "personal log: after the player bought him off",
+  "edid": "SkTr_BOOK_Log_Marrick_2"
+ },
+ {
+  "id": "SkTr_TXT_Named_Marrick_Log3",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Ship came with the grudge. Grudge came with the ship. Didn't ask for either.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:210"
+  ],
+  "quote": "Ship came with the grudge. Grudge came with the ship. Didn't ask for either.",
+  "basis": "verbatim",
+  "speaker": "Marrick",
+  "hunter": "SkTr_Slot_Mantis_Marrick",
+  "when": "personal log: his ship",
+  "edid": "SkTr_BOOK_Log_Marrick_3"
+ },
+ {
+  "id": "SkTr_TXT_Named_Plumb_Dossier",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "PLUMB (codename). Trackers Alliance field agent and evaluator. Personnel file: sealed.\nProcedural. Files everything. Evaluated you for Sworn and signed your first collection under your codename. The intel you handed the Fleet carried his name; the Alliance pulled him off the board while it decided whether he was part of it. Back on the board now, with one file open. Hails first. Reports first. Says little.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:225"
+  ],
+  "quote": "PLUMB (codename). Trackers Alliance field agent and evaluator. Personnel file: sealed.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_Betrayed_Plumb",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_Plumb",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Named_Plumb_Reason",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "REASON: Turned agent. Collect alive. Evaluation revised.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220",
+   "D117"
+  ],
+  "src": [
+   "story/content/dossiers.md:230"
+  ],
+  "quote": "Turned agent. Collect alive. Evaluation revised.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_Betrayed_Plumb",
+  "when": "contract slate REASON line; CLIENT from the player's state",
+  "edid": "SkTr_BOOK_Slate_Reason_Plumb"
+ },
+ {
+  "id": "SkTr_TXT_Named_Plumb_Weakness1",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "Procedure: reports before engaging",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:238"
+  ],
+  "quote": "Procedure: reports before engaging",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_Betrayed_Plumb",
+  "when": "device WEAKNESS line once the intel arrives",
+  "edid": "SkTr_TMLM_Weakness_Plumb_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Plumb_Log1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Report filed 09:00. Pursuit authorised 09:02. Subject's jammer active at [location]; report delayed. Procedure followed.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:234"
+  ],
+  "quote": "Report filed 09:00. Pursuit authorised 09:02. Subject's jammer active at [location]; report delayed. Procedure followed.",
+  "basis": "verbatim",
+  "speaker": "Plumb",
+  "hunter": "SkTr_Slot_Betrayed_Plumb",
+  "when": "personal log: his books",
+  "edid": "SkTr_BOOK_Log_Plumb_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Plumb_Log2",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Subject left [location] before I filed. Filing now.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:235"
+  ],
+  "quote": "Subject left [location] before I filed. Filing now.",
+  "basis": "verbatim",
+  "speaker": "Plumb",
+  "hunter": "SkTr_Slot_Betrayed_Plumb",
+  "when": "personal log: after the player fled",
+  "edid": "SkTr_BOOK_Log_Plumb_2"
+ },
+ {
+  "id": "SkTr_TXT_Named_Mags_Dossier",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "COYLE, Marguerite. \"Mags.\" Crimson Fleet. Sponsor of new blood; captain in all but rank.\nSponsors rooks for a cut of their first score. Under Fleet custom a sponsor answers for her rook's debts until the rook makes crew. Her rook sold a Fleet cache to the Alliance; the cache was hers. The debt is now in her name and she intends to collect it in person. Boards with her whole crew. Will take payment in full instead of blood, and says so.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:250"
+  ],
+  "quote": "COYLE, Marguerite. \"Mags.\" Crimson Fleet. Sponsor of new blood; captain in all but rank.",
+  "basis": "verbatim",
+  "speaker": "device",
+  "hunter": "SkTr_Slot_Betrayed_Coyle",
+  "when": "device hunter file once the hunter is known (D30)",
+  "edid": "SkTr_TMLM_Dossier_Mags",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Named_Mags_Reason",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "REASON: Sponsor's liability. Collect in person.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220",
+   "D117"
+  ],
+  "src": [
+   "story/content/dossiers.md:253"
+  ],
+  "quote": "Sponsor's liability. Collect in person.",
+  "basis": "adapted",
+  "speaker": "Broker",
+  "hunter": "SkTr_Slot_Betrayed_Coyle",
+  "when": "contract slate REASON line; CLIENT from the player's state",
+  "edid": "SkTr_BOOK_Slate_Reason_Mags"
+ },
+ {
+  "id": "SkTr_TXT_Named_Mags_Weakness1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Leaves the ship empty. Always has.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:261"
+  ],
+  "quote": "Leaves the ship empty. Always has.",
+  "basis": "verbatim",
+  "speaker": "Mags",
+  "hunter": "SkTr_Slot_Betrayed_Coyle",
+  "when": "weakness intel line in the hunter's books (D185, D157)",
+  "edid": "SkTr_BOOK_Weakness_Mags_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Mags_Log1",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Boarded at [location]. Rook got away. Still owes. I still answer for it.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:257"
+  ],
+  "quote": "Boarded at [location]. Rook got away. Still owes. I still answer for it.",
+  "basis": "verbatim",
+  "speaker": "Mags",
+  "hunter": "SkTr_Slot_Betrayed_Coyle",
+  "when": "personal log: her books",
+  "edid": "SkTr_BOOK_Log_Mags_1"
+ },
+ {
+  "id": "SkTr_TXT_Named_Mags_Log2",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Rook offered [amount]. Debt is one ship's worth. Not one credit less.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:258"
+  ],
+  "quote": "Rook offered [amount]. Debt is one ship's worth. Not one credit less.",
+  "basis": "verbatim",
+  "speaker": "Mags",
+  "hunter": "SkTr_Slot_Betrayed_Coyle",
+  "when": "personal log: after a part payment or buy-off attempt",
+  "edid": "SkTr_BOOK_Log_Mags_2"
+ },
+ {
+  "id": "SkTr_TXT_Named_WeaknessUnknown",
+  "cat": "dossier",
+  "record": "TMLM.BODY",
+  "text": "WEAKNESS: unknown",
+  "d": [
+   "D55",
+   "D30"
+  ],
+  "src": [
+   "story/content/dossiers.md:20"
+  ],
+  "quote": "Until then the line reads `WEAKNESS: unknown`",
+  "basis": "verbatim",
+  "speaker": "device",
+  "when": "every named hunter until intel arrives",
+  "edid": "SkTr_TMLM_Weakness_Unknown"
+ }
+]

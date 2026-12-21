@@ -1,5 +1,19 @@
 # WP-006 CK build sheet: test cell, holding cell, debug terminal, console fallback
 
+> **Superseded (WP-006, 2026-12-10).** Records are code now (MASTER-PLAN section 2.2, PE-8): the source of truth for
+> these records is `plugin/records/wp006-debug.yaml` (globals, keyword, terminal menus, `SkTr_DebugCmd`) and
+> `plugin/records/wp006-cells.json` (terminal, audit probe, both cells and their refs), the latter rendered by
+> `tools/gates/wp-006/render-cells.mjs` from `tools/gates/wp-006/cells/cells-template.json` and the vanilla bases that
+> bor's read-only SF1Edit lookup picks. `SkTr:Debug`'s properties are on `SkTr_Debug` in `plugin/records/core.yaml`.
+> FormIDs come from the WP-006 block 000A00-000AFF (`plugin/records/formids.lock.json`); the checks are
+> `tools/gates/wp-006/check-spec006.mjs`, `check-cells.mjs`, `check-reach.mjs` and `check-verbs.mjs`. The only CK step
+> left is the navmesh of the two cells (`docs/parts/WP-006/bor-run.md` X3); the generator carries it into the build.
+> Where this sheet and the specs differ, the specs win, for example: the debug helpers (`SkTr:Test:*`) sit on
+> `SkTr_DebugCmd`, not `SkTr_Debug`; the audit probe is an NPC templated on a vanilla crowd NPC, not an activator;
+> the terminal has four pages with 27 items (codes 1-27; 27 is the new `wait` verb); `SkTr_DebugCmd` uses the quest flag
+> `AllowRepeatedStages`; `SkTr:Debug.Run` queues the verb and runs it from a timer (FH-9), while the terminal and the `SkTr_DebugCmd` stages run it at once (`RunNow`; the latent-work codes 4, 19, 20, 23, 27 stay queued; WP-006 b11); the test cell has no
+> landing-pad stand-in (WP-015 decides if one is any use). This sheet stays as the prep record of leaf-prep-b1.1.
+
 Draft by the cloud prep for PC batch B1 (branch `prep-b1-papyrus`, 2026-12-09). The WP-006 PC-CK leaf builds these records after WP-005's (docs/parts/WP-005/records.md), then compiles. Sources: MASTER-PLAN §2.6, §2.7; F-02, F-06; plan/03 §8.1 (snapshot in `tests/gates/WP-006/plan03-8.1-snapshot.md`); WP-006 block (copied in `tests/gates/WP-006/wp-006-block.md`); docs/dialogue-records.md §4 (`SkTr_G_DebugSay`). Same reading rules and marks as the WP-005 sheet. No ref is placed in a vanilla cell (D26): both cells are ours and have no door to the game world.
 
 ## 0. Order
@@ -172,6 +186,7 @@ Terminal text is linted from this sheet (SF1Edit 4.1.5s cannot parse TMLM; RT-29
 | Map and fast travel | no map marker, no location with a map marker |
 | Refs | SkTr_TestCell_COC (COC marker heading, vanilla base, at the room centre); SkTr_TestCell_DebugTerminalRef (SkTr_TERM_Debug, against a wall near the COC marker); SkTr_TestCell_Spawn01..SkTr_TestCell_Spawn04 (XMarkerHeading, vanilla base, one per corner, at least 8 m from the COC marker); SkTr_TestCell_PadStandIn (a vanilla landing-pad static as the mock landing pad, F-06; the ship tests of WP-015 decide whether a stand-in in an interior is any use) |
 | Floor | a plain room built from vanilla static kit pieces, at least 30 m by 30 m, so a spawn at a corner is out of melee range [Proposed] |
+| Navmesh seed and lights (b10 fix, generator) | SkTr_TestCell_NavSeed (the vanilla NavMeshSeedMarker STAT from the bor lookup, at the COC marker: the Starfield CK's Recast navmesh generation refuses a cell without one) and SkTr_TestCell_Light01..05 (one vanilla omni LIGH picked from the lookup, 4 m above the floor at (0, 2) and the four quarter points: b10 saw the unlit cell as a white void); the cell's lighting template stays as picked (SF1Edit's Starfield definitions call LGTM legacy) |
 
 ### SkTr_HoldingCell (CELL)
 | Field | Value |
@@ -183,7 +198,7 @@ Terminal text is linted from this sheet (SF1Edit 4.1.5s cannot parse TMLM; RT-29
 | Doors | none; reached only by the console (WP-006 acceptance: unreachable without console) |
 | Map and fast travel | no map marker, no location with a map marker |
 | Reset | never resets: set the CK's no-reset setting on the cell if WP-012's reset test needs it [Unverified: control name; F-06 punch list, P-25] |
-| Refs | SkTr_HoldingCell_COC (COC marker heading, vanilla base); the parking markers for named hunters (WP-046) and signature ships (WP-054) are added by those WPs |
+| Refs | SkTr_HoldingCell_COC (COC marker heading, vanilla base); SkTr_HoldingCell_NavSeed (NavMeshSeedMarker at the COC marker, for the CK's navmesh generation) and SkTr_HoldingCell_Light01 (4 m above the centre), b10 fix; the parking markers for named hunters (WP-046) and signature ships (WP-054) are added by those WPs |
 
 ## 7. Open points for the orchestrator and the bor session
 

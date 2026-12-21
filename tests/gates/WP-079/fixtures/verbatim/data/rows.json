@@ -1,0 +1,94 @@
+[
+ {
+  "id": "SkTr_TXT_Named_Tick_Log2",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Pod's got two more launches in it. Maybe three. That's three more tries.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:39"
+  ],
+  "quote": "Pod's got two more launches in it. Maybe three. That's three more tries.",
+  "basis": "verbatim",
+  "speaker": "Tick",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver",
+  "when": "personal log: in his hideout, if you reach it",
+  "edid": "SkTr_BOOK_Log_Tick_2"
+ },
+ {
+  "id": "SkTr_TXT_FX_VerbatimChanged",
+  "cat": "dossier",
+  "record": "BOOK.DESC",
+  "text": "Welded the new turret on. Straight. Shoots fine. Tolliver doesn't come off.",
+  "d": [
+   "D30",
+   "D55",
+   "D61",
+   "D139",
+   "D217",
+   "D220"
+  ],
+  "src": [
+   "story/content/dossiers.md:38"
+  ],
+  "quote": "Welded the new turret on. Crooked. Shoots fine. Tolliver doesn't come off.",
+  "basis": "verbatim",
+  "speaker": "Tick",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver",
+  "when": "personal log: in his books",
+  "edid": "SkTr_BOOK_Log_Tick_1"
+ },
+ {
+  "id": "SkTr_TXT_Item_ShortLeash_Flavour",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Never more than an arm's length from the mark.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:63",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Never more than an arm's length from the mark.",
+  "basis": "approved",
+  "title": "Short Leash",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_ShortLeash",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver"
+ },
+ {
+  "id": "SkTr_TXT_FX_ApprovedChanged",
+  "cat": "reward",
+  "record": "BOOK.DESC",
+  "text": "Never more than an leg's length from the mark.",
+  "d": [
+   "D181",
+   "D191",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:63",
+   "plan/asks/2026-12-17-story-text-questions.md:154"
+  ],
+  "quote": "Never more than an arm's length from the mark.",
+  "basis": "approved",
+  "title": "Short Leash",
+  "speaker": "system",
+  "edid": "SkTr_WEAP_ShortLeash",
+  "when": "flavour line under the item's function text (Q-09 a); signature unique; goes in the item's own description field (WEAP.DESC), held here to the BOOK.DESC limit like the other item rows",
+  "notes": "Q-09 a: drafted by Claude, approved by Stephen 2026-12-20 with his edits applied.",
+  "hunter": "SkTr_Slot_T1_Boss_Tolliver"
+ }
+]

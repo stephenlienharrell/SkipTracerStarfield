@@ -1,0 +1,67 @@
+[
+ {
+  "id": "SkTr_TXT_Venator_Title",
+  "cat": "venator",
+  "record": "TMLM.BODY",
+  "text": "Title: Venator",
+  "d": [
+   "D179",
+   "D74",
+   "D194"
+  ],
+  "src": [
+   "repo:docs/rewards.md:193"
+  ],
+  "quote": "| V-02 | Title |",
+  "basis": "derived",
+  "speaker": "device",
+  "when": "device home screen once your own price first reaches band 4",
+  "edid": "SkTr_TMLM_Venator_Title"
+ },
+ {
+  "id": "SkTr_TXT_Venator_Earned",
+  "cat": "venator",
+  "record": "MESG.DESC",
+  "text": "Your own price reached band 4. The board gives you its title for the top mark: Venator.\nNot Worth the Bounty: tier-1 crews sent after you flee or pay you off.\nThe Venator Mask and Longcoat are yours.",
+  "d": [
+   "D179",
+   "D74",
+   "D194",
+   "D198",
+   "D222"
+  ],
+  "src": [
+   "story/narrative/v1-narrative.md:160"
+  ],
+  "quote": "the board gives you its title for the top mark: **Venator**",
+  "basis": "derived",
+  "title": "Venator",
+  "speaker": "system",
+  "when": "first time your own price reaches band 4 (the story floor never counts); Trackers and independents",
+  "edid": "SkTr_MESG_Venator_Earned",
+  "notes": "Fleet players get the title from the Broker as a card instead (G-18): SkTr_TXT_Venator_BrokerCard (Q-05 a)."
+ },
+ {
+  "id": "SkTr_TXT_Venator_BrokerCard",
+  "cat": "venator",
+  "record": "BOOK.DESC",
+  "text": "Top mark. They call it Venator. I call it inventory. - B.",
+  "d": [
+   "D179",
+   "D74",
+   "D194",
+   "D135",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:8",
+   "plan/asks/2026-12-17-story-text-questions.md:150"
+  ],
+  "quote": "Top mark. They call it Venator. I call it inventory. - B.",
+  "basis": "approved",
+  "speaker": "Broker",
+  "when": "Fleet players: the first time your own price reaches band 4 (G-18); the story floor never counts (D194)",
+  "edid": "SkTr_BOOK_Broker_VenatorCard",
+  "notes": "Q-05 a: drafted by Claude, approved by Stephen 2026-12-20. Gives the Venator title to Fleet players in place of the system message SkTr_TXT_Venator_Earned."
+ }
+]

@@ -1,0 +1,146 @@
+{
+ "format": "sktr-wp044-slots-controls/1",
+ "note": "Positive controls of tools/gates/wp-044/check-slots.mjs --controls: one committed edit each of scripts/Source/SkTr/Encounters/GruntSlots.psc (first occurrence). Each must be flagged with its expect code; 'clean' must pass.",
+ "fixtures": [
+  {
+   "id": "second-spawn",
+   "expect": "S_SPAWN",
+   "why": "a second placement (an extra actor per slot)",
+   "find": "\ta.Enable()\n",
+   "replace": "\ta.Enable()\n\takAt.PlaceActorAtMe(base)\n"
+  },
+  {
+   "id": "template-other",
+   "expect": "S_SPAWN",
+   "why": "TemplateFor returning something other than the fixed templates",
+   "find": "\t\tReturn Grunt_T2_Fleet\n",
+   "replace": "\t\tReturn Grunt_T2_Tracker\n"
+  },
+  {
+   "id": "promote",
+   "expect": "S_D24",
+   "why": "D24: spawning a copy of an existing actor's base (promotion / ripple)",
+   "find": "\tActorBase base = TemplateFor(aiTier, aiPool)\n",
+   "replace": "\tActorBase base = TemplateFor(aiTier, aiPool)\n\tActorBase other = akAt.GetBaseObject() as ActorBase\n"
+  },
+  {
+   "id": "persistent",
+   "expect": "S_PLACE_FLAGS",
+   "why": "a persistent spawn",
+   "find": "None, False, True, True)",
+   "replace": "None, True, True, True)"
+  },
+  {
+   "id": "no-kw-check",
+   "expect": "S_KW",
+   "why": "P-29: no refusal of a template without the keyword",
+   "find": "If !base.HasKeyword(SkTr_KW_Spawned)",
+   "replace": "If base.HasKeyword(None)"
+  },
+  {
+   "id": "overwrite",
+   "expect": "S_OVERWRITE",
+   "why": "D24: a filled slot overwritten",
+   "find": "\tIf slot.GetReference() != None\n\t\tIf Log.WarnOn()",
+   "replace": "\tIf slot == None\n\t\tIf Log.WarnOn()"
+  },
+  {
+   "id": "no-delete",
+   "expect": "S_CLEANUP",
+   "why": "cleanup that leaves the actor in the world",
+   "find": "\tref.Delete()\n\tIf !ref.IsDeleted()\n\t\tref.Delete()\n\tEndIf\n",
+   "replace": ""
+  },
+  {
+   "id": "init",
+   "expect": "S_INIT",
+   "why": "one-time setup not in OnQuestInit",
+   "find": "Event OnQuestInit()\n\tMakeFillingFlags()\nEndEvent",
+   "replace": "Event OnQuestInit()\nEndEvent"
+  },
+  {
+   "id": "refvar",
+   "expect": "S_REFVARS",
+   "why": "RT-34: a script variable holding an actor",
+   "find": "Bool[] bFilling\n",
+   "replace": "Bool[] bFilling\nActor lastSpawned\n"
+  },
+  {
+   "id": "debug",
+   "expect": "S_DEBUG",
+   "why": "a raw Debug call",
+   "find": "Event OnQuestInit()\n",
+   "replace": "Event OnQuestInit()\n\tDebug.Trace(\"slots\")\n"
+  },
+  {
+   "id": "default-outfit-only",
+   "expect": "S_OUTFIT",
+   "why": "bor run 1 B11: only the default outfit set, the template's vanilla space outfit left in place",
+   "find": "\t\ta.SetOutfit(suit, True)\n",
+   "replace": ""
+  },
+  {
+   "id": "setoutfit-one-arg",
+   "expect": "S_OUTFIT",
+   "why": "bor run 1 B11: the one-argument SetOutfit of the first build",
+   "find": "\t\ta.SetOutfit(suit, False)\n\t\ta.SetOutfit(suit, True)\n",
+   "replace": "\t\ta.SetOutfit(suit)\n"
+  },
+  {
+   "id": "read-after-clear",
+   "expect": "S_CLEANUP",
+   "why": "the reference read from the alias after Clear() (None, so nothing is disabled)",
+   "find": "\tObjectReference ref = slot.GetReference()\n\tslot.Clear()\n",
+   "replace": "\tslot.Clear()\n\tObjectReference ref = slot.GetReference()\n"
+  },
+  {
+   "id": "no-disable-readback",
+   "expect": "S_CLEANUP",
+   "why": "Disable() not read back",
+   "find": "\tIf !ref.IsDisabled()\n\t\tref.Disable()\n\tEndIf\n",
+   "replace": ""
+  },
+  {
+   "id": "no-delete-readback",
+   "expect": "S_CLEANUP",
+   "why": "Delete() not read back",
+   "find": "\tIf !ref.IsDeleted()\n\t\tref.Delete()\n\tEndIf\n",
+   "replace": ""
+  },
+  {
+   "id": "cleanup-no-lock",
+   "expect": "S_OVERLAP",
+   "why": "CleanupAll without bCleaning: a spawn may reserve a slot mid-cleanup",
+   "find": "\tSetCleaning(True)\n",
+   "replace": ""
+  },
+  {
+   "id": "reserve-during-cleanup",
+   "expect": "S_OVERLAP",
+   "why": "TryReserve ignores bCleaning",
+   "find": "If !bCleaning && !bFilling[aiSlot]",
+   "replace": "If !bFilling[aiSlot]"
+  },
+  {
+   "id": "enable-after-overlap",
+   "expect": "S_OVERLAP",
+   "why": "a spawn that overlapped a cleanup is enabled anyway",
+   "find": "\tIf !Release(aiSlot, clearedAtReserve)\n",
+   "replace": "\tRelease(aiSlot, clearedAtReserve)\n\tIf False\n"
+  },
+  {
+   "id": "no-clear-count",
+   "expect": "S_OVERLAP",
+   "why": "ClearSlot does not count the clear, so an overlapping spawn cannot see it",
+   "find": "\tCountClear(aiSlot)\n\tIf ref == None",
+   "replace": "\tIf ref == None"
+  },
+  {
+   "id": "clean",
+   "expect": "pass",
+   "why": "negative control: a comment edit",
+   "find": "; ---------------------------------------------------------------- spawn",
+   "replace": "; ---------------------------------------------------------------- spawn (fixture)"
+  }
+ ]
+}

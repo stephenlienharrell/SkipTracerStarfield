@@ -1,0 +1,63 @@
+[
+ {
+  "id": "SkTr_TXT_Probation_Retry",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "One more chance. Don't make me sorry.",
+  "d": [
+   "D124",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:89"
+  ],
+  "quote": "\"One more chance. Don't make me sorry.\"",
+  "basis": "verbatim",
+  "speaker": "handler",
+  "quest": "SkTr_Story_ProbationDelivery",
+  "stage": 60,
+  "when": "probation retry slate from the handler (Plumb or Mags; G-7); also used by SkTr_Story_ProbationCache stage 60",
+  "edid": "SkTr_BOOK_Probation_Retry"
+ },
+ {
+  "id": "SkTr_TXT_DeadLetter_BrokerCard",
+  "cat": "misc",
+  "record": "BOOK.DESC",
+  "text": "Saw the wreck. Saw the body. Filed it. Didn't believe it. - B.",
+  "d": [
+   "D80",
+   "D189",
+   "D220",
+   "D135"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:38"
+  ],
+  "quote": "Saw the wreck. Saw the body. Filed it. Didn't believe it. - B.",
+  "basis": "verbatim",
+  "speaker": "Broker",
+  "quest": "SkTr_Story_DeadLetter",
+  "stage": 80,
+  "when": "next day after the decoy blows (G-2 step 5)",
+  "edid": "SkTr_BOOK_Broker_DeadLetter"
+ },
+ {
+  "id": "SkTr_TXT_GoToGround_TooLate",
+  "cat": "misc",
+  "record": "MESG.DESC",
+  "text": "Too late to die quietly. - B.",
+  "d": [
+   "D146",
+   "D80",
+   "D220"
+  ],
+  "src": [
+   "story/content/misc-gaps.md:110"
+  ],
+  "quote": "\"Too late to die quietly. - B.\"",
+  "basis": "verbatim",
+  "speaker": "Broker",
+  "when": "the fee or Dead Letter is chosen during arc step 3 (G-11); blocked",
+  "edid": "SkTr_MESG_Broker_TooLate"
+ }
+]

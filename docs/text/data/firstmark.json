@@ -1,0 +1,548 @@
+[
+ {
+  "id": "SkTr_TXT_FirstMark_Client1",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Freestar Collective warrant, Akila City",
+  "d": [
+   "D68",
+   "D69",
+   "D232",
+   "D117",
+   "D230"
+  ],
+  "src": [
+   "story/dialogue/broker.md:20"
+  ],
+  "quote": "CLIENT: Freestar Collective warrant, Akila City",
+  "basis": "verbatim",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "when": "first mark: vanilla bounty 1,000+ (Freestar)",
+  "edid": "SkTr_BOOK_FirstMark_Client1"
+ },
+ {
+  "id": "SkTr_TXT_FirstMark_Client2",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: UC warrant, New Atlantis",
+  "d": [
+   "D68",
+   "D69",
+   "D232",
+   "D117",
+   "D230"
+  ],
+  "src": [
+   "story/dialogue/broker.md:25"
+  ],
+  "quote": "UC warrant, New Atlantis",
+  "basis": "adapted",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "when": "first mark: vanilla bounty 1,000+ (UC)",
+  "edid": "SkTr_BOOK_FirstMark_Client2"
+ },
+ {
+  "id": "SkTr_TXT_FirstMark_Client3",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Crimson Fleet (private)",
+  "d": [
+   "D68",
+   "D69",
+   "D232",
+   "D117",
+   "D230"
+  ],
+  "src": [
+   "story/dialogue/broker.md:25"
+  ],
+  "quote": "Crimson Fleet (private)",
+  "basis": "adapted",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "when": "first mark: a Fleet kill with no bounty",
+  "edid": "SkTr_BOOK_FirstMark_Client3"
+ },
+ {
+  "id": "SkTr_TXT_FirstMark_Client4",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Wanted (Act 0): seeded",
+  "d": [
+   "D68",
+   "D69",
+   "D232",
+   "D117",
+   "D230"
+  ],
+  "src": [
+   "story/dialogue/broker.md:25"
+  ],
+  "quote": "Wanted (Act 0): seeded",
+  "basis": "adapted",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "when": "first mark: the Wanted trait (D162)",
+  "edid": "SkTr_BOOK_FirstMark_Client4"
+ },
+ {
+  "id": "SkTr_TXT_FirstMark_ClientTracker",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Trackers Alliance file: killing of an Alliance agent",
+  "d": [
+   "D68",
+   "D232",
+   "D117",
+   "D230"
+  ],
+  "src": [
+   "story/decisions.md:247",
+   "story/dialogue/broker.md"
+  ],
+  "quote": "killing of an Alliance agent",
+  "basis": "adapted",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "when": "first mark: the player killed a Tracker inside a vanilla quest; names the warrant, never the victim",
+  "edid": "SkTr_BOOK_FirstMark_ClientTracker",
+  "notes": "Replaces broker.md B-1's variant \"Trackers Alliance file: [Ernesto | Eleos Retreat]\", which named the victim (D232 refines D68)."
+ },
+ {
+  "id": "SkTr_TXT_FirstMark_Dossier",
+  "cat": "firstmark",
+  "record": "TMLM.BODY",
+  "text": "FILE OPENED. Warrant: [warrant]. The hunter comes on the normal schedule.",
+  "d": [
+   "D68",
+   "D232"
+  ],
+  "src": [
+   "story/decisions.md:247"
+  ],
+  "quote": "names the player's warrant (for example \"killing of an Alliance agent\"), not the victim",
+  "basis": "derived",
+  "speaker": "device",
+  "when": "device dossier line at the first mark; [warrant] is the warrant name from the CLIENT row (never a victim name)",
+  "edid": "SkTr_TMLM_FirstMark_Dossier"
+ },
+ {
+  "id": "SkTr_TXT_SideClient_1",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Ryujin Industries (private)",
+  "d": [
+   "D69",
+   "D230",
+   "D117"
+  ],
+  "src": [
+   "story/dialogue/broker.md:25"
+  ],
+  "quote": "Ryujin Industries (private)",
+  "basis": "adapted",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "when": "save-keyed side client (D69); changes the CLIENT line only (D230)",
+  "edid": "SkTr_BOOK_SideClient_1"
+ },
+ {
+  "id": "SkTr_TXT_SideClient_2",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: R. Hope (private)",
+  "d": [
+   "D69",
+   "D230",
+   "D117"
+  ],
+  "src": [
+   "story/dialogue/broker.md:25"
+  ],
+  "quote": "R. Hope (private)",
+  "basis": "adapted",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "when": "save-keyed side client (D69); changes the CLIENT line only (D230)",
+  "edid": "SkTr_BOOK_SideClient_2"
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_BoPGiven_Client",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: A Fleet captain who lost a ship to your evidence.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:41",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "CLIENT: A Fleet captain who lost a ship to your evidence.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Client_BoPGiven",
+  "when": "save-keyed (D230): Burden of Proof, evidence given to the UC in the vanilla Fleet questline; changes the CLIENT line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_BoPGiven_Reason",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "REASON: You handed the UC a file with their name on it.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:41",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "REASON: You handed the UC a file with their name on it.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Reason_BoPGiven",
+  "when": "save-keyed (D230): Burden of Proof, evidence given to the UC in the vanilla Fleet questline; changes the REASON line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_BoPKept_Client",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: A SysDef handler with a closed case and a grudge.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:42",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "CLIENT: A SysDef handler with a closed case and a grudge.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Client_BoPKept",
+  "when": "save-keyed (D230): Burden of Proof, evidence kept from the UC in the vanilla Fleet questline; changes the CLIENT line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_BoPKept_Reason",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "REASON: The file you buried was theirs to close.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:42",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "REASON: The file you buried was theirs to close.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Reason_BoPKept",
+  "when": "save-keyed (D230): Burden of Proof, evidence kept from the UC in the vanilla Fleet questline; changes the REASON line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_MathisExpelled_Client",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Friends of a quartermaster who lost his place.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:43",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "CLIENT: Friends of a quartermaster who lost his place.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Client_MathisExpelled",
+  "when": "save-keyed (D230): Mathis expelled in the vanilla Fleet questline; changes the CLIENT line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_MathisExpelled_Reason",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "REASON: You cost him the Key.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:43",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "REASON: You cost him the Key.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Reason_MathisExpelled",
+  "when": "save-keyed (D230): Mathis expelled in the vanilla Fleet questline; changes the REASON line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_MathisKept_Client",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: A crew that wanted Mathis's seat.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:44",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "CLIENT: A crew that wanted Mathis's seat.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Client_MathisKept",
+  "when": "save-keyed (D230): Mathis kept in the vanilla Fleet questline; changes the CLIENT line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_MathisKept_Reason",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "REASON: You kept a man in a chair they'd paid for.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:44",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "REASON: You kept a man in a chair they'd paid for.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Reason_MathisKept",
+  "when": "save-keyed (D230): Mathis kept in the vanilla Fleet questline; changes the REASON line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_RakeSpared_Client",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: A widow from one of Rake's raids.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:45",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "CLIENT: A widow from one of Rake's raids.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Client_RakeSpared",
+  "when": "save-keyed (D230): Rake spared in the vanilla Fleet questline; changes the CLIENT line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_RakeSpared_Reason",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "REASON: You let him walk.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:45",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "REASON: You let him walk.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Reason_RakeSpared",
+  "when": "save-keyed (D230): Rake spared in the vanilla Fleet questline; changes the REASON line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_RakeKilled_Client",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: Rake's old crew, what's left of it.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:46",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "CLIENT: Rake's old crew, what's left of it.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Client_RakeKilled",
+  "when": "save-keyed (D230): Rake killed in the vanilla Fleet questline; changes the CLIENT line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_RakeKilled_Reason",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "REASON: You took their captain.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:46",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "REASON: You took their captain.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Reason_RakeKilled",
+  "when": "save-keyed (D230): Rake killed in the vanilla Fleet questline; changes the REASON line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_EstelleBlamed_Client",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "CLIENT: A Key accountant who liked Estelle's books.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:47",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "CLIENT: A Key accountant who liked Estelle's books.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Client_EstelleBlamed",
+  "when": "save-keyed (D230): Estelle blamed in the vanilla Fleet questline; changes the CLIENT line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_FleetOutcome_EstelleBlamed_Reason",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "REASON: You put the theft on her.",
+  "d": [
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:47",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "REASON: You put the theft on her.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Reason_EstelleBlamed",
+  "when": "save-keyed (D230): Estelle blamed in the vanilla Fleet questline; changes the REASON line of a contract slate only",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_SideClient_Ryujin_Reason",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "REASON: You saw something on a Ryujin floor you shouldn't have.",
+  "d": [
+   "D69",
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:48",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "REASON: You saw something on a Ryujin floor you shouldn't have.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Reason_SideRyujin",
+  "when": "save-keyed side client (D69): the REASON line that goes with SkTr_TXT_SideClient_1 (D230: text only)",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_SideClient_RHope_Reason",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "REASON: Their mining rights, your gunfire.",
+  "d": [
+   "D69",
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:48",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "REASON: Their mining rights, your gunfire.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Reason_SideRHope",
+  "when": "save-keyed side client (D69): the REASON line that goes with SkTr_TXT_SideClient_2 (D230: text only)",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ },
+ {
+  "id": "SkTr_TXT_SideClient_Hephaestus_Reason",
+  "cat": "firstmark",
+  "record": "BOOK.DESC",
+  "text": "REASON: A shipment you rerouted was theirs.",
+  "d": [
+   "D69",
+   "D230",
+   "D117",
+   "D217"
+  ],
+  "src": [
+   "repo:docs/parts/WP-079/approved-2026-12-20.md:48",
+   "plan/asks/2026-12-17-story-text-questions.md:160"
+  ],
+  "quote": "REASON: A shipment you rerouted was theirs.",
+  "basis": "approved",
+  "save_keyed": true,
+  "speaker": "Broker",
+  "edid": "SkTr_BOOK_Slate_Reason_SideHephaestus",
+  "when": "save-keyed side client (D69): the REASON line that goes with SkTr_TXT_Merriday_ClientHephaestus (D230: text only)",
+  "notes": "Q-15 a: drafted by Claude, approved by Stephen 2026-12-20."
+ }
+]

@@ -1,0 +1,24 @@
+[15:12:05] SkTr_Harness044 log opened (PC-64)
+[15:12:05] SKTR|H044|START when=Start
+[15:12:05] SKTR|H044|ready|p3d=true waited=0.000000
+[15:12:15] SKTR|H044|forms|quest=[SkTr:Encounters:GruntSlots <SkTr_Test_GruntSlots (FD080B11)>] slots=[SkTr:Encounters:GruntSlots <SkTr_Test_GruntSlots (FD080B11)>] kw=[Keyword <SkTr_KW_Spawned (FD080A14)>] kwt1=[Keyword <SkTr_KW_GruntTier1 (FD080B00)>] kwt2=[Keyword <SkTr_KW_GruntTier2 (FD080B01)>] factr=[Faction < (FD080B02)>] facfl=[Faction < (FD080B03)>] armtr=[Armor <SFBGS003_Inevitable_Apparel_BountyHunter_02 (FD005441)>] armfl=[Armor <Spacesuit_CrimsonFleet_Assault_NOTPLAYABLE (001ED06D)>]
+[15:12:16] SKTR|H044|quest|started=true running=true filled=0
+[15:12:16] SKTR|H044|audit|phase=before count=0
+[15:12:16] SKTR|H044|spawn|slot=0 tier=1 pool=Tracker actor=[Actor < (FF020383)>] got=yes inslot=Yes kw=Yes tierkw=Yes otherkw=No fac=Yes enabled=Yes base=[ActorBase < (FD080B0B)>] want=[ActorBase < (FD080B0B)>] lvlbase=[ActorBase < (FF020384)>]
+[15:12:17] SKTR|H044|spawn|slot=1 tier=1 pool=fleet actor=[Actor < (FF020394)>] got=yes inslot=Yes kw=Yes tierkw=Yes otherkw=No fac=Yes enabled=Yes base=[ActorBase < (FD080B0C)>] want=[ActorBase < (FD080B0C)>] lvlbase=[ActorBase < (FF020395)>]
+[15:12:17] SKTR|H044|spawn|slot=2 tier=2 pool=Tracker actor=[Actor < (FF0203A6)>] got=yes inslot=Yes kw=Yes tierkw=Yes otherkw=No fac=Yes enabled=Yes base=[ActorBase < (FD080B0D)>] want=[ActorBase < (FD080B0D)>] lvlbase=[ActorBase < (FF0203A7)>]
+[15:12:18] SKTR|H044|spawn|slot=3 tier=2 pool=fleet actor=[Actor < (FF0203B9)>] got=yes inslot=Yes kw=Yes tierkw=Yes otherkw=No fac=Yes enabled=Yes base=[ActorBase < (FD080B0E)>] want=[ActorBase < (FD080B0E)>] lvlbase=[ActorBase < (FF0203BA)>]
+[15:12:28] SKTR|H044|look|slot=0 suit=Yes item=[Armor <SFBGS003_Inevitable_Apparel_BountyHunter_02 (FD005441)>] helmet=None p3d=Yes combat=Yes dead=No
+[15:12:28] SKTR|H044|look|slot=1 suit=Yes item=[Armor <Spacesuit_CrimsonFleet_Assault_NOTPLAYABLE (001ED06D)>] helmet=Yes p3d=Yes combat=Yes dead=No
+[15:12:28] SKTR|H044|look|slot=2 suit=Yes item=[Armor <SFBGS003_Inevitable_Apparel_BountyHunter_02 (FD005441)>] helmet=None p3d=Yes combat=Yes dead=No
+[15:12:28] SKTR|H044|look|slot=3 suit=Yes item=[Armor <Spacesuit_CrimsonFleet_Assault_NOTPLAYABLE (001ED06D)>] helmet=Yes p3d=Yes combat=Yes dead=No
+[15:12:29] SKTR|H044|audit|phase=spawned count=4 filled=4
+[15:12:29] SKTR|H044|refill|slot=0 refused=Yes filled=4
+[15:12:30] SKTR|H044|cleanup|removed=4 filled=0
+[15:12:30] SKTR|H044|gone|slot=0 aliasempty=Yes disabled=Yes deleted=Yes dead=No
+[15:12:30] SKTR|H044|gone|slot=1 aliasempty=Yes disabled=Yes deleted=Yes dead=No
+[15:12:30] SKTR|H044|gone|slot=2 aliasempty=Yes disabled=Yes deleted=Yes dead=No
+[15:12:30] SKTR|H044|gone|slot=3 aliasempty=Yes disabled=Yes deleted=Yes dead=No
+[15:12:53] SKTR|H044|audit|phase=after count=1 waited=20.000000
+[15:12:54] SKTR|H044|stop|running=false
+[15:12:54] SKTR|DONE|H044|slots=4 spawned=4 gone=4

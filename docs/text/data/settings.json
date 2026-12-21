@@ -1,0 +1,365 @@
+[
+ {
+  "id": "SkTr_TXT_Settings_Frequency",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "Hunt frequency",
+  "d": [
+   "D54",
+   "D126"
+  ],
+  "src": [
+   "plan/01-technical-features.md:94"
+  ],
+  "quote": "Globals `SkTr_G_Freq`",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_Frequency",
+  "when": "settings page menu item (F-04)",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Settings_Cooldown",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "Cooldown between strikes",
+  "d": [
+   "D54",
+   "D126"
+  ],
+  "src": [
+   "plan/01-technical-features.md:94"
+  ],
+  "quote": "`SkTr_G_Cooldown`",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_Cooldown",
+  "when": "settings page menu item (F-04)",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Settings_NotBefore",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "Not before: [milestone]",
+  "d": [
+   "D54",
+   "D126"
+  ],
+  "src": [
+   "plan/01-technical-features.md:94"
+  ],
+  "quote": "`SkTr_G_StartMilestone`",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_NotBefore",
+  "when": "settings page menu item (F-04)",
+  "notes": "[milestone] values (Q-08 a, Stephen 2026-12-20): SkTr_TXT_Settings_NotBefore_Vectera, _OneSmallStep, _Level."
+ },
+ {
+  "id": "SkTr_TXT_Settings_Pause",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "Pause the hunt",
+  "d": [
+   "D54",
+   "D126"
+  ],
+  "src": [
+   "plan/01-technical-features.md:94"
+  ],
+  "quote": "`SkTr_G_Paused`",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_Pause",
+  "when": "settings page menu item (F-04)",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Settings_QuestSafe",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "Quest-safe mode",
+  "d": [
+   "D54",
+   "D126"
+  ],
+  "src": [
+   "plan/01-technical-features.md:94"
+  ],
+  "quote": "`SkTr_G_QuestSafe`",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_QuestSafe",
+  "when": "settings page menu item (F-04)",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Settings_Uninstall",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "Prepare to uninstall",
+  "d": [
+   "D54",
+   "D126"
+  ],
+  "src": [
+   "plan/01-technical-features.md:98"
+  ],
+  "quote": "\"Prepare to uninstall\" entry on the settings page",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_Uninstall",
+  "when": "settings page menu item (F-04)",
+  "notes": ""
+ },
+ {
+  "id": "SkTr_TXT_Settings_Layer_Spacehunts",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "Space hunts: [on/off]",
+  "d": [
+   "D54",
+   "D88"
+  ],
+  "src": [
+   "plan/01-technical-features.md:92"
+  ],
+  "quote": "(space hunts, Open Season, kidnapping, city shadows, Mantis, voice)",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_Layer_Spacehunts",
+  "when": "settings page layer toggle (F-04)"
+ },
+ {
+  "id": "SkTr_TXT_Settings_Layer_OpenSeason",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "Open Season: [on/off]",
+  "d": [
+   "D54",
+   "D88"
+  ],
+  "src": [
+   "plan/01-technical-features.md:92"
+  ],
+  "quote": "(space hunts, Open Season, kidnapping, city shadows, Mantis, voice)",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_Layer_OpenSeason",
+  "when": "settings page layer toggle (F-04)"
+ },
+ {
+  "id": "SkTr_TXT_Settings_Layer_Kidnapping",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "Kidnapping: [on/off]",
+  "d": [
+   "D54",
+   "D88"
+  ],
+  "src": [
+   "plan/01-technical-features.md:92"
+  ],
+  "quote": "(space hunts, Open Season, kidnapping, city shadows, Mantis, voice)",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_Layer_Kidnapping",
+  "when": "settings page layer toggle (F-04)"
+ },
+ {
+  "id": "SkTr_TXT_Settings_Layer_Cityshadows",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "City shadows: [on/off]",
+  "d": [
+   "D54",
+   "D88"
+  ],
+  "src": [
+   "plan/01-technical-features.md:92"
+  ],
+  "quote": "(space hunts, Open Season, kidnapping, city shadows, Mantis, voice)",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_Layer_Cityshadows",
+  "when": "settings page layer toggle (F-04)"
+ },
+ {
+  "id": "SkTr_TXT_Settings_Layer_Mantis",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "Mantis: [on/off]",
+  "d": [
+   "D54",
+   "D88"
+  ],
+  "src": [
+   "plan/01-technical-features.md:92"
+  ],
+  "quote": "(space hunts, Open Season, kidnapping, city shadows, Mantis, voice)",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_Layer_Mantis",
+  "when": "settings page layer toggle (F-04)"
+ },
+ {
+  "id": "SkTr_TXT_Settings_Layer_Voice",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "Voice: [on/off]",
+  "d": [
+   "D54",
+   "D88"
+  ],
+  "src": [
+   "plan/01-technical-features.md:92"
+  ],
+  "quote": "(space hunts, Open Season, kidnapping, city shadows, Mantis, voice)",
+  "basis": "derived",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_Layer_Voice",
+  "when": "settings page layer toggle (F-04)"
+ },
+ {
+  "id": "SkTr_TXT_Uninstall_Confirm1",
+  "cat": "settings",
+  "record": "MESG.DESC",
+  "text": "This ends every hunt, capture, kidnap and Open Season, frees held companions and stops Skip Tracer. You will lose every reward that lives in this mod: [reward list].",
+  "d": [
+   "D126",
+   "D195",
+   "D205"
+  ],
+  "src": [
+   "plan/01-technical-features.md:1026"
+  ],
+  "quote": "lists every reward record you will lose",
+  "basis": "derived",
+  "title": "Prepare to uninstall",
+  "buttons": [
+   "[Continue]",
+   "[Cancel]"
+  ],
+  "speaker": "system",
+  "edid": "SkTr_MESG_Uninstall_Confirm1",
+  "when": "Prepare to uninstall, step 1 of 2"
+ },
+ {
+  "id": "SkTr_TXT_Uninstall_Confirm2",
+  "cat": "settings",
+  "record": "MESG.DESC",
+  "text": "Are you sure? This cannot be undone in this save.",
+  "d": [
+   "D126"
+  ],
+  "src": [
+   "plan/01-technical-features.md:1021"
+  ],
+  "quote": "Two-step confirm (Message forms)",
+  "basis": "derived",
+  "title": "Prepare to uninstall",
+  "buttons": [
+   "[Uninstall]",
+   "[Cancel]"
+  ],
+  "speaker": "system",
+  "edid": "SkTr_MESG_Uninstall_Confirm2",
+  "when": "Prepare to uninstall, step 2 of 2"
+ },
+ {
+  "id": "SkTr_TXT_Uninstall_Done",
+  "cat": "settings",
+  "record": "MESG.DESC",
+  "text": "Done. It is safe to save and remove the plugin.",
+  "d": [
+   "D126"
+  ],
+  "src": [
+   "plan/01-technical-features.md:1019"
+  ],
+  "quote": "shows a Message saying it is safe to save and remove the plugin",
+  "basis": "derived",
+  "speaker": "system",
+  "edid": "SkTr_MESG_Uninstall_Done",
+  "when": "Prepare to uninstall finished"
+ },
+ {
+  "id": "SkTr_TXT_Uninstall_BlockedShip",
+  "cat": "settings",
+  "record": "MESG.DESC",
+  "text": "Remove these parts at a ship technician first: [parts].",
+  "d": [
+   "D126",
+   "D195"
+  ],
+  "src": [
+   "plan/01-technical-features.md:1027"
+  ],
+  "quote": "\"remove these parts at a ship technician first\"",
+  "basis": "adapted",
+  "speaker": "system",
+  "edid": "SkTr_MESG_Uninstall_BlockedParts",
+  "when": "pre-check: an owned ship carries one of our modules"
+ },
+ {
+  "id": "SkTr_TXT_Settings_NotBefore_Vectera",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "After leaving Vectera",
+  "d": [
+   "D54",
+   "D126"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:153",
+   "plan/01-technical-features.md:94"
+  ],
+  "quote": "after leaving vectera",
+  "basis": "approved",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_NotBefore_Vectera",
+  "when": "a value of the settings item \"Not before: [milestone]\" (F-04)",
+  "notes": "Q-08 a."
+ },
+ {
+  "id": "SkTr_TXT_Settings_NotBefore_OneSmallStep",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "After One Small Step",
+  "d": [
+   "D54",
+   "D126"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:153",
+   "plan/01-technical-features.md:94"
+  ],
+  "quote": "after one small step",
+  "basis": "approved",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_NotBefore_OneSmallStep",
+  "when": "a value of the settings item \"Not before: [milestone]\" (F-04)",
+  "notes": "Q-08 a."
+ },
+ {
+  "id": "SkTr_TXT_Settings_NotBefore_Level",
+  "cat": "settings",
+  "record": "TMLM.ITEM",
+  "text": "After level [level]",
+  "d": [
+   "D54",
+   "D126"
+  ],
+  "src": [
+   "plan/asks/2026-12-17-story-text-questions.md:153",
+   "plan/01-technical-features.md:94"
+  ],
+  "quote": "after level N",
+  "basis": "adapted",
+  "speaker": "device",
+  "edid": "SkTr_TMLM_Settings_NotBefore_Level",
+  "when": "a value of the settings item \"Not before: [milestone]\" (F-04)",
+  "notes": "Q-08 a. Stephen's \"after level N\"; [level] is the level number the player sets."
+ }
+]

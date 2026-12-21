@@ -1,0 +1,156 @@
+{
+ "about": "Length limits for WP-079 text rows. 'measured' is the longest vanilla value of that field in the project's xEdit dumps (research/xedit-lookups/raw/dumps.txt.gz, sfta_quests.txt.gz, pass2_dumps.txt.gz), re-measured by tools/text/measure-limits.mjs; the gate fails if a measured value here differs from a fresh run. 'limit' is the cap a row must fit: the measured vanilla maximum (a length the game is known to show), or a tighter house cap where one is cited. These are evidence of what vanilla shows, not the engine's hard field limits, which no source here states (INFERRED); a CK display check is still owed.",
+ "token_width": {
+  "default": 24,
+  "on/off": 3,
+  "about": "A [token] is filled at run time; it counts as 24 characters (a long codename, callsign, place or lot) unless listed. [on/off] shows the word On or Off. A button text written whole in brackets, like [Refuse], is the button's label (brackets not shown), except [callsign N], a token. [reward list] and the [room line] / [stillwater line] tokens of a message box are other rows or lists; they are counted at the default width here and their own rows are measured on their own."
+ },
+ "fields": {
+  "QUST.FULL": {
+   "source": "QUST.FULL",
+   "measured": 49,
+   "n": 26,
+   "limit": 48
+  },
+  "QUST.NNAM": {
+   "source": "QUST.NNAM",
+   "measured": 64,
+   "n": 131,
+   "limit": 80
+  },
+  "QUST.CNAM": {
+   "source": "QUST.CNAM",
+   "measured": 278,
+   "n": 127,
+   "limit": 278
+  },
+  "MESG.FULL": {
+   "source": "MESG.FULL",
+   "measured": 104,
+   "n": 52,
+   "limit": 104
+  },
+  "MESG.DESC": {
+   "source": "MESG.DESC",
+   "measured": 1996,
+   "n": 36,
+   "limit": 500,
+   "house": "story/content/warnings.md:20"
+  },
+  "MESG.BUTTON": {
+   "source": "TMLM.ITXT",
+   "measured": 37,
+   "n": 111,
+   "limit": 37,
+   "about": "only 6 vanilla MESG button texts are in the dumps (MESG.ITXT, longest 3); menu item text (TMLM.ITXT) is used as the nearest measured button-like field (INFERRED)"
+  },
+  "BOOK.DESC": {
+   "source": "BOOK.DESC",
+   "measured": 1361,
+   "n": 32,
+   "limit": 1361
+  },
+  "BOOK.FULL": {
+   "source": "BOOK.FULL",
+   "measured": 34,
+   "n": 41,
+   "limit": 34
+  },
+  "TMLM.BODY": {
+   "source": "TMLM.UNAM",
+   "measured": 1352,
+   "n": 160,
+   "limit": 1352
+  },
+  "TMLM.ITEM": {
+   "source": "TMLM.ITXT",
+   "measured": 37,
+   "n": 111,
+   "limit": 37
+  },
+  "TMLM.FULL": {
+   "source": "TMLM.FULL",
+   "measured": 47,
+   "n": 38,
+   "limit": 47
+  },
+  "PERK.DESC": {
+   "source": "PERK.DESC",
+   "measured": 109,
+   "n": 3,
+   "limit": 109
+  },
+  "PERK.FULL": {
+   "source": "PERK.FULL",
+   "measured": 47,
+   "n": 5,
+   "limit": 47
+  }
+ },
+ "row_text": {
+  "QUST.FULL": "QUST.FULL",
+  "QUST.NNAM": "QUST.NNAM",
+  "QUST.CNAM": "QUST.CNAM",
+  "MESG.FULL": "MESG.FULL",
+  "MESG.DESC": "MESG.DESC",
+  "BOOK.DESC": "BOOK.DESC",
+  "TMLM.BODY": "TMLM.BODY",
+  "TMLM.ITEM": "TMLM.ITEM",
+  "PERK.DESC": "PERK.DESC"
+ },
+ "row_title": {
+  "QUST.FULL": "QUST.FULL",
+  "QUST.NNAM": "QUST.FULL",
+  "QUST.CNAM": "QUST.FULL",
+  "MESG.FULL": "MESG.FULL",
+  "MESG.DESC": "MESG.FULL",
+  "BOOK.DESC": "BOOK.FULL",
+  "TMLM.BODY": "TMLM.FULL",
+  "TMLM.ITEM": "TMLM.FULL",
+  "PERK.DESC": "PERK.FULL"
+ },
+ "row_button": "MESG.BUTTON",
+ "tokens": [
+  "codename",
+  "callsign",
+  "callsign 1",
+  "callsign 2",
+  "callsign 3",
+  "callsign 4",
+  "callsign 5",
+  "callsign 6",
+  "callsign 7",
+  "callsign 8",
+  "callsign 9",
+  "callsign 10",
+  "orbit",
+  "lot",
+  "warrant",
+  "hunter",
+  "name",
+  "companion",
+  "location",
+  "place",
+  "system",
+  "spaceport",
+  "amount",
+  "price",
+  "fee",
+  "time",
+  "days",
+  "item",
+  "side",
+  "parts",
+  "milestone",
+  "reward list",
+  "room line",
+  "stillwater line",
+  "on/off",
+  "Freestar settlement",
+  "convoy route",
+  "date - 1 day",
+  "system name",
+  "level"
+ ],
+ "about_tokens": "Every [token] in a text or title must be one of 'tokens' (the README lists what fills each)."
+}

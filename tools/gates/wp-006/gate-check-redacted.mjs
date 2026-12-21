@@ -11,6 +11,10 @@
 //       C:\\Users\\<name> in JSON, C:/Users/<name>) and the USERPROFILE value, run through the same spawn and write path,
 //       must leave a file without any of them and keep the child's exit code -> "REDACT PROVEN".
 // The output file holds gate-check's stdout, then its stderr; the same text is printed. The exit code is gate-check's.
+// The committed ledger is never modified (WP-006 b21 fix 3; tools/gates/common/ledger-shield.mjs): gate-check runs on a
+// temp copy of every ledger argument (--cwd added from the ledger's folder when none is given), the original is checked
+// byte for byte afterwards (LEDGER UNCHANGED line; a change is put back and the exit code is 2). Only a bor ledger
+// (leaf-*.2.md, committed by the bor run sheets) is then replaced by the run's copy, redacted (LEDGER UPDATED).
 // Redacted: any <drive>:<sep>Users<sep><name> except the names USER, Public and Default (the rule of
 // tools/gates/wp-004/check-hygiene.mjs E_USER_FOLDER), and the value of USERPROFILE wherever it appears.
 import { spawnSync } from "node:child_process";
@@ -18,6 +22,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { shieldLedgers, verifyShield } from "../common/ledger-shield.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const GATE_CHECK = path.resolve(HERE, "..", "..", "unlazy", "scripts", "gate-check.mjs");
@@ -33,13 +38,16 @@ export function redact(text, profile = process.env.USERPROFILE || "") {
     (m, drive, s1, users, s2) => `C:${s1}${users}${s2}USER`);
 }
 
-function runTo(outFile, cmd, args) {
+function runTo(outFile, cmd, args, after = () => ({ lines: [], problems: [] })) {
   const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 256 * 1024 * 1024, cwd: process.cwd() });
   if (r.error) { console.error("ERROR: " + r.error.message); return 2; }
-  const text = redact((r.stdout || "") + (r.stderr || ""));
+  const shield = after();
+  const tail = [...shield.lines, ...shield.problems].map((l) => l + "\n").join("");
+  const text = redact((r.stdout || "") + (r.stderr || "") + tail);
   mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
   writeFileSync(path.resolve(outFile), text, "utf8");
   process.stdout.write(text);
+  if (shield.problems.length) return 2;
   return r.status === null ? 2 : r.status;
 }
 
@@ -72,5 +80,7 @@ if (argv[0] === "--prove") {
     console.error("usage: gate-check-redacted.mjs --out <file> -- <gate-check arguments...> | --prove");
     process.exit(2);
   }
-  process.exit(runTo(argv[oi + 1], process.execPath, [GATE_CHECK, ...argv.slice(dd + 1)]));
+  const shield = shieldLedgers(argv.slice(dd + 1));
+  if (shield.error) { console.error(shield.error); process.exit(2); }
+  process.exit(runTo(argv[oi + 1], process.execPath, [GATE_CHECK, ...shield.args], () => verifyShield(shield.copies, { redact })));
 }

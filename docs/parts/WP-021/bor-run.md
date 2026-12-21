@@ -24,6 +24,7 @@ NPC fails. What changed for b12:
 - the harness reads the own-base actor from the slot quest (`ProtoOwnQuestId` 2053, `ProtoAliasOwnId` 0);
 - check-owns (B22) lists untracked files outside the WP-021 paths instead of failing on them; gate-check output goes
   through `tools\gates\wp-021\gate-check-redacted.mjs` (C3), which writes C:\Users\USER for the user folder.
+  Since the WP-006 b21 fix the wrapper runs gate-check on a temp copy of the ledger, so it never modifies a committed cloud ledger (any ledger not named `leaf-*.2.md`; the output ends with `LEDGER UNCHANGED`); a bor ledger (`leaf-*.2.md`, whose bor ticks are the point of the run) is then replaced by the run's copy, redacted (`LEDGER UPDATED`) (`docs/parts/WP-006/b21-fixes.md`).
 b11's ledger, evidence, stand-in dump and filled results are kept under `tests\gates\WP-021\runs\b11\`; the
 results doc is the skeleton again. **The stand-in plugin changed, so run everything from A0** (A2-A4 rebuild and
 redeploy it, X1 dumps it again). Same rules as before: report, do not work around.

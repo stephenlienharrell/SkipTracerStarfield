@@ -1,0 +1,4 @@
+// Fixture for leaf-fix-b21.1 G9c: the planning call of tools/gates/wp-007/check-release-gate.mjs before the b21 fix.
+import { spawnSync } from "node:child_process";
+const p = spawnSync(process.env.SKTR_PYTHON || "python3", ["tools/records/sktr_records.py", "plan", "--frozen", "--no-lock-write", "--out", "plan.json"], { encoding: "utf8" });
+console.log(p.status);

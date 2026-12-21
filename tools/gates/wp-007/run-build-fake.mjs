@@ -10,6 +10,13 @@
 //   (no args)    G3: dev build, tag build, second tag build; prints BUILD FAKE RUN OK
 //   --controls   G4: one planted fault per run, each must stop the build with its exit code; prints
 //                BUILD FAKE CONTROLS FLAGGED
+//   --navmesh    leaf-fix-b21.1 G2 (WP-006 b21 fix 2): esmFrom generator with navmeshFrom (absolute, then relative to
+//                the repo) and navmeshBlock passes --navmesh-from <absolute> --navmesh-block WP-006 to the generator and
+//                builds; without navmeshFrom the NAVMESH NOTE names the lock's reserved navmesh IDs; prints
+//                BUILD FAKE NAVMESH OK
+//   --navmesh-controls  leaf-fix-b21.1 G2c: navmeshFrom naming a missing file, navmeshFrom without navmeshBlock and
+//                navmeshFrom with esmFrom folder each stop with exit 2 before the generator runs; prints
+//                BUILD FAKE NAVMESH CONTROLS FLAGGED
 // PowerShell 7: $SKTR_PWSH, else pwsh on PATH, else the cached copy under ~/.cache/sktr-wp007/, else it downloads
 // the pinned PowerShell 7.4.6 linux-x64 release from GitHub and checks its SHA-256 (measured 2026-12-10). Linux/macOS
 // only (the fakes are started through #! wrappers); on Windows the real build is leaf-wp-007.2's.
@@ -256,6 +263,62 @@ function runControls(W, pwsh, failures, notes) {
   notes.push("controls: " + cases.length);
 }
 
+// ---------------------------------------------------------------- leaf-fix-b21.1 G2, G2c
+function lockNavmeshIds(repo) {
+  const lock = JSON.parse(readFileSync(path.join(repo, "plugin", "records", "formids.lock.json"), "utf8"));
+  return Object.entries(lock.reserved || {}).filter(([, v]) => /^NavigationMesh of /.test(String(v))).map(([k]) => k);
+}
+
+function runNavmesh(W, pwsh, failures, notes) {
+  const ck = path.join(W.T, "ck", "SkipTracer.esp");
+  mkdirSync(path.dirname(ck), { recursive: true });
+  writeFileSync(ck, "CK-saved work file stand-in (the fake generator does not read it)");
+  const gen = (r) => (r.calls.find((c) => c.tool === "generator") || { argv: [] }).argv;
+  const ids = lockNavmeshIds(W.repo);
+  if (!ids.length) failures.push("the scratch repo's lock reserves no navmesh IDs (expected WP-006's)");
+  // absolute navmeshFrom
+  let r = build(W, pwsh, [], { cfg: { navmeshFrom: ck, navmeshBlock: "WP-006" } });
+  let a = gen(r);
+  const at = a.indexOf("--navmesh-from");
+  if (r.code !== 0 || !/^BUILD OK /m.test(r.out)) failures.push("navmesh build: exit " + r.code + "\n" + r.out.slice(-2000));
+  if (at < 0 || a[at + 1] !== ck || a[a.indexOf("--navmesh-block") + 1] !== "WP-006") failures.push("generator argv lacks --navmesh-from " + ck + " --navmesh-block WP-006: " + JSON.stringify(a));
+  if (!a.includes("--frozen") || a[a.indexOf("--out") + 1] === undefined) failures.push("generator argv lost --frozen/--out: " + JSON.stringify(a));
+  if (!r.out.includes("NAVMESH carried from " + ck + " block=WP-006")) failures.push("no 'NAVMESH carried from' line");
+  if (/NAVMESH NOTE/.test(r.out)) failures.push("NAVMESH NOTE printed although navmeshFrom is set");
+  // navmeshFrom relative to the repo
+  const rel = path.join("tools", "records", "out", "ck-copy", "SkipTracer.esp");
+  mkdirSync(path.join(W.repo, path.dirname(rel)), { recursive: true });
+  writeFileSync(path.join(W.repo, rel), "stand-in");
+  r = build(W, pwsh, [], { cfg: { navmeshFrom: rel.split(path.sep).join("\\"), navmeshBlock: "WP-006" } });
+  a = gen(r);
+  if (r.code !== 0 || a[a.indexOf("--navmesh-from") + 1] !== path.join(W.repo, rel)) failures.push("relative navmeshFrom: exit " + r.code + ", generator argv " + JSON.stringify(a));
+  rmSync(path.join(W.repo, "tools", "records", "out"), { recursive: true, force: true });
+  // no navmeshFrom: the note names the reserved IDs
+  r = build(W, pwsh, []);
+  if (r.code !== 0) failures.push("plain generator build: exit " + r.code);
+  if (gen(r).includes("--navmesh-from")) failures.push("plain build passed --navmesh-from");
+  const note = (/^NAVMESH NOTE: .*$/m.exec(r.out) || [""])[0];
+  if (!note || ids.some((i) => !note.includes(i))) failures.push("no NAVMESH NOTE naming " + ids.join(",") + ": " + note);
+  notes.push("navmesh builds OK; note names " + ids.join(","));
+}
+
+function runNavmeshControls(W, pwsh, failures, notes) {
+  const ck = path.join(W.T, "ck", "SkipTracer.esp");
+  mkdirSync(path.dirname(ck), { recursive: true });
+  writeFileSync(ck, "stand-in");
+  const cases = [
+    ["missing navmesh file", { navmeshFrom: path.join(W.T, "ck", "missing.esp"), navmeshBlock: "WP-006" }, /config path not found: .*missing\.esp/],
+    ["navmeshFrom without navmeshBlock", { navmeshFrom: ck }, /navmeshFrom needs navmeshBlock/],
+    ["navmeshFrom with esmFrom folder", { navmeshFrom: ck, navmeshBlock: "WP-006", esmFrom: "folder" }, /navmesh is carried by the generator build only/],
+  ];
+  for (const [name, cfg, re] of cases) {
+    const r = build(W, pwsh, [], { cfg });
+    if (r.code !== 2 || !re.test(r.out)) failures.push("control '" + name + "': exit " + r.code + " (want 2), match " + re.test(r.out) + "\n" + r.out.slice(-1200));
+    else if (r.calls.length) failures.push("control '" + name + "': a tool ran before the stop: " + JSON.stringify(r.calls[0]));
+    else notes.push("flagged " + name + ": exit 2");
+  }
+}
+
 const { flags } = parseArgs();
 const failures = [], notes = [];
 const T = tmpDir("sktr-wp007-fake-");
@@ -264,6 +327,8 @@ try {
   const pwsh = findPwsh();
   const W = setup(T);
   if (flags["--controls"]) runControls(W, pwsh, failures, notes);
+  else if (flags["--navmesh"]) runNavmesh(W, pwsh, failures, notes);
+  else if (flags["--navmesh-controls"]) runNavmeshControls(W, pwsh, failures, notes);
   else runMain(W, pwsh, failures, notes);
 } catch (e) {
   failures.push(String(e && e.stack ? e.stack : e));
@@ -271,4 +336,5 @@ try {
   if (!process.env.SKTR_KEEP) rmTree(T);
   else notes.push("kept " + T);
 }
-finish(failures, flags["--controls"] ? "BUILD FAKE CONTROLS FLAGGED" : "BUILD FAKE RUN OK", notes);
+finish(failures, flags["--controls"] ? "BUILD FAKE CONTROLS FLAGGED" : flags["--navmesh"] ? "BUILD FAKE NAVMESH OK"
+  : flags["--navmesh-controls"] ? "BUILD FAKE NAVMESH CONTROLS FLAGGED" : "BUILD FAKE RUN OK", notes);

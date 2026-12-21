@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // leaf-wp-007.1:G14, G15. The release gate for debug records (MASTER-PLAN s.2.6, TP-35; tools/build/debug-gate.mjs).
-//   (no args)    G14: plans plugin/records with the frozen lock (python3 tools/records/sktr_records.py plan --frozen
-//                --no-lock-write; $SKTR_PYTHON overrides python3) and runs the gate CLI on that plan, the committed SF1Edit
+//   (no args)    G14: plans plugin/records with the frozen lock (tools/records/sktr_records.py plan --frozen
+//                --no-lock-write, through the repo Python of tools/gates/common/python.mjs: SKTR_PYTHON, else the
+//                repo venv, never a bare python on Windows; WP-006 b21) and runs the gate CLI on that plan, the committed SF1Edit
 //                dump plugin/dump/SkipTracer.esm and the real scripts/Source; prints RELEASE GATE REAL OK
 //   --controls   G15: fixtures that must each be flagged for their own rule: a start-game-enabled SkTr_Test_Smoke quest
 //                (plan) and SkTr_DebugCmd (dump), SkTr_G_DebugMode defaulting to 1 (plan and dump), no SkTr_G_DebugMode
@@ -12,6 +13,7 @@ import { spawnSync } from "node:child_process";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { parseArgs, finish, tmpDir, rmTree, fromRoot, REPO_ROOT } from "./lib.mjs";
 import { releaseGate } from "../../build/debug-gate.mjs";
+import { pythonCmd } from "../common/python.mjs";
 
 const { flags } = parseArgs();
 const failures = [], notes = [];
@@ -20,7 +22,7 @@ const put = (rel, data) => { const p = path.join(T, ...rel.split("/")); mkdirSyn
 try {
   if (!flags["--controls"]) {
     const plan = path.join(T, "plan.json");
-    const p = spawnSync(process.env.SKTR_PYTHON || "python3", [fromRoot("tools/records/sktr_records.py"), "plan", "--frozen", "--no-lock-write", "--out", plan], { encoding: "utf8", cwd: REPO_ROOT, env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
+    const p = spawnSync(pythonCmd(), [fromRoot("tools/records/sktr_records.py"), "plan", "--frozen", "--no-lock-write", "--out", plan], { encoding: "utf8", cwd: REPO_ROOT, env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
     if (p.status !== 0) failures.push("planning plugin/records failed: " + p.stdout + p.stderr);
     else {
       notes.push(p.stdout.trim());

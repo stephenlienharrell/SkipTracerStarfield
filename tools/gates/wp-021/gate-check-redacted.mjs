@@ -5,17 +5,24 @@
 // USERPROFILE to C:\Users\USER, keeps the Public and Default profile folders, and
 //   - prints the redacted output (stdout and stderr in arrival order) to its own stdout,
 //   - writes it to --out FILE (UTF-8 without BOM, CRLF as .gitattributes gives *.txt), creating the folder,
-//   - redacts the same text in place in every ledger (.md) argument, because gate-check writes EVIDENCE lines there,
+//   - never modifies a ledger (.md) argument (WP-006 b21 fix 3; tools/gates/common/ledger-shield.mjs): gate-check runs
+//     on a temp copy of each (--cwd added from the ledger's folder when none is given), so its ticks and EVIDENCE lines
+//     (with the machine's paths) never reach the committed file; the original is checked byte for byte afterwards
+//     (LEDGER UNCHANGED line; a change is put back and the exit code is 2). Until b21 this wrapper redacted the
+//     ledger in place after gate-check had rewritten it. Only a bor ledger (leaf-*.2.md, committed by the bor run
+//     sheets) is then replaced by the run's copy, redacted (LEDGER UPDATED);
 //   - exits with gate-check's exit code.
 // Usage: node tools/gates/wp-021/gate-check-redacted.mjs --out FILE -- <gate-check arguments>
 //        node tools/gates/wp-021/gate-check-redacted.mjs --control --must-flag E_REDACTED   (planted fake gate-check:
-//        its output holds user folders; the wrapper must leave none in its stdout, --out file and ledger copy)
+//        its output holds user folders and it appends one to the ledger it is given; the wrapper must leave none in its
+//        stdout and --out file, and the ledger named on its command line must be byte-identical afterwards)
 // Option --gate-check PATH runs another script in place of tools/unlazy/scripts/gate-check.mjs (control).
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { REPO_ROOT } from "./lib.mjs";
+import { shieldLedgers, verifyShield } from "../common/ledger-shield.mjs";
 
 // a name runs to the next slash (so "John Smith" is covered); a name at the end of a path stops at white space or
 // punctuation that cannot end a Windows path in running text (comma, semicolon, quote, bracket)
@@ -77,17 +84,17 @@ async function main() {
   if (o["--control"]) return control(o);
   if (!o["--out"] || !o.rest.length) { console.error("E_USAGE gate-check-redacted.mjs --out FILE -- <gate-check arguments>"); return 2; }
   const script = o["--gate-check"] ? path.resolve(o["--gate-check"]) : path.join(REPO_ROOT, "tools", "unlazy", "scripts", "gate-check.mjs");
-  const r = await run(script, o.rest, true);
-  const text = redact(r.text);
+  const shield = shieldLedgers(o.rest);
+  if (shield.error) { console.error(shield.error); return 2; }
+  const r = await run(script, shield.args, true);
+  const checked = verifyShield(shield.copies, { redact });
+  const tail = [...checked.lines, ...checked.problems].join("\n");
+  if (tail) console.log(redact(tail));
+  const text = redact(r.text + (tail ? (r.text.endsWith("\n") ? "" : "\n") + tail + "\n" : ""));
   writeOut(path.resolve(o["--out"]), text);
-  for (const a of o.rest) {
-    if (!/\.md$/i.test(a) || !existsSync(a)) continue;
-    const before = readFileSync(a, "utf8");
-    const after = redact(before);
-    if (after !== before) { writeFileSync(a, after, "utf8"); console.log(`REDACTED ledger ${a}`); }
-  }
-  console.log(`GATE-CHECK REDACTED exit=${r.code} out=${o["--out"]}`);
-  return r.code;
+  const code = checked.problems.length ? 2 : r.code;
+  console.log(`GATE-CHECK REDACTED exit=${code} out=${o["--out"]}`);
+  return code;
 }
 
 async function control(o) {
@@ -101,9 +108,12 @@ async function control(o) {
       "keep " + bs("C:", "Users", "Public", "x") + " and " + bs("C:", "Users", "Default", "y") + " and " + bs("C:", "Users", "USER", "z"),
     ];
     const fake = path.join(d, "fake-gate-check.mjs");
-    writeFileSync(fake, `console.log(${JSON.stringify(planted.join("\n"))}); console.error(${JSON.stringify(planted[0])}); process.exit(1);\n`);
+    writeFileSync(fake, `import fs from "node:fs"; const led = process.argv[process.argv.length - 1]; ` +
+      `fs.appendFileSync(led, ${JSON.stringify("EVIDENCE: " + planted[0] + "\n")}); ` +
+      `console.log(${JSON.stringify(planted.join("\n"))}); console.error(${JSON.stringify(planted[0])}); process.exit(1);\n`);
     const ledger = path.join(d, "ledger.md");
-    writeFileSync(ledger, planted.join("\n") + "\n");
+    const ledgerText = "- [x] G1: met in the cloud\n  EVIDENCE: automatic-evidence=v1; cwd=/cloud\n";
+    writeFileSync(ledger, ledgerText);
     const out = path.join(d, "out", "gate-check.txt");
     const child = await new Promise((resolve) => {
       const c = spawn(process.execPath, [process.argv[1], "--out", out, "--gate-check", fake, "--", ledger], { windowsHide: true });
@@ -111,12 +121,13 @@ async function control(o) {
       c.on("close", (code) => resolve({ code, t }));
     });
     const found = new Set();
-    const texts = [child.t, existsSync(out) ? readFileSync(out, "utf8") : "", readFileSync(ledger, "utf8")];
+    const texts = [child.t, existsSync(out) ? readFileSync(out, "utf8") : ""];
     const leaked = texts.some((t) => HYGIENE.test(t) || names.some((n) => t.includes(n)));
+    const ledgerSame = readFileSync(ledger, "utf8") === ledgerText && /^LEDGER UNCHANGED ledger\.md /m.test(texts[1]);
     const kept = texts[1].includes("C:\\Users\\Public\\x") && texts[1].includes("C:\\Users\\Default\\y");
     const redacted = (texts[1].match(/[A-Za-z]:[\\/]+Users[\\/]+USER\b/gi) || []).length >= 4;
-    if (!leaked && kept && redacted && child.code === 1 && /^GATE-CHECK REDACTED exit=1\b/m.test(child.t)) found.add("E_REDACTED");
-    else console.error(`control detail: leaked=${leaked} kept=${kept} redacted=${redacted} exit=${child.code}`);
+    if (!leaked && kept && redacted && ledgerSame && child.code === 1 && /^GATE-CHECK REDACTED exit=1\b/m.test(child.t)) found.add("E_REDACTED");
+    else console.error(`control detail: leaked=${leaked} kept=${kept} redacted=${redacted} ledgerSame=${ledgerSame} exit=${child.code}`);
     const want = (o["--must-flag"] || "").split(",").filter(Boolean);
     const missing = want.filter((c) => !found.has(c));
     if (!want.length || missing.length) { console.error(`FAIL: control did not raise ${missing.join(",") || "(no code named)"}`); return 1; }

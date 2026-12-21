@@ -5,7 +5,8 @@
 // usage: node vanilla-tags.mjs --vanilla <vanilla.json> --spec <proto011.yaml> --out <vanilla-tags.json>
 //          [--meta <vanilla.json.meta>]   (the lookup's sha256 must equal the meta's, LF-normalized)
 // prints VANILLA TAGS OK templateMenus=<n> taggedMenus=<n> shapes=<n> oursSeen=<n>/<n>
-// exits 1 (E_NO_TEMPLATES) when vanilla has no template menu, so the run sheet stops and asks.
+// exits 1 (E_NO_TEMPLATES) when vanilla has no template menu, so the run sheet stops and asks. --must-flag
+// (positive control): prints TAGS CONTROL FLAGGED E_NO_TEMPLATES only for such a lookup.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -51,5 +52,9 @@ const result = { format: "sktr-wp011-vanilla-tags/1", vanillaSha256: sha, counts
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(result, null, 1) + "\n");
 const c = v.counts || {};
+if (a.includes("--must-flag")) {
+  if (!(c.templateMenus > 0)) { console.log("TAGS CONTROL FLAGGED E_NO_TEMPLATES"); process.exit(0); }
+  console.error("FAIL control: a lookup with template menus"); process.exit(1);
+}
 if (!(c.templateMenus > 0)) { console.error(`E_NO_TEMPLATES: the lookup found no terminal menu with template items or texts (counts ${JSON.stringify(c)})`); process.exit(1); }
 console.log(`VANILLA TAGS OK templateMenus=${c.templateMenus} taggedMenus=${c.taggedMenus} shapes=${list.length} oursSeen=${seen.length}/${ours.length}`);

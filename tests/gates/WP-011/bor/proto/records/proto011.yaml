@@ -68,6 +68,7 @@ records:
       - {id: 1, text: "B <0> #<1.Value>", flags: [TemplateItem], displayText: "Entry <0>, number <1.Value> (tag B)."}
       - {id: 2, text: "Paged list (2 x 20)", action: submenu, submenu: SkTr_P011_TMLM_Page1}
       - {id: 3, text: "Dossier page", action: submenu, submenu: SkTr_P011_TMLM_Dossier}
+      - {id: 8, text: "Setup: give me the Frontier", displayText: "Close the terminal: the Frontier becomes your home ship and lands at New Atlantis (session D)."}
       - {id: 9, text: "End test session", displayText: "The session ends when you close the terminal."}
 
   - kind: TerminalMenu
@@ -173,6 +174,7 @@ records:
           - {name: GHours, type: object, value: SkTr_P011_G_Hours}
           - {name: GNum, type: object, value: SkTr_P011_G_Num}
           - {name: HoldMarker, type: object, value: SkTr_P011_HoldMarker}
+          - {name: HomeShipQuestId, type: int, value: 95394}
           - {name: LockerBase, type: object, value: SkTr_P011_Locker}
           - {name: LockerMarker, type: object, value: SkTr_P011_LockerMarker}
           - {name: LogName, type: string, value: SkTr_Harness011}

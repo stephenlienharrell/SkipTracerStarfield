@@ -19,7 +19,9 @@ for (const [cfg, fixture] of [["tests/gates/WP-011/bor/proto/records.config.json
   const r = spawnSync(py, ["tools/records/sktr_records.py", "--config", cfg, "plan", "--frozen", "--no-lock-write", "--out", out], { encoding: "utf8" });
   process.stdout.write(r.stdout);
   if (r.status !== 0 || !/lockChanged=false/.test(r.stdout)) { bad.push(`E_PLAN: ${cfg}: ${(r.stdout + r.stderr).trim().split("\n").pop()}`); continue; }
-  const norm = (t) => t.replace(/\r\n/g, "\n");
+  // the device items' vanilla bases are picked on bor (render-items.mjs; leaf-wp-011.2 B4/B4r check the pick), so
+  // copyFrom of the Weapon and Ingestible copies is left out of the comparison
+  const norm = (t) => JSON.stringify(JSON.parse(t), (k, v) => (v && typeof v === "object" && (v.kind === "Weapon" || v.kind === "Ingestible") ? { ...v, copyFrom: "(picked on bor)" } : v));
   if (norm(fs.readFileSync(out, "utf8")) !== norm(fs.readFileSync(fixture, "utf8"))) bad.push(`E_STALE: ${fixture} differs from a fresh plan of ${cfg}`);
 }
 fs.rmSync(tmp, { recursive: true, force: true });

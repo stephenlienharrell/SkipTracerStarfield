@@ -15,9 +15,9 @@
 //          --render <render-review.json> --out <answer.json> [--check]
 //   --check: the --out file exists and equals what these inputs give -> ANSWER CURRENT
 //   prints ANSWER RECORDED answer=<Yes|Partial|No> met=<n>/<n> notMet=<ids> notTested=<ids>
-// render-review.json: {"format":"sktr-wp011-render/1","reviewer":"<who>","verdict":"yes|no|partial",
-//   "shots":["<png name>",...],"notes":"..."}; reviewer and verdict are filled in by the person (or the Claude session)
-//   that looked at the screenshots on bor. A missing file or verdict "pending" counts as not tested.
+// render-review.json: the screenshot review (format in check-render-review.mjs), filled in by the person (or the
+//   Claude session) that looked at the S1 screenshots on bor. A missing file or verdict "pending" counts as not
+//   tested; "yes" counts only when every reviewed shot shows names and values.
 import fs from "node:fs";
 import path from "node:path";
 import { SCRIPTED, cycleVerdict, dFacts, entriesVerdict, papyrusErrors, parse, s1Facts, scenarioVerdict, unloadedVerdict } from "./session-lib.mjs";
@@ -60,7 +60,9 @@ if (f && f.done) {
   add("entries", "40 dynamic entries (pages of 20) and 4 dynamic body texts built before every open", "notTested", "no finished S1 session");
 }
 add("paging", "a person entered both pages of the list and the dossier", !dDone ? "notTested" : d.page1 && d.page2 && d.dossier ? "met" : "notMet", dDone ? `page1=${d.page1} page2=${d.page2} dossier=${d.dossier}` : "no finished session D");
-const rv = render && typeof render.verdict === "string" ? render.verdict.toLowerCase() : "pending";
+let rv = render && typeof render.verdict === "string" ? render.verdict.toLowerCase() : "pending";
+// a "yes" counts only when every reviewed shot shows names and values (check-render-review.mjs checks the rest)
+if (rv === "yes" && !((render.shots || []).length && render.shots.every((x) => x.listRows === "names" && x.bodyTags === "values"))) rv = "partial";
 add("render", "the entries and text tags render with names and numbers on screen (screenshot review)",
   rv === "yes" ? "met" : rv === "no" || rv === "partial" ? "notMet" : "notTested", render ? `reviewer=${render.reviewer || "-"} verdict=${rv} shots=${(render.shots || []).length}` : "no review");
 const cyc = [s1 ? cycleVerdict(s1) : null, dText ? cycleVerdict(parse(dText)) : null].filter(Boolean);

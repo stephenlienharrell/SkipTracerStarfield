@@ -71,6 +71,18 @@ class Shots(unittest.TestCase):
         text = "[t] SKTR|H011|shot|name=probe-copy-inplace seq=1\n[t] SKTR|H011|open|seq=2\n[t] SKTR|H011|shot|name=city-item_aid seq=3\n"
         self.assertEqual(w.shot_lines(text), ["probe-copy-inplace", "city-item_aid"])
 
+    def test_shot_command_passes_sktr_shot_checks(self):
+        import argparse
+        import sktr_shot
+        cmd = w.shot_cmd("city-item_aid")
+        self.assertEqual(Path(cmd[1]).name, "sktr_shot.py")
+        ns = argparse.Namespace(id=cmd[2], name=cmd[3], epoch=cmd[cmd.index("--epoch") + 1], build=None,
+                                out_root=tempfile.mkdtemp())
+        path = sktr_shot.target_path(ns)
+        self.assertEqual(path.name, "WP011-city-item_aid.png")
+        self.assertEqual(path.parent.name, "E1")
+        self.assertIn("--window", cmd)
+
     def test_watcher_ignores_an_old_log(self):
         d = Path(tempfile.mkdtemp())
         log = d / "u.log"

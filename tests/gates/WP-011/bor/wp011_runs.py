@@ -266,6 +266,12 @@ def shot_lines(text: str) -> list:
     return SHOT_RE.findall(text)
 
 
+def shot_cmd(name: str) -> list:
+    """One window capture (sktr_shot.py: line ID WP011, epoch E1 -> <dev root>\\evidence\\E1\\WP011-<name>.png)."""
+    return [sys.executable, str(REPO / "tools" / "pc" / "sktr_shot.py"), "WP011", name, "--epoch", "E1",
+            "--window", "Starfield.exe"]
+
+
 class ShotWatcher(threading.Thread):
     """Polls the harness user log while the game runs; captures the game window (no input, sktr_shot.py --window)
     once per new shot line. Records each capture's exit, path and hash, and keeps stderr (handbook: capture tools in
@@ -296,8 +302,7 @@ class ShotWatcher(threading.Thread):
             if self.fails >= 3:
                 self.shots.append({"name": name, "skipped": "3 failures in a row"})
                 continue
-            cmd = [sys.executable, str(REPO / "tools" / "pc" / "sktr_shot.py"), "WP011", name, "--epoch", "WP011",
-                   "--window", "Starfield.exe"]
+            cmd = shot_cmd(name)
             r = subprocess.run(cmd, cwd=str(REPO), capture_output=True, text=True, encoding="utf-8", errors="replace")
             m = re.search(r"([0-9a-f]{64})", r.stdout)
             self.shots.append({"name": name, "exit": r.returncode, "sha256": m.group(1) if m else None,

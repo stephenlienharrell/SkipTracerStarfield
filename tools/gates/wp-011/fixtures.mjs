@@ -41,7 +41,7 @@ function s1(mut = {}) {
   const n = mut.fewCycles ? 49 : 50;
   for (let i = 1; i <= 50; i++) { open("cycles", "item_aid"); L.push(T(`SKTR|H011|cycle|n=${i} opened=${i <= n} closed=${i <= n}`)); }
   if (!mut.noDone) L.push(T(`SKTR|DONE|H011|opens=${seq} closes=${seq} results=10 cycles=${n}/50 stuck=False`));
-  return L.join("\r\n") + "\r\n";
+  return L.join("\n") + "\n";
 }
 
 function d(mut = {}) {
@@ -61,17 +61,17 @@ function d(mut = {}) {
   for (const m of ["page1", "page2", "dossier", "home"]) L.push(T(`SKTR|H011|enter|seq=${seq} menu=${m} term=copy`));
   L.push(T(`SKTR|H011|itemrun|id=9 menu=home term=copy`)); close();
   L.push(T(`SKTR|DONE|H011D|opens=${seq} closes=${seq}`));
-  return L.join("\r\n") + "\r\n";
+  return L.join("\n") + "\n";
 }
 
-const papyrusGood = [T("SkTr_Proto011_Device SKTR|H011|init|weapon=1 aid=1"), T("warning: Property X on script Y attached to Z cannot be initialized because the script no longer contains that property")].join("\r\n") + "\r\n";
+const papyrusGood = [T("SkTr_Proto011_Device SKTR|H011|init|weapon=1 aid=1"), T("warning: Property X on script Y attached to Z cannot be initialized because the script no longer contains that property")].join("\n") + "\n";
 // the shape of a Papyrus error with its stack, as sktr_game.py keeps it (lines with sktr/error/warning; "stack:" is
 // dropped, the frames of our scripts stay); one vanilla error without our frames, which must not count
-const papyrusBad = papyrusGood + T("error: Cannot call AddDynamicMenuItem() on a None object, aborting function call") + "\r\n"
-  + "\t[SkTr_P011_Device (FD000C24)].SkTr_Proto011_Device.Rebuild() - \"SkTr_Proto011_Device.psc\" Line 362\r\n"
-  + "\t[SkTr_P011_Device (FD000C24)].SkTr_Proto011_Device.TryOpen() - \"SkTr_Proto011_Device.psc\" Line 290\r\n";
-const papyrusVanillaOnly = papyrusGood + T("error: Unable to bind script SomeVanillaScript to SomeRef because their base types do not match") + "\r\n"
-  + T("SkTr_Proto011_Device SKTR|H011|built|seq=1") + "\r\n";
+const papyrusBad = papyrusGood + T("error: Cannot call AddDynamicMenuItem() on a None object, aborting function call") + "\n"
+  + "\t[SkTr_P011_Device (FD000C24)].SkTr_Proto011_Device.Rebuild() - \"SkTr_Proto011_Device.psc\" Line 362\n"
+  + "\t[SkTr_P011_Device (FD000C24)].SkTr_Proto011_Device.TryOpen() - \"SkTr_Proto011_Device.psc\" Line 290\n";
+const papyrusVanillaOnly = papyrusGood + T("error: Unable to bind script SomeVanillaScript to SomeRef because their base types do not match") + "\n"
+  + T("SkTr_Proto011_Device SKTR|H011|built|seq=1") + "\n";
 
 const files = {
   "s1-good.log": s1(), "s1-no-device.log": s1({ noDevice: true }), "s1-no-done.log": s1({ noDone: true }),
@@ -83,8 +83,37 @@ const check = process.argv.includes("--check");
 let bad = 0;
 for (const [n, body] of Object.entries(files)) {
   const p = path.join(DIR, n);
-  if (check) { if (!fs.existsSync(p) || fs.readFileSync(p, "utf8") !== body) { console.error(`STALE ${p}`); bad++; } }
+  if (check) { if (!fs.existsSync(p) || fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n") !== body) { console.error(`STALE ${p}`); bad++; } }
   else { fs.mkdirSync(DIR, { recursive: true }); fs.writeFileSync(p, body); }
 }
 if (check) { if (bad) process.exit(1); console.log(`FIXTURES CURRENT files=${Object.keys(files).length}`); }
 else console.log(`FIXTURES WRITTEN files=${Object.keys(files).length}`);
+
+// A synthetic bor evidence folder (tests/gates/WP-011/fixtures/evidence-good/) on which every check-bor-evidence.mjs
+// mode passes, so the cloud gates show the checker can pass as well as refuse. Hashes are made up.
+const H = (c) => c.repeat(64);
+const ev = {
+  "vanilla.json.meta": JSON.stringify({ format: "sktr-wp011-vanilla-meta/1", exit: 0, sha256: H("a"), path: "scratch/WP011/vanilla.json" }) + "\n",
+  "vanilla.txt": "COMMAND=dotnet run ... vanilla\nEXIT=0\nVANILLA OK menus=900 templateMenus=12 taggedMenus=300 weapons=800 ingestibles=900 terminals=200 stringsOk=4000\n",
+  "vanilla-tags.json": JSON.stringify({ format: "sktr-wp011-vanilla-tags/1", vanillaSha256: H("a"), counts: { templateMenus: 12 } }) + "\n",
+  "build.json": JSON.stringify({ format: "sktr-wp011-build/1", plugins: { "SkTr_Proto_WP011.esm": { exit: 0, sha256: H("b") }, "SkTr_Proto_WP011_Auto.esm": { exit: 0, sha256: H("c") } } }) + "\n",
+  "build-proto.txt": "EXIT=0\nVERIFY OK records=37\nBUILD OK SkTr_Proto_WP011.esm\n",
+  "build-auto.txt": "EXIT=0\nVERIFY OK records=1\nBUILD OK SkTr_Proto_WP011_Auto.esm\n",
+  "render.txt": "EXIT=0\nRENDER OK tests/gates/WP-011/bor/proto/records/proto011-items.json\n",
+  "compile.json": JSON.stringify({ format: "sktr-wp011-compile/1", release_flag: false, scripts: { "SkTr_Proto011_Device.psc": { exit: 0, pex: H("d") }, "SkTr_Proto011_Auto.psc": { exit: 0, pex: H("e") } } }) + "\n",
+  "compile.txt": "COMMAND=PapyrusCompiler.exe SkTr_Proto011_Device.psc -f=Starfield_Papyrus_Flags.flg\nEXIT=0\n",
+  "deploy.json": JSON.stringify({ format: "sktr-wp011-deploy/1", mod: "SkTr-Proto-WP011", files: { "SkTr_Proto_WP011.esm": H("b"), "SkTr_Proto_WP011_Auto.esm": H("c"), "Scripts/SkTr_Proto011_Device.pex": H("d"), "Scripts/SkTr_Proto011_Auto.pex": H("e") } }) + "\n",
+  "s1/exit.txt": "EXIT_REASON=SELF\n", "s1/SkTr_Harness011.user.log": files["s1-good.log"], "run-s1-console.txt": "COMMAND=...\nEXIT=0\n",
+  "s1-shots.json": JSON.stringify({ format: "sktr-wp011-shots/1", shots: [{ name: "probe-copy-moveto", exit: 0, sha256: H("f") }] }) + "\n",
+  "d/exit.txt": "EXIT_REASON=SELF\n", "d/SkTr_Harness011.user.log": files["d-good.log"], "run-d-console.txt": "COMMAND=...\nEXIT=0\n",
+  "proto/SkTr_Proto_WP011.esm.sha256": `${H("b")}  SkTr_Proto_WP011.esm\n`, "proto/SkTr_Proto_WP011_Auto.esm.sha256": `${H("c")}  SkTr_Proto_WP011_Auto.esm\n`,
+};
+const EVD = "tests/gates/WP-011/fixtures/evidence-good";
+let evBad = 0;
+for (const [n, body] of Object.entries(ev)) {
+  const p = path.join(EVD, n);
+  if (check) { if (!fs.existsSync(p) || fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n") !== body) { console.error(`STALE ${p}`); evBad++; } }
+  else { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, body); }
+}
+if (check && evBad) process.exit(1);
+if (check) console.log(`EVIDENCE FIXTURE CURRENT files=${Object.keys(ev).length}`);

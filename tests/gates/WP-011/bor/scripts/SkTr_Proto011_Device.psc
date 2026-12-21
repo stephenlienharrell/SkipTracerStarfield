@@ -18,7 +18,8 @@ What it does:
   - auto mode (set by the WP-011 harness, plugin SkTr_Proto_WP011_Auto.esm): the harness names the terminal, the
     way and the scenario, uses an item, reads the result and closes the menu by one of the close probes;
     person mode (session D, no harness): the device tries the four combinations in a fixed order until one opens,
-    then watches for the close; menu item 9 "End test session" ends session D after the terminal closes.
+    then watches for the close; menu item 9 "End test session" ends session D after the terminal closes; menu item
+    8 makes the vanilla Frontier the home ship after the close (a coc start owns no ship; see GiveShip).
 It only logs facts; tools/gates/wp-011/check-session.mjs and check-partd.mjs decide. A failing check's word is never
 printed (tools/pc/sktr_game.py treats it as a harness failure). Lines (user log LogName and the Papyrus log):
   SKTR|H011|init|weapon=<n> aid=<n>
@@ -31,6 +32,7 @@ printed (tools/pc/sktr_game.py treats it as a harness failure). Lines (user log 
   SKTR|H011|menuevent|name=<menu name> opening=<bool>
   SKTR|H011|itemrun|id=<n> menu=<m> term=<t>
   SKTR|H011|close|seq=<n> how=<disable|movehome|reactivate|person> closed=<bool> ms=<n>
+  SKTR|H011|ship|given=<bool> waited=<s> ship=<ref>  (session D: menu item 8 "Setup: give me the Frontier")
   SKTR|DONE|H011D|opens=<n> closes=<n>        (session D only, after "End test session" and the close)}
 
 Form Property DeviceAid Auto Const
@@ -52,6 +54,8 @@ Faction Property F09 Auto Const
 GlobalVariable Property GHours Auto Const
 GlobalVariable Property GNum Auto Const
 ObjectReference Property HoldMarker Auto Const
+Int Property HomeShipQuestId = 95394 Auto Const
+{local FormID of the vanilla quest SQ_PlayerShip in Starfield.esm: QUST 000174A2 = 95394 (WP-005, WP-006)}
 ActorBase Property LockerBase Auto Const
 ObjectReference Property LockerMarker Auto Const
 String Property LogName = "SkTr_Harness011" Auto Const
@@ -76,6 +80,7 @@ Int Property CLOSE_MOVEHOME = 2 AutoReadOnly
 Int Property CLOSE_REACTIVATE = 3 AutoReadOnly
 Int Property TIMER_PROBE = 11 AutoReadOnly
 Int Property ITEM_END = 9 AutoReadOnly
+Int Property ITEM_SHIP = 8 AutoReadOnly
 
 ; auto mode: set by the harness
 Bool bAuto = False
@@ -95,6 +100,7 @@ Int iOpens = 0
 Int iCloses = 0
 Bool bTimerFired = False
 Bool bEndRequested = False
+Bool bShipRequested = False
 Bool bWatching = False
 Bool bMovedOut = False
 Bool bWeaponOut = False
@@ -241,6 +247,10 @@ Function WatchClose(Int aiSeq)
 	Line("SKTR|H011|close|seq=" + aiSeq + " how=person closed=" + !open + " ms=" + ((waited * 1000.0) as Int))
 	AfterClose()
 	bWatching = False
+	If bShipRequested
+		bShipRequested = False
+		GiveShip()
+	EndIf
 	If bEndRequested
 		Line("SKTR|DONE|H011D|opens=" + iOpens + " closes=" + iCloses)
 		Utility.Wait(1.0)
@@ -486,6 +496,8 @@ Event ObjectReference.OnTerminalMenuItemRun(ObjectReference akSender, Int auiMen
 	Line("SKTR|H011|itemrun|id=" + auiMenuItemID + " menu=" + MenuName(akTerminalBase) + " term=" + RefName(akTerminalRef))
 	If auiMenuItemID == ITEM_END && akTerminalBase == MenuHome
 		bEndRequested = True
+	ElseIf auiMenuItemID == ITEM_SHIP && akTerminalBase == MenuHome
+		bShipRequested = True
 	EndIf
 EndEvent
 
@@ -513,6 +525,45 @@ String Function RefName(ObjectReference akRef)
 		Return "bare"
 	EndIf
 	Return "other"
+EndFunction
+
+; ---------------------------------------------------------------- session D setup: a home ship on a coc start
+
+; Session D starts with coc (no MQ101), so the player owns no ship; the pilot-seat and space openings need one. The
+; same steps as the WP-006 harness's GiveShip (proven on bor, WP-006 b19: homeship-given PASS, the Frontier
+; 0003F7E8): SQ_PlayerShip.ResetHomeShip(Frontier_ModularREF), then debugMovePlayerShip to the New Atlantis landing
+; marker (vanilla SQ_PlayerShipScript.psc 455-469, 1209-1223, 1244-1249; MQ101Script.psc 144-145). Logs
+;   SKTR|H011|ship|given=<bool> waited=<s> ship=<ref>
+Function GiveShip()
+	If Game.GetPlayerHomeSpaceShip() != None
+		Line("SKTR|H011|ship|given=true waited=0 ship=" + Game.GetPlayerHomeSpaceShip() + " already=true")
+		Return
+	EndIf
+	SQ_PlayerShipScript sq = Game.GetFormFromFile(HomeShipQuestId, "Starfield.esm") as SQ_PlayerShipScript
+	If sq == None
+		Line("SKTR|H011|ship|given=false waited=0 ship=none quest=none")
+		Return
+	EndIf
+	SpaceshipReference frontier = sq.Frontier_ModularREF as SpaceshipReference
+	ObjectReference marker = sq.NewAtlantisShipLandingMarker
+	If frontier == None
+		Line("SKTR|H011|ship|given=false waited=0 ship=none frontier=none")
+		Return
+	EndIf
+	sq.ResetHomeShip(frontier)
+	Float waited = 0.0
+	While Game.GetPlayerHomeSpaceShip() != frontier && waited < 20.0
+		Utility.Wait(1.0)
+		waited += 1.0
+	EndWhile
+	If marker != None
+		sq.debugMovePlayerShip(frontier, marker)
+		If Game.GetPlayerHomeSpaceShip() != frontier
+			sq.ResetHomeShip(frontier)
+			Utility.Wait(5.0)
+		EndIf
+	EndIf
+	Line("SKTR|H011|ship|given=" + (Game.GetPlayerHomeSpaceShip() == frontier) + " waited=" + waited + " ship=" + Game.GetPlayerHomeSpaceShip())
 EndFunction
 
 ; ---------------------------------------------------------------- capture helpers (the harness's capture scenario)

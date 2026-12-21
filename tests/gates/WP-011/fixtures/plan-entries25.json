@@ -192,6 +192,15 @@
      "submenu": "000C11:SkTr_Proto_WP011.esp"
     },
     {
+     "id": 8,
+     "text": "Setup: give me the Frontier",
+     "shortText": null,
+     "flags": [],
+     "action": "displayText",
+     "displayText": "Close the terminal: the Frontier becomes your home ship and lands at New Atlantis (session D).",
+     "submenu": null
+    },
+    {
      "id": 9,
      "text": "End test session",
      "shortText": null,
@@ -710,6 +719,11 @@
        "name": "HoldMarker",
        "type": "object",
        "value": "000C20:SkTr_Proto_WP011.esp"
+      },
+      {
+       "name": "HomeShipQuestId",
+       "type": "int",
+       "value": 95394
       },
       {
        "name": "LockerBase",

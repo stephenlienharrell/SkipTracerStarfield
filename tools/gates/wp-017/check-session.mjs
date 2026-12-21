@@ -58,6 +58,23 @@ if (has("--controls")) {
     if (!ok) fails.push(`no-DONE ${s} not flagged`);
   }
   out.push("nodone=flagged");
+  // bor b22: the game logs a literal in the case it first met anywhere. The good logs with their word values folded
+  // to other cases must pass every part; a folded S1 log with one genuinely wrong value (result=Plazed) must be
+  // flagged in exactly its part.
+  const fold = (t) => t.replace(/board\|ta\|/g, "board|TA|").replace(/board=key/g, "board=Key").replace(/when=registered/g, "when=Registered")
+    .replace(/when=afterload/g, "when=AfterLoad").replace(/result=placed/g, "result=Placed").replace(/result=kept/g, "result=KEPT")
+    .replace(/phase=fresh/g, "phase=Fresh").replace(/phase=loaded/g, "phase=Loaded").replace(/cell=hq/g, "cell=HQ").replace(/SKTR\|SHOT\|poster_front/g, "SKTR|SHOT|Poster_Front");
+  for (const s of ["s1", "s2", "s3"]) {
+    const t = fold(good[s]);
+    if (t === good[s]) fails.push(`casefold ${s}: nothing folded`);
+    const bad = run(t, s, PARTS[s]).filter((r) => r.findings.length);
+    if (bad.length) fails.push(`casefold-${s}: ${bad.map((r) => r.part + ": " + r.findings.join("; ")).join(" | ")}`);
+  }
+  out.push("casefold=pass");
+  const wrong = fold(good.s1).replace(/tag=hq slot=0 result=Placed/, "tag=hq slot=0 result=Plazed");
+  const wf = run(wrong, "s1", PARTS.s1).filter((r) => r.findings.length).map((r) => r.part);
+  if (wrong === fold(good.s1) || wf.join() !== "place") fails.push(`casefold wrong token flagged in [${wf.join(",")}], want exactly place`);
+  out.push(`casefold-wrong=${wf.join(",") || "none"}`);
   finish(fails, "SESSION CONTROLS " + out.join(" "));
 } else {
   const s = opt("--session", "s1");

@@ -1,6 +1,7 @@
 // WP-017: parse and judge the harness user log (tests/gates/WP-017/bor/proto/SkTr_Proto017.psc; line formats in
 // docs/parts/WP-017/prototype.md "Log lines"). The harness prints facts; every decision is here. Word compares ignore
-// case (the game prints Papyrus Bools as True/False).
+// case (the game prints Papyrus Bools as True/False, and logs every string literal in the case it first met anywhere
+// in the Papyrus VM, "ref" as "Ref", bor b22): each log line is lower-cased before it is read.
 export const TAGS = ["ready", "forms", "poster", "posterboard", "reg", "board", "place", "placecount", "keydisplay",
   "anchoroff", "cyclecheck", "cycle", "slot", "probe", "move", "skip", "save"];
 // parts by session: s1 = fresh start, plugins A then B; s2 = the S1 save loaded; s3 = fresh start, B then A.
@@ -19,13 +20,13 @@ const isNone = (v) => v === undefined || /^none$/i.test(v);
 export function parseLog(text) {
   const ev = { start: null, done: null, lines: [], shots: [] };
   for (const raw of text.split(/\r?\n/)) {
-    const line = raw.replace(/^\[[^\]]*\]\s*/, "");
+    const line = raw.replace(/^\[[^\]]*\]\s*/, "").toLowerCase();
     let m;
-    if ((m = /SKTR\|P017\|START (.*)$/.exec(line))) { ev.start = kv(m[1]); continue; }
-    if ((m = /SKTR\|DONE\|P017\|(.*)$/.exec(line))) { ev.done = kv(m[1]); continue; }
-    if ((m = /SKTR\|SHOT\|(\S+)/.exec(line))) { ev.shots.push(m[1]); continue; }
-    if ((m = /SKTR\|P017\|board\|(\w+)\|(.*)$/.exec(line))) { ev.lines.push({ ...kv(m[2]), _t: "board", board: m[1], skipped: /skipped/.test(m[2]) }); continue; }
-    if ((m = /SKTR\|P017\|(\w+)\|(.*)$/.exec(line))) ev.lines.push({ ...kv(m[2]), _t: m[1] });
+    if ((m = /sktr\|p017\|start (.*)$/.exec(line))) { ev.start = kv(m[1]); continue; }
+    if ((m = /sktr\|done\|p017\|(.*)$/.exec(line))) { ev.done = kv(m[1]); continue; }
+    if ((m = /sktr\|shot\|(\S+)/.exec(line))) { ev.shots.push(m[1]); continue; }
+    if ((m = /sktr\|p017\|board\|(\w+)\|(.*)$/.exec(line))) { ev.lines.push({ ...kv(m[2]), _t: "board", board: m[1], skipped: /skipped/.test(m[2]) }); continue; }
+    if ((m = /sktr\|p017\|(\w+)\|(.*)$/.exec(line))) ev.lines.push({ ...kv(m[2]), _t: m[1] });
   }
   return ev;
 }

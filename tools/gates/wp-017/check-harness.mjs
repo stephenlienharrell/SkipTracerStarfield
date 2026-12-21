@@ -14,6 +14,8 @@
 //                Register adds to MissionTypes and missionQuests; BoardTest calls ResetMissions
 //   E_INIT       one-time setup in OnQuestInit (no OnInit), arrays new X[n] with n <= 128
 //   E_LENGTH     no variable or property named Length
+//   E_METRES     no offset of 100 or more in a MoveTo/PlaceAtMe/PlaceActorAtMe/PlaceSlot/MovePlayer line: Starfield
+//                positions are metres, not Skyrim units (bor b22, WP-016/WP-018)
 //   E_TAGS       every SKTR|P017|<tag>| line tag of the script is one the session checker reads (session-lib TAGS)
 //                and every TAGS entry is printed; docs/parts/WP-017/prototype.md "Log lines" names each
 // (default) -> "HARNESS STATIC OK tags=<n> shots=<n>"
@@ -66,6 +68,10 @@ export function judgeHarness(text, docText) {
   if (!/new \w+\[\d+\]/.test(body("OnQuestInit"))) add("E_INIT", "OnQuestInit does not create the slot arrays");
   for (const m of masked.matchAll(/new \w+\[(\d+)\]/g)) if (Number(m[1]) > 128) add("E_INIT", `array of ${m[1]} > 128`);
   if (/^\s*[A-Za-z0-9_:]+(?:\[\])?\s+(?:Property\s+)?Length\b/im.test(masked)) add("E_LENGTH", "a variable or property named Length");
+  for (const ln of code.split("\n").filter((l) => /\b(MoveTo|PlaceAtMe|PlaceActorAtMe|PlaceSlot|MovePlayer)\(/.test(l))) {
+    const big = [...ln.matchAll(/(?<![\w.])(\d+\.\d+)/g)].map((m) => Number(m[1])).filter((n) => n >= 100);
+    if (big.length) add("E_METRES", `offset ${big[0]} is not metres: ${ln.trim().slice(0, 80)}`);
+  }
   const tags = new Set([...code.matchAll(/"SKTR\|P017\|(\w+)\|/g)].map((m) => m[1]));
   for (const t of tags) if (!TAGS.includes(t)) add("E_TAGS", `line tag ${t} is not read by the session checker`);
   for (const t of TAGS) if (!tags.has(t)) add("E_TAGS", `the session checker reads ${t}, which the harness never prints`);

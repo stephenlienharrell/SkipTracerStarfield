@@ -2,12 +2,14 @@
 // judges shared by check-session.mjs, record-answer.mjs and make-fixtures.mjs.
 //
 // Words are compared without case: the game prints Papyrus Bools as true/false and folds equal string literals to one
-// case (handbook b10/b13: "init" logged as "Init", same=Yes). A value that is empty in the game ("stamp=" before a run)
-// is missing here and reads as "".
+// case (handbook b10/b13: "init" logged as "Init", same=Yes; b22: the tag "Quick" logged as QUICK on 138 lines and as
+// Quick on 20, which broke the quick block's lookups). So line types, field names, tags (also in the index keys),
+// phases and word values are all compared lower-cased. A value that is empty in the game ("stamp=" before a run) is
+// missing here and reads as "".
 
 export const STOP_TIMEOUT = 10.0; // the harness StopTimeout property (proto201.yaml)
 
-const kvOf = (s) => Object.fromEntries([...s.matchAll(/(\w+)=((?:\[[^\]]*\])|\S+)/g)].map((m) => [m[1], m[2]]));
+const kvOf = (s) => Object.fromEntries([...s.matchAll(/(\w+)=((?:\[[^\]]*\])|\S+)/g)].map((m) => [m[1].toLowerCase(), m[2]]));
 export const low = (v) => (typeof v === "string" ? v.toLowerCase() : "");
 export const yes = (v) => low(v) === "true";
 export const isNone = (v) => v === undefined || low(v) === "none" || v === "";
@@ -37,11 +39,11 @@ export function parseLog(text) {
       pending = [];
       ev.segments.push(cur);
       if (type === "quick") ev.quick[kv.k] = { line: kv, seg: cur };
-      else ev.cyc[`${kv.tag}#${kv.k}#start`] = kv;
+      else ev.cyc[low(`${kv.tag}#${kv.k}#start`)] = kv;
       continue;
     }
-    if (type === "cyc") { ev.cyc[`${kv.tag}#${kv.k}#${low(kv.phase)}`] = kv; continue; }
-    if (type === "obs") { ev.obs[`${kv.tag}#${kv.k}#${low(kv.phase)}`] = kv; continue; }
+    if (type === "cyc") { ev.cyc[low(`${kv.tag}#${kv.k}#${low(kv.phase)}`)] = kv; continue; }
+    if (type === "obs") { ev.obs[low(`${kv.tag}#${kv.k}#${low(kv.phase)}`)] = kv; continue; }
     if (type === "forced") { ev.forced[low(kv.case)] = kv; continue; }
     if (cur) cur.after.push(e);
   }
@@ -49,7 +51,7 @@ export function parseLog(text) {
 }
 
 /** The segments of one tag and k (the quick block may have a quick segment and a recovery start). */
-export const segs = (ev, tag, k) => ev.segments.filter((s) => s.tag === tag && s.k === k);
+export const segs = (ev, tag, k) => ev.segments.filter((s) => low(s.tag) === low(tag) && s.k === k);
 const firstSeg = (ev, tag, k, type = "cyc") => segs(ev, tag, k).find((s) => s.type === type);
 const reqOf = (seg) => (seg ? [...seg.opening].reverse().find((e) => e.type === "req") : null);
 
@@ -60,8 +62,8 @@ export function judgeRaw(ev, cycles) {
   for (let k = 1; k <= cycles; k++) {
     const seg = firstSeg(ev, "Raw", k);
     const init = seg ? seg.opening.find((e) => e.type === "init" && low(e.kv.tag) === "raw") : null;
-    const start = ev.cyc[`Raw#${k}#start`], stop = ev.cyc[`Raw#${k}#stop`];
-    const run = ev.obs[`Raw#${k}#run`], s0 = ev.obs[`Raw#${k}#stopped0`], s1 = ev.obs[`Raw#${k}#stopped1`];
+    const start = ev.cyc[low(`Raw#${k}#start`)], stop = ev.cyc[low(`Raw#${k}#stop`)];
+    const run = ev.obs[low(`Raw#${k}#run`)], s0 = ev.obs[low(`Raw#${k}#stopped0`)], s1 = ev.obs[low(`Raw#${k}#stopped1`)];
     const missing = [["start", start], ["init", init], ["run", run], ["stop", stop], ["stopped0", s0], ["stopped1", s1]].filter(([, v]) => !v).map(([n]) => n);
     const row = { k, complete: missing.length === 0, missing };
     if (row.complete) {
@@ -95,13 +97,17 @@ export function judgeRaw(ev, cycles) {
 export function judgeRoutineCycle(ev, tag, k, questTag, { stopPhases = true } = {}) {
   const r = [];
   const seg = firstSeg(ev, tag, k);
-  const start = ev.cyc[`${tag}#${k}#start`];
+  const start = ev.cyc[low(`${tag}#${k}#start`)];
   const req = reqOf(seg);
   if (!seg || !start) return ["no start line"];
   if (!req) r.push("no req line before the start");
   const token = req ? num(req.kv.run) : NaN;
   if (!yes(start.ok)) r.push(`Start() returned ${start.ok}`);
   if (!yes(start.noted)) r.push("the quest did not report its setup before StartTimeout");
+  // b22: Start() right after Stop() is accepted while the quest is still stopping, and 5 of 20 such starts were not set
+  // up for the new request, so the routine must see IsStopped() before it calls Start() (the director waits at most
+  // StopTimeout; a wait that ran out means it started a quest that had not stopped)
+  if (num(start.waitedstop) >= STOP_TIMEOUT) r.push(`Start() before the quest had stopped (waited ${start.waitedstop} s)`);
   if (low(start.result) !== "ok") r.push(`setup result ${start.result || "(empty)"}`);
   if (num(start.run) !== token) r.push(`run token ${start.run} is not the request's ${token}`);
   const own = seg.opening.filter((e) => low(e.kv.tag) === low(questTag));
@@ -109,7 +115,7 @@ export function judgeRoutineCycle(ev, tag, k, questTag, { stopPhases = true } = 
   if (ri < 0) r.push("no ResetState line");
   if (si < 0) r.push("no setup line for this run");
   else if (ri > si) r.push("ResetState did not come first");
-  const run = ev.obs[`${tag}#${k}#run`];
+  const run = ev.obs[low(`${tag}#${k}#run`)];
   if (!run) r.push("no run observation");
   else {
     if (!yes(run.running) || !yes(run.ready)) r.push(`not running and set up (running=${run.running} ready=${run.ready})`);
@@ -123,7 +129,7 @@ export function judgeRoutineCycle(ev, tag, k, questTag, { stopPhases = true } = 
     else if (num(run.pings) - num(start.pings) !== 1) r.push(`one ping was handled ${num(run.pings) - num(start.pings)} times`);
   }
   if (!stopPhases) return r;
-  const stopping = ev.obs[`${tag}#${k}#stopping`], s0 = ev.obs[`${tag}#${k}#stopped0`], s1 = ev.obs[`${tag}#${k}#stopped1`];
+  const stopping = ev.obs[low(`${tag}#${k}#stopping`)], s0 = ev.obs[low(`${tag}#${k}#stopped0`)], s1 = ev.obs[low(`${tag}#${k}#stopped1`)];
   if (!stopping || !s0 || !s1) { r.push("missing a stop observation"); return r; }
   if (run && num(stopping.pings) !== num(run.pings)) r.push("a ping was handled after the cleanup request");
   if (!yes(s0.stopped)) r.push(`not stopped within ${STOP_TIMEOUT} s`);
@@ -150,7 +156,7 @@ export function judgeQuick(ev, cycles) {
     const q = ev.quick[k];
     if (!q) { rows.push({ k, complete: false }); continue; }
     const req = reqOf(q.seg);
-    const after = ev.obs[`Quick#${k}#after`];
+    const after = ev.obs[low(`Quick#${k}#after`)];
     const token = req ? num(req.kv.run) : NaN;
     const setUp = after && yes(after.running) && yes(after.ready) && num(after.run) === token;
     rows.push({ k, complete: !!after, ok: yes(q.line.ok), stoppingBefore: yes(q.line.stopping_before),
@@ -165,7 +171,7 @@ export function judgePair(ev, cycles) {
     const tag = j % 2 ? "PairA" : "PairB";
     out.push({ j, tag, reasons: judgeRoutineCycle(ev, tag, j, j % 2 ? "EncA" : "EncB", { stopPhases: false }) });
   }
-  const endA = ev.obs[`PairA#${cycles + 1}#end`], endB = ev.obs[`PairB#${cycles + 1}#end`];
+  const endA = ev.obs[low(`PairA#${cycles + 1}#end`)], endB = ev.obs[low(`PairB#${cycles + 1}#end`)];
   const ends = [endA, endB].every((e) => e && yes(e.stopped) && isNone(e.hold) && isNone(e.spot));
   return { cycles: out, ends };
 }
@@ -183,7 +189,7 @@ export function judgeForced(ev) {
     const own = seg ? seg.opening.concat(seg.after).filter((e) => low(e.kv.tag) === low(questTag)) : [];
     if (!own.some((e) => e.type === "setup" && low(e.kv.result) === c)) r.push(`no setup line with result=${c}`);
     if (own.some((e) => e.type === "setup" && low(e.kv.result) === "ok")) r.push("the skipped quest also set itself up");
-    const s0 = ev.obs[`${tag}#${k}#skip0`], s1 = ev.obs[`${tag}#${k}#skip1`];
+    const s0 = ev.obs[low(`${tag}#${k}#skip0`)], s1 = ev.obs[low(`${tag}#${k}#skip1`)];
     if (!s0 || !s1) r.push("missing a skip observation");
     else {
       if (!yes(s0.stopped) || yes(s0.running)) r.push(`orphan: the skipped quest did not stop (running=${s0.running} stopped=${s0.stopped})`);
@@ -194,7 +200,7 @@ export function judgeForced(ev) {
       if (num(s1.ticks) !== num(s0.ticks)) r.push("the skipped quest's timer ticked");
     }
     if (c === "busy") {
-      const h = ev.obs["ForcedA#1#holder"];
+      const h = ev.obs[low("ForcedA#1#holder")];
       if (!h || !yes(h.running) || !yes(h.ready) || isNone(h.hold)) r.push("the holder (EncA) was disturbed by the skipped start");
     }
     res[c] = r;
@@ -202,7 +208,7 @@ export function judgeForced(ev) {
   const after = [];
   const fa = ev.forced.after;
   if (!fa || !yes(fa.ok) || low(fa.result) !== "ok") after.push(`the normal start after the skips: ok=${fa && fa.ok} result=${fa && fa.result}`);
-  const run = ev.obs["ForcedA#4#run"], s0 = ev.obs["ForcedA#4#stopped0"];
+  const run = ev.obs[low("ForcedA#4#run")], s0 = ev.obs[low("ForcedA#4#stopped0")];
   if (!run || !yes(run.running) || !yes(run.ready)) after.push("not running and set up after the normal start");
   if (!s0 || !yes(s0.stopped)) after.push("not stopped after its cleanup");
   res.after = after;
@@ -260,7 +266,7 @@ export function table(s) {
     `| Timer (StartTimer, re-armed in OnTimer) | still ticking after the stop: ${frac(count(s.rc, (r) => r.timerAfterStop), n)} | ticking after the start: ${frac(count(s.rc, (r) => r.ticking), n)} | ticked after the stop: ${has("timer ticked after")}; did not tick: ${has("did not tick")}; stale events during a run: ${has("stale events")} |`,
     `| Remote registration (Beacon.OnStageSet) | a ping is still handled after the stop: ${frac(count(regKnown, (r) => r.regAfterStop), regKnown.length)} (pings the control saw) | handled per ping after the restart: once ${count(delivered, (r) => r.deliveries === 1)}, twice or more ${count(delivered, (r) => r.deliveries >= 2)}, never ${count(delivered, (r) => r.deliveries === 0)} (of ${delivered.length}) | handled after the cleanup request or the stop: ${has("handled after")}; not once per ping: ${has("one ping was handled")} |`,
     `| Reference alias | still filled after the stop: ${frac(count(s.rc, (r) => r.aliasAfterStop === "kept"), n)} | still filled when OnQuestInit ran: ${frac(count(s.after, (r) => r.aliasAtInit === "kept"), a)} | filled after the stop: ${has("still filled")}; wrong or empty in a run: ${has("alias Hold") + has("alias Spot")} |`,
-    `| Scene (timer-only, 3600 s) | still playing after the stop: ${frac(count(s.rc, (r) => r.sceneAfterStop), n)} | playing after the start: ${frac(count(s.rc, (r) => r.scenePlaying), n)} | not playing in a run: ${has("scene is not playing")}; playing after the stop: ${has("scene: still playing")} |`,
+    `| Scene (one actor, one timer action, 3600 s) | still playing after the stop: ${frac(count(s.rc, (r) => r.sceneAfterStop), n)} | playing after the start: ${frac(count(s.rc, (r) => r.scenePlaying), n)} | not playing in a run: ${has("scene is not playing")}; playing after the stop: ${has("scene: still playing")} |`,
     `| Start() right after Stop() (quick, ${qc.length} cycles) | IsStopping right after Stop(): ${frac(count(qc, (q) => q.stoppingBefore), qc.length)}; already stopped: ${frac(count(qc, (q) => q.stoppedBefore), qc.length)} | refused (false): ${count(qc, (q) => q.category === "refused")}; accepted and set up: ${count(qc, (q) => q.category === "set up")}; accepted but not set up for the new request: ${count(qc, (q) => q.category === "accepted, not set up")} | the routine waits for IsStopped() before Start() |`,
   ];
 }

@@ -2,7 +2,8 @@
 // WP-201 leaf-wp-201.1: the test plugin spec, the two scripts and the committed fragments agree, and the quest script
 // holds the start routine WP-201 names (static; the bor session shows it at run time).
 //   spec:     five test quests (Raw, Routine, Quick, EncA, EncB), each with script SkTr_Proto201_Life, alias 0 (Hold),
-//             one timer-only scene named by its TheScene property, Beacon and Director set; Raw has Routine=false and no
+//             alias 2 (<Tag>_Actor, the player: forced reference 000014:Starfield.esm), one timer scene named by its
+//             TheScene property whose one actor is alias 2 and whose timer actions are bound to it (b22 shape fix), Beacon and Director set; Raw has Routine=false and no
 //             stages; the other four Routine=true, alias 1 (Spot) and stages 0 RunOnStart OnStartup(), 900 OnCleanup(),
 //             1000 RunOnStop OnShutdown(); EncA and EncB name each other in Other; the beacon has stages 1..PingStages;
 //             PingStages covers every ping the harness sends (2 per raw cycle, 3 per routine cycle, 1 per pair cycle,
@@ -17,7 +18,7 @@
 //             string holds the word fail (sktr_game.py would count the line as a harness failure);
 //   fragments: the committed Fragments/Quests/*.psc equal what the generator emits for the spec's plan.
 // Prints HARNESS STATIC OK quests=<n> pings=<needed>/<stages>. --control <name> first breaks one thing in memory
-// (no-reset, no-unregister, watchdog-stop, no-guard) and must then be flagged: prints HARNESS CONTROL FLAGGED <name>.
+// (no-reset, no-unregister, watchdog-stop, no-guard, scene-no-actor) and must then be flagged: prints HARNESS CONTROL FLAGGED <name>.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -41,7 +42,7 @@ if (control === "no-reset") life = life.replace(/(Function OnStartup\(\)\n[^]*?)
 else if (control === "no-unregister") life = life.replace("\tUnregisterForAllEvents()\n", "");
 else if (control === "watchdog-stop") harness = harness.replace("\t\tq.SetStage(STAGE_CLEANUP)\n", "\t\tq.Stop()\n");
 else if (control === "no-guard") life = life.replace("\tIf !IsRunning() || !bReady\n\t\tiIgnored += 1", "\tIf False\n\t\tiIgnored += 1");
-else if (control) { console.error(`FAIL unknown --control ${control}`); process.exit(2); }
+else if (control && control !== "scene-no-actor") { console.error(`FAIL unknown --control ${control}`); process.exit(2); }
 
 // ---------------------------------------------------------------- the spec (one YAML parse through the venv-free PyYAML check)
 const py = spawnSync("python3", ["-c", "import json,sys,yaml; print(json.dumps([yaml.safe_load(open(f, encoding='utf-8')) for f in sys.argv[1:]]))",
@@ -49,6 +50,7 @@ const py = spawnSync("python3", ["-c", "import json,sys,yaml; print(json.dumps([
 if (py.status !== 0) { console.error("FAIL cannot read the spec: " + py.stderr); process.exit(1); }
 const [spec, beacon] = JSON.parse(py.stdout);
 const quests = Object.fromEntries(spec.records.map((r) => [r.editorId, r]));
+if (control === "scene-no-actor") for (const sc of quests.SkTr_Proto201_Routine.scenes || []) delete sc.actors; // the b22 timer-only shape
 const props = (q, script) => Object.fromEntries(((q.scripts || []).find((s) => s.name === script) || { properties: [] }).properties.map((p) => [p.name, p]));
 const TESTS = ["Raw", "Routine", "Quick", "EncA", "EncB"];
 for (const t of TESTS) {
@@ -63,9 +65,17 @@ for (const t of TESTS) {
   if (p.Director && p.Director.value !== "SkTr_Proto201_Harness") flag(`${t}: Director is not the harness quest`);
   const scenes = q.scenes || [];
   if (scenes.length !== 1 || !p.TheScene || p.TheScene.value !== scenes[0].editorId) flag(`${t}: one scene, named by TheScene`);
-  else if (!(scenes[0].actions || []).every((a) => a.type === "timer")) flag(`${t}: the scene must be timer-only`);
+  else {
+    const sc = scenes[0], actor = (q.aliases || []).find((a) => a.id === 2);
+    if (!(sc.actions || []).every((a) => a.type === "timer")) flag(`${t}: the scene's actions must be timers`);
+    if (!actor || actor.forcedReference !== "000014:Starfield.esm") flag(`${t}: alias 2 must be the player (forcedReference 000014:Starfield.esm)`);
+    else {
+      if ((sc.actors || []).length !== 1 || sc.actors[0].alias !== actor.name) flag(`${t}: the scene's one actor must be alias 2 (${actor.name})`);
+      if (!(sc.actions || []).every((a) => a.alias === actor.name)) flag(`${t}: every timer action must be bound to the actor alias`);
+    }
+  }
   const ids = (q.aliases || []).map((a) => a.id).join(",");
-  if (ids !== (routine ? "0,1" : "0")) flag(`${t}: aliases ${ids}, want ${routine ? "0,1" : "0"}`);
+  if (ids !== (routine ? "0,1,2" : "0,2")) flag(`${t}: aliases ${ids}, want ${routine ? "0,1,2" : "0,2"}`);
   const st = (q.stages || []).map((s) => `${s.index}:${(s.flags || []).join("+")}:${s.fragment || ""}`).join(" ");
   const wantSt = routine ? "0:RunOnStart:OnStartup() 900::OnCleanup() 1000:RunOnStop:OnShutdown()" : "";
   if (st !== wantSt) flag(`${t}: stages "${st}", want "${wantSt}"`);

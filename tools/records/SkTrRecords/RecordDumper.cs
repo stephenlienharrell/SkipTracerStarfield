@@ -209,7 +209,7 @@ public static class RecordDumper
         _ => new JsonObject { ["type"] = "unsupported:" + a.GetType().Name.Replace("BinaryOverlay", "") },
     };
 
-    // WP-201: timer-only scenes, in the plan's shape (RecordWriter.WriteScene). Any other action type is dumped by its
+    // WP-201: timer scenes (actors, phases with WNAM, timer actions with ALID and FNAM), in the plan's shape (RecordWriter.WriteScene). Any other action type is dumped by its
     // type name so the diff check flags it.
     static JsonObject DumpScene(ISceneGetter s)
     {
@@ -217,7 +217,12 @@ public static class RecordDumper
         o["quest"] = Link(s.Quest);
         o["flags"] = Plan.FlagNames(s.Flags ?? 0);
         var phases = new JsonArray();
-        foreach (var p in s.Phases ?? Enumerable.Empty<IScenePhaseGetter>()) phases.Add(new JsonObject { ["name"] = p.Name });
+        var actors = new JsonArray();
+        foreach (var a in s.Actors ?? Enumerable.Empty<ISceneActorGetter>())
+            actors.Add(new JsonObject { ["alias"] = a.ID, ["flags"] = Plan.FlagNames(a.Flags), ["behaviorFlags"] = Plan.FlagNames(a.BehaviorFlags) });
+        o["actors"] = actors;
+        foreach (var p in s.Phases ?? Enumerable.Empty<IScenePhaseGetter>())
+            phases.Add(new JsonObject { ["name"] = p.Name, ["editorWidth"] = p.EditorWidth is uint ew ? (JsonNode)ew : null });
         o["phases"] = phases;
         var actions = new JsonArray();
         foreach (var a in s.Actions ?? Enumerable.Empty<IASceneActionGetter>())
@@ -227,6 +232,8 @@ public static class RecordDumper
                 ["type"] = a is ITimerSceneActionGetter ? "timer" : a.GetType().Name,
                 ["index"] = a.Index is uint ix ? (JsonNode)ix : null,
                 ["name"] = a.Name,
+                ["alias"] = a.AliasID is int al ? (JsonNode)al : null,
+                ["flags"] = a.Flags is ASceneAction.Flag af ? Plan.FlagNames(af) : null,
                 ["startPhase"] = a.StartPhase,
                 ["endPhase"] = a.EndPhase,
             };

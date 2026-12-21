@@ -6,6 +6,8 @@ Scope: on bor, in cmd.exe from E:\SkipTracerDev\repo, per docs/parts/WP-201/bor-
 
 Question this ledger answers (Yes / Partial / No, written to tests/gates/WP-201/evidence/answer.json and docs/parts/WP-201/gate-results.md by B12): does a repeatable quest holding an alias, a timer, a remote registration and a scene survive 50 stop/start cycles with a start routine that never fails (Yes: 50/50 and the forced failures clean; Partial: only the generated scene failed, so scenes of repeatable quests come from the CK; No: the fallback, two identical encounter quests used in turn, whose own result B11 records)? The behaviour table (B8) answers what Stop() leaves behind and whether Start() right after Stop() is refused.
 
+b23 re-run (2026-12-21 cloud fix after b22): the generator now writes vanilla-shaped scenes (an actor bound to a quest alias, ALID and FNAM on the timer action, WNAM on the phase), so B1, B3, B4 and B4c changed and every Part runs again; the session checks compare words without case (B8 now also needs every quick cycle readable, B8c is new); the routine check flags a Start() made before the quest had stopped (L11).
+
 WP-201 acceptance -> gate: 50 cycles logged with each item's state after stop and after start -> B8; the start routine fails 0/50 -> B9 (controls B9c, B9d: the same log, altered in memory, is flagged); forced failures (hunter in another encounter, no navmesh point, ship form None) each end in a clean skip, no orphan (RT-21) -> B10 (control B10c); the fallback's evidence -> B11; the answer -> B12. Tooling: B1/B1c/B13 (C# tests on bor), B2-B7 (built bytes, vanilla comparison, compile, deploy, session ran). B9 and B10 may stay unmet: that is an engine finding, recorded by B12, and the gate is not softened.
 
 - [ ] B0: this ledger passes strict lint (no manual gates)
@@ -14,7 +16,7 @@ WP-201 acceptance -> gate: 50 cycles logged with each item's state after stop an
 
 - [ ] B1: the C# generator builds on bor and every [Fact] of tools/records/SkTrRecords.Tests/SceneTests.cs passed on .NET 10 for the current C# source, recorded on Windows (run_dotnet_tests.py evidence; the whole-suite rule of WP-141 G10 included)
   CHECK: node tools/gates/wp-201/check-dotnet-scene.mjs --host Windows
-  EXPECT: DOTNET SCENE TESTS PASSED facts=3
+  EXPECT: DOTNET SCENE TESTS PASSED facts=4
 
 - [ ] B1c: control: the .NET evidence of the source before WP-201 is flagged (stale source, no scene tests)
   CHECK: node tools/gates/wp-201/check-dotnet-scene.mjs --evidence tests/gates/WP-201/fixtures/dotnet-test-before-wp201.json --must-flag
@@ -24,17 +26,17 @@ WP-201 acceptance -> gate: 50 cycles logged with each item's state after stop an
   CHECK: node tools/gates/wp-201/check-bor-evidence.mjs --build
   EXPECT: BUILD EVIDENCE OK
 
-- [ ] B3: the built plugin (the recorded hash) holds the five timer-only scenes (no actors, every action a timer)
-  CHECK: node tools/gates/wp-201/scene-layout.mjs --plugin E:/SkipTracerDev/scratch/WP201/out/SkTr_Proto_WP201.esm --expect-sha256-file tests/gates/WP-201/proto/SkTr_Proto_WP201.esm.sha256 --min-scenes 5 --timer-only --out tests/gates/WP-201/evidence/proto-scenes.txt
-  EXPECT: SCENES LISTED count=5
+- [ ] B3: the built plugin (the recorded hash) holds the five scenes in the vanilla shape b22 measured: an actor whose ALID is an alias of its quest, only timer actions, each with FNAM and an ALID that is that actor, every phase with WNAM
+  CHECK: node tools/gates/wp-201/scene-layout.mjs --plugin E:/SkipTracerDev/scratch/WP201/out/SkTr_Proto_WP201.esm --expect-sha256-file tests/gates/WP-201/proto/SkTr_Proto_WP201.esm.sha256 --min-scenes 5 --vanilla-shaped --out tests/gates/WP-201/evidence/proto-scenes.txt
+  EXPECT: SCENES VANILLA-SHAPED count=5
 
-- [ ] B4: the vanilla timer-only scenes of Starfield.esm (read-only) are counted and the share of each subrecord recorded (tests/gates/WP-201/evidence/vanilla-scene-stats.json)
+- [ ] B4: the vanilla scenes of Starfield.esm (read-only) that hold a timer action are counted and the share of each scene-, phase-, actor- and timer-action-level subrecord and the most common values recorded (tests/gates/WP-201/evidence/vanilla-scene-stats.json, format 2)
   CHECK: node tools/gates/wp-201/scene-layout.mjs --plugin "E:/SkipTracerDev/Stock Game/Data/Starfield.esm" --stats --out tests/gates/WP-201/evidence/vanilla-scene-stats.json
   EXPECT: SCENE STATS RECORDED
 
-- [ ] B4c: our scenes compared with the vanilla timer-only scenes: the subrecords at least 90 % of vanilla hold and ours lacks, and the ones ours holds that vanilla never does, are recorded (facts; the session decides whether the scene plays)
+- [ ] B4c: our scenes match the vanilla timer scenes: no subrecord that at least 90 % of the vanilla timer scenes, phases, actors or timer actions hold is missing from ours, and ours holds none that no vanilla one holds (our values beside vanilla's most common ones are recorded as facts; the session decides whether the scene plays)
   CHECK: node tools/gates/wp-201/scene-layout.mjs --plugin E:/SkipTracerDev/scratch/WP201/out/SkTr_Proto_WP201.esm --compare tests/gates/WP-201/evidence/vanilla-scene-stats.json --out tests/gates/WP-201/evidence/scene-compare.txt
-  EXPECT: SCENE LAYOUT COMPARED scenes=5
+  EXPECT: SCENE LAYOUT MATCHED scenes=5
 
 - [ ] B5: the six scripts (harness, lifecycle script, four quest fragments) compiled with the CK's PapyrusCompiler.exe, without -release or -final
   CHECK: node tools/gates/wp-201/check-bor-evidence.mjs --compile
@@ -50,7 +52,11 @@ WP-201 acceptance -> gate: 50 cycles logged with each item's state after stop an
 
 - [ ] B8: WP-201 acceptance: 50 raw stop/start cycles logged with each item's state (aliases, timer ticks, remote registration, scene, script variables, running/stopping/stopped) right after Stop(), 1 s later and after the next Start(); the behaviour table is written to tests/gates/WP-201/evidence/behaviour-table.md
   CHECK: node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --table --out tests/gates/WP-201/evidence/behaviour-table.md
-  EXPECT: BEHAVIOUR TABLE RECORDED cycles=50 complete=50
+  EXPECT: BEHAVIOUR TABLE RECORDED cycles=50 complete=50 quick=20
+
+- [ ] B8c: the game folds equal string literals to one case (b22: QUICK and Quick), and the session checks give the same table, routine, forced and pair results on this log with every tag, type and word value in the other case
+  CHECK: node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --table --mutate fold-case --same-unmutated && node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --routine --mutate fold-case --same-unmutated && node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --forced --mutate fold-case --same-unmutated && node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --pair --mutate fold-case --same-unmutated
+  EXPECT: PAIR SAME UNDER fold-case
 
 - [ ] B9: WP-201 acceptance: the start routine (Start() result checked; ResetState first in the startup stage; the shutdown stage cancels every timer and unregisters every event; handlers return unless running and the run token matches; the watchdog only asks for the cleanup stage) fails 0 of 50 cycles
   CHECK: node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --routine --out tests/gates/WP-201/evidence/routine-result.txt

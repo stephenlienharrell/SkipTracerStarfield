@@ -739,6 +739,57 @@
     "DisableDialogueCamera": 2048,
     "NoFollowerIdleChatter": 4096
    }
+  },
+  "ScenePhase.Flag": {
+   "flags": true,
+   "members": {
+    "StartWalkAwayPhase": 1,
+    "DoNotRunEndScriptsOnSceneJump": 2,
+    "StartInheritInTemplatedScenes": 4
+   }
+  },
+  "SceneActor.Flag": {
+   "flags": true,
+   "members": {
+    "NoPlayerActivation": 1,
+    "Optional": 2,
+    "RunOnlyScenePackages": 4,
+    "NoCommandState": 8
+   }
+  },
+  "SceneActor.BehaviorFlag": {
+   "flags": true,
+   "members": {
+    "DeathPause": 1,
+    "DeathEnd": 2,
+    "CombatPause": 4,
+    "CombatEnd": 8,
+    "DialoguePause": 16,
+    "DialogueEnd": 32,
+    "ObsComPause": 64,
+    "ObsComEnd": 128
+   }
+  },
+  "ASceneAction.Flag": {
+   "flags": true,
+   "members": {
+    "PlayerPositiveUseDialogueSubtype": 128,
+    "PlayerNegativeUseDialogueSubtype": 256,
+    "PlayerNeutralUseDialogueSubtype": 512,
+    "UseDialogueSubtype": 1024,
+    "PlayerQuestionUseDialogueSubtype": 2048,
+    "ClearTargetOnActionEnd": 4096,
+    "FaceTarget": 32768,
+    "Looping": 65536,
+    "HeadtrackPlayer": 131072,
+    "IgnoreForCompletion": 524288,
+    "CameraSpeakerTarget": 2097152,
+    "CompleteFaceTarget": 4194304,
+    "NpcPositiveUseDialogueSubtype": 134217728,
+    "NpcNegativeUseDialogueSubtype": 268435456,
+    "NpcNeutralUseDialogueSubtype": 536870912,
+    "NpcQuestionUseDialogueSubtype": 1073741824
+   }
   }
  }
 }

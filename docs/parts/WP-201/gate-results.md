@@ -9,8 +9,12 @@ timers, registrations), and is a `Start()` right after a stop refused?
 
 **Status:** cloud part done (leaf-wp-201.1, 2026-12-20): test plugin spec, scripts, generator support for the scene,
 checkers with positive controls, bor run sheet. The behaviour table and the answer below are written by
-`tools/gates/wp-201/record-answer.mjs` from the bor session log (leaf-wp-201.2, `docs/parts/WP-201/bor-run.md`); until
-that run they say "pending".
+`tools/gates/wp-201/record-answer.mjs` from the bor session log (leaf-wp-201.2, `docs/parts/WP-201/bor-run.md`).
+b22 (2026-12-20, commit 9905111): Partial, the generated timer-only scene never played, everything else clean. Cloud
+fix 2026-12-21: the scene is now written in the vanilla shape (see "The scene"), the session checks compare words
+without case (the game logged the tag Quick as QUICK on 138 lines, so the b22 table first showed the quick block as 0
+cycles; re-read from the same log it is 20: Start() accepted 20/20, 5 not set up for the new request, save rule L11),
+and the answer and table below are that re-reading of the b22 log until the b23 session replaces them.
 
 ## Answer
 
@@ -33,8 +37,8 @@ harness's own listener count (a ping that reached nobody says nothing).
 | Timer (StartTimer, re-armed in OnTimer) | still ticking after the stop: 1/50 | ticking after the start: 50/50 | ticked after the stop: 0; did not tick: 0; stale events during a run: 0 |
 | Remote registration (Beacon.OnStageSet) | a ping is still handled after the stop: 0/50 (pings the control saw) | handled per ping after the restart: once 50, twice or more 0, never 0 (of 50) | handled after the cleanup request or the stop: 0; not once per ping: 0 |
 | Reference alias | still filled after the stop: 0/50 | still filled when OnQuestInit ran: 0/49 | filled after the stop: 0; wrong or empty in a run: 0 |
-| Scene (timer-only, 3600 s) | still playing after the stop: 0/50 | playing after the start: 0/50 | not playing in a run: 50; playing after the stop: 0 |
-| Start() right after Stop() (quick, 0 cycles) | IsStopping right after Stop(): 0/0; already stopped: 0/0 | refused (false): 0; accepted and set up: 0; accepted but not set up for the new request: 0 | the routine waits for IsStopped() before Start() |
+| Scene (one actor, one timer action, 3600 s) | still playing after the stop: 0/50 | playing after the start: 0/50 | not playing in a run: 50; playing after the stop: 0 |
+| Start() right after Stop() (quick, 20 cycles) | IsStopping right after Stop(): 20/20; already stopped: 0/20 | refused (false): 0; accepted and set up: 15; accepted but not set up for the new request: 5 | the routine waits for IsStopped() before Start() |
 <!-- WP201-TABLE-END -->
 
 ## The start routine (what passed 50 times, or what failed)
@@ -78,8 +82,13 @@ while the last is still asked to clean up, 20 cycles), so its evidence exists wh
 
 ## The scene
 
-The records generator did not write scenes (E_UNSUPPORTED). WP-201 adds timer-only scenes behind the config flag
-`allowSceneProbe` (only `tests/gates/WP-201/bor/proto/records.config.json` sets it): one phase, one timer action, the
-quest link, written as Mutagen 0.54.4 writes them. The bor run compares the bytes with the vanilla timer-only scenes of
-Starfield.esm (`tools/gates/wp-201/scene-layout.mjs`) and the session shows whether the scene plays. If it never plays,
-the answer is at most Partial, and the scene finding is the generator's, not the lifecycle's.
+The records generator did not write scenes (E_UNSUPPORTED). WP-201 adds scenes behind the config flag
+`allowSceneProbe` (only `tests/gates/WP-201/bor/proto/records.config.json` sets it). b22 tested a timer-only scene (one
+phase, one timer action, the quest link, no actor): it never played (0/50 routine cycles, 0/20 pair cycles), and
+Starfield.esm has no scene of that shape (0 of 7613); all 856 vanilla timer actions hold ALID and FNAM and vanilla
+phases hold WNAM, ours held none. Since 2026-12-21 the generator writes the vanilla shape: one actor bound to a quest
+alias (alias 2 = the player, forced reference 000014; ALID LNAM DNAM), the phase with WNAM (350), the timer action
+with ALID (that actor) and FNAM (0). The bor run checks our bytes for that shape (B3), compares them with every vanilla
+scene that holds a timer action (B4, B4c: no subrecord missing or extra) and the session shows whether the scene
+plays. If it still never plays, the answer stays Partial, and the scene finding is the generator's, not the
+lifecycle's.

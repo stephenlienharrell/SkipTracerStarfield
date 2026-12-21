@@ -22,7 +22,7 @@ const base = spawnSync(process.execPath, [path.join(REPO, "tools", "gates", "wp-
 if (base.status !== 0 || !/RECORDS DOTNET TESTS PASSED/.test(base.stdout)) fails.push("check-dotnet-evidence: " + (base.stdout + base.stderr).trim().split(/\r?\n/).slice(-2).join(" | "));
 const src = fs.readFileSync(path.join(REPO, "tools", "records", "SkTrRecords.Tests", "SceneTests.cs"), "utf8");
 const facts = [...src.matchAll(/\[Fact\]\s*public void (\w+)\(/g)].map((m) => m[1]);
-if (facts.length < 3) fails.push(`only ${facts.length} [Fact] tests in SceneTests.cs`);
+if (facts.length < 4) fails.push(`only ${facts.length} [Fact] tests in SceneTests.cs`);
 let tail = "", host = "";
 try { const j = JSON.parse(fs.readFileSync(ev, "utf8")); tail = j.testTail || ""; host = j.host || ""; } catch (e) { fails.push("evidence unreadable: " + e.message); }
 const hi = argv.indexOf("--host");

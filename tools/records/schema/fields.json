@@ -7,7 +7,7 @@
     "Faction": {"group": "Factions", "fields": ["editorId", "formId", "name", "flags", "relations", "ranks"]},
     "Message": {"group": "Messages", "fields": ["editorId", "formId", "name", "text", "flags", "ownerQuest", "displayTime", "buttons"]},
     "Quest": {"group": "Quests", "fields": ["editorId", "formId", "name", "flags", "priority", "questType", "scripts", "fragmentScript", "fragments", "stages", "objectives", "aliases"]},
-    "Scene": {"group": "Quests (nested in the owning quest; WP-201 dev-only test plugins, config allowSceneProbe)", "fields": ["editorId", "formId", "quest", "flags", "phases", "actions", "lastActionIndex"]},
+    "Scene": {"group": "Quests (nested in the owning quest; WP-201 dev-only test plugins, config allowSceneProbe)", "fields": ["editorId", "formId", "quest", "flags", "actors", "phases", "actions", "lastActionIndex"]},
     "DialogTopic": {"group": "Quests (nested in the owning quest)", "fields": ["editorId", "formId", "quest", "name", "priority", "category", "subtype", "subtypeName", "flags"]},
     "DialogResponses": {"group": "Quests (nested in the owning topic)", "fields": ["editorId", "formId", "topic", "prompt", "speaker", "responses", "conditions", "setParentQuestStage"]},
     "Npc": {"group": "Npcs", "fields": ["editorId", "formId", "name", "shortName", "race", "template", "useTemplateActors", "copyFrom", "flags", "factions", "keywords", "voice"], "verifyFalse": ["copyFrom"]},

@@ -638,21 +638,54 @@ class Planner:
         return probe
 
     SCENE_ACTION_TYPES = ("timer",)
+    PHASE_EDITOR_WIDTH = 350  # WNAM, the CK's phase width in the scene editor (editor-only; vanilla phases always hold one)
+
+    def quest_alias_ids(self, quest_edid):
+        """Alias names and IDs of the quest spec named quest_edid (a scene's actors bind to them by name)."""
+        for r in self.records:
+            if r["kind"] == "Quest" and r["spec"].get("editorId") == quest_edid:
+                return {a.get("name"): a.get("id") for a in (r["spec"].get("aliases") or []) if isinstance(a, dict)}
+        return {}
 
     def build_scene(self, w, s, parent):
-        """A timer-only scene of its quest (WP-201; config allowSceneProbe): flags (Scene.Flag), phases [{name}],
-        actions [{type: timer, index, name, startPhase, endPhase, minSeconds, maxSeconds}]. No actors, dialogue,
-        packages, conditions or fragments: those stay in the CK until a scene of this shape is proven in game."""
-        self.check_keys(w, "Scene", s, {"editorId", "flags", "phases", "actions", "notes"},
-                        unsupported_keys={"actors", "fragments", "scripts", "conditions", "template", "setParentQuestStage"})
+        """A timer scene of its quest (WP-201; config allowSceneProbe), shaped as vanilla scenes are (b22: every vanilla
+        timer action holds ALID and FNAM, every vanilla phase WNAM, and no vanilla scene is without actors):
+        flags (Scene.Flag); actors [{alias: <name of a reference alias of the owning quest>, flags (SceneActor.Flag),
+        behaviorFlags (SceneActor.BehaviorFlag)}], at least one; phases [{name, editorWidth (WNAM, default 350)}];
+        actions [{type: timer, index, name, alias: <a scene actor's alias name>, flags (ASceneAction.Flag; FNAM is
+        always written), startPhase, endPhase, minSeconds, maxSeconds}]. No dialogue, packages, conditions or fragments:
+        those stay in the CK until a scene of this shape is proven in game."""
+        self.check_keys(w, "Scene", s, {"editorId", "flags", "actors", "phases", "actions", "notes"},
+                        unsupported_keys={"fragments", "scripts", "conditions", "template", "setParentQuestStage"})
+        alias_ids = self.quest_alias_ids(parent)
+        actors = []
+        for i, ac in enumerate(s.get("actors") or []):
+            cw = f"{w}.actors[{i}]"
+            if not isinstance(ac, dict):
+                self.err("E_TYPE", cw, "actor must be a mapping")
+                continue
+            self.check_keys(cw, "SceneActor", ac, {"alias", "flags", "behaviorFlags"}, unsupported_keys={"packages"})
+            name = ac.get("alias")
+            if not isinstance(name, str) or name not in alias_ids or not isinstance(alias_ids.get(name), int):
+                self.err("E_UNRESOLVED", cw, f"actor alias '{name}' is not an alias (with an id) of quest {parent}")
+                continue
+            actors.append({"alias": alias_ids[name],
+                           "flags": self.flags(cw, ac.get("flags"), "SceneActor.Flag", "flags"),
+                           "behaviorFlags": self.flags(cw, ac.get("behaviorFlags"), "SceneActor.BehaviorFlag", "behaviorFlags")})
+        if not actors:
+            self.err("E_REQUIRED", w, "a scene needs at least one actor bound to a quest alias (no vanilla scene has none, b22)")
+        if len({a["alias"] for a in actors}) != len(actors):
+            self.err("E_DUPLICATE", w, "duplicate scene actor alias")
+        actor_ids = {a["alias"] for a in actors}
         phases = []
         for i, ph in enumerate(s.get("phases") or []):
             pw = f"{w}.phases[{i}]"
             if not isinstance(ph, dict):
                 self.err("E_TYPE", pw, "phase must be a mapping")
                 continue
-            self.check_keys(pw, "ScenePhase", ph, {"name"}, unsupported_keys={"startConditions", "completionConditions", "flags"})
-            phases.append({"name": self.text(pw, ph.get("name"), "name", required=True)})
+            self.check_keys(pw, "ScenePhase", ph, {"name", "editorWidth"}, unsupported_keys={"startConditions", "completionConditions", "flags"})
+            phases.append({"name": self.text(pw, ph.get("name"), "name", required=True),
+                           "editorWidth": self.integer(pw, ph.get("editorWidth"), "editorWidth", self.PHASE_EDITOR_WIDTH, 1, 100000)})
         if not phases:
             self.err("E_REQUIRED", w, "a scene needs at least one phase")
         actions = []
@@ -661,14 +694,25 @@ class Planner:
             if not isinstance(a, dict):
                 self.err("E_TYPE", aw, "action must be a mapping")
                 continue
-            self.check_keys(aw, "SceneAction", a, {"type", "index", "name", "startPhase", "endPhase", "minSeconds", "maxSeconds"},
-                            unsupported_keys={"alias", "topic", "packages", "flags"})
+            self.check_keys(aw, "SceneAction", a, {"type", "index", "name", "alias", "flags", "startPhase", "endPhase", "minSeconds", "maxSeconds"},
+                            unsupported_keys={"topic", "packages"})
             t = a.get("type")
             if t not in self.SCENE_ACTION_TYPES:
                 self.err("E_UNSUPPORTED", aw, f"scene action type '{t}' is not supported (timer only)")
                 continue
+            an = a.get("alias")
+            if an is None:
+                self.err("E_REQUIRED", aw, "action alias is required (vanilla timer actions always hold ALID, b22)")
+                aid = None
+            elif not isinstance(an, str) or alias_ids.get(an) not in actor_ids:
+                self.err("E_UNRESOLVED", aw, f"action alias '{an}' is not one of the scene's actors")
+                aid = None
+            else:
+                aid = alias_ids[an]
             act = {"type": t, "index": self.integer(aw, a.get("index"), "index", None, 1, 2**31 - 1),
                    "name": self.text(aw, a.get("name"), "name") or "",
+                   "alias": aid,
+                   "flags": self.flags(aw, a.get("flags"), "ASceneAction.Flag", "flags"),
                    "startPhase": self.integer(aw, a.get("startPhase"), "startPhase", 0, 0, max(len(phases) - 1, 0)),
                    "endPhase": self.integer(aw, a.get("endPhase"), "endPhase", 0, 0, max(len(phases) - 1, 0)),
                    "minSeconds": self.number(aw, a.get("minSeconds"), "minSeconds", 0.0),
@@ -687,7 +731,7 @@ class Planner:
             self.err("E_DUPLICATE", w, "duplicate action index")
         return {"quest": self.ref(w, parent, "quest", ("Quest",), nullable=False),
                 "flags": self.flags(w, s.get("flags"), "Scene.Flag", "flags"),
-                "phases": phases, "actions": sorted(actions, key=lambda a: a["index"] or 0),
+                "actors": actors, "phases": phases, "actions": sorted(actions, key=lambda a: a["index"] or 0),
                 "lastActionIndex": max([a["index"] or 0 for a in actions] or [0])}
 
     def build_topic(self, w, s, parent):

@@ -288,10 +288,12 @@ public static class RecordWriter
         return q;
     }
 
-    // WP-201: a scene with phases and timer actions only (no actors, dialogue, packages or fragments). Flags (FNAM),
-    // the phases (HNAM NAM0 ... HNAM), each action (ANAM type 2 = Timer, NAM0, INAM, SNAM/ENAM phases, SNAM/TNAM
-    // max/min seconds, closing ANAM), PNAM = the owning quest and INAM = the last action index are written; everything
-    // else Mutagen leaves out. bor compares the bytes with vanilla timer scenes (tools/gates/wp-201/scene-layout.mjs).
+    // WP-201: a timer scene shaped as vanilla scenes are (b22: every vanilla timer action holds ALID and FNAM, every
+    // vanilla phase WNAM, and no vanilla scene is without actors). Flags (FNAM); the phases (HNAM NAM0 NEXT NEXT WNAM
+    // HNAM); the actors (ALID = a quest alias ID, LNAM flags, DNAM behaviour flags); each action (ANAM type 2 = Timer,
+    // NAM0, ALID = a scene actor's alias, INAM, FNAM, SNAM/ENAM phases, SNAM/TNAM max/min seconds, closing ANAM);
+    // PNAM = the owning quest and INAM = the last action index. No dialogue, packages, conditions or fragments. bor
+    // compares the bytes with the vanilla scenes that hold a timer action (tools/gates/wp-201/scene-layout.mjs).
     static Scene WriteScene(JsonObject r, FormKey fk, string? edid)
     {
         // Mutagen 0.54.4 leaves the lists of a new Scene null (as TerminalMenu's, handbook) and they are init-only:
@@ -301,11 +303,25 @@ public static class RecordWriter
             EditorID = edid,
             Flags = Plan.Flags<Scene.Flag>(r, "flags"),
             Phases = new ExtendedList<ScenePhase>(),
+            Actors = new ExtendedList<SceneActor>(),
             Actions = new ExtendedList<ASceneAction>(),
         };
         sc.Quest.SetTo(Plan.Key(r, "quest"));
         foreach (var pn in Plan.Arr(r, "phases"))
-            sc.Phases.Add(new ScenePhase { Name = Plan.Str(pn!.AsObject(), "name") });
+        {
+            var p = pn!.AsObject();
+            sc.Phases.Add(new ScenePhase { Name = Plan.Str(p, "name"), EditorWidth = (uint)Plan.Int(p, "editorWidth") });
+        }
+        foreach (var an in Plan.Arr(r, "actors"))
+        {
+            var a = an!.AsObject();
+            sc.Actors.Add(new SceneActor
+            {
+                ID = (uint)Plan.Int(a, "alias"),
+                Flags = Plan.Flags<SceneActor.Flag>(a, "flags"),
+                BehaviorFlags = Plan.Flags<SceneActor.BehaviorFlag>(a, "behaviorFlags"),
+            });
+        }
         foreach (var an in Plan.Arr(r, "actions"))
         {
             var a = an!.AsObject();
@@ -313,7 +329,9 @@ public static class RecordWriter
             sc.Actions.Add(new TimerSceneAction
             {
                 Name = Plan.Str(a, "name") ?? "",
+                AliasID = (int)Plan.Int(a, "alias"),
                 Index = (uint)Plan.Int(a, "index"),
+                Flags = Plan.Flags<ASceneAction.Flag>(a, "flags"),
                 StartPhase = (uint)Plan.Int(a, "startPhase"),
                 EndPhase = (uint)Plan.Int(a, "endPhase"),
                 MinSeconds = (float)Plan.Num(a, "minSeconds"),

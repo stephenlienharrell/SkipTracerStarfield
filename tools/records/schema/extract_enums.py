@@ -37,6 +37,10 @@ WANTED = [
     ("Condition.RunOnType", "Records/Common Subrecords/Condition.cs", "RunOnType"),
     ("LeveledNpc.Flag", "Records/Major Records/LeveledNpc.cs", "Flag"),
     ("Scene.Flag", "Records/Major Records/Scene.cs", "Flag"),
+    ("ScenePhase.Flag", "Records/Major Records/ScenePhase.cs", "Flag"),
+    ("SceneActor.Flag", "Records/Major Records/SceneActor.cs", "Flag"),
+    ("SceneActor.BehaviorFlag", "Records/Major Records/SceneActor.cs", "BehaviorFlag"),
+    ("ASceneAction.Flag", "Records/Major Records/ASceneAction.cs", "Flag"),
 ]
 
 

@@ -33,7 +33,7 @@ for (const L of LEDGERS) {
   const t0 = Date.now();
   const r = spawnSync(process.execPath, [path.join(REPO, "tools", "gates", "wp-200", "redact-gate-check.mjs"), "--root", ".", "--cwd", ".",
     "--reverify", "--approve", "--timeout", "900", copy, "--out", out], { cwd: REPO, encoding: "utf8", maxBuffer: 1 << 28, windowsHide: true });
-  const text = fs.existsSync(out) ? fs.readFileSync(out, "utf8") : "";
+  const text = fs.existsSync(out) ? fs.readFileSync(out, "utf8").replace(/\r\n/g, "\n") : "";
   const j = judge(name, fs.readFileSync(path.join(REPO, L), "utf8"), text);
   idx.ledgers[name] = { ledger: L, sourceSha256: src, outputSha256: sha256(text), exit: r.status, met: j.met, total: j.total, unmet: j.unmet,
     seconds: Math.round((Date.now() - t0) / 1000) };

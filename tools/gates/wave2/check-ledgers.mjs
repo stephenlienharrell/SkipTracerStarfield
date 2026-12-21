@@ -16,7 +16,8 @@ const dir = path.join(REPO, EVIDENCE_DIR);
 const idx = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
 const fresh = sourceHash();
 const read = (L) => fs.readFileSync(path.join(REPO, L), "utf8");
-const out = (name) => fs.readFileSync(path.join(dir, name + ".txt"), "utf8");
+// .txt is checked out CRLF (.gitattributes): judge and hash the LF form, as run-ledgers.mjs wrote it
+const out = (name) => fs.readFileSync(path.join(dir, name + ".txt"), "utf8").replace(/\r\n/g, "\n");
 
 if (process.argv.includes("--control")) {
   const seen = [];

@@ -1,0 +1,12 @@
+[12/20/2026 - 10:00:00PM] SKTR|H012|START session=reload mode=RELOAD when=load save=SkTr012_aged
+[12/20/2026 - 10:00:01PM] SKTR|H012|NOTE run of session apply resumed from the save and ended (now reload)
+[12/20/2026 - 10:00:02PM] SKTR|H012|3d|PASS waited=0.000000
+[12/20/2026 - 10:00:03PM] SKTR|H012|REC|read|tag=reload-parked who=A av_plain=7.000000 av_copy=11.000000 kw=True suit=True slates=3 dead=False disabled=True dist_hold=0 loaded=False
+[12/20/2026 - 10:00:04PM] SKTR|H012|REC|read|tag=reload-parked who=B av_plain=0.000000 av_copy=0.000000 kw=False suit=False slates=0 dead=True disabled=True dist_hold=0 loaded=False
+[12/20/2026 - 10:00:05PM] SKTR|H012|REC|read|tag=reload-front who=A av_plain=7.000000 av_copy=11.000000 kw=True suit=True slates=3 dead=False disabled=False dist_hold=0 loaded=True
+[12/20/2026 - 10:00:06PM] SKTR|H012|shot|name=reload-front-A
+[12/20/2026 - 10:00:07PM] SKTR|H012|REC|days|tag=reload before=1.420000 after=32.420000 passed=31.000000
+[12/20/2026 - 10:00:08PM] SKTR|H012|REC|read|tag=reload-aged-parked who=A av_plain=7.000000 av_copy=11.000000 kw=True suit=True slates=3 dead=False disabled=True dist_hold=0 loaded=False
+[12/20/2026 - 10:00:09PM] SKTR|H012|REC|read|tag=reload-aged-parked who=B av_plain=0.000000 av_copy=0.000000 kw=False suit=False slates=0 dead=True disabled=True dist_hold=0 loaded=False
+[12/20/2026 - 10:00:10PM] SKTR|H012|NOTE save requested name=SkTr012_aged
+[12/20/2026 - 10:00:11PM] SKTR|DONE|H012|session=reload mode=RELOAD pass=1 fail=0

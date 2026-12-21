@@ -1,0 +1,19 @@
+{
+ "format": "sktr-records-config/1",
+ "note": "WP-012 generator fixture (cloud and the C# tests): a cell with a placed actor, a quest whose alias is forced onto it, a struct-array script property, a custom actor value. No game data: nothing is copied (the copy paths are tested in Wp012GeneratorTests.cs with in-memory sources).",
+ "plugin": "SkTr_Fixture012.esp",
+ "esm": "SkTr_Fixture012.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "tests/gates/WP-012/fixtures/generator/spec",
+ "lockFile": "tests/gates/WP-012/fixtures/generator/formids.lock.json",
+ "outDir": "tools/records/out/fixture012",
+ "allowedMasters": {
+  "Starfield.esm": "Full"
+ },
+ "firstFormId": "000800",
+ "lastFormId": "00FFFF",
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {"version": "0.41.0", "package": "Spriggit.Yaml.Starfield", "exportDir": "tools/records/out/fixture012/spriggit"},
+ "bor": {"note": "unused", "gameData": "none", "dotnetRoot": "none", "spriggitCli": "none"}
+}

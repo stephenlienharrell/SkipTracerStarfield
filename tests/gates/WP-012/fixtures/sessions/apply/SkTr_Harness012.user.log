@@ -1,0 +1,40 @@
+[12/20/2026 - 10:00:00PM] SKTR|H012|START session=apply mode=APPLY when=start save=SkTr012_apply
+[12/20/2026 - 10:00:01PM] SKTR|H012|3d|PASS waited=4.500000
+[12/20/2026 - 10:00:02PM] SKTR|H012|REC|array-new|n=64 none=False len=64 last=7
+[12/20/2026 - 10:00:03PM] SKTR|H012|REC|array-new|n=128 none=False len=128 last=7
+[12/20/2026 - 10:00:04PM] SKTR|H012|REC|array-new|n=129 none=False len=129 last=7
+[12/20/2026 - 10:00:05PM] SKTR|H012|REC|array-new|n=256 none=False len=256 last=7
+[12/20/2026 - 10:00:06PM] SKTR|H012|REC|array-new|n=1000 none=False len=1000 last=7
+[12/20/2026 - 10:00:07PM] SKTR|H012|REC|array-new|n=0 none=False len=0
+[12/20/2026 - 10:00:08PM] SKTR|H012|REC|array-add|adds=300 len=300 last=299
+[12/20/2026 - 10:00:09PM] SKTR|H012|REC|struct-array|rows=40
+[12/20/2026 - 10:00:10PM] SKTR|H012|REC|struct-row|at=first index=0 label=row0 weight=0.000000 flag=True who_set=True
+[12/20/2026 - 10:00:11PM] SKTR|H012|REC|struct-row|at=last index=39 label=row39 weight=19.500000 flag=False who_set=True
+[12/20/2026 - 10:00:12PM] SKTR|H012|REC|addspell|called=True returned=False
+[12/20/2026 - 10:00:13PM] SKTR|H012|REC|fill|tag=sge-flags running=True alias=0 has_alias=True filled=True match=True dead=False
+[12/20/2026 - 10:00:14PM] SKTR|H012|REC|fill|tag=sge-noflags running=False alias=0 has_alias=True filled=False match=False dead=False
+[12/20/2026 - 10:00:15PM] SKTR|H012|REC|fill|tag=dead-flags running=True alias=0 has_alias=True filled=True match=True dead=True
+[12/20/2026 - 10:00:16PM] SKTR|H012|REC|fill|tag=dead-noflags running=False alias=0 has_alias=True filled=False match=False dead=True
+[12/20/2026 - 10:00:17PM] SKTR|H012|REC|kill|round=1 spawned=20 loaded=20 dead=20 guarded=20 raw=14 waited=1.500000
+[12/20/2026 - 10:00:18PM] SKTR|H012|REC|kill|round=2 spawned=20 loaded=20 dead=20 guarded=20 raw=17 waited=1.500000
+[12/20/2026 - 10:00:19PM] SKTR|H012|REC|kill|round=3 spawned=20 loaded=20 dead=20 guarded=20 raw=20 waited=1.500000
+[12/20/2026 - 10:00:20PM] SKTR|H012|REC|kill|round=4 spawned=20 loaded=20 dead=20 guarded=20 raw=12 waited=1.500000
+[12/20/2026 - 10:00:21PM] SKTR|H012|REC|kill|round=5 spawned=20 loaded=20 dead=20 guarded=20 raw=19 waited=1.500000
+[12/20/2026 - 10:00:22PM] SKTR|H012|REC|read|tag=apply-before who=A av_plain=0.000000 av_copy=0.000000 kw=False suit=False slates=0 dead=False disabled=False dist_hold=0 loaded=False
+[12/20/2026 - 10:00:23PM] SKTR|H012|REC|read|tag=apply-after who=A av_plain=7.000000 av_copy=11.000000 kw=True suit=True slates=3 dead=False disabled=False dist_hold=0 loaded=True
+[12/20/2026 - 10:00:24PM] SKTR|H012|shot|name=apply-front-A
+[12/20/2026 - 10:00:25PM] SKTR|H012|REC|read|tag=apply-killed who=B av_plain=0.000000 av_copy=0.000000 kw=False suit=False slates=0 dead=True disabled=False dist_hold=0 loaded=True
+[12/20/2026 - 10:00:26PM] SKTR|H012|REC|read|tag=reset-before who=R av_plain=5.000000 av_copy=0.000000 kw=True suit=True slates=2 dead=False disabled=False dist_hold=0 loaded=True
+[12/20/2026 - 10:00:27PM] SKTR|H012|REC|read|tag=reset-after who=R av_plain=0.000000 av_copy=0.000000 kw=False suit=False slates=0 dead=False disabled=True dist_hold=0 loaded=False
+[12/20/2026 - 10:00:28PM] SKTR|H012|REC|reset-pos|who=R back_home=True disabled=True
+[12/20/2026 - 10:00:29PM] SKTR|H012|REC|read|tag=reset-dead-before who=RD av_plain=0.000000 av_copy=0.000000 kw=False suit=False slates=0 dead=True disabled=False dist_hold=0 loaded=True
+[12/20/2026 - 10:00:30PM] SKTR|H012|REC|read|tag=reset-dead-after who=RD av_plain=0.000000 av_copy=0.000000 kw=False suit=False slates=0 dead=False disabled=False dist_hold=0 loaded=False
+[12/20/2026 - 10:00:31PM] SKTR|H012|REC|visit|tag=apply cell=[Cell <SkTr_P012_HoldCell (FE000D10)>] hold_cell=[Cell <SkTr_P012_HoldCell (FE000D10)>] in_hold=True
+[12/20/2026 - 10:00:32PM] SKTR|H012|REC|read|tag=apply-in-hold who=A av_plain=7.000000 av_copy=11.000000 kw=True suit=True slates=3 dead=False disabled=True dist_hold=0 loaded=False
+[12/20/2026 - 10:00:33PM] SKTR|H012|REC|read|tag=apply-in-hold who=B av_plain=0.000000 av_copy=0.000000 kw=False suit=False slates=0 dead=True disabled=True dist_hold=0 loaded=False
+[12/20/2026 - 10:00:34PM] SKTR|H012|shot|name=apply-in-hold
+[12/20/2026 - 10:00:35PM] SKTR|H012|REC|read|tag=apply-parked who=A av_plain=7.000000 av_copy=11.000000 kw=True suit=True slates=3 dead=False disabled=True dist_hold=0 loaded=False
+[12/20/2026 - 10:00:36PM] SKTR|H012|REC|read|tag=apply-parked who=B av_plain=0.000000 av_copy=0.000000 kw=False suit=False slates=0 dead=True disabled=True dist_hold=0 loaded=False
+[12/20/2026 - 10:00:37PM] SKTR|H012|REC|days|tag=apply game_days=1.400000
+[12/20/2026 - 10:00:38PM] SKTR|H012|NOTE save requested name=SkTr012_apply
+[12/20/2026 - 10:00:39PM] SKTR|DONE|H012|session=apply mode=APPLY pass=1 fail=0

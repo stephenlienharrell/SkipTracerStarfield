@@ -1,0 +1,127 @@
+{
+ "format": "sktr-wp012-answer/1",
+ "answers": {
+  "G-11": "Yes",
+  "G-06": "Yes",
+  "G-27": "Yes",
+  "alias_fill": "Yes",
+  "kill_counter": "Yes",
+  "holding_cell_keeps": "Yes",
+  "struct_array": "Yes"
+ },
+ "branches": {
+  "G-11": "runtime changes on parked hunters are kept",
+  "G-06": "SetOverrideName with alias tokens",
+  "G-27": "alias tokens and numbers in text",
+  "holding_cell": "the holding cell keeps changed and dead hunters"
+ },
+ "facts": {
+  "eyes_by": "computer-use",
+  "eyes": {
+   "hud-token": "yes",
+   "hud-plain": "yes",
+   "scanner-token": "yes",
+   "dialogue-token": "yes",
+   "terminal-alias": "yes",
+   "terminal-token": "yes",
+   "slate-alias": "yes",
+   "slate-token-number": "yes",
+   "notice-alias-number": "yes",
+   "subtitle-alias": "yes",
+   "outfit-suit": "yes",
+   "appearance-copied": "yes",
+   "scar-visible": "yes"
+  },
+  "arrays": {
+   "struct_rows": 40,
+   "new64": true,
+   "new128": true,
+   "new129": true,
+   "new256": true,
+   "new1000": true,
+   "add300_len": 300,
+   "cap": ">=1000"
+  },
+  "fill": {
+   "sge-flags": {
+    "running": true,
+    "filled": true,
+    "match": true,
+    "dead": false
+   },
+   "sge-noflags": {
+    "running": false,
+    "filled": false,
+    "match": false,
+    "dead": false
+   },
+   "dead-flags": {
+    "running": true,
+    "filled": true,
+    "match": true,
+    "dead": true
+   },
+   "dead-noflags": {
+    "running": false,
+    "filled": false,
+    "match": false,
+    "dead": true
+   },
+   "v2-old-alias": {
+    "running": true,
+    "filled": true,
+    "match": true,
+    "dead": false
+   },
+   "v2-added-on-load": {
+    "running": true,
+    "filled": false,
+    "match": false,
+    "dead": false
+   },
+   "v2-added-by-script": {
+    "running": true,
+    "filled": true,
+    "match": true,
+    "dead": false
+   }
+  },
+  "kill": {
+   "rounds": 5,
+   "guarded": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "raw": [
+    14,
+    17,
+    20,
+    12,
+    19
+   ],
+   "raw_lost": 18
+  },
+  "hold": {
+   "days_passed": 31
+  },
+  "reset": {
+   "av": "reverted",
+   "keyword": "reverted",
+   "outfit": "reverted",
+   "inventory": "reverted",
+   "position": "reverted",
+   "dead": "revived"
+  },
+  "findings": {
+   "persist": [],
+   "hold": [],
+   "kill": [],
+   "fill": [],
+   "arrays": [],
+   "reset": []
+  }
+ }
+}

@@ -16,7 +16,10 @@
     "LeveledNpc": {"group": "LeveledNpcs", "fields": ["editorId", "formId", "chanceNone", "maxCount", "flags", "entries"]},
     "Outfit": {"group": "Outfits", "fields": ["editorId", "formId", "items"]},
     "Cell": {"group": "Cells (interior cell blocks; WP-006)", "fields": ["editorId", "formId", "name", "lightingTemplate", "navmesh"], "verifyFalse": ["navmesh"]},
-    "PlacedObject": {"group": "Cells (persistent or temporary children of their cell; WP-006)", "fields": ["editorId", "formId", "cell", "base", "position", "rotation", "scale", "flags"]}
+    "PlacedObject": {"group": "Cells (persistent or temporary children of their cell; WP-006)", "fields": ["editorId", "formId", "cell", "base", "position", "rotation", "scale", "flags"]},
+    "PlacedNpc": {"group": "Cells (persistent or temporary actor children of their cell; WP-012)", "fields": ["editorId", "formId", "cell", "base", "position", "rotation", "scale", "flags"]},
+    "ActorValue": {"group": "ActorValueInformation (custom actor values; WP-012)", "fields": ["editorId", "formId", "name", "copyFrom"], "verifyFalse": ["copyFrom"]},
+    "Book": {"group": "Books (slates; WP-012)", "fields": ["editorId", "formId", "name", "text", "copyFrom"], "verifyFalse": ["copyFrom"]}
   },
   "subKinds": {
     "QuestReferenceAlias": {"parent": "Quest", "list": "aliases", "kind": "reference"},

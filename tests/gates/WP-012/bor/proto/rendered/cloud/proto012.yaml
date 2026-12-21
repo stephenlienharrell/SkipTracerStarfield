@@ -1,0 +1,239 @@
+# Dev-only record spec TEMPLATE for SkTr_Proto_WP012.esm (leaf-wp-012.2; WP-012 persistence, names, text).
+# MASTER-PLAN section 1.1 rule 4: a throwaway test plugin of a verify WP, built only on bor, in its own MO2 mod
+# SkTr-Proto-WP012, enabled only for the WP-012 sessions, never shipped. FormID block WP-012 000D00-000DFF.
+# tests/gates/WP-012/bor/wp012_runs.py renders one copy per session: it replaces the at-sign tokens (session values
+# and the HDPT the SF1Edit lookup picked, picks.json) and, for the v2 variant only, removes the V2 marker at the start of the line (the
+# alias added to a running quest, acceptance "second plugin version adds an alias"). Every copy builds against the
+# same frozen lock, so the FormIDs are equal in every variant.
+# Vanilla FormIDs (never from memory; READ = committed evidence or the research lookups):
+#   00347D HumanRace, 06631A Crowd_NA_Man_Coffee (NPC template), 025B2B CrowdActor_Akila_Female_09 (appearance
+#   source), 00003B XMarker, 000032 COCMarkerHeading, 042591 floor, 011F23 light, 0300E2 lighting template
+#   (WP-006 holding cell); 000039 GameDaysPassed; 00178CA4 csCrimsonFleet_LowLevel; 1F3C3A MQ305JumpedToUnity (AVIF
+#   copied for the "copied AV" variant); 1ED06D Fleet suit (WP-044); 19F266 TerminalSittingActivatorA01_Desk;
+#   1CCFB0 MS04_LeonSlate2 (BOOK, research/xedit-lookups/2_mantis_records.csv: the model a slate copy keeps).
+#   The scar head part (HDPT) comes from tests/gates/WP-012/bor/SkTr_Lookup012.pas on bor (picks.json).
+# Properties in name order (PE-3).
+masters: [Starfield.esm]
+records:
+  - kind: Keyword
+    editorId: SkTr_P012_KW_Mark
+  - kind: ActorValue
+    editorId: SkTr_P012_AV_Plain
+    name: SkTr P012 plain actor value
+  - kind: ActorValue
+    editorId: SkTr_P012_AV_Copy
+    name: SkTr P012 copied actor value
+    copyFrom: 1F3C3A:Starfield.esm
+  - kind: Global
+    editorId: SkTr_P012_G_Band
+    value: 3
+  - kind: Outfit
+    editorId: SkTr_P012_Outfit_Suit
+    items: ["1ED06D:Starfield.esm"]
+  - kind: Book
+    editorId: SkTr_P012_Slate
+    name: "P012 Contract Slate"
+    text: "CONTRACT SLATE. Target alias: <Alias=P012_Target>. Token name: <Token.Name=Target>. Owed: <Token.Value=Owed>. Band: <Global=SkTr_P012_G_Band>."
+    copyFrom: 1CCFB0:Starfield.esm
+  - kind: Message
+    editorId: SkTr_P012_MSG_NameToken
+    text: "<Alias=P012_Moniker> Override"
+    ownerQuest: SkTr_P012_Names
+  - kind: Message
+    editorId: SkTr_P012_MSG_NamePlain
+    text: "Plain Override Name"
+  - kind: Message
+    editorId: SkTr_P012_MSG_Notice
+    text: "Notice: <Alias=P012_Target> owes %.0f credits (band <Global=SkTr_P012_G_Band>)."
+    ownerQuest: SkTr_P012_Names
+    displayTime: 6
+  - kind: Npc
+    editorId: SkTr_P012_Npc_Hunter
+    name: P012 Base Name
+    race: "00347D:Starfield.esm"
+    template: "06631A:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiData, ModelOrAnimation, Inventory, AttackData]
+  - kind: Npc
+    editorId: SkTr_P012_Npc_Moniker
+    name: Kestrel
+    race: "00347D:Starfield.esm"
+    template: "06631A:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiData, ModelOrAnimation, Inventory, AttackData]
+  - kind: TerminalMenu
+    editorId: SkTr_P012_TMLM
+    name: "P012 CONTRACT TERMINAL"
+    bodyTexts:
+      - "Contract target (alias): <Alias=P012_Target>. Token name: <Token.Name=Target>. Owed: <Token.Value=Owed>. Band: <Global=SkTr_P012_G_Band>."
+    items:
+      - {id: 1, text: "Target: <Alias=P012_Target>", displayText: "Item text with the alias token: <Alias=P012_Target>."}
+      - {id: 199, text: "Exit", action: returnToDesktop}
+  - kind: Terminal
+    editorId: SkTr_P012_TERM
+    name: P012 Contract Terminal
+    menu: SkTr_P012_TMLM
+    copyFrom: 19F266:Starfield.esm
+  - kind: Cell
+    editorId: SkTr_P012_HoldCell
+    name: SkTr P012 holding cell (dev only)
+    lightingTemplate: "0300E2:Starfield.esm"
+    refs:
+      - {editorId: SkTr_P012_HoldMarker, base: "000032:Starfield.esm", position: [0, 0, 8], persistent: true}
+      - {editorId: SkTr_P012_HoldFloor, base: "042591:Starfield.esm", position: [0, 0, 0], scale: 0.75}
+      - {editorId: SkTr_P012_HoldLight, base: "011F23:Starfield.esm", position: [0, 0, 4]}
+      - {editorId: SkTr_P012_TermRef, base: SkTr_P012_TERM, position: [0, 300, 0], persistent: true}
+      - {editorId: SkTr_P012_SlateRef, base: SkTr_P012_Slate, position: [100, 300, 60], persistent: true}
+      - {kind: PlacedNpc, editorId: SkTr_P012_ActA, base: SkTr_P012_Npc_Hunter, position: [-200, 0, 8], persistent: true, initiallyDisabled: true}
+      - {kind: PlacedNpc, editorId: SkTr_P012_ActB, base: SkTr_P012_Npc_Hunter, position: [-150, 0, 8], persistent: true, initiallyDisabled: true}
+      - {kind: PlacedNpc, editorId: SkTr_P012_ActC, base: SkTr_P012_Npc_Hunter, position: [-100, 0, 8], persistent: true, initiallyDisabled: true}
+      - {kind: PlacedNpc, editorId: SkTr_P012_ActP, base: SkTr_P012_Npc_Hunter, position: [-50, 0, 8], persistent: true, initiallyDisabled: true}
+      - {kind: PlacedNpc, editorId: SkTr_P012_ActR, base: SkTr_P012_Npc_Hunter, position: [50, 0, 8], persistent: true, initiallyDisabled: true}
+      - {kind: PlacedNpc, editorId: SkTr_P012_ActRD, base: SkTr_P012_Npc_Hunter, position: [100, 0, 8], persistent: true, initiallyDisabled: true}
+      - {kind: PlacedNpc, editorId: SkTr_P012_ActMoniker, base: SkTr_P012_Npc_Moniker, position: [150, 0, 8], persistent: true, initiallyDisabled: true}
+      - {kind: PlacedNpc, editorId: SkTr_P012_ActFill, base: SkTr_P012_Npc_Hunter, position: [-200, -150, 8], persistent: true, initiallyDisabled: true}
+      - {kind: PlacedNpc, editorId: SkTr_P012_ActFillNF, base: SkTr_P012_Npc_Hunter, position: [-150, -150, 8], persistent: true, initiallyDisabled: true}
+      - {kind: PlacedNpc, editorId: SkTr_P012_ActDead, base: SkTr_P012_Npc_Hunter, position: [-100, -150, 8], persistent: true, initiallyDisabled: true}
+      - {kind: PlacedNpc, editorId: SkTr_P012_ActDeadNF, base: SkTr_P012_Npc_Hunter, position: [-50, -150, 8], persistent: true, initiallyDisabled: true}
+      - {kind: PlacedNpc, editorId: SkTr_P012_ActAdded, base: SkTr_P012_Npc_Hunter, position: [0, -150, 8], persistent: true, initiallyDisabled: true}
+  # Alias fill on parked hunters (WP-012 added acceptance). FillSGE starts with the game, its alias forced onto a
+  # CK-style placed, initially disabled actor with Optional, Allow Disabled, Allow Dead, Allow Reserved (F-19).
+  # FillNF: the same with no flags (the failure is recorded, not refused). FillDead / FillDeadNF are started by the
+  # harness after it killed their actors. The v2 variant adds alias 1 to the running FillSGE.
+  - kind: Quest
+    editorId: SkTr_P012_FillSGE
+    name: SkTr P012 fill, start-game enabled (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    aliases:
+      - {id: 0, name: P012_Fill, flags: [Optional, AllowDisabled, AllowDead, AllowReserved], forcedReference: SkTr_P012_ActFill}
+#V2#      - {id: 1, name: P012_Added, flags: [Optional, AllowDisabled, AllowDead, AllowReserved], forcedReference: SkTr_P012_ActAdded}
+  - kind: Quest
+    editorId: SkTr_P012_FillNF
+    name: SkTr P012 fill, no alias flags (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    aliases:
+      - {id: 0, name: P012_FillNF, forcedReference: SkTr_P012_ActFillNF}
+  - kind: Quest
+    editorId: SkTr_P012_FillDead
+    name: SkTr P012 fill on a dead actor (dev only)
+    priority: 50
+    aliases:
+      - {id: 0, name: P012_FillDead, flags: [Optional, AllowDisabled, AllowDead, AllowReserved], forcedReference: SkTr_P012_ActDead}
+  - kind: Quest
+    editorId: SkTr_P012_FillDeadNF
+    name: SkTr P012 fill on a dead actor, no flags (dev only)
+    priority: 50
+    aliases:
+      - {id: 0, name: P012_FillDeadNF, forcedReference: SkTr_P012_ActDeadNF}
+  # Names and text (G-06, G-27): the alias tokens of the override name, the notice, the slate, the terminal and the
+  # spoken line resolve through these aliases.
+  - kind: Quest
+    editorId: SkTr_P012_Names
+    name: SkTr P012 names (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    aliases:
+      - {id: 0, name: P012_Moniker, flags: [Optional, AllowDisabled, AllowDead, AllowReserved], forcedReference: SkTr_P012_ActMoniker}
+      - {id: 1, name: P012_Target, flags: [Optional, AllowDisabled, AllowDead, AllowReserved], forcedReference: SkTr_P012_ActA}
+      - {id: 2, name: P012_Slate, flags: [Optional, AllowDisabled], forcedReference: SkTr_P012_SlateRef}
+    topics:
+      - editorId: SkTr_P012_Topic_Line
+        responses:
+          - editorId: SkTr_P012_Info_Line
+            speaker: SkTr_P012_Npc_Hunter
+            lines: ["Contract target <Alias=P012_Target> checking in."]
+  - kind: Quest
+    editorId: SkTr_P012_Harness
+    name: SkTr WP-012 harness (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    scripts:
+      - name: SkTr_Harness012
+        properties:
+          - {name: ActA, type: object, value: SkTr_P012_ActA}
+          - {name: ActB, type: object, value: SkTr_P012_ActB}
+          - {name: ActC, type: object, value: SkTr_P012_ActC}
+          - {name: ActDead, type: object, value: SkTr_P012_ActDead}
+          - {name: ActDeadNF, type: object, value: SkTr_P012_ActDeadNF}
+          - {name: ActFill, type: object, value: SkTr_P012_ActFill}
+          - {name: ActFillNF, type: object, value: SkTr_P012_ActFillNF}
+          - {name: ActAdded, type: object, value: SkTr_P012_ActAdded}
+          - {name: ActMoniker, type: object, value: SkTr_P012_ActMoniker}
+          - {name: ActP, type: object, value: SkTr_P012_ActP}
+          - {name: ActR, type: object, value: SkTr_P012_ActR}
+          - {name: ActRD, type: object, value: SkTr_P012_ActRD}
+          - {name: AppearanceBase, type: object, value: "025B2B:Starfield.esm"}
+          - {name: AVCopy, type: object, value: SkTr_P012_AV_Copy}
+          - {name: AVPlain, type: object, value: SkTr_P012_AV_Plain}
+          - {name: Band, type: object, value: SkTr_P012_G_Band}
+          - {name: CombatStyleA, type: object, value: "178CA4:Starfield.esm"}
+          - {name: GameDays, type: object, value: "000039:Starfield.esm"}
+          - {name: GruntBase, type: object, value: "06631A:Starfield.esm"}
+          - {name: HoldMarker, type: object, value: SkTr_P012_HoldMarker}
+          - {name: HoldSeconds, type: float, value: 0.0}
+          - {name: KWMark, type: object, value: SkTr_P012_KW_Mark}
+          - {name: LogName, type: string, value: SkTr_Harness012}
+          - {name: Marker, type: object, value: "00003B:Starfield.esm"}
+          - {name: Mode, type: string, value: APPLY}
+          - {name: MsgNotice, type: object, value: SkTr_P012_MSG_Notice}
+          - {name: MsgPlain, type: object, value: SkTr_P012_MSG_NamePlain}
+          - {name: MsgToken, type: object, value: SkTr_P012_MSG_NameToken}
+          - {name: OutfitSuit, type: object, value: SkTr_P012_Outfit_Suit}
+          - {name: PassHours, type: int, value: 744}
+          - {name: QFillDead, type: object, value: SkTr_P012_FillDead}
+          - {name: QFillDeadNF, type: object, value: SkTr_P012_FillDeadNF}
+          - {name: QFillNF, type: object, value: SkTr_P012_FillNF}
+          - {name: QFillSGE, type: object, value: SkTr_P012_FillSGE}
+          - {name: QNames, type: object, value: SkTr_P012_Names}
+          - {name: ReadyTimeout, type: float, value: 300.0}
+          - name: Rows
+            type: struct[]
+            value:
+              - [{name: Index, type: int, value: 0}, {name: Label, type: string, value: row0}, {name: Weight, type: float, value: 0.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 1}, {name: Label, type: string, value: row1}, {name: Weight, type: float, value: 0.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 2}, {name: Label, type: string, value: row2}, {name: Weight, type: float, value: 1.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 3}, {name: Label, type: string, value: row3}, {name: Weight, type: float, value: 1.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 4}, {name: Label, type: string, value: row4}, {name: Weight, type: float, value: 2.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 5}, {name: Label, type: string, value: row5}, {name: Weight, type: float, value: 2.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 6}, {name: Label, type: string, value: row6}, {name: Weight, type: float, value: 3.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 7}, {name: Label, type: string, value: row7}, {name: Weight, type: float, value: 3.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 8}, {name: Label, type: string, value: row8}, {name: Weight, type: float, value: 4.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 9}, {name: Label, type: string, value: row9}, {name: Weight, type: float, value: 4.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 10}, {name: Label, type: string, value: row10}, {name: Weight, type: float, value: 5.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 11}, {name: Label, type: string, value: row11}, {name: Weight, type: float, value: 5.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 12}, {name: Label, type: string, value: row12}, {name: Weight, type: float, value: 6.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 13}, {name: Label, type: string, value: row13}, {name: Weight, type: float, value: 6.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 14}, {name: Label, type: string, value: row14}, {name: Weight, type: float, value: 7.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 15}, {name: Label, type: string, value: row15}, {name: Weight, type: float, value: 7.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 16}, {name: Label, type: string, value: row16}, {name: Weight, type: float, value: 8.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 17}, {name: Label, type: string, value: row17}, {name: Weight, type: float, value: 8.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 18}, {name: Label, type: string, value: row18}, {name: Weight, type: float, value: 9.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 19}, {name: Label, type: string, value: row19}, {name: Weight, type: float, value: 9.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 20}, {name: Label, type: string, value: row20}, {name: Weight, type: float, value: 10.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 21}, {name: Label, type: string, value: row21}, {name: Weight, type: float, value: 10.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 22}, {name: Label, type: string, value: row22}, {name: Weight, type: float, value: 11.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 23}, {name: Label, type: string, value: row23}, {name: Weight, type: float, value: 11.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 24}, {name: Label, type: string, value: row24}, {name: Weight, type: float, value: 12.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 25}, {name: Label, type: string, value: row25}, {name: Weight, type: float, value: 12.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 26}, {name: Label, type: string, value: row26}, {name: Weight, type: float, value: 13.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 27}, {name: Label, type: string, value: row27}, {name: Weight, type: float, value: 13.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 28}, {name: Label, type: string, value: row28}, {name: Weight, type: float, value: 14.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 29}, {name: Label, type: string, value: row29}, {name: Weight, type: float, value: 14.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 30}, {name: Label, type: string, value: row30}, {name: Weight, type: float, value: 15.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 31}, {name: Label, type: string, value: row31}, {name: Weight, type: float, value: 15.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 32}, {name: Label, type: string, value: row32}, {name: Weight, type: float, value: 16.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 33}, {name: Label, type: string, value: row33}, {name: Weight, type: float, value: 16.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 34}, {name: Label, type: string, value: row34}, {name: Weight, type: float, value: 17.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 35}, {name: Label, type: string, value: row35}, {name: Weight, type: float, value: 17.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 36}, {name: Label, type: string, value: row36}, {name: Weight, type: float, value: 18.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 37}, {name: Label, type: string, value: row37}, {name: Weight, type: float, value: 18.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+              - [{name: Index, type: int, value: 38}, {name: Label, type: string, value: row38}, {name: Weight, type: float, value: 19.0}, {name: Flag, type: bool, value: true}, {name: Who, type: object, value: SkTr_P012_ActA}]
+              - [{name: Index, type: int, value: 39}, {name: Label, type: string, value: row39}, {name: Weight, type: float, value: 19.5}, {name: Flag, type: bool, value: false}, {name: Who, type: object, value: SkTr_P012_KW_Mark}]
+          - {name: SaveName, type: string, value: "SkTr012_apply"}
+          - {name: Scar, type: object, value: "000001:Starfield.esm"}
+          - {name: SessionId, type: string, value: "apply"}
+          - {name: Slate, type: object, value: SkTr_P012_Slate}
+          - {name: SlateRef, type: object, value: SkTr_P012_SlateRef}
+          - {name: SuitArmor, type: object, value: "1ED06D:Starfield.esm"}
+          - {name: TermRef, type: object, value: SkTr_P012_TermRef}
+          - {name: TopicLine, type: object, value: SkTr_P012_Topic_Line}

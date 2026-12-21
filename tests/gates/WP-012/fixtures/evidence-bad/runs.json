@@ -1,0 +1,34 @@
+{
+ "sessions": {
+  "aged": {
+   "exit": 0,
+   "mode": "AGED",
+   "outcome": "HANG_KILLED",
+   "variant_sha256": "5e05171a0e19efb1a132605abf6ab4fdf410ab8c5f6b35f2e41246b7c8f5ecb4"
+  },
+  "aliasv2": {
+   "exit": 0,
+   "mode": "ALIASV2",
+   "outcome": "DONE_SELF",
+   "variant_sha256": "a39ba45d31e476270ec44d5efd7199edef97e4ef33bab050f6278dd65d2909bd"
+  },
+  "apply": {
+   "exit": 0,
+   "mode": "APPLY",
+   "outcome": "DONE_SELF",
+   "variant_sha256": "97a5e41b45ddd2b2381046e77ccfa5c45d3553b81b66aeba7ed5c460c660f93f"
+  },
+  "eyes": {
+   "exit": 0,
+   "mode": "EYES",
+   "outcome": "DONE_SELF",
+   "variant_sha256": "d8fe183f5b8e732496891b98c9ea53304c704f12714cdf92873401055195f99f"
+  },
+  "reload": {
+   "exit": 0,
+   "mode": "RELOAD",
+   "outcome": "DONE_SELF",
+   "variant_sha256": "4027f515418b77482d033970fe4e6cc2c9b6dbd8d19201c31afd06d080a07f41"
+  }
+ }
+}

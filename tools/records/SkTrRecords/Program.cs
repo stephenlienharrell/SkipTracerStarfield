@@ -33,7 +33,8 @@ public static class Program
                         var plan = Plan.Load(Opt("--plan") ?? throw new ArgumentException("--plan"));
                         var outPath = Opt("--out") ?? throw new ArgumentException("--out");
                         var mod = RecordWriter.Build(plan, data == null ? null : CopySource(data, plan),
-                            data == null ? null : TerminalSource(data));
+                            data == null ? null : TerminalSource(data),
+                            data == null ? null : ActorValueSource(data), data == null ? null : BookSource(data));
                         var navFrom = Opt("--navmesh-from");
                         if (navFrom != null)
                         {
@@ -110,6 +111,14 @@ public static class Program
     /// <summary>Vanilla NPC lookup for copyFrom.</summary>
     static Func<FormKey, INpcGetter?> CopySource(string data, JsonObject plan) =>
         fk => Master(data, fk.ModKey)?.Npcs.FirstOrDefault(n => n.FormKey == fk);
+
+    /// <summary>Vanilla actor value lookup for an ActorValue's copyFrom (WP-012).</summary>
+    static Func<FormKey, IActorValueInformationGetter?> ActorValueSource(string data) =>
+        fk => Master(data, fk.ModKey)?.ActorValueInformation.FirstOrDefault(a => a.FormKey == fk);
+
+    /// <summary>Vanilla book or slate lookup for a Book's copyFrom (WP-012).</summary>
+    static Func<FormKey, IBookGetter?> BookSource(string data) =>
+        fk => Master(data, fk.ModKey)?.Books.FirstOrDefault(b => b.FormKey == fk);
 
     /// <summary>Vanilla terminal base lookup for a Terminal's copyFrom (WP-006).</summary>
     static Func<FormKey, ITerminalGetter?> TerminalSource(string data) =>

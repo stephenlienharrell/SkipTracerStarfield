@@ -137,9 +137,12 @@ class Rules(unittest.TestCase):
     def test_alias_id_required(self):
         self.assertIn("E_REQUIRED", codes_of([{"kind": "Quest", "editorId": "SkTr_A_Q", "aliases": [{"name": "A"}]}]))
 
-    def test_forced_reference_must_be_vanilla_formkey(self):
+    def test_forced_reference_must_be_a_placed_ref(self):
+        # WP-012: a vanilla placed ref by FormKey or one of our cell refs by EditorID; any other own record is refused.
         recs = [{"kind": "Keyword", "editorId": "SkTr_A_K"},
                 {"kind": "Quest", "editorId": "SkTr_A_Q", "aliases": [{"id": 0, "name": "A", "forcedReference": "SkTr_A_K"}]}]
+        self.assertIn("E_REF_KIND", codes_of(recs))
+        recs = [{"kind": "Quest", "editorId": "SkTr_A_Q", "aliases": [{"id": 0, "name": "A", "forcedReference": 5}]}]
         self.assertIn("E_PLACED_REF", codes_of(recs))
 
     def test_nested_kinds_must_be_nested(self):

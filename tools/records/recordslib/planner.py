@@ -34,11 +34,17 @@ LOCK_FORMAT = "sktr-records-lock/1"
 _BANNED = ("".join(("ne", "mesis")),)  # join, not "+": CPython folds "a" + "b" into one constant in the .pyc
 
 KNOWN_KINDS = ("Global", "Keyword", "Faction", "Message", "Quest", "Npc", "TerminalMenu", "Terminal", "LeveledNpc", "Outfit",
-               "Cell")
+               "Cell", "ActorValue", "Book")
 NESTED_KINDS = ("DialogTopic", "DialogResponses")
 # Placed references exist only inside one of our own interior Cell specs ("refs"; WP-006, D26: never in a vanilla
-# cell). A placed reference at the top level, an exterior cell or a worldspace is rejected.
+# cell). A placed reference at the top level, an exterior cell or a worldspace is rejected. Inside a cell a ref is a
+# PlacedObject (REFR, the default) or, with "kind: PlacedNpc", a placed actor (ACHR; WP-012: the holding cell's parked
+# actors are placed refs, MASTER-PLAN section 2.7).
 PLACED_KINDS = ("PlacedNpc", "PlacedObject", "Worldspace", "PlacedRef", "ExteriorCell")
+CELL_REF_KINDS = ("PlacedObject", "PlacedNpc")
+# Script property types (WP-012 adds "struct[]": an array of structs, each a list of typed members, filled in the
+# record as the CK fills a struct-array property; MASTER-PLAN WP-012 "CK fills a struct-array property").
+SCALAR_PROPERTY_TYPES = ("object", "int", "float", "bool", "string")
 # Highest number of refs one of our cells may hold (a test or holding cell, not a level).
 MAX_CELL_REFS = 512
 
@@ -317,7 +323,11 @@ class Planner:
                     if not isinstance(r, dict):
                         self.err("E_TYPE", rw, "ref must be a mapping")
                         continue
-                    self.add("PlacedObject", rw, r, parent=spec.get("editorId"))
+                    rkind = r.get("kind", "PlacedObject")
+                    if rkind not in CELL_REF_KINDS:
+                        self.err("E_KIND", rw, f"a cell ref is a PlacedObject (default) or a PlacedNpc, not '{rkind}'")
+                        continue
+                    self.add(rkind, rw, r, parent=spec.get("editorId"))
 
     # ------------------------------------------------------------ FormIDs
     def assign_ids(self, lock, frozen):
@@ -511,21 +521,16 @@ class Planner:
                 self.check_keys(pw, "ScriptProperty", p, {"name", "type", "value"})
                 t = p.get("type")
                 v = p.get("value")
-                if t == "object":
-                    v = self.ref(pw, v, "value", None, nullable=False)
-                elif t == "int":
-                    v = self.integer(pw, v, "value", 0, -2**31, 2**31 - 1)
-                elif t == "float":
-                    v = self.number(pw, v, "value")
-                elif t == "bool":
-                    v = self.boolean(pw, v, "value")
-                elif t == "string":
-                    v = self.text(pw, v, "value", required=True)
+                if t in SCALAR_PROPERTY_TYPES:
+                    v = self.scalar_value(pw, t, v)
                 elif t == "alias":
                     v = self.alias_property(pw, v)
+                elif t == "struct[]":
+                    v = self.struct_list(pw, v)
                 else:
                     self.err("E_ENUM" if t is not None else "E_REQUIRED", pw,
-                             f"property type '{t}' must be object, alias, int, float, bool or string (lists and structs are not supported yet)")
+                             f"property type '{t}' must be object, alias, int, float, bool, string or struct[] (scalar arrays "
+                             "and single structs are not supported yet)")
                 props.append({"name": self.text(pw, p.get("name"), "name", required=True), "type": t, "value": v})
             names = [p["name"] for p in props]
             if len(names) != len(set(names)):
@@ -561,6 +566,59 @@ class Planner:
             if alias_id not in ids:
                 self.err("E_ALIAS_ID", where, f"alias property: quest {quest} has no alias with ID {alias_id} "
                          f"(its aliases: {', '.join(str(i) for i in ids) or 'none'})")
+
+    def scalar_value(self, pw, t, v):
+        if t == "object":
+            return self.ref(pw, v, "value", None, nullable=False)
+        if t == "int":
+            return self.integer(pw, v, "value", 0, -2**31, 2**31 - 1)
+        if t == "float":
+            return self.number(pw, v, "value")
+        if t == "bool":
+            return self.boolean(pw, v, "value")
+        return self.text(pw, v, "value", required=True)
+
+    # Papyrus arrays hold at most 128 elements (handbook 5.2; WP-012 measures the cap); a filled property stays below.
+    MAX_STRUCT_ELEMENTS = 128
+
+    def struct_list(self, pw, value):
+        """A struct-array property (WP-012): a list of structs, each a list of {name, type, value} members with a scalar
+        type. Members keep the spec's order; every struct names the same members (the struct definition is one type)."""
+        if not isinstance(value, list) or not value:
+            self.err("E_TYPE", pw, "a struct[] value is a non-empty list of structs, each a list of {name, type, value} members")
+            return []
+        if len(value) > self.MAX_STRUCT_ELEMENTS:
+            self.err("E_RANGE", pw, f"{len(value)} structs; a Papyrus array holds at most {self.MAX_STRUCT_ELEMENTS}")
+        out, shape = [], None
+        for i, st in enumerate(value):
+            sw = f"{pw}.value[{i}]"
+            if not isinstance(st, list) or not st:
+                self.err("E_TYPE", sw, "a struct is a non-empty list of {name, type, value} members")
+                out.append([])
+                continue
+            members = []
+            for j, m in enumerate(st):
+                mw = f"{sw}[{j}]"
+                if not isinstance(m, dict):
+                    self.err("E_TYPE", mw, "a struct member is a mapping {name, type, value}")
+                    continue
+                self.check_keys(mw, "StructMember", m, {"name", "type", "value"})
+                mt = m.get("type")
+                if mt not in SCALAR_PROPERTY_TYPES:
+                    self.err("E_ENUM" if mt is not None else "E_REQUIRED", mw,
+                             f"member type '{mt}' must be object, int, float, bool or string")
+                    continue
+                members.append({"name": self.text(mw, m.get("name"), "name", required=True), "type": mt,
+                                "value": self.scalar_value(mw, mt, m.get("value"))})
+            names = [(m["name"], m["type"]) for m in members]
+            if len({n for n, _ in names}) != len(names):
+                self.err("E_DUPLICATE", sw, "duplicate struct member names")
+            if shape is None:
+                shape = names
+            elif names != shape:
+                self.err("E_STRUCT_SHAPE", sw, "every struct of one property names the same members with the same types, in one order")
+            out.append(members)
+        return out
 
     def build_quest(self, w, s, form_id):
         self.check_keys(w, "Quest", s, {"kind", "editorId", "name", "flags", "priority", "questType", "scripts", "fragmentCastTo",
@@ -627,9 +685,14 @@ class Planner:
                     self.err("E_UNKNOWN_FIELD", aw, "specificLocation belongs to location aliases")
                 al["uniqueActor"] = self.ref(aw, a.get("uniqueActor"), "uniqueActor", ("Npc",))
                 fr = a.get("forcedReference")
-                if fr is not None and not (isinstance(fr, str) and FORMKEY_RE.match(fr)):
-                    self.err("E_PLACED_REF", aw, "forcedReference may only name a vanilla placed reference by FormKey (we place no refs)")
-                al["forcedReference"] = self.ref(aw, fr, "forcedReference")
+                if fr is not None and not isinstance(fr, str):
+                    self.err("E_PLACED_REF", aw, "forcedReference names a vanilla placed reference by FormKey or one of our "
+                             "cell refs by EditorID")
+                    fr = None
+                # A vanilla ref by FormKey, or one of our own cell refs by EditorID (WP-012: a forced alias on a parked
+                # actor placed in our holding cell); never any other kind of our records.
+                own_kinds = None if fr is not None and FORMKEY_RE.match(fr) else CELL_REF_KINDS
+                al["forcedReference"] = self.ref(aw, fr, "forcedReference", own_kinds)
             else:
                 for k in ("uniqueActor", "forcedReference"):
                     if a.get(k) is not None:
@@ -922,6 +985,31 @@ class Planner:
                 "lightingTemplate": self.ref(w, s.get("lightingTemplate"), "lightingTemplate"),
                 "navmesh": self.boolean(w, s.get("navmesh"), "navmesh")}
 
+    def copy_from(self, w, value, kind_label):
+        if value is not None and not (isinstance(value, str) and FORMKEY_RE.match(value)):
+            self.err("E_TYPE", w, f"copyFrom names a vanilla {kind_label} by FormKey ('XXXXXX:Starfield.esm')")
+            return None
+        return self.ref(w, value, "copyFrom", ())
+
+    def build_actor_value(self, w, s):
+        """AVIF (WP-012): a custom actor value. Without copyFrom a new AVIF with a name (Mutagen's defaults for the
+        rest); with copyFrom a duplicate of a vanilla AVIF (needs --data on bor) under our EditorID, its scripts
+        dropped, and a null name keeps the source's."""
+        self.check_keys(w, "ActorValue", s, {"kind", "editorId", "name", "copyFrom", "notes"},
+                        unsupported_keys={"scripts", "flags", "defaultValue", "min", "max", "type"})
+        return {"name": self.text(w, s.get("name"), "name"), "copyFrom": self.copy_from(w, s.get("copyFrom"), "actor value")}
+
+    def build_book(self, w, s):
+        """BOOK (WP-012): a slate or book duplicated from a vanilla one (copyFrom, needed for its model; --data on bor)
+        with our name and text; a null field keeps the source's. Alias and token tags stay in the text as written."""
+        self.check_keys(w, "Book", s, {"kind", "editorId", "name", "text", "copyFrom", "notes"},
+                        unsupported_keys={"scripts", "model", "keywords", "teaches", "value", "weight", "description"})
+        copy = s.get("copyFrom")
+        if copy is None:
+            self.err("E_REQUIRED", w, "a Book needs copyFrom (a vanilla slate or book by FormKey: the generator writes no models)")
+        return {"name": self.text(w, s.get("name"), "name"), "text": self.text(w, s.get("text"), "text"),
+                "copyFrom": self.copy_from(w, copy, "book")}
+
     def vec3(self, w, value, field, default):
         if value is None:
             return list(default)
@@ -930,9 +1018,9 @@ class Planner:
             return list(default)
         return [float(v) for v in value]
 
-    def build_placed(self, w, s, parent):
-        self.check_keys(w, "PlacedObject", s, {"editorId", "base", "position", "rotation", "scale", "persistent",
-                                                "initiallyDisabled", "notes"},
+    def build_placed(self, w, s, parent, kind="PlacedObject"):
+        self.check_keys(w, kind, s, {"kind", "editorId", "base", "position", "rotation", "scale", "persistent",
+                                     "initiallyDisabled", "notes"},
                         unsupported_keys={"linkedRefs", "teleport", "door", "mapMarker", "lock", "ownership",
                                           "enableParent", "scripts", "keywords", "count", "packIn"})
         rot = self.vec3(w, s.get("rotation"), "rotation", (0.0, 0.0, 0.0))
@@ -947,8 +1035,11 @@ class Planner:
             flags.append("Persistent")
         if self.boolean(w, s.get("initiallyDisabled"), "initiallyDisabled"):
             flags.append("InitiallyDisabled")
+        # PlacedObject bases: our Terminal or Book (a slate on a shelf, WP-012) or a vanilla base; PlacedNpc bases: our
+        # Npc or a vanilla NPC (WP-012).
+        base_kinds = ("Npc",) if kind == "PlacedNpc" else ("Terminal", "Book")
         return {"cell": self.ref(w, parent, "cell", ("Cell",), nullable=False),
-                "base": self.ref(w, s.get("base"), "base", ("Terminal",), nullable=False),
+                "base": self.ref(w, s.get("base"), "base", base_kinds, nullable=False),
                 "position": self.vec3(w, s.get("position"), "position", (0.0, 0.0, 0.0)),
                 "rotation": rot, "scale": scale, "flags": sorted(flags)}
 
@@ -1015,7 +1106,7 @@ class Planner:
         builders = {"Global": self.build_global, "Keyword": self.build_keyword, "Faction": self.build_faction,
                     "Message": self.build_message, "Npc": self.build_npc, "TerminalMenu": self.build_terminal_menu,
                     "Terminal": self.build_terminal, "LeveledNpc": self.build_leveled_npc, "Outfit": self.build_outfit,
-                    "Cell": self.build_cell}
+                    "Cell": self.build_cell, "ActorValue": self.build_actor_value, "Book": self.build_book}
         out = []
         for r in self.records:
             w, s, kind = r["where"], r["spec"], r["kind"]
@@ -1030,8 +1121,8 @@ class Planner:
                 body = self.build_scene(w, s, r["parent"])
             elif kind == "DialogResponses":
                 body = self.build_info(w, s, r["parent"])
-            elif kind == "PlacedObject":
-                body = self.build_placed(w, s, r["parent"])
+            elif kind in CELL_REF_KINDS:
+                body = self.build_placed(w, s, r["parent"], kind)
             else:
                 body = builders[kind](w, s)
             rec = {"kind": kind, "editorId": edid, "formId": r["formId"], **body}

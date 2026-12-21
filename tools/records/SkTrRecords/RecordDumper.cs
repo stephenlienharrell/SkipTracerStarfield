@@ -46,6 +46,8 @@ public static class RecordDumper
         foreach (var t in mod.Terminals) Add(DumpTerminal(t), t);
         foreach (var l in mod.LeveledNpcs) Add(DumpLeveledNpc(l), l);
         foreach (var o in mod.Outfits) Add(DumpOutfit(o), o);
+        foreach (var av in mod.ActorValueInformation) Add(DumpActorValue(av), av); // WP-012
+        foreach (var bk in mod.Books) Add(DumpBook(bk), bk);                         // WP-012
         // WP-006: our interior cells, their placed references (persistent and temporary) and the navmeshes they carry.
         foreach (var b in mod.Cells.Records)
             foreach (var sb in b.SubBlocks)
@@ -57,7 +59,10 @@ public static class RecordDumper
                     Add(DumpCell(c, navIds), c);
                     var placed = Reflect.GetEnumerable(c, "Persistent").Concat(c.Temporary.Cast<object?>());
                     foreach (var pl in placed)
+                    {
                         if (pl is IPlacedObjectGetter po) Add(DumpPlaced(po, c), po);
+                        else if (pl is IPlacedNpcGetter pn) Add(DumpPlacedNpc(pn, c), pn); // WP-012
+                    }
                 }
         // Anything else in the file is reported by kind so the diff check flags it (E_RECORD_EXTRA).
         foreach (var r in mod.EnumerateMajorRecords())
@@ -136,6 +141,9 @@ public static class RecordDumper
         {
             // WP-018: an Alias of 0 or more makes it an alias property, read back as {quest, alias}.
             IScriptObjectPropertyGetter x when x.Alias >= 0 => ("alias", new JsonObject { ["quest"] = Link(x.Object), ["alias"] = (int)x.Alias }),
+            // WP-012: an array of structs, each a list of its members in record order
+            IScriptStructListPropertyGetter x => ("struct[]", (JsonNode?)new JsonArray(x.Structs.Select(st =>
+                (JsonNode)new JsonArray(st.Members.Select(m => (JsonNode)DumpProperty(m)).ToArray())).ToArray())),
             IScriptObjectPropertyGetter x => ("object", Link(x.Object)),
             IScriptIntPropertyGetter x => ("int", (JsonNode?)x.Data),
             IScriptFloatPropertyGetter x => ("float", (JsonNode?)x.Data),
@@ -363,6 +371,38 @@ public static class RecordDumper
         if ((p.MajorRecordFlagsRaw & CellWriter.FlagInitiallyDisabled) != 0) flags.Add("InitiallyDisabled");
         if ((p.MajorRecordFlagsRaw & CellWriter.FlagPersistent) != 0) flags.Add("Persistent");
         o["flags"] = new JsonArray(flags.Select(f => (JsonNode)JsonValue.Create(f)!).ToArray());
+        return o;
+    }
+
+    static JsonObject DumpPlacedNpc(IPlacedNpcGetter p, ICellGetter cell)
+    {
+        var o = Head("PlacedNpc", p);
+        o["cell"] = cell.FormKey.ToString();
+        o["base"] = Link(p.Base);
+        o["position"] = new JsonArray(p.Position.X, p.Position.Y, p.Position.Z);
+        o["rotation"] = new JsonArray(CellWriter.Deg(p.Rotation.X), CellWriter.Deg(p.Rotation.Y), CellWriter.Deg(p.Rotation.Z));
+        o["scale"] = p.Scale ?? 1f;
+        var flags = new List<string>();
+        if ((p.MajorRecordFlagsRaw & CellWriter.FlagInitiallyDisabled) != 0) flags.Add("InitiallyDisabled");
+        if ((p.MajorRecordFlagsRaw & CellWriter.FlagPersistent) != 0) flags.Add("Persistent");
+        o["flags"] = new JsonArray(flags.Select(f => (JsonNode)JsonValue.Create(f)!).ToArray());
+        return o;
+    }
+
+    static JsonObject DumpActorValue(IActorValueInformationGetter av)
+    {
+        var o = Head("ActorValue", av);
+        o["name"] = Text(av.Name);
+        o["copyFrom"] = null; // planner-only (fields.json verifyFalse)
+        return o;
+    }
+
+    static JsonObject DumpBook(IBookGetter b)
+    {
+        var o = Head("Book", b);
+        o["name"] = Text(b.Name);
+        o["text"] = Text(b.Text);
+        o["copyFrom"] = null; // planner-only (fields.json verifyFalse)
         return o;
     }
 

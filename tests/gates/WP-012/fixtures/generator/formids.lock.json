@@ -1,0 +1,39 @@
+{
+ "format": "sktr-records-lock/1",
+ "plugin": "SkTr_Fixture012.esp",
+ "ids": {
+  "SkTr_F012_AV": {
+   "formId": "000801",
+   "kind": "ActorValue"
+  },
+  "SkTr_F012_ActA": {
+   "formId": "000805",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_F012_ActB": {
+   "formId": "000806",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_F012_Cell": {
+   "formId": "000803",
+   "kind": "Cell"
+  },
+  "SkTr_F012_KW": {
+   "formId": "000800",
+   "kind": "Keyword"
+  },
+  "SkTr_F012_Marker": {
+   "formId": "000804",
+   "kind": "PlacedObject"
+  },
+  "SkTr_F012_Npc": {
+   "formId": "000802",
+   "kind": "Npc"
+  },
+  "SkTr_F012_Q": {
+   "formId": "000807",
+   "kind": "Quest"
+  }
+ },
+ "retired": {}
+}

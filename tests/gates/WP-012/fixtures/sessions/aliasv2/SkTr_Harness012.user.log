@@ -1,0 +1,6 @@
+[12/20/2026 - 10:00:00PM] SKTR|H012|START session=aliasv2 mode=ALIASV2 when=load save=
+[12/20/2026 - 10:00:01PM] SKTR|H012|3d|PASS waited=0.000000
+[12/20/2026 - 10:00:02PM] SKTR|H012|REC|fill|tag=v2-old-alias running=True alias=0 has_alias=True filled=True match=True dead=False
+[12/20/2026 - 10:00:03PM] SKTR|H012|REC|fill|tag=v2-added-on-load running=True alias=1 has_alias=True filled=False match=False dead=False
+[12/20/2026 - 10:00:04PM] SKTR|H012|REC|fill|tag=v2-added-by-script running=True alias=1 has_alias=True filled=True match=True dead=False
+[12/20/2026 - 10:00:05PM] SKTR|DONE|H012|session=aliasv2 mode=ALIASV2 pass=1 fail=0

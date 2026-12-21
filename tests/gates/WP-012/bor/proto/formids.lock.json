@@ -1,0 +1,163 @@
+{
+ "format": "sktr-records-lock/1",
+ "plugin": "SkTr_Proto_WP012.esp",
+ "ids": {
+  "SkTr_P012_AV_Copy": {
+   "formId": "000D02",
+   "kind": "ActorValue"
+  },
+  "SkTr_P012_AV_Plain": {
+   "formId": "000D01",
+   "kind": "ActorValue"
+  },
+  "SkTr_P012_ActA": {
+   "formId": "000D13",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_P012_ActAdded": {
+   "formId": "000D1E",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_P012_ActB": {
+   "formId": "000D14",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_P012_ActC": {
+   "formId": "000D15",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_P012_ActDead": {
+   "formId": "000D1C",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_P012_ActDeadNF": {
+   "formId": "000D1D",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_P012_ActFill": {
+   "formId": "000D1A",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_P012_ActFillNF": {
+   "formId": "000D1B",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_P012_ActMoniker": {
+   "formId": "000D19",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_P012_ActP": {
+   "formId": "000D16",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_P012_ActR": {
+   "formId": "000D17",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_P012_ActRD": {
+   "formId": "000D18",
+   "kind": "PlacedNpc"
+  },
+  "SkTr_P012_FillDead": {
+   "formId": "000D21",
+   "kind": "Quest"
+  },
+  "SkTr_P012_FillDeadNF": {
+   "formId": "000D22",
+   "kind": "Quest"
+  },
+  "SkTr_P012_FillNF": {
+   "formId": "000D20",
+   "kind": "Quest"
+  },
+  "SkTr_P012_FillSGE": {
+   "formId": "000D1F",
+   "kind": "Quest"
+  },
+  "SkTr_P012_G_Band": {
+   "formId": "000D03",
+   "kind": "Global"
+  },
+  "SkTr_P012_Harness": {
+   "formId": "000D26",
+   "kind": "Quest"
+  },
+  "SkTr_P012_HoldCell": {
+   "formId": "000D0D",
+   "kind": "Cell"
+  },
+  "SkTr_P012_HoldFloor": {
+   "formId": "000D0F",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P012_HoldLight": {
+   "formId": "000D10",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P012_HoldMarker": {
+   "formId": "000D0E",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P012_Info_Line": {
+   "formId": "000D25",
+   "kind": "DialogResponses"
+  },
+  "SkTr_P012_KW_Mark": {
+   "formId": "000D00",
+   "kind": "Keyword"
+  },
+  "SkTr_P012_MSG_NamePlain": {
+   "formId": "000D07",
+   "kind": "Message"
+  },
+  "SkTr_P012_MSG_NameToken": {
+   "formId": "000D06",
+   "kind": "Message"
+  },
+  "SkTr_P012_MSG_Notice": {
+   "formId": "000D08",
+   "kind": "Message"
+  },
+  "SkTr_P012_Names": {
+   "formId": "000D23",
+   "kind": "Quest"
+  },
+  "SkTr_P012_Npc_Hunter": {
+   "formId": "000D09",
+   "kind": "Npc"
+  },
+  "SkTr_P012_Npc_Moniker": {
+   "formId": "000D0A",
+   "kind": "Npc"
+  },
+  "SkTr_P012_Outfit_Suit": {
+   "formId": "000D04",
+   "kind": "Outfit"
+  },
+  "SkTr_P012_Slate": {
+   "formId": "000D05",
+   "kind": "Book"
+  },
+  "SkTr_P012_SlateRef": {
+   "formId": "000D12",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P012_TERM": {
+   "formId": "000D0C",
+   "kind": "Terminal"
+  },
+  "SkTr_P012_TMLM": {
+   "formId": "000D0B",
+   "kind": "TerminalMenu"
+  },
+  "SkTr_P012_TermRef": {
+   "formId": "000D11",
+   "kind": "PlacedObject"
+  },
+  "SkTr_P012_Topic_Line": {
+   "formId": "000D24",
+   "kind": "DialogTopic"
+  }
+ },
+ "retired": {}
+}

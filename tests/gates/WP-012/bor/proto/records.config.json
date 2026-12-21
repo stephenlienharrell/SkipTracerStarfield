@@ -1,0 +1,28 @@
+{
+ "format": "sktr-records-config/1",
+ "note": "WP-012 throwaway test plugin SkTr_Proto_WP012 (leaf-wp-012.2; MASTER-PLAN section 1.1 rule 4: built only on bor, in its own MO2 mod SkTr-Proto-WP012, enabled only for the WP-012 sessions, never shipped). specDir holds no spec: tests/gates/WP-012/bor/wp012_runs.py renders records/proto012.tmpl.yaml into one folder per session variant and passes it with --specs. FormID block WP-012 000D00-000DFF. Masters: Starfield.esm only.",
+ "plugin": "SkTr_Proto_WP012.esp",
+ "esm": "SkTr_Proto_WP012.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "tests/gates/WP-012/bor/proto/rendered/cloud",
+ "lockFile": "tests/gates/WP-012/bor/proto/formids.lock.json",
+ "outDir": "tools/records/out/proto012",
+ "allowedMasters": {
+  "Starfield.esm": "Full"
+ },
+ "firstFormId": "000D00",
+ "lastFormId": "000DFF",
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {
+  "version": "0.41.0",
+  "package": "Spriggit.Yaml.Starfield",
+  "exportDir": "tools/records/out/proto012/spriggit"
+ },
+ "bor": {
+  "note": "Defaults for Stephen's PC (MASTER-PLAN section 2.11 layout). The copied records (actor value, slate, terminal) need the game data on bor.",
+  "gameData": "E:\\SkipTracerDev\\Stock Game\\Data",
+  "dotnetRoot": "E:\\SkipTracerDev\\Tools\\dotnet",
+  "spriggitCli": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe"
+ }
+}

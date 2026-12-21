@@ -105,7 +105,24 @@
   {
    "key": "landingMarker",
    "type": "Furniture",
-   "editorId": "ShipLandingMarker"
+   "master": "Starfield.esm",
+   "note": "b23: Starfield.esm has no furniture named ShipLandingMarker (A2 landing=0). The ground landing markers come in three sizes; the build resolves each in Starfield.esm (inspect.json shows every FormKey; the PC reported 1D6E5E, 17DE66, 007145, unverified until A2) and picks for the landing ship (the cutter, F_CUTTER lands in G-61) the smallest pad at least its measured footprint plus the margin, else the largest. Vertical variants and ShipHangarLandingMarker are for docks and hangars, not ground sites. Landing sites are placed refs of any of the three.",
+   "candidates": [
+    {
+     "editorId": "ShipLandingMarker_40m_Small",
+     "metres": 40
+    },
+    {
+     "editorId": "ShipLandingMarker_60m_Medium",
+     "metres": 60
+    },
+    {
+     "editorId": "ShipLandingMarker_80m_Large",
+     "metres": 80
+    }
+   ],
+   "forShip": "cutter",
+   "marginMetres": 10
   },
   {
    "key": "engineHealth",

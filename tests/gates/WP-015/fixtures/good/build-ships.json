@@ -56,9 +56,9 @@
    "label": "A",
    "file": "SkTr_Proto_WP015_Ships.esm",
    "blueprint": false,
-   "records": 41,
-   "own": 41,
-   "idsUsed": 38,
+   "records": 11,
+   "own": 11,
+   "idsUsed": 11,
    "masters": [
     "Starfield.esm"
    ],
@@ -69,16 +69,119 @@
    "staleLinks": [],
    "formLists": [],
    "unresolved": [],
-   "copies": [],
-   "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+   "copies": [
+    {
+     "key": "camulus",
+     "source": "054511:Starfield.esm",
+     "sourceVersion": "winner",
+     "ship": "001103:SkTr_Proto_WP015_Ships.esm",
+     "captain": "001106:SkTr_Proto_WP015_Ships.esm",
+     "captainSource": "0055E3:Starfield.esm",
+     "cells": [
+      {
+       "source": "0426CDF6:BlueprintShips-Starfield.esm",
+       "copy": "001104:SkTr_Proto_WP015_Ships.esm",
+       "kind": "Interior"
+      },
+      {
+       "source": "0426CDF7:BlueprintShips-Starfield.esm",
+       "copy": "001105:SkTr_Proto_WP015_Ships.esm",
+       "kind": "Exterior"
+      }
+     ],
+     "refs": 0,
+     "navmeshes": 0,
+     "snapLinks": 0,
+     "sourceRefs": 11142,
+     "sourceNavmeshes": 0,
+     "sourceSnapLinks": 40,
+     "cellLinksCleared": [],
+     "blueprintItems": 60,
+     "components": [
+      "BlueprintComponent",
+      "FormLinkDataComponent"
+     ],
+     "unresolvedCellLinks": [],
+     "shipCellLinks": [
+      {
+       "formKey": "001104:SkTr_Proto_WP015_Ships.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 0,
+       "navmeshes": 0,
+       "snapLinks": 0
+      },
+      {
+       "formKey": "001105:SkTr_Proto_WP015_Ships.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 0,
+       "navmeshes": 0,
+       "snapLinks": 0
+      }
+     ]
+    },
+    {
+     "key": "cutter",
+     "source": "02CC6C:Starfield.esm",
+     "sourceVersion": "winner",
+     "ship": "001107:SkTr_Proto_WP015_Ships.esm",
+     "captain": "00110A:SkTr_Proto_WP015_Ships.esm",
+     "captainSource": "0055E3:Starfield.esm",
+     "cells": [
+      {
+       "source": "04015A1C:BlueprintShips-Starfield.esm",
+       "copy": "001108:SkTr_Proto_WP015_Ships.esm",
+       "kind": "Interior"
+      },
+      {
+       "source": "04015A1D:BlueprintShips-Starfield.esm",
+       "copy": "001109:SkTr_Proto_WP015_Ships.esm",
+       "kind": "Exterior"
+      }
+     ],
+     "refs": 0,
+     "navmeshes": 0,
+     "snapLinks": 0,
+     "sourceRefs": 1898,
+     "sourceNavmeshes": 0,
+     "sourceSnapLinks": 40,
+     "cellLinksCleared": [],
+     "blueprintItems": 60,
+     "components": [
+      "BlueprintComponent",
+      "FormLinkDataComponent"
+     ],
+     "unresolvedCellLinks": [],
+     "shipCellLinks": [
+      {
+       "formKey": "001108:SkTr_Proto_WP015_Ships.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 0,
+       "navmeshes": 0,
+       "snapLinks": 0
+      },
+      {
+       "formKey": "001109:SkTr_Proto_WP015_Ships.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 0,
+       "navmeshes": 0,
+       "snapLinks": 0
+      }
+     ]
+    }
+   ],
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
   },
   {
    "label": "B",
    "file": "BlueprintShips-SkTr_Proto_WP015.esm",
    "blueprint": true,
-   "records": 41,
-   "own": 41,
-   "idsUsed": 38,
+   "records": 9,
+   "own": 9,
+   "idsUsed": 9,
    "masters": [
     "Starfield.esm"
    ],
@@ -89,8 +192,111 @@
    "staleLinks": [],
    "formLists": [],
    "unresolved": [],
-   "copies": [],
-   "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+   "copies": [
+    {
+     "key": "camulus",
+     "source": "054511:Starfield.esm",
+     "sourceVersion": "winner",
+     "ship": "001181:BlueprintShips-SkTr_Proto_WP015.esm",
+     "captain": "001184:BlueprintShips-SkTr_Proto_WP015.esm",
+     "captainSource": "0055E3:Starfield.esm",
+     "cells": [
+      {
+       "source": "0426CDF6:BlueprintShips-Starfield.esm",
+       "copy": "001182:BlueprintShips-SkTr_Proto_WP015.esm",
+       "kind": "Interior"
+      },
+      {
+       "source": "0426CDF7:BlueprintShips-Starfield.esm",
+       "copy": "001183:BlueprintShips-SkTr_Proto_WP015.esm",
+       "kind": "Exterior"
+      }
+     ],
+     "refs": 0,
+     "navmeshes": 0,
+     "snapLinks": 0,
+     "sourceRefs": 11142,
+     "sourceNavmeshes": 0,
+     "sourceSnapLinks": 40,
+     "cellLinksCleared": [],
+     "blueprintItems": 60,
+     "components": [
+      "BlueprintComponent",
+      "FormLinkDataComponent"
+     ],
+     "unresolvedCellLinks": [],
+     "shipCellLinks": [
+      {
+       "formKey": "001182:BlueprintShips-SkTr_Proto_WP015.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 0,
+       "navmeshes": 0,
+       "snapLinks": 0
+      },
+      {
+       "formKey": "001183:BlueprintShips-SkTr_Proto_WP015.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 0,
+       "navmeshes": 0,
+       "snapLinks": 0
+      }
+     ]
+    },
+    {
+     "key": "cutter",
+     "source": "02CC6C:Starfield.esm",
+     "sourceVersion": "winner",
+     "ship": "001185:BlueprintShips-SkTr_Proto_WP015.esm",
+     "captain": "001188:BlueprintShips-SkTr_Proto_WP015.esm",
+     "captainSource": "0055E3:Starfield.esm",
+     "cells": [
+      {
+       "source": "04015A1C:BlueprintShips-Starfield.esm",
+       "copy": "001186:BlueprintShips-SkTr_Proto_WP015.esm",
+       "kind": "Interior"
+      },
+      {
+       "source": "04015A1D:BlueprintShips-Starfield.esm",
+       "copy": "001187:BlueprintShips-SkTr_Proto_WP015.esm",
+       "kind": "Exterior"
+      }
+     ],
+     "refs": 0,
+     "navmeshes": 0,
+     "snapLinks": 0,
+     "sourceRefs": 1898,
+     "sourceNavmeshes": 0,
+     "sourceSnapLinks": 40,
+     "cellLinksCleared": [],
+     "blueprintItems": 60,
+     "components": [
+      "BlueprintComponent",
+      "FormLinkDataComponent"
+     ],
+     "unresolvedCellLinks": [],
+     "shipCellLinks": [
+      {
+       "formKey": "001186:BlueprintShips-SkTr_Proto_WP015.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 0,
+       "navmeshes": 0,
+       "snapLinks": 0
+      },
+      {
+       "formKey": "001187:BlueprintShips-SkTr_Proto_WP015.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 0,
+       "navmeshes": 0,
+       "snapLinks": 0
+      }
+     ]
+    }
+   ],
+   "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
   }
  ]
 }

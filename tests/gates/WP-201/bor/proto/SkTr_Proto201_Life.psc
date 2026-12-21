@@ -48,11 +48,17 @@ Float Property TickSeconds = 0.25 Auto Const
 
 Int Property STAGE_CLEANUP = 900 AutoReadOnly
 Int Property TICK_RAW = 7 AutoReadOnly
+; bor b23 (PROVEN): Scene.Start() inside the startup stage fails with "its parent quest was not running".
+; The scene starts from this timer once IsRunning() is true (negative id: never a run token).
+Int Property SCENE_START = -201 AutoReadOnly
+Float Property SceneStartSeconds = 0.1 Auto Const
+Int Property SceneStartTries = 50 AutoReadOnly
 Int Property ALIAS_HOLD = 0 AutoReadOnly
 Int Property ALIAS_SPOT = 1 AutoReadOnly
 
 ; run state (ResetState sets every one of these)
 Int iRun = 0
+Int iSceneTries = 0
 String sStamp = ""
 Bool bReady = False
 Int iTicks = 0
@@ -199,7 +205,8 @@ Function Setup()
 	SpotAlias().ForceRefTo(spot)
 	RegisterForRemoteEvent(Beacon, "OnStageSet")
 	StartTimer(TickSeconds, iRun)
-	TheScene.Start()
+	iSceneTries = 0
+	StartTimer(SceneStartSeconds, SCENE_START)
 	sStamp = "r" + iRun
 	sResult = "ok"
 	bReady = True
@@ -228,6 +235,7 @@ Function OnShutdown()
 	bReady = False
 	CancelTimer(iRun)
 	CancelTimer(TICK_RAW)
+	CancelTimer(SCENE_START)
 	UnregisterForRemoteEvent(Beacon, "OnStageSet")
 	UnregisterForAllEvents()
 	If TheScene && TheScene.IsPlaying()
@@ -243,8 +251,30 @@ Function OnShutdown()
 	Line("SKTR|P201|shutdown|tag=" + Tag + " run=" + iRun + " shutdowns=" + iShutdowns)
 EndFunction
 
+Function StartSceneWhenRunning()
+	If IsStopping() || IsStopped() || (Routine && !bReady)
+		Return
+	EndIf
+	If !IsRunning()
+		iSceneTries += 1
+		If iSceneTries < SceneStartTries
+			StartTimer(SceneStartSeconds, SCENE_START)
+		Else
+			Line("SKTR|P201|scenewait|tag=" + Tag + " run=" + iRun + " tries=" + iSceneTries + " result=gaveup")
+		EndIf
+		Return
+	EndIf
+	If !TheScene.IsPlaying()
+		TheScene.Start()
+	EndIf
+EndFunction
+
 ; ---------------------------------------------------------------- handlers
 Event OnTimer(Int aiTimerID)
+	If aiTimerID == SCENE_START
+		StartSceneWhenRunning()
+		Return
+	EndIf
 	If !Routine
 		iTicks += 1
 		StartTimer(TickSeconds, TICK_RAW)

@@ -66,7 +66,7 @@ Gate -> requirement: G1/G1c every branch's cloud ledger ALL MET on the merged tr
 - [x] G6: hygiene over every file wave 2 changed or added (banned word, Windows user folders other than the made-up names of redaction self-tests, Steam IDs, e-mail addresses) and no tracked binary in the repo
   CHECK: node tools/gates/wave2/check-hygiene.mjs
   EXPECT: /^WAVE2 HYGIENE OK files=\d+ fixtures=\d+$/m
-  EVIDENCE: automatic-evidence=v1; definition-sha256=a0a5cf160d8576f8cd11388f9c655a4d00cfdbe5398b06c96b4c0668372b55b9; exit=0; EXPECT=matched; output-sha256=8b426c4210b006925cb3cafb28e061e0df7082a189988d43f37e9beb211dbf85; output-bytes=39; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=a0a5cf160d8576f8cd11388f9c655a4d00cfdbe5398b06c96b4c0668372b55b9; exit=0; EXPECT=matched; output-sha256=9efcc77327075c3a5eb44e4c6b78d922cc071afc5691d3de8a804ee6f4013a73; output-bytes=39; shell=/bin/sh; cwd=/root/wint2; path=92240483d9cb/17 entries
 
 - [x] G6c: positive controls: the fixture rule passes only a made-up name in a test or redaction script (a real-looking name, a doc file and an e-mail are refused), the hygiene checker flags a planted user folder, the banned-word checker its fixture, and the binary scan a force-added fake plugin
   CHECK: node tools/gates/wave2/check-hygiene.mjs --control

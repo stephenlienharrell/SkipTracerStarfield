@@ -19,7 +19,7 @@ and the answer and table below are that re-reading of the b22 log until the b23 
 ## Answer
 
 <!-- WP201-ANSWER-BEGIN -->
-**Answer: Partial.** The routine holds for the alias, the timer and the registration; the generated timer scene never played, so scenes of repeatable quests come from the CK (WP-205 route) until a generated scene is shown to play. Routine 0/50 cycles passed; forced failures all clean; pair 0/20; Start() right after Stop(): refused 0/20. (Recorded by tools/gates/wp-201/record-answer.mjs from tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log.)
+**Answer: No.** Fallback: two identical encounter quests used in turn (MASTER-PLAN WP-201; pair block passed 0/20). Routine 0/50 cycles passed; forced failures all clean; pair 0/20; Start() right after Stop(): refused 0/20. (Recorded by tools/gates/wp-201/record-answer.mjs from tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log.)
 <!-- WP201-ANSWER-END -->
 
 ## Behaviour table
@@ -37,8 +37,8 @@ harness's own listener count (a ping that reached nobody says nothing).
 | Timer (StartTimer, re-armed in OnTimer) | still ticking after the stop: 1/50 | ticking after the start: 50/50 | ticked after the stop: 0; did not tick: 0; stale events during a run: 0 |
 | Remote registration (Beacon.OnStageSet) | a ping is still handled after the stop: 0/50 (pings the control saw) | handled per ping after the restart: once 50, twice or more 0, never 0 (of 50) | handled after the cleanup request or the stop: 0; not once per ping: 0 |
 | Reference alias | still filled after the stop: 0/50 | still filled when OnQuestInit ran: 0/49 | filled after the stop: 0; wrong or empty in a run: 0 |
-| Scene (one actor, one timer action, 3600 s) | still playing after the stop: 0/50 | playing after the start: 0/50 | not playing in a run: 50; playing after the stop: 0 |
-| Start() right after Stop() (quick, 20 cycles) | IsStopping right after Stop(): 20/20; already stopped: 0/20 | refused (false): 0; accepted and set up: 15; accepted but not set up for the new request: 5 | the routine waits for IsStopped() before Start() |
+| Scene (one actor, one timer action, 3600 s) | still playing after the stop: 0/50 | playing after the start: 50/50 | not playing in a run: 50; playing after the stop: 0 |
+| Start() right after Stop() (quick, 20 cycles) | IsStopping right after Stop(): 20/20; already stopped: 0/20 | refused (false): 0; accepted and set up: 17; accepted but not set up for the new request: 3 | the routine waits for IsStopped() before Start() |
 <!-- WP201-TABLE-END -->
 
 ## The start routine (what passed 50 times, or what failed)

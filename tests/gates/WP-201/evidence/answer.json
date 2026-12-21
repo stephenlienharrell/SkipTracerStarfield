@@ -1,7 +1,7 @@
 {
  "format": "sktr-wp201-answer/1",
- "answer": "Partial",
- "branch": "the routine holds for the alias, the timer and the registration; the generated timer scene never played, so scenes of repeatable quests come from the CK (WP-205 route) until a generated scene is shown to play",
+ "answer": "No",
+ "branch": "fallback: two identical encounter quests used in turn (MASTER-PLAN WP-201; pair block passed 0/20)",
  "routine": {
   "cycles": 50,
   "passed": 0,
@@ -322,13 +322,13 @@
  "quick": {
   "cycles": 20,
   "refused": 0,
-  "setUp": 15,
-  "notSetUp": 5
+  "setUp": 17,
+  "notSetUp": 3
  },
  "raw": {
   "cycles": 50,
   "complete": 50
  },
- "sceneEverPlayed": false,
+ "sceneEverPlayed": true,
  "log": "tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log"
 }

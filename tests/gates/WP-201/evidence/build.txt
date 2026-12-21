@@ -1,10 +1,10 @@
-COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\repo\tests\gates\WP-201\bor\proto\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP201\out --data none
+COMMAND=E:\SkipTracerDev\wt-wp201\.venv\Scripts\python.exe E:\SkipTracerDev\wt-wp201\tools\records\sktr_records.py --config E:\SkipTracerDev\wt-wp201\tests\gates\WP-201\bor\proto\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP201\out --data none
 EXIT=0
 PLAN OK records=12 masters=Starfield.esm lockChanged=false Quest=7 Scene=5
-WRITE OK E:\SkipTracerDev\scratch\WP201\out\SkTr_Proto_WP201.esp records=12 bytes=12360
+WRITE OK E:\SkipTracerDev\scratch\WP201\out\SkTr_Proto_WP201.esp records=12 bytes=13053
 DUMP OK E:\SkipTracerDev\scratch\WP201\out\dump.json records=12
 VERIFY OK records=12
-ESM OK E:\SkipTracerDev\scratch\WP201\out\SkTr_Proto_WP201.esm records=12 own=12 ownPrefix=FD00 bytes=12360
+ESM OK E:\SkipTracerDev\scratch\WP201\out\SkTr_Proto_WP201.esm records=12 own=12 ownPrefix=FD00 bytes=13053
 REENCODE OK {"records": 12, "own": 12, "ownPrefix": "FD00xxxx", "reencodedHeaders": 12, "reencodedGroupLabels": 5, "reencodedFieldIds": 28, "flagsAfter": "0x401"}
 DUMP OK E:\SkipTracerDev\scratch\WP201\out\dump-esm.json records=12
 VERIFY OK records=12

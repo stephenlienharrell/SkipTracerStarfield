@@ -58,11 +58,11 @@ WP-012 acceptance -> gate (MASTER-PLAN WP-012 block, copied whole into leaf-wp-0
   CHECK: node tools/gates/wp-012/check-session.mjs --gate kill
   EXPECT: KILL COUNTER EXACT rounds=5
 
-- [ ] B11: G-11 read-backs: after save, quit and load, hunter A (parked and brought in) keeps AV 7 (new AV) and 11 (copied AV), the keyword, the equipped suit and 3 slates; hunter B stays dead
+- [ ] B11: G-11 read-backs: after save, quit and load, hunter A keeps the keyword, the equipped suit and 3 slates while parked, and AV 7 (new AV) and 11 (copied AV) plus all of those when brought in front of the player (AVs are read on the -front records only: GetValue on a parked, unloaded actor reads 0, PROVEN bor b23); hunter B stays dead
   CHECK: node tools/gates/wp-012/check-session.mjs --gate persist
   EXPECT: PERSISTENCE OK
 
-- [ ] B12: holding cell: 30 or more game days passed, the player visited the cell before and after; hunter A keeps every read-back change and hunter B stays dead, in the cell and when brought in
+- [ ] B12: holding cell: 30 or more game days passed, the player visited the cell before and after; hunter A keeps every read-back change (AVs judged when brought in, as B11) and hunter B stays dead, in the cell and when brought in
   CHECK: node tools/gates/wp-012/check-session.mjs --gate hold
   EXPECT: HOLDING CELL KEPT
 

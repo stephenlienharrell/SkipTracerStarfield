@@ -55,6 +55,13 @@ export function intactA(r) {
   return !!r && num(r.av_plain) === 7 && num(r.av_copy) === 11 && yes(r.kw) && yes(r.suit) && num(r.slates) === 3;
 }
 
+// bor b23 (PROVEN): GetValue on a parked, unloaded actor returns 0 for every AV, even before the first save;
+// the same actor brought in front of the player reads 7 and 11. So AVs are judged on the -front records only;
+// parked/in-hold records must still keep the keyword, suit and slates.
+export function intactParked(r) {
+  return !!r && yes(r.kw) && yes(r.suit) && num(r.slates) === 3;
+}
+
 export function judgeRun(S, sid) {
   const s = S[sid];
   const f = [];
@@ -117,8 +124,9 @@ export function judgeKill(S) {
 
 export function judgePersist(S) {
   const f = [];
-  if (!intactA(one(S.apply, "apply-after", "A"))) f.push("apply-after: hunter A does not carry the changes (the apply step failed)");
-  for (const tag of ["reload-parked", "reload-front"]) if (!intactA(one(S.reload, tag, "A"))) f.push(`${tag}: hunter A lost a change after save, quit and load`);
+  if (!intactParked(one(S.apply, "apply-after", "A"))) f.push("apply-after: hunter A does not carry the changes (the apply step failed)");
+  if (!intactParked(one(S.reload, "reload-parked", "A"))) f.push("reload-parked: hunter A lost a change after save, quit and load");
+  for (const tag of ["reload-front"]) if (!intactA(one(S.reload, tag, "A"))) f.push(`${tag}: hunter A lost a change after save, quit and load`);
   const b = one(S.reload, "reload-parked", "B");
   if (!b || !yes(b.dead)) f.push("reload-parked: hunter B is not dead");
   return { f, facts: { reload_front_A: intactA(one(S.reload, "reload-front", "A")) ? "intact" : "changed" } };
@@ -132,7 +140,8 @@ export function judgeHold(S) {
   if (!visit || !yes(visit.in_hold)) f.push("aged: the player did not reach the holding cell");
   const applyVisit = S.apply.log.recs.find((r) => r.what === "visit" && r.tag === "apply");
   if (!applyVisit || !yes(applyVisit.in_hold)) f.push("apply: the player did not visit the holding cell (its detach time never started)");
-  for (const tag of ["aged-in-hold", "aged-front"]) if (!intactA(one(S.aged, tag, "A"))) f.push(`${tag}: hunter A reverted`);
+  if (!intactParked(one(S.aged, "aged-in-hold", "A"))) f.push("aged-in-hold: hunter A reverted");
+  for (const tag of ["aged-front"]) if (!intactA(one(S.aged, tag, "A"))) f.push(`${tag}: hunter A reverted`);
   for (const tag of ["aged-in-hold", "aged-front"]) { const b = one(S.aged, tag, "B"); if (!b || !yes(b.dead)) f.push(`${tag}: hunter B is not dead`); }
   return { f, facts: { days_passed: days ? num(days.passed) : null } };
 }

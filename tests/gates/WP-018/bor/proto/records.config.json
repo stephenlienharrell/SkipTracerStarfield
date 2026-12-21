@@ -1,0 +1,41 @@
+{
+ "format": "sktr-records-config/1",
+ "note": "WP-018 throwaway test plugin SkTr_Proto_WP018 (leaf-wp-018.2; MASTER-PLAN section 1.1 rule 4: built only on bor, in its own MO2 mod SkTr-Proto-WP018, enabled only for the WP-018 sessions, never shipped): our test factions and actors, three contract quests carrying the vanilla SFBGS003_SQ_Bounty_QuestScript, the scanner-session messages and the harness quest. Masters: Starfield.esm and SFBGS003.esm (the vanilla bounty forms). FormIDs from the WP-018 block 001400-0014FF.",
+ "plugin": "SkTr_Proto_WP018.esp",
+ "esm": "SkTr_Proto_WP018.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "tests/gates/WP-018/bor/proto/records",
+ "lockFile": "tests/gates/WP-018/bor/proto/formids.lock.json",
+ "outDir": "tools/records/out/proto018",
+ "allowedMasters": {
+  "Starfield.esm": "Full",
+  "SFBGS003.esm": "Medium"
+ },
+ "mastersExact": true,
+ "vanillaScripts": [
+  "SFBGS003_SQ_Bounty_QuestScript"
+ ],
+ "vanillaScriptsNote": "G-25: the vanilla Trackers bounty script is attached to our own contract quests (a reused script, not an override); the planner refuses any other non-SkTr script name.",
+ "firstFormId": "000800",
+ "lastFormId": "00FFFF",
+ "blocks": {
+  "WP-018": {
+   "first": "001400",
+   "last": "0014FF",
+   "allocated": "2026-12-20 by the orchestrator (WP-018 brief)"
+  }
+ },
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {
+  "version": "0.41.0",
+  "package": "Spriggit.Yaml.Starfield",
+  "exportDir": "tools/records/out/proto018/spriggit"
+ },
+ "bor": {
+  "note": "Defaults for Stephen's PC (MASTER-PLAN section 2.11 layout). Override any of them with the matching command-line option or SKTR_* environment variable.",
+  "gameData": "E:\\SkipTracerDev\\Stock Game\\Data",
+  "dotnetRoot": "E:\\SkipTracerDev\\Tools\\dotnet",
+  "spriggitCli": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe"
+ }
+}

@@ -1,0 +1,322 @@
+# Dev-only record spec for SkTr_Proto_WP018.esm (leaf-wp-018.2; WP-018 gates G-07 security, G-24 scanner, G-25 bounty
+# script). MASTER-PLAN section 1.1 rule 4: a throwaway test plugin of a gate WP, built only on bor with
+# tests/gates/WP-018/bor/proto/records.config.json, in its own MO2 mod SkTr-Proto-WP018, enabled only for the WP-018
+# sessions, never in the committed load order or the package; the repo keeps this spec, its lock and the built file's
+# hash. FormID block WP-018 = 001400..0014FF (allocated by the orchestrator, WP-018 brief).
+#
+# Records (all new; no vanilla record is overridden, D26):
+#   factions   SkTr_Proto018_FacHunter (the test hunter faction), SkTr_Proto018_FacQuarry (a stand-in for the hunted
+#              player in the automated session, so the player takes no part), enemies of each other only; relations
+#              to vanilla security are set and cleared at run time by the harness (G-07, E-08: only our faction is
+#              ever the receiver; PlayerFaction is never named).
+#   globals    our own stand-ins for the three vanilla globals SFBGS003_SQ_Bounty_QuestScript writes (spawn chance,
+#              bounties total, timestamp) and the cooldown it reads, so the test never changes the vanilla scanner's
+#              own numbers (G-25 finding: these properties can be pointed at our forms).
+#   npcs       test actors templated on vanilla leveled NPCs (factions and keywords never from the template, so each
+#              holds only ours): hunter and quarry keep the template's AI (combat-capable); the bounty target and
+#              the four scanner test actors keep neither AI data nor base data, so they are unaggressive and carry
+#              our names in the scanner ("Scan Test A".."D").
+#   quests     the harness (start-game enabled; mode by start cell: exterior = automated security + bounty session,
+#              interior = the scanner session with Stephen) and three contract quests carrying the vanilla script
+#              SFBGS003_SQ_Bounty_QuestScript (G-25): Alive (AlwaysAlive), Dead (AlwaysDead) and Control (AlwaysAlive,
+#              then killed: the script must refuse the reward). Their alias properties use the generator's alias
+#              property type (WP-018: value {quest, alias}).
+#   messages   console-safe Message boxes for the scanner session (Stephen answers in game; the answer is logged).
+#
+# Vanilla FormIDs (never from memory). Read from the SF1Edit dump of SFBGS003_MB_EliteBounty02_WantedAlive's
+# SFBGS003_SQ_Bounty_QuestScript and its PrimaryRef alias script (research/xedit-lookups/raw/dumps.txt.gz, 2026-12-08;
+# "FDxxxxxx" there is SFBGS003.esm at medium index 00, so local ID = the low 16 bits), re-read on bor from the game files
+# by tools/gates/wp-018/check-vanilla-keys.mjs (leaf-wp-018.2 B2):
+#   0002BC:Starfield.esm  Aggression (AVIF)                       00000F:Starfield.esm  Credits (MISC)
+#   047707:Starfield.esm  NPCSitFloorCaptive_Kneeling (FURN)      106C2F:Starfield.esm  PlayerEnemyFaction (FACT)
+#   00F566:SFBGS003.esm   SFBGS003_Keyword_WantedDead (KYWD)      00F568:SFBGS003.esm   SFBGS003_Keyword_WantedAlive (KYWD)
+#   00578A:SFBGS003.esm   SFBGS003_BountyWantedAliveAV (AVIF)     00F56B:SFBGS003.esm   SFBGS003_SQ_Bounty_AmountAV (AVIF)
+#   00BA6C:SFBGS003.esm   SFBGS003_SQ_BGS003_Actor_Surrendered_Keyword (KYWD)
+#   000490:SFBGS003.esm   SFBGS003_SQ_BGS003_Actor_Flee_Keyword (KYWD)
+#   006796:SFBGS003.esm   SFBGS003_SQ_Bounty_isScannedAV (AVIF)   000426:SFBGS003.esm   SFBGS003_BountyCrimes_Common (FLST)
+#   00492D:SFBGS003.esm   SFTA00 (QUST; research/xedit-lookups/7_script_sources.md, fragment QF_SFBGS003_SFTA00_FD00492D)
+# From research/xedit-lookups/7_second_pass.csv (WP-010 PC run): 052ADC:Starfield.esm UCSecurityFaction,
+#   096529:Starfield.esm FreestarSecurityFaction (FACT; Akila City's security).
+# From research/xedit-lookups/raw/alias_hits.txt.gz: 023605:Starfield.esm NewAtlantisShipLandingMarker (REFR); from
+#   raw/sfta_quests.txt.gz: 2CFDEE:Starfield.esm AkilaCityShipLandingMarker (REFR); vanilla quest aliases and
+#   properties name both, so both are persistent; the harness moves the player to each for the security test.
+# From plugin/records/wp044-grunts.yaml (WP-044, read from the same dumps): 00347D:Starfield.esm HumanRace,
+#   375AA4:Starfield.esm LvlHumanHostile_Assault, 1691E2:Starfield.esm LvlSpacer_Recruit_Aggro (NPC_).
+# Not filled on purpose: SFBGS003_TrackersAllianceSupportQuest (None: the vanilla Trackers totals are not touched;
+#   RewardBountyCredits then logs a Papyrus error for the None cast and still pays) and the Fight keyword (only
+#   AttackPlayer uses it; not exercised).
+# Properties in name order (PE-3).
+notes: WP-018 dev-only test plugin (G-07, G-24, G-25)
+block: WP-018
+masters: [Starfield.esm, SFBGS003.esm]
+records:
+  # ---------------------------------------------------------------- factions (ours)
+  - kind: Faction
+    editorId: SkTr_Proto018_FacHunter
+    flags: [HiddenFromPC]
+    relations:
+      - {target: SkTr_Proto018_FacQuarry, reaction: Enemy}
+  - kind: Faction
+    editorId: SkTr_Proto018_FacQuarry
+    flags: [HiddenFromPC]
+    relations:
+      - {target: SkTr_Proto018_FacHunter, reaction: Enemy}
+
+  # ---------------------------------------------------------------- globals (stand-ins for the vanilla scanner's own)
+  - kind: Global
+    editorId: SkTr_Proto018_G_SpawnChance
+    value: 50
+  - kind: Global
+    editorId: SkTr_Proto018_G_BountiesTotal
+    value: 0
+  - kind: Global
+    editorId: SkTr_Proto018_G_Timestamp
+    value: 0
+  - kind: Global
+    editorId: SkTr_Proto018_G_Cooldown
+    value: 24
+
+  # ---------------------------------------------------------------- test actors
+  - kind: Npc
+    editorId: SkTr_Proto018_Hunter
+    template: "375AA4:Starfield.esm"
+    race: "00347D:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiData, AiPackages, ModelOrAnimation, BaseData, Inventory, Script, DefPackList, AttackData]
+    factions: [{faction: SkTr_Proto018_FacHunter, rank: 0}]
+  - kind: Npc
+    editorId: SkTr_Proto018_Quarry
+    template: "375AA4:Starfield.esm"
+    race: "00347D:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiData, AiPackages, ModelOrAnimation, BaseData, Inventory, Script, DefPackList, AttackData]
+    factions: [{faction: SkTr_Proto018_FacQuarry, rank: 0}]
+  - kind: Npc
+    editorId: SkTr_Proto018_Target
+    name: Bounty Test Target
+    template: "1691E2:Starfield.esm"
+    race: "00347D:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiPackages, ModelOrAnimation, Inventory, Script, DefPackList, AttackData]
+  - kind: Npc
+    editorId: SkTr_Proto018_ScanA
+    name: Scan Test A
+    template: "1691E2:Starfield.esm"
+    race: "00347D:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiPackages, ModelOrAnimation, Inventory, Script, DefPackList, AttackData]
+  - kind: Npc
+    editorId: SkTr_Proto018_ScanB
+    name: Scan Test B
+    template: "1691E2:Starfield.esm"
+    race: "00347D:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiPackages, ModelOrAnimation, Inventory, Script, DefPackList, AttackData]
+  - kind: Npc
+    editorId: SkTr_Proto018_ScanC
+    name: Scan Test C
+    template: "1691E2:Starfield.esm"
+    race: "00347D:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiPackages, ModelOrAnimation, Inventory, Script, DefPackList, AttackData]
+  - kind: Npc
+    editorId: SkTr_Proto018_ScanD
+    name: Scan Test D
+    template: "1691E2:Starfield.esm"
+    race: "00347D:Starfield.esm"
+    useTemplateActors: [Traits, Stats, SpellList, AiPackages, ModelOrAnimation, Inventory, Script, DefPackList, AttackData]
+
+  # ---------------------------------------------------------------- scanner session messages (console-safe Message boxes)
+  - kind: Message
+    editorId: SkTr_Proto018_Msg_ScanIntro
+    name: Skip Tracer test (WP-018)
+    text: "Four test people stand in a row in front of you: Scan Test A on the left, then B, C and D. Open the hand scanner (hold F) and look at all four before you scan anyone: note which ones show as a red silhouette. Then aim at each one until its scan finishes. Close the scanner. The questions come when all four are scanned, or after three minutes."
+    flags: [MessageBox]
+    ownerQuest: SkTr_Proto018_Harness
+    buttons: [Continue]
+  - kind: Message
+    editorId: SkTr_Proto018_Msg_ScanA
+    name: Skip Tracer test (WP-018)
+    text: "Scan Test A (far left): before you scanned, did the hand scanner show this person as a red silhouette?"
+    flags: [MessageBox]
+    ownerQuest: SkTr_Proto018_Harness
+    buttons: ["Yes: red", "No: not red", "Not sure"]
+  - kind: Message
+    editorId: SkTr_Proto018_Msg_ScanB
+    name: Skip Tracer test (WP-018)
+    text: "Scan Test B (second from left): before you scanned, did the hand scanner show this person as a red silhouette?"
+    flags: [MessageBox]
+    ownerQuest: SkTr_Proto018_Harness
+    buttons: ["Yes: red", "No: not red", "Not sure"]
+  - kind: Message
+    editorId: SkTr_Proto018_Msg_ScanC
+    name: Skip Tracer test (WP-018)
+    text: "Scan Test C (second from right): before you scanned, did the hand scanner show this person as a red silhouette?"
+    flags: [MessageBox]
+    ownerQuest: SkTr_Proto018_Harness
+    buttons: ["Yes: red", "No: not red", "Not sure"]
+  - kind: Message
+    editorId: SkTr_Proto018_Msg_ScanD
+    name: Skip Tracer test (WP-018)
+    text: "Scan Test D (far right): before you scanned, did the hand scanner show this person as a red silhouette?"
+    flags: [MessageBox]
+    ownerQuest: SkTr_Proto018_Harness
+    buttons: ["Yes: red", "No: not red", "Not sure"]
+  - kind: Message
+    editorId: SkTr_Proto018_Msg_ScanDetail
+    name: Skip Tracer test (WP-018)
+    text: "When you scanned the people who were red, did the scanner show bounty details (crimes, a bounty amount, Wanted)?"
+    flags: [MessageBox]
+    ownerQuest: SkTr_Proto018_Harness
+    buttons: ["Yes: details", "No details", "No one was red"]
+
+  # ---------------------------------------------------------------- the harness quest
+  - kind: Quest
+    editorId: SkTr_Proto018_Harness
+    name: SkTr WP-018 harness (dev only)
+    flags: [StartGameEnabled, RunOnce]
+    priority: 50
+    scripts:
+      - name: SkTr_Proto018_Harness
+        properties:
+          - {name: AggressionAV, type: object, value: "0002BC:Starfield.esm"}
+          - {name: AkilaMarker, type: object, value: "2CFDEE:Starfield.esm"}
+          - {name: AmountAV, type: object, value: "00F56B:SFBGS003.esm"}
+          - {name: BountiesTotal, type: object, value: SkTr_Proto018_G_BountiesTotal}
+          - {name: BountyAlive, type: object, value: SkTr_Proto018_BountyAlive}
+          - {name: BountyControl, type: object, value: SkTr_Proto018_BountyControl}
+          - {name: BountyDead, type: object, value: SkTr_Proto018_BountyDead}
+          - {name: CaptiveFurniture, type: object, value: "047707:Starfield.esm"}
+          - {name: Credits, type: object, value: "00000F:Starfield.esm"}
+          - {name: CrimesCommon, type: object, value: "000426:SFBGS003.esm"}
+          - {name: FacHunter, type: object, value: SkTr_Proto018_FacHunter}
+          - {name: FacQuarry, type: object, value: SkTr_Proto018_FacQuarry}
+          - {name: FreestarSecurity, type: object, value: "096529:Starfield.esm"}
+          - {name: KwSurrendered, type: object, value: "00BA6C:SFBGS003.esm"}
+          - {name: KwWantedAlive, type: object, value: "00F568:SFBGS003.esm"}
+          - {name: KwWantedDead, type: object, value: "00F566:SFBGS003.esm"}
+          - {name: MsgScanA, type: object, value: SkTr_Proto018_Msg_ScanA}
+          - {name: MsgScanB, type: object, value: SkTr_Proto018_Msg_ScanB}
+          - {name: MsgScanC, type: object, value: SkTr_Proto018_Msg_ScanC}
+          - {name: MsgScanD, type: object, value: SkTr_Proto018_Msg_ScanD}
+          - {name: MsgScanDetail, type: object, value: SkTr_Proto018_Msg_ScanDetail}
+          - {name: MsgScanIntro, type: object, value: SkTr_Proto018_Msg_ScanIntro}
+          - {name: NewAtlantisMarker, type: object, value: "023605:Starfield.esm"}
+          - {name: NpcHunter, type: object, value: SkTr_Proto018_Hunter}
+          - {name: NpcQuarry, type: object, value: SkTr_Proto018_Quarry}
+          - {name: NpcScanA, type: object, value: SkTr_Proto018_ScanA}
+          - {name: NpcScanB, type: object, value: SkTr_Proto018_ScanB}
+          - {name: NpcScanC, type: object, value: SkTr_Proto018_ScanC}
+          - {name: NpcScanD, type: object, value: SkTr_Proto018_ScanD}
+          - {name: NpcTarget, type: object, value: SkTr_Proto018_Target}
+          - {name: PlayerEnemyFaction, type: object, value: "106C2F:Starfield.esm"}
+          - {name: SFTA00, type: object, value: "00492D:SFBGS003.esm"}
+          - {name: ScannedAV, type: object, value: "006796:SFBGS003.esm"}
+          - {name: SpawnChance, type: object, value: SkTr_Proto018_G_SpawnChance}
+          - {name: UCSecurity, type: object, value: "052ADC:Starfield.esm"}
+          - {name: WantedAliveAV, type: object, value: "00578A:SFBGS003.esm"}
+
+  # ---------------------------------------------------------------- contract quests with the vanilla bounty script (G-25)
+  # Not start-game enabled; the harness starts each, fills BountyTarget with ForceRefTo, then calls the script's own
+  # OnQuestInit() and SetBountyWantedAV() again (in a real contract the target is in the alias when the quest starts;
+  # here it is spawned after). Stages are the script's defaults (SetupComplete 5, QuestReady 90, BountyScanned 100,
+  # Surrendered 600, OnDeath 700, OnUnconscious 750, reward 800 and 900 as in the vanilla scanner quest's fragments,
+  # FailedBounty 950, 999 end); no fragments: the harness makes the same calls the vanilla fragments make
+  # (600: NPCSurrendered(); 800: RewardBountyCredits()).
+  - kind: Quest
+    editorId: SkTr_Proto018_BountyAlive
+    name: SkTr WP-018 contract, wanted alive (dev only)
+    priority: 50
+    scripts:
+      - name: SFBGS003_SQ_Bounty_QuestScript
+        properties:
+          - {name: Aggression, type: object, value: "0002BC:Starfield.esm"}
+          - {name: AlwaysAlive, type: bool, value: true}
+          - {name: ArrestFurniture, type: alias, value: {quest: SkTr_Proto018_BountyAlive, alias: 1}}
+          - {name: BountyTargetAlias, type: alias, value: {quest: SkTr_Proto018_BountyAlive, alias: 0}}
+          - {name: BountyTargetLocation, type: alias, value: {quest: SkTr_Proto018_BountyAlive, alias: 4}}
+          - {name: Companion, type: alias, value: {quest: SkTr_Proto018_BountyAlive, alias: 3}}
+          - {name: Credits, type: object, value: "00000F:Starfield.esm"}
+          - {name: GuardAlias, type: alias, value: {quest: SkTr_Proto018_BountyAlive, alias: 2}}
+          - {name: NPCSitFloorCaptive_Kneeling, type: object, value: "047707:Starfield.esm"}
+          - {name: PlayerEnemyFaction, type: object, value: "106C2F:Starfield.esm"}
+          - {name: SFBGS003_Bounties_Total, type: object, value: SkTr_Proto018_G_BountiesTotal}
+          - {name: SFBGS003_BountyScanner_Timestamp, type: object, value: SkTr_Proto018_G_Timestamp}
+          - {name: SFBGS003_BountyWantedAliveAV, type: object, value: "00578A:SFBGS003.esm"}
+          - {name: SFBGS003_CooldownNextBounty, type: object, value: SkTr_Proto018_G_Cooldown}
+          - {name: SFBGS003_Global_BountySpawnChance, type: object, value: SkTr_Proto018_G_SpawnChance}
+          - {name: SFBGS003_Keyword_WantedAlive, type: object, value: "00F568:SFBGS003.esm"}
+          - {name: SFBGS003_Keyword_WantedDead, type: object, value: "00F566:SFBGS003.esm"}
+          - {name: SFBGS003_SQ_BGS003_Actor_Flee_Keyword, type: object, value: "000490:SFBGS003.esm"}
+          - {name: SFBGS003_SQ_BGS003_Actor_Surrendered_Keyword, type: object, value: "00BA6C:SFBGS003.esm"}
+          - {name: SFBGS003_SQ_Bounty_AmountAV, type: object, value: "00F56B:SFBGS003.esm"}
+    stages: &bountyStages
+      - {index: 5}
+      - {index: 90}
+      - {index: 100}
+      - {index: 600}
+      - {index: 700}
+      - {index: 750}
+      - {index: 800}
+      - {index: 900}
+      - {index: 950}
+      - {index: 999}
+    aliases: &bountyAliases
+      - {id: 0, name: BountyTarget, flags: [Optional]}
+      - {id: 1, name: ArrestFurniture, flags: [Optional]}
+      - {id: 2, name: Guard, flags: [Optional]}
+      - {id: 3, name: Companion, flags: [Optional]}
+      - {id: 4, type: location, name: BountyTargetLocation, flags: [Optional]}
+  - kind: Quest
+    editorId: SkTr_Proto018_BountyDead
+    name: SkTr WP-018 contract, wanted dead (dev only)
+    priority: 50
+    scripts:
+      - name: SFBGS003_SQ_Bounty_QuestScript
+        properties:
+          - {name: Aggression, type: object, value: "0002BC:Starfield.esm"}
+          - {name: AlwaysAlive, type: bool, value: false}
+          - {name: AlwaysDead, type: bool, value: true}
+          - {name: ArrestFurniture, type: alias, value: {quest: SkTr_Proto018_BountyDead, alias: 1}}
+          - {name: BountyTargetAlias, type: alias, value: {quest: SkTr_Proto018_BountyDead, alias: 0}}
+          - {name: BountyTargetLocation, type: alias, value: {quest: SkTr_Proto018_BountyDead, alias: 4}}
+          - {name: Companion, type: alias, value: {quest: SkTr_Proto018_BountyDead, alias: 3}}
+          - {name: Credits, type: object, value: "00000F:Starfield.esm"}
+          - {name: GuardAlias, type: alias, value: {quest: SkTr_Proto018_BountyDead, alias: 2}}
+          - {name: NPCSitFloorCaptive_Kneeling, type: object, value: "047707:Starfield.esm"}
+          - {name: PlayerEnemyFaction, type: object, value: "106C2F:Starfield.esm"}
+          - {name: SFBGS003_Bounties_Total, type: object, value: SkTr_Proto018_G_BountiesTotal}
+          - {name: SFBGS003_BountyScanner_Timestamp, type: object, value: SkTr_Proto018_G_Timestamp}
+          - {name: SFBGS003_BountyWantedAliveAV, type: object, value: "00578A:SFBGS003.esm"}
+          - {name: SFBGS003_CooldownNextBounty, type: object, value: SkTr_Proto018_G_Cooldown}
+          - {name: SFBGS003_Global_BountySpawnChance, type: object, value: SkTr_Proto018_G_SpawnChance}
+          - {name: SFBGS003_Keyword_WantedAlive, type: object, value: "00F568:SFBGS003.esm"}
+          - {name: SFBGS003_Keyword_WantedDead, type: object, value: "00F566:SFBGS003.esm"}
+          - {name: SFBGS003_SQ_BGS003_Actor_Flee_Keyword, type: object, value: "000490:SFBGS003.esm"}
+          - {name: SFBGS003_SQ_BGS003_Actor_Surrendered_Keyword, type: object, value: "00BA6C:SFBGS003.esm"}
+          - {name: SFBGS003_SQ_Bounty_AmountAV, type: object, value: "00F56B:SFBGS003.esm"}
+    stages: *bountyStages
+    aliases: *bountyAliases
+  - kind: Quest
+    editorId: SkTr_Proto018_BountyControl
+    name: SkTr WP-018 contract, wanted alive, killed (control) (dev only)
+    priority: 50
+    scripts:
+      - name: SFBGS003_SQ_Bounty_QuestScript
+        properties:
+          - {name: Aggression, type: object, value: "0002BC:Starfield.esm"}
+          - {name: AlwaysAlive, type: bool, value: true}
+          - {name: ArrestFurniture, type: alias, value: {quest: SkTr_Proto018_BountyControl, alias: 1}}
+          - {name: BountyTargetAlias, type: alias, value: {quest: SkTr_Proto018_BountyControl, alias: 0}}
+          - {name: BountyTargetLocation, type: alias, value: {quest: SkTr_Proto018_BountyControl, alias: 4}}
+          - {name: Companion, type: alias, value: {quest: SkTr_Proto018_BountyControl, alias: 3}}
+          - {name: Credits, type: object, value: "00000F:Starfield.esm"}
+          - {name: GuardAlias, type: alias, value: {quest: SkTr_Proto018_BountyControl, alias: 2}}
+          - {name: NPCSitFloorCaptive_Kneeling, type: object, value: "047707:Starfield.esm"}
+          - {name: PlayerEnemyFaction, type: object, value: "106C2F:Starfield.esm"}
+          - {name: SFBGS003_Bounties_Total, type: object, value: SkTr_Proto018_G_BountiesTotal}
+          - {name: SFBGS003_BountyScanner_Timestamp, type: object, value: SkTr_Proto018_G_Timestamp}
+          - {name: SFBGS003_BountyWantedAliveAV, type: object, value: "00578A:SFBGS003.esm"}
+          - {name: SFBGS003_CooldownNextBounty, type: object, value: SkTr_Proto018_G_Cooldown}
+          - {name: SFBGS003_Global_BountySpawnChance, type: object, value: SkTr_Proto018_G_SpawnChance}
+          - {name: SFBGS003_Keyword_WantedAlive, type: object, value: "00F568:SFBGS003.esm"}
+          - {name: SFBGS003_Keyword_WantedDead, type: object, value: "00F566:SFBGS003.esm"}
+          - {name: SFBGS003_SQ_BGS003_Actor_Flee_Keyword, type: object, value: "000490:SFBGS003.esm"}
+          - {name: SFBGS003_SQ_BGS003_Actor_Surrendered_Keyword, type: object, value: "00BA6C:SFBGS003.esm"}
+          - {name: SFBGS003_SQ_Bounty_AmountAV, type: object, value: "00F56B:SFBGS003.esm"}
+    stages: *bountyStages
+    aliases: *bountyAliases

@@ -140,6 +140,7 @@ class Planner:
         self.by_edid = {}
         self.file_blocks = {}  # spec file -> block name (None: the file names no block)
         self.require_blocks = False
+        self.alias_props = []  # (where, quest as written, alias ID) of every alias script property (WP-018)
 
     # -- error helpers
     def err(self, code, where, msg):
@@ -233,8 +234,10 @@ class Planner:
         v = self.text(where, value, field, required=True)
         if v is not None and not SCRIPT_RE.match(v):
             self.err("E_SCRIPT_NAME", where, f"{field} '{v}' is not a Papyrus script name")
-        if v is not None and not (v.startswith("SkTr") or v.startswith("Fragments:")):
-            self.err("E_PREFIX", where, f"{field} '{v}' must use the SkTr prefix or namespace")
+        vanilla = self.cfg.get("vanillaScripts") or []
+        if v is not None and not (v.startswith("SkTr") or v.startswith("Fragments:") or v in vanilla):
+            self.err("E_PREFIX", where, f"{field} '{v}' must use the SkTr prefix or namespace (a vanilla script reused "
+                     "on our own record must be listed in the config's vanillaScripts)")
         return v
 
     # -- references: resolved after FormIDs are assigned (second pass)
@@ -518,15 +521,46 @@ class Planner:
                     v = self.boolean(pw, v, "value")
                 elif t == "string":
                     v = self.text(pw, v, "value", required=True)
+                elif t == "alias":
+                    v = self.alias_property(pw, v)
                 else:
                     self.err("E_ENUM" if t is not None else "E_REQUIRED", pw,
-                             f"property type '{t}' must be object, int, float, bool or string (lists and structs are not supported yet)")
+                             f"property type '{t}' must be object, alias, int, float, bool or string (lists and structs are not supported yet)")
                 props.append({"name": self.text(pw, p.get("name"), "name", required=True), "type": t, "value": v})
             names = [p["name"] for p in props]
             if len(names) != len(set(names)):
                 self.err("E_DUPLICATE", sw, "duplicate property names")
             out.append({"name": self.script_name(sw, sc.get("name"), "name"), "properties": props})
         return out
+
+    def alias_property(self, where, value):
+        """A ReferenceAlias / LocationAlias script property (WP-018): {quest: <our quest EditorID or a vanilla
+        'XXXXXX:Plugin.esm'>, alias: <alias ID>}. Written as a VMAD object property whose Alias field is the alias ID
+        (an object property carries Alias = -1, as every vanilla object property does). For one of our own quests the
+        alias ID must be one of that quest's aliases (checked after all records are read: check_alias_properties)."""
+        if not isinstance(value, dict):
+            self.err("E_TYPE", where, "an alias property value must be a mapping {quest, alias}")
+            return None
+        self.check_keys(where, "AliasProperty", value, {"quest", "alias"})
+        if value.get("alias") is None:
+            self.err("E_REQUIRED", where, "alias property: alias (the alias ID) is required")
+        out = {"quest": self.ref(where, value.get("quest"), "value.quest", ("Quest",), nullable=False),
+               "alias": self.integer(where, value.get("alias"), "value.alias", 0, 0, 32767)}
+        self.alias_props.append((where, value.get("quest"), out["alias"]))
+        return out
+
+    def check_alias_properties(self):
+        """Every alias property that names one of our own quests names an alias ID that quest has."""
+        for where, quest, alias_id in self.alias_props:
+            if not isinstance(quest, str) or FORMKEY_RE.match(quest) or alias_id is None:
+                continue
+            r = self.by_edid.get(quest)
+            if r is None or r.get("kind") != "Quest":
+                continue  # E_UNRESOLVED / E_REF_KIND are reported by resolve()
+            ids = [a.get("id") for a in (r.get("spec", {}).get("aliases") or []) if isinstance(a, dict)]
+            if alias_id not in ids:
+                self.err("E_ALIAS_ID", where, f"alias property: quest {quest} has no alias with ID {alias_id} "
+                         f"(its aliases: {', '.join(str(i) for i in ids) or 'none'})")
 
     def build_quest(self, w, s, form_id):
         self.check_keys(w, "Quest", s, {"kind", "editorId", "name", "flags", "priority", "questType", "scripts", "fragmentCastTo",
@@ -972,6 +1006,7 @@ class Planner:
 
     def plan(self, specs, lock=None, frozen=False, declared_masters=None, file_blocks=None, require_blocks=False):
         self.fragment_sources = []
+        self.alias_props = []
         self.file_blocks = dict(file_blocks or {})
         self.require_blocks = require_blocks
         masters_declared = self.declared(declared_masters)
@@ -1003,6 +1038,7 @@ class Planner:
             expected = self.schema["fields"]["kinds"][kind]["fields"]
             assert sorted(k for k in rec if k != "kind") == sorted(expected), (kind, sorted(rec), expected)
             out.append(rec)
+        self.check_alias_properties()
         masters_used = set(masters_declared)
         out = [self.resolve(rec, masters_used) for rec in out]
         self.fragment_sources = [self.resolve(f, masters_used) for f in self.fragment_sources]

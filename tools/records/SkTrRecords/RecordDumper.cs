@@ -134,6 +134,8 @@ public static class RecordDumper
     {
         (string type, JsonNode? value) = p switch
         {
+            // WP-018: an Alias of 0 or more makes it an alias property, read back as {quest, alias}.
+            IScriptObjectPropertyGetter x when x.Alias >= 0 => ("alias", new JsonObject { ["quest"] = Link(x.Object), ["alias"] = (int)x.Alias }),
             IScriptObjectPropertyGetter x => ("object", Link(x.Object)),
             IScriptIntPropertyGetter x => ("int", (JsonNode?)x.Data),
             IScriptFloatPropertyGetter x => ("float", (JsonNode?)x.Data),

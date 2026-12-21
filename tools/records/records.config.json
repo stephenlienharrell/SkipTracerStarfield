@@ -31,6 +31,11 @@
    "last": "000BFF",
    "allocated": "2026-12-17 proposed by the WP-044 builder (next free 256-ID block after WP-006's 000A00-000AFF; no WP-044 block was in the config); the orchestrator confirms or moves it before any hand-off save"
   },
+  "WP-018": {
+   "first": "001400",
+   "last": "0014FF",
+   "allocated": "2026-12-20 by the orchestrator (WP-018 brief); used so far only by the dev-only test plugin SkTr_Proto_WP018 (tests/gates/WP-018/bor/proto), no record of SkipTracer.esm"
+  },
   "WP-201": {
    "first": "001600",
    "last": "0016FF",

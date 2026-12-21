@@ -30,9 +30,9 @@ WP-018 acceptance -> gate (MASTER-PLAN WP-018 block, snapshot tests/gates/WP-018
   CHECK: node tools/gates/wp-018/check-plugin.mjs --plugin E:/SkipTracerDev/scratch/WP018/out/SkTr_Proto_WP018.esm --control
   EXPECT: PLUGIN CONTROL FLAGGED
 
-- [ ] B4: every vanilla key the plugin names that is not a placed reference is in Starfield.esm or SFBGS003.esm (read-only) with the listed signature and EditorID
+- [ ] B4: every vanilla key the plugin names that is not a placed reference is in Starfield.esm or SFBGS003.esm (read-only) with the listed signature and EditorID, except the engine values on the explicit list tests/gates/WP-018/vanilla/engine-values.txt (b22: Aggression 0002BC has no record, an engine value), which must have no other record
   CHECK: node tools/gates/wp-018/check-vanilla-keys.mjs --data "E:/SkipTracerDev/Stock Game/Data"
-  EXPECT: VANILLA KEYS CONFIRMED keys=18
+  EXPECT: VANILLA KEYS CONFIRMED keys=17 engine=1
 
 - [ ] B5: the harness compiled with the CK's PapyrusCompiler.exe, without -release or -final
   CHECK: node tools/gates/wp-018/check-bor-evidence.mjs --compile

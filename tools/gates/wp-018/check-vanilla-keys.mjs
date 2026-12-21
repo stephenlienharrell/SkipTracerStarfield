@@ -5,14 +5,22 @@
 //   --data <dir>    the folder holding Starfield.esm and SFBGS003.esm (bor: "E:\SkipTracerDev\Stock Game\Data")
 //   --out <file>    the listing (one KEY line per key)
 //   --fixture       (cloud) build two small synthetic masters from the list in a temp folder and check those: the
-//                   reader's self-test; with --control one EditorID in the fixture is changed and must be flagged
+//                   reader's self-test; with --control one EditorID in the fixture is changed and must be flagged;
+//                   with --control-missing UCSecurityFaction's record is left out and must be flagged (a key without a
+//                   record that is not on the engine-value list)
+// Engine values (tests/gates/WP-018/vanilla/engine-values.txt, an explicit list with the source of each): FormKeys the
+// game resolves although the master holds no record with that ID (b22: Aggression 0002BC, no AVIF record in
+// Starfield.esm, used as a value by 213 vanilla records, resolved in the WP-018 session). A listed key with no record
+// is reported as ENGINE, not flagged; a listed key whose record exists must still carry the listed EditorID; every
+// listed key must be in vanilla-keys.txt with the same signature and EditorID. The synthetic masters hold no record for
+// a listed key, as the real one.
 // Placed references (REFR: the two landing markers) live in cell groups and are not read here; the session's forms
 // line and city lines show they resolved (leaf-wp-018.2).
 // Only groups of the wanted signatures are walked, by seeking (child groups skipped by their size); record data is
 // read only for a wanted ID. Our medium plugin's IDs: a key's local ID is matched on the low 24 bits for a full master
 // and on the low 16 bits for a medium one (SFBGS003.esm: FD00xxxx, or 01xxxxxx if its own file counts it after its one
 // master: not measured, so both are read), the EditorID must be equal.
-// Prints VANILLA KEYS CONFIRMED keys=<n> refs_skipped=<n>; --control prints VANILLA KEYS CONTROL FLAGGED.
+// Prints VANILLA KEYS CONFIRMED keys=<n> engine=<n> refs_skipped=<n>; a control prints VANILLA KEYS CONTROL FLAGGED.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -20,11 +28,20 @@ import zlib from "node:zlib";
 import { WP, args, read, repo, reporter } from "./lib.mjs";
 
 const { opt, has } = args();
-const CONTROL = has("--control");
+const CONTROL_MISSING = has("--control-missing");
+const CONTROL = has("--control") || CONTROL_MISSING;
 const r = reporter("VANILLA KEYS CONFIRMED", "VANILLA KEYS CONTROL FLAGGED", CONTROL);
 const keys = read(path.join(WP, "vanilla", "vanilla-keys.txt")).split(/\r?\n/).filter((l) => l && !l.startsWith("#"))
   .map((l) => { const [formKey, sig, edid] = l.split("\t"); const [id, file] = formKey.split(":"); return { formKey, sig, edid, id: parseInt(id, 16), file }; });
 const MEDIUM = { "SFBGS003.esm": true };
+const engine = read(path.join(WP, "vanilla", "engine-values.txt")).split(/\r?\n/).filter((l) => l && !l.startsWith("#"))
+  .map((l) => { const [formKey, sig, edid, source] = l.split("\t"); return { formKey, sig, edid, source }; });
+const ENGINE = new Map(engine.map((e) => [e.formKey, e]));
+for (const e of engine) {
+  const k = keys.find((x) => x.formKey === e.formKey);
+  if (!k || k.sig !== e.sig || k.edid !== e.edid) r.flag("E_ENGINE_LIST", `${e.formKey} ${e.sig} ${e.edid} is not in vanilla-keys.txt as listed`);
+  if (!e.source || e.source.length < 20) r.flag("E_ENGINE_LIST", `${e.formKey} has no source`);
+}
 
 // ---- a synthetic master for the cloud self-test: TES4 + one top-level group per signature
 function sub(sig, data) { const h = Buffer.alloc(6); h.write(sig, 0, "latin1"); h.writeUInt16LE(data.length, 4); return Buffer.concat([h, data]); }
@@ -40,7 +57,9 @@ function fixture(dir) {
   for (const file of ["Starfield.esm", "SFBGS003.esm"]) {
     const bySig = {};
     for (const k of keys.filter((x) => x.file === file && x.sig !== "REFR")) {
-      const edid = CONTROL && k.edid === "UCSecurityFaction" ? "UCSecurityFactionX" : k.edid;
+      if (ENGINE.has(k.formKey)) continue; // as the real master: no record for an engine value
+      if (CONTROL_MISSING && k.edid === "UCSecurityFaction") continue;
+      const edid = CONTROL && !CONTROL_MISSING && k.edid === "UCSecurityFaction" ? "UCSecurityFactionX" : k.edid;
       const fid = MEDIUM[file] ? (0xFD000000 | (k.id & 0xffff)) : k.id;
       (bySig[k.sig] ||= []).push(rec(k.sig, fid, [sub("EDID", Buffer.from(edid + "\0", "latin1"))], k.sig === "NPC_"));
       // a decoy with a near ID and a child group (as a quest's dialogue) to exercise the skipping
@@ -95,7 +114,7 @@ let tmp = null;
 if (has("--fixture")) { tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wp018-keys-")); fixture(tmp); dir = tmp; }
 if (!dir) { console.error("usage: check-vanilla-keys.mjs --data <Data folder> [--out f] | --fixture [--control]"); process.exit(2); }
 const lines = [];
-let n = 0;
+let n = 0, eng = 0;
 const refs = keys.filter((k) => k.sig === "REFR");
 for (const file of ["Starfield.esm", "SFBGS003.esm"]) {
   const fpath = path.join(repo(dir), file);
@@ -106,6 +125,7 @@ for (const file of ["Starfield.esm", "SFBGS003.esm"]) {
   for (const ks of Object.values(wanted)) for (const k of ks) {
     const hits = found[k.formKey] || [];
     const ok = hits.find((h) => h.edid === k.edid);
+    if (!hits.length && ENGINE.has(k.formKey)) { eng++; lines.push(`ENGINE ${k.formKey} ${k.sig} ${k.edid} (no record: an engine value; engine-values.txt: ${ENGINE.get(k.formKey).source.split(";")[0]})`); continue; }
     if (!ok) r.flag("E_KEY", `${k.formKey} ${k.sig}: ${hits.length ? "EditorID " + hits.map((h) => h.edid).join("/") : "no record"}, the list says ${k.edid}`);
     else { n++; lines.push(`KEY ${k.formKey} ${k.sig} ${k.edid} file_id=${ok.fid.toString(16).toUpperCase().padStart(8, "0")}`); }
   }
@@ -113,5 +133,5 @@ for (const file of ["Starfield.esm", "SFBGS003.esm"]) {
 for (const k of refs) lines.push(`SKIPPED ${k.formKey} REFR ${k.edid} (placed reference: the session's forms and city lines)`);
 if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
 if (opt("--out") && !CONTROL) fs.writeFileSync(repo(opt("--out")), lines.join("\n") + "\n");
-if (n + refs.length !== keys.length && !r.errors.length) r.flag("E_COUNT", `${n} confirmed + ${refs.length} references != ${keys.length} keys`);
-r.finish(`keys=${n} refs_skipped=${refs.length}`);
+if (n + eng + refs.length !== keys.length && !r.errors.length) r.flag("E_COUNT", `${n} confirmed + ${eng} engine values + ${refs.length} references != ${keys.length} keys`);
+r.finish(`keys=${n} engine=${eng} refs_skipped=${refs.length}`);

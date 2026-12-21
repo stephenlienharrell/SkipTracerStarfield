@@ -1,0 +1,5 @@
+# WP-018 vanilla FormKeys that are engine values: the game resolves them but the master holds no record with that ID
+# (read by tools/gates/wp-018/check-vanilla-keys.mjs; every line must also be in vanilla-keys.txt with the same signature
+# and EditorID). Only a key proven on bor goes here; any other key without a record is still flagged.
+# formkey	sig	editorId	source
+0002BC:Starfield.esm	AVIF	Aggression	b22 bor (leaf-wp-018.2 B4, commit ba15cda): Starfield.esm has no AVIF record 0002BC, 213 vanilla records use 0002BC as a value (the Aggression actor value is the engine's own); the WP-018 sec session's forms line (missing=0) shows the harness property AggressionAV resolved in game; the WP-010 lookup lists it as Aggression [AVIF:000002BC]

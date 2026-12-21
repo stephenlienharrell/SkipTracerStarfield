@@ -36,6 +36,10 @@ ScriptName SkTr_Proto018_Harness extends Quest
 ;        Wanted Dead and Wanted Alive keywords); D only the SetBountyWantedAV pattern. OnScanned is registered on each.
 ;        Message boxes ask which were red before scanning and whether the scan showed bounty details; the answers and
 ;        the scan events are logged.
+; The game logs a whole string literal in the case it first met anywhere ("dead" may print as Dead); values the checker
+; compares are passed as "=value" so they are never a literal the game already knows (bor finding, b22).
+; Distances are metres (WP-006 handbook note). Before b22 they were 70 times too large: hunter and quarry stood 500 m
+; from the player, so nobody ever fought.
 ; Lines (user log LogName and the Papyrus log):
 ;   SKTR|H018|START when=<start>
 ;   SKTR|H018|ready|p3d=<bool> waited=<s> interior=<yes|no> mode=<sec|scan>
@@ -61,8 +65,8 @@ String Property LogName = "SkTr_Harness018" Auto Const
 Bool Property QuitWhenDone = True Auto Const
 Float Property ReadyTimeout = 300.0 Auto Const
 Float Property SettleSeconds = 10.0 Auto Const
-Float Property SearchRadius = 6000.0 Auto Const
-{units around the player in which real security actors are looked for}
+Float Property SearchRadius = 300.0 Auto Const
+{metres around the player in which real security actors are looked for (the first half of the samples: 60)}
 Int Property SearchSamples = 300 Auto Const
 Float Property WatchSeconds = 20.0 Auto Const
 {how long each security phase watches the guards' combat targets}
@@ -161,18 +165,18 @@ Function Run(String asWhen)
 	Actor p = Game.GetPlayer()
 	Float waited = WaitReady()
 	Bool interior = p.IsInInterior()
-	String mode = "sec"
+	String mode = "=sec"
 	If interior
-		mode = "scan"
+		mode = "=scan"
 	EndIf
-	Line("SKTR|H018|ready|p3d=" + p.Is3DLoaded() + " waited=" + waited + " interior=" + YesNo(interior) + " mode=" + mode)
+	Line("SKTR|H018|ready|p3d=" + p.Is3DLoaded() + " waited=" + waited + " interior=" + YesNo(interior) + " mode" + mode)
 	Int missing = CheckForms()
 	If missing > 0
-		Line("SKTR|DONE|H018|mode=" + mode + " bounty=0 cities=0")
+		Line("SKTR|DONE|H018|mode" + mode + " bounty=0 cities=0")
 		Finish()
 		Return
 	EndIf
-	If mode == "scan"
+	If mode == "=scan"
 		RunScan()
 	Else
 		RunSec()
@@ -256,12 +260,12 @@ Function RunSec()
 	Actor p = Game.GetPlayer()
 	p.SetGhost(True) ; the player takes no part: nothing that happens here can hurt or involve them
 	Int nBounty = 0
-	nBounty += BountyCase("alive", BountyAlive, 1234.0)
-	nBounty += BountyCase("dead", BountyDead, 2345.0)
-	nBounty += BountyCase("control", BountyControl, 3456.0)
+	nBounty += BountyCase("=alive", BountyAlive, 1234.0)
+	nBounty += BountyCase("=dead", BountyDead, 2345.0)
+	nBounty += BountyCase("=control", BountyControl, 3456.0)
 	Int nCities = 0
-	nCities += CityCase("na", NewAtlantisMarker, UCSecurity)
-	nCities += CityCase("akila", AkilaMarker, FreestarSecurity)
+	nCities += CityCase("=na", NewAtlantisMarker, UCSecurity)
+	nCities += CityCase("=akila", AkilaMarker, FreestarSecurity)
 	FacHunter.SetEnemy(UCSecurity, True, True)
 	FacHunter.SetEnemy(FreestarSecurity, True, True)
 	p.SetGhost(False)
@@ -276,7 +280,7 @@ Int Function BountyCase(String asCase, Quest akQuest, Float afAmount)
 	Bool started = akQuest.Start()
 	Actor target = p.PlaceActorAtMe(NpcTarget)
 	Float a = p.GetAngleZ()
-	target.MoveTo(p, Math.Sin(a) * 300.0, Math.Cos(a) * 300.0, 0.0)
+	target.MoveTo(p, Math.Sin(a) * 4.0, Math.Cos(a) * 4.0, 0.0)
 	target.SetValue(AggressionAV, 0.0)
 	ReferenceAlias ra = akQuest.GetAlias(0) as ReferenceAlias
 	Bool filled = False
@@ -288,17 +292,19 @@ Int Function BountyCase(String asCase, Quest akQuest, Float afAmount)
 	EndIf
 	target.SetValue(AmountAV, afAmount)
 	Utility.Wait(1.0)
-	Line("SKTR|H018|bounty|case=" + asCase + " step=setup started=" + started + " target=" + target + " filled=" + YesNo(filled) + " wantedav=" + target.GetValue(WantedAliveAV) + " kwdead=" + YesNo(target.HasKeyword(KwWantedDead)) + " kwalive=" + YesNo(target.HasKeyword(KwWantedAlive)) + " amount=" + target.GetValue(AmountAV) + " spawnchance=" + SpawnChance.GetValue())
+	Line("SKTR|H018|bounty|case" + asCase + " step=setup started=" + started + " target=" + target + " filled=" + YesNo(filled) + " wantedav=" + target.GetValue(WantedAliveAV) + " kwdead=" + YesNo(target.HasKeyword(KwWantedDead)) + " kwalive=" + YesNo(target.HasKeyword(KwWantedAlive)) + " amount=" + target.GetValue(AmountAV) + " spawnchance=" + SpawnChance.GetValue())
 	If bq == None || !filled
 		Cleanup(akQuest, target, None)
 		Return 0
 	EndIf
 	ObjectReference furn = None
-	If asCase == "alive"
+	If asCase == "=alive"
 		target.AddToFaction(PlayerEnemyFaction)
-		target.StartCombat(p)
-		Utility.Wait(3.0)
+		p.SetGhost(False) ; a ghosted player is no combat target (b22 try 1: the target never entered combat)
+		target.SetValue(AggressionAV, 1.0)
+		TryFight("=alive", target, p)
 		Line("SKTR|H018|bounty|case=alive step=combat incombat=" + YesNo(target.IsInCombat()) + " enemyfac=" + YesNo(target.IsInFaction(PlayerEnemyFaction)))
+		p.SetGhost(True)
 		bq.NPCSurrendered()
 		akQuest.SetStage(600)
 		Utility.Wait(5.0)
@@ -322,13 +328,13 @@ Int Function BountyCase(String asCase, Quest akQuest, Float afAmount)
 			Utility.Wait(0.5)
 			w += 0.5
 		EndWhile
-		Line("SKTR|H018|bounty|case=" + asCase + " step=kill dead=" + YesNo(target.IsDead()) + " stage700=" + akQuest.GetStageDone(700) + " stage950=" + akQuest.GetStageDone(950) + " waited=" + w)
+		Line("SKTR|H018|bounty|case" + asCase + " step=kill dead=" + YesNo(target.IsDead()) + " stage700=" + akQuest.GetStageDone(700) + " stage950=" + akQuest.GetStageDone(950) + " waited=" + w)
 	EndIf
 	Int before = p.GetItemCount(Credits)
 	bq.RewardBountyCredits()
 	Utility.Wait(1.0)
 	Int after = p.GetItemCount(Credits)
-	Line("SKTR|H018|bounty|case=" + asCase + " step=reward before=" + before + " after=" + after + " delta=" + (after - before) + " amount=" + (afAmount as Int) + " wantedav=" + target.GetValue(WantedAliveAV) + " total=" + BountiesTotal.GetValue())
+	Line("SKTR|H018|bounty|case" + asCase + " step=reward before=" + before + " after=" + after + " delta=" + (after - before) + " amount=" + (afAmount as Int) + " wantedav=" + target.GetValue(WantedAliveAV) + " total=" + BountiesTotal.GetValue())
 	If after > before
 		p.RemoveItem(Credits, after - before, True)
 	EndIf
@@ -354,18 +360,18 @@ Int Function CityCase(String asCity, ObjectReference akMarker, Faction akSecurit
 	Actor p = Game.GetPlayer()
 	p.MoveTo(akMarker)
 	Float waited = WaitReady()
-	Line("SKTR|H018|city|name=" + asCity + " moved=" + YesNo(p.GetDistance(akMarker) < 2000.0) + " p3d=" + p.Is3DLoaded() + " interior=" + YesNo(p.IsInInterior()) + " waited=" + waited)
+	Line("SKTR|H018|city|name" + asCity + " moved=" + YesNo(p.GetDistance(akMarker) < 50.0) + " p3d=" + p.Is3DLoaded() + " interior=" + YesNo(p.IsInInterior()) + " waited=" + waited)
 	FindGuards(asCity, akSecurity)
 	If nGuards == 0
 		Return 0
 	EndIf
-	Phase(asCity, "baseline", akSecurity, "none", True)
+	Phase(asCity, "=baseline", akSecurity, "=none", True)
 	FacHunter.SetAlly(akSecurity)
-	Phase(asCity, "ally", akSecurity, "ally", True) ; restores to neutral at its end (the linger line)
-	Phase(asCity, "ally_restored", akSecurity, "neutral", True)
+	Phase(asCity, "=ally", akSecurity, "=ally", True) ; restores to neutral at its end (the linger line)
+	Phase(asCity, "=ally_restored", akSecurity, "=neutral", True)
 	FacHunter.SetEnemy(akSecurity)
-	Phase(asCity, "enemy", akSecurity, "enemy", False) ; restores to neutral at its end (the linger line)
-	Phase(asCity, "enemy_restored", akSecurity, "neutral", False)
+	Phase(asCity, "=enemy", akSecurity, "=enemy", False) ; restores to neutral at its end (the linger line)
+	Phase(asCity, "=enemy_restored", akSecurity, "=neutral", False)
 	DropGuards()
 	Return 1
 EndFunction
@@ -378,7 +384,11 @@ Function FindGuards(String asCity, Faction akSecurity)
 	Int nReal = 0
 	Int s = 0
 	While s < SearchSamples && nReal < 4
-		Actor found = Game.FindRandomActorFromRef(p, SearchRadius)
+		Float radius = 60.0
+		If s >= SearchSamples / 2
+			radius = SearchRadius
+		EndIf
+		Actor found = Game.FindRandomActorFromRef(p, radius)
 		If found != None && found != p && !found.IsDead() && found.IsInFaction(akSecurity) && guards.Find(found) < 0
 			guards[nGuards] = found
 			guardReal[nGuards] = True
@@ -395,8 +405,8 @@ Function FindGuards(String asCity, Faction akSecurity)
 		While k < 2
 			Actor g = p.PlaceActorAtMe(gb)
 			If g != None
-				Float side = 400.0 * (k * 2 - 1)
-				g.MoveTo(p, Math.Sin(ang) * 700.0 + Math.Cos(ang) * side, Math.Cos(ang) * 700.0 - Math.Sin(ang) * side, 0.0)
+				Float side = 4.0 * (k * 2 - 1)
+				g.MoveTo(p, Math.Sin(ang) * 7.0 + Math.Cos(ang) * side, Math.Cos(ang) * 7.0 - Math.Sin(ang) * side, 0.0)
 				guards[nGuards] = g
 				guardReal[nGuards] = False
 				nGuards += 1
@@ -408,10 +418,10 @@ Function FindGuards(String asCity, Faction akSecurity)
 	Utility.Wait(3.0)
 	Int i = 0
 	While i < nGuards
-		Line("SKTR|H018|guard|city=" + asCity + " i=" + i + " ref=" + guards[i] + " real=" + YesNo(guardReal[i]) + " fac=" + YesNo(guards[i].IsInFaction(akSecurity)) + " dead=" + YesNo(guards[i].IsDead()) + " dist=" + (guards[i].GetDistance(p) as Int))
+		Line("SKTR|H018|guard|city" + asCity + " i=" + i + " ref=" + guards[i] + " real=" + YesNo(guardReal[i]) + " fac=" + YesNo(guards[i].IsInFaction(akSecurity)) + " dead=" + YesNo(guards[i].IsDead()) + " dist=" + (guards[i].GetDistance(p) as Int))
 		i += 1
 	EndWhile
-	Line("SKTR|H018|guards|city=" + asCity + " real=" + nReal + " spawned=" + nSpawned + " total=" + nGuards + " samples=" + s)
+	Line("SKTR|H018|guards|city" + asCity + " real=" + nReal + " spawned=" + nSpawned + " total=" + nGuards + " samples=" + s)
 EndFunction
 
 Function CalmGuards()
@@ -445,7 +455,7 @@ Actor Function SpawnFighter(ActorBase akBase, Float afSide)
 	Actor p = Game.GetPlayer()
 	Actor f = p.PlaceActorAtMe(akBase)
 	Float a = p.GetAngleZ()
-	f.MoveTo(p, Math.Sin(a) * 500.0 + Math.Cos(a) * afSide, Math.Cos(a) * 500.0 - Math.Sin(a) * afSide, 0.0)
+	f.MoveTo(p, Math.Sin(a) * 5.0 + Math.Cos(a) * afSide, Math.Cos(a) * 5.0 - Math.Sin(a) * afSide, 0.0)
 	f.SetValue(AggressionAV, 1.0) ; attacks enemies only: never the neutral player or a neutral guard
 	f.SetEssential(True)          ; bleeds out instead of dying, so the watch window sees the whole fight
 	Return f
@@ -455,22 +465,23 @@ EndFunction
 ; counts the guards whose combat target is the watched actor (the quarry in a fight, the hunter otherwise).
 Function Phase(String asCity, String asName, Faction akSecurity, String asRelation, Bool abFight)
 	CalmGuards()
-	Actor hunter = SpawnFighter(NpcHunter, -100.0)
+	Actor hunter = SpawnFighter(NpcHunter, -2.0)
 	Actor quarry = None
 	If abFight
-		quarry = SpawnFighter(NpcQuarry, 100.0)
+		quarry = SpawnFighter(NpcQuarry, 2.0)
 	EndIf
 	Utility.Wait(2.0)
 	Actor gref = guards[nGuards - 1]
 	Int reactGH = gref.GetFactionReaction(hunter)
 	Int reactHG = hunter.GetFactionReaction(gref)
 	Actor watched = hunter
-	String watch = "hunter"
+	String watch = "=hunter"
 	If abFight
 		watched = quarry
-		watch = "quarry"
-		hunter.StartCombat(quarry)
+		watch = "=quarry"
+		TryFight(asName, hunter, quarry)
 	EndIf
+	FightState(asName, "=begin", hunter, watched)
 	Bool[] ever = new Bool[8]
 	Int maxNow = 0
 	Int samples = 0
@@ -492,6 +503,7 @@ Function Phase(String asCity, String asName, Faction akSecurity, String asRelati
 		Utility.Wait(0.5)
 		t += 0.5
 	EndWhile
+	FightState(asName, "=end", hunter, watched)
 	Int joined = 0
 	Int inCombat = 0
 	Int j = 0
@@ -504,8 +516,8 @@ Function Phase(String asCity, String asName, Faction akSecurity, String asRelati
 		EndIf
 		j += 1
 	EndWhile
-	Line("SKTR|H018|phase|city=" + asCity + " name=" + asName + " relation=" + asRelation + " hunter=" + YesNo(hunter != None) + " quarry=" + YesNo(quarry != None) + " react_gh=" + reactGH + " react_hg=" + reactHG + " watch=" + watch + " joined=" + joined + " maxjoined=" + maxNow + " incombat=" + inCombat + " guards=" + nGuards + " samples=" + samples)
-	If asRelation == "ally" || asRelation == "enemy"
+	Line("SKTR|H018|phase|city" + asCity + " name" + asName + " relation" + asRelation + " hunter=" + YesNo(hunter != None) + " quarry=" + YesNo(quarry != None) + " react_gh=" + reactGH + " react_hg=" + reactHG + " watch" + watch + " joined=" + joined + " maxjoined=" + maxNow + " incombat=" + inCombat + " guards=" + nGuards + " samples=" + samples)
+	If asRelation == "=ally" || asRelation == "=enemy"
 		; the relation is restored by the caller right after this phase; whether guards already fighting stop by
 		; themselves is a fact for the reader (the gate is the fresh fight after the restore)
 		FacHunter.SetEnemy(akSecurity, True, True)
@@ -518,7 +530,7 @@ Function Phase(String asCity, String asName, Faction akSecurity, String asRelati
 			EndIf
 			k += 1
 		EndWhile
-		Line("SKTR|H018|linger|city=" + asCity + " after=" + asRelation + " targeting=" + still + " incombat=" + CountInCombat())
+		Line("SKTR|H018|linger|city" + asCity + " after" + asRelation + " targeting=" + still + " incombat=" + CountInCombat())
 	EndIf
 	hunter.Disable()
 	hunter.Delete()
@@ -530,6 +542,27 @@ Function Phase(String asCity, String asName, Faction akSecurity, String asRelati
 	EndIf
 	watched = None
 	gref = None
+EndFunction
+
+; Facts only (P018 lines, no gate reads them): orders the fight until the attacker is in combat, at most 10 s. A
+; phase in which the hunter never fights the quarry gives the guards nothing to join (b22, bor).
+Function TryFight(String asName, Actor akFrom, Actor akTo)
+	Int tries = 0
+	Bool ok = False
+	Float w = 0.0
+	While !akFrom.IsInCombat() && w < 10.0
+		ok = akFrom.StartCombat(akTo, True)
+		tries += 1
+		Utility.Wait(1.0)
+		w += 1.0
+	EndWhile
+	Line("SKTR|P018|fight|name" + asName + " tries=" + tries + " returned=" + ok + " incombat=" + akFrom.IsInCombat() + " state=" + akFrom.GetCombatState() + " target=" + akFrom.GetCombatTarget() + " ghost_to=" + akTo.IsGhost())
+EndFunction
+
+Function FightState(String asName, String asAt, Actor akHunter, Actor akWatched)
+	Actor g = guards[0]
+	Actor g2 = guards[nGuards - 1]
+	Line("SKTR|P018|state|name" + asName + " at" + asAt + " h3d=" + akHunter.Is3DLoaded() + " hai=" + akHunter.IsAIEnabled() + " hcombat=" + akHunter.IsInCombat() + " hstate=" + akHunter.GetCombatState() + " htarget=" + akHunter.GetCombatTarget() + " hhostile=" + akHunter.IsHostileToActor(akWatched) + " hweapon=" + akHunter.GetEquippedWeapon() + " hbleed=" + akHunter.IsBleedingOut() + " wcombat=" + akWatched.IsInCombat() + " wtarget=" + akWatched.GetCombatTarget() + " wbleed=" + akWatched.IsBleedingOut() + " g3d=" + g.Is3DLoaded() + " gai=" + g.IsAIEnabled() + " ghostile=" + g.IsHostileToActor(akHunter) + " gsees=" + akHunter.IsDetectedBy(g) + " g2sees=" + akHunter.IsDetectedBy(g2) + " g2aggr=" + g2.GetValue(AggressionAV) + " gaggr=" + g.GetValue(AggressionAV) + " gdist=" + (g.GetDistance(akHunter) as Int))
 EndFunction
 
 Int Function CountInCombat()
@@ -552,20 +585,20 @@ Function RunScan()
 	WaitReady()
 	scanActors = new Actor[4]
 	scanEvents = new Int[4]
-	scanActors[0] = PlaceScan(NpcScanA, -300.0)
-	scanActors[1] = PlaceScan(NpcScanB, -100.0)
-	scanActors[2] = PlaceScan(NpcScanC, 100.0)
-	scanActors[3] = PlaceScan(NpcScanD, 300.0)
+	scanActors[0] = PlaceScan(NpcScanA, -3.0)
+	scanActors[1] = PlaceScan(NpcScanB, -1.0)
+	scanActors[2] = PlaceScan(NpcScanC, 1.0)
+	scanActors[3] = PlaceScan(NpcScanD, 3.0)
 	; B: the SFBGS003_AddBountyScannerCrimes pattern; C: B plus SetBountyWantedAV; D: SetBountyWantedAV only
 	SetCrimes(scanActors[1])
 	SetCrimes(scanActors[2])
 	SetWanted(scanActors[2])
 	SetWanted(scanActors[3])
 	Bool ta = SFTA00 != None && SFTA00.IsCompleted()
-	LogScanActor("A", "control", 0, ta)
-	LogScanActor("B", "crimes", 1, ta)
-	LogScanActor("C", "crimes_wanted", 2, ta)
-	LogScanActor("D", "wanted", 3, ta)
+	LogScanActor("=A", "=control", 0, ta)
+	LogScanActor("=B", "=crimes", 1, ta)
+	LogScanActor("=C", "=crimes_wanted", 2, ta)
+	LogScanActor("=D", "=wanted", 3, ta)
 	Int i = 0
 	While i < 4
 		RegisterForRemoteEvent(scanActors[i], "OnScanned")
@@ -579,27 +612,27 @@ Function RunScan()
 	EndWhile
 	Utility.Wait(2.0)
 	Int answers = 0
-	answers += Ask("A", MsgScanA)
-	answers += Ask("B", MsgScanB)
-	answers += Ask("C", MsgScanC)
-	answers += Ask("D", MsgScanD)
+	answers += Ask("=A", MsgScanA)
+	answers += Ask("=B", MsgScanB)
+	answers += Ask("=C", MsgScanC)
+	answers += Ask("=D", MsgScanD)
 	Int d = MsgScanDetail.Show()
-	String da = "nonered"
+	String da = "=nonered"
 	If d == 0
-		da = "details"
+		da = "=details"
 	ElseIf d == 1
-		da = "nodetails"
+		da = "=nodetails"
 	EndIf
-	Line("SKTR|H018|scandetail|button=" + d + " answer=" + da)
+	Line("SKTR|H018|scandetail|button=" + d + " answer" + da)
 	String[] labels = new String[4]
-	labels[0] = "A"
-	labels[1] = "B"
-	labels[2] = "C"
-	labels[3] = "D"
+	labels[0] = "=A"
+	labels[1] = "=B"
+	labels[2] = "=C"
+	labels[3] = "=D"
 	Int scanned = 0
 	Int j = 0
 	While j < 4
-		Line("SKTR|H018|scanstate|label=" + labels[j] + " isscanned=" + YesNo(scanActors[j].IsScanned()) + " scannedav=" + scanActors[j].GetValue(ScannedAV) + " events=" + scanEvents[j])
+		Line("SKTR|H018|scanstate|label" + labels[j] + " isscanned=" + YesNo(scanActors[j].IsScanned()) + " scannedav=" + scanActors[j].GetValue(ScannedAV) + " events=" + scanEvents[j])
 		If scanEvents[j] > 0
 			scanned += 1
 		EndIf
@@ -617,7 +650,7 @@ Actor Function PlaceScan(ActorBase akBase, Float afSide)
 	Actor p = Game.GetPlayer()
 	Actor s = p.PlaceActorAtMe(akBase)
 	Float a = p.GetAngleZ()
-	s.MoveTo(p, Math.Sin(a) * 600.0 + Math.Cos(a) * afSide, Math.Cos(a) * 600.0 - Math.Sin(a) * afSide, 0.0)
+	s.MoveTo(p, Math.Sin(a) * 6.0 + Math.Cos(a) * afSide, Math.Cos(a) * 6.0 - Math.Sin(a) * afSide, 0.0)
 	s.SetValue(AggressionAV, 0.0)
 	s.SetRestrained(True) ; stays in its place in the row
 	Return s
@@ -637,7 +670,7 @@ EndFunction
 
 Function LogScanActor(String asLabel, String asSetup, Int aiIndex, Bool abTa)
 	Actor s = scanActors[aiIndex]
-	Line("SKTR|H018|scanactor|label=" + asLabel + " setup=" + asSetup + " ref=" + s + " wantedav=" + s.GetValue(WantedAliveAV) + " amount=" + s.GetValue(AmountAV) + " scannedav=" + s.GetValue(ScannedAV) + " kwdead=" + YesNo(s.HasKeyword(KwWantedDead)) + " kwalive=" + YesNo(s.HasKeyword(KwWantedAlive)) + " sfta00done=" + abTa)
+	Line("SKTR|H018|scanactor|label" + asLabel + " setup" + asSetup + " ref=" + s + " wantedav=" + s.GetValue(WantedAliveAV) + " amount=" + s.GetValue(AmountAV) + " scannedav=" + s.GetValue(ScannedAV) + " kwdead=" + YesNo(s.HasKeyword(KwWantedDead)) + " kwalive=" + YesNo(s.HasKeyword(KwWantedAlive)) + " sfta00done=" + abTa)
 EndFunction
 
 Int Function CountScanned()
@@ -654,13 +687,13 @@ EndFunction
 
 Int Function Ask(String asLabel, Message akMsg)
 	Int b = akMsg.Show()
-	String ans = "unsure"
+	String ans = "=unsure"
 	If b == 0
-		ans = "red"
+		ans = "=red"
 	ElseIf b == 1
-		ans = "notred"
+		ans = "=notred"
 	EndIf
-	Line("SKTR|H018|scananswer|label=" + asLabel + " button=" + b + " answer=" + ans)
+	Line("SKTR|H018|scananswer|label" + asLabel + " button=" + b + " answer" + ans)
 	Return 1
 EndFunction
 
@@ -673,13 +706,13 @@ Event ObjectReference.OnScanned(ObjectReference akSender)
 		Return
 	EndIf
 	scanEvents[i] = scanEvents[i] + 1
-	String label = "A"
+	String label = "=A"
 	If i == 1
-		label = "B"
+		label = "=B"
 	ElseIf i == 2
-		label = "C"
+		label = "=C"
 	ElseIf i == 3
-		label = "D"
+		label = "=D"
 	EndIf
-	Line("SKTR|H018|scanned|label=" + label + " ref=" + akSender)
+	Line("SKTR|H018|scanned|label" + label + " ref=" + akSender)
 EndEvent

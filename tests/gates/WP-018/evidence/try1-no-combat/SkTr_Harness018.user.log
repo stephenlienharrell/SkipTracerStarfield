@@ -1,0 +1,45 @@
+[19:25:18] SkTr_Harness018 log opened (PC-64)
+[19:25:18] SKTR|H018|START when=Start
+[19:25:29] SKTR|H018|ready|p3d=true waited=0.000000 interior=No mode=sec
+[19:25:29] SKTR|H018|forms|missing=0 names=
+[19:25:31] SKTR|H018|bounty|case=alive step=setup started=true target=[Actor < (FF01E833)>] filled=Yes wantedav=3.000000 kwdead=No kwalive=Yes amount=1234.000000 spawnchance=24.000000
+[19:25:34] SKTR|H018|bounty|case=alive step=combat incombat=No enemyfac=Yes
+[19:25:40] SKTR|H018|bounty|case=alive step=surrender incombat=No enemyfac=No kwsurr=Yes furn=Yes furnbase=Yes furndist=210 using=No sitstate=0 stage600=true
+[19:25:41] SKTR|H018|bounty|case=alive step=reward before=0 after=1234 delta=1234 amount=1234 wantedav=4.000000 total=0.000000
+[19:25:44] SKTR|H018|bounty|case=dead step=setup started=true target=[Actor < (FF01E9BC)>] filled=Yes wantedav=2.000000 kwdead=Yes kwalive=No amount=2345.000000 spawnchance=94.000000
+[19:25:47] SKTR|H018|bounty|case=dead step=kill dead=Yes stage700=true stage950=false waited=2.500000
+[19:25:48] SKTR|H018|bounty|case=dead step=reward before=0 after=2345 delta=2345 amount=2345 wantedav=4.000000 total=0.000000
+[19:25:51] SKTR|H018|bounty|case=control step=setup started=true target=[Actor < (FF01EA9A)>] filled=Yes wantedav=3.000000 kwdead=No kwalive=Yes amount=3456.000000 spawnchance=63.000000
+[19:25:54] SKTR|H018|bounty|case=control step=kill dead=Yes stage700=false stage950=true waited=2.500000
+[19:25:55] SKTR|H018|bounty|case=control step=reward before=0 after=0 delta=0 amount=3456 wantedav=4.000000 total=0.000000
+[19:26:10] SKTR|H018|city|name=na moved=Yes p3d=true interior=No waited=0.000000
+[19:26:18] SKTR|H018|guard|city=na i=0 ref=[Actor < (0006CC3E)>] real=Yes fac=Yes dead=No dist=119
+[19:26:18] SKTR|H018|guard|city=na i=1 ref=[Actor <NAGuard05Ref (002C0304)>] real=Yes fac=Yes dead=No dist=166
+[19:26:18] SKTR|H018|guard|city=na i=2 ref=[Actor < (00160EB3)>] real=Yes fac=Yes dead=No dist=332
+[19:26:18] SKTR|H018|guard|city=na i=3 ref=[Actor < (000D0AE8)>] real=Yes fac=Yes dead=No dist=56
+[19:26:18] SKTR|H018|guard|city=na i=4 ref=[Actor < (FF01F689)>] real=No fac=Yes dead=No dist=806
+[19:26:18] SKTR|H018|guard|city=na i=5 ref=[Actor < (FF01F68E)>] real=No fac=Yes dead=No dist=806
+[19:26:18] SKTR|H018|guards|city=na real=4 spawned=2 total=6 samples=19
+[19:26:57] SKTR|H018|phase|city=na name=baseline relation=none hunter=Yes quarry=Yes react_gh=0 react_hg=0 watch=quarry joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:27:37] SKTR|H018|phase|city=na name=ally relation=ally hunter=Yes quarry=Yes react_gh=2 react_hg=2 watch=quarry joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:27:42] SKTR|H018|linger|city=na after=ally targeting=0 incombat=0
+[19:28:22] SKTR|H018|phase|city=na name=ally_restored relation=neutral hunter=Yes quarry=Yes react_gh=0 react_hg=0 watch=quarry joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:29:01] SKTR|H018|phase|city=na name=enemy relation=enemy hunter=Yes quarry=No react_gh=1 react_hg=1 watch=hunter joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:29:06] SKTR|H018|linger|city=na after=enemy targeting=0 incombat=0
+[19:29:45] SKTR|H018|phase|city=na name=enemy_restored relation=neutral hunter=Yes quarry=No react_gh=0 react_hg=0 watch=hunter joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:30:08] SKTR|H018|city|name=akila moved=Yes p3d=true interior=No waited=0.000000
+[19:30:17] SKTR|H018|guard|city=akila i=0 ref=[Actor <FC_AC_GuardMale02Western_DRef (0021467B)>] real=Yes fac=Yes dead=No dist=267
+[19:30:17] SKTR|H018|guard|city=akila i=1 ref=[Actor <FC_AC_GuardFemale02_Western_BRef (002146C3)>] real=Yes fac=Yes dead=No dist=199
+[19:30:17] SKTR|H018|guard|city=akila i=2 ref=[Actor <FC_AC_GuardMale01_BRef (002146CD)>] real=Yes fac=Yes dead=No dist=145
+[19:30:18] SKTR|H018|guard|city=akila i=3 ref=[Actor <FC_AC_GuardMale01_ARef01 (002146E5)>] real=Yes fac=Yes dead=No dist=218
+[19:30:18] SKTR|H018|guard|city=akila i=4 ref=[Actor < (FF026EE0)>] real=No fac=Yes dead=No dist=806
+[19:30:18] SKTR|H018|guard|city=akila i=5 ref=[Actor < (FF026EE3)>] real=No fac=Yes dead=No dist=806
+[19:30:18] SKTR|H018|guards|city=akila real=4 spawned=2 total=6 samples=32
+[19:30:57] SKTR|H018|phase|city=akila name=baseline relation=none hunter=Yes quarry=Yes react_gh=0 react_hg=0 watch=quarry joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:31:36] SKTR|H018|phase|city=akila name=ally relation=ally hunter=Yes quarry=Yes react_gh=2 react_hg=2 watch=quarry joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:31:42] SKTR|H018|linger|city=akila after=ally targeting=0 incombat=0
+[19:32:21] SKTR|H018|phase|city=akila name=ally_restored relation=neutral hunter=Yes quarry=Yes react_gh=0 react_hg=0 watch=quarry joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:33:00] SKTR|H018|phase|city=akila name=enemy relation=enemy hunter=Yes quarry=No react_gh=1 react_hg=1 watch=hunter joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:33:06] SKTR|H018|linger|city=akila after=enemy targeting=0 incombat=0
+[19:33:45] SKTR|H018|phase|city=akila name=enemy_restored relation=neutral hunter=Yes quarry=No react_gh=0 react_hg=0 watch=hunter joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:33:45] SKTR|DONE|H018|mode=sec bounty=3 cities=2

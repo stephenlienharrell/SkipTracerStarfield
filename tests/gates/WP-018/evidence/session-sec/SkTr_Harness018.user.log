@@ -1,0 +1,72 @@
+[19:36:25] SkTr_Harness018 log opened (PC-64)
+[19:36:25] SKTR|H018|START when=Start
+[19:36:36] SKTR|H018|ready|p3d=true waited=0.000000 interior=No mode=sec
+[19:36:36] SKTR|H018|forms|missing=0 names=
+[19:36:37] SKTR|H018|bounty|case=alive step=setup started=true target=[Actor < (FF01F306)>] filled=Yes wantedav=3.000000 kwdead=No kwalive=Yes amount=1234.000000 spawnchance=17.000000
+[19:36:39] SKTR|P018|fight|name=alive tries=1 returned=true incombat=true state=1 target=[Actor < (00000014)>] ghost_to=false
+[19:36:39] SKTR|H018|bounty|case=alive step=combat incombat=Yes enemyfac=Yes
+[19:36:45] SKTR|H018|bounty|case=alive step=surrender incombat=No enemyfac=No kwsurr=Yes furn=Yes furnbase=Yes furndist=0 using=No sitstate=0 stage600=true
+[19:36:46] SKTR|H018|bounty|case=alive step=reward before=0 after=1234 delta=1234 amount=1234 wantedav=4.000000 total=0.000000
+[19:36:49] SKTR|H018|bounty|case=dead step=setup started=true target=[Actor < (FF01F45A)>] filled=Yes wantedav=2.000000 kwdead=Yes kwalive=No amount=2345.000000 spawnchance=95.000000
+[19:36:52] SKTR|H018|bounty|case=dead step=kill dead=Yes stage700=true stage950=false waited=2.500000
+[19:36:53] SKTR|H018|bounty|case=dead step=reward before=0 after=2345 delta=2345 amount=2345 wantedav=4.000000 total=0.000000
+[19:36:56] SKTR|H018|bounty|case=control step=setup started=true target=[Actor < (FF01F53A)>] filled=Yes wantedav=3.000000 kwdead=No kwalive=Yes amount=3456.000000 spawnchance=64.000000
+[19:36:59] SKTR|H018|bounty|case=control step=kill dead=Yes stage700=false stage950=true waited=2.500000
+[19:37:00] SKTR|H018|bounty|case=control step=reward before=0 after=0 delta=0 amount=3456 wantedav=4.000000 total=0.000000
+[19:37:15] SKTR|H018|city|name=na moved=Yes p3d=true interior=No waited=0.000000
+[19:37:53] SKTR|H018|guard|city=na i=0 ref=[Actor < (000D0AE8)>] real=Yes fac=Yes dead=No dist=61
+[19:37:53] SKTR|H018|guard|city=na i=1 ref=[Actor <SpaceportSecurity01 (0006423E)>] real=Yes fac=Yes dead=No dist=131
+[19:37:53] SKTR|H018|guard|city=na i=2 ref=[Actor < (002DE346)>] real=Yes fac=Yes dead=No dist=93
+[19:37:53] SKTR|H018|guard|city=na i=3 ref=[Actor < (00052C1F)>] real=Yes fac=Yes dead=No dist=107
+[19:37:53] SKTR|H018|guard|city=na i=4 ref=[Actor < (FF0204C5)>] real=No fac=Yes dead=No dist=8
+[19:37:53] SKTR|H018|guard|city=na i=5 ref=[Actor < (FF0204CA)>] real=No fac=Yes dead=No dist=8
+[19:37:53] SKTR|H018|guards|city=na real=4 spawned=2 total=6 samples=176
+[19:38:02] SKTR|P018|fight|name=baseline tries=0 returned=false incombat=true state=1 target=[Actor < (FF0205F5)>] ghost_to=false
+[19:38:02] SKTR|P018|state|name=baseline at=begin h3d=true hai=true hcombat=true hstate=1 htarget=[Actor < (FF0205F5)>] hhostile=true hweapon=[Weapon <Grendel (00028A02)>] hbleed=0 wcombat=true wtarget=[Actor < (FF0205EB)>] wbleed=0 g3d=true gai=true ghostile=false gsees=false g2sees=true g2aggr=1.000000 gaggr=1.000000 gdist=61
+[19:38:34] SKTR|P018|state|name=baseline at=end h3d=true hai=true hcombat=true hstate=1 htarget=[Actor < (FF0205F5)>] hhostile=true hweapon=[Weapon <Grendel (00028A02)>] hbleed=1 wcombat=false wtarget=None wbleed=0 g3d=true gai=true ghostile=false gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=55
+[19:38:34] SKTR|H018|phase|city=na name=baseline relation=none hunter=Yes quarry=Yes react_gh=0 react_hg=0 watch=quarry joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:38:42] SKTR|P018|fight|name=ally tries=0 returned=false incombat=true state=1 target=[Actor < (FF020B29)>] ghost_to=false
+[19:38:43] SKTR|P018|state|name=ally at=begin h3d=true hai=true hcombat=true hstate=1 htarget=[Actor < (FF020B29)>] hhostile=true hweapon=[Weapon <Grendel (00028A02)>] hbleed=0 wcombat=true wtarget=[Actor < (FF020B1E)>] wbleed=0 g3d=true gai=true ghostile=false gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=61
+[19:39:14] SKTR|P018|state|name=ally at=end h3d=true hai=true hcombat=false hstate=0 htarget=None hhostile=true hweapon=[Weapon <Grendel (00028A02)>] hbleed=0 wcombat=true wtarget=[Actor < (FF0204C5)>] wbleed=1 g3d=true gai=true ghostile=false gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=58
+[19:39:14] SKTR|H018|phase|city=na name=ally relation=ally hunter=Yes quarry=Yes react_gh=2 react_hg=2 watch=quarry joined=5 maxjoined=5 incombat=0 guards=6 samples=40
+[19:39:20] SKTR|H018|linger|city=na after=ally targeting=0 incombat=0
+[19:39:29] SKTR|P018|fight|name=ally_restored tries=0 returned=false incombat=true state=1 target=[Actor < (FF0211D9)>] ghost_to=false
+[19:39:29] SKTR|P018|state|name=ally_restored at=begin h3d=true hai=true hcombat=true hstate=1 htarget=[Actor < (FF0211D9)>] hhostile=true hweapon=[Weapon <Maelstrom (002984DF)>] hbleed=0 wcombat=true wtarget=[Actor < (FF0211CE)>] wbleed=0 g3d=true gai=true ghostile=false gsees=false g2sees=true g2aggr=1.000000 gaggr=1.000000 gdist=71
+[19:40:00] SKTR|P018|state|name=ally_restored at=end h3d=true hai=true hcombat=true hstate=1 htarget=[Actor < (FF0211D9)>] hhostile=true hweapon=[Weapon <Maelstrom (002984DF)>] hbleed=1 wcombat=false wtarget=None wbleed=0 g3d=true gai=true ghostile=false gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=73
+[19:40:01] SKTR|H018|phase|city=na name=ally_restored relation=neutral hunter=Yes quarry=Yes react_gh=0 react_hg=0 watch=quarry joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:40:09] SKTR|P018|state|name=enemy at=begin h3d=true hai=true hcombat=true hstate=1 htarget=[Actor < (FF0204C5)>] hhostile=false hweapon=[Weapon <Maelstrom (002984DF)>] hbleed=0 wcombat=true wtarget=[Actor < (FF0204C5)>] wbleed=0 g3d=true gai=true ghostile=true gsees=false g2sees=true g2aggr=1.000000 gaggr=1.000000 gdist=71
+[19:40:41] SKTR|P018|state|name=enemy at=end h3d=true hai=true hcombat=true hstate=1 htarget=[Actor < (FF0204C5)>] hhostile=false hweapon=[Weapon <Maelstrom (002984DF)>] hbleed=0 wcombat=true wtarget=[Actor < (FF0204C5)>] wbleed=0 g3d=true gai=true ghostile=true gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=109
+[19:40:41] SKTR|H018|phase|city=na name=enemy relation=enemy hunter=Yes quarry=No react_gh=1 react_hg=1 watch=hunter joined=5 maxjoined=5 incombat=5 guards=6 samples=40
+[19:40:46] SKTR|H018|linger|city=na after=enemy targeting=5 incombat=5
+[19:40:55] SKTR|P018|state|name=enemy_restored at=begin h3d=true hai=true hcombat=false hstate=0 htarget=None hhostile=false hweapon=[Weapon <Grendel (00028A02)>] hbleed=0 wcombat=false wtarget=None wbleed=0 g3d=true gai=true ghostile=false gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=67
+[19:41:26] SKTR|P018|state|name=enemy_restored at=end h3d=true hai=true hcombat=false hstate=0 htarget=None hhostile=false hweapon=[Weapon <Grendel (00028A02)>] hbleed=0 wcombat=false wtarget=None wbleed=0 g3d=true gai=true ghostile=false gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=66
+[19:41:27] SKTR|H018|phase|city=na name=enemy_restored relation=neutral hunter=Yes quarry=No react_gh=0 react_hg=0 watch=hunter joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:41:48] SKTR|H018|city|name=akila moved=Yes p3d=true interior=No waited=0.000000
+[19:42:26] SKTR|H018|guard|city=akila i=0 ref=[Actor < (00325D69)>] real=Yes fac=Yes dead=No dist=292
+[19:42:26] SKTR|H018|guard|city=akila i=1 ref=[Actor < (0009B0FD)>] real=Yes fac=Yes dead=No dist=210
+[19:42:26] SKTR|H018|guard|city=akila i=2 ref=[Actor <FC_AC_GuardFemale01_ARef (002146EF)>] real=Yes fac=Yes dead=No dist=161
+[19:42:26] SKTR|H018|guard|city=akila i=3 ref=[Actor <FC_AC_GuardMale02_Western_ARef (002146EA)>] real=Yes fac=Yes dead=No dist=155
+[19:42:26] SKTR|H018|guard|city=akila i=4 ref=[Actor < (FF028C42)>] real=No fac=Yes dead=No dist=8
+[19:42:26] SKTR|H018|guard|city=akila i=5 ref=[Actor < (FF028C45)>] real=No fac=Yes dead=No dist=8
+[19:42:26] SKTR|H018|guards|city=akila real=4 spawned=2 total=6 samples=186
+[19:42:35] SKTR|P018|fight|name=baseline tries=0 returned=false incombat=true state=2 target=[Actor < (FF028C4D)>] ghost_to=false
+[19:42:35] SKTR|P018|state|name=baseline at=begin h3d=true hai=true hcombat=true hstate=2 htarget=[Actor < (FF028C4D)>] hhostile=true hweapon=[Weapon <Maelstrom (002984DF)>] hbleed=0 wcombat=true wtarget=[Actor < (FF028C4A)>] wbleed=0 g3d=true gai=true ghostile=false gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=289
+[19:43:07] SKTR|P018|state|name=baseline at=end h3d=true hai=true hcombat=false hstate=0 htarget=None hhostile=true hweapon=[Weapon <Maelstrom (002984DF)>] hbleed=0 wcombat=true wtarget=[Actor < (FF028C4A)>] wbleed=1 g3d=true gai=true ghostile=false gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=293
+[19:43:07] SKTR|H018|phase|city=akila name=baseline relation=none hunter=Yes quarry=Yes react_gh=0 react_hg=0 watch=quarry joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:43:15] SKTR|P018|fight|name=ally tries=0 returned=false incombat=true state=1 target=[Actor < (FF02915F)>] ghost_to=false
+[19:43:16] SKTR|P018|state|name=ally at=begin h3d=true hai=true hcombat=true hstate=1 htarget=[Actor < (FF02915F)>] hhostile=true hweapon=[Weapon <Grendel (00028A02)>] hbleed=0 wcombat=true wtarget=[Actor < (FF02915C)>] wbleed=0 g3d=true gai=true ghostile=false gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=287
+[19:43:47] SKTR|P018|state|name=ally at=end h3d=true hai=true hcombat=true hstate=2 htarget=[Actor < (FF02915F)>] hhostile=true hweapon=[Weapon <Grendel (00028A02)>] hbleed=1 wcombat=true wtarget=[Actor < (FF028C45)>] wbleed=0 g3d=true gai=true ghostile=false gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=287
+[19:43:47] SKTR|H018|phase|city=akila name=ally relation=ally hunter=Yes quarry=Yes react_gh=2 react_hg=2 watch=quarry joined=2 maxjoined=2 incombat=2 guards=6 samples=40
+[19:43:53] SKTR|H018|linger|city=akila after=ally targeting=2 incombat=2
+[19:44:02] SKTR|P018|fight|name=ally_restored tries=0 returned=false incombat=true state=1 target=[Actor < (FF029373)>] ghost_to=false
+[19:44:02] SKTR|P018|state|name=ally_restored at=begin h3d=true hai=true hcombat=true hstate=1 htarget=[Actor < (FF029373)>] hhostile=true hweapon=[Weapon <Maelstrom (002984DF)>] hbleed=0 wcombat=true wtarget=[Actor < (FF029370)>] wbleed=0 g3d=true gai=true ghostile=false gsees=false g2sees=true g2aggr=1.000000 gaggr=1.000000 gdist=287
+[19:44:33] SKTR|P018|state|name=ally_restored at=end h3d=true hai=true hcombat=false hstate=0 htarget=None hhostile=true hweapon=[Weapon <Maelstrom (002984DF)>] hbleed=0 wcombat=true wtarget=[Actor < (FF029370)>] wbleed=1 g3d=true gai=true ghostile=false gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=296
+[19:44:34] SKTR|H018|phase|city=akila name=ally_restored relation=neutral hunter=Yes quarry=Yes react_gh=0 react_hg=0 watch=quarry joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:44:42] SKTR|P018|state|name=enemy at=begin h3d=true hai=true hcombat=true hstate=2 htarget=[Actor < (FF028C45)>] hhostile=false hweapon=[Weapon <Maelstrom (002984DF)>] hbleed=0 wcombat=true wtarget=[Actor < (FF028C45)>] wbleed=0 g3d=true gai=true ghostile=true gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=287
+[19:45:14] SKTR|P018|state|name=enemy at=end h3d=true hai=true hcombat=true hstate=1 htarget=[Actor < (FF028C45)>] hhostile=false hweapon=[Weapon <Maelstrom (002984DF)>] hbleed=0 wcombat=true wtarget=[Actor < (FF028C45)>] wbleed=0 g3d=true gai=true ghostile=true gsees=false g2sees=true g2aggr=1.000000 gaggr=1.000000 gdist=278
+[19:45:14] SKTR|H018|phase|city=akila name=enemy relation=enemy hunter=Yes quarry=No react_gh=1 react_hg=1 watch=hunter joined=2 maxjoined=2 incombat=2 guards=6 samples=40
+[19:45:19] SKTR|H018|linger|city=akila after=enemy targeting=2 incombat=2
+[19:45:28] SKTR|P018|state|name=enemy_restored at=begin h3d=true hai=true hcombat=false hstate=0 htarget=None hhostile=false hweapon=[Weapon <Grendel (00028A02)>] hbleed=0 wcombat=false wtarget=None wbleed=0 g3d=true gai=true ghostile=false gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=288
+[19:45:59] SKTR|P018|state|name=enemy_restored at=end h3d=true hai=true hcombat=false hstate=0 htarget=None hhostile=false hweapon=[Weapon <Grendel (00028A02)>] hbleed=0 wcombat=false wtarget=None wbleed=0 g3d=true gai=true ghostile=false gsees=false g2sees=false g2aggr=1.000000 gaggr=1.000000 gdist=285
+[19:46:00] SKTR|H018|phase|city=akila name=enemy_restored relation=neutral hunter=Yes quarry=No react_gh=0 react_hg=0 watch=hunter joined=0 maxjoined=0 incombat=0 guards=6 samples=40
+[19:46:00] SKTR|DONE|H018|mode=sec bounty=3 cities=2

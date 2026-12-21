@@ -4,8 +4,25 @@
  "gates": {
   "G-07": {
    "question": "Do runtime faction alliances make city security (New Atlantis UC security, Akila City security) fight beside a test hunter faction, and stop after the relation is restored?",
-   "answer": "pending",
-   "reason": "no session log yet"
+   "answer": "Yes",
+   "branch": "Plan if yes: security takes sides (F-37): at the DR-2 player-state conditions our hunter faction is set ally of (Trackers hunting the player) or enemy of (Fleet hunting a Tracker player) the city's security faction, and restored to neutral by SetEnemy(security, True, True); one docs/runtime-changes.md row per pair.",
+   "findings": [],
+   "cities": {
+    "na": {
+     "answer": "Yes",
+     "ally": "yes",
+     "enemy": "yes"
+    },
+    "akila": {
+     "answer": "Yes",
+     "ally": "yes",
+     "enemy": "yes"
+    }
+   },
+   "evidence": {
+    "file": "tests/gates/WP-018/evidence/session-sec/SkTr_Harness018.user.log",
+    "sha256": "0bcfa991ab8f27d0970602083ff3f7b2d1d56cf07b04e16a1bddd829ed973fad"
+   }
   },
   "G-24": {
    "question": "Does the vanilla bounty-scanner tag (the hand scanner's red silhouette) show on our own actors, and does our script see the scan?",
@@ -14,8 +31,17 @@
   },
   "G-25": {
    "question": "Is SFBGS003_SQ_Bounty_QuestScript reusable for our contracts (wanted dead/alive, surrender, reward)?",
-   "answer": "pending",
-   "reason": "no session log yet"
+   "answer": "Yes",
+   "branch": "Plan if yes: vanilla dead/alive handling: our Tracker contracts attach SFBGS003_SQ_Bounty_QuestScript (records generator vanillaScripts + alias properties), its global properties pointed at our own globals, our own surrender scene and package (the kneel package and dialogue are vanilla quest data, not the script's).",
+   "findings": [],
+   "facts": {
+    "kneels": "no",
+    "sitstate": "0"
+   },
+   "evidence": {
+    "file": "tests/gates/WP-018/evidence/session-sec/SkTr_Harness018.user.log",
+    "sha256": "0bcfa991ab8f27d0970602083ff3f7b2d1d56cf07b04e16a1bddd829ed973fad"
+   }
   }
  }
 }

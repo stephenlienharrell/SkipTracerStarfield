@@ -98,12 +98,29 @@ Function Check(String asItem, Bool abOk, String asDetail = "")
 EndFunction
 
 Function Rec(String asWhat, String asDetail)
-	Line("SKTR|H012|REC|" + asWhat + "|" + asDetail)
+	Line("SKTR|H012" + asWhat + asDetail)
+EndFunction
+
+; The game logs a whole string in the case it first met anywhere ("apply" may print as Apply), and the checkers
+; compare case: values they read are parts of longer literals ("tag=...", "|REC|...|"), never a bare word (b22, bor).
+String Function SessionField(String asSid)
+	If asSid == "apply"
+		Return "session=apply"
+	ElseIf asSid == "reload"
+		Return "session=reload"
+	ElseIf asSid == "aged"
+		Return "session=aged"
+	ElseIf asSid == "aliasv2"
+		Return "session=aliasv2"
+	ElseIf asSid == "eyes"
+		Return "session=eyes"
+	EndIf
+	Return "session=" + asSid
 EndFunction
 
 ; the runner captures the game window while this waits (tools/pc/sktr_shot.py --window Starfield.exe)
 Function Shot(String asName)
-	Line("SKTR|H012|shot|name=" + asName)
+	Line("SKTR|H012|shot|" + asName)
 	Utility.Wait(6.0)
 EndFunction
 
@@ -177,7 +194,7 @@ Function Finish(String asSid)
 		EndIf
 		Line("SKTR|H012|NOTE save requested name=" + SaveName)
 	EndIf
-	Line("SKTR|DONE|H012|session=" + asSid + " mode=" + Mode + " pass=" + passCount + " fail=" + failCount)
+	Line("SKTR|DONE|H012|" + SessionField(asSid) + " mode=" + Mode + " pass=" + passCount + " fail=" + failCount)
 	Utility.Wait(3.0)
 	If Stale(asSid)
 		Return
@@ -186,6 +203,7 @@ Function Finish(String asSid)
 EndFunction
 
 ; ---------------------------------------------------------------- helpers
+; Distances are metres (WP-006 handbook note; before b22 they were 70 times too large).
 
 Function BringFront(Actor akActor, Float afDist, Float afSide = 0.0)
 	akActor.MoveTo(Game.GetPlayer(), afSide, afDist, 0.0, False, True)
@@ -203,7 +221,7 @@ Function Park(Actor akActor)
 EndFunction
 
 Function Read(String asTag, String asWho, Actor akActor)
-	Rec("read", "tag=" + asTag + " who=" + asWho + " av_plain=" + akActor.GetValue(AVPlain) + " av_copy=" + akActor.GetValue(AVCopy) + " kw=" + akActor.HasKeyword(KWMark) + " suit=" + akActor.IsEquipped(SuitArmor) + " slates=" + akActor.GetItemCount(Slate) + " dead=" + akActor.IsDead() + " disabled=" + akActor.IsDisabled() + " dist_hold=" + (akActor.GetDistance(HoldMarker) as Int) + " loaded=" + akActor.Is3DLoaded())
+	Rec("|REC|read|", asTag + asWho + " av_plain=" + akActor.GetValue(AVPlain) + " av_copy=" + akActor.GetValue(AVCopy) + " kw=" + akActor.HasKeyword(KWMark) + " suit=" + akActor.IsEquipped(SuitArmor) + " slates=" + akActor.GetItemCount(Slate) + " dead=" + akActor.IsDead() + " disabled=" + akActor.IsDisabled() + " dist_hold=" + (akActor.GetDistance(HoldMarker) as Int) + " loaded=" + akActor.Is3DLoaded())
 EndFunction
 
 Function Fill(String asTag, Quest akQuest, Int aiAlias, Actor akWant)
@@ -217,11 +235,11 @@ Function Fill(String asTag, Quest akQuest, Int aiAlias, Actor akWant)
 	If ra
 		got = ra.GetReference()
 	EndIf
-	Rec("fill", "tag=" + asTag + " running=" + akQuest.IsRunning() + " alias=" + aiAlias + " has_alias=" + (ra != None) + " filled=" + (got != None) + " match=" + (got == akWant as ObjectReference) + " dead=" + akWant.IsDead())
+	Rec("|REC|fill|", asTag + " running=" + akQuest.IsRunning() + " alias=" + aiAlias + " has_alias=" + (ra != None) + " filled=" + (got != None) + " match=" + (got == akWant as ObjectReference) + " dead=" + akWant.IsDead())
 EndFunction
 
 ; the player visits the holding cell (its detach time starts) and comes back
-Function VisitHold(String asTag)
+Function VisitHold(String asTag, String asShot)
 	Actor p = Game.GetPlayer()
 	If returnMarker == None
 		returnMarker = p.PlaceAtMe(Marker, 1, True, False, False)
@@ -230,10 +248,10 @@ Function VisitHold(String asTag)
 	EndIf
 	p.MoveTo(HoldMarker)
 	Utility.Wait(8.0)
-	Rec("visit", "tag=" + asTag + " cell=" + p.GetParentCell() + " hold_cell=" + HoldMarker.GetParentCell() + " in_hold=" + (p.GetParentCell() == HoldMarker.GetParentCell()))
-	Read(asTag + "-in-hold", "A", ActA)
-	Read(asTag + "-in-hold", "B", ActB)
-	Shot(asTag + "-in-hold")
+	Rec("|REC|visit|", asTag + " cell=" + p.GetParentCell() + " hold_cell=" + HoldMarker.GetParentCell() + " in_hold=" + (p.GetParentCell() == HoldMarker.GetParentCell()))
+	Read(asTag + "-in-hold", " who=A", ActA)
+	Read(asTag + "-in-hold", " who=B", ActB)
+	Shot(asShot)
 	p.MoveTo(returnMarker)
 	Utility.Wait(8.0)
 EndFunction
@@ -242,15 +260,15 @@ EndFunction
 
 Function RunApply(String asSid)
 	Arrays()
-	Fill("sge-flags", QFillSGE, 0, ActFill)
-	Fill("sge-noflags", QFillNF, 0, ActFillNF)
+	Fill("tag=sge-flags", QFillSGE, 0, ActFill)
+	Fill("tag=sge-noflags", QFillNF, 0, ActFillNF)
 	ActDead.Kill()
 	ActDeadNF.Kill()
 	Utility.Wait(1.0)
 	QFillDead.Start()
 	QFillDeadNF.Start()
-	Fill("dead-flags", QFillDead, 0, ActDead)
-	Fill("dead-noflags", QFillDeadNF, 0, ActDeadNF)
+	Fill("tag=dead-flags", QFillDead, 0, ActDead)
+	Fill("tag=dead-noflags", QFillDeadNF, 0, ActDeadNF)
 	If Stale(asSid)
 		Return
 	EndIf
@@ -259,15 +277,15 @@ Function RunApply(String asSid)
 		Return
 	EndIf
 	; G-11: every runtime change on hunter A, in front of the player, then parked
-	BringFront(ActA, 180.0)
-	Read("apply-before", "A", ActA)
+	BringFront(ActA, 1.8)
+	Read("tag=apply-before", " who=A", ActA)
 	ActA.SetValue(AVPlain, 7.0)
 	ActA.SetValue(AVCopy, 11.0)
 	ActA.AddKeyword(KWMark)
 	ActA.SetOutfit(OutfitSuit)
 	ActA.SetOutfit(OutfitSuit, True)
 	Actor src = Game.GetPlayer().PlaceActorAtMe(AppearanceBase)
-	src.MoveTo(Game.GetPlayer(), 150.0, 150.0, 0.0, False, True)
+	src.MoveTo(Game.GetPlayer(), 1.5, 1.5, 0.0, False, True)
 	Float waited = 0.0
 	While !src.Is3DLoaded() && waited < 20.0
 		Utility.Wait(0.5)
@@ -283,23 +301,23 @@ Function RunApply(String asSid)
 	ActA.SetOverrideName(MsgToken)
 	ActP.SetOverrideName(MsgPlain)
 	Utility.Wait(3.0)
-	Read("apply-after", "A", ActA)
-	Shot("apply-front-A")
+	Read("tag=apply-after", " who=A", ActA)
+	Shot("name=apply-front-A")
 	Park(ActA)
 	; hunter B: killed in front of the player, then parked dead
-	BringFront(ActB, 180.0)
+	BringFront(ActB, 1.8)
 	ActB.Kill()
 	Utility.Wait(3.0)
-	Read("apply-killed", "B", ActB)
+	Read("tag=apply-killed", " who=B", ActB)
 	Park(ActB)
 	If Stale(asSid)
 		Return
 	EndIf
 	ResetProbe()
-	VisitHold("apply")
-	Read("apply-parked", "A", ActA)
-	Read("apply-parked", "B", ActB)
-	Rec("days", "tag=apply game_days=" + GameDays.GetValue())
+	VisitHold("tag=apply", "name=apply-in-hold")
+	Read("tag=apply-parked", " who=A", ActA)
+	Read("tag=apply-parked", " who=B", ActB)
+	Rec("|REC|days|", "tag=apply game_days=" + GameDays.GetValue())
 EndFunction
 
 Function Arrays()
@@ -315,12 +333,12 @@ Function Arrays()
 		Int n = sizes[i]
 		Int[] a = new Int[n]
 		If a == None
-			Rec("array-new", "n=" + n + " none=True len=0")
+			Rec("|REC|array-new|", "n=" + n + " none=True len=0")
 		ElseIf a.Length > 0
 			a[a.Length - 1] = 7
-			Rec("array-new", "n=" + n + " none=False len=" + a.Length + " last=" + a[a.Length - 1])
+			Rec("|REC|array-new|", "n=" + n + " none=False len=" + a.Length + " last=" + a[a.Length - 1])
 		Else
-			Rec("array-new", "n=" + n + " none=False len=0")
+			Rec("|REC|array-new|", "n=" + n + " none=False len=0")
 		EndIf
 		i += 1
 	EndWhile
@@ -330,20 +348,20 @@ Function Arrays()
 		b.Add(i)
 		i += 1
 	EndWhile
-	Rec("array-add", "adds=300 len=" + b.Length + " last=" + b[b.Length - 1])
+	Rec("|REC|array-add|", "adds=300 len=" + b.Length + " last=" + b[b.Length - 1])
 	Int nRows = 0
 	If Rows
 		nRows = Rows.Length
 	EndIf
-	Rec("struct-array", "rows=" + nRows)
+	Rec("|REC|struct-array|", "rows=" + nRows)
 	If nRows > 0
 		RowData r0 = Rows[0]
 		RowData rl = Rows[nRows - 1]
-		Rec("struct-row", "at=first index=" + r0.Index + " label=" + r0.Label + " weight=" + r0.Weight + " flag=" + r0.Flag + " who_set=" + (r0.Who != None))
-		Rec("struct-row", "at=last index=" + rl.Index + " label=" + rl.Label + " weight=" + rl.Weight + " flag=" + rl.Flag + " who_set=" + (rl.Who != None))
+		Rec("|REC|struct-row|", "at=first index=" + r0.Index + " label=" + r0.Label + " weight=" + r0.Weight + " flag=" + r0.Flag + " who_set=" + (r0.Who != None))
+		Rec("|REC|struct-row|", "at=last index=" + rl.Index + " label=" + rl.Label + " weight=" + rl.Weight + " flag=" + rl.Flag + " who_set=" + (rl.Who != None))
 	EndIf
 	Bool added = Game.GetPlayer().AddSpell(None, False)
-	Rec("addspell", "called=True returned=" + added)
+	Rec("|REC|addspell|", "called=True returned=" + added)
 EndFunction
 
 ; ---------------------------------------------------------------- deaths in one burst (guarded counter)
@@ -374,7 +392,7 @@ Function KillRound(Int aiRound)
 	Int i = 0
 	While i < KILL_PER_ROUND
 		Actor g = p.PlaceActorAtMe(GruntBase)
-		g.MoveTo(p, (i % 5) * 80.0 - 160.0, 400.0 + (i / 5) * 80.0, 0.0, False, True)
+		g.MoveTo(p, (i % 5) * 0.8 - 1.6, 4.0 + (i / 5) * 0.8, 0.0, False, True)
 		RegisterForRemoteEvent(g, "OnDeath")
 		spawned[i] = g
 		i += 1
@@ -421,7 +439,7 @@ Function KillRound(Int aiRound)
 		spawned[i] = None
 		i += 1
 	EndWhile
-	Rec("kill", "round=" + aiRound + " spawned=" + KILL_PER_ROUND + " loaded=" + loaded + " dead=" + dead + " guarded=" + iGuarded + " raw=" + iRaw + " waited=" + waited)
+	Rec("|REC|kill|", "round=" + aiRound + " spawned=" + KILL_PER_ROUND + " loaded=" + loaded + " dead=" + dead + " guarded=" + iGuarded + " raw=" + iRaw + " waited=" + waited)
 EndFunction
 
 ; ---------------------------------------------------------------- Reset() (P-23)
@@ -429,25 +447,25 @@ EndFunction
 Function ResetProbe()
 	Float x0 = ActR.GetPositionX()
 	Float y0 = ActR.GetPositionY()
-	BringFront(ActR, 250.0, -120.0)
+	BringFront(ActR, 2.5, -1.2)
 	ActR.SetValue(AVPlain, 5.0)
 	ActR.AddKeyword(KWMark)
 	ActR.SetOutfit(OutfitSuit)
 	ActR.SetOutfit(OutfitSuit, True)
 	ActR.AddItem(Slate, 2, True)
 	Utility.Wait(2.0)
-	Read("reset-before", "R", ActR)
+	Read("tag=reset-before", " who=R", ActR)
 	ActR.Reset()
 	Utility.Wait(4.0)
-	Read("reset-after", "R", ActR)
-	Rec("reset-pos", "who=R back_home=" + (Math.Abs(ActR.GetPositionX() - x0) < 50.0 && Math.Abs(ActR.GetPositionY() - y0) < 50.0) + " disabled=" + ActR.IsDisabled())
-	BringFront(ActRD, 250.0, 120.0)
+	Read("tag=reset-after", " who=R", ActR)
+	Rec("|REC|reset-pos|", "who=R back_home=" + (Math.Abs(ActR.GetPositionX() - x0) < 0.5 && Math.Abs(ActR.GetPositionY() - y0) < 0.5) + " disabled=" + ActR.IsDisabled())
+	BringFront(ActRD, 2.5, 1.2)
 	ActRD.Kill()
 	Utility.Wait(3.0)
-	Read("reset-dead-before", "RD", ActRD)
+	Read("tag=reset-dead-before", " who=RD", ActRD)
 	ActRD.Reset()
 	Utility.Wait(4.0)
-	Read("reset-dead-after", "RD", ActRD)
+	Read("tag=reset-dead-after", " who=RD", ActRD)
 	Park(ActR)
 	Park(ActRD)
 EndFunction
@@ -455,12 +473,12 @@ EndFunction
 ; ---------------------------------------------------------------- RELOAD (load of the APPLY save; saves the aged save)
 
 Function RunReload(String asSid)
-	Read("reload-parked", "A", ActA)
-	Read("reload-parked", "B", ActB)
-	BringFront(ActA, 180.0)
+	Read("tag=reload-parked", " who=A", ActA)
+	Read("tag=reload-parked", " who=B", ActB)
+	BringFront(ActA, 1.8)
 	Utility.Wait(3.0)
-	Read("reload-front", "A", ActA)
-	Shot("reload-front-A")
+	Read("tag=reload-front", " who=A", ActA)
+	Shot("name=reload-front-A")
 	Park(ActA)
 	If Stale(asSid)
 		Return
@@ -468,40 +486,40 @@ Function RunReload(String asSid)
 	Float d0 = GameDays.GetValue()
 	Game.PassTime(PassHours)
 	Utility.Wait(5.0)
-	Rec("days", "tag=reload before=" + d0 + " after=" + GameDays.GetValue() + " passed=" + (GameDays.GetValue() - d0))
-	Read("reload-aged-parked", "A", ActA)
-	Read("reload-aged-parked", "B", ActB)
+	Rec("|REC|days|", "tag=reload before=" + d0 + " after=" + GameDays.GetValue() + " passed=" + (GameDays.GetValue() - d0))
+	Read("tag=reload-aged-parked", " who=A", ActA)
+	Read("tag=reload-aged-parked", " who=B", ActB)
 EndFunction
 
 ; ---------------------------------------------------------------- AGED (load of the aged save): the holding-cell reset
 
 Function RunAged(String asSid)
-	Rec("days", "tag=aged game_days=" + GameDays.GetValue())
-	Read("aged-parked", "A", ActA)
-	Read("aged-parked", "B", ActB)
-	VisitHold("aged")
+	Rec("|REC|days|", "tag=aged game_days=" + GameDays.GetValue())
+	Read("tag=aged-parked", " who=A", ActA)
+	Read("tag=aged-parked", " who=B", ActB)
+	VisitHold("tag=aged", "name=aged-in-hold")
 	If Stale(asSid)
 		Return
 	EndIf
-	BringFront(ActA, 180.0, -60.0)
-	BringFront(ActB, 180.0, 60.0)
+	BringFront(ActA, 1.8, -0.6)
+	BringFront(ActB, 1.8, 0.6)
 	Utility.Wait(3.0)
-	Read("aged-front", "A", ActA)
-	Read("aged-front", "B", ActB)
-	Shot("aged-front-AB")
+	Read("tag=aged-front", " who=A", ActA)
+	Read("tag=aged-front", " who=B", ActB)
+	Shot("name=aged-front-AB")
 EndFunction
 
 ; ---------------------------------------------------------------- ALIASV2 (load of the APPLY save with plugin v2)
 
 Function RunAliasV2()
-	Fill("v2-old-alias", QFillSGE, 0, ActFill)
-	Fill("v2-added-on-load", QFillSGE, 1, ActAdded)
+	Fill("tag=v2-old-alias", QFillSGE, 0, ActFill)
+	Fill("tag=v2-added-on-load", QFillSGE, 1, ActAdded)
 	ReferenceAlias ra = QFillSGE.GetAlias(1) as ReferenceAlias
 	If ra
 		ra.ForceRefTo(ActAdded)
 		Utility.Wait(1.0)
 	EndIf
-	Fill("v2-added-by-script", QFillSGE, 1, ActAdded)
+	Fill("tag=v2-added-by-script", QFillSGE, 1, ActAdded)
 EndFunction
 
 ; ---------------------------------------------------------------- EYES (load of the APPLY save): names and text
@@ -513,15 +531,15 @@ Function RunEyes(String asSid)
 	who[2] = ActC
 	who[3] = ActMoniker
 	String[] tag = new String[4]
-	tag[0] = "A-token"
-	tag[1] = "P-plain"
-	tag[2] = "C-control"
-	tag[3] = "Moniker-source"
+	tag[0] = "name=hud-A-token"
+	tag[1] = "name=hud-P-plain"
+	tag[2] = "name=hud-C-control"
+	tag[3] = "name=hud-Moniker-source"
 	Int i = 0
 	While i < 4
-		BringFront(who[i], 140.0)
+		BringFront(who[i], 1.4)
 		Utility.Wait(2.0)
-		Shot("hud-" + tag[i])
+		Shot(tag[i])
 		Park(who[i])
 		If Stale(asSid)
 			Return
@@ -530,18 +548,18 @@ Function RunEyes(String asSid)
 	EndWhile
 	MsgNotice.Show(1234.0)
 	Utility.Wait(1.0)
-	Shot("notice")
-	BringFront(ActA, 160.0)
+	Shot("name=notice")
+	BringFront(ActA, 1.6)
 	ActA.Say(TopicLine)
 	Utility.Wait(1.0)
-	Shot("say-subtitle")
+	Shot("name=say-subtitle")
 	TermRef.AddTextReplacementData("Target", ActA)
 	TermRef.AddTextReplacementValue("Owed", 1234.0)
 	SlateRef.AddTextReplacementData("Target", ActA)
 	SlateRef.AddTextReplacementValue("Owed", 1234.0)
-	TermRef.MoveTo(Game.GetPlayer(), -220.0, 120.0, 0.0, False, True)
-	SlateRef.MoveTo(Game.GetPlayer(), 120.0, 120.0, 40.0, False, True)
-	Rec("eyes", "band=" + Band.GetValue() + " term_moved=" + (TermRef.GetDistance(Game.GetPlayer()) < 600.0) + " slate_moved=" + (SlateRef.GetDistance(Game.GetPlayer()) < 600.0))
+	TermRef.MoveTo(Game.GetPlayer(), -2.2, 1.2, 0.0, False, True)
+	SlateRef.MoveTo(Game.GetPlayer(), 1.2, 1.2, 0.4, False, True)
+	Rec("|REC|eyes|", "band=" + Band.GetValue() + " term_moved=" + (TermRef.GetDistance(Game.GetPlayer()) < 6.0) + " slate_moved=" + (SlateRef.GetDistance(Game.GetPlayer()) < 6.0))
 	; the operator part (docs/parts/WP-012/bor-run.md, part D): HUD, scanner, dialogue, terminal, slate by hand
 	Line("SKTR|H012|operator|ready hold=" + HoldSeconds)
 	Float held = 0.0

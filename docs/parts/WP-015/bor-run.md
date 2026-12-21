@@ -27,8 +27,11 @@ The WP-015 block says "one new ship and one legendary copy built in the CK". Thi
 (MASTER-PLAN 1.1: text first): `tools\gates\wp-015\ships` (Mutagen 0.54.4, as the records generator) copies the
 vanilla Camulus (GBFM 054511, whose winning version is in `BlueprintShips-Starfield.esm` and links two blueprint cells
 there, research/xedit-lookups/README.md section 3) and the Razorleaf (GBFM 02CC6C, the stand-in for a template hunter
-ship) **together with their blueprint cells, placed refs, navmeshes and the captain NPC**, re-keyed into the WP-015
-block, so no link to `BlueprintShips-Starfield.esm` should remain. It writes each copy twice: into plugin A (a plain
+ship) **together with their own childless copies of the two blueprint cell records and the captain NPC**, re-keyed
+into the WP-015 block, so no link to `BlueprintShips-Starfield.esm` should remain. b23: the first design copied the
+cells whole and stopped with `E_BLOCK_FULL` (the cells hold about 13,000 refs and navmeshes; plugin A has 128 IDs).
+WP-016 PROVED on bor (b22) that a copy whose cell links were dropped never finishes `PlaceShipAtMe`, while copies
+that own childless copies of the two cell records spawn; this is now the design (about 11 IDs in A, 9 in B). It writes each copy twice: into plugin A (a plain
 medium master, the way SkipTracer.esm is) and plugin B (a `BlueprintShips-` companion with the 0x800 bit). The build
 report (`evidence\build-ships.json`) lists for each plugin the masters, every link's origin plugin and any stale link:
 that is the "which file, which masters" record the block asks of the CK. A truly new ship design (not a copy) still
@@ -52,7 +55,7 @@ Both print `LEDGER LINT OK manual=0`. Gates: B0, C0
 node tools\gates\wp-015\run-dotnet-tests.mjs
 node tools\gates\wp-015\run-dotnet-tests.mjs --mutant
 ```
-`DOTNET SHIPS TESTS PASSED facts=6`, then `DOTNET SHIPS MUTANT FLAGGED failed=CopyTakesTheBlueprintCell...`. If `dotnet`
+`DOTNET SHIPS TESTS PASSED facts=8`, then `DOTNET SHIPS MUTANT FLAGGED failed=CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks`. If `dotnet`
 is not on PATH, run `set DOTNET_ROOT=E:\SkipTracerDev\Tools\dotnet` first (the node script reads it; nothing else
 needs it). Gates: B1, B1c
 
@@ -61,9 +64,14 @@ needs it). Gates: B1, B1c
 .venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py inspect
 node tools\gates\wp-015\check-bor-evidence.mjs --inspect
 ```
-`INSPECT EXIT 0`, then `INSPECT EVIDENCE OK ships=2 travel=<n> landing=<n>` (expected: travel 5 or more, landing 8 or
-more). `evidence\inspect.json` says for the Camulus which plugins hold a version, the winner (expected:
-BlueprintShips-Starfield.esm), its components and blueprint cells. Gates: B2
+`INSPECT EXIT 0`, then `INSPECT EVIDENCE OK ships=2 travel=<n> landing=<n> marker=<EditorID>` (expected: travel 5 or
+more, landing 8 or more, marker one of `ShipLandingMarker_40m_Small`, `_60m_Medium`, `_80m_Large`). b23: there is no
+furniture named `ShipLandingMarker` (landing was 0); the plan now lists the three sized markers, the tool resolves each
+in Starfield.esm (`resolved.landingMarker.candidates` in `evidence\inspect.json`; the PC reported 1D6E5E, 17DE66 and
+007145, to be confirmed there) and picks for the landing ship (the cutter) the smallest pad at least its measured
+footprint plus 10 m (`footprintMetres`, `rule`), else the largest. Landing sites are placed refs of any of the three.
+`evidence\inspect.json` says for the Camulus which plugins hold a version, the winner (expected:
+BlueprintShips-Starfield.esm), and under `winnerVersion` its components and blueprint cells. Gates: B2
 
 ### A3 Write the ship plugins A and B
 ```
@@ -71,9 +79,12 @@ BlueprintShips-Starfield.esm), its components and blueprint cells. Gates: B2
 node tools\gates\wp-015\check-bor-evidence.mjs --build-ships
 ```
 `BUILD SHIPS OK`, then `SHIPS BUILD EVIDENCE OK plugins=2 masters=<list>`. Expected masters: `Starfield.esm` (maybe
-`+SFBGS003.esm`). If the list holds `BlueprintShips-Starfield.esm`, do not change anything: that is the RT-23 finding
+`+SFBGS003.esm`). Each copy in `evidence\build-ships.json` lists its two cell copies (`cells`), `refs=0 navmeshes=0
+snapLinks=0`, what the vanilla cells held (`sourceRefs`, about 11,000 for the Camulus and 1,900 for the Razorleaf),
+any cleared cell link (`cellLinksCleared`, WP-016 found the location) and `shipCellLinks` read back from the written
+file (own, in the file, no children); plugin A uses about 11 IDs, B about 9. If the list holds `BlueprintShips-Starfield.esm`, do not change anything: that is the RT-23 finding
 (the copy still links something there; `linkOrigins` and `staleLinks` in the report name it). If the tool stops with
-`E_BLOCK_FULL`, report it (the copies need more than the 128 IDs of plugin A's range). Gates: B3
+`E_BLOCK_FULL`, report it (it should not: the copies no longer take the cells' refs). Gates: B3
 
 ### A4 Build the harness plugin and check the bytes of all three
 ```

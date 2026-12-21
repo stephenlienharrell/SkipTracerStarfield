@@ -257,7 +257,9 @@ public static class Inspector
         return o;
     }
 
-    /// <summary>EditorID lookups of the plan's "resolve" list (exact match, first plugin that defines it).</summary>
+    /// <summary>EditorID lookups of the plan's "resolve" list (exact match, first plugin that defines it). An entry with
+    /// "candidates" (b23: the ship landing markers; there is no furniture named ShipLandingMarker) resolves every
+    /// candidate in the entry's "master" only and picks one for the ship "forShip" by size (PickBySize).</summary>
     public static JsonObject Resolve(GameData game, JsonObject plan)
     {
         var res = new JsonObject();
@@ -265,6 +267,11 @@ public static class Inspector
         {
             var key = r!["key"]!.GetValue<string>();
             var type = r["type"]!.GetValue<string>();
+            if (r["candidates"] is JsonArray cands)
+            {
+                res[key] = PickBySize(game, plan, r.AsObject(), cands, type);
+                continue;
+            }
             var edid = r["editorId"]!.GetValue<string>();
             IMajorRecordGetter? hit = null;
             foreach (var m in game.Mods)
@@ -275,6 +282,60 @@ public static class Inspector
             res[key] = new JsonObject { ["type"] = type, ["editorId"] = edid, ["formKey"] = hit?.FormKey.ToString() };
         }
         return res;
+    }
+
+    /// <summary>Resolves each candidate {editorId, metres} in the entry's master and picks the smallest whose size is at
+    /// least the ship's footprint plus the margin; the largest resolved one when the footprint is unknown or bigger than
+    /// all (a larger pad is the safe side). The footprint is INFERRED: the larger horizontal span of the placed refs'
+    /// positions in the ship's exterior blueprint cell (module origins, so the margin covers the module half-sizes).</summary>
+    static JsonObject PickBySize(GameData game, JsonObject plan, JsonObject r, JsonArray cands, string type)
+    {
+        var master = ModKey.FromFileName(r["master"]?.GetValue<string>() ?? "Starfield.esm");
+        var mod = game.Mods.FirstOrDefault(m => m.ModKey == master);
+        var list = new JsonArray();
+        var found = new List<(string Edid, int Metres, FormKey Fk)>();
+        foreach (var c in cands)
+        {
+            var edid = c!["editorId"]!.GetValue<string>();
+            var metres = c["metres"]!.GetValue<int>();
+            var hit = mod == null ? null : Group(mod, type).FirstOrDefault(x => string.Equals(x.EditorID, edid, StringComparison.Ordinal));
+            list.Add(new JsonObject { ["editorId"] = edid, ["metres"] = metres, ["formKey"] = hit?.FormKey.ToString() });
+            if (hit != null) found.Add((edid, metres, hit.FormKey));
+        }
+        var forShip = r["forShip"]?.GetValue<string>();
+        var margin = r["marginMetres"]?.GetValue<double>() ?? 10.0;
+        double? foot = forShip == null ? null : Footprint(game, plan, forShip);
+        var fits = found.Where(f => foot != null && f.Metres >= foot.Value + margin).OrderBy(f => f.Metres).ToList();
+        var pick = fits.Count > 0 ? fits[0] : found.OrderByDescending(f => f.Metres).FirstOrDefault();
+        return new JsonObject
+        {
+            ["type"] = type,
+            ["master"] = master.FileName.String,
+            ["editorId"] = found.Count > 0 ? pick.Edid : null,
+            ["formKey"] = found.Count > 0 ? pick.Fk.ToString() : null,
+            ["forShip"] = forShip,
+            ["footprintMetres"] = foot == null ? null : Math.Round(foot.Value, 1),
+            ["marginMetres"] = margin,
+            ["rule"] = fits.Count > 0 ? "smallest >= footprint+margin" : "largest (footprint unknown or larger than every candidate)",
+            ["candidates"] = list,
+        };
+    }
+
+    /// <summary>The larger horizontal span (max X - min X, max Y - min Y) of the placed refs in the ship's exterior
+    /// blueprint cell (all its linked cells when none is named Exterior); null when nothing is read.</summary>
+    public static double? Footprint(GameData game, JsonObject plan, string shipKey)
+    {
+        var s = plan["ships"]!.AsArray().FirstOrDefault(x => x!["key"]!.GetValue<string>() == shipKey);
+        if (s == null) return null;
+        var g = game.Winner<IGenericBaseFormGetter>(Program.Key(s["source"]!.GetValue<string>()));
+        if (g == null) return null;
+        var cells = ShipCopier.CellLinks(g).Select(k => game.Winner<ICellGetter>(k)).Where(c => c != null).Select(c => c!).ToList();
+        var ext = cells.Where(c => (c.EditorID ?? "").Contains("Exterior", StringComparison.OrdinalIgnoreCase)).ToList();
+        var pos = (ext.Count > 0 ? ext : cells)
+            .SelectMany(c => (c.Temporary ?? Array.Empty<IPlacedGetter>()).Concat(c.Persistent ?? Array.Empty<IPlacedGetter>()))
+            .OfType<IPlacedObjectGetter>().Select(p => p.Position).ToList();
+        if (pos.Count == 0) return null;
+        return Math.Max(pos.Max(p => p.X) - pos.Min(p => p.X), pos.Max(p => p.Y) - pos.Min(p => p.Y));
     }
 
     static IEnumerable<IMajorRecordGetter> Group(IStarfieldModGetter m, string type) => type switch
@@ -293,8 +354,11 @@ public static class Inspector
     public static (JsonArray Travel, JsonArray Landing) ScanRefs(GameData game, JsonObject plan, JsonObject resolved)
     {
         var travelRe = new Regex(plan["travel"]!["editorIdRegex"]!.GetValue<string>(), RegexOptions.IgnoreCase);
-        var lmKey = resolved["landingMarker"]?["formKey"]?.GetValue<string>();
-        FormKey? landingBase = lmKey == null ? null : FormKey.Factory(lmKey);
+        // landing sites: placed refs of any resolved landing-marker size (b23), else of the one resolved marker
+        var landingBases = new HashSet<FormKey>();
+        if (resolved["landingMarker"]?["candidates"] is JsonArray lc)
+            foreach (var c in lc) if (c?["formKey"]?.GetValue<string>() is { } f) landingBases.Add(FormKey.Factory(f));
+        if (resolved["landingMarker"]?["formKey"]?.GetValue<string>() is { } one) landingBases.Add(FormKey.Factory(one));
         int cap = plan["landing"]?["scanCap"]?.GetValue<int>() ?? 600;
         var travel = new JsonArray();
         var landing = new JsonArray();
@@ -317,7 +381,7 @@ public static class Inspector
                 };
                 var place = space == "interior" ? "interior:" + (cell.EditorID ?? cell.FormKey.ToString()) : space;
                 if (po.EditorID != null && travelRe.IsMatch(po.EditorID) && travelSpaces.Add(place)) travel.Add(row);
-                else if (landingBase != null && po.Base.FormKey == landingBase.Value && landing.Count < cap && space != "interior" && landingSpaces.Add(place)) landing.Add(row);
+                else if (landingBases.Contains(po.Base.FormKey) && landing.Count < cap && space != "interior" && landingSpaces.Add(place)) landing.Add(row);
             }
         }
         foreach (var m in game.Mods.Where(m => m.ModKey == Program.Starfield))
@@ -400,6 +464,10 @@ public static class Builder
                     ["refs"] = res.RefsCopied,
                     ["navmeshes"] = res.NavmeshesCopied,
                     ["snapLinks"] = res.SnapLinks,
+                    ["sourceRefs"] = res.SourceRefs,
+                    ["sourceNavmeshes"] = res.SourceNavmeshes,
+                    ["sourceSnapLinks"] = res.SourceSnapLinks,
+                    ["cellLinksCleared"] = new JsonArray(res.CellLinksCleared.Select(c => (JsonNode)JsonValue.Create(c.ToString())).ToArray()),
                     ["blueprintItems"] = res.BlueprintItems,
                     ["components"] = new JsonArray(res.Components.Select(c => (JsonNode)JsonValue.Create(c)).ToArray()),
                     ["unresolvedCellLinks"] = new JsonArray(res.UnresolvedCellLinks.Select(c => (JsonNode)JsonValue.Create(c.ToString())).ToArray()),
@@ -442,6 +510,28 @@ public static class Builder
             var own = records.Count(r => r.FormKey.ModKey == back.ModKey);
             var mine2 = allResults.SelectMany(r => r.Records).ToList();
             var stale = allResults.SelectMany(r => ShipCopier.StaleLinks(back, r, replaced)).Distinct().ToList();
+            // b23: what the written file says about each copy's blueprint cells (the evidence checker reads these):
+            // the ship's FLFM links, and for each linked cell whether it is our own record and how many children it has.
+            var backCells = back.Cells.SelectMany(b => b.SubBlocks).SelectMany(sb => sb.Cells).ToDictionary(c => c.FormKey);
+            foreach (var cj in copies)
+            {
+                var shipKey = FormKey.Factory(cj!["ship"]!.GetValue<string>());
+                var g = back.GenericBaseForms.FirstOrDefault(x => x.FormKey == shipKey);
+                var links = g == null ? new List<FormKey>() : ShipCopier.CellLinks(g);
+                cj["shipCellLinks"] = new JsonArray(links.Select(l =>
+                {
+                    backCells.TryGetValue(l, out var bc);
+                    return (JsonNode)new JsonObject
+                    {
+                        ["formKey"] = l.ToString(),
+                        ["own"] = l.ModKey == back.ModKey,
+                        ["inFile"] = bc != null,
+                        ["refs"] = bc == null ? null : (bc.Temporary?.Count ?? 0) + (bc.Persistent?.Count ?? 0),
+                        ["navmeshes"] = bc == null ? null : bc.NavigationMeshes?.Count ?? 0,
+                        ["snapLinks"] = bc == null ? null : bc.ShipBlueprintSnapLinks?.Count ?? 0,
+                    };
+                }).ToArray());
+            }
             plugins.Add(new JsonObject
             {
                 ["label"] = label,

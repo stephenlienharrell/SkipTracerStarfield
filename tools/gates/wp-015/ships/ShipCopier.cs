@@ -4,12 +4,15 @@
 // pilot NPC) and BGSFormLinkData_Component, whose FLFM links point at two CELLs ("BlueprintInterior<Ship>" with keyword
 // SpaceshipLinkedInterior, "BlueprintExterior<Ship>" with SpaceshipLinkedExterior). In the winning version
 // (BlueprintShips-Starfield.esm) those two cells carry the load index of a plugin other than Starfield.esm, so a plain
-// GBFM copy that keeps the links would need that plugin as a master (RT-23). This copier therefore copies the linked
-// cells too, with every reference, navmesh and snap link inside them, gives each copied record a FormID from the
-// allocator (the WP-015 block), and remaps every link between the copied records. Links to anything it did not copy
-// (module base forms, keywords, sounds) stay as they are; CopyResult lists which plugins they live in, which is the
-// master list the written plugin needs.
-using System.Collections;
+// GBFM copy that keeps the links would need that plugin as a master (RT-23).
+// b23 redesign (the design WP-016 PROVED on bor, b22): the copy owns CHILDLESS copies of its blueprint cells. The cell
+// records are copied (new FormIDs from the allocator, the WP-015 block), their placed refs, navmeshes and snap links are
+// NOT (the Camulus cells hold 4410 + 6732 records, the Razorleaf's 891 + 1007: a whole copy cannot fit a 128-ID block),
+// any link of the cell record itself to a plugin outside Starfield.esm/SFBGS003.esm (its location) is cleared and
+// listed, and the ship's FLFM links are remapped to the cell copies. WP-016 b22: a copy whose cell links were dropped
+// never finished PlaceShipAtMe (try 4); copies with their own childless cells spawned (tries 5+). Links to anything
+// not copied (module base forms, keywords, sounds) stay as they are; CopyResult lists which plugins they live in,
+// which is the master list the written plugin needs.
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
@@ -62,9 +65,16 @@ public sealed class CopyResult
     public FormKey? Captain { get; set; }
     public FormKey? CaptainSource { get; set; }
     public List<(FormKey Source, FormKey Copy, string Kind)> Cells { get; } = new();
+    /// <summary>Children of the copied cells: always 0 (childless copies, the WP-016 design).</summary>
     public int RefsCopied { get; set; }
     public int NavmeshesCopied { get; set; }
     public int SnapLinks { get; set; }
+    /// <summary>What the source cells held and the copies leave out (refs, navmeshes, snap links).</summary>
+    public int SourceRefs { get; set; }
+    public int SourceNavmeshes { get; set; }
+    public int SourceSnapLinks { get; set; }
+    /// <summary>Links of the copied cell records to plugins outside the allowed masters, cleared (WP-016: the location).</summary>
+    public List<FormKey> CellLinksCleared { get; } = new();
     public int BlueprintItems { get; set; }
     public List<string> Components { get; } = new();
     /// <summary>Links of the ship's cell links that did not resolve (kept as they are).</summary>
@@ -74,7 +84,8 @@ public sealed class CopyResult
 
 public static class ShipCopier
 {
-    static readonly string[] ChildLists = { "Temporary", "Persistent", "NavigationMeshes" };
+    /// <summary>Masters a copy may link (D214); everything else a copied cell record links is cleared.</summary>
+    public static readonly ModKey[] AllowedMasters = { ModKey.FromFileName("Starfield.esm"), ModKey.FromFileName("SFBGS003.esm") };
 
     public static CopyResult Copy(StarfieldMod target, CopyRequest req, IdAllocator ids)
     {
@@ -106,20 +117,21 @@ public static class ShipCopier
             cell.EditorID = req.EditorId + "_" + KindOf(src) + "Cell";
             map[src.FormKey] = cell.FormKey;
             res.Records.Add(cell.FormKey);
-            foreach (var listName in ChildLists)
-            {
-                if (typeof(Cell).GetProperty(listName)?.GetValue(cell) is not IList list) continue;
-                for (var i = 0; i < list.Count; i++)
-                {
-                    var child = (IMajorRecordGetter)list[i]!;
-                    var copy = child.Duplicate(ids.Next());
-                    map[child.FormKey] = copy.FormKey;
-                    res.Records.Add(copy.FormKey);
-                    list[i] = copy;
-                    if (listName == "NavigationMeshes") res.NavmeshesCopied++;
-                    else res.RefsCopied++;
-                }
-            }
+            res.SourceRefs += (src.Temporary?.Count ?? 0) + (src.Persistent?.Count ?? 0);
+            res.SourceNavmeshes += src.NavigationMeshes?.Count ?? 0;
+            res.SourceSnapLinks += src.ShipBlueprintSnapLinks?.Count ?? 0;
+            // childless: the record only (WP-016 OwnBlueprintCells, PROVEN to spawn on bor b22)
+            cell.Temporary.Clear();
+            cell.Persistent.Clear();
+            cell.NavigationMeshes.Clear();
+            cell.ShipBlueprintSnapLinks = null;
+            var own = target.ModKey;
+            var outside = cell.EnumerateFormLinks().Select(x => x.FormKey)
+                .Where(x => !x.IsNull && x.ModKey != own && x != src.FormKey && !AllowedMasters.Contains(x.ModKey)).Distinct().ToList();
+            if (outside.Count > 0) cell.RemapLinks(outside.ToDictionary(x => x, _ => FormKey.Null));
+            res.CellLinksCleared.AddRange(outside);
+            res.RefsCopied += cell.Temporary.Count + cell.Persistent.Count;
+            res.NavmeshesCopied += cell.NavigationMeshes.Count;
             res.SnapLinks += cell.ShipBlueprintSnapLinks?.Count ?? 0;
             res.Cells.Add((src.FormKey, cell.FormKey, KindOf(src)));
             AddInteriorCell(target, cell);
@@ -143,7 +155,7 @@ public static class ShipCopier
             }
         }
 
-        // Remap every link among the copies (the ship's cell links and pilot, refs that link to refs, snap links).
+        // Remap every link among the copies (the ship's cell links to the cell copies, its pilot to our captain).
         foreach (var rec in target.EnumerateMajorRecords().Where(r => res.Records.Contains(r.FormKey)))
             rec.RemapLinks(map);
         return res;
@@ -193,6 +205,12 @@ public static class ShipCopier
             }
         return by;
     }
+
+    /// <summary>The FLFM links of a ship GBFM (its blueprint cells), as stored.</summary>
+    public static List<FormKey> CellLinks(IGenericBaseFormGetter g) =>
+        g.Components.OfType<IFormLinkDataComponentGetter>()
+            .SelectMany(f => f.Links ?? (IReadOnlyList<IFormLinkComponentLinkGetter>)Array.Empty<IFormLinkComponentLinkGetter>())
+            .Select(l => l.LinkedForm.FormKey).Where(k => !k.IsNull).ToList();
 
     /// <summary>Links that still point at a record this copy replaced (must be none: a missed remap).</summary>
     public static List<string> StaleLinks(IModGetter mod, CopyResult res, IEnumerable<FormKey> replaced)

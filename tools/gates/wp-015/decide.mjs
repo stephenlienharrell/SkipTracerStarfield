@@ -235,7 +235,7 @@ export function g13(dir) {
   const dirtyAudits = audits.filter((l) => num(l.f.live) !== 0 || num(l.f.aliases) !== 0).map((l) => l.f.phase);
   const travel = all.filter((l) => l.topic === "travel");
   const travelOk = travel.filter((l) => yes(l.f.ok)).length;
-  const loads = soak.slice(1).filter((s) => s.log.lines.some((l) => l.topic === "START" && /when=load/.test(l.text))).length;
+  const loads = soak.slice(1).filter((s) => s.log.lines.some((l) => l.topic === "start" && /when=load/.test(l.text))).length;
   const sz = c.sizes;
   const med = (p, b) => (sz[p] && sz[p][`b${b}`] ? num(sz[p][`b${b}`].median) : NaN);
   const devMinusVanilla = med("soak", 5) - med("control", 5);

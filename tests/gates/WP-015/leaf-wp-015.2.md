@@ -10,19 +10,19 @@ WP-015 acceptance -> gate (block copied whole in tests/gates/WP-015/wp-015-block
   CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/WP-015/leaf-wp-015.2.md
   EXPECT: LEDGER LINT OK manual=0
 
-- [ ] B1: the ship tool builds and its six xunit facts pass on bor's .NET 10 (copy with the blueprint cells, every inner link remapped, the control without the cell, the stale-link check, the block allocator, a medium master on Starfield.esm only with the 0x800 bit, the mode plugin)
+- [ ] B1: the ship tool builds and its eight xunit facts pass on bor's .NET 10 (the copy owns childless copies of its blueprint cells and links them, the cell copy clears links outside the allowed masters, the control without the cell, the stale-link check, the block allocator, a medium master on Starfield.esm only with the 0x800 bit, the mode plugin, the landing marker picked by size from the plan's list)
   CHECK: node tools/gates/wp-015/run-dotnet-tests.mjs
-  EXPECT: DOTNET SHIPS TESTS PASSED facts=6
+  EXPECT: DOTNET SHIPS TESTS PASSED facts=8
 
 - [ ] B1c: positive control: the tool with the link remap taken out fails the blueprint-cell test
   CHECK: node tools/gates/wp-015/run-dotnet-tests.mjs --mutant
   EXPECT: DOTNET SHIPS MUTANT FLAGGED
 
-- [ ] B2: the vanilla records were read (Starfield.esm, SFBGS003.esm, BlueprintShips-Starfield.esm, read-only): both ships with their winning version and components, travel and landing candidates (evidence/inspect.json)
+- [ ] B2: the vanilla records were read (Starfield.esm, SFBGS003.esm, BlueprintShips-Starfield.esm, read-only): both ships with their winning version, its components and blueprint cells, the landing marker resolved in Starfield.esm from the plan's sized list, travel and landing candidates (evidence/inspect.json)
   CHECK: node tools/gates/wp-015/check-bor-evidence.mjs --inspect
   EXPECT: INSPECT EVIDENCE OK
 
-- [ ] B3: plugins A and B were written by the ship tool with both ships copied (GBFM, blueprint cells, captain), no FormList entry unresolved, IDs inside each plugin's part of the WP-015 block, hashes recorded in tests/gates/WP-015/proto/plugins.sha256
+- [ ] B3: plugins A and B were written by the ship tool with both ships copied (GBFM, childless copies of its blueprint cells that the written ship links, captain), no FormList entry unresolved, IDs inside each plugin's part of the WP-015 block, hashes recorded in tests/gates/WP-015/proto/plugins.sha256
   CHECK: node tools/gates/wp-015/check-bor-evidence.mjs --build-ships
   EXPECT: SHIPS BUILD EVIDENCE OK
 

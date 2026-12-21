@@ -102,31 +102,35 @@ public class CopierTests
     }
 
     [Fact]
-    public void CopyTakesTheBlueprintCellAlongAndRemapsEveryInnerLink()
+    public void CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks()
     {
-        var (mod, res, v, _) = CopyWithCells();
+        // b23: the WP-016 design PROVEN on bor b22: the copy owns a copy of each blueprint cell record, without its
+        // refs, navmeshes and snap links (a whole copy needs ~13,000 IDs for the two ships), and links it.
+        var (mod, res, v, ids) = CopyWithCells();
         var ship = mod.GenericBaseForms.Single();
         Assert.Equal(res.Ship, ship.FormKey);
         Assert.InRange(ship.FormKey.ID, 0x001100u, 0x00117Fu);
         Assert.Equal("SkTr_Proto015_Camulus_A", ship.EditorID);
         Assert.Equal("Proto Camulus Copy", ship.Components.OfType<FullNameComponent>().Single().Name?.String);
-        // the vanilla ship is untouched
+        // the vanilla ship and its cell are untouched
         Assert.Equal("Ecliptic Battleship Camulus", v.Ship.Components.OfType<FullNameComponent>().Single().Name?.String);
+        Assert.Equal(2, v.Interior.Temporary.Count);
 
         var cell = mod.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells).Single();
+        Assert.Equal(Target, cell.FormKey.ModKey);
+        Assert.InRange(cell.FormKey.ID, 0x001100u, 0x00117Fu);
+        Assert.Equal("SkTr_Proto015_Camulus_A_InteriorCell", cell.EditorID);
         Assert.Equal(cell.FormKey, ship.Components.OfType<FormLinkDataComponent>().Single().Links!.Single().LinkedForm.FormKey);
-        Assert.Equal(2, cell.Temporary.Count);
-        Assert.All(cell.Temporary, r => Assert.Equal(Target, r.FormKey.ModKey));
-        var a = (PlacedObject)cell.Temporary[0];
-        var b = (PlacedObject)cell.Temporary[1];
-        Assert.Equal(a.FormKey, b.XPWR.FormKey);                       // ref-to-ref link remapped
-        Assert.Equal(v.Module.FormKey, a.Base.FormKey);                // module base stays vanilla
-        var snap = cell.ShipBlueprintSnapLinks!.Single();
-        Assert.Equal(a.FormKey, snap.ParentReference.FormKey);
-        Assert.Equal(b.FormKey, snap.LinkedReference.FormKey);
-        Assert.Equal(1, res.SnapLinks);
-        Assert.Equal(2, res.RefsCopied);
+        Assert.Equal(new[] { cell.FormKey }, ShipCopier.CellLinks(ship));
+        Assert.Equal(v.Interior.Flags, cell.Flags);                    // the cell record itself is the vanilla one
+        Assert.Empty(cell.Temporary);
+        Assert.Empty(cell.Persistent);
+        Assert.Empty(cell.NavigationMeshes);
+        Assert.Null(cell.ShipBlueprintSnapLinks);
+        Assert.Equal((0, 0, 0), (res.RefsCopied, res.NavmeshesCopied, res.SnapLinks));
+        Assert.Equal((2, 0, 1), (res.SourceRefs, res.SourceNavmeshes, res.SourceSnapLinks));
         Assert.Equal(1, res.BlueprintItems);
+        Assert.Equal(3u, ids.Used);                                    // ship + cell + captain, nothing per ref
 
         var captain = mod.Npcs.Single();
         Assert.Equal(res.Captain, captain.FormKey);
@@ -138,6 +142,28 @@ public class CopierTests
         Assert.Contains("Starfield.esm", origins.Keys);
         Assert.Empty(ShipCopier.StaleLinks(mod, res, new[] { v.Ship.FormKey, v.Interior.FormKey, v.RefA.FormKey, v.RefB.FormKey, v.Pilot.FormKey }));
         Assert.Empty(res.UnresolvedCellLinks);
+        Assert.Empty(res.CellLinksCleared);
+    }
+
+    [Fact]
+    public void CellCopyClearsItsLinksOutsideTheAllowedMasters()
+    {
+        // WP-016 b22: the cell record may link one more record of the blueprint plugin (its location); the copy clears
+        // it and lists it, while a link to Starfield.esm stays (control).
+        var v = new Vanilla();
+        var bpLoc = new Location(new FormKey(v.Bp.ModKey, 0x000C10), StarfieldRelease.Starfield) { EditorID = "BlueprintLoc" };
+        v.Bp.Locations.Add(bpLoc);
+        v.Interior.Location.SetTo(bpLoc.FormKey);
+        var sfLight = new LightingTemplate(new FormKey(v.Sf.ModKey, 0x000A10), StarfieldRelease.Starfield) { EditorID = "VanillaLighting" };
+        v.Sf.LightingTemplates.Add(sfLight);
+        v.Interior.LightingTemplate.SetTo(sfLight.FormKey);
+        var mod = new StarfieldMod(Target, StarfieldRelease.Starfield);
+        var res = ShipCopier.Copy(mod, new CopyRequest { Source = v.Ship, EditorId = "SkTr_X", CellSource = v.CellOf }, new IdAllocator(Target, 0x001100, 0x00117F));
+        var cell = mod.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells).Single();
+        Assert.Equal(new[] { bpLoc.FormKey }, res.CellLinksCleared);
+        Assert.True(cell.Location.IsNull);
+        Assert.Equal(sfLight.FormKey, cell.LightingTemplate.FormKey);
+        Assert.DoesNotContain("BlueprintShips-Starfield.esm", ShipCopier.LinkOrigins(mod, res.Records).Keys);
     }
 
     [Fact]
@@ -154,12 +180,10 @@ public class CopierTests
     public void StaleLinkCheckFindsAMissedRemap()
     {
         var (mod, res, v, _) = CopyWithCells();
-        var cell = mod.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells).Single();
-        ((PlacedObject)cell.Temporary[1]).XPWR.SetTo(v.RefA.FormKey); // undo one remap by hand
-        // the cell enumerates its references' links too, so the one missed link may be reported by the ref and its cell
-        var stale = ShipCopier.StaleLinks(mod, res, new[] { v.RefA.FormKey });
-        Assert.NotEmpty(stale);
-        Assert.All(stale, s => Assert.EndsWith("-> " + v.RefA.FormKey, s));
+        var ship = mod.GenericBaseForms.Single();
+        ship.Components.OfType<FormLinkDataComponent>().Single().Links![0].LinkedForm.SetTo(v.Interior.FormKey); // undo the remap by hand
+        var stale = ShipCopier.StaleLinks(mod, res, new[] { v.Interior.FormKey });
+        Assert.Equal(new[] { $"{ship.FormKey} -> {v.Interior.FormKey}" }, stale);
     }
 
     [Fact]
@@ -189,11 +213,81 @@ public class CopierTests
         {
             Assert.Equal(new[] { "Starfield.esm" }, back.ModHeader.MasterReferences.Select(m => m.Master.FileName.String).ToArray());
             Assert.Contains(back.GenericBaseForms, g => g.FormKey == res.Ship);
-            Assert.Equal(2, back.Cells.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells).Single().Temporary.Count);
+            var cell = back.Cells.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells).Single();
+            Assert.Equal(Target, cell.FormKey.ModKey);
+            Assert.Empty(cell.Temporary);                              // childless in the written file too
+            Assert.Equal(new[] { cell.FormKey }, ShipCopier.CellLinks(back.GenericBaseForms.Single(g => g.FormKey == res.Ship)));
         }
         Builder.SetHeaderFlag(path, Program.BlueprintFlag);
         Assert.Equal(0xC01u, Builder.ReadHeaderFlags(path) & 0xC01u);
         dir.Delete(true);
+    }
+
+    /// <summary>A stand-in Data folder: Starfield.esm with three landing-marker furniture records, and
+    /// BlueprintShips-Starfield.esm with two ship GBFMs whose exterior blueprint cells hold refs spanning 45 m and 75 m.</summary>
+    static string LandingData()
+    {
+        var dir = Directory.CreateTempSubdirectory("wp015-land-").FullName;
+        var sf = new StarfieldMod(ModKey.FromFileName("Starfield.esm"), StarfieldRelease.Starfield) { IsMaster = true };
+        uint id = 0x000E01;
+        foreach (var n in new[] { "ShipLandingMarker_40m_Small", "ShipLandingMarker_60m_Medium", "ShipLandingMarker_80m_Large" })
+            sf.Furniture.Add(new Furniture(new FormKey(sf.ModKey, id++), StarfieldRelease.Starfield) { EditorID = n });
+        var module = new GenericBaseForm(new FormKey(sf.ModKey, 0x000E10), StarfieldRelease.Starfield) { EditorID = "SMod_Hab" };
+        sf.GenericBaseForms.Add(module);
+        sf.WriteToBinary(Path.Combine(dir, "Starfield.esm"));
+        var bp = new StarfieldMod(ModKey.FromFileName("BlueprintShips-Starfield.esm"), StarfieldRelease.Starfield) { IsMaster = true };
+        uint bid = 0x000D01;
+        foreach (var (name, span) in new[] { ("Small", 45f), ("Big", 75f) })
+        {
+            var cell = new Cell(new FormKey(bp.ModKey, bid++), StarfieldRelease.Starfield) { EditorID = "BlueprintExterior" + name, Flags = Cell.Flag.IsInteriorCell };
+            foreach (var x in new[] { 0f, span / 2, span })
+            {
+                var r = new PlacedObject(new FormKey(bp.ModKey, bid++), StarfieldRelease.Starfield) { Position = new P3Float(x, 3, 0) };
+                r.Base.SetTo(module.FormKey);
+                cell.Temporary.Add(r);
+            }
+            ShipCopier.AddInteriorCell(bp, cell);
+            var ship = new GenericBaseForm(new FormKey(bp.ModKey, bid++), StarfieldRelease.Starfield) { EditorID = "Ship" + name };
+            var fl = new FormLinkDataComponent { Links = new ExtendedList<FormLinkComponentLink>() };
+            var link = new FormLinkComponentLink();
+            link.LinkedForm.SetTo(cell.FormKey);
+            fl.Links.Add(link);
+            ship.Components.Add(fl);
+            bp.GenericBaseForms.Add(ship);
+        }
+        bp.BeginWrite.ToPath(Path.Combine(dir, "BlueprintShips-Starfield.esm")).WithLoadOrder(sf.ModKey, bp.ModKey).WithDataFolder(dir).Write();
+        return dir;
+    }
+
+    [Fact]
+    public void LandingMarkerIsPickedBySizeFromTheConfigList()
+    {
+        // b23: no furniture is named ShipLandingMarker; the plan lists the sized markers, each is resolved in
+        // Starfield.esm and the landing ship gets the smallest pad >= its footprint + margin (45 + 10 -> 60 m), a ship
+        // bigger than every pad the largest (75 + 10 -> 80 m); a name that is not in the data resolves to nothing.
+        var dir = LandingData();
+        var plan = System.Text.Json.Nodes.JsonNode.Parse("""
+            {"ships":[{"key":"small","source":"000D05:BlueprintShips-Starfield.esm"},{"key":"big","source":"000D0A:BlueprintShips-Starfield.esm"}],
+             "resolve":[
+              {"key":"lmSmall","type":"Furniture","master":"Starfield.esm","forShip":"small","marginMetres":10,"candidates":[
+                {"editorId":"ShipLandingMarker_40m_Small","metres":40},{"editorId":"ShipLandingMarker_60m_Medium","metres":60},
+                {"editorId":"ShipLandingMarker_80m_Large","metres":80},{"editorId":"ShipLandingMarker","metres":50}]},
+              {"key":"lmBig","type":"Furniture","master":"Starfield.esm","forShip":"big","marginMetres":10,"candidates":[
+                {"editorId":"ShipLandingMarker_40m_Small","metres":40},{"editorId":"ShipLandingMarker_80m_Large","metres":80}]}]}
+            """)!.AsObject();
+        using (var game = GameData.Open(dir))
+        {
+            var res = Inspector.Resolve(game, plan);
+            var small = res["lmSmall"]!.AsObject();
+            Assert.Equal("ShipLandingMarker_60m_Medium", small["editorId"]!.GetValue<string>());
+            Assert.Equal("000E02:Starfield.esm", small["formKey"]!.GetValue<string>());
+            Assert.Equal(45.0, small["footprintMetres"]!.GetValue<double>());
+            Assert.Null(small["candidates"]![3]!["formKey"]);          // the name the PC found missing stays unresolved
+            var big = res["lmBig"]!.AsObject();
+            Assert.Equal("ShipLandingMarker_80m_Large", big["editorId"]!.GetValue<string>());
+            Assert.StartsWith("largest", big["rule"]!.GetValue<string>());
+        }
+        Directory.Delete(dir, true);
     }
 
     [Fact]

@@ -1,0 +1,283 @@
+{
+ "format": "sktr-wp015-inspect/1",
+ "plugins": [
+  "Starfield.esm",
+  "SFBGS003.esm",
+  "BlueprintShips-Starfield.esm"
+ ],
+ "ships": [
+  {
+   "key": "camulus",
+   "source": "054511:Starfield.esm",
+   "versions": [
+    "Starfield.esm",
+    "BlueprintShips-Starfield.esm"
+   ],
+   "winner": "BlueprintShips-Starfield.esm",
+   "base": {
+    "heldBy": "Starfield.esm",
+    "editorId": "SE_ZW15LegendaryEclipticShipBuilt_Template",
+    "components": [
+     "FullNameComponent",
+     "BlueprintComponent",
+     "SpaceshipAIActorComponent",
+     "FormLinkDataComponent"
+    ],
+    "blueprintItems": 60,
+    "pilot": "0055E3:Starfield.esm",
+    "linkOrigins": {
+     "Starfield.esm": 120,
+     "BlueprintShips-Starfield.esm": 2
+    },
+    "linkedCells": [
+     {
+      "formKey": "0426CDF6:BlueprintShips-Starfield.esm",
+      "keyword": null,
+      "definedIn": "BlueprintShips-Starfield.esm",
+      "heldBy": [
+       "BlueprintShips-Starfield.esm"
+      ],
+      "editorId": "BlueprintInteriorcamulus",
+      "refs": 900,
+      "navmeshes": 0,
+      "snapLinks": 20,
+      "refLinkOrigins": {}
+     },
+     {
+      "formKey": "0426CDF7:BlueprintShips-Starfield.esm",
+      "keyword": null,
+      "definedIn": "BlueprintShips-Starfield.esm",
+      "heldBy": [
+       "BlueprintShips-Starfield.esm"
+      ],
+      "editorId": "BlueprintExteriorcamulus",
+      "refs": 1000,
+      "navmeshes": 0,
+      "snapLinks": 20,
+      "refLinkOrigins": {}
+     }
+    ]
+   },
+   "winnerVersion": {
+    "heldBy": "BlueprintShips-Starfield.esm",
+    "editorId": "SE_ZW15LegendaryEclipticShipBuilt_Template",
+    "components": [
+     "FullNameComponent",
+     "BlueprintComponent",
+     "SpaceshipAIActorComponent",
+     "FormLinkDataComponent"
+    ],
+    "blueprintItems": 60,
+    "pilot": "0055E3:Starfield.esm",
+    "linkOrigins": {
+     "Starfield.esm": 120,
+     "BlueprintShips-Starfield.esm": 2
+    },
+    "linkedCells": [
+     {
+      "formKey": "0426CDF6:BlueprintShips-Starfield.esm",
+      "keyword": null,
+      "definedIn": "BlueprintShips-Starfield.esm",
+      "heldBy": [
+       "BlueprintShips-Starfield.esm"
+      ],
+      "editorId": "BlueprintInteriorcamulus",
+      "refs": 900,
+      "navmeshes": 0,
+      "snapLinks": 20,
+      "refLinkOrigins": {}
+     },
+     {
+      "formKey": "0426CDF7:BlueprintShips-Starfield.esm",
+      "keyword": null,
+      "definedIn": "BlueprintShips-Starfield.esm",
+      "heldBy": [
+       "BlueprintShips-Starfield.esm"
+      ],
+      "editorId": "BlueprintExteriorcamulus",
+      "refs": 1000,
+      "navmeshes": 0,
+      "snapLinks": 20,
+      "refLinkOrigins": {}
+     }
+    ]
+   }
+  },
+  {
+   "key": "cutter",
+   "source": "02CC6C:Starfield.esm",
+   "versions": [
+    "Starfield.esm",
+    "BlueprintShips-Starfield.esm"
+   ],
+   "winner": "BlueprintShips-Starfield.esm",
+   "base": {
+    "heldBy": "Starfield.esm",
+    "editorId": "MantisShip_Template",
+    "components": [
+     "FullNameComponent",
+     "BlueprintComponent",
+     "SpaceshipAIActorComponent",
+     "FormLinkDataComponent"
+    ],
+    "blueprintItems": 60,
+    "pilot": "0055E3:Starfield.esm",
+    "linkOrigins": {
+     "Starfield.esm": 120,
+     "BlueprintShips-Starfield.esm": 2
+    },
+    "linkedCells": [
+     {
+      "formKey": "04015A1C:BlueprintShips-Starfield.esm",
+      "keyword": null,
+      "definedIn": "BlueprintShips-Starfield.esm",
+      "heldBy": [
+       "BlueprintShips-Starfield.esm"
+      ],
+      "editorId": "BlueprintInteriorcutter",
+      "refs": 900,
+      "navmeshes": 0,
+      "snapLinks": 20,
+      "refLinkOrigins": {}
+     },
+     {
+      "formKey": "04015A1D:BlueprintShips-Starfield.esm",
+      "keyword": null,
+      "definedIn": "BlueprintShips-Starfield.esm",
+      "heldBy": [
+       "BlueprintShips-Starfield.esm"
+      ],
+      "editorId": "BlueprintExteriorcutter",
+      "refs": 1000,
+      "navmeshes": 0,
+      "snapLinks": 20,
+      "refLinkOrigins": {}
+     }
+    ]
+   },
+   "winnerVersion": {
+    "heldBy": "BlueprintShips-Starfield.esm",
+    "editorId": "MantisShip_Template",
+    "components": [
+     "FullNameComponent",
+     "BlueprintComponent",
+     "SpaceshipAIActorComponent",
+     "FormLinkDataComponent"
+    ],
+    "blueprintItems": 60,
+    "pilot": "0055E3:Starfield.esm",
+    "linkOrigins": {
+     "Starfield.esm": 120,
+     "BlueprintShips-Starfield.esm": 2
+    },
+    "linkedCells": [
+     {
+      "formKey": "04015A1C:BlueprintShips-Starfield.esm",
+      "keyword": null,
+      "definedIn": "BlueprintShips-Starfield.esm",
+      "heldBy": [
+       "BlueprintShips-Starfield.esm"
+      ],
+      "editorId": "BlueprintInteriorcutter",
+      "refs": 900,
+      "navmeshes": 0,
+      "snapLinks": 20,
+      "refLinkOrigins": {}
+     },
+     {
+      "formKey": "04015A1D:BlueprintShips-Starfield.esm",
+      "keyword": null,
+      "definedIn": "BlueprintShips-Starfield.esm",
+      "heldBy": [
+       "BlueprintShips-Starfield.esm"
+      ],
+      "editorId": "BlueprintExteriorcutter",
+      "refs": 1000,
+      "navmeshes": 0,
+      "snapLinks": 20,
+      "refLinkOrigins": {}
+     }
+    ]
+   }
+  }
+ ],
+ "resolved": {
+  "landingMarker": {
+   "type": "Furniture",
+   "master": "Starfield.esm",
+   "editorId": "ShipLandingMarker_60m_Medium",
+   "formKey": "17DE66:Starfield.esm",
+   "forShip": "cutter",
+   "footprintMetres": 38.5,
+   "marginMetres": 10,
+   "rule": "smallest >= footprint+margin",
+   "candidates": [
+    {
+     "editorId": "ShipLandingMarker_40m_Small",
+     "metres": 40,
+     "formKey": "1D6E5E:Starfield.esm"
+    },
+    {
+     "editorId": "ShipLandingMarker_60m_Medium",
+     "metres": 60,
+     "formKey": "17DE66:Starfield.esm"
+    },
+    {
+     "editorId": "ShipLandingMarker_80m_Large",
+     "metres": 80,
+     "formKey": "007145:Starfield.esm"
+    }
+   ]
+  }
+ },
+ "refsScanned": true,
+ "travel": [
+  {
+   "formKey": "000001:Starfield.esm",
+   "space": "System0",
+   "editorId": "ArrivalMarker0"
+  },
+  {
+   "formKey": "010001:Starfield.esm",
+   "space": "System1",
+   "editorId": "ArrivalMarker1"
+  },
+  {
+   "formKey": "020001:Starfield.esm",
+   "space": "System2",
+   "editorId": "ArrivalMarker2"
+  },
+  {
+   "formKey": "030001:Starfield.esm",
+   "space": "System3",
+   "editorId": "ArrivalMarker3"
+  },
+  {
+   "formKey": "040001:Starfield.esm",
+   "space": "System4",
+   "editorId": "ArrivalMarker4"
+  }
+ ],
+ "landing": [
+  {
+   "formKey": "100001:Starfield.esm",
+   "space": "Space1",
+   "editorId": null
+  },
+  {
+   "formKey": "100002:Starfield.esm",
+   "space": "Space2",
+   "editorId": null
+  },
+  {
+   "formKey": "100003:Starfield.esm",
+   "space": "Space3",
+   "editorId": null
+  },
+  {
+   "formKey": "100004:Starfield.esm",
+   "space": "Space4",
+   "editorId": null
+  }
+ ]
+}

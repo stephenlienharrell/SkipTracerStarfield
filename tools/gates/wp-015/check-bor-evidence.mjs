@@ -1,11 +1,19 @@
 #!/usr/bin/env node
 // WP-015: decides the windowless bor steps and the session runs from their evidence files
 // (tests/gates/WP-015/evidence/, written by tests/gates/WP-015/bor/wp015_runs.py).
-//   --inspect      inspect.txt EXIT=0 with INSPECT OK; inspect.json lists both ships, each with a winner and its
-//                  components, and travel/landing candidates                             -> INSPECT EVIDENCE OK
+//   --inspect      inspect.txt EXIT=0 with INSPECT OK; inspect.json lists both ships, each with a winner whose version
+//                  (the tool writes them under "winnerVersion", and "base") has components and blueprint cells; the
+//                  landing marker resolved in Starfield.esm from the plan's sized list (b23: there is no furniture
+//                  named ShipLandingMarker); travel/landing candidates  -> INSPECT EVIDENCE OK ... marker=<EditorID>
 //   --build-ships  build-ships.txt EXIT=0 with BUILD SHIPS OK; the report's plugin hashes equal proto/plugins.sha256;
-//                  both ships copied into A and B; no FormList entry unresolved; IDs used inside each plugin's range
+//                  both ships copied into A and B, each with its own blueprint cells (b23: childless copies of the
+//                  cell records, the WP-016 design PROVEN on bor b22): in the written file the ship links exactly its
+//                  cell copies, each one our own record with no refs, navmeshes or snap links, IDs inside the
+//                  plugin's range, no unresolved cell link; no FormList entry unresolved; IDs used inside each range
 //                                                                                        -> SHIPS BUILD EVIDENCE OK
+//   --controls     positive controls of --inspect and --build-ships on the good fixture tree (it must pass) and on
+//                  one-field mutations of it, each of which must be flagged
+//                  -> EVIDENCE CONTROLS clean=pass inspect=<flagged>/<n> build=<flagged>/<n>
 //   --build-proto  build-proto.txt EXIT=0 with BUILD OK and VERIFY OK; the hash recorded -> PROTO BUILD EVIDENCE OK
 //   --compile      compile.json exit 0, a .pex hash, release_flag false, no -release/-final  -> COMPILE EVIDENCE OK
 //   --deploy       deploy.json holds the three plugins with the recorded hashes and the compiled .pex
@@ -32,31 +40,103 @@ const PROGRAM_SESSIONS = { ships: 1, dock: 1, guard: 2, soak: 5, control: 5, g60
 const RANGES = { A: [0x1100, 0x117f], B: [0x1180, 0x11ef] };
 let token = "";
 
-if (argv.includes("--inspect")) {
-  const t = read("inspect.txt"), j = json("inspect.json");
-  if (!/^EXIT=0\s*$/m.test(t) || !/INSPECT OK/.test(t)) fails.push("inspect did not end INSPECT OK with exit 0");
+// inspect.json as the ship tool writes it (Inspector.Inspect): per ship {key, source, versions, winner, base,
+// winnerVersion}, where base/winnerVersion = {heldBy, editorId, components, linkedCells, ...}; resolved.landingMarker =
+// {editorId, formKey, master, candidates: [{editorId, metres, formKey}], footprintMetres, rule}.
+export function checkInspect(t, j) {
+  const f = [];
+  if (!/^EXIT=0\s*$/m.test(t) || !/INSPECT OK/.test(t)) f.push("inspect did not end INSPECT OK with exit 0");
   const ships = j.ships || [];
   for (const k of ["camulus", "cutter"]) {
     const s = ships.find((x) => x.key === k);
-    if (!s) fails.push(`inspect.json lacks ship ${k}`);
-    else if (!s.winner || !(s.components || []).length) fails.push(`ship ${k}: no winner or no components`);
+    if (!s) { f.push(`inspect.json lacks ship ${k}`); continue; }
+    const w = s.winnerVersion || {};
+    if (!s.winner) f.push(`ship ${k}: no winner`);
+    if (!(w.components || []).length) f.push(`ship ${k}: the winning version (winnerVersion) has no components`);
+    if (!(w.linkedCells || []).length) f.push(`ship ${k}: the winning version links no blueprint cell`);
   }
-  if (!(j.travel || []).length) fails.push("no travel candidates");
-  if (!(j.landing || []).length) fails.push("no landing candidates");
-  token = `INSPECT EVIDENCE OK ships=${ships.length} travel=${(j.travel || []).length} landing=${(j.landing || []).length}`;
-} else if (argv.includes("--build-ships")) {
-  const t = read("build-ships.txt"), j = json("build-ships.json"), h = hashes();
-  if (!/^EXIT=0\s*$/m.test(t) || !/BUILD SHIPS OK/.test(t)) fails.push("build-ships did not end BUILD SHIPS OK with exit 0");
+  const lm = (j.resolved || {}).landingMarker || {};
+  const cands = lm.candidates || [];
+  if (!lm.formKey || !/:Starfield\.esm$/i.test(lm.formKey)) f.push(`landing marker not resolved in Starfield.esm (${lm.editorId || "none"})`);
+  else if (!cands.some((c) => c.editorId === lm.editorId && c.formKey === lm.formKey)) f.push(`landing marker ${lm.editorId} is not one of the plan's candidates`);
+  if (!(j.travel || []).length) f.push("no travel candidates");
+  if (!(j.landing || []).length) f.push("no landing candidates");
+  return { fails: f, token: `INSPECT EVIDENCE OK ships=${ships.length} travel=${(j.travel || []).length} landing=${(j.landing || []).length} marker=${lm.editorId || "none"}` };
+}
+
+const idOf = (fk) => parseInt(String(fk || "").split(":")[0], 16);
+const ownKey = (fk, file) => String(fk || "").toLowerCase().endsWith(":" + String(file).toLowerCase());
+
+export function checkBuildShips(t, j, h) {
+  const f = [];
+  if (!/^EXIT=0\s*$/m.test(t) || !/BUILD SHIPS OK/.test(t)) f.push("build-ships did not end BUILD SHIPS OK with exit 0");
   for (const p of j.plugins || []) {
-    if (!/^[0-9a-f]{64}$/.test(p.sha256 || "") || h[p.file] !== p.sha256) fails.push(`${p.file}: hash ${p.sha256} differs from the recorded ${h[p.file]}`);
+    if (!/^[0-9a-f]{64}$/.test(p.sha256 || "") || h[p.file] !== p.sha256) f.push(`${p.file}: hash ${p.sha256} differs from the recorded ${h[p.file]}`);
     const keys = (p.copies || []).map((c) => c.key).sort().join(",");
-    if (keys !== "camulus,cutter") fails.push(`${p.file}: copies ${keys}, want camulus,cutter`);
-    if ((p.unresolved || []).length) fails.push(`${p.file}: unresolved FormList entries ${p.unresolved.join(",")}`);
+    if (keys !== "camulus,cutter") f.push(`${p.file}: copies ${keys}, want camulus,cutter`);
+    if ((p.unresolved || []).length) f.push(`${p.file}: unresolved FormList entries ${p.unresolved.join(",")}`);
     const [lo, hi] = RANGES[p.label] || [0, -1];
-    if (!(p.idsUsed > 0 && lo + p.idsUsed - 1 <= hi)) fails.push(`${p.file}: ${p.idsUsed} IDs do not fit ${lo.toString(16)}-${hi.toString(16)}`);
+    // a copied ship whose blueprint-cell links are dropped or left unresolved makes PlaceShipAtMe never return (bor b22,
+    // WP-016 try 4); WP-016's copies with their own childless cell records spawned. So: every copy links only its own
+    // cell copies, present in the file, with no children, inside the plugin's range.
+    for (const c of p.copies || []) {
+      const cells = c.cells || [], links = c.shipCellLinks || [];
+      if (!cells.length || (c.unresolvedCellLinks || []).length)
+        f.push(`${p.file}: copy ${c.key} has ${cells.length} blueprint cells and ${(c.unresolvedCellLinks || []).length} unresolved cell links (the spawn would never return)`);
+      for (const x of cells) {
+        if (!ownKey(x.copy, p.file) || !(idOf(x.copy) >= lo && idOf(x.copy) <= hi)) f.push(`${p.file}: copy ${c.key} cell ${x.copy} is not our own record inside ${lo.toString(16)}-${hi.toString(16)}`);
+      }
+      if ((c.refs || 0) + (c.navmeshes || 0) + (c.snapLinks || 0) !== 0) f.push(`${p.file}: copy ${c.key} copied ${c.refs} refs, ${c.navmeshes} navmeshes, ${c.snapLinks} snap links (want childless cells)`);
+      if (!links.length) f.push(`${p.file}: copy ${c.key}: the written ship links no blueprint cell`);
+      for (const l of links) {
+        if (!l.own || !l.inFile || !ownKey(l.formKey, p.file)) f.push(`${p.file}: copy ${c.key} links ${l.formKey}, not a cell of this file`);
+        else if (l.refs !== 0 || l.navmeshes !== 0 || l.snapLinks !== 0) f.push(`${p.file}: copy ${c.key} cell ${l.formKey} holds ${l.refs} refs, ${l.navmeshes} navmeshes, ${l.snapLinks} snap links (want none)`);
+      }
+      const a = links.map((l) => String(l.formKey).toLowerCase()).sort().join(","), b = cells.map((x) => String(x.copy).toLowerCase()).sort().join(",");
+      if (links.length && a !== b) f.push(`${p.file}: copy ${c.key} links ${a}, its cell copies are ${b}`);
+    }
+    if (!(p.idsUsed > 0 && lo + p.idsUsed - 1 <= hi)) f.push(`${p.file}: ${p.idsUsed} IDs do not fit ${lo.toString(16)}-${hi.toString(16)}`);
   }
-  if ((j.plugins || []).length !== 2) fails.push(`report has ${(j.plugins || []).length} plugins, want 2`);
-  token = `SHIPS BUILD EVIDENCE OK plugins=${(j.plugins || []).length} masters=${[...new Set((j.plugins || []).flatMap((p) => p.masters || []))].join("+")}`;
+  if ((j.plugins || []).length !== 2) f.push(`report has ${(j.plugins || []).length} plugins, want 2`);
+  return { fails: f, token: `SHIPS BUILD EVIDENCE OK plugins=${(j.plugins || []).length} masters=${[...new Set((j.plugins || []).flatMap((p) => p.masters || []))].join("+")}` };
+}
+
+if (argv.includes("--controls")) {
+  // the good fixture tree must pass; each one-field mutation must be flagged
+  const good = path.join(REPO, "tests", "gates", "WP-015", "fixtures", "good");
+  const rd = (f) => fs.readFileSync(path.join(good, f), "utf8");
+  const gh = Object.fromEntries(rd("plugins.sha256").split(/\r?\n/).filter(Boolean).map((l) => l.split(/\s+/)).map(([x, n]) => [n, x]));
+  const it = rd("inspect.txt"), ij = JSON.parse(rd("inspect.json")), bt = rd("build-ships.txt"), bj = JSON.parse(rd("build-ships.json"));
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  const bad = [];
+  const ci = checkInspect(it, ij), cb = checkBuildShips(bt, bj, gh);
+  if (ci.fails.length || cb.fails.length) bad.push("the good tree is flagged: " + [...ci.fails, ...cb.fails].join("; "));
+  const im = {
+    "components-top-level-only": (j) => { for (const s of j.ships) { s.components = s.winnerVersion.components; delete s.winnerVersion.components; } },
+    "marker-unresolved": (j) => { j.resolved.landingMarker.formKey = null; },
+    "no-landing-sites": (j) => { j.landing = []; },
+  };
+  const bm = {
+    "no-cells": (j) => { j.plugins[0].copies[0].cells = []; },
+    "cell-with-children": (j) => { j.plugins[0].copies[1].shipCellLinks[0].refs = 891; },
+    "ship-links-vanilla-cell": (j) => { const l = j.plugins[1].copies[0].shipCellLinks[1]; l.formKey = "0426CDF7:BlueprintShips-Starfield.esm"; l.own = false; },
+    "cell-outside-range": (j) => { j.plugins[1].copies[1].cells[0].copy = "001100:BlueprintShips-SkTr_Proto_WP015.esm"; },
+    "ids-over-block": (j) => { j.plugins[0].idsUsed = 13050; },
+  };
+  let fi = 0, fb = 0;
+  for (const [n, m] of Object.entries(im)) { const j = clone(ij); m(j); const r = checkInspect(it, j); if (r.fails.length) fi++; else bad.push(`inspect mutation ${n} not flagged`); }
+  for (const [n, m] of Object.entries(bm)) { const j = clone(bj); m(j); const r = checkBuildShips(bt, j, gh); if (r.fails.length) fb++; else bad.push(`build mutation ${n} not flagged`); }
+  if (bad.length) { for (const b of bad) console.error("FAIL " + b); process.exit(1); }
+  console.log(`EVIDENCE CONTROLS clean=pass inspect=${fi}/${Object.keys(im).length} build=${fb}/${Object.keys(bm).length}`);
+  process.exit(0);
+} else if (argv.includes("--inspect")) {
+  const r = checkInspect(read("inspect.txt"), json("inspect.json"));
+  fails.push(...r.fails);
+  token = r.token;
+} else if (argv.includes("--build-ships")) {
+  const r = checkBuildShips(read("build-ships.txt"), json("build-ships.json"), hashes());
+  fails.push(...r.fails);
+  token = r.token;
 } else if (argv.includes("--build-proto")) {
   const t = read("build-proto.txt"), h = hashes();
   if (!/^EXIT=0\s*$/m.test(t) || !/^BUILD OK\b/m.test(t) || !/VERIFY OK/.test(t)) fails.push("build-proto.txt lacks EXIT=0, BUILD OK or VERIFY OK");
@@ -102,7 +182,7 @@ if (argv.includes("--inspect")) {
     if (!row || (row.sizes || []).length !== 3 || !(row.median > 0)) fails.push(`sizes.json lacks ${p} block ${b}`);
   }
   token = "SIZES RECORDED soak=5 control=5";
-} else { console.error("FAIL: --inspect | --build-ships | --build-proto | --compile | --deploy | --sessions <program> | --sizes"); process.exit(2); }
+} else { console.error("FAIL: --controls | --inspect | --build-ships | --build-proto | --compile | --deploy | --sessions <program> | --sizes"); process.exit(2); }
 
 if (argv.includes("--must-flag")) {
   if (!fails.length) { console.error("FAIL control: nothing flagged"); process.exit(1); }

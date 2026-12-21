@@ -7,6 +7,8 @@
 //     runs every decider on the committed fixture trees (tests/gates/WP-015/fixtures/): good must give Yes, bad must
 //     give No, incomplete must give no answer, for every question; this is the positive control of each decider.
 //     Prints DECIDERS OK questions=<n> good=Yes bad=No incomplete=none
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { decide, QUESTIONS } from "./decide.mjs";
 import { EVIDENCE, FIXTURES, REPO, opt } from "./lib.mjs";
@@ -27,8 +29,26 @@ if (argv.includes("--self-test")) {
       console.log(`${tree.padEnd(10)} ${show(r)}`);
     }
   }
+  // bor b22: the game logs a literal in the case it first met anywhere in the Papyrus VM ("ref" as "Ref"). A copy of the
+  // good tree with every topic upper-cased and every word value capitalised must still give Yes everywhere; the same
+  // copy with one genuinely wrong token (the g20 release tag G2O) must not give Yes for g20 (the control).
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wp015-fold-"));
+  const fold = (t) => t.split("\n").map((l) => (/SKTR\|/.test(l) ? l.replace(/(SKTR\|H015\|)(\w+)/, (m, a, b) => a + b.toUpperCase())
+    .replace(/=([a-z][a-z0-9_]*)(?=\s|$)/g, (m, v) => "=" + v[0].toUpperCase() + v.slice(1)) : l)).join("\n");
+  const copy = (from, to, f) => { fs.mkdirSync(to, { recursive: true }); for (const e of fs.readdirSync(from, { withFileTypes: true })) { const a = path.join(from, e.name), b = path.join(to, e.name);
+    if (e.isDirectory()) { fs.mkdirSync(b, { recursive: true }); copy(a, b, f); } else fs.writeFileSync(b, e.name.endsWith(".user.log") ? f(fs.readFileSync(a, "utf8")) : fs.readFileSync(a)); } };
+  const folded = path.join(tmp, "folded"), wrong = path.join(tmp, "wrong");
+  copy(path.join(FIXTURES, "good"), folded, fold);
+  copy(path.join(FIXTURES, "good"), wrong, (t) => fold(t).replace("|RELEASE|tag=G20 ", "|RELEASE|tag=G2O "));
+  const foldedText = fs.readFileSync(path.join(folded, "dock", "session-1", "SkTr_Harness015.user.log"), "utf8");
+  if (!/\|DOCK\|tag=G20 result1=Yes/.test(foldedText)) fails.push("casefold: the folded dock log is not folded");
+  for (const q of QUESTIONS) { const r = decide(q, folded); if (r.answer !== "Yes") fails.push(`casefold/${q}: answer ${r.answer} ${r.branch}`); }
+  const w = decide("g20", wrong);
+  if (w.answer === "Yes") fails.push("casefold wrong token: g20 still Yes with release tag G2O");
+  console.log(`casefold   ANSWER g20 ${w.answer} (wrong token G2O)`);
+  fs.rmSync(tmp, { recursive: true, force: true });
   if (fails.length) { for (const f of fails) console.error("FAIL " + f); process.exit(1); }
-  console.log(`DECIDERS OK questions=${QUESTIONS.length} good=Yes bad=No(probe:Partial) incomplete=none`);
+  console.log(`DECIDERS OK questions=${QUESTIONS.length} good=Yes bad=No(probe:Partial) incomplete=none casefold=Yes wrongtoken=${w.answer}`);
   process.exit(0);
 }
 

@@ -2,9 +2,9 @@
 // WP-015: builds the ship tool and runs its xunit tests (tools/gates/wp-015/ships.Tests; in-memory, no game files)
 // with the .NET 10 SDK, and reads the results from a TRX file (every [Fact] by name, so a skipped or missing test
 // counts as not passed).
-//   default     the real sources: every one of the six facts must pass -> DOTNET SHIPS TESTS PASSED facts=6
+//   default     the real sources: every one of the eight facts must pass -> DOTNET SHIPS TESTS PASSED facts=8
 //   --mutant    positive control: a temp copy of the tool with the link remap in ShipCopier.cs taken out
-//               (rec.RemapLinks(map) deleted) must make CopyTakesTheBlueprintCellAlongAndRemapsEveryInnerLink fail
+//               (rec.RemapLinks(map) deleted) must make CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks fail
 //               -> DOTNET SHIPS MUTANT FLAGGED failed=<required> also=<other failed facts or ->
 // Needs dotnet on PATH (or DOTNET_ROOT); the first restore downloads the pinned NuGet packages.
 import fs from "node:fs";
@@ -13,11 +13,14 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { HERE } from "./lib.mjs";
 
+// b23: childless blueprint cells (the WP-016 design PROVEN on bor b22) and the landing marker picked by size.
 const FACTS = [
-  "CopyTakesTheBlueprintCellAlongAndRemapsEveryInnerLink", "WithoutTheCellTheLinkAndItsMasterStay", "StaleLinkCheckFindsAMissedRemap",
+  "CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks", "CellCopyClearsItsLinksOutsideTheAllowedMasters",
+  "WithoutTheCellTheLinkAndItsMasterStay", "StaleLinkCheckFindsAMissedRemap",
   "AllocatorRefusesToLeaveTheBlock", "WrittenPluginIsAMediumMasterOnStarfieldOnlyAndTakesTheBlueprintFlag", "ModePluginHoldsOneGlobalAndNoMasters",
+  "LandingMarkerIsPickedBySizeFromTheConfigList",
 ];
-const MUTANT_MUST_FAIL = ["CopyTakesTheBlueprintCellAlongAndRemapsEveryInnerLink"];
+const MUTANT_MUST_FAIL = ["CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks"];
 
 function copyDir(src, dst) {
   fs.mkdirSync(dst, { recursive: true });

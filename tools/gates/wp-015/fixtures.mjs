@@ -42,9 +42,29 @@ function boot(log, when, k, program) {
 }
 const space = (log) => log.l(`space|ok=yes how=debug_go_to_space waited=${F(6)} ship=FF000D2A aboard=yes sit=3`);
 
+// b23: the copies as the ship tool now reports them (Builder.Build): childless copies of both blueprint cells, the
+// written ship's FLFM links (shipCellLinks) read back from the file. Source cell sizes as bor b23 reported them.
+const SOURCE = { camulus: { refs: 11142, nav: 0, src: "054511:Starfield.esm", cells: ["0426CDF6", "0426CDF7"] },
+  cutter: { refs: 1898, nav: 0, src: "02CC6C:Starfield.esm", cells: ["04015A1C", "04015A1D"] } };
+function copiesOf(file, first) {
+  let id = first;
+  const hex = () => (id++).toString(16).toUpperCase().padStart(6, "0") + ":" + file;
+  return ["camulus", "cutter"].map((key) => {
+    const ship = hex();
+    const cells = SOURCE[key].cells.map((c, i) => ({ source: `${c}:BlueprintShips-Starfield.esm`, copy: hex(), kind: i ? "Exterior" : "Interior" }));
+    const captain = hex();
+    return { key, source: SOURCE[key].src, sourceVersion: "winner", ship, captain, captainSource: "0055E3:Starfield.esm", cells,
+      refs: 0, navmeshes: 0, snapLinks: 0, sourceRefs: SOURCE[key].refs, sourceNavmeshes: SOURCE[key].nav, sourceSnapLinks: 40,
+      cellLinksCleared: [], blueprintItems: 60, components: ["BlueprintComponent", "FormLinkDataComponent"], unresolvedCellLinks: [],
+      shipCellLinks: cells.map((x) => ({ formKey: x.copy, own: true, inFile: true, refs: 0, navmeshes: 0, snapLinks: 0 })) };
+  });
+}
+
 function buildReport(bad) {
-  const plugin = (label, file, masters, extra = {}) => ({ label, file, blueprint: label === "B", records: 41, own: 41, idsUsed: 38, masters,
-    headerFlags: label === "B" ? "0xC01" : "0x401", linkOrigins: { "Starfield.esm": 900 }, staleLinks: [], formLists: [], unresolved: [], copies: [], sha256: "0".repeat(64), ...extra });
+  const plugin = (label, file, masters, extra = {}) => ({ label, file, blueprint: label === "B", records: label === "A" ? 11 : 9, own: label === "A" ? 11 : 9,
+    idsUsed: label === "A" ? 11 : 9, masters,
+    headerFlags: label === "B" ? "0xC01" : "0x401", linkOrigins: { "Starfield.esm": 900 }, staleLinks: [], formLists: [], unresolved: [],
+    copies: copiesOf(file, label === "A" ? 0x1103 : 0x1181), sha256: (label === "A" ? "a" : "b").repeat(64), ...extra });
   return { format: "sktr-wp015-build/1", source: "winner", resolved: {}, travel: [0, 1, 2, 3, 4].map((i) => ({ formKey: `0${i}0001:Starfield.esm`, space: `System${i}`, editorId: `ArrivalMarker${i}` })),
     landing: [
       { formKey: "100001:Starfield.esm", space: "JemisonFlatlands", editorId: null },
@@ -216,9 +236,34 @@ function hail(tree, bad, cut) {
   session(tree, "hail", 1, log);
 }
 
+// inspect.json as Inspector.Inspect writes it (ships with base and winnerVersion; the landing marker picked from the
+// plan's sized list), for the good tree only (the controls of check-bor-evidence.mjs --controls start from it)
+function inspectReport() {
+  const version = (heldBy, key) => ({ heldBy, editorId: key === "camulus" ? "SE_ZW15LegendaryEclipticShipBuilt_Template" : "MantisShip_Template",
+    components: ["FullNameComponent", "BlueprintComponent", "SpaceshipAIActorComponent", "FormLinkDataComponent"], blueprintItems: 60,
+    pilot: "0055E3:Starfield.esm", linkOrigins: { "Starfield.esm": 120, "BlueprintShips-Starfield.esm": 2 },
+    linkedCells: SOURCE[key].cells.map((c, i) => ({ formKey: `${c}:BlueprintShips-Starfield.esm`, keyword: null, definedIn: "BlueprintShips-Starfield.esm",
+      heldBy: ["BlueprintShips-Starfield.esm"], editorId: (i ? "BlueprintExterior" : "BlueprintInterior") + key, refs: i ? 1000 : 900, navmeshes: 0, snapLinks: 20, refLinkOrigins: {} })) });
+  const ship = (key) => ({ key, source: SOURCE[key].src, versions: ["Starfield.esm", "BlueprintShips-Starfield.esm"], winner: "BlueprintShips-Starfield.esm",
+    base: version("Starfield.esm", key), winnerVersion: version("BlueprintShips-Starfield.esm", key) });
+  const cand = [["ShipLandingMarker_40m_Small", 40, "1D6E5E"], ["ShipLandingMarker_60m_Medium", 60, "17DE66"], ["ShipLandingMarker_80m_Large", 80, "007145"]]
+    .map(([editorId, metres, id]) => ({ editorId, metres, formKey: `${id}:Starfield.esm` }));
+  return { format: "sktr-wp015-inspect/1", plugins: ["Starfield.esm", "SFBGS003.esm", "BlueprintShips-Starfield.esm"], ships: [ship("camulus"), ship("cutter")],
+    resolved: { landingMarker: { type: "Furniture", master: "Starfield.esm", editorId: cand[1].editorId, formKey: cand[1].formKey, forShip: "cutter",
+      footprintMetres: 38.5, marginMetres: 10, rule: "smallest >= footprint+margin", candidates: cand } },
+    refsScanned: true, travel: [0, 1, 2, 3, 4].map((i) => ({ formKey: `0${i}0001:Starfield.esm`, space: `System${i}`, editorId: `ArrivalMarker${i}` })),
+    landing: [1, 2, 3, 4].map((i) => ({ formKey: `10000${i}:Starfield.esm`, space: `Space${i}`, editorId: null })) };
+}
+
 function tree(name, bad, cut) {
   clock = 0;
   put(name, "build-ships.json", buildReport(bad));
+  if (name === "good") {
+    put(name, "inspect.json", inspectReport());
+    put(name, "inspect.txt", "COMMAND=dotnet run\nINSPECT OK ships=2 resolved=8 travel=5 landing=4\nEXIT=0\n");
+    put(name, "build-ships.txt", "COMMAND=dotnet run\nBUILD SHIPS OK plugins=2 source=winner\nEXIT=0\n");
+    put(name, "plugins.sha256", `${"a".repeat(64)}  SkTr_Proto_WP015_Ships.esm\n${"b".repeat(64)}  BlueprintShips-SkTr_Proto_WP015.esm\n`);
+  }
   ships(name, bad, cut); dock(name, bad, cut); guard(name, bad, cut);
   soakLike(name, "soak", bad, cut); soakLike(name, "control", false, cut);
   if (!cut) sizes(name, bad);

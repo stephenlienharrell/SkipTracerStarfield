@@ -1,0 +1,37 @@
+{
+ "format": "sktr-wp019-answer/1",
+ "g18": {
+  "question": "Can our quest end the player's in-system cruise from script, like the Free Lanes interdictions, with no vanilla edit?",
+  "answer": "Yes",
+  "method": "layer",
+  "after_s": 0.4,
+  "controls_back": true,
+  "reentry": true,
+  "arrival": true,
+  "branch": "cruise interdiction as designed (D73): our quest ends cruise with InputEnableLayer.EnableCruiseMode(False), then restores the layer"
+ },
+ "g30": {
+  "question": "Does a PCM content node of ours (no vanilla override) place our overlay location on a planet?",
+  "answer": "Yes",
+  "landings": 3,
+  "overlays": 1,
+  "branch": "hideouts as PCM-placed overlays (F-27, F-68), added with no vanilla override",
+  "plugin": {
+   "own": 5,
+   "overrides": 0,
+   "pccn": 1,
+   "parent": "PCBN:Starfield.esm:PCM_BlockCreation_OEWorlds_Natural",
+   "content": "WRLD",
+   "lctn": 1,
+   "acti": 1
+  }
+ },
+ "vanilla": {
+  "pcm_route": "prtn-only",
+  "cross": 1,
+  "parent_overridden": 0,
+  "no_override": 1,
+  "interdiction_sat": "ACTI:SFBGS00D.esm:SFFL_InterdictionSatellite[kw=SFFL_InterdictionKeyword]"
+ },
+ "recorded_utc": "2026-12-20T20:47:53.711Z"
+}

@@ -6,7 +6,10 @@
   from a clean checkout, or from a tag through a temporary git worktree. The chain is generator -> PapyrusCompiler
   -> checks -> Archive2 -> package checks -> zip (section 2.5, WP-141 plan edits):
     1. the plugin: with esmFrom "generator" (default) tools\records\sktr_records.py builds SkipTracer.esm from
-       plugin\records with the frozen FormID lock; with esmFrom "folder" it is taken from esmSource. Either way its
+       plugin\records with the frozen FormID lock (with navmeshFrom/navmeshBlock set, the build carries the cells'
+       Creation Kit navmeshes from that CK-saved copy of the work .esp: --navmesh-from/--navmesh-block, WP-006 b21;
+       without them, while the lock reserves navmesh FormIDs, a NAVMESH NOTE says the plugin is built without them);
+       with esmFrom "folder" it is taken from esmSource (navmeshFrom must then be empty). Either way its
        SHA-256 must equal plugin\harvest-manifest.json (written by tools\gates\wp-004\record-esm.mjs for the
        generator-built plugin, PE-6), and every asset under assetRoot must match assets\manifest.sha256 (missing,
        changed or unlisted files stop the build; final audit TP-13);
@@ -131,6 +134,16 @@ $RefMaster = Get-Cfg 'referenceMediumMaster'
 $XEditProfile = Get-Cfg 'xeditProfile'
 $XEditCheck = [bool](Get-Cfg 'sf1editCheck')
 $HarvestOverride = Get-CfgOpt 'harvestManifest' ''
+# the cells' CK navmeshes (WP-006 b21): a CK-saved copy of the work .esp (absolute, or relative to the repo) and the
+# FormID block the carried navmeshes must lie in; generator builds only
+$NavmeshFrom = Get-CfgOpt 'navmeshFrom' ''
+$NavmeshBlock = Get-CfgOpt 'navmeshBlock' ''
+if ($NavmeshFrom) {
+    if ($EsmFrom -ne 'generator') { Stop-Build ('config navmeshFrom is set but esmFrom is "' + $EsmFrom + '": the navmesh is carried by the generator build only (esmFrom "folder" takes the plugin from esmSource as it is)') 2 }
+    if (-not $NavmeshBlock) { Stop-Build 'config navmeshFrom needs navmeshBlock (the FormID block of the cells, e.g. WP-006)' 2 }
+    if (-not [IO.Path]::IsPathRooted($NavmeshFrom)) { $NavmeshFrom = J $Repo $NavmeshFrom }
+    if (-not (Test-Path -LiteralPath $NavmeshFrom)) { Stop-Build ('config path not found: ' + $NavmeshFrom + ' (navmeshFrom: the CK-saved copy of the work .esp)') 2 }
+}
 foreach ($p in @($Compiler, $FlagsFile, $Archive2, $RefMaster, $Python) + $VanillaSources) {
     if (-not (Test-Path -LiteralPath $p)) { Stop-Build ('config path not found: ' + $p) 2 }
 }
@@ -235,7 +248,25 @@ try {
     $Records = J $Src 'tools/records/sktr_records.py'
     $Plan = J $RecOut 'plan.json'
     if ($EsmFrom -eq 'generator') {
-        $null = Invoke-Step 'generator (records as code, frozen lock)' $Python @($Records, 'build', '--frozen', '--out', $RecOut) 4
+        $NavArgs = @()
+        if ($NavmeshFrom) {
+            $NavArgs = @('--navmesh-from', $NavmeshFrom, '--navmesh-block', $NavmeshBlock)
+            Write-Host ('NAVMESH carried from ' + $NavmeshFrom + ' block=' + $NavmeshBlock)
+        } else {
+            $LockFile = J $Src 'plugin/records/formids.lock.json'
+            $navIds = @()
+            if (Test-Path -LiteralPath $LockFile) {
+                $lockJson = Get-Content -LiteralPath $LockFile -Raw | ConvertFrom-Json
+                $res = $lockJson.PSObject.Properties['reserved']
+                if ($null -ne $res -and $null -ne $res.Value) {
+                    $navIds = @($res.Value.PSObject.Properties | Where-Object { ([string]$_.Value) -like 'NavigationMesh of *' } | ForEach-Object { $_.Name })
+                }
+            }
+            if ($navIds.Count -gt 0) {
+                Write-Host ('NAVMESH NOTE: the lock reserves navmesh FormID(s) ' + ($navIds -join ',') + ' but navmeshFrom is empty, so this plugin is built without the CK navmesh and its hash will not match a harvest manifest recorded from the navmesh build; set navmeshFrom and navmeshBlock (docs\parts\WP-006\b21-fixes.md) or use esmFrom folder')
+            }
+        }
+        $null = Invoke-Step 'generator (records as code, frozen lock)' $Python @($Records, 'build', '--frozen', '--out', $RecOut; $NavArgs) 4
         $EsmDir = $RecOut
     } else {
         $null = Invoke-Step 'generator plan (frozen lock; input of the closure and the debug records gate)' $Python @($Records, 'plan', '--frozen', '--no-lock-write', '--out', $Plan) 4

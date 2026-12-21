@@ -12,7 +12,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import wp006_runs as wp  # noqa: E402
+if os.environ.get("SKTR_WP006_RUNS_PY"):
+    # leaf-fix-b21.1 G6c: run these tests against another copy of the runner (the one merged at a68793d)
+    import importlib.util
+    _spec = importlib.util.spec_from_file_location("wp006_runs", os.environ["SKTR_WP006_RUNS_PY"])
+    wp = importlib.util.module_from_spec(_spec)
+    sys.modules["wp006_runs"] = wp
+    _spec.loader.exec_module(wp)
+else:
+    import wp006_runs as wp  # noqa: E402
 
 
 class Helpers(unittest.TestCase):
@@ -163,6 +171,50 @@ class ConsoleId(unittest.TestCase):
                 os.environ.pop("SKTR_DEV_ROOT", None)
             else:
                 os.environ["SKTR_DEV_ROOT"] = old
+            shutil.rmtree(tmp)
+
+
+class Deploy(unittest.TestCase):
+    """WP-006 b21 fix 4: deploy removes our own stale archives from SkipTracer-work, nothing else."""
+
+    def test_deploy_removes_only_our_stale_archives(self):
+        tmp = Path(tempfile.mkdtemp())
+        old_root, old_ev, old_closed = os.environ.get("SKTR_DEV_ROOT"), wp.EVIDENCE, wp.sktr_mo2.require_closed
+        os.environ["SKTR_DEV_ROOT"] = str(tmp)
+        wp.EVIDENCE = tmp / "evidence"
+        wp.sktr_mo2.require_closed = lambda *a, **k: None
+        try:
+            pex = wp.scratch() / "pex"
+            (pex / "dev" / "SkTr").mkdir(parents=True)
+            (pex / "dev" / "SkTr" / "Debug.pex").write_bytes(b"new dev pex")
+            (pex / "harness").mkdir(parents=True)
+            (pex / "harness" / "SkTr_Harness006.pex").write_bytes(b"harness pex")
+            esm = tmp / "built" / "SkipTracer.esm"
+            esm.parent.mkdir()
+            esm.write_bytes(b"TES4 built plugin")
+            core = tmp / "MO2" / "mods" / wp.CORE_MOD
+            (core / "Scripts" / "SkTr").mkdir(parents=True)
+            (core / "Scripts" / "SkTr" / "Debug.pex").write_bytes(b"old loose pex")
+            ours = ["SkipTracer - Main.ba2", "skiptracer - textures.BA2"]
+            others = ["OtherMod - Main.ba2", "SkipTracer.ba2", "SkipTracer - Main.ba2.bak", "meta.ini"]
+            for n in ours + others:
+                (core / n).write_bytes(b"x")
+            self.assertTrue((core / "SkipTracer - Main.ba2").is_file())  # the stale archive is there before
+            self.assertEqual(wp.main(["deploy", "--esm", str(esm)]), 0)
+            for n in ours:
+                self.assertFalse((core / n).exists(), n + " (our stale archive) is still in " + wp.CORE_MOD)
+            for n in others:
+                self.assertTrue((core / n).is_file(), n + " was removed")
+            self.assertEqual((core / "Scripts" / "SkTr" / "Debug.pex").read_bytes(), b"new dev pex")
+            self.assertEqual((core / wp.CORE_PLUGIN).read_bytes(), b"TES4 built plugin")
+            rec = json.loads((tmp / "evidence" / "deploy.json").read_text(encoding="utf-8"))
+            self.assertEqual(sorted(rec["removed_archives"]), sorted(ours))
+        finally:
+            wp.EVIDENCE, wp.sktr_mo2.require_closed = old_ev, old_closed
+            if old_root is None:
+                os.environ.pop("SKTR_DEV_ROOT", None)
+            else:
+                os.environ["SKTR_DEV_ROOT"] = old_root
             shutil.rmtree(tmp)
 
 

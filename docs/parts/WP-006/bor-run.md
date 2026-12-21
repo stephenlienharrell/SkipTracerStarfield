@@ -289,6 +289,7 @@ git add tests\gates\WP-006
 git commit -m "WP-006 leaf-wp-006.2 (bor): cells with navmesh, export, SF1Edit readback, in-game debug runs"
 git push origin wp-006-cells
 ```
+Since the WP-006 b21 fix the wrapper runs gate-check on a temp copy of the ledger, so it never modifies a committed cloud ledger (any ledger not named `leaf-*.2.md`; the output ends with `LEDGER UNCHANGED`); a bor ledger (`leaf-*.2.md`, whose bor ticks are the point of the run) is then replaced by the run's copy, redacted (`LEDGER UPDATED`) (`docs/parts/WP-006/b21-fixes.md`).
 `git add -f` because the repo's `*.esm` ignore rule also matches Spriggit's record folders and the split dump folder
 (WP-005 handbook note). `check-tracked.mjs` must print `TRACKED OK`. The re-run of leaf-wp-006.1 on bor checks that
 the cloud gates still hold after the real picks (G15 then reports `provisional=false`). Use the commit trailers of the

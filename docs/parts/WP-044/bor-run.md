@@ -209,4 +209,5 @@ git add tests\gates\WP-044 tests\gates\WP-141\records\evidence\dotnet-test.json 
 git commit -m "WP-044 leaf-wp-044.2 (bor): grunt records built, packed and gated; grunt slot session"
 git push
 ```
+Since the WP-006 b21 fix the wrapper runs gate-check on a temp copy of the ledger, so it never modifies a committed cloud ledger (any ledger not named `leaf-*.2.md`; the output ends with `LEDGER UNCHANGED`); a bor ledger (`leaf-*.2.md`, whose bor ticks are the point of the run) is then replaced by the run's copy, redacted (`LEDGER UPDATED`) (`docs/parts/WP-006/b21-fixes.md`).
 Gates: B0. Report the met/unmet line of `gate-check.txt` and, for any unmet gate, its FAIL lines.

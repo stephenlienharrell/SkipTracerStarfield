@@ -250,8 +250,14 @@ def check_reencode(esp_bytes, esm_bytes, medium_masters, allowed_masters=None):
     master records. Record headers and FormID-labelled groups are checked by value; field FormIDs by the byte rule
     (two bytes <00><full count> become <medium count><FD> and the two below are unchanged). A field the writer did not
     re-encode is no difference at all, so the .esm is also scanned for the full-style form of every own FormID
-    (<full count> 00 <object ID of an own record>, at any offset; no master's record can have that form). Returns a
-    report dict; raises HeaderError E_REENCODE on the first file with problems."""
+    (<full count> 00 <object ID of an own record>; no master's record can have that form): at any offset inside each
+    subrecord's data, except the navmesh geometry (NAVM NVNM), whose vertex, triangle, cover and grid arrays are
+    numbers that can hold those four bytes by chance (WP-006 b21: 01000B00 inside a CK-made NVNM). There only the
+    real FormID positions are checked: the pathing-cell parent world (+8) and, when that is null, the parent cell
+    (+12), after the version and the PathingCell magic; an NVNM without that magic is scanned whole (fail closed).
+    The NVNM edge and door links are not located (their offsets follow the version-dependent triangle size): Mutagen
+    parses NVNM and re-encodes its links like any other link, and the pair check above still proves every changed
+    byte is an own-FormID run. Returns a report dict; raises HeaderError E_REENCODE on the first file with problems."""
     hp, hm = read_header(esp_bytes), read_header(esm_bytes)
     problems = []
     if hp["masters"] != hm["masters"]:
@@ -314,20 +320,83 @@ def check_reencode(esp_bytes, esm_bytes, medium_masters, allowed_masters=None):
             break
         da, db = (x[4], y[4]) if compressed else (x[3], y[3])
         fields += _pair_diff(da, db, x[1] + HEADER_SIZE, frm, to, f"{sig} {fb:08X} data", problems)
+    nvnm = {"positional": 0, "whole": 0}
     if not problems:
         stale = {struct.pack("<I", (len(ep["full"]) << 24) | (f & 0xFFFF)) for f in own_seen}
         for item in wb["records"]:
-            body = item[4] if item[4] is not None else item[3]
-            for word in stale:
-                at = body.find(word)
-                if at >= 0:
-                    fid = struct.unpack("<I", word)[0]
-                    problems.append(f"{item[2][:4].decode('latin-1')} at offset {item[1]}: own FormID left in the full style "
-                                    f"{fid:08X} at data offset {at}")
+            stale_scan(item, stale, problems, nvnm)
     if problems:
         raise HeaderError("E_REENCODE", "; ".join(problems[:10]))
-    return {"records": len(wb["records"]), "own": len(own_seen), "ownPrefix": em["ownLabel"], "reencodedHeaders": headers,
-            "reencodedGroupLabels": labels, "reencodedFieldIds": fields, "flagsAfter": f"0x{hm['flags']:X}"}
+    rep = {"records": len(wb["records"]), "own": len(own_seen), "ownPrefix": em["ownLabel"], "reencodedHeaders": headers,
+           "reencodedGroupLabels": labels, "reencodedFieldIds": fields, "flagsAfter": f"0x{hm['flags']:X}"}
+    if nvnm["positional"] or nvnm["whole"]:
+        rep["navmeshGeometry"] = {"parentChecked": nvnm["positional"], "scannedWhole": nvnm["whole"]}
+    return rep
+
+
+NVNM_MAGIC = 0xA5E9A03C  # the NVNM "Pathing Cell" CRC hash value that SF1Edit names PathingCell (WP-006 dump of 2 NAVMs)
+
+
+def subrecords(body):
+    """[(type, offset of the data in body, data)] of a record body, honouring XXXX (u32 size of the next subrecord).
+    None when the body does not parse as subrecords (the caller then scans the body whole)."""
+    out, pos, big = [], 0, None
+    while pos < len(body):
+        if pos + 6 > len(body):
+            return None
+        typ = body[pos:pos + 4]
+        size = struct.unpack_from("<H", body, pos + 4)[0]
+        if typ == b"XXXX":
+            if size != 4 or pos + 10 > len(body):
+                return None
+            big = struct.unpack_from("<I", body, pos + 6)[0]
+            pos += 10
+            continue
+        if big is not None:
+            size, big = big, None
+        start = pos + 6
+        if start + size > len(body):
+            return None
+        out.append((typ, start, body[start:start + size]))
+        pos = start + size
+    return out
+
+
+def nvnm_formid_offsets(data):
+    """Offsets of the FormIDs at fixed places in an NVNM (navmesh geometry) subrecord: the pathing-cell parent world
+    (+8) and, when it is null, the parent cell (+12; a world parent is followed by grid coordinates instead). None when
+    the layout is not the known one (no PathingCell magic at +4)."""
+    if len(data) < 16 or struct.unpack_from("<I", data, 4)[0] != NVNM_MAGIC:
+        return None
+    return [8] if struct.unpack_from("<I", data, 8)[0] else [8, 12]
+
+
+def stale_scan(item, stale, problems, nvnm=None):
+    """Own FormIDs left in the full style in one record of the .esm (check_reencode): `stale` holds their 4-byte forms;
+    every find is appended to `problems`; `nvnm` counts the NVNM subrecords checked by position or scanned whole."""
+    sig = item[2][:4]
+    body = item[4] if item[4] is not None else item[3]
+    subs = subrecords(body)
+    where = f"{sig.decode('latin-1')} at offset {item[1]}"
+    for typ, start, data in ([(None, 0, body)] if subs is None else subs):
+        if sig == b"NAVM" and typ == b"NVNM":
+            offsets = nvnm_formid_offsets(data)
+            if offsets is not None:
+                if nvnm is not None:
+                    nvnm["positional"] += 1
+                for off in offsets:
+                    if data[off:off + 4] in stale:
+                        fid = struct.unpack_from("<I", data, off)[0]
+                        problems.append(f"{where}: own FormID left in the full style {fid:08X} at data offset "
+                                        f"{start + off} (NVNM pathing-cell parent)")
+                continue
+            if nvnm is not None:
+                nvnm["whole"] += 1
+        for word in stale:
+            at = data.find(word)
+            if at >= 0:
+                fid = struct.unpack("<I", word)[0]
+                problems.append(f"{where}: own FormID left in the full style {fid:08X} at data offset {start + at}")
 
 
 def _same_id(fa, fb, ep, em, where, problems):

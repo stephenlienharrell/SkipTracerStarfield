@@ -96,6 +96,7 @@ the PATH-keyed approvals are unchanged), prints its output and writes it to the 
 folder redacted: every `C:\Users\<name>` (in the `PATH=`, `PATH:` and `APPROVED:` lines and anywhere else) becomes
 `C:\Users\USER`, and the login name as a whole word becomes `USER`, because the repo is public. It refuses to write a
 file that still names a user. Never redirect `gate-check.mjs` into the evidence folder directly.
+Since the WP-006 b21 fix the wrapper runs gate-check on a temp copy of the ledger, so it never modifies a committed cloud ledger (any ledger not named `leaf-*.2.md`; the output ends with `LEDGER UNCHANGED`); a bor ledger (`leaf-*.2.md`, whose bor ticks are the point of the run) is then replaced by the run's copy, redacted (`LEDGER UPDATED`) (`docs/parts/WP-006/b21-fixes.md`).
 Approve only after reading every CHECK of the ledger and the scripts they call (`tools\gates\wp-200\*.mjs`,
 `tools\papyrus-check\lib.mjs`, `tools\papyrus-check\test\run-tests.mjs`, `tools\gates\wp-004\lint-ledger.mjs`). The
 `.pex` files in the scratch folder are throwaway and are never committed (`*.pex` is ignored).

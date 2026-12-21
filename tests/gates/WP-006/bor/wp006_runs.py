@@ -11,7 +11,8 @@ Commands ("variants", "compile", "deploy", "status" are windowless; "run" starts
              (dev pex, no -release: the SKTR lines are Debug.Trace, which -release strips; WP-005) and the harness script.
              One log per call under evidence\\compile\\; evidence\\compile.json.
   deploy     SkipTracer.esm (--esm) and the dev pex into the MO2 mod SkipTracer-work, the harness pex into SkTr-Harness006
-             (MO2 closed); evidence\\deploy.json.
+             (MO2 closed); removes our own stale archives ("SkipTracer - *.ba2") from SkipTracer-work first, never any
+             other file; evidence\\deploy.json lists them.
   run        the session chain (default: cell holding refuse verbs; "hold" and "term" only when named: they wait for a
              person or a computer-use block at the window). Each session is one tools\\pc\\sktr_game.py run (bat start "coc <cell>", harness log, self quit,
              restore); the full Papyrus.0.log is copied to evidence\\sessions\\<id>\\papyrus.log. evidence\\runs.json.
@@ -76,6 +77,10 @@ LOCK_PROPS = {"CoreFormId": "SkTr_Core", "DbgArg1FormId": "SkTr_G_DbgArg1", "Deb
               "DebugModeFormId": "SkTr_G_DebugMode", "TerminalRefFormId": "SkTr_TestCell_DebugTerminalRef"}
 # TES4 header record flags (Starfield): 0x100 small ("light") plugin, 0x400 medium plugin (esm-check.mjs, WP-004)
 FLAG_SMALL, FLAG_MEDIUM = 0x100, 0x400
+# Our own plugin's archives ("SkipTracer - Main.ba2", "SkipTracer - Textures.ba2", ...; packaging/archive2-manifest.json).
+# deploy removes them from SkipTracer-work (WP-006 b21 fix 4): a package deployed earlier (wp044_runs.py deploy,
+# build.ps1) leaves an archive whose scripts are older than the loose dev .pex this deploy puts there.
+OWN_ARCHIVE_RE = re.compile(r"^SkipTracer - .+\.ba2$", re.I)
 
 
 class Session:
@@ -277,6 +282,12 @@ def cmd_deploy(a) -> int:
         shutil.rmtree(core / "Scripts")
     if harness.exists():
         shutil.rmtree(harness)
+    removed = []
+    if core.is_dir():
+        for old in sorted(core.iterdir()):
+            if old.is_file() and OWN_ARCHIVE_RE.match(old.name):
+                old.unlink()
+                removed.append(old.name)
     (core / "Scripts").mkdir(parents=True)
     shutil.copy2(esm, core / CORE_PLUGIN)
     files = []
@@ -289,7 +300,10 @@ def cmd_deploy(a) -> int:
     shutil.copy2(hpex, harness / "Scripts" / hpex.name)
     save_state(EVIDENCE / "deploy.json", {"format": "sktr-wp006-deploy/1", "recorded_utc": utc(), "core_mod": CORE_MOD,
                                           "harness_mod": HARNESS_MOD, "esm_sha256": sha256_file(core / CORE_PLUGIN),
-                                          "pex": files, "harness_pex_sha256": sha256_file(harness / "Scripts" / hpex.name)})
+                                          "pex": files, "harness_pex_sha256": sha256_file(harness / "Scripts" / hpex.name),
+                                          "removed_archives": removed})
+    for name in removed:
+        print("removed stale archive %s/%s" % (CORE_MOD, name))
     print("deployed %s + %d pex to %s; harness pex to %s" % (CORE_PLUGIN, len(files), CORE_MOD, HARNESS_MOD))
     print("DEPLOY OK")
     return 0

@@ -114,7 +114,16 @@ folders are there). `git status plugin\dump` must show no file left from the old
 it in the report).
 
 ### B2 Package and deploy (windowless, but it needs B1's dump: run it right after B1)
+Navmesh-aware build (b21 fix, 2026-12-21; `docs\parts\WP-006\b21-fixes.md`): a generator build without the CK navmesh
+has 81 records and stops at the input hashes (b20: `build-ps1-generator-try1.txt`). The build config therefore names
+the CK copy: `navmeshFrom` = `tools\records\out\wp006-ck\SkipTracer.esp` and `navmeshBlock` = `WP-006` (the first
+line below adds the two keys from `tools\build.config.example.json` if the config lacks them; build.ps1 then passes
+`--navmesh-from`/`--navmesh-block` to the generator and prints `NAVMESH carried from ...`). The fallback is a config
+copy with `esmFrom` = `folder`, `esmSource` = `tools\records\out\integ006` and no `navmeshFrom` (what bor used on
+2026-12-20).
 ```
+node tools\build\config-update.mjs E:\SkipTracerDev\build.config.json
+node tools\gates\wp-007\check-build-config.mjs E:\SkipTracerDev\build.config.json tools\build.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\build.ps1 -SkipXEdit > tests\gates\WP-006\evidence\integration\build-ps1.txt 2>&1
 .venv\Scripts\python.exe tests\gates\WP-044\bor\wp044_runs.py deploy
 node tools\gates\wp-044\check-bor-evidence.mjs --deploy
@@ -159,6 +168,10 @@ node tools\gates\wp-006\check-cells.mjs
 node tools\gates\wp-006\gate-check-redacted.mjs --out tests\gates\WP-006\evidence\integration\gate-check-leaf-wp-006.1-bor.txt -- --root . --cwd . --reverify --approve --timeout 900 tests\gates\WP-006\leaf-wp-006.1.md
 node tools\gates\wp-006\gate-check-redacted.mjs --out tests\gates\WP-006\evidence\integration\gate-check-leaf-wp-044.1-bor.txt -- --root . --cwd . --reverify --approve --timeout 900 tests\gates\WP-044\leaf-wp-044.1.md
 ```
+The wrapper never modifies the committed ledger (b21 fix 3): gate-check runs on a temp copy of the ledger (the
+committed file is checked byte for byte afterwards and the output ends with a `LEDGER UNCHANGED` line), so gates met
+in the cloud stay ticked in git and no `E:\` path is written into a ledger; `git status tests\gates` shows no ledger
+change after these two lines.
 `WP004 HYGIENE OK` (redact a Windows user folder to `C:\Users\USER` first if it is flagged), `GRUNT SPEC OK records=81
 npcs=5 spawned_kw=5/5 ...`, `CELLS OK`. The two gate-check files: report their met/unmet lines (in the cloud,
 2026-12-20, 006.1 was 41/41 and 044.1 30/30).

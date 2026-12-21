@@ -8,13 +8,18 @@
 // Redaction: every <drive>:\Users\<name> (also with / or doubled \\ as in JSON) becomes <drive>:\Users\USER, in every
 // line (PATH=, PATH:, APPROVED:, cwd, messages); then, on Windows, the login name of this account (os.userInfo,
 // USERNAME) as a whole word, when it is 3 or more characters, becomes USER.
+// The committed ledger is never modified (WP-006 b21 fix 3; tools/gates/common/ledger-shield.mjs): gate-check runs on a
+// temp copy of every ledger argument (--cwd added from the ledger's folder when none is given), the original is checked
+// byte for byte afterwards (LEDGER UNCHANGED line; a change is put back and the exit code is 2). Only a bor ledger
+// (leaf-*.2.md, committed by the bor run sheets) is then replaced by the run's copy, redacted (LEDGER UPDATED).
 //   --self-test: checks the redaction on fixed lines, with a positive control (an unredacted line is detected by
 //   findLeaks); prints REDACT SELF-TEST OK.
 import { spawn } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { shieldLedgers, verifyShield } from "../common/ledger-shield.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const GATE_CHECK = path.resolve(HERE, "..", "..", "unlazy", "scripts", "gate-check.mjs");
@@ -81,19 +86,23 @@ function main(argv) {
   const i = argv.indexOf("--out");
   if (i < 0 || !argv[i + 1]) { console.error("FAIL: usage: redact-gate-check.mjs <gate-check args...> --out <file>"); process.exitCode = 2; return; }
   const out = path.resolve(argv[i + 1]);
-  const args = argv.filter((_, k) => k !== i && k !== i + 1);
+  const shield = shieldLedgers(argv.filter((_, k) => k !== i && k !== i + 1));
+  if (shield.error) { console.error("FAIL: " + shield.error); process.exitCode = 2; return; }
   const chunks = [];
-  const child = spawn(process.execPath, [GATE_CHECK, ...args], { cwd: process.cwd(), env: process.env, windowsHide: true });
+  const child = spawn(process.execPath, [GATE_CHECK, ...shield.args], { cwd: process.cwd(), env: process.env, windowsHide: true });
   child.stdout.on("data", (d) => chunks.push(d));
   child.stderr.on("data", (d) => chunks.push(d));
   child.on("error", (e) => { console.error("FAIL: could not start gate-check: " + e.message); process.exitCode = 2; });
   child.on("close", (code) => {
-    const text = redact(Buffer.concat(chunks).toString("utf8"));
+    const checked = verifyShield(shield.copies, { redact: (t) => redact(t) });
+    const tail = [...checked.lines, ...checked.problems].map((l) => l + "\n").join("");
+    const text = redact(Buffer.concat(chunks).toString("utf8") + tail);
     const leaks = findLeaks(text, loginNames());
     if (leaks.length) { console.error(`FAIL: ${leaks.length} lines still name a user; nothing written`); process.exitCode = 2; return; }
+    mkdirSync(path.dirname(out), { recursive: true });
     writeFileSync(out, text);
     process.stdout.write(text);
-    process.exitCode = code === null ? 1 : code;
+    process.exitCode = checked.problems.length ? 2 : code === null ? 1 : code;
   });
 }
 

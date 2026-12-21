@@ -153,6 +153,7 @@ Gates: B8, B9, B10
 ```
 node tools\gates\wp-200\redact-gate-check.mjs --root . --cwd . --reverify --approve tests\gates\WP-206\leaf-wp-206.2.md --out tests\gates\WP-206\evidence\gate-check-leaf-wp-206.2.txt
 ```
+Since the WP-006 b21 fix the wrapper runs gate-check on a temp copy of the ledger, so it never modifies a committed cloud ledger (any ledger not named `leaf-*.2.md`; the output ends with `LEDGER UNCHANGED`); a bor ledger (`leaf-*.2.md`, whose bor ticks are the point of the run) is then replaced by the run's copy, redacted (`LEDGER UPDATED`) (`docs/parts/WP-006/b21-fixes.md`).
 Approve only after reading every CHECK of the ledger and the scripts it calls (`tools\gates\wp-206\*.mjs`,
 `tools\gates\wp-141\records\check-dotnet-evidence.mjs`, `tools\gates\wp-004\lint-ledger.mjs`).
 

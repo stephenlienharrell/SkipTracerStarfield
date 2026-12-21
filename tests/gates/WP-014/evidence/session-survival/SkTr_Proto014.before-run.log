@@ -1,81 +1,118 @@
-[11:20:44] SkTr_Proto014 log opened (PC-64)
-[11:20:44] SKTR|H014|START plan= plan=survival method= method=A trials=20 repeats=5 row=None
-[11:20:44] SKTR|H014|core|init loadreg=Yes
-[11:20:45] SKTR|H014|ready|p3d=true waited=0.000000
-[11:20:53] SKTR|H014|forms|core=[SkTr_Proto014Core <SkTr_Proto014_Core (FD090F01)>] hunter=[ActorBase < (FD080B0D)>] hostile=[ActorBase < (FD080B0C)>] mate=[ActorBase < (FD080B0E)>] nonhunter=[ActorBase < (FD080A01)>] kw=[Keyword <SkTr_KW_Spawned (FD080A14)>] expl=[Form < (000E574F)>] brig=[Cell <SkTr_Proto014_Brig (FD090F05)>] marker=[ObjectReference <SkTr_Proto014_Brig_Marker (FD090F07)>] chest=[ObjectReference <SkTr_Proto014_Brig_GearChest (FD090F09)>] ok=Yes
-[11:20:53] SKTR|H014|where|when=Start interior=No cell=[Cell <NewAtlantisSpaceport (000125B6)>] planet=[Planet < (0003F5A1)>] space=No ship=None sit=0
-[11:21:12] SKTR|H014|where|when=chest emptied loot=3329 left=0 interior=No cell=[Cell <NewAtlantisSpaceport (000125B6)>] planet=[Planet < (0003F5A1)>] space=No ship=None sit=0
-[11:21:13] SKTR|H014|hunter|n=1 mode= mode=hunt spawned=Yes essential=Yes
-[11:22:02] SKTR|H014|escape|n=1 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=39.099998
-[11:22:04] SKTR|H014|hunter|n=2 mode= mode=hunt spawned=Yes essential=Yes
-[11:22:53] SKTR|H014|escape|n=2 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.797997
-[11:22:55] SKTR|H014|hunter|n=3 mode= mode=hunt spawned=Yes essential=Yes
-[11:23:44] SKTR|H014|escape|n=3 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.799011
-[11:23:46] SKTR|H014|hunter|n=4 mode= mode=hunt spawned=Yes essential=Yes
-[11:24:35] SKTR|H014|escape|n=4 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.964996
-[11:24:37] SKTR|H014|hunter|n=5 mode= mode=hunt spawned=Yes essential=Yes
-[11:25:30] SKTR|H014|escape|n=5 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=43.666016
-[11:25:32] SKTR|H014|hunter|n=6 mode= mode=hunt spawned=Yes essential=Yes
-[11:25:50] SKTR|H014|escape|n=6 mode= mode=hunt bleed=Yes lasthit= lasthit=hostile dead=No ghost=Yes hitsafter=1 disabled=Yes standing=No driver=No secs=8.098999
-[11:25:52] SKTR|H014|hunter|n=7 mode= mode=hunt spawned=Yes essential=Yes
-[11:26:12] SKTR|H014|escape|n=7 mode= mode=hunt bleed=Yes lasthit= lasthit=hostile dead=No ghost=Yes hitsafter=1 disabled=Yes standing=No driver=No secs=9.500000
-[11:26:14] SKTR|H014|hunter|n=8 mode= mode=hunt spawned=Yes essential=Yes
-[11:27:03] SKTR|H014|escape|n=8 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=39.032990
-[11:27:05] SKTR|H014|hunter|n=9 mode= mode=hunt spawned=Yes essential=Yes
-[11:27:54] SKTR|H014|escape|n=9 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.799988
-[11:27:56] SKTR|H014|hunter|n=10 mode= mode=hunt spawned=Yes essential=Yes
-[11:28:45] SKTR|H014|escape|n=10 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=39.099030
-[11:28:47] SKTR|H014|hunter|n=11 mode= mode=hunt spawned=Yes essential=Yes
-[11:29:35] SKTR|H014|escape|n=11 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.799011
-[11:29:37] SKTR|H014|hunter|n=12 mode= mode=hunt spawned=Yes essential=Yes
-[11:30:26] SKTR|H014|escape|n=12 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.798950
-[11:30:28] SKTR|H014|hunter|n=13 mode= mode=hunt spawned=Yes essential=Yes
-[11:31:24] SKTR|H014|escape|n=13 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=46.099976
-[11:31:26] SKTR|H014|hunter|n=14 mode= mode=hunt spawned=Yes essential=Yes
-[11:32:15] SKTR|H014|escape|n=14 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.931946
-[11:32:17] SKTR|H014|hunter|n=15 mode= mode=hunt spawned=Yes essential=Yes
-[11:33:07] SKTR|H014|escape|n=15 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=39.499023
-[11:33:09] SKTR|H014|hunter|n=16 mode= mode=hunt spawned=Yes essential=Yes
-[11:34:03] SKTR|H014|escape|n=16 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=43.665039
-[11:34:05] SKTR|H014|hunter|n=17 mode= mode=hunt spawned=Yes essential=Yes
-[11:34:53] SKTR|H014|escape|n=17 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.964966
-[11:34:55] SKTR|H014|hunter|n=18 mode= mode=hunt spawned=Yes essential=Yes
-[11:35:45] SKTR|H014|escape|n=18 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=39.098022
-[11:35:47] SKTR|H014|hunter|n=19 mode= mode=hunt spawned=Yes essential=Yes
-[11:36:06] SKTR|H014|escape|n=19 mode= mode=hunt bleed=Yes lasthit= lasthit=hostile dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=No secs=9.598999
-[11:36:08] SKTR|H014|hunter|n=20 mode= mode=hunt spawned=Yes essential=Yes
-[11:36:57] SKTR|H014|escape|n=20 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=39.097961
-[11:36:59] SKTR|H014|hunter|n=21 mode= mode=explosive spawned=Yes essential=Yes
-[11:37:09] SKTR|H014|escape|n=21 mode= mode=explosive bleed=Yes lasthit= lasthit=explosion dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=No secs=0.400024
-[11:37:11] SKTR|H014|hunter|n=22 mode= mode=explosive spawned=Yes essential=Yes
-[11:37:21] SKTR|H014|escape|n=22 mode= mode=explosive bleed=Yes lasthit= lasthit=explosion dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=No secs=0.332031
-[11:37:23] SKTR|H014|hunter|n=23 mode= mode=explosive spawned=Yes essential=Yes
-[11:37:33] SKTR|H014|escape|n=23 mode= mode=explosive bleed=Yes lasthit= lasthit=explosion dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=No secs=0.333008
-[11:37:34] SKTR|H014|hunter|n=24 mode= mode=explosive spawned=Yes essential=Yes
-[11:37:44] SKTR|H014|escape|n=24 mode= mode=explosive bleed=Yes lasthit= lasthit=explosion dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=No secs=0.333008
-[11:37:46] SKTR|H014|hunter|n=25 mode= mode=explosive spawned=Yes essential=Yes
-[11:37:56] SKTR|H014|escape|n=25 mode= mode=explosive bleed=Yes lasthit= lasthit=explosion dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=No secs=0.333984
-[11:37:58] SKTR|H014|hunter|n=26 mode= mode=teammate spawned=Yes essential=Yes
-[11:37:58] SKTR|H014|join|n=26 was=No matecombat=Yes huntercombat=Yes hostile=Yes reaction=1 dist=5.935523
-[11:38:05] SKTR|H014|join|n=26 was=Yes matecombat=Yes huntercombat=Yes hostile=Yes reaction=1 dist=19.837608
-[11:38:17] SKTR|H014|join|n=26 was=No matecombat=No huntercombat=Yes hostile=Yes reaction=1 dist=25.245008
-[11:38:30] SKTR|H014|join|n=26 was=No matecombat=No huntercombat=Yes hostile=Yes reaction=1 dist=32.311573
-[11:38:48] SKTR|H014|escape|n=26 mode= mode=teammate bleed=Yes lasthit= lasthit=nonhunter dead=No ghost=Yes hitsafter=1 disabled=Yes standing=No driver=Yes secs=40.099976
-[11:38:50] SKTR|H014|hunter|n=27 mode= mode=teammate spawned=Yes essential=Yes
-[11:38:51] SKTR|H014|join|n=27 was=No matecombat=Yes huntercombat=Yes hostile=Yes reaction=1 dist=6.000250
-[11:38:57] SKTR|H014|join|n=27 was=Yes matecombat=Yes huntercombat=Yes hostile=Yes reaction=1 dist=17.236700
-[11:39:11] SKTR|H014|escape|n=27 mode= mode=teammate bleed=Yes lasthit= lasthit=nonhunter dead=No ghost=Yes hitsafter=1 disabled=Yes standing=No driver=No secs=10.734009
-[11:39:13] SKTR|H014|hunter|n=28 mode= mode=teammate spawned=Yes essential=Yes
-[11:39:13] SKTR|H014|join|n=28 was=No matecombat=Yes huntercombat=Yes hostile=Yes reaction=1 dist=6.002299
-[11:39:20] SKTR|H014|join|n=28 was=No matecombat=No huntercombat=Yes hostile=No reaction=1 dist=18.263071
-[11:39:34] SKTR|H014|escape|n=28 mode= mode=teammate bleed=Yes lasthit= lasthit=nonhunter dead=No ghost=Yes hitsafter=1 disabled=Yes standing=No driver=No secs=10.867065
-[11:39:36] SKTR|H014|hunter|n=29 mode= mode=teammate spawned=Yes essential=Yes
-[11:39:36] SKTR|H014|join|n=29 was=No matecombat=Yes huntercombat=Yes hostile=Yes reaction=1 dist=6.002297
-[11:39:43] SKTR|H014|join|n=29 was=Yes matecombat=Yes huntercombat=Yes hostile=Yes reaction=1 dist=10.375978
-[11:39:55] SKTR|H014|join|n=29 was=Yes matecombat=Yes huntercombat=Yes hostile=Yes reaction=1 dist=2.177117
-[11:40:06] SKTR|H014|escape|n=29 mode= mode=teammate bleed=Yes lasthit= lasthit=nonhunter dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=No secs=20.067017
-[11:40:08] SKTR|H014|hunter|n=30 mode= mode=teammate spawned=Yes essential=Yes
-[11:40:08] SKTR|H014|join|n=30 was=No matecombat=Yes huntercombat=Yes hostile=Yes reaction=1 dist=6.002112
-[11:40:15] SKTR|H014|join|n=30 was=Yes matecombat=Yes huntercombat=Yes hostile=Yes reaction=1 dist=20.750523
-[11:40:33] SKTR|H014|escape|n=30 mode= mode=teammate bleed=Yes lasthit= lasthit=nonhunter dead=No ghost=Yes hitsafter=1 disabled=Yes standing=No driver=No secs=14.734009
-[11:40:34] SKTR|DONE|H014|plan=Survival trials=30 defeats=0 captures=0 deaths=0
+[12:12:21] SkTr_Proto014 log opened (PC-64)
+[12:12:21] SKTR|H014|core|init loadreg=Yes
+[12:12:21] SKTR|H014|START plan= plan=survival method= method=A trials=20 repeats=5 row=None
+[12:12:21] SKTR|H014|ready|p3d=true waited=0.000000
+[12:12:29] SKTR|H014|forms|core=[SkTr_Proto014Core <SkTr_Proto014_Core (FD090F01)>] hunter=[ActorBase < (FD080B0D)>] hostile=[ActorBase < (FD080B0C)>] mate=[ActorBase < (FD080B0E)>] nonhunter=[ActorBase < (FD080A01)>] kw=[Keyword <SkTr_KW_Spawned (FD080A14)>] expl=[Form < (000E574F)>] brig=[Cell <SkTr_Proto014_Brig (FD090F05)>] marker=[ObjectReference <SkTr_Proto014_Brig_Marker (FD090F07)>] chest=[ObjectReference <SkTr_Proto014_Brig_GearChest (FD090F09)>] ok=Yes
+[12:12:29] SKTR|H014|where|when=Start interior=No cell=[Cell <NewAtlantisSpaceport (000125B6)>] planet=[Planet < (0003F5A1)>] space=No ship=None sit=0
+[12:12:49] SKTR|H014|where|when=chest emptied loot=3502 left=0 interior=No cell=[Cell <NewAtlantisSpaceport (000125B6)>] planet=[Planet < (0003F5A1)>] space=No ship=None sit=0
+[12:12:49] SKTR|H014|hunter|n=1 mode= mode=hunt spawned=Yes essential=Yes
+[12:13:31] SKTR|H014|escape|n=1 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=31.965004
+[12:13:33] SKTR|H014|hunter|n=2 mode= mode=hunt spawned=Yes essential=Yes
+[12:14:13] SKTR|H014|escape|n=2 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=29.630997
+[12:14:15] SKTR|H014|hunter|n=3 mode= mode=hunt spawned=Yes essential=Yes
+[12:15:03] SKTR|H014|escape|n=3 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.798996
+[12:15:05] SKTR|H014|hunter|n=4 mode= mode=hunt spawned=Yes essential=Yes
+[12:15:58] SKTR|H014|escape|n=4 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=42.366013
+[12:16:00] SKTR|H014|hunter|n=5 mode= mode=hunt spawned=Yes essential=Yes
+[12:16:51] SKTR|H014|escape|n=5 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=41.532013
+[12:16:53] SKTR|H014|hunter|n=6 mode= mode=hunt spawned=Yes essential=Yes
+[12:17:13] SKTR|H014|escape|n=6 mode= mode=hunt bleed=Yes lasthit= lasthit=hostile dead=No ghost=Yes hitsafter=1 disabled=Yes standing=No driver=No secs=9.098999
+[12:17:15] SKTR|H014|hunter|n=7 mode= mode=hunt spawned=Yes essential=Yes
+[12:18:04] SKTR|H014|escape|n=7 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.997986
+[12:18:06] SKTR|H014|hunter|n=8 mode= mode=hunt spawned=Yes essential=Yes
+[12:18:55] SKTR|H014|escape|n=8 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.932007
+[12:18:57] SKTR|H014|hunter|n=9 mode= mode=hunt spawned=Yes essential=Yes
+[12:19:36] SKTR|H014|escape|n=9 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=29.098999
+[12:19:38] SKTR|H014|hunter|n=10 mode= mode=hunt spawned=Yes essential=Yes
+[12:20:27] SKTR|H014|escape|n=10 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.798004
+[12:20:29] SKTR|H014|hunter|n=11 mode= mode=hunt spawned=Yes essential=Yes
+[12:21:17] SKTR|H014|escape|n=11 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.799011
+[12:21:19] SKTR|H014|hunter|n=12 mode= mode=hunt spawned=Yes essential=Yes
+[12:22:08] SKTR|H014|escape|n=12 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.932007
+[12:22:10] SKTR|H014|hunter|n=13 mode= mode=hunt spawned=Yes essential=Yes
+[12:23:00] SKTR|H014|escape|n=13 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=39.820007
+[12:23:02] SKTR|H014|hunter|n=14 mode= mode=hunt spawned=Yes essential=Yes
+[12:23:51] SKTR|H014|escape|n=14 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.932007
+[12:23:53] SKTR|H014|hunter|n=15 mode= mode=hunt spawned=Yes essential=Yes
+[12:24:18] SKTR|H014|escape|n=15 mode= mode=hunt bleed=Yes lasthit= lasthit=hostile dead=No ghost=Yes hitsafter=1 disabled=Yes standing=No driver=No secs=15.265991
+[12:24:20] SKTR|H014|hunter|n=16 mode= mode=hunt spawned=Yes essential=Yes
+[12:25:10] SKTR|H014|escape|n=16 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=39.364990
+[12:25:12] SKTR|H014|hunter|n=17 mode= mode=hunt spawned=Yes essential=Yes
+[12:26:00] SKTR|H014|escape|n=17 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.798035
+[12:26:02] SKTR|H014|hunter|n=18 mode= mode=hunt spawned=Yes essential=Yes
+[12:26:51] SKTR|H014|escape|n=18 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.796021
+[12:26:53] SKTR|H014|hunter|n=19 mode= mode=hunt spawned=Yes essential=Yes
+[12:27:42] SKTR|H014|escape|n=19 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=38.799011
+[12:27:44] SKTR|H014|hunter|n=20 mode= mode=hunt spawned=Yes essential=Yes
+[12:28:34] SKTR|H014|escape|n=20 mode= mode=hunt bleed=Yes lasthit= lasthit=driver dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=Yes secs=39.666992
+[12:28:36] SKTR|H014|hunter|n=21 mode= mode=explosive spawned=Yes essential=Yes
+[12:28:46] SKTR|H014|escape|n=21 mode= mode=explosive bleed=Yes lasthit= lasthit=explosion dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=No secs=0.398987
+[12:28:48] SKTR|H014|hunter|n=22 mode= mode=explosive spawned=Yes essential=Yes
+[12:28:57] SKTR|H014|escape|n=22 mode= mode=explosive bleed=Yes lasthit= lasthit=explosion dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=No secs=0.332031
+[12:28:59] SKTR|H014|hunter|n=23 mode= mode=explosive spawned=Yes essential=Yes
+[12:29:09] SKTR|H014|escape|n=23 mode= mode=explosive bleed=Yes lasthit= lasthit=explosion dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=No secs=0.333008
+[12:29:11] SKTR|H014|hunter|n=24 mode= mode=explosive spawned=Yes essential=Yes
+[12:29:21] SKTR|H014|escape|n=24 mode= mode=explosive bleed=Yes lasthit= lasthit=explosion dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=No secs=0.333984
+[12:29:22] SKTR|H014|hunter|n=25 mode= mode=explosive spawned=Yes essential=Yes
+[12:29:32] SKTR|H014|escape|n=25 mode= mode=explosive bleed=Yes lasthit= lasthit=explosion dead=No ghost=Yes hitsafter=0 disabled=Yes standing=No driver=No secs=0.331909
+[12:29:38] SKTR|H014|hunter|n=26 mode= mode=teammate spawned=Yes essential=Yes
+[12:29:39] SKTR|H014|join|n=26 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=0.612568
+[12:29:45] SKTR|H014|join|n=26 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=2.440280
+[12:29:57] SKTR|H014|join|n=26 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=2.115845
+[12:30:10] SKTR|H014|join|n=26 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=7.338307
+[12:30:22] SKTR|H014|join|n=26 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=6.846796
+[12:30:34] SKTR|H014|join|n=26 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=6.483492
+[12:30:46] SKTR|H014|join|n=26 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=6.762497
+[12:30:59] SKTR|H014|join|n=26 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=6.234805
+[12:31:11] SKTR|H014|join|n=26 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=6.809989
+[12:31:23] SKTR|H014|join|n=26 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=6.536158
+[12:31:35] SKTR|H014|escape|n=26 mode= mode=teammate bleed=No lasthit= lasthit=none dead=No ghost=No hitsafter=0 disabled=Yes standing=No driver=Yes secs=-15.939087
+[12:31:53] SKTR|H014|hunter|n=27 mode= mode=teammate spawned=Yes essential=Yes
+[12:31:54] SKTR|H014|join|n=27 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=0.612568
+[12:32:00] SKTR|H014|join|n=27 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=2.750073
+[12:32:12] SKTR|H014|join|n=27 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=4.723305
+[12:32:25] SKTR|H014|join|n=27 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=7.988819
+[12:32:37] SKTR|H014|join|n=27 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=8.676295
+[12:32:49] SKTR|H014|join|n=27 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=8.186952
+[12:33:02] SKTR|H014|join|n=27 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=7.523684
+[12:33:14] SKTR|H014|join|n=27 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=6.889397
+[12:33:26] SKTR|H014|join|n=27 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=6.921072
+[12:33:38] SKTR|H014|join|n=27 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=6.742308
+[12:33:51] SKTR|H014|escape|n=27 mode= mode=teammate bleed=No lasthit= lasthit=none dead=No ghost=No hitsafter=0 disabled=Yes standing=No driver=Yes secs=-151.110107
+[12:34:08] SKTR|H014|hunter|n=28 mode= mode=teammate spawned=Yes essential=Yes
+[12:34:09] SKTR|H014|join|n=28 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=0.612568
+[12:34:15] SKTR|H014|join|n=28 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=1.883107
+[12:34:27] SKTR|H014|join|n=28 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=3.135501
+[12:34:40] SKTR|H014|join|n=28 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=3.147475
+[12:34:52] SKTR|H014|join|n=28 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=5.086937
+[12:35:04] SKTR|H014|join|n=28 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=3.307050
+[12:35:16] SKTR|H014|join|n=28 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=2.954459
+[12:35:29] SKTR|H014|join|n=28 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=6.877411
+[12:35:41] SKTR|H014|join|n=28 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=0.635002
+[12:35:53] SKTR|H014|join|n=28 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=4.944999
+[12:36:05] SKTR|H014|escape|n=28 mode= mode=teammate bleed=No lasthit= lasthit=none dead=No ghost=No hitsafter=0 disabled=Yes standing=No driver=Yes secs=-285.862061
+[12:36:23] SKTR|H014|hunter|n=29 mode= mode=teammate spawned=Yes essential=Yes
+[12:36:24] SKTR|H014|join|n=29 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=0.612568
+[12:36:30] SKTR|H014|join|n=29 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=2.575422
+[12:36:42] SKTR|H014|join|n=29 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=7.087865
+[12:36:54] SKTR|H014|join|n=29 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=7.086405
+[12:37:07] SKTR|H014|join|n=29 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=6.971806
+[12:37:19] SKTR|H014|join|n=29 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=7.329050
+[12:37:31] SKTR|H014|join|n=29 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=7.134386
+[12:37:43] SKTR|H014|join|n=29 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=7.916365
+[12:37:56] SKTR|H014|join|n=29 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=8.078020
+[12:38:08] SKTR|H014|join|n=29 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=7.751890
+[12:38:20] SKTR|H014|escape|n=29 mode= mode=teammate bleed=No lasthit= lasthit=none dead=No ghost=No hitsafter=0 disabled=Yes standing=No driver=Yes secs=-420.791138
+[12:38:38] SKTR|H014|hunter|n=30 mode= mode=teammate spawned=Yes essential=Yes
+[12:38:38] SKTR|H014|join|n=30 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=0.612568
+[12:38:45] SKTR|H014|join|n=30 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=2.609919
+[12:38:57] SKTR|H014|join|n=30 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=1.215039
+[12:39:10] SKTR|H014|join|n=30 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=1.182696
+[12:39:22] SKTR|H014|join|n=30 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=1.164817
+[12:39:35] SKTR|H014|join|n=30 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=1.132324
+[12:39:47] SKTR|H014|join|n=30 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=1.132324
+[12:40:00] SKTR|H014|join|n=30 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=1.132324
+[12:40:12] SKTR|H014|join|n=30 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=1.132324
+[12:40:24] SKTR|H014|join|n=30 was=Yes matecombat=Yes huntercombat=No hostile=No reaction=1 dist=1.132324
+[12:40:37] SKTR|H014|escape|n=30 mode= mode=teammate bleed=No lasthit= lasthit=none dead=No ghost=No hitsafter=0 disabled=Yes standing=No driver=Yes secs=-555.537109
+[12:40:50] SKTR|DONE|H014|plan=Survival trials=30 defeats=0 captures=0 deaths=0

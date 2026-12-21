@@ -4,7 +4,8 @@
 //   --inspect      inspect.txt EXIT=0 with INSPECT OK; inspect.json lists both ships, each with a winner and its
 //                  components, and travel/landing candidates                             -> INSPECT EVIDENCE OK
 //   --build-ships  build-ships.txt EXIT=0 with BUILD SHIPS OK; the report's plugin hashes equal proto/plugins.sha256;
-//                  both ships copied into A and B; no FormList entry unresolved; IDs used inside each plugin's range
+//                  both ships copied into A and B, each with its own blueprint cells and no unresolved cell link;
+//                  no FormList entry unresolved; IDs used inside each plugin's range
 //                                                                                        -> SHIPS BUILD EVIDENCE OK
 //   --build-proto  build-proto.txt EXIT=0 with BUILD OK and VERIFY OK; the hash recorded -> PROTO BUILD EVIDENCE OK
 //   --compile      compile.json exit 0, a .pex hash, release_flag false, no -release/-final  -> COMPILE EVIDENCE OK
@@ -52,6 +53,10 @@ if (argv.includes("--inspect")) {
     const keys = (p.copies || []).map((c) => c.key).sort().join(",");
     if (keys !== "camulus,cutter") fails.push(`${p.file}: copies ${keys}, want camulus,cutter`);
     if ((p.unresolved || []).length) fails.push(`${p.file}: unresolved FormList entries ${p.unresolved.join(",")}`);
+    // a copied ship whose blueprint-cell links are dropped or left unresolved makes PlaceShipAtMe never return (bor b22,
+    // WP-016 try 4): every copy must carry its own cells and no unresolved cell link
+    for (const c of p.copies || []) if (!(c.cells || []).length || (c.unresolvedCellLinks || []).length)
+      fails.push(`${p.file}: copy ${c.key} has ${(c.cells || []).length} blueprint cells and ${(c.unresolvedCellLinks || []).length} unresolved cell links (the spawn would never return)`);
     const [lo, hi] = RANGES[p.label] || [0, -1];
     if (!(p.idsUsed > 0 && lo + p.idsUsed - 1 <= hi)) fails.push(`${p.file}: ${p.idsUsed} IDs do not fit ${lo.toString(16)}-${hi.toString(16)}`);
   }

@@ -41,7 +41,8 @@ Int Property G60SwapRound = 10 Auto Const
 Int Property G60BoardRound = 5 Auto Const
 Int Property MaxLandAttempts = 4 Auto Const
 {G-61: landings tried per site (candidates that pass CanLandAtMarker); each costs up to 150 s}
-Float Property DefaultUnitsPerMeter = 100.0 Auto Const
+Float Property DefaultUnitsPerMeter = 1.0 Auto Const
+{Starfield positions are metres (bor b22, WP-016/WP-018: Skyrim-unit offsets were 70 times too far)}
 
 String Property ShipsA = "SkTr_Proto_WP015_Ships.esm" AutoReadOnly
 String Property ShipsB = "BlueprintShips-SkTr_Proto_WP015.esm" AutoReadOnly
@@ -1154,6 +1155,12 @@ Function BoardSignature(SpaceshipReference s)
 		Utility.Wait(4.0)
 		Line("SKTR|H015|g60|captain placed=yes ref=" + Hex(c) + " in_ship=" + YN(c.GetCurrentShipRef() == s) + " dist_seat=" + c.GetDistance(seat) + " sit=" + c.GetSitState())
 		c.Kill()
+		; the kill lands about 3 s after Kill() (OnKill, bor b22): wait for it, then 3 s more for the pilot to change
+		Float kw = 0.0
+		While !c.IsDead() && kw < 10.0
+			Utility.Wait(0.5)
+			kw += 0.5
+		EndWhile
 		Utility.Wait(3.0)
 		Actor ai2 = s.GetSpaceshipAutopilotAI()
 		Line("SKTR|H015|g60|captain_killed dead=" + YN(c.IsDead()) + " alias=" + YN(CaptainAlias.GetReference() == c) + " ship_dead=" + YN(s.IsDead()) + " ship_essential=" + YN(s.IsEssential(False)) + " pilot_after=" + Hex(ai2) + " pilot_changed=" + YN(ai2 != ai) + " ship_hull=" + s.GetValue(healthAV))
@@ -1187,13 +1194,14 @@ EndFunction
 
 ; Game units per metre are not assumed: a standing human is about 1.8 m tall, so the player's 3D height gives the
 ; scale (logged, and the bor checker converts every logged distance with the same number). If the height reads
-; implausibly, the DefaultUnitsPerMeter property is used and the line says source=default.
+; implausibly, the DefaultUnitsPerMeter property (1.0: positions are metres, bor b22) is used and the line says
+; source=default. The plausible range takes metres (about 1) as well as larger units.
 Float Function UnitsPerMeter()
 	Actor p = Game.GetPlayer()
 	Float h = p.GetHeight()
 	Float upm = h / 1.8
 	String src = "height"
-	If upm < 20.0 || upm > 400.0
+	If upm < 0.5 || upm > 400.0
 		upm = DefaultUnitsPerMeter
 		src = "default"
 	EndIf

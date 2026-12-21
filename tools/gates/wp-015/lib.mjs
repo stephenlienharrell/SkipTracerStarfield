@@ -25,20 +25,25 @@ export const readText = (p) => fs.readFileSync(p, "utf8");
 export const readJson = (p) => JSON.parse(readText(p));
 export const opt = (argv, k, d) => { const i = argv.indexOf(k); return i >= 0 && i + 1 < argv.length ? argv[i + 1] : d; };
 
+// The game logs a string literal in the case it first met anywhere in the Papyrus VM ("ref" printed as "Ref", bor b22,
+// WP-016/WP-018), so log tokens are read without regard to case: topics and keys are lower-cased, and so is every word
+// value (one with a letter outside a-f); FormIDs and numbers stay as printed.
+const word = (v) => (/[g-z_]/i.test(v) ? v.toLowerCase() : v);
 export function kv(s) {
-  return Object.fromEntries([...s.matchAll(/(\w+)=(\S*)/g)].map((m) => [m[1], m[2]]));
+  return Object.fromEntries([...s.matchAll(/(\w+)=(\S*)/g)].map((m) => [m[1].toLowerCase(), word(m[2])]));
 }
 
 /** One log text -> { lines: [{topic, f}], done: [{...}], start: n }. */
 export function parseLog(text) {
   const out = { lines: [], done: [], start: 0 };
   for (const raw of text.split(/\r?\n/)) {
-    const d = /SKTR\|DONE\|H015\|(.*)$/.exec(raw);
+    const d = /SKTR\|DONE\|H015\|(.*)$/i.exec(raw);
     if (d) { out.done.push(kv(d[1])); continue; }
-    const m = /SKTR\|H015\|(\w+)[| ](.*)$/.exec(raw);
+    const m = /SKTR\|H015\|(\w+)[| ](.*)$/i.exec(raw);
     if (!m) continue;
-    if (m[1] === "START") out.start++;
-    out.lines.push({ topic: m[1], f: kv(m[2]), text: m[2] });
+    const topic = m[1].toLowerCase();
+    if (topic === "start") out.start++;
+    out.lines.push({ topic, f: kv(m[2]), text: m[2].toLowerCase() });
   }
   return out;
 }

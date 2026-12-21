@@ -1,0 +1,84 @@
+{
+ "format": "sktr-records-plan/1",
+ "plugin": "SkTr_Proto_WP011_Auto.esp",
+ "esm": "SkTr_Proto_WP011_Auto.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "mutagen": "0.54.4",
+ "masters": [
+  "Starfield.esm"
+ ],
+ "masterStyles": {
+  "Starfield.esm": "Full"
+ },
+ "records": [
+  {
+   "kind": "Quest",
+   "editorId": "SkTr_P011A_Harness",
+   "formId": "000C80",
+   "name": "SkTr WP-011 harness (dev only)",
+   "flags": [
+    "StartGameEnabled"
+   ],
+   "priority": 50,
+   "questType": "None",
+   "scripts": [
+    {
+     "name": "SkTr_Proto011_Auto",
+     "properties": [
+      {
+       "name": "CombatBase",
+       "type": "object",
+       "value": "15E25F:Starfield.esm"
+      },
+      {
+       "name": "Cycles",
+       "type": "int",
+       "value": 50
+      },
+      {
+       "name": "DevicePlugin",
+       "type": "string",
+       "value": "SkTr_Proto_WP011.esm"
+      },
+      {
+       "name": "DeviceQuestId",
+       "type": "int",
+       "value": 3108
+      },
+      {
+       "name": "LogName",
+       "type": "string",
+       "value": "SkTr_Harness011"
+      },
+      {
+       "name": "QuitWhenDone",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "ReadyTimeout",
+       "type": "float",
+       "value": 300.0
+      },
+      {
+       "name": "SettleSeconds",
+       "type": "float",
+       "value": 10.0
+      },
+      {
+       "name": "ShotSeconds",
+       "type": "float",
+       "value": 3.0
+      }
+     ]
+    }
+   ],
+   "fragmentScript": null,
+   "fragments": [],
+   "stages": [],
+   "objectives": [],
+   "aliases": []
+  }
+ ],
+ "fragmentSources": []
+}

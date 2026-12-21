@@ -1,0 +1,85 @@
+{
+ "format": "sktr-wp011-answer/1",
+ "gate": "G-10",
+ "question": "Does a carried item open a hidden terminal (its ref in another, unloaded interior cell) on foot in a city, in combat, in the pilot seat, in zero-g, while captured and aboard another ship; do 40 dynamic entries with text replacement render, with paging; and does it open and close 50 times without errors?",
+ "answer": "Yes",
+ "met": 12,
+ "of": 12,
+ "notMet": [],
+ "notTested": [],
+ "facts": [
+  {
+   "id": "city",
+   "what": "on foot in a city (New Atlantis)",
+   "state": "met",
+   "evidence": "tried=2 opened=2 closed=2 inContext=2 routes=item_aid,item_weapon"
+  },
+  {
+   "id": "combat",
+   "what": "in combat",
+   "state": "met",
+   "evidence": "tried=2 opened=2 closed=2 inContext=2 routes=item_aid,item_weapon"
+  },
+  {
+   "id": "zerog",
+   "what": "in zero-g",
+   "state": "met",
+   "evidence": "tried=2 opened=2 closed=2 inContext=2 routes=item_aid,item_weapon"
+  },
+  {
+   "id": "captured",
+   "what": "while captured (controls off, gear stored)",
+   "state": "met",
+   "evidence": "tried=2 opened=2 closed=2 inContext=2 routes=item_aid,item_weapon"
+  },
+  {
+   "id": "pilotGround",
+   "what": "in the pilot seat, landed",
+   "state": "met",
+   "evidence": "opens=1"
+  },
+  {
+   "id": "pilotSpace",
+   "what": "in the pilot seat, in space",
+   "state": "met",
+   "evidence": "opens=1"
+  },
+  {
+   "id": "otherShip",
+   "what": "aboard a ship that is not the player's (a hunter ship)",
+   "state": "met",
+   "evidence": "opens=1"
+  },
+  {
+   "id": "unloaded",
+   "what": "every open started with the terminal in another, unloaded interior cell",
+   "state": "met",
+   "evidence": "opens=59 bad=0 personBad=0"
+  },
+  {
+   "id": "entries",
+   "what": "40 dynamic entries (pages of 20) and 4 dynamic body texts built before every open",
+   "state": "met",
+   "evidence": "built=59 short=0"
+  },
+  {
+   "id": "paging",
+   "what": "a person entered both pages of the list and the dossier",
+   "state": "met",
+   "evidence": "page1=1 page2=1 dossier=1"
+  },
+  {
+   "id": "render",
+   "what": "the entries and text tags render with names and numbers on screen (screenshot review)",
+   "state": "met",
+   "evidence": "reviewer=synthetic reviewer (cloud fixture) verdict=yes shots=2"
+  },
+  {
+   "id": "cycles",
+   "what": "50 open/close cycles with no Papyrus error about the test scripts",
+   "state": "met",
+   "evidence": "scripted=50 person=0 ; scripted=0 person=3 papyrusErrors=0"
+  }
+ ],
+ "forStephen": []
+}

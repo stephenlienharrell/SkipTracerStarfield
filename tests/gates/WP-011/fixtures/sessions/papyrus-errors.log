@@ -1,0 +1,5 @@
+[12/20/2026 - 10:00:00AM] SkTr_Proto011_Device SKTR|H011|init|weapon=1 aid=1
+[12/20/2026 - 10:00:00AM] warning: Property X on script Y attached to Z cannot be initialized because the script no longer contains that property
+[12/20/2026 - 10:00:00AM] error: Cannot call AddDynamicMenuItem() on a None object, aborting function call
+	[SkTr_P011_Device (FD000C24)].SkTr_Proto011_Device.Rebuild() - "SkTr_Proto011_Device.psc" Line 362
+	[SkTr_P011_Device (FD000C24)].SkTr_Proto011_Device.TryOpen() - "SkTr_Proto011_Device.psc" Line 290

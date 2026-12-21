@@ -3,6 +3,9 @@
 //         [--navmesh-from <CK-saved copy of the work file> --navmesh-range <lo>-<hi>]   carry the cells' navmeshes (WP-006)
 //         [--next-formid <hex>]   header NextObjectID for a CK session (new CK records then start inside our block)
 //   dump  --plugin X.esp --out dump.json --plan plan.json [--data <game Data>]   plugin -> plan-shaped JSON
+//   vanilla --data <game Data> --out vanilla.json [--plugin Starfield.esm] [--max-menus N]   read-only lookup (WP-011):
+//         the plugin's terminal menus that use templates or text tags (with their texts, for the tag syntax), and its
+//         weapons, aid items (ALCH) and terminals by EditorID and name (bases a spec may copy)
 //   esm   --plan plan.json --in X.esp --out X.esm [--data <game Data>]   work file -> the medium master that ships:
 //         Mutagen reads the .esp and writes it again with the Master and Medium flags, re-encoding every FormID in the
 //         medium style (own records FD<medium master count>xxxx, the CK-native form; MediumEncoding.cs, FID change)
@@ -33,7 +36,8 @@ public static class Program
                         var plan = Plan.Load(Opt("--plan") ?? throw new ArgumentException("--plan"));
                         var outPath = Opt("--out") ?? throw new ArgumentException("--out");
                         var mod = RecordWriter.Build(plan, data == null ? null : CopySource(data, plan),
-                            data == null ? null : TerminalSource(data),
+                            data == null ? null : TerminalSource(data), data == null ? null : WeaponSource(data),
+                            data == null ? null : IngestibleSource(data),
                             data == null ? null : ActorValueSource(data), data == null ? null : BookSource(data));
                         var navFrom = Opt("--navmesh-from");
                         if (navFrom != null)
@@ -74,6 +78,18 @@ public static class Program
                         Console.WriteLine($"ESM OK {outPath} records={rep.Records} own={rep.Own} ownPrefix=FD{rep.MediumIndex:X2} bytes={new FileInfo(outPath).Length}");
                         return 0;
                     }
+                case "vanilla":
+                    {
+                        var outPath = Opt("--out") ?? throw new ArgumentException("--out");
+                        var dataDir = data ?? throw new ArgumentException("--data <game Data folder>");
+                        var max = int.Parse(Opt("--max-menus") ?? "600");
+                        var report = VanillaLookup.Run(dataDir, Opt("--plugin") ?? "Starfield.esm", max);
+                        File.WriteAllText(outPath, report.ToJsonString(Io.JsonOptions) + "\n");
+                        var c = report["counts"]!;
+                        Console.WriteLine($"VANILLA OK {outPath} menus={c["menus"]} templateMenus={c["templateMenus"]} taggedMenus={c["taggedMenus"]}"
+                            + $" weapons={c["weapons"]} ingestibles={c["ingestibles"]} terminals={c["terminals"]} stringsOk={c["stringsOk"]}");
+                        return 0;
+                    }
                 default:
                     return Usage();
             }
@@ -88,11 +104,20 @@ public static class Program
     static int Usage()
     {
         Console.Error.WriteLine("usage: SkTrRecords write --plan plan.json --out X.esp [--data DIR] | dump --plugin X.esp --out dump.json --plan plan.json [--data DIR]"
-            + " | esm --plan plan.json --in X.esp --out X.esm [--data DIR]");
+            + " | esm --plan plan.json --in X.esp --out X.esm [--data DIR] | vanilla --data DIR --out vanilla.json [--plugin P] [--max-menus N]");
         return 2;
     }
 
     static readonly Dictionary<ModKey, IStarfieldModDisposableGetter> Open = new();
+
+    /// <summary>Vanilla weapon and aid item lookups for an item's copyFrom (WP-011).</summary>
+    static Func<FormKey, IWeaponGetter?> WeaponSource(string data) =>
+        fk => Master(data, fk.ModKey)?.Weapons.FirstOrDefault(t => t.FormKey == fk);
+
+    static Func<FormKey, IIngestibleGetter?> IngestibleSource(string data) =>
+        fk => Master(data, fk.ModKey)?.Ingestibles.FirstOrDefault(t => t.FormKey == fk);
+
+    internal static IStarfieldModDisposableGetter? OpenMaster(string data, ModKey key) => Master(data, key);
 
     /// <summary>Opens an allowed master from the game's Data folder once (null when the file is not there).</summary>
     static IStarfieldModDisposableGetter? Master(string data, ModKey key)

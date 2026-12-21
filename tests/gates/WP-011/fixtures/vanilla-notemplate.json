@@ -1,0 +1,142 @@
+{
+ "format": "sktr-wp011-vanilla/1",
+ "plugin": "Starfield.esm",
+ "fixture": "synthetic cloud fixture (leaf-wp-011.1): no template menu, the vanilla-tags positive control",
+ "counts": {
+  "menus": 3,
+  "templateMenus": 0,
+  "taggedMenus": 2,
+  "menusListed": 2,
+  "weapons": 5,
+  "ingestibles": 4,
+  "terminals": 1,
+  "stringsOk": 20,
+  "stringsFailed": 0
+ },
+ "stringsError": null,
+ "menus": [
+  {
+   "formKey": "0F0001:Starfield.esm",
+   "editorId": "FixtureDynamicMenu",
+   "name": "Fixture",
+   "scripted": [
+    "TestDynamicTerminalScript"
+   ],
+   "bodyTexts": [
+    {
+     "index": 0,
+     "template": false,
+     "conditions": 0,
+     "text": "Downloading data for <0.Name>..."
+    },
+    {
+     "index": 1,
+     "template": false,
+     "conditions": 0,
+     "text": "Value <Token.Value=MiscItem01Value>"
+    }
+   ],
+   "items": [
+    {
+     "index": 0,
+     "id": 0,
+     "flags": [],
+     "action": "DisplayText",
+     "conditions": 0,
+     "text": "Static",
+     "displayText": "x"
+    },
+    {
+     "index": 1,
+     "id": 1,
+     "flags": [],
+     "action": "DisplayText",
+     "conditions": 0,
+     "text": "Entry <0>",
+     "displayText": "<Global=TestGlobal>"
+    }
+   ]
+  },
+  {
+   "formKey": "0F0002:Starfield.esm",
+   "editorId": "FixturePlayerMenu",
+   "name": "Fixture 2",
+   "scripted": null,
+   "bodyTexts": [
+    {
+     "index": 0,
+     "template": false,
+     "conditions": 0,
+     "text": "Applicant: <PlayerLabel.Name>"
+    }
+   ],
+   "items": []
+  }
+ ],
+ "weapons": [
+  {
+   "formKey": "0F1001:Starfield.esm",
+   "editorId": "TestCutter",
+   "name": "Test",
+   "scripted": false
+  },
+  {
+   "formKey": "0F1002:Starfield.esm",
+   "editorId": "Cutter",
+   "name": "Cutter",
+   "scripted": false
+  },
+  {
+   "formKey": "0F1003:Starfield.esm",
+   "editorId": "Pistol_Eon",
+   "name": "Eon",
+   "scripted": false
+  },
+  {
+   "formKey": "0F1004:Starfield.esm",
+   "editorId": "CutterScripted",
+   "name": "x",
+   "scripted": true
+  },
+  {
+   "formKey": "0F1005:Starfield.esm",
+   "editorId": "Rattler",
+   "name": "Rattler",
+   "scripted": false
+  }
+ ],
+ "ingestibles": [
+  {
+   "formKey": "0F2001:Starfield.esm",
+   "editorId": "MedPack",
+   "name": "Med Pack",
+   "scripted": false
+  },
+  {
+   "formKey": "0F2002:Starfield.esm",
+   "editorId": "Food_Apple",
+   "name": "Apple",
+   "scripted": false
+  },
+  {
+   "formKey": "0F2003:Starfield.esm",
+   "editorId": "MedPackTest",
+   "name": "x",
+   "scripted": false
+  },
+  {
+   "formKey": "0F2004:Starfield.esm",
+   "editorId": "Aid_Scripted",
+   "name": "x",
+   "scripted": true
+  }
+ ],
+ "terminals": [
+  {
+   "formKey": "19F266:Starfield.esm",
+   "editorId": "TerminalSittingActivatorA01_Desk",
+   "name": "Terminal",
+   "scripted": false
+  }
+ ]
+}

@@ -48,6 +48,8 @@ public static class RecordDumper
         foreach (var o in mod.Outfits) Add(DumpOutfit(o), o);
         foreach (var av in mod.ActorValueInformation) Add(DumpActorValue(av), av); // WP-012
         foreach (var bk in mod.Books) Add(DumpBook(bk), bk);                         // WP-012
+        foreach (var w in mod.Weapons) Add(DumpItem("Weapon", w, w.Name), w);
+        foreach (var a in mod.Ingestibles) Add(DumpItem("Ingestible", a, a.Name), a);
         // WP-006: our interior cells, their placed references (persistent and temporary) and the navmeshes they carry.
         foreach (var b in mod.Cells.Records)
             foreach (var sb in b.SubBlocks)
@@ -312,7 +314,10 @@ public static class RecordDumper
         o["style"] = (tm.Style ?? TerminalMenu.StyleOption.Windows).ToString();
         o["showBodyText"] = (tm.ShowBodyText ?? TerminalMenu.ShowBodyTextOption.Folder).ToString();
         o["buttonStyle"] = Plan.FlagNames(tm.MenuButtonStyle ?? 0);
-        o["bodyTexts"] = new JsonArray((tm.BodyTexts ?? Enumerable.Empty<ITerminalMenuBodyTextGetter>()).Select(b => Text(b.Text)).ToArray());
+        // As planned: a string, or {text, template: true} for a template body text (TPLT; WP-011).
+        o["bodyTexts"] = new JsonArray((tm.BodyTexts ?? Enumerable.Empty<ITerminalMenuBodyTextGetter>()).Select(b => b.UseTemplatedText == true
+            ? (JsonNode)new JsonObject { ["text"] = Text(b.Text), ["template"] = true }
+            : Text(b.Text)).ToArray());
         o["items"] = new JsonArray((tm.MenuItems ?? Enumerable.Empty<ITerminalMenuItemGetter>()).Select(it =>
         {
             (string action, JsonNode? display, JsonNode? submenu) = it.Target switch
@@ -343,6 +348,15 @@ public static class RecordDumper
         var o = Head("Terminal", t);
         o["name"] = Text(t.Name);
         o["menu"] = Link(t.Menu);
+        o["copyFrom"] = null; // planner-only (fields.json verifyFalse)
+        return o;
+    }
+
+    // WP-011: a copy of a vanilla item; only our EditorID and name are ours.
+    static JsonObject DumpItem(string kind, IMajorRecordGetter r, ITranslatedStringGetter? name)
+    {
+        var o = Head(kind, r);
+        o["name"] = Text(name);
         o["copyFrom"] = null; // planner-only (fields.json verifyFalse)
         return o;
     }

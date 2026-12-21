@@ -1,0 +1,28 @@
+{
+ "format": "sktr-records-config/1",
+ "note": "WP-011 throwaway test plugin SkTr_Proto_WP011 (gate G-10, tracker device terminal; leaf-wp-011.2; MASTER-PLAN section 1.1 rule 4: built only on bor, in its own MO2 mod SkTr-Proto-WP011, enabled only for the WP-011 sessions, never shipped): the device items, the hidden terminals in an interior cell of their own, the terminal menus with template items and text tags, the zero-g and capture test cells, and the device quest. FormIDs from the WP-011 block 000C00-000C7F (000C80-000CFF is the auto harness plugin's). Masters: Starfield.esm only.",
+ "plugin": "SkTr_Proto_WP011.esp",
+ "esm": "SkTr_Proto_WP011.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "tests/gates/WP-011/bor/proto/records",
+ "lockFile": "tests/gates/WP-011/bor/proto/formids.lock.json",
+ "outDir": "tools/records/out/proto011",
+ "allowedMasters": {
+  "Starfield.esm": "Full"
+ },
+ "firstFormId": "000C00",
+ "lastFormId": "000C7F",
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {
+  "version": "0.41.0",
+  "package": "Spriggit.Yaml.Starfield",
+  "exportDir": "tools/records/out/proto011/spriggit"
+ },
+ "bor": {
+  "note": "Defaults for Stephen's PC (MASTER-PLAN section 2.11 layout). Override any of them with the matching command-line option or SKTR_* environment variable.",
+  "gameData": "E:\\SkipTracerDev\\Stock Game\\Data",
+  "dotnetRoot": "E:\\SkipTracerDev\\Tools\\dotnet",
+  "spriggitCli": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe"
+ }
+}

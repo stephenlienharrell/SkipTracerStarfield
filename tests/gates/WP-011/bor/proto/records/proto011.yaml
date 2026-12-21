@@ -1,0 +1,190 @@
+# Dev-only record spec for SkTr_Proto_WP011.esm (leaf-wp-011.2; WP-011 gate G-10 "tracker device terminal").
+# MASTER-PLAN section 1.1 rule 4: a throwaway test plugin of a gate WP, built only on bor with
+# tests/gates/WP-011/bor/proto/records.config.json, in its own MO2 mod SkTr-Proto-WP011, enabled only for the WP-011
+# sessions, never in the committed load order or the package; the repo keeps this spec, its lock and the built file's
+# hash. Nothing here is story text: names and texts only say what the test shows (D217: no invented content).
+#
+# What the plugin holds (the device quest's script SkTr_Proto011_Device does the work; see its header):
+#   - two device items, both copies of vanilla items (proto011-items.json, rendered on bor by
+#     tools/gates/wp-011/render-items.mjs from the read-only vanilla lookup): a weapon-type one (hotkeyable from the
+#     favourites wheel) and an aid-type one; using either fires Actor.OnItemEquipped on the player, which the device
+#     quest receives as a remote event and answers by opening the terminal;
+#   - two terminal bases that show the same menus: a copy of the vanilla terminal WP-006 picked (its model) and a
+#     bare terminal with no model (the "hidden terminal" of research/tracker-device-ui.md section 3b);
+#   - SkTr_P011_TermCell: an interior cell of their own that holds one placed ref of each terminal and a home
+#     marker; no door leads there, so it is never loaded while the player is elsewhere (WP-011, final audit RT-29);
+#   - SkTr_P011_ZeroGCell and SkTr_P011_HoldCell: a lit floor each, where the harness sets gravity 0 (zero-g) and
+#     where it plays a capture (controls layer, gear moved to a locker actor, the device given back);
+#   - the menus: a home page whose template items take the dynamic entries (40) and whose template body texts take
+#     the dynamic body texts, with every candidate tag syntax side by side (tags A-D below); a paged list (two pages
+#     of 20, the fallback if one page shows fewer than 40); a dossier page with template body texts;
+#   - ten named factions (the Forms whose names the tags show), two globals (number tags).
+# Template index rule: a template's index is its position in the menu's list (vanilla TestDynamicTerminalScript
+# passes 1..4 as "index of dynamic entries"); every template item here has ID == position, so the index means the
+# same whether the game counts positions or IDs.
+# Tag syntaxes on test (read from vanilla in the bor lookup, leaf-wp-011.2 B3; the screenshots show which render):
+#   A  <0.Name> <1>                  Form array index, as vanilla PlanetTraitTerminalMenuScript's comment writes it
+#   B  <0> <1.Value>                 bare index / .Value
+#   C  <Target.Name> <Token.Name=Target> <Target>        AddTextReplacementData("Target", form) on the terminal ref
+#   D  <Hours> <Token.Value=Hours> <Global=SkTr_P011_G_Hours>   AddTextReplacementValue("Hours", 18) / a global
+# Vanilla FormIDs (never from memory): 19F266 TerminalSittingActivatorA01_Desk (TERM), 042591 AK_Hard_Floor_1x16_01
+# (STAT), 011F23 GenLight1_Shadow (LIGH), 0300E2 (lighting template), all from WP-006's bor lookup
+# (tools/gates/wp-006/cells/picks.json); 00003B XMarker (STAT) as in tests/gates/WP-206/bor/proto/records/proto206.yaml;
+# 00347D HumanRace and 06631A (the crowd NPC template of WP-006's audit probe, plugin/records/wp006-cells.json).
+# Properties in name order (PE-3).
+masters: [Starfield.esm]
+records:
+  - kind: Global
+    editorId: SkTr_P011_G_Num
+    value: 0
+    notes: "number shown by tag <1> of a dynamic entry; set to the entry number before each AddDynamicMenuItem"
+  - kind: Global
+    editorId: SkTr_P011_G_Hours
+    value: 18
+    notes: "number shown by tag D's <Global=SkTr_P011_G_Hours>"
+
+  - {kind: Faction, editorId: SkTr_P011_F00, name: Proto Alpha}
+  - {kind: Faction, editorId: SkTr_P011_F01, name: Proto Bravo}
+  - {kind: Faction, editorId: SkTr_P011_F02, name: Proto Charlie}
+  - {kind: Faction, editorId: SkTr_P011_F03, name: Proto Delta}
+  - {kind: Faction, editorId: SkTr_P011_F04, name: Proto Echo}
+  - {kind: Faction, editorId: SkTr_P011_F05, name: Proto Foxtrot}
+  - {kind: Faction, editorId: SkTr_P011_F06, name: Proto Golf}
+  - {kind: Faction, editorId: SkTr_P011_F07, name: Proto Hotel}
+  - {kind: Faction, editorId: SkTr_P011_F08, name: Proto India}
+  - {kind: Faction, editorId: SkTr_P011_F09, name: Proto Juliet}
+
+  - kind: TerminalMenu
+    editorId: SkTr_P011_TMLM_Home
+    name: TRACKER PROTOTYPE
+    bodyTexts:
+      - "WP-011 test terminal (dev only)."
+      - {text: "Tags A: <0.Name> / <1>", template: true}
+      - {text: "Tags B: <0> / <1.Value>", template: true}
+      - "Tags C: <Target.Name> | <Token.Name=Target> | <Target>"
+      - "Tags D: <Hours> | <Token.Value=Hours> | <Global=SkTr_P011_G_Hours>"
+    items:
+      - {id: 0, text: "A <0.Name> #<1>", flags: [TemplateItem], displayText: "Entry <0.Name>, number <1> (tag A)."}
+      - {id: 1, text: "B <0> #<1.Value>", flags: [TemplateItem], displayText: "Entry <0>, number <1.Value> (tag B)."}
+      - {id: 2, text: "Paged list (2 x 20)", action: submenu, submenu: SkTr_P011_TMLM_Page1}
+      - {id: 3, text: "Dossier page", action: submenu, submenu: SkTr_P011_TMLM_Dossier}
+      - {id: 8, text: "Setup: give me the Frontier", displayText: "Close the terminal: the Frontier becomes your home ship and lands at New Atlantis (session D)."}
+      - {id: 9, text: "End test session", displayText: "The session ends when you close the terminal."}
+
+  - kind: TerminalMenu
+    editorId: SkTr_P011_TMLM_Page1
+    name: PAGE 1 OF 2
+    bodyTexts:
+      - "Entries 1-20."
+    items:
+      - {id: 0, text: "A <0.Name> #<1>", flags: [TemplateItem], displayText: "Entry <0.Name>, number <1>."}
+      - {id: 1, text: "Next page", action: submenu, submenu: SkTr_P011_TMLM_Page2}
+      - {id: 2, text: "Back", action: returnToPrevious}
+
+  - kind: TerminalMenu
+    editorId: SkTr_P011_TMLM_Page2
+    name: PAGE 2 OF 2
+    bodyTexts:
+      - "Entries 21-40."
+    items:
+      - {id: 0, text: "A <0.Name> #<1>", flags: [TemplateItem], displayText: "Entry <0.Name>, number <1>."}
+      - {id: 1, text: "Back", action: returnToPrevious}
+
+  - kind: TerminalMenu
+    editorId: SkTr_P011_TMLM_Dossier
+    name: DOSSIER (TEST)
+    bodyTexts:
+      - "Dossier page with template body texts."
+      - {text: "Name: <0.Name>", template: true}
+      - {text: "Times seen: <1>", template: true}
+    items:
+      - {id: 0, text: "Back", action: returnToPrevious}
+
+  - kind: Terminal
+    editorId: SkTr_P011_TERM_Copy
+    name: Tracker Prototype
+    menu: SkTr_P011_TMLM_Home
+    copyFrom: "19F266:Starfield.esm"
+    notes: "a copy of the vanilla desk terminal (model, sounds, keywords; its scripts dropped)"
+  - kind: Terminal
+    editorId: SkTr_P011_TERM_Bare
+    name: Tracker Prototype
+    menu: SkTr_P011_TMLM_Home
+    notes: "no copyFrom: no model at all (the hidden terminal)"
+
+  - kind: Npc
+    editorId: SkTr_P011_Locker
+    name: Gear Locker (test)
+    race: "00347D:Starfield.esm"
+    template: "06631A:Starfield.esm"
+    useTemplateActors: [AiData, AiPackages, AttackData, BaseData, DefPackList, Factions, Inventory, ModelOrAnimation, SpellList, Stats, Traits]
+    notes: "placed disabled by the capture scenario; holds the player's gear while captured (an actor, because the generator writes no container base)"
+
+  - kind: Cell
+    editorId: SkTr_P011_TermCell
+    name: WP-011 Terminal Cell
+    lightingTemplate: "0300E2:Starfield.esm"
+    refs:
+      - {editorId: SkTr_P011_TermCopyRef, base: SkTr_P011_TERM_Copy, position: [0, 3, 0], rotation: [0, 0, 180], persistent: true}
+      - {editorId: SkTr_P011_TermBareRef, base: SkTr_P011_TERM_Bare, position: [0, -3, 0], rotation: [0, 0, 0], persistent: true}
+      - {editorId: SkTr_P011_TermHome, base: "00003B:Starfield.esm", position: [0, 0, 0], persistent: true}
+      - {editorId: SkTr_P011_TermCell_Floor, base: "042591:Starfield.esm", position: [0, 0, 0]}
+      - {editorId: SkTr_P011_TermCell_Light, base: "011F23:Starfield.esm", position: [0, 0, 4]}
+
+  - kind: Cell
+    editorId: SkTr_P011_ZeroGCell
+    name: WP-011 Zero-G Cell
+    lightingTemplate: "0300E2:Starfield.esm"
+    refs:
+      - {editorId: SkTr_P011_ZeroGMarker, base: "00003B:Starfield.esm", position: [0, 0, 1], persistent: true}
+      - {editorId: SkTr_P011_ZeroG_Floor, base: "042591:Starfield.esm", position: [0, 0, 0]}
+      - {editorId: SkTr_P011_ZeroG_Light, base: "011F23:Starfield.esm", position: [0, 2, 4]}
+
+  - kind: Cell
+    editorId: SkTr_P011_HoldCell
+    name: WP-011 Capture Cell
+    lightingTemplate: "0300E2:Starfield.esm"
+    refs:
+      - {editorId: SkTr_P011_HoldMarker, base: "00003B:Starfield.esm", position: [0, 0, 0.2], persistent: true}
+      - {editorId: SkTr_P011_LockerMarker, base: "00003B:Starfield.esm", position: [0, 4, 0.2], persistent: true}
+      - {editorId: SkTr_P011_Hold_Floor, base: "042591:Starfield.esm", position: [0, 0, 0]}
+      - {editorId: SkTr_P011_Hold_Light, base: "011F23:Starfield.esm", position: [0, 2, 4]}
+
+  - kind: Quest
+    editorId: SkTr_P011_Device
+    name: SkTr WP-011 device (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    scripts:
+      - name: SkTr_Proto011_Device
+        properties:
+          - {name: DeviceAid, type: object, value: SkTr_P011_Device_Aid}
+          - {name: DeviceWeapon, type: object, value: SkTr_P011_Device_Weapon}
+          - {name: EntryCount, type: int, value: 40}
+          - {name: F00, type: object, value: SkTr_P011_F00}
+          - {name: F01, type: object, value: SkTr_P011_F01}
+          - {name: F02, type: object, value: SkTr_P011_F02}
+          - {name: F03, type: object, value: SkTr_P011_F03}
+          - {name: F04, type: object, value: SkTr_P011_F04}
+          - {name: F05, type: object, value: SkTr_P011_F05}
+          - {name: F06, type: object, value: SkTr_P011_F06}
+          - {name: F07, type: object, value: SkTr_P011_F07}
+          - {name: F08, type: object, value: SkTr_P011_F08}
+          - {name: F09, type: object, value: SkTr_P011_F09}
+          - {name: GHours, type: object, value: SkTr_P011_G_Hours}
+          - {name: GNum, type: object, value: SkTr_P011_G_Num}
+          - {name: HoldMarker, type: object, value: SkTr_P011_HoldMarker}
+          - {name: HomeShipQuestId, type: int, value: 95394}
+          - {name: LockerBase, type: object, value: SkTr_P011_Locker}
+          - {name: LockerMarker, type: object, value: SkTr_P011_LockerMarker}
+          - {name: LogName, type: string, value: SkTr_Harness011}
+          - {name: MenuDossier, type: object, value: SkTr_P011_TMLM_Dossier}
+          - {name: MenuHome, type: object, value: SkTr_P011_TMLM_Home}
+          - {name: MenuPage1, type: object, value: SkTr_P011_TMLM_Page1}
+          - {name: MenuPage2, type: object, value: SkTr_P011_TMLM_Page2}
+          - {name: PageSize, type: int, value: 20}
+          - {name: TermBareRef, type: object, value: SkTr_P011_TermBareRef}
+          - {name: TermCopyRef, type: object, value: SkTr_P011_TermCopyRef}
+          - {name: TermHome, type: object, value: SkTr_P011_TermHome}
+          - {name: ZeroGCell, type: object, value: SkTr_P011_ZeroGCell}
+          - {name: ZeroGMarker, type: object, value: SkTr_P011_ZeroGMarker}

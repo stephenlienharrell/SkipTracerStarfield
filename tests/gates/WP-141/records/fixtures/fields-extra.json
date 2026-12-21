@@ -180,6 +180,30 @@
     "navmesh"
    ]
   },
+  "Weapon": {
+   "group": "Weapons (a copy of a vanilla weapon; WP-011)",
+   "fields": [
+    "editorId",
+    "formId",
+    "name",
+    "copyFrom"
+   ],
+   "verifyFalse": [
+    "copyFrom"
+   ]
+  },
+  "Ingestible": {
+   "group": "Ingestibles (a copy of a vanilla aid item; WP-011)",
+   "fields": [
+    "editorId",
+    "formId",
+    "name",
+    "copyFrom"
+   ],
+   "verifyFalse": [
+    "copyFrom"
+   ]
+  },
   "PlacedObject": {
    "group": "Cells (persistent or temporary children of their cell; WP-006)",
    "fields": [

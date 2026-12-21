@@ -59,7 +59,8 @@ has one of everything. Unknown fields are errors, so a typo never silently drops
 | `DialogTopic` | in a quest's `topics`: `editorId`*, `name`, `priority` (50), `category` (Misc), `subtype` (Custom), `subtypeName` (Custom), `flags`, `responses` |
 | `DialogResponses` | in a topic's `responses` (one INFO each): `editorId`*, `lines`* [text, or {`text`*, `wemFile`, `emotion`, `scriptNotes`}], `prompt`, `speaker`, `conditions`, `setStageOnBegin`, `setStageOnEnd` |
 | `Npc` | `name`, `shortName`, `flags`, `factions` [{`faction`*, `rank`}], `keywords`, `voice`, and either `template`* (an NPC or a `LeveledNpc`, ours or vanilla) + `race`* (+ `useTemplateActors`, default all) or `copyFrom`* (needs game data; null fields keep the source's values) |
-| `TerminalMenu` | `name`, `style`, `showBodyText`, `buttonStyle`, `bodyTexts`, `items` [{`id`, `text`*, `shortText`, `flags`, `action` displayText/submenu/returnToPrevious/returnToDesktop/forceRedraw, `displayText`, `submenu`}] |
+| `TerminalMenu` | `name`, `style`, `showBodyText`, `buttonStyle`, `bodyTexts` [text, or {`text`*, `template` (true: a template body text that `AddDynamicBodyTextItem` fills, the 1-byte TPLT subrecord; WP-011)}], `items` [{`id`, `text`*, `shortText`, `flags` (`TemplateItem`: a template for `AddDynamicMenuItem`), `action` displayText/submenu/returnToPrevious/returnToDesktop/forceRedraw, `displayText`, `submenu`}] |
+| `Weapon`, `Ingestible` | a copy of one vanilla item (WP-011): `name`*, `copyFrom`* (`XXXXXX:Starfield.esm` of that kind; needs game data); the copy keeps the source's model, data and effects, drops its scripts and gets our name; `notes`. Scripts, keywords, effects, value and weight are refused (E_UNSUPPORTED) |
 | `Terminal` | `name`, `menu`*, `copyFrom` (a vanilla terminal `XXXXXX:Starfield.esm`: keeps its model, sounds and keywords; needs game data) |
 | `LeveledNpc` | `entries`* [{`reference`* (our `Npc`/`LeveledNpc` by EditorID or a vanilla NPC or list by FormKey), `level` (1), `count` (1), `chanceNone` (0-100, 0)}], `chanceNone` (0-100, 0.0), `maxCount` (0), `flags` (LeveledNpc.Flag) (WP-044) |
 | `Outfit` | `items`* [vanilla ARMO or LVLI FormKeys; the generator writes no armour or leveled item records, so an EditorID is refused] (WP-044) |
@@ -156,4 +157,10 @@ but its playback from our own voice folder is still to be shown in game (leaf 14
   `MediumEncodingTests`: the `.esm` has own records FD01xxxx, changes only flags and own FormIDs, reads back equal to
   the plan, and Mutagen still has the medium list the build registers in; a lost VMAD property is caught; fragment shape as in P5; `AliasLayoutTests`: the written bytes hold the vanilla alias layout, the probe layouts lack what they name, the layout reads back equal to the plan; `ScriptAliasPropertyTests`: alias properties carry their alias ID, object properties -1, both read back equal to the plan), and writes
   `tests/gates/WP-141/records/evidence/dotnet-test.json` bound to the C# source hash.
+- `ItemTerminalTests` (WP-011): the Weapon and Ingestible copies (our name, no scripts, refused without game data),
+  template items and template body texts in the written bytes, and the `vanilla` lookup on a written test master.
+- Vanilla lookup (WP-011, read-only): `dotnet run --project tools/records/SkTrRecords -c Release -- vanilla --data
+  <game Data> --out <file> [--plugin Starfield.esm] [--max-menus N]` lists the terminal menus that use template items
+  or text tags (their texts), the weapons, aid items and terminals by EditorID; prints `VANILLA OK ...`. Its report
+  holds game text: keep it out of git (WP-011 keeps it in `E:\SkipTracerDev\scratch\WP011\`).
 - Gates: `tests/gates/WP-141/leaf-wp-141.3.md` (scripts in `tools/gates/wp-141/records/`).

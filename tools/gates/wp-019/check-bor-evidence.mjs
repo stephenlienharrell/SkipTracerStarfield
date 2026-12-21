@@ -53,9 +53,10 @@ if (flags["--build"]) {
 } else if (flags["--session"]) {
   const ex = read("session/exit.txt"), log = read("session/SkTr_Harness019.user.log"), con = read("run-console.txt");
   if (!/^EXIT_REASON=SELF\s*$/m.test(ex)) fails.push(`exit.txt: ${(/EXIT_REASON=\S*/.exec(ex) || ["no EXIT_REASON"])[0]}`);
-  const d = /SKTR\|DONE\|H019\|(.*)$/m.exec(log);
+  // log tokens without regard to case: the game logs a literal in the case it first met ("yes" may print Yes, bor b22)
+  const d = /SKTR\|DONE\|H019\|(.*)$/im.exec(log);
   if (!d) fails.push("no DONE line in the user log");
-  if (d && flags["--pcm"] && kv(d[1]).pcm !== "yes") fails.push("the PCM test plugin was not loaded (DONE pcm=no)");
+  if (d && flags["--pcm"] && !/^yes$/i.test(kv(d[1]).pcm || "")) fails.push("the PCM test plugin was not loaded (DONE pcm=no)");
   if (!/^EXIT=0\s*$/m.test(con)) fails.push(`run-console.txt: ${(/^EXIT=\S*/m.exec(con) || ["no EXIT"])[0]} (0 = DONE, self quit, restore equal, overwrite empty)`);
   const pap = read("session/papyrus-sktr-lines.log");
   const errs = pap.split(/\r?\n/).filter((l) => /SkTr_Proto019/.test(l) && /\berror\b/i.test(l));

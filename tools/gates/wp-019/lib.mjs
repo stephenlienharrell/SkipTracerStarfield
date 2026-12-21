@@ -36,17 +36,22 @@ export const kv = (s) => Object.fromEntries([...String(s).matchAll(/(\w+)=(\S*)/
 export const isTrue = (v) => typeof v === "string" && /^(true|yes)$/i.test(v);
 
 // ---- the harness user log (SkTr_Harness019) ----
+// The game logs a string literal in the case it first met anywhere in the Papyrus VM ("ref" printed as "Ref", bor b22,
+// WP-016/WP-018): topics, keys and word values (any with a letter outside a-f) are read in lower case; FormIDs and
+// numbers stay as printed.
+const word = (v) => (/[g-z_]/i.test(v) ? v.toLowerCase() : v);
+const logKv = (s) => Object.fromEntries(Object.entries(kv(s)).map(([k, v]) => [k.toLowerCase(), word(v)]));
 export function parseLog(text) {
   const ev = { start: false, ready: null, env: null, waits: 0, cruise: null, hold: null, exits: [], arrival: null,
     arrivalEnd: null, restore: null, reentry: null, locs: [], overlayEnd: null, overlays: [], unloads: 0, done: null };
   for (const line of String(text).split(/\r?\n/)) {
-    if (/SKTR\|H019\|START\b/.test(line)) ev.start = true;
-    const d = /SKTR\|DONE\|H019\|(.*)$/.exec(line);
-    if (d) { ev.done = kv(d[1]); continue; }
-    const m = /SKTR\|H019\|(\w+)\|(.*)$/.exec(line);
+    if (/SKTR\|H019\|START\b/i.test(line)) ev.start = true;
+    const d = /SKTR\|DONE\|H019\|(.*)$/i.exec(line);
+    if (d) { ev.done = logKv(d[1]); continue; }
+    const m = /SKTR\|H019\|(\w+)\|(.*)$/i.exec(line);
     if (!m) continue;
-    const f = kv(m[2]);
-    switch (m[1]) {
+    const f = logKv(m[2]);
+    switch (m[1].toLowerCase()) {
       case "ready": ev.ready = f; break;
       case "env": ev.env = f; break;
       case "wait": ev.waits++; break;
@@ -58,8 +63,8 @@ export function parseLog(text) {
       case "reentry": ev.reentry = f; break;
       case "loc": ev.locs.push(f); break;
       case "overlay":
-        if (/^loaded\b/.test(m[2])) ev.overlays.push(f);
-        else if (/^unloaded\b/.test(m[2])) ev.unloads++;
+        if (/^loaded\b/i.test(m[2])) ev.overlays.push(f);
+        else if (/^unloaded\b/i.test(m[2])) ev.unloads++;
         else ev.overlayEnd = f;
         break;
       default: break;

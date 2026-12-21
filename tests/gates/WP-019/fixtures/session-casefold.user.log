@@ -1,0 +1,21 @@
+[12/20/2026 - 09:00:00PM] SKTR|H019|START when=Start
+[12/20/2026 - 09:00:00PM] SKTR|H019|READY|p3d=True waited=2.5
+[12/20/2026 - 09:00:00PM] SKTR|H019|ENV|controls=True active=False ship=[SpaceshipReference <PlayerShip (00012345)>] in_space=False pcm=True
+[12/20/2026 - 09:00:00PM] SKTR|H019|WAIT|active=False t=30.000000
+[12/20/2026 - 09:00:00PM] SKTR|H019|CRUISE|seen=Yes waited=74.5 ship=[SpaceshipReference <PlayerShip (00012345)>] loc=[Location <Jemison Orbit (0001ABCD)>]
+[12/20/2026 - 09:00:00PM] SKTR|H019|HOLD|active=True held=5.000000
+[12/20/2026 - 09:00:00PM] SKTR|H019|EXIT|method=Layer exited=Yes after=0.4 controls=False in_space=True
+[12/20/2026 - 09:00:00PM] SKTR|H019|ARRIVAL|base=[SpaceshipBase <(00056789)>] placed=[SpaceshipReference <(FF00A001)>] jumped=True enabled=True dist=301.2 active=False
+[12/20/2026 - 09:00:00PM] SKTR|H019|ARRIVAL|removed=Yes deleted=Yes
+[12/20/2026 - 09:00:00PM] SKTR|H019|RESTORE|controls=True layer=Deleted
+[12/20/2026 - 09:00:00PM] SKTR|H019|REENTRY|active=Yes waited=22.0
+[12/20/2026 - 09:00:00PM] SKTR|H019|LOC|n=1 old=[Location <Jemison Orbit (0001ABCD)>] new=[Location <Site 0 (00020000)>] in_space=False planet=[Planet <Jemison (0000AAAA)>] landing=Yes
+[12/20/2026 - 09:00:00PM] SKTR|H019|LOC|n=2 old=[Location <Site 0 (00020000)>] new=[Location <Jemison Orbit (0001ABCD)>] in_space=True planet=[Planet <Jemison (0000AAAA)>] landing=No
+[12/20/2026 - 09:00:00PM] SKTR|H019|LOC|n=3 old=[Location <Jemison Orbit (0001ABCD)>] new=[Location <Site 1 (00020001)>] in_space=False planet=[Planet <Jemison (0000AAAA)>] landing=Yes
+[12/20/2026 - 09:00:00PM] SKTR|H019|OVERLAY|Loaded ref=[SkTr_Proto019_OverlayProbe < (FE001801)>] loc=[Location <SkTr Overlay (FE001802)>] overlay_kw=True test_kw=True planet=[Planet <Jemison (0000AAAA)>] dist=85.4
+[12/20/2026 - 09:00:00PM] SKTR|H019|OVERLAY|unloaded ref=[SkTr_Proto019_OverlayProbe < (FE001801)>]
+[12/20/2026 - 09:00:00PM] SKTR|H019|LOC|n=4 old=[Location <Site 1 (00020001)>] new=[Location <Jemison Orbit (0001ABCD)>] in_space=True planet=[Planet <Jemison (0000AAAA)>] landing=No
+[12/20/2026 - 09:00:00PM] SKTR|H019|LOC|n=5 old=[Location <Jemison Orbit (0001ABCD)>] new=[Location <Site 2 (00020002)>] in_space=False planet=[Planet <Jemison (0000AAAA)>] landing=Yes
+[12/20/2026 - 09:00:00PM] SKTR|H019|LOC|n=6 old=[Location <Site 2 (00020002)>] new=[Location <Jemison Orbit (0001ABCD)>] in_space=True planet=[Planet <Jemison (0000AAAA)>] landing=No
+[12/20/2026 - 09:00:00PM] SKTR|H019|OVERLAY|plugin=Yes landings=3 waited=600.0
+[12/20/2026 - 09:00:00PM] SKTR|DONE|H019|cruise=Yes exit=Layer arrival=Yes reentry=Yes landings=3 pcm=Yes

@@ -1,0 +1,69 @@
+== apply
+COMMAND=E:\SkipTracerDev\wt-wp012\.venv\Scripts\python.exe E:\SkipTracerDev\wt-wp012\tools\records\sktr_records.py --config E:\SkipTracerDev\wt-wp012\tests\gates\WP-012\bor\proto\records.config.json build --frozen --specs E:\SkipTracerDev\scratch\WP012\variants\apply\spec --out E:\SkipTracerDev\scratch\WP012\variants\apply\out
+EXIT=0
+PLAN OK records=39 masters=Starfield.esm lockChanged=false ActorValue=2 Book=1 Cell=1 DialogResponses=1 DialogTopic=1 Global=1 Keyword=1 Message=3 Npc=2 Outfit=1 PlacedNpc=12 PlacedObject=5 Quest=6 Terminal=1 TerminalMenu=1
+WRITE OK E:\SkipTracerDev\scratch\WP012\variants\apply\out\SkTr_Proto_WP012.esp records=39 bytes=11489
+DUMP OK E:\SkipTracerDev\scratch\WP012\variants\apply\out\dump.json records=39
+VERIFY OK records=39
+ESM OK E:\SkipTracerDev\scratch\WP012\variants\apply\out\SkTr_Proto_WP012.esm records=39 own=39 ownPrefix=FD00 bytes=11489
+REENCODE OK {"records": 39, "own": 39, "ownPrefix": "FD00xxxx", "reencodedHeaders": 39, "reencodedGroupLabels": 5, "reencodedFieldIds": 96, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP012\variants\apply\out\dump-esm.json records=39
+VERIFY OK records=39
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 62, "nextObjectId": 3367}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP012\variants\apply\out\SkTr_Proto_WP012.esm
+
+== reload
+COMMAND=E:\SkipTracerDev\wt-wp012\.venv\Scripts\python.exe E:\SkipTracerDev\wt-wp012\tools\records\sktr_records.py --config E:\SkipTracerDev\wt-wp012\tests\gates\WP-012\bor\proto\records.config.json build --frozen --specs E:\SkipTracerDev\scratch\WP012\variants\reload\spec --out E:\SkipTracerDev\scratch\WP012\variants\reload\out
+EXIT=0
+PLAN OK records=39 masters=Starfield.esm lockChanged=false ActorValue=2 Book=1 Cell=1 DialogResponses=1 DialogTopic=1 Global=1 Keyword=1 Message=3 Npc=2 Outfit=1 PlacedNpc=12 PlacedObject=5 Quest=6 Terminal=1 TerminalMenu=1
+WRITE OK E:\SkipTracerDev\scratch\WP012\variants\reload\out\SkTr_Proto_WP012.esp records=39 bytes=11490
+DUMP OK E:\SkipTracerDev\scratch\WP012\variants\reload\out\dump.json records=39
+VERIFY OK records=39
+ESM OK E:\SkipTracerDev\scratch\WP012\variants\reload\out\SkTr_Proto_WP012.esm records=39 own=39 ownPrefix=FD00 bytes=11490
+REENCODE OK {"records": 39, "own": 39, "ownPrefix": "FD00xxxx", "reencodedHeaders": 39, "reencodedGroupLabels": 5, "reencodedFieldIds": 96, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP012\variants\reload\out\dump-esm.json records=39
+VERIFY OK records=39
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 62, "nextObjectId": 3367}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP012\variants\reload\out\SkTr_Proto_WP012.esm
+
+== aged
+COMMAND=E:\SkipTracerDev\wt-wp012\.venv\Scripts\python.exe E:\SkipTracerDev\wt-wp012\tools\records\sktr_records.py --config E:\SkipTracerDev\wt-wp012\tests\gates\WP-012\bor\proto\records.config.json build --frozen --specs E:\SkipTracerDev\scratch\WP012\variants\aged\spec --out E:\SkipTracerDev\scratch\WP012\variants\aged\out
+EXIT=0
+PLAN OK records=39 masters=Starfield.esm lockChanged=false ActorValue=2 Book=1 Cell=1 DialogResponses=1 DialogTopic=1 Global=1 Keyword=1 Message=3 Npc=2 Outfit=1 PlacedNpc=12 PlacedObject=5 Quest=6 Terminal=1 TerminalMenu=1
+WRITE OK E:\SkipTracerDev\scratch\WP012\variants\aged\out\SkTr_Proto_WP012.esp records=39 bytes=11474
+DUMP OK E:\SkipTracerDev\scratch\WP012\variants\aged\out\dump.json records=39
+VERIFY OK records=39
+ESM OK E:\SkipTracerDev\scratch\WP012\variants\aged\out\SkTr_Proto_WP012.esm records=39 own=39 ownPrefix=FD00 bytes=11474
+REENCODE OK {"records": 39, "own": 39, "ownPrefix": "FD00xxxx", "reencodedHeaders": 39, "reencodedGroupLabels": 5, "reencodedFieldIds": 96, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP012\variants\aged\out\dump-esm.json records=39
+VERIFY OK records=39
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 62, "nextObjectId": 3367}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP012\variants\aged\out\SkTr_Proto_WP012.esm
+
+== aliasv2
+COMMAND=E:\SkipTracerDev\wt-wp012\.venv\Scripts\python.exe E:\SkipTracerDev\wt-wp012\tools\records\sktr_records.py --config E:\SkipTracerDev\wt-wp012\tests\gates\WP-012\bor\proto\records.config.json build --frozen --specs E:\SkipTracerDev\scratch\WP012\variants\aliasv2\spec --out E:\SkipTracerDev\scratch\WP012\variants\aliasv2\out
+EXIT=0
+PLAN OK records=39 masters=Starfield.esm lockChanged=false ActorValue=2 Book=1 Cell=1 DialogResponses=1 DialogTopic=1 Global=1 Keyword=1 Message=3 Npc=2 Outfit=1 PlacedNpc=12 PlacedObject=5 Quest=6 Terminal=1 TerminalMenu=1
+WRITE OK E:\SkipTracerDev\scratch\WP012\variants\aliasv2\out\SkTr_Proto_WP012.esp records=39 bytes=11553
+DUMP OK E:\SkipTracerDev\scratch\WP012\variants\aliasv2\out\dump.json records=39
+VERIFY OK records=39
+ESM OK E:\SkipTracerDev\scratch\WP012\variants\aliasv2\out\SkTr_Proto_WP012.esm records=39 own=39 ownPrefix=FD00 bytes=11553
+REENCODE OK {"records": 39, "own": 39, "ownPrefix": "FD00xxxx", "reencodedHeaders": 39, "reencodedGroupLabels": 5, "reencodedFieldIds": 97, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP012\variants\aliasv2\out\dump-esm.json records=39
+VERIFY OK records=39
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 62, "nextObjectId": 3367}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP012\variants\aliasv2\out\SkTr_Proto_WP012.esm
+
+== eyes
+COMMAND=E:\SkipTracerDev\wt-wp012\.venv\Scripts\python.exe E:\SkipTracerDev\wt-wp012\tools\records\sktr_records.py --config E:\SkipTracerDev\wt-wp012\tests\gates\WP-012\bor\proto\records.config.json build --frozen --specs E:\SkipTracerDev\scratch\WP012\variants\eyes\spec --out E:\SkipTracerDev\scratch\WP012\variants\eyes\out
+EXIT=0
+PLAN OK records=39 masters=Starfield.esm lockChanged=false ActorValue=2 Book=1 Cell=1 DialogResponses=1 DialogTopic=1 Global=1 Keyword=1 Message=3 Npc=2 Outfit=1 PlacedNpc=12 PlacedObject=5 Quest=6 Terminal=1 TerminalMenu=1
+WRITE OK E:\SkipTracerDev\scratch\WP012\variants\eyes\out\SkTr_Proto_WP012.esp records=39 bytes=11474
+DUMP OK E:\SkipTracerDev\scratch\WP012\variants\eyes\out\dump.json records=39
+VERIFY OK records=39
+ESM OK E:\SkipTracerDev\scratch\WP012\variants\eyes\out\SkTr_Proto_WP012.esm records=39 own=39 ownPrefix=FD00 bytes=11474
+REENCODE OK {"records": 39, "own": 39, "ownPrefix": "FD00xxxx", "reencodedHeaders": 39, "reencodedGroupLabels": 5, "reencodedFieldIds": 96, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP012\variants\eyes\out\dump-esm.json records=39
+VERIFY OK records=39
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 62, "nextObjectId": 3367}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP012\variants\eyes\out\SkTr_Proto_WP012.esm

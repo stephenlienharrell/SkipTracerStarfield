@@ -1,0 +1,62 @@
+{
+ "sessions": {
+  "aged": {
+   "bat": [
+    "load SkTr012_aged"
+   ],
+   "exit": 0,
+   "exit_reason": "SELF",
+   "finished_utc": "2026-12-21T17:12:46Z",
+   "mode": "AGED",
+   "outcome": "DONE_SELF",
+   "shots": 2,
+   "started_utc": "2026-12-21T17:11:03Z",
+   "variant": "v1",
+   "variant_sha256": "feade842f708d214458573f1554990c33cec3b8221b9b04931fbae4f8ca054de"
+  },
+  "aliasv2": {
+   "bat": [
+    "load SkTr012_apply"
+   ],
+   "exit": 0,
+   "exit_reason": "SELF",
+   "finished_utc": "2026-12-21T17:13:44Z",
+   "mode": "ALIASV2",
+   "outcome": "DONE_SELF",
+   "shots": 0,
+   "started_utc": "2026-12-21T17:12:46Z",
+   "variant": "v2",
+   "variant_sha256": "645ef8e391cfb69639306be82d8d9efa93697ad6fa3e7443cab9f97e3f0c0364"
+  },
+  "apply": {
+   "bat": [
+    "coc NewAtlantisSpaceport"
+   ],
+   "exit": 0,
+   "exit_reason": "SELF",
+   "finished_utc": "2026-12-21T17:09:35Z",
+   "mode": "APPLY",
+   "outcome": "DONE_SELF",
+   "save_stem": "SkTr012_apply",
+   "shots": 2,
+   "started_utc": "2026-12-21T17:06:30Z",
+   "variant": "v1",
+   "variant_sha256": "b8f7db10aa09034923bacfeb3f7891a11f04b5ae93acc54b793dca2a9b9ce891"
+  },
+  "reload": {
+   "bat": [
+    "load SkTr012_apply"
+   ],
+   "exit": 0,
+   "exit_reason": "SELF",
+   "finished_utc": "2026-12-21T17:11:03Z",
+   "mode": "RELOAD",
+   "outcome": "DONE_SELF",
+   "save_stem": "SkTr012_aged",
+   "shots": 1,
+   "started_utc": "2026-12-21T17:09:35Z",
+   "variant": "v1",
+   "variant_sha256": "2aeaab554d00d795f6ea4527c792bf1a6494a81c5b65bcbc9471dce914b4d974"
+  }
+ }
+}

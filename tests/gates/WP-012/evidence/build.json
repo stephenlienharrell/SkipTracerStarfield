@@ -1,0 +1,36 @@
+{
+ "format": "sktr-wp012-build/1",
+ "recorded_utc": "2026-12-21T15:14:16Z",
+ "variants": {
+  "aged": {
+   "exit": 0,
+   "mode": "AGED",
+   "sha256": "feade842f708d214458573f1554990c33cec3b8221b9b04931fbae4f8ca054de",
+   "variant": "v1"
+  },
+  "aliasv2": {
+   "exit": 0,
+   "mode": "ALIASV2",
+   "sha256": "645ef8e391cfb69639306be82d8d9efa93697ad6fa3e7443cab9f97e3f0c0364",
+   "variant": "v2"
+  },
+  "apply": {
+   "exit": 0,
+   "mode": "APPLY",
+   "sha256": "b8f7db10aa09034923bacfeb3f7891a11f04b5ae93acc54b793dca2a9b9ce891",
+   "variant": "v1"
+  },
+  "eyes": {
+   "exit": 0,
+   "mode": "EYES",
+   "sha256": "4cfcbd44f4d0e9d12332eef1aa173ba3a22b016bcc1062139c92d74408b79df4",
+   "variant": "v1"
+  },
+  "reload": {
+   "exit": 0,
+   "mode": "RELOAD",
+   "sha256": "2aeaab554d00d795f6ea4527c792bf1a6494a81c5b65bcbc9471dce914b4d974",
+   "variant": "v1"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+[11:10:20] SkTr_Harness012 log opened (PC-64)
+[11:10:20] SKTR|H012|START session=Reload mode=Reload when=load save=SkTr012_aged
+[11:10:25] SKTR|H012|3d|PASS waited=0.000000
+[11:10:26] SKTR|H012|REC|read|tag=reload-parked who=A av_plain=0.000000 av_copy=0.000000 kw=true suit=true slates=3 dead=false disabled=true dist_hold=0 loaded=false
+[11:10:26] SKTR|H012|REC|read|tag=reload-parked who=B av_plain=0.000000 av_copy=0.000000 kw=false suit=true slates=0 dead=true disabled=true dist_hold=0 loaded=false
+[11:10:28] SKTR|H012|NOTE run of session Apply resumed from the save and ended (now Reload)
+[11:10:29] SKTR|H012|REC|read|tag=reload-front who=A av_plain=7.000000 av_copy=11.000000 kw=true suit=true slates=3 dead=false disabled=false dist_hold=-2147483648 loaded=true
+[11:10:29] SKTR|H012|shot|name=reload-front-A
+[11:10:47] SKTR|H012|REC|days|tag=reload before=0.355791 after=31.346266 passed=30.990475
+[11:10:47] SKTR|H012|REC|read|tag=reload-aged-parked who=A av_plain=0.000000 av_copy=0.000000 kw=true suit=true slates=3 dead=false disabled=true dist_hold=0 loaded=false
+[11:10:48] SKTR|H012|REC|read|tag=reload-aged-parked who=B av_plain=0.000000 av_copy=0.000000 kw=false suit=true slates=0 dead=true disabled=true dist_hold=0 loaded=false
+[11:10:56] SKTR|H012|NOTE save requested name=SkTr012_aged
+[11:10:56] SKTR|DONE|H012|session=reload mode=Reload pass=1 fail=0

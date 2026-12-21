@@ -1,0 +1,8 @@
+[11:13:31] SkTr_Harness012 log opened (PC-64)
+[11:13:31] SKTR|H012|START session=ALIASV2 mode=ALIASV2 when=load save=
+[11:13:37] SKTR|H012|3d|PASS waited=0.000000
+[11:13:37] SKTR|H012|REC|fill|tag=v2-old-alias running=true alias=0 has_alias=true filled=true match=true dead=false
+[11:13:37] SKTR|H012|REC|fill|tag=v2-added-on-load running=true alias=1 has_alias=true filled=false match=false dead=false
+[11:13:38] SKTR|H012|REC|fill|tag=v2-added-by-script running=true alias=1 has_alias=true filled=true match=true dead=false
+[11:13:38] SKTR|DONE|H012|session=aliasv2 mode=ALIASV2 pass=1 fail=0
+[11:13:40] SKTR|H012|NOTE run of session Apply resumed from the save and ended (now ALIASV2)

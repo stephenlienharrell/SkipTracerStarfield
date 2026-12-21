@@ -1,0 +1,15 @@
+[11:11:49] SkTr_Harness012 log opened (PC-64)
+[11:11:49] SKTR|H012|START session=AGED mode=AGED when=load save=
+[11:11:54] SKTR|H012|3d|PASS waited=0.000000
+[11:11:54] SKTR|H012|REC|days|tag=aged game_days=31.347239
+[11:11:55] SKTR|H012|REC|read|tag=aged-parked who=A av_plain=0.000000 av_copy=0.000000 kw=true suit=true slates=3 dead=false disabled=true dist_hold=0 loaded=false
+[11:11:55] SKTR|H012|REC|read|tag=aged-parked who=B av_plain=0.000000 av_copy=0.000000 kw=false suit=true slates=0 dead=true disabled=true dist_hold=0 loaded=false
+[11:11:58] SKTR|H012|NOTE run of session Reload resumed from the save and ended (now AGED)
+[11:12:04] SKTR|H012|REC|visit|tag=aged cell=[Cell <SkTr_P012_HoldCell (FD080D0D)>] hold_cell=[Cell <SkTr_P012_HoldCell (FD080D0D)>] in_hold=true
+[11:12:04] SKTR|H012|REC|read|tag=aged-in-hold who=A av_plain=0.000000 av_copy=0.000000 kw=true suit=true slates=3 dead=false disabled=true dist_hold=0 loaded=false
+[11:12:04] SKTR|H012|REC|read|tag=aged-in-hold who=B av_plain=0.000000 av_copy=0.000000 kw=false suit=true slates=0 dead=true disabled=true dist_hold=0 loaded=false
+[11:12:04] SKTR|H012|shot|name=aged-in-hold
+[11:12:32] SKTR|H012|REC|read|tag=aged-front who=A av_plain=7.000000 av_copy=11.000000 kw=true suit=true slates=3 dead=false disabled=false dist_hold=-2147483648 loaded=true
+[11:12:33] SKTR|H012|REC|read|tag=aged-front who=B av_plain=0.000000 av_copy=0.000000 kw=false suit=true slates=0 dead=true disabled=false dist_hold=-2147483648 loaded=true
+[11:12:33] SKTR|H012|shot|name=aged-front-AB
+[11:12:39] SKTR|DONE|H012|session=aged mode=AGED pass=1 fail=0

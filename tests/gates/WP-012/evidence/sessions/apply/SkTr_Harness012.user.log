@@ -1,0 +1,41 @@
+[11:07:17] SkTr_Harness012 log opened (PC-64)
+[11:07:17] SKTR|H012|START session=Apply mode=Apply when=Start save=SkTr012_apply
+[11:07:22] SKTR|H012|3d|PASS waited=0.000000
+[11:07:22] SKTR|H012|REC|array-new|n=64 none=False len=64 last=7
+[11:07:22] SKTR|H012|REC|array-new|n=128 none=False len=128 last=7
+[11:07:22] SKTR|H012|REC|array-new|n=129 none=False len=128 last=7
+[11:07:22] SKTR|H012|REC|array-new|n=256 none=False len=128 last=7
+[11:07:22] SKTR|H012|REC|array-new|n=1000 none=False len=128 last=7
+[11:07:22] SKTR|H012|REC|array-new|n=0 none=True len=0
+[11:07:23] SKTR|H012|REC|array-add|adds=300 len=128 last=127
+[11:07:23] SKTR|H012|REC|struct-array|rows=40
+[11:07:23] SKTR|H012|REC|struct-row|at=first index=0 label=row0 weight=0.000000 flag=true who_set=true
+[11:07:23] SKTR|H012|REC|struct-row|at=last index=39 label=row39 weight=19.500000 flag=false who_set=true
+[11:07:23] SKTR|H012|REC|addspell|called=True returned=false
+[11:07:23] SKTR|H012|REC|fill|tag=sge-flags running=true alias=0 has_alias=true filled=true match=true dead=false
+[11:07:23] SKTR|H012|REC|fill|tag=sge-noflags running=true alias=0 has_alias=true filled=true match=true dead=false
+[11:07:24] SKTR|H012|REC|fill|tag=dead-flags running=true alias=0 has_alias=true filled=true match=true dead=false
+[11:07:25] SKTR|H012|REC|fill|tag=dead-noflags running=true alias=0 has_alias=true filled=true match=true dead=false
+[11:07:35] SKTR|H012|REC|kill|round=1 spawned=20 loaded=20 dead=20 guarded=20 raw=7 waited=4.000000
+[11:07:46] SKTR|H012|REC|kill|round=2 spawned=20 loaded=20 dead=20 guarded=20 raw=7 waited=4.000000
+[11:07:57] SKTR|H012|REC|kill|round=3 spawned=20 loaded=20 dead=20 guarded=20 raw=7 waited=4.000000
+[11:08:07] SKTR|H012|REC|kill|round=4 spawned=20 loaded=20 dead=20 guarded=20 raw=7 waited=4.000000
+[11:08:18] SKTR|H012|REC|kill|round=5 spawned=20 loaded=20 dead=20 guarded=20 raw=7 waited=4.000000
+[11:08:18] SKTR|H012|REC|read|tag=apply-before who=A av_plain=0.000000 av_copy=0.000000 kw=false suit=false slates=0 dead=false disabled=false dist_hold=-2147483648 loaded=true
+[11:08:22] SKTR|H012|REC|read|tag=apply-after who=A av_plain=7.000000 av_copy=11.000000 kw=true suit=true slates=3 dead=false disabled=false dist_hold=-2147483648 loaded=true
+[11:08:22] SKTR|H012|shot|name=apply-front-A
+[11:08:32] SKTR|H012|REC|read|tag=apply-killed who=B av_plain=0.000000 av_copy=0.000000 kw=false suit=true slates=0 dead=true disabled=false dist_hold=-2147483648 loaded=true
+[11:08:34] SKTR|H012|REC|read|tag=reset-before who=R av_plain=5.000000 av_copy=0.000000 kw=true suit=true slates=2 dead=false disabled=false dist_hold=-2147483648 loaded=true
+[11:08:39] SKTR|H012|REC|read|tag=reset-after who=R av_plain=5.000000 av_copy=0.000000 kw=true suit=true slates=0 dead=false disabled=false dist_hold=50 loaded=false
+[11:08:39] SKTR|H012|REC|reset-pos|who=R back_home=true disabled=false
+[11:08:42] SKTR|H012|REC|read|tag=reset-dead-before who=RD av_plain=0.000000 av_copy=0.000000 kw=false suit=true slates=0 dead=true disabled=false dist_hold=-2147483648 loaded=true
+[11:08:46] SKTR|H012|REC|read|tag=reset-dead-after who=RD av_plain=0.000000 av_copy=0.000000 kw=false suit=true slates=0 dead=false disabled=false dist_hold=100 loaded=false
+[11:08:56] SKTR|H012|REC|visit|tag=apply cell=[Cell <SkTr_P012_HoldCell (FD080D0D)>] hold_cell=[Cell <SkTr_P012_HoldCell (FD080D0D)>] in_hold=true
+[11:08:56] SKTR|H012|REC|read|tag=apply-in-hold who=A av_plain=0.000000 av_copy=0.000000 kw=true suit=true slates=3 dead=false disabled=true dist_hold=0 loaded=false
+[11:08:56] SKTR|H012|REC|read|tag=apply-in-hold who=B av_plain=0.000000 av_copy=0.000000 kw=false suit=true slates=0 dead=true disabled=true dist_hold=0 loaded=false
+[11:08:56] SKTR|H012|shot|name=apply-in-hold
+[11:09:21] SKTR|H012|REC|read|tag=apply-parked who=A av_plain=0.000000 av_copy=0.000000 kw=true suit=true slates=3 dead=false disabled=true dist_hold=0 loaded=false
+[11:09:21] SKTR|H012|REC|read|tag=apply-parked who=B av_plain=0.000000 av_copy=0.000000 kw=false suit=true slates=0 dead=true disabled=true dist_hold=0 loaded=false
+[11:09:21] SKTR|H012|REC|days|tag=apply game_days=0.353139
+[11:09:29] SKTR|H012|NOTE save requested name=SkTr012_apply
+[11:09:29] SKTR|DONE|H012|session=apply mode=Apply pass=1 fail=0

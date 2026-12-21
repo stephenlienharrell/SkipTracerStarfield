@@ -1,7 +1,7 @@
 # WP-011 Gate G-10 (tracker device terminal): gate-results entry (draft part)
 
-Part for `docs/gate-results.md` (the orchestrator merges it). Status: **cloud leaf done (leaf-wp-011.1); answer
-pending the bor run (leaf-wp-011.2, docs/parts/WP-011/bor-run.md).**
+Part for `docs/gate-results.md` (the orchestrator merges it). Status: **cloud leaf done (leaf-wp-011.1: ALL MET
+34/34, reverified 2026-12-21); answer pending the bor run (leaf-wp-011.2, docs/parts/WP-011/bor-run.md).**
 
 - Question: does an item the player carries open a hidden terminal (its ref in another, unloaded interior cell) on
   foot in a city, in combat, in the pilot seat, in zero-g, while captured and aboard another ship; do 40 dynamic

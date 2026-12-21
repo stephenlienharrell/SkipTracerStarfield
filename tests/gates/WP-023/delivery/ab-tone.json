@@ -1,0 +1,149 @@
+{
+ "format": "sktr-wp023-ab-tone/1",
+ "folder": "E:\\SFVoiceWork\\WP023\\delivery-ab-tone",
+ "files": {
+  "03_Patience_e5_TONE": {
+   "seconds": 2.45,
+   "gains_db": [
+    4.44,
+    0.0,
+    -1.55
+   ],
+   "cuts_s": [
+    [
+     2.6275,
+     null
+    ],
+    [
+     1.9775,
+     null
+    ],
+    [
+     0.5025,
+     1.0275
+    ]
+   ],
+   "delivery": "normal",
+   "heard_match": 0.86
+  },
+  "01_Mags_a1_option-A": {
+   "seconds": 1.59,
+   "gains_db": [
+    6.0,
+    -2.08,
+    0.0
+   ],
+   "cuts_s": [
+    [
+     1.6125,
+     2.1075
+    ],
+    [
+     2.5175,
+     null
+    ],
+    [
+     3.6175,
+     3.9075
+    ]
+   ],
+   "delivery": "normal",
+   "heard_match": 0.67
+  },
+  "05_Harrow_p5_option-A": {
+   "seconds": 2.15,
+   "gains_db": [
+    0.0,
+    -1.23,
+    0.51
+   ],
+   "cuts_s": [
+    [
+     0.0,
+     0.6175
+    ],
+    [
+     0.6525,
+     null
+    ],
+    [
+     0.0,
+     null
+    ]
+   ],
+   "delivery": "raised",
+   "heard_match": 1.0
+  },
+  "05_Harrow_p5_option-B": {
+   "seconds": 1.4,
+   "gains_db": [
+    0.85,
+    -0.77
+   ],
+   "cuts_s": [
+    [
+     0.0,
+     0.5275
+    ],
+    [
+     0.0,
+     0.6475
+    ]
+   ],
+   "delivery": "raised",
+   "heard_match": 1.0
+  },
+  "05_Harrow_p5_option-C": {
+   "seconds": 0.66,
+   "gains_db": [
+    0.0
+   ],
+   "cuts_s": [
+    [
+     0.0,
+     0.6575
+    ]
+   ],
+   "delivery": "raised",
+   "heard_match": 1.0
+  },
+  "08_Mags_h1_option-B": {
+   "seconds": 1.69,
+   "gains_db": [
+    -3.52,
+    6.0,
+    0.0
+   ],
+   "cuts_s": [
+    [
+     0.6425,
+     1.0875
+    ],
+    [
+     3.2425,
+     3.7525
+    ],
+    [
+     4.3925,
+     null
+    ]
+   ],
+   "delivery": "normal",
+   "heard_match": 0.57
+  },
+  "10_Brask_s1_option-C": {
+   "seconds": 1.12,
+   "gains_db": [
+    0.0
+   ],
+   "cuts_s": [
+    [
+     3.9875,
+     5.1075
+    ]
+   ],
+   "delivery": "normal",
+   "heard_match": 1.0
+  }
+ }
+}

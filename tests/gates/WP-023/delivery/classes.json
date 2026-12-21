@@ -2,6 +2,8 @@
  "format": "sktr-wp023-delivery/1",
  "voices": {
   "crimsonfleetfemale01": {
+   "radio": false,
+   "voiced_share": 0.889,
    "lines": 853,
    "reference_lines": 363,
    "combat_lines": 398,
@@ -49,6 +51,8 @@
    }
   },
   "crimsonfleetmale01": {
+   "radio": false,
+   "voiced_share": 0.773,
    "lines": 896,
    "reference_lines": 418,
    "combat_lines": 384,
@@ -96,6 +100,8 @@
    }
   },
   "eclipticfemale01": {
+   "radio": true,
+   "voiced_share": 0.153,
    "lines": 576,
    "reference_lines": 119,
    "combat_lines": 398,
@@ -142,7 +148,58 @@
     "yell": 127
    }
   },
+  "eclipticmale01": {
+   "radio": true,
+   "voiced_share": 0.102,
+   "lines": 638,
+   "reference_lines": 135,
+   "combat_lines": 394,
+   "separation_auc": 0.781,
+   "feature_auc": {
+    "f0_st": 0.5,
+    "f0_hi": 0.5,
+    "tilt_db": 0.659,
+    "loud_db": 0.684
+   },
+   "weights": {
+    "f0_st": 0.0,
+    "f0_hi": 0.0,
+    "tilt_db": 0.4627,
+    "loud_db": 0.5373
+   },
+   "norm": {
+    "f0_st": [
+     0.0,
+     0.01
+    ],
+    "f0_hi": [
+     0.0,
+     0.01
+    ],
+    "tilt_db": [
+     3.146,
+     2.008
+    ],
+    "loud_db": [
+     -28.114,
+     0.855
+    ]
+   },
+   "cuts": [
+    -0.688,
+    0.439,
+    1.112
+   ],
+   "classes": {
+    "quiet": 78,
+    "normal": 221,
+    "raised": 147,
+    "yell": 192
+   }
+  },
   "genericfemale10": {
+   "radio": false,
+   "voiced_share": 0.846,
    "lines": 2210,
    "reference_lines": 1510,
    "combat_lines": 336,
@@ -190,6 +247,8 @@
    }
   },
   "genericmale02": {
+   "radio": false,
+   "voiced_share": 0.447,
    "lines": 1611,
    "reference_lines": 1094,
    "combat_lines": 290,
@@ -237,6 +296,8 @@
    }
   },
   "genericmale03": {
+   "radio": false,
+   "voiced_share": 0.7,
    "lines": 2930,
    "reference_lines": 1933,
    "combat_lines": 528,
@@ -284,6 +345,8 @@
    }
   },
   "genericmalerough": {
+   "radio": false,
+   "voiced_share": 0.509,
    "lines": 3358,
    "reference_lines": 2375,
    "combat_lines": 527,
@@ -331,6 +394,8 @@
    }
   },
   "marinemale01": {
+   "radio": false,
+   "voiced_share": 0.646,
    "lines": 1893,
    "reference_lines": 1065,
    "combat_lines": 487,
@@ -375,6 +440,55 @@
     "normal": 825,
     "raised": 341,
     "yell": 529
+   }
+  },
+  "spacermale01": {
+   "radio": false,
+   "voiced_share": 0.724,
+   "lines": 483,
+   "reference_lines": 130,
+   "combat_lines": 314,
+   "separation_auc": 0.894,
+   "feature_auc": {
+    "f0_st": 0.874,
+    "f0_hi": 0.853,
+    "tilt_db": 0.871,
+    "loud_db": 0.566
+   },
+   "weights": {
+    "f0_st": 0.3213,
+    "f0_hi": 0.3032,
+    "tilt_db": 0.3185,
+    "loud_db": 0.057
+   },
+   "norm": {
+    "f0_st": [
+     6.271,
+     5.016
+    ],
+    "f0_hi": [
+     12.64,
+     6.274
+    ],
+    "tilt_db": [
+     -11.444,
+     5.137
+    ],
+    "loud_db": [
+     -27.477,
+     3.608
+    ]
+   },
+   "cuts": [
+    -0.652,
+    0.613,
+    1.677
+   ],
+   "classes": {
+    "quiet": 34,
+    "normal": 120,
+    "raised": 144,
+    "yell": 185
    }
   }
  }

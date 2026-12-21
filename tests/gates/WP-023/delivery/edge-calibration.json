@@ -1,0 +1,280 @@
+{
+ "format": "sktr-wp023-edge-calibration/1",
+ "MIN_DIP_DB": 6.0,
+ "MIN_GAP_S": 0.03,
+ "lines": [
+  {
+   "line_key": "Mags_a1",
+   "heard_match": 0.75,
+   "pad_ms_b20": -30,
+   "edges": [
+    {
+     "text": "You're",
+     "gap_before_s": 0.24,
+     "dip_in_db": 2.6,
+     "gap_after_s": 0.0,
+     "dip_out_db": 19.74,
+     "src_stop": ""
+    },
+    {
+     "text": "not",
+     "gap_before_s": 0.0,
+     "dip_in_db": 39.65,
+     "gap_after_s": 0.0,
+     "dip_out_db": -0.43,
+     "src_stop": ""
+    },
+    {
+     "text": "crew",
+     "gap_before_s": 0.0,
+     "dip_in_db": 45.65,
+     "gap_after_s": 0.0,
+     "dip_out_db": 10.07,
+     "src_stop": ""
+    },
+    {
+     "text": "yet.",
+     "gap_before_s": 0.0,
+     "dip_in_db": -2.59,
+     "gap_after_s": null,
+     "dip_out_db": null,
+     "src_stop": "."
+    }
+   ],
+   "new_rules": [
+    "R_EDGE 'not': cut out with gap 0.0 s and dip -0.43 dB",
+    "R_EDGE 'yet.': cut in with gap 0.0 s and dip -2.59 dB"
+   ]
+  },
+  {
+   "line_key": "Brask_k1",
+   "heard_match": 0.89,
+   "pad_ms_b20": -30,
+   "edges": [
+    {
+     "text": "Make",
+     "gap_before_s": 0.0,
+     "dip_in_db": 18.17,
+     "gap_after_s": null,
+     "dip_out_db": null,
+     "src_stop": "."
+    },
+    {
+     "text": "yourself",
+     "gap_before_s": 0.0,
+     "dip_in_db": 37.23,
+     "gap_after_s": null,
+     "dip_out_db": null,
+     "src_stop": "."
+    },
+    {
+     "text": "at home.",
+     "gap_before_s": 0.0,
+     "dip_in_db": 3.17,
+     "gap_after_s": null,
+     "dip_out_db": null,
+     "src_stop": "."
+    }
+   ],
+   "new_rules": [
+    "R_EDGE 'at home.': cut in with gap 0.0 s and dip 3.17 dB"
+   ]
+  },
+  {
+   "line_key": "Patience_e5",
+   "heard_match": 1.0,
+   "pad_ms_b20": 0,
+   "edges": [
+    {
+     "text": "Take it.",
+     "gap_before_s": 0.0,
+     "dip_in_db": 13.01,
+     "gap_after_s": null,
+     "dip_out_db": null,
+     "src_stop": "."
+    },
+    {
+     "text": "I'm",
+     "gap_before_s": null,
+     "dip_in_db": null,
+     "gap_after_s": 0.0,
+     "dip_out_db": 1.72,
+     "src_stop": ""
+    },
+    {
+     "text": "done with this.",
+     "gap_before_s": 0.0,
+     "dip_in_db": 0.01,
+     "gap_after_s": 0.0,
+     "dip_out_db": 5.36,
+     "src_stop": ""
+    }
+   ],
+   "new_rules": [
+    "R_EDGE \"I'm\": cut out with gap 0.0 s and dip 1.72 dB",
+    "R_EDGE 'done with this.': cut in with gap 0.0 s and dip 0.01 dB",
+    "R_EDGE 'done with this.': cut out with gap 0.0 s and dip 5.36 dB"
+   ]
+  },
+  {
+   "line_key": "Pell_p3",
+   "heard_match": 1.0,
+   "pad_ms_b20": 0,
+   "edges": [
+    {
+     "text": "I don't want",
+     "gap_before_s": 0.12,
+     "dip_in_db": 41.19,
+     "gap_after_s": 0.0,
+     "dip_out_db": 2.59,
+     "src_stop": ""
+    },
+    {
+     "text": "your",
+     "gap_before_s": 0.0,
+     "dip_in_db": 26.14,
+     "gap_after_s": 0.0,
+     "dip_out_db": 7.63,
+     "src_stop": ""
+    },
+    {
+     "text": "credits.",
+     "gap_before_s": 0.0,
+     "dip_in_db": 7.97,
+     "gap_after_s": null,
+     "dip_out_db": null,
+     "src_stop": "?"
+    }
+   ],
+   "new_rules": [
+    "R_EDGE \"I don't want\": cut out with gap 0.0 s and dip 2.59 dB",
+    "R_TYPE 'credits.': source ends '?', the line wants '.'"
+   ]
+  },
+  {
+   "line_key": "Merriday_k1",
+   "heard_match": 1.0,
+   "pad_ms_b20": 20,
+   "edges": [
+    {
+     "text": "Nothing",
+     "gap_before_s": null,
+     "dip_in_db": null,
+     "gap_after_s": 0.0,
+     "dip_out_db": 20.4,
+     "src_stop": ""
+    },
+    {
+     "text": "personal.",
+     "gap_before_s": 0.0,
+     "dip_in_db": 1.05,
+     "gap_after_s": 0.0,
+     "dip_out_db": 13.73,
+     "src_stop": ""
+    }
+   ],
+   "new_rules": [
+    "R_EDGE 'personal.': cut in with gap 0.0 s and dip 1.05 dB"
+   ]
+  },
+  {
+   "line_key": "Mags_h1",
+   "heard_match": 0.62,
+   "pad_ms_b20": 20,
+   "edges": [
+    {
+     "text": "Get",
+     "gap_before_s": null,
+     "dip_in_db": null,
+     "gap_after_s": 0.0,
+     "dip_out_db": -0.48,
+     "src_stop": ""
+    },
+    {
+     "text": "in,",
+     "gap_before_s": 0.0,
+     "dip_in_db": 0.25,
+     "gap_after_s": 0.0,
+     "dip_out_db": 13.84,
+     "src_stop": ""
+    },
+    {
+     "text": "get",
+     "gap_before_s": 0.0,
+     "dip_in_db": 7.27,
+     "gap_after_s": 0.0,
+     "dip_out_db": 1.53,
+     "src_stop": ""
+    },
+    {
+     "text": "the",
+     "gap_before_s": 0.0,
+     "dip_in_db": 45.68,
+     "gap_after_s": 0.0,
+     "dip_out_db": 41.05,
+     "src_stop": ""
+    },
+    {
+     "text": "cargo,",
+     "gap_before_s": 0.0,
+     "dip_in_db": 14.64,
+     "gap_after_s": 0.0,
+     "dip_out_db": 2.58,
+     "src_stop": ""
+    },
+    {
+     "text": "get out.",
+     "gap_before_s": null,
+     "dip_in_db": null,
+     "gap_after_s": 0.0,
+     "dip_out_db": 0.56,
+     "src_stop": ""
+    }
+   ],
+   "new_rules": [
+    "R_EDGE 'Get': cut out with gap 0.0 s and dip -0.48 dB",
+    "R_EDGE 'in,': cut in with gap 0.0 s and dip 0.25 dB",
+    "R_EDGE 'get': cut out with gap 0.0 s and dip 1.53 dB",
+    "R_EDGE 'cargo,': cut out with gap 0.0 s and dip 2.58 dB",
+    "R_EDGE 'get out.': cut out with gap 0.0 s and dip 0.56 dB"
+   ]
+  },
+  {
+   "line_key": "Plumb_s4",
+   "heard_match": 0.5,
+   "pad_ms_b20": 20,
+   "edges": [
+    {
+     "text": "Dead",
+     "gap_before_s": 0.0,
+     "dip_in_db": 23.8,
+     "gap_after_s": null,
+     "dip_out_db": null,
+     "src_stop": "?"
+    },
+    {
+     "text": "pays",
+     "gap_before_s": 0.0,
+     "dip_in_db": 2.19,
+     "gap_after_s": 0.0,
+     "dip_out_db": 1.37,
+     "src_stop": ""
+    },
+    {
+     "text": "faster.",
+     "gap_before_s": 0.0,
+     "dip_in_db": 35.28,
+     "gap_after_s": 0.0,
+     "dip_out_db": -3.71,
+     "src_stop": ""
+    }
+   ],
+   "new_rules": [
+    "R_TYPE 'Dead': source ends '?', the line wants ''",
+    "R_EDGE 'pays': cut in with gap 0.0 s and dip 2.19 dB",
+    "R_EDGE 'pays': cut out with gap 0.0 s and dip 1.37 dB",
+    "R_EDGE 'faster.': cut out with gap 0.0 s and dip -3.71 dB"
+   ]
+  }
+ ]
+}

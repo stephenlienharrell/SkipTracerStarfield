@@ -1,0 +1,639 @@
+wem,info,cls,score,f0_st,f0_hi,range_st,tilt_db,loud_db,rate_wps,voiced_s,category,subtype,emotion,quest
+00009c54,0028B72B,quiet,-1.22,0.00,0.00,0.00,2.85,-29.94,1.82,1.44,Detection,Combat To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+0000abd4,001AD7F1,raised,1.05,0.00,0.00,0.00,2.84,-26.33,2.70,1.17,Combat,Fallback,AnimFaceArchetypeNervous [KYWD:000C8671],DialogueGenericEclipticANDSoldiers
+0000c253,0013F924,normal,-0.11,0.00,0.00,0.00,1.47,-27.68,3.85,4.40,Scene,Custom Scene,AnimFaceArchetypeIrritated [KYWD:000C8670],AudioLogsQuest_AN
+000104c2,0028AD16,normal,0.36,0.00,0.00,0.00,6.70,-28.84,4.06,0.57,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+000152bf,00045BF1,normal,-0.14,0.00,0.00,0.00,1.89,-27.88,3.49,2.82,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+00016859,0005ABD2,normal,0.03,0.00,0.00,0.00,2.58,-27.86,4.47,2.72,Scene,Custom Scene,AnimFaceArchetypeRelieved [KYWD:0018E863],OE_KT_LandedShip
+00020fb0,00010B91,quiet,-0.75,0.00,0.00,0.00,6.35,-30.48,1.92,0.36,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGeneric
+0002312a,0028B723,yell,2.12,0.00,0.00,0.00,10.83,-27.56,1.87,0.73,Combat,Flee,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00028e5a,001E7054,raised,0.74,0.00,0.00,0.00,-0.26,-25.68,2.32,2.38,Combat,Trespass,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+0004296a,002955F8,yell,1.22,0.00,0.00,0.00,1.41,-25.54,2.27,0.74,Combat,Order Take Cover,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0004bfbc,0026D330,normal,0.12,0.00,0.00,0.00,3.35,-27.99,0.96,0.91,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+0005ef38,0028ACD6,yell,1.49,0.00,0.00,0.00,5.08,-26.46,1.66,0.97,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0006b0eb,0026D359,normal,-0.04,0.00,0.00,0.00,-0.79,-26.74,1.02,0.73,Detection,Alert Idle,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+0007557b,001F0991,raised,0.92,0.00,0.00,0.00,5.59,-27.54,3.55,1.68,Miscellaneous,Hello,AnimFaceArchetypeStern [KYWD:000FA849],Dialogue1OfAKindUC07
+000769b8,000EA0D1,quiet,-1.19,0.00,0.00,0.00,-1.02,-28.48,3.41,1.92,Miscellaneous,Shared Info,AnimFaceArchetypeNeutral [KYWD:000D755D],Traits_Shared
+0007b8d0,002959A5,normal,0.21,0.00,0.00,0.00,2.18,-27.43,2.38,0.69,Combat,Accept Yield,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+0008db44,0026D329,quiet,-1.09,0.00,0.00,0.00,1.81,-29.36,1.23,0.52,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+000994f8,0028B791,normal,0.32,0.00,0.00,0.00,1.28,-26.92,3.44,1.23,Combat,Ally Killed,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0009b8e0,0028B73A,normal,-0.17,0.00,0.00,0.00,5.26,-29.16,2.18,0.74,Combat,Tresspass No Visual,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+000a5d38,0028B74A,raised,1.03,0.00,0.00,0.00,1.57,-25.90,2.48,0.62,Combat,Ranged Attack,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+000b1c4b,0028B70C,yell,1.45,0.00,0.00,0.00,6.19,-26.93,1.79,0.87,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+000b1c5a,0028B722,normal,-0.33,0.00,0.00,0.00,3.48,-28.76,3.31,1.37,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+000bcbfc,0026D346,yell,2.59,0.00,0.00,0.00,8.33,-25.89,1.67,0.46,Combat,Ranged Attack,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+000c52d7,002959C5,yell,1.46,0.00,0.00,0.00,4.09,-26.13,2.28,0.67,Combat,Ally Killed,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+000d153d,0026D326,quiet,-4.19,0.00,0.00,0.00,5.77,-35.74,1.42,0.31,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+000e3f0f,0028B795,raised,0.56,0.00,0.00,0.00,1.19,-26.50,1.61,0.98,Detection,Lost To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+000e6fd8,0028B752,yell,1.26,0.00,0.00,0.00,5.19,-26.86,1.92,1.76,Combat,Reload,AnimFaceArchetypeConcentrating [KYWD:002333AD],DialogueGenericEclipticANDSoldiers
+000e8013,002955EF,quiet,-1.69,0.00,0.00,0.00,-2.83,-28.61,3.41,1.72,Combat,Threat Backdown,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+000eb71f,00288F77,quiet,-3.34,0.00,0.00,0.00,2.65,-33.24,1.49,1.05,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+000ecb0d,00010BC0,yell,2.95,0.00,0.00,0.00,8.09,-25.23,0.00,0.62,Miscellaneous,Shared Info,FFFF - None Reference [FFFFFFFF],DialogueGeneric
+000fb6fa,0028AD0D,yell,1.14,0.00,0.00,0.00,2.52,-26.07,5.15,0.80,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00103a03,0026D360,yell,1.23,0.00,0.00,0.00,2.97,-26.09,1.39,0.68,Combat,Order Move Up,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0010ce47,001E45A4,normal,-0.19,0.00,0.00,0.00,4.37,-28.86,2.56,1.01,Combat,Death,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldierShips
+00115966,001AD82A,normal,0.11,0.00,0.00,0.00,5.33,-28.73,1.98,2.33,Detection,Lost To Normal,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00117632,001AD7ED,raised,1.11,0.00,0.00,0.00,3.63,-26.53,1.97,0.72,Combat,Flee,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+0011a0c8,0028AD15,raised,0.79,0.00,0.00,0.00,1.76,-26.35,1.78,0.39,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0012066f,0028B727,normal,0.20,0.00,0.00,0.00,8.59,-29.79,2.07,1.20,Combat,Flee,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00121620,00288F72,normal,0.25,0.00,0.00,0.00,3.21,-27.74,3.21,2.07,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+0012c81b,001AD815,raised,0.50,0.00,0.00,0.00,7.96,-29.08,2.23,0.73,Detection,Lost Idle,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+001389e6,000EA0DC,quiet,-1.18,0.00,0.00,0.00,2.25,-29.66,3.15,3.14,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+0013ad77,002959CB,quiet,-3.10,0.00,0.00,0.00,-3.99,-30.43,2.80,0.94,Detection,Alert To Normal,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticANDSoldiers
+0014ee37,001AD7DE,yell,1.83,0.00,0.00,0.00,4.44,-25.67,2.33,2.54,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+001566e2,0028B738,yell,1.21,0.00,0.00,0.00,6.02,-27.25,2.04,2.29,Combat,Trespass,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+0015929b,001AD7F5,yell,2.00,0.00,0.00,0.00,4.87,-25.56,2.16,1.18,Combat,Order Take Cover,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0015ef38,0013E654,normal,-0.31,0.00,0.00,0.00,-0.79,-27.16,3.78,4.37,Miscellaneous,Hello,FFFF - None Reference [FFFFFFFF],DialogueRedMile
+0015fc9d,00134BDF,raised,0.61,0.00,0.00,0.00,3.58,-27.31,2.33,1.71,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_JP01
+001625fb,0026D32F,raised,0.56,0.00,0.00,0.00,3.33,-27.29,0.88,0.86,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00162c5c,0028ACE0,normal,0.26,0.00,0.00,0.00,4.50,-28.20,3.22,0.73,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00163cd0,00288F7C,raised,0.79,0.00,0.00,0.00,9.04,-29.02,2.69,0.80,Detection,Lost Idle,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+001885db,0028B74E,yell,1.69,0.00,0.00,0.00,7.29,-26.94,1.60,1.00,Combat,Ranged Attack,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+001899f0,00294949,yell,1.18,0.00,0.00,0.00,2.51,-26.01,3.07,0.81,Detection,Lost Idle,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+0018b815,0028B796,yell,3.32,0.00,0.00,0.00,13.27,-26.55,2.41,0.94,Combat,Cover Me,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00194624,0028B779,normal,-0.17,0.00,0.00,0.00,7.29,-29.91,1.79,0.98,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+001950c4,0028B740,raised,0.51,0.00,0.00,0.00,0.18,-26.21,1.40,2.03,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+001970bd,0028AD2A,yell,1.21,0.00,0.00,0.00,6.14,-27.29,2.51,1.02,Combat,Ship Grav Drive Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+001994b2,0028B76E,raised,0.96,0.00,0.00,0.00,6.42,-27.78,1.52,1.12,Combat,Enemy Killed,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+0019e340,0028B756,raised,0.84,0.00,0.00,0.00,-0.19,-25.56,3.36,2.50,Detection,Alert To Normal,AnimFaceArchetypePuzzled [KYWD:000C8673],DialogueGenericEclipticANDSoldiers
+001bfbb3,0032B0BE,quiet,-1.51,0.00,0.00,0.00,-2.92,-28.29,3.88,1.14,Scene,Custom Scene,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticConvo02
+001c20ea,00288F83,raised,0.91,0.00,0.00,0.00,5.12,-27.40,2.22,1.29,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+001c79bf,0028B6EE,raised,0.86,0.00,0.00,0.00,10.79,-29.55,2.97,1.12,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+001cf2fa,0028ACDB,raised,0.51,0.00,0.00,0.00,-0.42,-25.99,2.50,0.94,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+001d0161,0028ACF3,normal,-0.25,0.00,0.00,0.00,2.81,-28.38,2.14,0.73,Combat,Hit,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+001d0877,002959D1,yell,1.16,0.00,0.00,0.00,3.48,-26.40,0.78,4.67,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+001d5ae5,00288F88,normal,0.40,0.00,0.00,0.00,3.11,-27.46,2.38,1.03,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+001dcc86,00294957,raised,0.46,0.00,0.00,0.00,1.57,-26.81,3.51,1.03,Detection,Lost To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+001e9b59,000A9250,quiet,-1.59,0.00,0.00,0.00,0.82,-29.80,2.22,1.10,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+001e9c39,0028B715,yell,1.49,0.00,0.00,0.00,3.52,-25.88,1.54,1.00,Combat,Order Move Up,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+001e9fdc,002959AD,yell,1.41,0.00,0.00,0.00,1.20,-25.16,1.52,2.47,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+001f7a53,0028ACDD,yell,2.06,0.00,0.00,0.00,12.12,-28.12,3.52,1.42,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+002022bc,0026D33D,normal,0.34,0.00,0.00,0.00,0.99,-26.78,2.62,0.33,Miscellaneous,Shared Info,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0020ac33,00294943,quiet,-0.95,0.00,0.00,0.00,3.95,-29.93,2.65,0.89,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+0021acbf,0028B743,yell,1.27,0.00,0.00,0.00,5.21,-26.86,1.35,1.87,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+0021f609,0028B6EF,yell,1.86,0.00,0.00,0.00,8.15,-26.99,2.05,0.63,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+002296c2,00288F75,raised,0.59,0.00,0.00,0.00,3.19,-27.18,2.13,2.32,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+002296d4,002959B4,yell,1.84,0.00,0.00,0.00,4.65,-25.73,1.95,2.19,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+0023258b,0028B716,normal,0.39,0.00,0.00,0.00,4.62,-28.03,3.06,0.94,Combat,Order Move Up,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00243365,0026D345,yell,2.19,0.00,0.00,0.00,5.58,-25.52,1.81,0.43,Miscellaneous,Shared Info,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0024ac06,000A924F,raised,0.55,0.00,0.00,0.00,4.98,-27.91,2.45,5.60,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+0024ed0a,0028B766,yell,1.64,0.00,0.00,0.00,6.48,-26.74,2.43,0.70,Combat,Take Suppressive Fire,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00251fd4,00045BE9,normal,-0.24,0.00,0.00,0.00,3.44,-28.61,1.81,1.82,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+002579e4,0028ACE2,yell,2.43,0.00,0.00,0.00,13.42,-28.01,3.59,0.96,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0026c539,0026D33E,yell,1.30,0.00,0.00,0.00,7.17,-27.52,1.54,0.53,Miscellaneous,Shared Info,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00278e85,0028ACDC,yell,1.39,0.00,0.00,0.00,2.91,-25.81,3.64,0.97,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0027d5df,0009DE99,normal,-0.27,0.00,0.00,0.00,4.97,-29.21,2.25,3.70,Scene,Custom Scene,AnimFaceArchetypeAngry [KYWD:000FA84A],UC07
+0027e8c4,000A9246,raised,0.79,0.00,0.00,0.00,10.40,-29.51,1.24,1.37,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+002891df,0001658F,yell,1.76,0.00,0.00,0.00,4.22,-25.70,3.15,0.66,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],AudioLogsQuest
+00289592,00295788,yell,1.21,0.00,0.00,0.00,3.36,-26.26,2.01,0.60,Combat,Fallback,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+0028f538,0028B77C,raised,0.84,0.00,0.00,0.00,6.20,-27.89,3.14,1.08,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0029536a,0028B724,raised,0.68,0.00,0.00,0.00,1.99,-26.61,1.45,0.88,Combat,Flee,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00296340,002959C8,normal,0.23,0.00,0.00,0.00,1.37,-27.09,2.24,0.62,Combat,Avoid Threat,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+0029a7e9,0028B772,yell,1.22,0.00,0.00,0.00,1.95,-25.74,2.64,1.18,Combat,Suppressive Fire,AnimFaceArchetypeConcentrating [KYWD:002333AD],DialogueGenericEclipticANDSoldiers
+0029ad50,0005ABB1,normal,0.39,0.00,0.00,0.00,3.00,-27.43,1.11,3.92,Scene,Custom Scene,AnimFaceArchetypeRelieved [KYWD:0018E863],OE_KT_LandedShip
+002a1189,0028B70A,raised,0.97,0.00,0.00,0.00,3.94,-26.86,3.29,0.76,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+002af16a,002959A7,yell,1.12,0.00,0.00,0.00,2.17,-25.97,1.80,0.96,Combat,Accept Yield,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+002c68d4,00288F71,quiet,-1.19,0.00,0.00,0.00,-1.10,-28.45,2.69,2.22,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+002ce4ae,003299B2,normal,-0.31,0.00,0.00,0.00,3.46,-28.72,2.32,1.55,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_JP01
+002d1521,001AD80B,yell,1.94,0.00,0.00,0.00,6.61,-26.30,4.01,0.71,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+002d37b2,0026D341,yell,1.59,0.00,0.00,0.00,6.03,-26.63,1.68,0.47,Miscellaneous,Shared Info,AnimFaceArchetypeNeutral [KYWD:000D755D],DialogueGenericEclipticANDSoldiers
+002d556e,0028B731,yell,1.68,0.00,0.00,0.00,7.60,-27.07,3.33,0.60,Combat,Fallback,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+002d8b61,0028B799,yell,1.19,0.00,0.00,0.00,-0.16,-25.00,3.77,0.39,Combat,Order Take Cover,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+002da287,0028B759,normal,0.13,0.00,0.00,0.00,0.89,-27.08,3.44,1.34,Detection,Alert To Normal,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticANDSoldiers
+002ddddd,0028B733,yell,1.90,0.00,0.00,0.00,12.80,-28.63,1.09,0.68,Combat,Fallback,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+002e44eb,0028B701,normal,0.09,0.00,0.00,0.00,-0.36,-26.68,2.67,0.99,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+002e6495,0028B77A,normal,-0.14,0.00,0.00,0.00,-2.78,-26.17,2.03,1.33,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+002e9fc3,0026C625,normal,0.24,0.00,0.00,0.00,0.58,-26.79,2.67,1.68,Combat,Order Fallback,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+002f2b9f,00288F62,quiet,-1.07,0.00,0.00,0.00,-2.90,-27.61,2.49,2.03,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+002fefbe,0026D34D,quiet,-0.92,0.00,0.00,0.00,1.69,-29.04,2.93,1.14,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+003003fc,002955DA,normal,0.35,0.00,0.00,0.00,0.42,-26.56,3.19,1.16,Combat,Order Fallback,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+003005ea,002955DF,raised,0.72,0.00,0.00,0.00,0.14,-25.86,3.05,1.07,Combat,Order Move Up,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00303ddd,000A9239,quiet,-1.70,0.00,0.00,0.00,1.42,-30.19,3.14,2.79,Miscellaneous,Shared Info,AnimFaceArchetypeNervous [KYWD:000C8671],Traits_Shared
+003187b8,002955F0,raised,0.60,0.00,0.00,0.00,2.29,-26.85,2.36,1.61,Combat,Threat Backdown,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+0031a11a,0026D342,quiet,-0.91,0.00,0.00,0.00,4.03,-29.88,1.43,0.41,Miscellaneous,Shared Info,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+0031c482,00294956,normal,0.35,0.00,0.00,0.00,2.12,-27.19,4.01,1.08,Detection,Lost To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0031c4bd,0028AD27,yell,1.54,0.00,0.00,0.00,9.36,-27.94,2.42,1.77,Combat,Ship Engines Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00324d33,0028B76A,yell,1.64,0.00,0.00,0.00,4.51,-26.01,2.74,0.60,Combat,Order Fallback,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00333001,000A9252,normal,-0.18,0.00,0.00,0.00,4.34,-28.83,2.84,2.87,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+0033762a,0028AD28,yell,1.61,0.00,0.00,0.00,6.73,-26.86,3.01,0.76,Combat,Ship Engines Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0033a64a,002955E6,normal,0.24,0.00,0.00,0.00,4.76,-28.32,2.60,0.95,Combat,Hit,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00349f30,0028AD24,raised,0.79,0.00,0.00,0.00,7.78,-28.56,3.06,1.07,Combat,Ship Engines Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+003506b5,0028B6EA,yell,1.54,0.00,0.00,0.00,3.50,-25.80,2.15,1.45,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00354f11,0026D35B,raised,1.09,0.00,0.00,0.00,10.03,-28.90,1.56,1.12,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+003588c2,0028B6F7,yell,1.84,0.00,0.00,0.00,7.42,-26.76,2.85,1.40,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00359fe9,001F43CB,normal,-0.30,0.00,0.00,0.00,0.62,-27.66,3.18,3.04,Scene,Custom Scene,AnimFaceArchetypeStern [KYWD:000FA849],UC07
+0035af00,0029493F,quiet,-1.17,0.00,0.00,0.00,3.13,-29.97,0.93,0.82,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+0036830b,0028B75D,quiet,-1.23,0.00,0.00,0.00,-1.29,-28.45,3.60,0.40,Detection,Alert To Normal,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticANDSoldiers
+0036b325,00132BBA,quiet,-0.87,0.00,0.00,0.00,0.37,-28.48,3.90,2.07,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_AF07
+0037246c,000A9249,normal,-0.53,0.00,0.00,0.00,1.28,-28.27,2.48,4.27,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+0037cfd6,000A924B,quiet,-0.97,0.00,0.00,0.00,3.05,-29.63,4.29,1.14,Miscellaneous,Shared Info,AnimFaceArchetypeAngry [KYWD:000FA84A],Traits_Shared
+0037e653,0028B712,normal,0.04,0.00,0.00,0.00,6.51,-29.28,1.59,1.66,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+003896e8,001AD7F4,yell,1.47,0.00,0.00,0.00,5.11,-26.50,4.07,0.79,Detection,Lost To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0038c977,000EA0CB,normal,-0.60,0.00,0.00,0.00,1.10,-28.31,2.69,5.52,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+0038cdba,0028B78E,normal,-0.28,0.00,0.00,0.00,2.44,-28.31,2.99,1.78,Detection,Lost To Normal,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+0039112d,000A9240,normal,-0.26,0.00,0.00,0.00,0.43,-27.53,3.30,4.06,Miscellaneous,Shared Info,AnimFaceArchetypeSmirk [KYWD:000FA851],Traits_Shared
+00395d9a,0028B70D,raised,0.69,0.00,0.00,0.00,2.62,-26.82,3.48,0.74,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00395fb2,0028B708,raised,1.01,0.00,0.00,0.00,5.62,-27.41,3.04,1.13,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0039998e,0005ABD4,normal,-0.22,0.00,0.00,0.00,4.46,-28.94,3.00,2.91,Scene,Custom Scene,AnimFaceArchetypeDisbelief [KYWD:000FA853],OE_KT_LandedShip
+00399d6b,0028B70B,raised,0.94,0.00,0.00,0.00,6.67,-27.91,3.81,0.74,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+003a6f28,00288F7E,quiet,-0.77,0.00,0.00,0.00,2.95,-29.27,2.66,0.97,Detection,Lost Idle,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+003ab5be,00045BE4,normal,-0.14,0.00,0.00,0.00,6.09,-29.41,3.48,1.87,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+003b2c6d,0028B778,yell,1.83,0.00,0.00,0.00,8.81,-27.28,1.30,1.31,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+003b736f,002955E2,yell,1.62,0.00,0.00,0.00,4.00,-25.85,1.41,0.49,Combat,Ranged Attack,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+003b7a06,00288F86,quiet,-2.33,0.00,0.00,0.00,2.58,-31.61,1.70,1.24,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+003bd79c,00294942,normal,0.00,0.00,0.00,0.00,2.42,-27.85,2.46,0.64,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+003bf5d7,0005AC06,normal,-0.32,0.00,0.00,0.00,4.99,-29.30,2.14,4.14,Scene,Custom Scene,AnimFaceArchetypeSmug [KYWD:00198BC6],OE_KT_LandedShip
+003bfe83,000A923A,quiet,-1.06,0.00,0.00,0.00,-1.98,-27.92,2.92,3.74,Miscellaneous,Shared Info,AnimFaceArchetypeNervous [KYWD:000C8671],Traits_Shared
+003c6159,0028B761,normal,0.05,0.00,0.00,0.00,1.35,-27.37,5.18,0.44,Combat,Avoid Threat,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+003ceb7a,0028B784,yell,1.11,0.00,0.00,0.00,6.48,-27.57,1.89,0.85,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+003df545,0028ACE1,yell,1.22,0.00,0.00,0.00,2.20,-25.82,3.48,1.37,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+003e4d30,001F0997,raised,1.10,0.00,0.00,0.00,8.14,-28.19,2.61,2.02,Scene,Custom Scene,AnimFaceArchetypeAngry [KYWD:000FA84A],UC07
+003ec701,0032B0C0,quiet,-0.84,0.00,0.00,0.00,1.39,-28.81,1.92,1.43,Scene,Custom Scene,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticConvo02
+003f369f,0026D336,raised,0.90,0.00,0.00,0.00,8.35,-28.58,0.82,2.37,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+003f56af,0005AC04,normal,0.12,0.00,0.00,0.00,2.80,-27.79,2.68,3.46,Scene,Custom Scene,AnimFaceArchetypeAngry [KYWD:000FA84A],OE_KT_LandedShip
+003f6550,002955F4,yell,2.27,0.00,0.00,0.00,7.72,-26.18,1.92,1.52,Combat,Take Suppressive Fire,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+003f7932,0028B78F,normal,0.18,0.00,0.00,0.00,6.12,-28.91,2.56,1.59,Detection,Lost To Normal,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+003fac46,00045BE5,normal,0.42,0.00,0.00,0.00,4.56,-27.97,1.26,1.29,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+00402a63,00288F8A,raised,0.51,0.00,0.00,0.00,6.27,-28.45,1.53,1.70,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+0040773b,002B2BFA,normal,0.09,0.00,0.00,0.00,1.96,-27.53,2.84,3.19,Miscellaneous,Hello,FFFF - None Reference [FFFFFFFF],DialogueRedMile
+00408cf3,0026D351,raised,0.63,0.00,0.00,0.00,8.53,-29.08,1.19,0.68,Combat,Enemy Killed,AnimFaceArchetypeNeutral [KYWD:000D755D],DialogueGenericEclipticANDSoldiers
+0040ad15,001F0091,normal,-0.45,0.00,0.00,0.00,2.70,-28.66,2.04,2.44,Combat,Trespass,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+0040c9c7,0028B750,yell,1.67,0.00,0.00,0.00,4.08,-25.79,2.81,0.85,Combat,Reload,AnimFaceArchetypeConcentrating [KYWD:002333AD],DialogueGenericEclipticANDSoldiers
+00410fbc,001730D5,normal,-0.66,0.00,0.00,0.00,4.02,-29.48,2.54,0.99,Miscellaneous,Blocking Hellos,FFFF - None Reference [FFFFFFFF],MQ401e
+0041553e,00010BC5,yell,1.37,0.00,0.00,0.00,9.44,-28.23,3.65,0.47,Miscellaneous,Shared Info,FFFF - None Reference [FFFFFFFF],DialogueGeneric
+00416564,00288F70,normal,0.18,0.00,0.00,0.00,3.99,-28.14,2.59,3.33,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+004168f7,00288F6C,quiet,-0.85,0.00,0.00,0.00,5.38,-30.28,2.05,3.49,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00423cac,0028B6FF,yell,2.71,0.00,0.00,0.00,8.29,-25.69,1.71,1.37,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+004251a0,002959C7,yell,1.51,0.00,0.00,0.00,6.11,-26.81,1.48,0.57,Combat,Avoid Threat,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00427b1b,0028B758,normal,0.20,0.00,0.00,0.00,1.51,-27.20,3.57,1.29,Detection,Alert To Normal,AnimFaceArchetypePuzzled [KYWD:000C8673],DialogueGenericEclipticANDSoldiers
+0042a695,000EA0D0,normal,-0.12,0.00,0.00,0.00,1.91,-27.86,1.86,2.18,Miscellaneous,Shared Info,AnimFaceArchetypeConfident [KYWD:000C866C],Traits_Shared
+004330e4,0028AD1D,raised,0.90,0.00,0.00,0.00,3.87,-26.94,4.13,0.88,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+004373c3,00294948,normal,0.09,0.00,0.00,0.00,7.18,-29.45,1.76,1.08,Detection,Lost Idle,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+0043d874,0028AD31,normal,0.37,0.00,0.00,0.00,3.49,-27.65,1.91,1.24,Combat,Ship Weapons Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0043e813,001BEAC4,raised,0.61,0.00,0.00,0.00,7.17,-28.62,2.40,1.09,Combat,Threat Backdown,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00440aff,000EA0D2,normal,-0.52,0.00,0.00,0.00,-1.14,-27.38,2.76,3.65,Miscellaneous,Shared Info,AnimFaceArchetypeSarcastic [KYWD:000FA84E],Traits_Shared
+00448d12,003299B2,normal,-0.41,0.00,0.00,0.00,-0.16,-27.56,1.72,2.51,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_JP01
+004587f3,001730D4,quiet,-1.16,0.00,0.00,0.00,3.22,-29.98,6.46,0.96,Miscellaneous,Blocking Hellos,FFFF - None Reference [FFFFFFFF],MQ401e
+0046ccf8,0028B6E0,quiet,-0.80,0.00,0.00,0.00,3.96,-29.69,3.21,0.75,Detection,Alert Idle,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+0046ce93,001AD814,normal,0.10,0.00,0.00,0.00,3.78,-28.19,3.15,0.73,Detection,Lost Idle,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+0046d61e,00045BF0,normal,0.28,0.00,0.00,0.00,4.37,-28.11,2.34,2.96,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+0047a393,00288F64,normal,-0.66,0.00,0.00,0.00,2.65,-28.99,2.55,3.48,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+004826f9,000A923E,raised,0.66,0.00,0.00,0.00,0.12,-25.96,2.30,3.23,Miscellaneous,Shared Info,AnimFaceArchetypePuzzled [KYWD:000C8673],Traits_Shared
+0048fbe6,0028AD11,raised,0.62,0.00,0.00,0.00,3.16,-27.13,3.15,0.81,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00493a71,0028B764,normal,0.36,0.00,0.00,0.00,1.89,-27.08,3.24,0.47,Combat,Avoid Threat,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+004989ea,0029494E,normal,0.35,0.00,0.00,0.00,5.93,-28.58,2.25,0.86,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+004a13ab,0005ABB9,normal,-0.68,0.00,0.00,0.00,4.31,-29.62,2.66,4.80,Scene,Custom Scene,AnimFaceArchetypeTired [KYWD:000FA850],OE_KT_LandedShip
+004a3a6b,0028B6F8,yell,1.66,0.00,0.00,0.00,9.21,-27.69,1.85,1.41,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+004a3ee3,0028B77E,raised,0.47,0.00,0.00,0.00,0.64,-26.46,2.52,0.66,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+004a8e15,0028B78D,normal,0.43,0.00,0.00,0.00,-0.60,-26.06,2.04,1.49,Detection,Lost To Normal,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+004aa656,0026C626,normal,0.26,0.00,0.00,0.00,1.89,-27.25,4.57,0.43,Combat,Order Fallback,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+004acaa6,0028B72D,yell,2.17,0.00,0.00,0.00,7.21,-26.15,1.35,1.41,Combat,Hit,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+004af327,0028B783,yell,2.45,0.00,0.00,0.00,13.30,-27.94,2.86,0.85,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+004ba62e,002959BD,normal,-0.30,0.00,0.00,0.00,0.27,-27.54,2.70,1.20,Detection,Combat To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+004bdf51,00134BDB,raised,0.49,0.00,0.00,0.00,3.31,-27.40,2.83,2.17,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_JP01
+004beebd,0028AD13,normal,0.26,0.00,0.00,0.00,-0.96,-26.19,5.18,0.45,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+004c6174,0032B0A5,normal,0.12,0.00,0.00,0.00,3.15,-27.92,2.11,0.79,Scene,Custom Scene,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticConvo01
+004c8e5e,000EA0F5,normal,0.38,0.00,0.00,0.00,1.63,-26.96,2.55,2.03,Miscellaneous,Shared Info,FFFF - None Reference [FFFFFFFF],SE_Player_KT_Trait_Wanted
+004d177e,001730D6,normal,-0.64,0.00,0.00,0.00,4.31,-29.56,3.67,0.86,Miscellaneous,Blocking Hellos,FFFF - None Reference [FFFFFFFF],MQ401e
+004ebdaf,0028B775,normal,-0.20,0.00,0.00,0.00,3.45,-28.54,3.17,1.13,Detection,Detect Friend Die,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+004ec0c6,0026D32B,normal,-0.21,0.00,0.00,0.00,5.60,-29.35,1.44,0.97,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+004f18e8,0028ACFC,normal,0.32,0.00,0.00,0.00,4.95,-28.26,2.98,1.39,Combat,Ship Thrusters Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+004f2b1e,0026C4ED,yell,1.56,0.00,0.00,0.00,6.67,-26.93,1.85,1.00,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+005185e5,0028B753,quiet,-0.88,0.00,0.00,0.00,5.53,-30.39,2.04,0.47,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00518c5d,0026D338,normal,-0.13,0.00,0.00,0.00,0.57,-27.37,0.62,2.96,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+0051c34d,002955FF,raised,0.84,0.00,0.00,0.00,9.50,-29.11,1.52,0.51,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0051da51,0028B771,yell,1.51,0.00,0.00,0.00,1.28,-25.03,3.05,0.73,Combat,Suppressive Fire,AnimFaceArchetypeConcentrating [KYWD:002333AD],DialogueGenericEclipticANDSoldiers
+005201df,001AD7DC,raised,0.78,0.00,0.00,0.00,2.91,-26.78,1.26,2.48,Combat,Hit,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00521e5f,0028AD22,yell,1.47,0.00,0.00,0.00,7.40,-27.33,1.63,1.08,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00524a62,00288F84,yell,1.52,0.00,0.00,0.00,7.60,-27.34,0.97,1.02,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+0052cd2b,0028AD0E,yell,1.39,0.00,0.00,0.00,7.81,-27.62,1.17,1.37,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00550124,002959C4,yell,1.86,0.00,0.00,0.00,9.35,-27.43,2.10,0.79,Combat,Ally Killed,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+005573ee,0028AD2D,raised,0.47,0.00,0.00,0.00,1.59,-26.79,2.26,1.45,Combat,Ship Grav Drive Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0055ae71,00010B93,quiet,-1.93,0.00,0.00,0.00,7.76,-32.87,0.00,0.92,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGeneric
+00564062,000EA0D2,quiet,-0.78,0.00,0.00,0.00,2.48,-29.11,2.93,2.46,Miscellaneous,Shared Info,AnimFaceArchetypeFriendly [KYWD:000C866F],Traits_Shared
+0056ff59,0028B6E7,raised,0.75,0.00,0.00,0.00,5.17,-27.66,1.48,3.39,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+0057300b,002959CE,normal,-0.16,0.00,0.00,0.00,1.66,-27.82,2.45,0.91,Combat,Enemy Killed,AnimFaceArchetypeNeutral [KYWD:000D755D],DialogueGenericEclipticANDSoldiers
+00578104,0028B6FC,raised,0.84,0.00,0.00,0.00,6.11,-27.86,2.81,0.88,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0057f5fb,0028B736,normal,0.19,0.00,0.00,0.00,2.23,-27.48,2.93,1.65,Combat,Trespass,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00586b6d,0028B798,normal,-0.05,0.00,0.00,0.00,4.27,-28.61,1.44,1.23,Combat,Curious,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+0058c50b,00045BE4,raised,0.51,0.00,0.00,0.00,3.34,-27.37,2.60,4.43,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+0058c947,00288F6D,normal,-0.11,0.00,0.00,0.00,1.74,-27.77,2.62,2.39,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00593db4,0013E655,normal,-0.09,0.00,0.00,0.00,3.97,-28.55,4.62,3.14,Miscellaneous,Hello,FFFF - None Reference [FFFFFFFF],DialogueRedMile
+0059ea12,00288F76,normal,-0.12,0.00,0.00,0.00,4.38,-28.76,1.69,1.96,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+005b3d83,0028AD2E,raised,1.00,0.00,0.00,0.00,3.67,-26.72,3.01,1.03,Combat,Ship Grav Drive Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+005cf702,0026D358,quiet,-2.51,0.00,0.00,0.00,-9.24,-27.57,4.82,0.31,Detection,Alert Idle,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+005d6491,00045BE6,raised,0.96,0.00,0.00,0.00,0.68,-25.68,2.83,1.46,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+005d6af1,0028B721,normal,-0.57,0.00,0.00,0.00,3.99,-29.33,2.74,1.55,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+005d6f5a,00294953,yell,1.19,0.00,0.00,0.00,3.31,-26.29,3.60,1.66,Detection,Lost To Normal,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+005e9818,0028B773,yell,1.76,0.00,0.00,0.00,4.82,-25.93,2.48,1.31,Detection,Detect Friend Die,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+005ebc0c,000EA0DA,normal,-0.67,0.00,0.00,0.00,1.63,-28.62,3.69,3.55,Miscellaneous,Shared Info,AnimFaceArchetypeSmug [KYWD:00198BC6],Traits_Shared
+005ecb51,0028B77B,yell,1.22,0.00,0.00,0.00,8.07,-27.98,2.62,0.94,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+005f82f8,00045BE7,normal,-0.20,0.00,0.00,0.00,1.21,-27.72,3.32,1.95,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+005ff3f9,001AD7D8,normal,0.24,0.00,0.00,0.00,6.90,-29.11,0.55,2.02,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00609cf6,0028B757,quiet,-1.01,0.00,0.00,0.00,-3.04,-27.46,3.72,1.17,Detection,Alert To Normal,AnimFaceArchetypePuzzled [KYWD:000C8673],DialogueGenericEclipticANDSoldiers
+0060aa99,00045BEA,quiet,-0.69,0.00,0.00,0.00,0.17,-28.12,1.03,0.68,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+0060ca27,0026D327,normal,0.06,0.00,0.00,0.00,4.56,-28.53,1.00,0.90,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+0060f515,000EA0E2,raised,0.46,0.00,0.00,0.00,2.00,-26.96,3.44,1.09,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_KT_Trait_Wanted
+0062ee42,0028B700,yell,1.78,0.00,0.00,0.00,5.79,-26.25,6.56,0.68,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00630fca,0028B797,yell,1.46,0.00,0.00,0.00,11.39,-28.82,1.54,1.18,Combat,Accept Yield,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+0063abea,0028ACDE,yell,1.90,0.00,0.00,0.00,4.11,-25.44,5.86,0.45,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0063e3df,0026D35F,yell,1.19,0.00,0.00,0.00,5.28,-27.00,2.32,0.70,Combat,Order Move Up,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00643aa3,0028B705,raised,0.54,0.00,0.00,0.00,3.54,-27.40,2.04,0.80,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00659b5e,0028AD21,raised,0.76,0.00,0.00,0.00,1.22,-26.20,1.60,1.09,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00670b65,002955FB,raised,0.52,0.00,0.00,0.00,3.57,-27.43,1.68,0.49,Combat,Reload,AnimFaceArchetypeConcentrating [KYWD:002333AD],DialogueGenericEclipticANDSoldiers
+00681610,0028AD2C,normal,0.32,0.00,0.00,0.00,3.20,-27.62,2.01,1.20,Combat,Ship Grav Drive Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00683df1,0028B719,normal,0.30,0.00,0.00,0.00,6.01,-28.68,1.80,0.93,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+0068cff1,0028B785,yell,1.22,0.00,0.00,0.00,11.12,-29.09,1.70,0.94,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00690090,0028AD00,quiet,-0.80,0.00,0.00,0.00,5.33,-30.19,2.28,1.15,Combat,Ship Thrusters Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0069164d,0028AD10,normal,0.41,0.00,0.00,0.00,5.01,-28.15,1.79,0.85,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0069a138,001AD7F8,raised,0.84,0.00,0.00,0.00,5.12,-27.49,1.53,1.47,Detection,Combat To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+0069c6e8,0028AD2B,yell,1.16,0.00,0.00,0.00,2.10,-25.88,2.40,0.92,Combat,Ship Grav Drive Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+006a0ef4,001AD7FB,normal,0.00,0.00,0.00,0.00,3.46,-28.22,1.82,0.86,Detection,Combat To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+006a2ffa,0028B760,normal,0.36,0.00,0.00,0.00,5.47,-28.40,3.78,1.80,Combat,Threat Backdown,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+006a743c,00045BE5,normal,0.30,0.00,0.00,0.00,3.02,-27.60,2.58,3.47,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+006aa2d6,001AD81C,yell,1.51,0.00,0.00,0.00,1.62,-25.14,1.51,1.17,Combat,Take Suppressive Fire,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+006affc9,0013F922,normal,-0.43,0.00,0.00,0.00,2.39,-28.52,2.77,6.63,Scene,Custom Scene,AnimFaceArchetypeDisgust [KYWD:000C8674],AudioLogsQuest_AN
+006b7d3c,0028AD33,quiet,-0.69,0.00,0.00,0.00,1.43,-28.59,1.87,0.84,Combat,Ship Weapons Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+006bb772,000A9237,normal,-0.12,0.00,0.00,0.00,2.63,-28.12,2.51,1.88,Miscellaneous,Shared Info,AnimFaceArchetypeNeutral [KYWD:000D755D],Traits_Shared
+006bd58c,0028B790,yell,1.48,0.00,0.00,0.00,5.72,-26.70,2.41,1.10,Combat,Ally Killed,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+006c1bb0,0028AD0F,raised,0.67,0.00,0.00,0.00,1.17,-26.32,3.37,0.75,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+006c2814,0028AD06,normal,0.09,0.00,0.00,0.00,2.35,-27.68,1.78,0.91,Combat,Ship Shields ZeroHealth,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+006c3c4b,000EA0E1,normal,-0.48,0.00,0.00,0.00,2.65,-28.69,2.23,2.47,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_KT_Trait_Wanted
+006c742e,0032B095,quiet,-0.99,0.00,0.00,0.00,-0.28,-28.43,1.45,0.45,Scene,Custom Scene,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticConvo04
+006ce9a3,00134B4D,normal,-0.42,0.00,0.00,0.00,1.44,-28.15,3.15,2.85,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_JP01
+006d7117,0026D32D,normal,0.02,0.00,0.00,0.00,2.91,-28.00,1.75,1.61,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+006e63a4,00203E06,yell,1.79,0.00,0.00,0.00,6.22,-26.39,4.08,1.11,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SQ_Alarm
+006e75a1,0009DE87,quiet,-1.27,0.00,0.00,0.00,3.96,-30.43,2.15,2.75,Scene,Custom Scene,AnimFaceArchetypeAngry [KYWD:000FA84A],UC07
+006ece8c,0028B742,raised,1.01,0.00,0.00,0.00,6.30,-27.66,1.26,1.16,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+006ecedb,0028B78A,normal,0.42,0.00,0.00,0.00,2.62,-27.26,2.69,1.00,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+006f42be,0028B745,raised,1.10,0.00,0.00,0.00,1.25,-25.66,1.95,3.07,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+006f7a51,000EA0D0,quiet,-1.37,0.00,0.00,0.00,-0.00,-29.14,3.17,5.35,Miscellaneous,Shared Info,AnimFaceArchetypeNeutral [KYWD:000D755D],Traits_Shared
+006fcf31,0028B76C,quiet,-2.80,0.00,0.00,0.00,1.69,-32.03,1.55,1.03,Combat,Enemy Killed,AnimFaceArchetypeNeutral [KYWD:000D755D],DialogueGenericEclipticANDSoldiers
+00703f0e,0028B6F1,yell,1.56,0.00,0.00,0.00,6.51,-26.87,2.21,1.11,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+007041dd,0028ACE8,yell,1.91,0.00,0.00,0.00,6.91,-26.45,2.38,1.33,Combat,Death,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0070f01c,002959B0,quiet,-1.98,0.00,0.00,0.00,3.83,-31.52,1.88,2.31,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00710de1,0028B6E2,quiet,-1.75,0.00,0.00,0.00,2.62,-30.71,2.90,0.86,Detection,Alert Idle,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+0071427c,0026C627,raised,0.63,0.00,0.00,0.00,1.42,-26.48,1.64,1.03,Combat,Order Flank,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0071669f,0028B6F2,yell,1.91,0.00,0.00,0.00,7.31,-26.61,3.36,0.87,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0071fa95,0028B793,raised,0.68,0.00,0.00,0.00,2.09,-26.64,3.58,0.30,Detection,Lost To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+007217da,0026D343,normal,-0.36,0.00,0.00,0.00,4.27,-29.11,1.08,0.70,Miscellaneous,Shared Info,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+007242f2,002959BA,normal,0.26,0.00,0.00,0.00,6.39,-28.89,2.01,0.80,Combat,Cover Me,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00725693,00288F78,quiet,-0.90,0.00,0.00,0.00,2.78,-29.40,2.03,1.71,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00736beb,00010BC1,quiet,-8.50,0.00,0.00,0.00,3.01,-41.58,1.26,1.56,Miscellaneous,Shared Info,FFFF - None Reference [FFFFFFFF],DialogueGeneric
+0073e8d8,0005EAFC,normal,-0.23,0.00,0.00,0.00,3.70,-28.68,2.62,4.48,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_ZW15
+0073f339,0028AD0A,yell,2.43,0.00,0.00,0.00,9.86,-26.70,3.74,1.17,Combat,Ship Shields ZeroHealth,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00745d9c,0005EAFB,raised,0.47,0.00,0.00,0.00,2.18,-27.01,2.45,4.27,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_ZW15
+00749e15,0028B75C,normal,-0.22,0.00,0.00,0.00,5.20,-29.22,2.48,0.79,Detection,Alert To Normal,AnimFaceArchetypePuzzled [KYWD:000C8673],DialogueGenericEclipticANDSoldiers
+0074c28a,000A9232,raised,0.70,0.00,0.00,0.00,6.27,-28.14,3.94,3.30,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+00750afb,000EA0DE,quiet,-1.26,0.00,0.00,0.00,0.45,-29.14,3.13,1.66,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+0075327e,0001658F,normal,0.32,0.00,0.00,0.00,3.79,-27.84,2.33,11.77,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],AudioLogsQuest
+00765cee,0026D361,raised,0.72,0.00,0.00,0.00,-3.11,-24.67,0.00,0.50,Combat,Order Move Up,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+007676ba,0028AD08,yell,1.45,0.00,0.00,0.00,4.64,-26.36,3.20,1.20,Combat,Ship Shields ZeroHealth,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00767e98,000EA0D6,raised,0.57,0.00,0.00,0.00,4.56,-27.73,4.46,1.74,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+0076a6ed,001AD812,yell,1.38,0.00,0.00,0.00,7.92,-27.66,3.86,0.73,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0076b15d,00295785,yell,1.45,0.00,0.00,0.00,4.89,-26.44,2.02,0.79,Combat,Flee,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+0076e54d,0032B0AA,normal,0.30,0.00,0.00,0.00,4.64,-28.18,2.21,0.62,Scene,Custom Scene,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticConvo05
+00770825,0028B75E,normal,0.20,0.00,0.00,0.00,0.91,-26.98,3.92,1.13,Combat,Threat Backdown,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00793c3c,00295601,yell,1.34,0.00,0.00,0.00,3.52,-26.12,2.57,0.45,Combat,Order Flank,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00798315,002955D9,yell,1.62,0.00,0.00,0.00,6.30,-26.69,3.69,1.22,Combat,Order Fallback,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00799805,0028B72C,normal,-0.49,0.00,0.00,0.00,3.33,-28.96,2.45,1.31,Detection,Combat To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+0079c930,00010B95,quiet,-2.27,0.00,0.00,0.00,-2.26,-29.75,0.62,0.44,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGeneric
+007ab706,002959BE,yell,1.31,0.00,0.00,0.00,6.18,-27.15,3.98,0.95,Detection,Combat To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+007ac7e8,0028B703,yell,1.99,0.00,0.00,0.00,4.93,-25.61,1.72,0.81,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+007b24cf,00294945,normal,0.08,0.00,0.00,0.00,2.93,-27.90,2.56,1.29,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+007b79e7,0026C4EF,yell,1.69,0.00,0.00,0.00,10.18,-28.01,1.76,0.89,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+007bcdeb,000EA0CD,quiet,-0.93,0.00,0.00,0.00,-0.39,-28.29,4.65,1.94,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+007be349,0028B6F3,yell,1.49,0.00,0.00,0.00,7.71,-27.41,2.74,0.78,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+007c20a4,0028B6E5,yell,1.34,0.00,0.00,0.00,2.57,-25.77,2.44,0.59,Detection,Alert Idle,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+007c4727,000A923B,normal,-0.65,0.00,0.00,0.00,-0.15,-27.94,3.38,3.07,Miscellaneous,Shared Info,AnimFaceArchetypeNervous [KYWD:000C8671],Traits_Shared
+007c4932,002955DD,raised,0.89,0.00,0.00,0.00,4.73,-27.28,2.33,1.44,Combat,Suppressive Fire,AnimFaceArchetypeConcentrating [KYWD:002333AD],DialogueGenericEclipticANDSoldiers
+007c9a7e,00288F6B,normal,-0.21,0.00,0.00,0.00,3.52,-28.58,1.58,3.63,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+007cabe9,002959B3,raised,1.04,0.00,0.00,0.00,3.95,-26.76,1.14,1.92,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+007cac81,0028B6EB,yell,1.27,0.00,0.00,0.00,7.82,-27.81,1.03,2.82,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+007cfbea,0028AD1C,yell,1.49,0.00,0.00,0.00,4.26,-26.14,2.70,0.84,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+007e2645,0028B6DF,quiet,-0.74,0.00,0.00,0.00,1.17,-28.56,3.07,0.67,Detection,Alert Idle,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+007ecd07,0026C628,yell,1.19,0.00,0.00,0.00,6.12,-27.30,1.59,1.08,Combat,Order Flank,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+007f0ec4,000E8706,raised,0.85,0.00,0.00,0.00,3.63,-26.93,2.06,2.34,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_KT_Trait_Wanted
+007f26f6,0028B6E8,yell,1.77,0.00,0.00,0.00,7.42,-26.87,1.63,1.46,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+007f41f4,00203E07,raised,1.03,0.00,0.00,0.00,1.34,-25.81,1.86,0.85,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SQ_Alarm
+007f9b87,00288F7F,yell,2.22,0.00,0.00,0.00,10.63,-27.32,1.98,0.74,Detection,Lost Idle,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+007fdaee,0028B6F6,raised,0.80,0.00,0.00,0.00,3.38,-26.92,2.57,1.14,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00808b9f,0028B768,raised,1.00,0.00,0.00,0.00,0.94,-25.72,2.33,0.88,Combat,Order Fallback,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00815244,0029494A,normal,0.22,0.00,0.00,0.00,-1.01,-26.24,2.49,0.55,Detection,Lost Idle,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00815f4d,0028B78B,yell,1.50,0.00,0.00,0.00,9.35,-28.00,3.79,0.59,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00818a7f,0028AD30,normal,-0.21,0.00,0.00,0.00,1.80,-27.96,1.69,0.90,Combat,Ship Weapons Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00822798,001AD81F,normal,-0.53,0.00,0.00,0.00,2.40,-28.69,4.89,0.85,Detection,Lost To Normal,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+0082c192,00288F81,quiet,-0.72,0.00,0.00,0.00,2.64,-29.08,2.37,1.67,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+0082dc3c,001F0097,normal,0.39,0.00,0.00,0.00,4.74,-28.07,3.36,1.54,Combat,Trespass,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+008321aa,0028B6FD,yell,2.48,0.00,0.00,0.00,9.00,-26.32,2.83,0.86,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00837bd9,0013F91A,normal,0.13,0.00,0.00,0.00,1.00,-27.11,3.95,3.74,Scene,Custom Scene,AnimFaceArchetypeConfused [KYWD:0001EB91],AudioLogsQuest_AN
+0083f65c,0032B0A4,raised,1.09,0.00,0.00,0.00,7.99,-28.16,2.07,0.77,Scene,Custom Scene,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticConvo01
+00841f97,0028B6DD,normal,-0.68,0.00,0.00,0.00,4.90,-29.84,3.71,1.12,Combat,Throw Grenade,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00842b99,0028B71A,normal,0.14,0.00,0.00,0.00,1.47,-27.27,1.59,1.01,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00848740,000EA0DB,raised,0.58,0.00,0.00,0.00,3.40,-27.28,3.35,2.71,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+008498b4,0028B73B,raised,0.75,0.00,0.00,0.00,5.09,-27.64,3.02,0.60,Combat,Tresspass No Visual,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00857a58,0032B0D2,normal,0.25,0.00,0.00,0.00,6.32,-28.88,2.97,1.17,Scene,Custom Scene,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticConvo03
+0085815a,0029494B,normal,-0.05,0.00,0.00,0.00,-1.23,-26.59,2.55,0.99,Detection,Lost Idle,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00868e7e,0028B725,raised,0.52,0.00,0.00,0.00,7.55,-28.90,1.94,0.74,Combat,Flee,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+0087364c,00294955,yell,1.12,0.00,0.00,0.00,2.56,-26.11,2.27,0.74,Combat,Throw Grenade,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00876383,0028B746,raised,0.88,0.00,0.00,0.00,1.21,-26.01,2.29,1.29,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00876e08,000A9244,normal,-0.44,0.00,0.00,0.00,5.10,-29.54,3.12,1.08,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+0087d2e9,0028AD14,raised,1.10,0.00,0.00,0.00,4.22,-26.76,3.94,0.63,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+008841de,0028AD03,normal,0.12,0.00,0.00,0.00,3.31,-27.98,3.59,0.97,Combat,Ship Thrusters Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0088b19c,000A9234,quiet,-1.81,0.00,0.00,0.00,1.57,-30.41,2.75,1.55,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+00890e91,0028B747,yell,1.27,0.00,0.00,0.00,1.67,-25.55,2.37,1.35,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00891b99,0028B770,yell,2.18,0.00,0.00,0.00,6.60,-25.91,1.87,0.78,Combat,Suppressive Fire,AnimFaceArchetypeConcentrating [KYWD:002333AD],DialogueGenericEclipticANDSoldiers
+00896a6c,00294959,yell,1.78,0.00,0.00,0.00,7.56,-26.90,2.05,0.85,Detection,Detect Friend Die,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00897dd0,001DC3C3,yell,1.14,0.00,0.00,0.00,-8.47,-22.05,1.57,1.18,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SG02
+0089f8e3,0028ACD8,raised,0.63,0.00,0.00,0.00,11.15,-30.05,2.25,0.68,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0089fae8,0028B769,yell,1.51,0.00,0.00,0.00,2.78,-25.57,3.75,0.43,Combat,Order Fallback,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+008acbf3,002959B7,yell,1.71,0.00,0.00,0.00,2.69,-25.23,1.99,1.35,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+008b0158,0028B709,yell,1.34,0.00,0.00,0.00,5.10,-26.70,3.09,0.81,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+008bb9b0,002955E3,yell,1.49,0.00,0.00,0.00,3.43,-25.85,1.74,0.97,Combat,Ranged Attack,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+008c4173,002955F2,raised,0.83,0.00,0.00,0.00,1.72,-26.27,3.81,0.68,Combat,Throw Grenade,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+008c7de2,0028ACE9,yell,1.54,0.00,0.00,0.00,4.62,-26.21,1.59,0.82,Combat,Death,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+008cabec,001AD80A,normal,0.11,0.00,0.00,0.00,0.79,-27.08,1.73,1.51,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+008e2a60,00134BDA,normal,0.03,0.00,0.00,0.00,4.27,-28.47,3.11,3.90,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_JP01
+008e3a22,0028B72E,normal,0.13,0.00,0.00,0.00,3.72,-28.11,2.13,1.17,Combat,Hit,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+008e5743,0028B71B,raised,1.09,0.00,0.00,0.00,5.82,-27.36,2.16,1.21,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+008e9ee3,00045BE8,normal,-0.31,0.00,0.00,0.00,0.82,-27.76,4.12,1.36,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+008ec6be,0028B754,normal,-0.07,0.00,0.00,0.00,-1.66,-26.47,1.37,0.35,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+008f54e1,0029495A,yell,1.43,0.00,0.00,0.00,4.99,-26.51,1.93,0.83,Detection,Detect Friend Die,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+008fede7,00010BC4,quiet,-1.51,0.00,0.00,0.00,-0.44,-29.20,0.00,0.82,Miscellaneous,Shared Info,FFFF - None Reference [FFFFFFFF],DialogueGeneric
+00905af0,00295784,yell,1.19,0.00,0.00,0.00,6.56,-27.48,2.88,0.87,Combat,Flee,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00908a50,001F0095,raised,0.81,0.00,0.00,0.00,5.69,-27.76,3.48,1.37,Combat,Trespass,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00911de2,00295787,raised,1.07,0.00,0.00,0.00,5.39,-27.24,3.26,0.66,Combat,Fallback,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00924bce,0028AD32,raised,1.03,0.00,0.00,0.00,2.17,-26.11,2.69,1.50,Combat,Ship Weapons Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+0094868c,001D47DA,yell,1.85,0.00,0.00,0.00,10.39,-27.83,2.11,0.66,Combat,Threat Backdown,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+0094d924,000EA0D5,normal,-0.60,0.00,0.00,0.00,2.82,-28.95,2.64,4.41,Miscellaneous,Shared Info,AnimFaceArchetypePuzzled [KYWD:000C8673],Traits_Shared
+0094e6a5,0026D35A,normal,0.41,0.00,0.00,0.00,5.22,-28.22,2.15,1.16,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+0096797f,0028B6FA,raised,1.07,0.00,0.00,0.00,1.24,-25.71,2.97,1.14,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+009687aa,0026D344,raised,0.95,0.00,0.00,0.00,8.37,-28.51,1.53,0.40,Miscellaneous,Shared Info,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+0096ee26,0028ACE7,raised,0.82,0.00,0.00,0.00,1.29,-26.12,3.16,1.22,Combat,Death,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00971ab0,000A9238,raised,0.46,0.00,0.00,0.00,2.15,-27.02,2.90,3.06,Miscellaneous,Shared Info,AnimFaceArchetypeIrritated [KYWD:000C8670],Traits_Shared
+0097cc3d,000EA0D4,quiet,-0.74,0.00,0.00,0.00,1.37,-28.63,2.51,4.85,Miscellaneous,Shared Info,AnimFaceArchetypeApologetic [KYWD:00118A4D],Traits_Shared
+009850ad,0032B0A3,quiet,-1.88,0.00,0.00,0.00,-4.15,-28.43,3.29,0.43,Scene,Custom Scene,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticConvo01
+009948cd,001DC3DA,raised,1.03,0.00,0.00,0.00,-7.45,-22.60,2.65,1.36,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SG02
+0099503a,000EA0CF,yell,1.35,0.00,0.00,0.00,3.12,-25.95,3.22,3.60,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+0099686c,0028B74B,normal,0.41,0.00,0.00,0.00,8.11,-29.28,1.35,1.35,Combat,Ranged Attack,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+0099a4c8,00288F69,raised,0.64,0.00,0.00,0.00,4.18,-27.48,1.78,3.19,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+009b2c76,002B2C09,normal,-0.02,0.00,0.00,0.00,1.48,-27.54,2.57,3.87,Miscellaneous,Hello,FFFF - None Reference [FFFFFFFF],DialogueRedMile
+009b7874,0028B765,raised,0.60,0.00,0.00,0.00,4.23,-27.55,1.55,0.98,Combat,Take Suppressive Fire,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+009b817b,0028B786,yell,2.17,0.00,0.00,0.00,6.56,-25.92,1.33,1.25,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+009c5000,0028B77F,raised,1.08,0.00,0.00,0.00,10.20,-28.98,2.03,1.05,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+009c8097,0026D34C,normal,-0.30,0.00,0.00,0.00,6.19,-29.71,2.08,0.79,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+009f7c38,0028B707,yell,1.51,0.00,0.00,0.00,5.42,-26.54,1.74,1.06,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00a01a51,003EA315,normal,0.00,0.00,0.00,0.00,2.62,-27.92,3.07,2.15,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_JP01
+00a02c60,0028B763,quiet,-0.72,0.00,0.00,0.00,-5.03,-26.26,2.30,0.59,Combat,Avoid Threat,AnimFaceArchetypeNervous [KYWD:000C8671],DialogueGenericEclipticANDSoldiers
+00a035c8,0013E656,raised,0.94,0.00,0.00,0.00,5.25,-27.39,3.60,4.17,Miscellaneous,Hello,FFFF - None Reference [FFFFFFFF],DialogueRedMile
+00a09ff6,002955E0,normal,-0.40,0.00,0.00,0.00,-3.03,-26.49,2.53,0.68,Combat,Order Move Up,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00a1c6c9,0028B6E9,yell,1.68,0.00,0.00,0.00,3.59,-25.60,1.96,2.41,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00a2e206,0020C634,normal,-0.44,0.00,0.00,0.00,1.41,-28.18,4.32,1.83,Scene,Custom Scene,AnimFaceArchetypeNeutral [KYWD:000D755D],RL032_EavesdroppingScene01
+00a3775b,00288F89,normal,0.42,0.00,0.00,0.00,5.22,-28.21,2.02,1.33,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00a385c1,001AD7E8,raised,0.68,0.00,0.00,0.00,6.39,-28.22,1.77,0.94,Detection,Combat To Normal,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticANDSoldiers
+00a38cf9,0028B73D,yell,1.81,0.00,0.00,0.00,4.27,-25.65,0.60,2.84,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00a40799,0026D34F,normal,0.07,0.00,0.00,0.00,6.12,-29.10,1.22,0.71,Combat,Enemy Killed,AnimFaceArchetypeNeutral [KYWD:000D755D],DialogueGenericEclipticANDSoldiers
+00a43501,0028AD26,raised,0.84,0.00,0.00,0.00,7.12,-28.24,1.85,0.98,Combat,Ship Engines Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00a49725,0028B6FB,yell,1.91,0.00,0.00,0.00,5.74,-26.02,3.15,0.71,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00a52fea,001F43A6,normal,0.20,0.00,0.00,0.00,4.43,-28.27,5.20,1.03,Scene,Custom Scene,AnimFaceArchetypeStern [KYWD:000FA849],UC07
+00a55461,0028B6ED,yell,1.12,0.00,0.00,0.00,5.43,-27.17,0.43,3.64,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00a55b0e,001AD7D6,raised,1.10,0.00,0.00,0.00,3.33,-26.43,1.99,1.27,Combat,Cover Me,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00a5b052,00288F65,normal,-0.62,0.00,0.00,0.00,4.50,-29.59,1.76,2.66,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00a5e29e,001AD82F,raised,0.47,0.00,0.00,0.00,-1.02,-25.83,2.29,0.62,Combat,Threat Backdown,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00a5f043,000A9245,raised,0.60,0.00,0.00,0.00,6.64,-28.44,2.28,1.08,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+00a61a55,0028AD07,raised,0.99,0.00,0.00,0.00,6.20,-27.66,2.02,1.47,Combat,Ship Shields ZeroHealth,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00a7a828,0028B776,raised,0.87,0.00,0.00,0.00,2.34,-26.43,3.40,1.12,Combat,Order Flank,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00a859e0,0029494D,yell,1.57,0.00,0.00,0.00,12.75,-29.14,3.24,1.08,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00a870b1,00045BE5,raised,0.72,0.00,0.00,0.00,0.75,-26.08,2.98,1.60,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+00a8a0c6,0028B6F0,yell,1.42,0.00,0.00,0.00,8.10,-27.67,2.96,0.90,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00a8cf5c,000EA0D5,raised,0.53,0.00,0.00,0.00,4.51,-27.77,2.54,4.82,Miscellaneous,Shared Info,AnimFaceArchetypeNeutral [KYWD:000D755D],Traits_Shared
+00aa11df,0029577B,yell,1.81,0.00,0.00,0.00,11.61,-28.34,3.44,0.67,Combat,Curious,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00aa16f1,00288F6A,normal,-0.15,0.00,0.00,0.00,2.71,-28.20,2.49,2.51,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00ab1303,0028AD0C,yell,2.29,0.00,0.00,0.00,7.89,-26.21,2.22,1.11,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00ab905e,001AD7FE,yell,1.58,0.00,0.00,0.00,9.04,-27.76,3.72,0.86,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00abb51d,0028B730,quiet,-1.49,0.00,0.00,0.00,3.19,-30.49,2.74,1.09,Combat,Hit,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00ac2fdf,0028AD20,yell,2.13,0.00,0.00,0.00,4.96,-25.38,1.64,0.46,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00ad1080,0028B76B,normal,0.10,0.00,0.00,0.00,1.38,-27.31,3.43,1.57,Combat,Enemy Killed,AnimFaceArchetypeNeutral [KYWD:000D755D],DialogueGenericEclipticANDSoldiers
+00ad65f9,002959B6,raised,0.46,0.00,0.00,0.00,5.96,-28.41,1.66,3.12,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00ad82ed,0028B734,raised,0.81,0.00,0.00,0.00,3.46,-26.94,1.38,2.13,Combat,Trespass,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00ae7d6a,001AD7EF,yell,1.77,0.00,0.00,0.00,4.65,-25.85,2.40,0.69,Combat,Flee,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00ae9d23,0028B711,yell,2.64,0.00,0.00,0.00,11.03,-26.81,2.97,0.78,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00aec0a3,0005AC05,normal,-0.23,0.00,0.00,0.00,3.47,-28.60,3.91,5.33,Scene,Custom Scene,AnimFaceArchetypeDisbelief [KYWD:000FA853],OE_KT_LandedShip
+00aef890,0028AD25,yell,1.78,0.00,0.00,0.00,9.47,-27.59,3.48,1.29,Combat,Ship Engines Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00af771f,002062D2,yell,1.48,0.00,0.00,0.00,1.97,-25.32,3.64,0.81,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SQ_Alarm
+00af8b20,0028AD34,yell,1.44,0.00,0.00,0.00,1.47,-25.21,2.16,1.12,Combat,Ship Weapons Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00b014f2,0032B0C5,raised,0.90,0.00,0.00,0.00,8.17,-28.53,1.75,0.47,Scene,Custom Scene,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticConvo04
+00b05c83,0029495E,normal,0.42,0.00,0.00,0.00,1.06,-26.68,3.17,0.55,Combat,Tresspass No Visual,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00b0f963,0028B728,yell,2.07,0.00,0.00,0.00,7.79,-26.52,2.65,0.75,Combat,Flee,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00b1177f,002955F5,yell,2.26,0.00,0.00,0.00,9.13,-26.71,3.11,1.06,Combat,Take Suppressive Fire,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00b11e38,00294940,quiet,-3.23,0.00,0.00,0.00,2.81,-33.13,1.78,0.57,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00b1434d,001AD7F0,raised,0.47,0.00,0.00,0.00,2.52,-27.13,1.83,0.80,Combat,Fallback,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00b21a1b,00288F79,raised,0.51,0.00,0.00,0.00,3.49,-27.42,2.72,2.38,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00b25a67,0028B718,yell,1.19,0.00,0.00,0.00,7.80,-27.93,1.83,0.94,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00b2a968,0028ACD4,normal,0.24,0.00,0.00,0.00,-2.13,-25.80,2.71,0.87,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00b3beb2,00288F61,yell,1.39,0.00,0.00,0.00,9.12,-28.10,2.02,2.72,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00b42918,0032B0BF,normal,-0.07,0.00,0.00,0.00,1.58,-27.66,3.06,1.63,Scene,Custom Scene,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticConvo02
+00b47d73,000EA0D9,normal,0.14,0.00,0.00,0.00,3.39,-27.98,3.54,3.20,Miscellaneous,Shared Info,AnimFaceArchetypeSmug [KYWD:00198BC6],Traits_Shared
+00b4832b,00288F63,normal,-0.61,0.00,0.00,0.00,2.03,-28.68,2.56,2.57,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00b48a2d,00294946,raised,0.71,0.00,0.00,0.00,6.33,-28.16,2.35,1.66,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00b49ec0,00288F60,yell,1.19,0.00,0.00,0.00,7.14,-27.68,2.81,3.46,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00b4ac8c,001AD7F3,yell,1.99,0.00,0.00,0.00,6.57,-26.21,4.16,0.82,Detection,Lost To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00b5ac81,0026D34E,yell,1.75,0.00,0.00,0.00,9.57,-27.69,1.73,0.98,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00b5dbcf,00134BDE,raised,0.49,0.00,0.00,0.00,2.91,-27.25,2.80,2.75,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_JP01
+00b64f25,000EA0D9,quiet,-0.87,0.00,0.00,0.00,4.60,-30.04,2.75,4.27,Miscellaneous,Shared Info,AnimFaceArchetypeSmug [KYWD:00198BC6],Traits_Shared
+00b6ab8f,002955FD,yell,1.22,0.00,0.00,0.00,4.50,-26.67,3.60,0.71,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00b6b1de,002959A6,raised,0.71,0.00,0.00,0.00,1.77,-26.49,2.23,1.11,Combat,Accept Yield,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00b78a5e,0028B767,yell,1.81,0.00,0.00,0.00,7.32,-26.77,1.73,1.37,Combat,Take Suppressive Fire,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00b7a01b,002959CA,quiet,-4.57,0.00,0.00,0.00,-2.01,-33.49,2.02,0.78,Detection,Alert To Normal,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticANDSoldiers
+00b82ad0,00010B96,quiet,-2.00,0.00,0.00,0.00,1.73,-30.77,0.63,0.38,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGeneric
+00b866b8,001AD7E1,yell,1.73,0.00,0.00,0.00,2.90,-25.27,2.56,2.23,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00b8a1cf,002959BB,normal,-0.41,0.00,0.00,0.00,1.80,-28.27,5.93,0.43,Combat,Cover Me,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00b8a36f,0028AD09,yell,2.21,0.00,0.00,0.00,7.27,-26.10,2.04,0.77,Combat,Ship Shields ZeroHealth,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00b8cf1d,0028ACF5,yell,1.75,0.00,0.00,0.00,4.75,-25.92,1.75,0.45,Combat,Hit,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00b96b25,0028AD12,yell,1.56,0.00,0.00,0.00,6.55,-26.88,1.49,1.11,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00b992a7,0013E658,yell,1.36,0.00,0.00,0.00,8.22,-27.81,2.70,1.85,Miscellaneous,Hello,FFFF - None Reference [FFFFFFFF],DialogueRedMile
+00b9e300,002955E5,yell,1.85,0.00,0.00,0.00,10.55,-27.88,1.36,1.46,Combat,Hit,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00ba4f44,0005AC03,raised,1.10,0.00,0.00,0.00,7.43,-27.94,3.04,4.95,Scene,Custom Scene,AnimFaceArchetypeSmug [KYWD:00198BC6],OE_KT_LandedShip
+00ba7d08,0028B6FE,yell,1.75,0.00,0.00,0.00,4.35,-25.77,4.80,0.32,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00ba8ad4,00288F6E,normal,0.13,0.00,0.00,0.00,4.48,-28.40,2.06,2.28,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00bb9b01,0026D340,yell,1.80,0.00,0.00,0.00,2.53,-25.02,2.88,0.31,Miscellaneous,Shared Info,AnimFaceArchetypeNeutral [KYWD:000D755D],DialogueGenericEclipticANDSoldiers
+00bbf1ab,0028B737,normal,0.20,0.00,0.00,0.00,3.08,-27.77,1.63,1.87,Combat,Trespass,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00bc0d93,0028B717,raised,1.10,0.00,0.00,0.00,6.79,-27.69,1.18,1.43,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00bc3feb,000A923D,normal,-0.02,0.00,0.00,0.00,2.05,-27.75,2.52,4.57,Miscellaneous,Shared Info,AnimFaceArchetypeConfused [KYWD:0001EB91],Traits_Shared
+00bd6812,001AD829,raised,0.78,0.00,0.00,0.00,5.99,-27.92,1.84,1.45,Detection,Lost To Normal,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00bd83b3,0028ACF2,raised,0.80,0.00,0.00,0.00,7.62,-28.48,2.47,1.07,Combat,Hit,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00bd848d,00294950,normal,0.15,0.00,0.00,0.00,3.69,-28.08,2.50,1.81,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00be4120,000A9236,normal,-0.34,0.00,0.00,0.00,2.41,-28.39,3.44,1.81,Miscellaneous,Shared Info,AnimFaceArchetypeNeutral [KYWD:000D755D],Traits_Shared
+00bed1f6,0028B73E,yell,1.33,0.00,0.00,0.00,3.49,-26.12,1.48,2.92,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00bed66d,001AD7DA,raised,0.72,0.00,0.00,0.00,6.94,-28.35,0.78,1.63,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00bf4cfe,000A9247,normal,-0.20,0.00,0.00,0.00,-0.12,-27.23,2.14,2.65,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+00bfa901,002B2C0A,raised,0.80,0.00,0.00,0.00,4.86,-27.47,4.64,1.93,Miscellaneous,Hello,FFFF - None Reference [FFFFFFFF],DialogueRedMile
+00bfc5d2,000A924E,normal,0.27,0.00,0.00,0.00,1.47,-27.07,3.33,4.38,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+00bfd870,0028ACD9,normal,-0.18,0.00,0.00,0.00,-0.46,-27.09,3.70,0.69,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00c01d8a,000EA0D3,raised,0.85,0.00,0.00,0.00,0.70,-25.86,4.28,2.01,Miscellaneous,Shared Info,AnimFaceArchetypeVeryAngry [KYWD:00018F09],Traits_Shared
+00c02ed1,001C5523,normal,0.37,0.00,0.00,0.00,-1.00,-26.01,2.07,0.77,Combat,Threat Backdown,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00c0c104,0028B70E,yell,1.29,0.00,0.00,0.00,5.24,-26.84,1.69,1.05,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00c0cb50,0026D350,normal,-0.32,0.00,0.00,0.00,6.86,-29.98,0.85,1.04,Combat,Enemy Killed,AnimFaceArchetypeNeutral [KYWD:000D755D],DialogueGenericEclipticANDSoldiers
+00c0e163,0005AC04,normal,-0.30,0.00,0.00,0.00,0.26,-27.54,2.85,4.55,Scene,Custom Scene,AnimFaceArchetypeDisbelief [KYWD:000FA853],OE_KT_LandedShip
+00c0f223,0028B72A,raised,0.45,0.00,0.00,0.00,6.53,-28.64,1.18,1.46,Detection,Combat To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00c13c0e,0026D322,yell,1.48,0.00,0.00,0.00,14.75,-30.02,0.52,0.46,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00c14e80,0028B774,raised,0.71,0.00,0.00,0.00,3.83,-27.23,2.39,1.50,Detection,Detect Friend Die,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00c1752f,0026D328,normal,-0.16,0.00,0.00,0.00,-2.82,-26.19,2.04,0.83,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00c33578,000212EE,raised,0.87,0.00,0.00,0.00,3.65,-26.92,5.29,2.64,Miscellaneous,Hello,FFFF - None Reference [FFFFFFFF],DialogueRedMile
+00c46842,00295602,raised,0.65,0.00,0.00,0.00,0.07,-25.95,1.34,0.58,Combat,Order Flank,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00c5216c,0026D32C,normal,-0.09,0.00,0.00,0.00,-1.68,-26.48,1.54,1.99,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00c53cb9,00294952,yell,1.74,0.00,0.00,0.00,7.61,-26.98,2.53,1.14,Detection,Lost To Normal,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00c5ca16,0028B79A,yell,1.77,0.00,0.00,0.00,4.88,-25.93,2.23,0.64,Combat,Order Take Cover,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00c5f507,0026C4F1,yell,1.41,0.00,0.00,0.00,7.88,-27.60,1.32,0.64,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00c6198f,00288F6F,normal,-0.38,0.00,0.00,0.00,5.63,-29.63,2.02,4.27,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00c65752,0028B75A,raised,0.74,0.00,0.00,0.00,5.15,-27.67,2.33,1.57,Detection,Alert To Normal,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticANDSoldiers
+00c6e735,000A924C,quiet,-1.30,0.00,0.00,0.00,-2.21,-28.22,2.49,1.73,Miscellaneous,Shared Info,AnimFaceArchetypeAngry [KYWD:000FA84A],Traits_Shared
+00c70127,0026D337,yell,1.18,0.00,0.00,0.00,2.94,-26.16,1.14,1.59,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00c77f52,0028B76F,yell,1.67,0.00,0.00,0.00,6.35,-26.63,2.96,0.84,Combat,Suppressive Fire,AnimFaceArchetypeConcentrating [KYWD:002333AD],DialogueGenericEclipticANDSoldiers
+00c7cd90,00288F68,normal,-0.22,0.00,0.00,0.00,2.87,-28.37,1.37,3.76,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00c7d43e,0028B702,raised,0.64,0.00,0.00,0.00,1.14,-26.36,2.47,1.37,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00c87b92,0028B74C,raised,0.71,0.00,0.00,0.00,2.04,-26.58,1.96,0.80,Combat,Ranged Attack,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00c93132,002955FE,yell,1.12,0.00,0.00,0.00,10.07,-28.87,1.04,0.76,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00c99fa4,0028B762,yell,1.45,0.00,0.00,0.00,5.22,-26.57,2.40,0.67,Combat,Avoid Threat,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00c9c953,000A924A,normal,-0.50,0.00,0.00,0.00,0.81,-28.06,2.93,3.98,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+00ca7473,000A9243,quiet,-0.78,0.00,0.00,0.00,-0.77,-27.93,3.63,1.78,Miscellaneous,Shared Info,AnimFaceArchetypePuzzled [KYWD:000C8673],Traits_Shared
+00cb07c4,0028B76D,normal,0.11,0.00,0.00,0.00,3.17,-27.94,1.54,1.17,Combat,Enemy Killed,AnimFaceArchetypeNeutral [KYWD:000D755D],DialogueGenericEclipticANDSoldiers
+00cb87ef,000A923F,normal,0.01,0.00,0.00,0.00,3.20,-28.12,3.54,3.53,Miscellaneous,Shared Info,AnimFaceArchetypeQuestion [KYWD:00154F0E],Traits_Shared
+00cb8b77,002955E7,yell,2.56,0.00,0.00,0.00,8.24,-25.91,1.33,1.67,Combat,Hit,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00cbb5e6,002959D0,normal,0.31,0.00,0.00,0.00,5.52,-28.49,0.84,2.59,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00cc250c,00010B97,quiet,-1.25,0.00,0.00,0.00,2.90,-30.01,0.58,0.36,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGeneric
+00cc6cf3,0028B788,yell,1.12,0.00,0.00,0.00,6.65,-27.62,2.27,1.98,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00cc7916,0032B0D1,normal,-0.63,0.00,0.00,0.00,0.18,-28.02,2.52,0.98,Scene,Custom Scene,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticConvo03
+00ccba6a,002955FA,raised,0.66,0.00,0.00,0.00,3.62,-27.25,5.15,0.80,Combat,Reload,AnimFaceArchetypeConcentrating [KYWD:002333AD],DialogueGenericEclipticANDSoldiers
+00cccb92,0013F914,normal,-0.57,0.00,0.00,0.00,5.40,-29.85,2.52,5.26,Scene,Custom Scene,AnimFaceArchetypeConfused [KYWD:0001EB91],AudioLogsQuest_AN
+00cd5b2a,002B2BF9,raised,0.88,0.00,0.00,0.00,1.23,-26.01,5.67,1.80,Miscellaneous,Hello,FFFF - None Reference [FFFFFFFF],DialogueRedMile
+00ce0123,001AD7F9,normal,-0.09,0.00,0.00,0.00,4.61,-28.79,1.94,1.32,Detection,Combat To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00ce38c4,0028B6F5,normal,0.01,0.00,0.00,0.00,11.04,-30.99,2.05,0.81,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00ceac26,001F0990,normal,0.36,0.00,0.00,0.00,4.21,-27.94,2.69,1.36,Miscellaneous,Hello,AnimFaceArchetypeStern [KYWD:000FA849],Dialogue1OfAKindUC07
+00ceed6e,0028B71E,quiet,-1.35,0.00,0.00,0.00,6.93,-31.66,1.83,0.89,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00cf2eaa,0028B714,yell,1.80,0.00,0.00,0.00,15.27,-29.69,2.05,0.67,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00d05292,0028B789,normal,-0.07,0.00,0.00,0.00,1.18,-27.51,2.11,2.61,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00d07cc7,0028ACF7,yell,2.03,0.00,0.00,0.00,6.27,-26.03,2.70,0.90,Combat,Hit,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00d0d5aa,00010B92,normal,-0.62,0.00,0.00,0.00,4.86,-29.72,1.19,0.51,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGeneric
+00d2da7c,0028B6DE,normal,-0.43,0.00,0.00,0.00,5.37,-29.62,3.15,0.71,Detection,Alert Idle,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00d3232a,0028AD17,yell,1.16,0.00,0.00,0.00,5.34,-27.07,2.57,1.21,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00d33b3a,0028B73F,quiet,-1.19,0.00,0.00,0.00,2.57,-29.79,0.54,1.94,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00d38584,0029494F,normal,0.03,0.00,0.00,0.00,7.07,-29.50,3.33,1.41,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00d385e9,0028B781,yell,1.34,0.00,0.00,0.00,2.00,-25.57,2.22,1.18,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00d3c4c9,0028B77D,normal,0.37,0.00,0.00,0.00,2.83,-27.41,1.82,0.94,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00d41605,000EA0DD,quiet,-0.98,0.00,0.00,0.00,2.06,-29.28,2.57,4.38,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+00d47b01,002959C3,normal,-0.44,0.00,0.00,0.00,0.02,-27.67,4.09,1.14,Combat,Ally Killed,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00d4821e,00134BDC,normal,0.05,0.00,0.00,0.00,2.37,-27.75,3.30,3.64,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_JP01
+00d48d66,001AD82B,quiet,-1.30,0.00,0.00,0.00,-3.83,-27.63,2.06,0.81,Detection,Lost To Normal,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00d4a89e,00010BC3,yell,2.43,0.00,0.00,0.00,7.48,-25.84,2.45,0.75,Miscellaneous,Shared Info,FFFF - None Reference [FFFFFFFF],DialogueGeneric
+00d4d385,0028ACD7,normal,0.03,0.00,0.00,0.00,5.46,-28.92,2.34,0.99,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00d510cb,0028AD1A,yell,2.16,0.00,0.00,0.00,11.82,-27.86,1.83,0.84,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00d52d27,0028B75F,raised,0.54,0.00,0.00,0.00,3.65,-27.43,4.55,1.31,Combat,Threat Backdown,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00d5f3e4,001CEA79,yell,4.49,0.00,0.00,0.00,18.67,-26.66,1.56,0.46,Combat,Threat Backdown,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00d62d1f,0029577A,normal,0.23,0.00,0.00,0.00,7.26,-29.25,4.16,0.59,Combat,Curious,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00d69e08,0028B792,yell,1.57,0.00,0.00,0.00,5.00,-26.29,2.19,0.75,Combat,Ally Killed,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00d77755,0026C4EE,yell,1.37,0.00,0.00,0.00,10.08,-28.48,1.81,0.88,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00d7ae8d,000A924D,raised,0.84,0.00,0.00,0.00,0.41,-25.77,3.85,2.07,Miscellaneous,Shared Info,AnimFaceArchetypeAngry [KYWD:000FA84A],Traits_Shared
+00d7b31a,0028B71C,quiet,-0.76,0.00,0.00,0.00,1.67,-28.79,2.52,0.98,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00d7bc7e,0028AD02,normal,0.42,0.00,0.00,0.00,6.17,-28.56,2.48,0.97,Combat,Ship Thrusters Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00d7c472,0028B72F,raised,0.99,0.00,0.00,0.00,3.55,-26.69,2.48,1.63,Combat,Hit,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00d7fad5,0028B744,raised,0.63,0.00,0.00,0.00,3.54,-27.26,1.25,1.91,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00d88f6d,000EA0DB,normal,-0.48,0.00,0.00,0.00,3.71,-29.09,2.90,4.17,Miscellaneous,Shared Info,AnimFaceArchetypeImpressed [KYWD:0018E865],Traits_Shared
+00d89171,0028B794,yell,2.25,0.00,0.00,0.00,4.48,-25.02,3.28,0.84,Detection,Lost To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00d95165,002959AA,raised,1.07,0.00,0.00,0.00,2.66,-26.24,3.15,0.65,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00d9d143,0028ACDA,normal,0.30,0.00,0.00,0.00,2.17,-27.28,3.15,0.83,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00da6c3f,0026D33F,yell,1.91,0.00,0.00,0.00,11.83,-28.26,1.47,0.52,Miscellaneous,Shared Info,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00da9df7,0005AC0E,quiet,-2.38,0.00,0.00,0.00,-3.52,-29.46,2.62,0.89,Scene,Custom Scene,AnimFaceArchetypeSuspicious [KYWD:000FA854],OE_KT_LandedShip
+00da9e42,0028AD1F,yell,1.70,0.00,0.00,0.00,7.43,-26.99,1.72,1.03,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00db0d66,00010BC2,yell,1.62,0.00,0.00,0.00,5.03,-26.22,1.17,1.38,Miscellaneous,Shared Info,FFFF - None Reference [FFFFFFFF],DialogueGeneric
+00dd01c2,0028B780,raised,0.86,0.00,0.00,0.00,4.34,-27.19,3.34,1.11,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00dd5e18,002959A9,yell,1.23,0.00,0.00,0.00,5.03,-26.85,3.03,1.18,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00ddddfc,00045BE5,normal,0.36,0.00,0.00,0.00,0.20,-26.46,3.20,3.09,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+00de34b5,000A9241,normal,-0.10,0.00,0.00,0.00,3.59,-28.43,2.11,3.66,Miscellaneous,Shared Info,AnimFaceArchetypeAngry [KYWD:000FA84A],Traits_Shared
+00de34d0,0005ABB8,normal,0.22,0.00,0.00,0.00,6.63,-29.05,2.95,4.19,Scene,Custom Scene,AnimFaceArchetypeRelieved [KYWD:0018E863],OE_KT_LandedShip
+00de3d6d,0028ACF4,normal,0.43,0.00,0.00,0.00,4.49,-27.91,2.66,0.94,Combat,Hit,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00de47ca,0028B71F,yell,1.32,0.00,0.00,0.00,6.87,-27.38,1.22,1.33,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00deee16,00288F80,yell,1.22,0.00,0.00,0.00,4.93,-26.82,1.08,0.88,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00df3b81,000EA0D7,quiet,-0.71,0.00,0.00,0.00,-0.18,-28.02,3.26,2.04,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+00e1048b,0028B735,normal,-0.29,0.00,0.00,0.00,-2.17,-26.62,1.21,2.00,Combat,Trespass,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00e106b8,0028ACF6,yell,1.89,0.00,0.00,0.00,10.04,-27.64,2.03,0.86,Combat,Hit,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00e11621,00045BE7,normal,-0.50,0.00,0.00,0.00,3.94,-29.19,1.87,4.23,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+00e157c4,000A9233,quiet,-0.78,0.00,0.00,0.00,0.86,-28.52,3.77,2.56,Miscellaneous,Shared Info,AnimFaceArchetypeIrritated [KYWD:000C8670],Traits_Shared
+00e29e58,00288F87,normal,-0.17,0.00,0.00,0.00,5.30,-29.18,4.46,1.06,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00e2b030,00288F7D,raised,0.81,0.00,0.00,0.00,1.72,-26.31,3.31,1.60,Detection,Lost Idle,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00e351eb,0028B732,yell,1.82,0.00,0.00,0.00,8.29,-27.10,2.65,0.54,Combat,Fallback,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00e3c0d9,00288F73,normal,-0.44,0.00,0.00,0.00,2.40,-28.54,2.14,1.53,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00e3f469,0028B782,yell,1.31,0.00,0.00,0.00,11.45,-29.07,2.22,1.00,Detection,Normal To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00e44e93,000A9231,raised,1.08,0.00,0.00,0.00,2.61,-26.21,3.59,2.51,Miscellaneous,Shared Info,AnimFaceArchetypeIrritated [KYWD:000C8670],Traits_Shared
+00e46889,002959CD,normal,-0.03,0.00,0.00,0.00,7.80,-29.86,1.37,1.36,Combat,Enemy Killed,AnimFaceArchetypeNeutral [KYWD:000D755D],DialogueGenericEclipticANDSoldiers
+00e61f71,0026D34B,normal,-0.69,0.00,0.00,0.00,2.20,-28.86,2.68,0.32,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00e6474d,0005ABB0,normal,-0.26,0.00,0.00,0.00,2.78,-28.39,4.36,3.58,Scene,Custom Scene,AnimFaceArchetypeSmug [KYWD:00198BC6],OE_KT_LandedShip
+00e6780f,0028ACD3,yell,1.33,0.00,0.00,0.00,3.03,-25.96,2.80,0.92,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00e6dce6,0001658F,normal,-0.51,0.00,0.00,0.00,3.31,-28.99,2.46,11.24,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],AudioLogsQuest
+00e6fc25,0020C635,normal,-0.08,0.00,0.00,0.00,1.70,-27.71,2.97,3.38,Scene,Custom Scene,AnimFaceArchetypeNeutral [KYWD:000D755D],RL032_EavesdroppingScene01
+00e6ffbd,002955DC,yell,1.13,0.00,0.00,0.00,1.66,-25.78,2.77,1.08,Combat,Suppressive Fire,AnimFaceArchetypeConcentrating [KYWD:002333AD],DialogueGenericEclipticANDSoldiers
+00e73207,0028B710,normal,0.44,0.00,0.00,0.00,2.09,-27.03,2.21,1.87,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00e74c0e,002959C1,normal,-0.32,0.00,0.00,0.00,1.57,-28.05,2.80,0.57,Detection,Alert Idle,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00e7b452,0026D335,normal,0.11,0.00,0.00,0.00,4.61,-28.47,0.97,1.28,Combat,Bleed Out,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00e7c2cb,0005AC05,normal,-0.25,0.00,0.00,0.00,4.38,-28.96,2.69,3.75,Scene,Custom Scene,AnimFaceArchetypeDisbelief [KYWD:000FA853],OE_KT_LandedShip
+00e85860,0028B6E1,normal,-0.60,0.00,0.00,0.00,5.15,-29.81,1.87,0.85,Detection,Alert Idle,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00e8a057,00045BE4,normal,0.14,0.00,0.00,0.00,3.78,-28.12,2.42,3.16,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+00e9d23c,0032B0D0,normal,-0.28,0.00,0.00,0.00,2.47,-28.30,2.91,1.34,Scene,Custom Scene,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticConvo03
+00ea40b1,003EA316,normal,0.14,0.00,0.00,0.00,2.39,-27.61,3.31,1.62,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_JP01
+00ea450b,000EDD91,raised,0.56,0.00,0.00,0.00,-7.41,-23.36,1.56,1.70,Miscellaneous,Shared Info,AnimFaceArchetypeStern [KYWD:000FA849],DialogueCrimeGuards
+00ea4fe0,0028B75B,yell,1.54,0.00,0.00,0.00,2.07,-25.26,4.41,0.48,Detection,Alert To Normal,AnimFaceArchetypePuzzled [KYWD:000C8673],DialogueGenericEclipticANDSoldiers
+00eb0b66,003EA314,quiet,-0.71,0.00,0.00,0.00,1.39,-28.59,0.97,1.31,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_JP01
+00ebd044,002959B9,yell,1.30,0.00,0.00,0.00,3.47,-26.16,3.51,0.95,Combat,Cover Me,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00ec1881,002959AE,raised,1.00,0.00,0.00,0.00,4.55,-27.04,2.03,1.85,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00ec3773,0028B726,normal,-0.02,0.00,0.00,0.00,2.15,-27.78,1.92,0.71,Combat,Flee,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00eea545,0028ACEA,raised,0.65,0.00,0.00,0.00,6.94,-28.47,1.45,1.59,Combat,Death,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00eefc52,0028ACD5,raised,1.03,0.00,0.00,0.00,6.45,-27.68,2.43,0.91,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00ef7c02,0013F929,raised,0.52,0.00,0.00,0.00,6.30,-28.45,3.72,6.37,Scene,Custom Scene,AnimFaceArchetypeAngry [KYWD:000FA84A],AudioLogsQuest_AN
+00f00257,0028B706,yell,1.77,0.00,0.00,0.00,5.40,-26.13,1.79,0.93,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00f2ab3a,0028B741,raised,0.79,0.00,0.00,0.00,6.52,-28.09,0.89,3.96,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00f2d1c4,0028ACE3,yell,1.80,0.00,0.00,0.00,9.76,-27.68,2.99,1.81,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00f31f47,00045BEB,raised,0.46,0.00,0.00,0.00,-0.09,-26.20,2.19,1.81,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+00f3983e,0032B0BC,quiet,-1.80,0.00,0.00,0.00,-1.88,-29.14,3.84,0.93,Scene,Custom Scene,AnimFaceArchetypeSerious [KYWD:00029A41],DialogueGenericEclipticConvo05
+00f3d989,000A9248,normal,-0.58,0.00,0.00,0.00,0.78,-28.17,3.27,2.40,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+00f3fd26,0026D35C,raised,0.99,0.00,0.00,0.00,1.19,-25.83,2.89,0.51,Combat,Throw Grenade,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00f43ead,00288F66,quiet,-0.81,0.00,0.00,0.00,1.94,-28.97,3.43,2.28,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00f44446,001AD808,yell,3.77,0.00,0.00,0.00,12.95,-25.71,3.47,0.92,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00f444e4,000A9242,quiet,-2.39,0.00,0.00,0.00,0.41,-30.91,4.35,2.70,Miscellaneous,Shared Info,AnimFaceArchetypeAngry [KYWD:000FA84A],Traits_Shared
+00f51a02,001AD828,normal,-0.15,0.00,0.00,0.00,2.35,-28.06,2.54,1.35,Detection,Lost To Normal,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00f5728b,0028B755,normal,-0.24,0.00,0.00,0.00,1.34,-27.84,1.24,0.57,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00f5c254,0028B6E4,raised,0.78,0.00,0.00,0.00,0.70,-25.97,2.55,0.58,Detection,Alert Idle,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00f5f059,0028B6F9,yell,1.47,0.00,0.00,0.00,1.18,-25.06,5.60,0.35,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00f5f2a9,00288F7B,yell,1.68,0.00,0.00,0.00,8.50,-27.41,2.84,0.97,Detection,Lost Idle,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00f611d9,0028AD1E,raised,0.75,0.00,0.00,0.00,-0.85,-25.46,3.23,1.15,Detection,Normal To Combat,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00f61b93,0026D32E,raised,0.89,0.00,0.00,0.00,6.61,-27.97,1.01,0.75,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00f76512,0026D324,normal,-0.27,0.00,0.00,0.00,-2.16,-26.60,1.40,1.08,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00f78a54,0028B777,yell,1.47,0.00,0.00,0.00,5.37,-26.59,2.65,1.45,Combat,Order Flank,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00f807ad,0028ACE4,yell,1.63,0.00,0.00,0.00,9.27,-27.76,3.68,0.85,Combat,Taunt,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00f88567,0005ABE2,normal,-0.14,0.00,0.00,0.00,4.88,-28.98,3.33,4.96,Scene,Custom Scene,AnimFaceArchetypeDisgust [KYWD:000C8674],OE_KT_LandedShip
+00f8fa23,001F0099,raised,0.77,0.00,0.00,0.00,2.95,-26.82,2.05,2.05,Combat,Trespass,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00f903e4,001F0992,normal,-0.04,0.00,0.00,0.00,1.92,-27.72,4.28,1.92,Miscellaneous,Hello,AnimFaceArchetypeStern [KYWD:000FA849],Dialogue1OfAKindUC07
+00f92180,0028B720,raised,0.46,0.00,0.00,0.00,8.95,-29.51,1.72,2.23,Detection,Normal To Lost,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldiers
+00f924e5,0026D323,normal,-0.02,0.00,0.00,0.00,7.55,-29.76,0.69,0.39,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00f99578,000EA0DC,normal,0.36,0.00,0.00,0.00,3.96,-27.84,4.27,3.68,Miscellaneous,Shared Info,AnimFaceArchetypeConfused [KYWD:0001EB91],Traits_Shared
+00f9bb2d,0028ACE6,quiet,-0.80,0.00,0.00,0.00,3.93,-29.68,1.66,1.01,Combat,Death,AnimFaceArchetypeConcerned [KYWD:000FA84C],DialogueGenericEclipticANDSoldierShips
+00f9e704,0028B6E6,raised,0.70,0.00,0.00,0.00,5.93,-28.02,2.29,0.79,Detection,Alert Idle,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00fa1980,0028ACFE,yell,1.44,0.00,0.00,0.00,5.62,-26.74,3.13,0.75,Combat,Ship Thrusters Down,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldierShips
+00facc09,002959AB,yell,1.21,0.00,0.00,0.00,7.80,-27.89,4.17,0.82,Detection,Alert To Combat,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00fba82f,002B2BFB,normal,0.28,0.00,0.00,0.00,4.84,-28.29,2.52,3.79,Miscellaneous,Hello,FFFF - None Reference [FFFFFFFF],DialogueRedMile
+00fbc923,0013E657,normal,-0.36,0.00,0.00,0.00,3.93,-28.97,4.19,3.52,Miscellaneous,Hello,FFFF - None Reference [FFFFFFFF],DialogueRedMile
+00fbf1fe,001AD7EE,yell,2.08,0.00,0.00,0.00,4.05,-25.14,1.37,1.89,Combat,Flee,AnimFaceArchetypeStern [KYWD:000FA849],DialogueGenericEclipticANDSoldiers
+00fc7a48,0026D32A,quiet,-1.55,0.00,0.00,0.00,-4.47,-27.79,1.74,0.62,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00fc994b,002959C0,normal,0.02,0.00,0.00,0.00,1.85,-27.61,1.64,0.98,Detection,Alert Idle,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGenericEclipticANDSoldiers
+00fceb03,002955F7,yell,2.00,0.00,0.00,0.00,4.46,-25.41,2.73,0.56,Combat,Order Take Cover,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00fd04a2,0020B800,quiet,-0.81,0.00,0.00,0.00,4.56,-29.93,2.58,2.25,Scene,Custom Scene,AnimFaceArchetypeAngry [KYWD:000FA84A],UC07
+00fd56ae,0028B6F4,raised,0.84,0.00,0.00,0.00,-1.42,-25.11,0.00,0.55,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers
+00fdf2a7,0028B751,yell,1.28,0.00,0.00,0.00,2.59,-25.87,3.67,0.73,Combat,Reload,AnimFaceArchetypeConcentrating [KYWD:002333AD],DialogueGenericEclipticANDSoldiers
+00fdf919,000EA0D7,normal,0.21,0.00,0.00,0.00,2.90,-27.68,3.31,4.16,Miscellaneous,Shared Info,AnimFaceArchetypeSmug [KYWD:00198BC6],Traits_Shared
+00fe202f,0028B73C,raised,0.98,0.00,0.00,0.00,5.98,-27.59,1.79,1.98,Combat,Crippled Limb,AnimFaceArchetypeInPain [KYWD:00100286],DialogueGenericEclipticANDSoldiers
+00fe2069,000EA0CC,normal,-0.22,0.00,0.00,0.00,2.17,-28.11,3.59,4.02,Miscellaneous,Shared Info,AnimFaceArchetypeSinisterSmile [KYWD:000FDC77],Traits_Shared
+00fe3929,00288F82,yell,1.69,0.00,0.00,0.00,6.88,-26.79,2.66,0.87,Miscellaneous,Notice Corpse,AnimFaceArchetypeIrritated [KYWD:000C8670],DialogueGenericEclipticANDSoldiers
+00fe6403,00045BEF,normal,-0.10,0.00,0.00,0.00,0.14,-27.18,2.07,1.98,Scene,Custom Scene,FFFF - None Reference [FFFFFFFF],SE_Player_FAB21
+00fead89,00010B94,quiet,-1.59,0.00,0.00,0.00,-3.60,-28.17,0.00,0.43,Detection,Normal To Alert,AnimFaceArchetypeSuspicious [KYWD:000FA854],DialogueGeneric
+00fee0ad,000A9242,normal,-0.44,0.00,0.00,0.00,0.96,-28.02,2.77,3.23,Miscellaneous,Shared Info,AnimFaceArchetypeAngry [KYWD:000FA84A],Traits_Shared
+00ff20b6,00288F67,normal,0.06,0.00,0.00,0.00,1.98,-27.59,2.16,2.99,Miscellaneous,Idle,FFFF - None Reference [FFFFFFFF],DialogueGenericEclipticANDSoldiers
+00ff7fe1,0026C4F0,yell,2.56,0.00,0.00,0.00,11.89,-27.25,1.43,1.20,Combat,Taunt,AnimFaceArchetypeAngry [KYWD:000FA84A],DialogueGenericEclipticANDSoldiers

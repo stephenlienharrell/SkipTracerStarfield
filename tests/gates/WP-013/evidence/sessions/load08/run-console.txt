@@ -1,0 +1,18 @@
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\pc\sktr_game.py run --id wp013-load08 --profile SkTr-dev --user-log SkTr_Probe013 --done SKTR\|DONE\|P013\| --timeout 600 --out E:\SkipTracerDev\repo\tests\gates\WP-013\evidence\sessions\load08 --bat-line "load SkTr013_api" --ini Papyrus:bEnableLogging=1 --ini Papyrus:bEnableTrace=1 --ini Papyrus:bLoadDebugInformation=1 --ini General:bAlwaysActive=1 --ini General:bPauseOnAltTab=0 --mod SkTr-Proto-WP013 --plugin SkTr_Proto_WP013.esm
+EXIT=0
+mod organizer done
+bat=load SkTr013_api
+command=E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run -e "Starfield (dev)"
+started_utc=2026-12-21T02:41:20.826Z
+game_started_s=2.3
+done_seen_s=60.7
+game_exit_s=65.4
+finished_utc=2026-12-21T02:42:27.006Z
+exit_reason=SELF
+log_done=1
+log_pass=0
+log_fail=0
+restored_utc=2026-12-21T02:42:27.081Z
+restore_ok=yes
+overwrite_after=EMPTY
+EXIT_REASON=SELF

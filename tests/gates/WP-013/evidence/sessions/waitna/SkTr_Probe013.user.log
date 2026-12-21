@@ -1,0 +1,16 @@
+[20:56:32] SkTr_Probe013 log opened (PC-64)
+[20:56:32] SKTR|PROBE|init fallback=30.000000 debounce=2.000000 rt=41.981003 gt=0.333591
+[20:56:40] SKTR|DRIVER|start mode=Wait session=waitna when=Start waited=0.000000 place=NA cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=50.912003 gt=0.335142
+[20:56:41] SKTR|WAITT|place=NA phase=before gh=8.043411 rt=50.979004 gt=0.335154
+[20:56:41] SKTR|EV|WAITSTOP|interrupted=false src=NA e=2 rt=51.679001 gt=0.335275
+[20:56:41] SKTR|EV|WAITSTART|from=0.335252 to=0.376919 src=NA e=1 rt=51.647003 gt=0.335287
+[20:56:44] SKTR|WAKE|n=1 reasons=Wait bounty=0 price=0 rt=53.963001 gt=0.335669
+[20:56:47] SKTR|WAITT|place=NA phase=after1 hours=1 gh=8.069669 timer24=0 rt=57.296001 gt=0.336248
+[20:56:48] SKTR|WAITT|place=NA timer24 fired count=1 rt=58.087002 gt=1.378030
+[20:56:48] SKTR|EV|WAITSTOP|interrupted=false src=NA e=4 rt=58.121002 gt=1.378036
+[20:56:48] SKTR|EV|WAITSTART|from=0.336346 to=1.419680 src=NA e=3 rt=58.087002 gt=1.378048
+[20:56:50] SKTR|WAKE|n=2 reasons=Wait bounty=0 price=0 rt=60.403004 gt=1.378430
+[20:57:03] SKTR|WAITT|place=NA phase=after26 hours=26 gh=9.138321 timer24=1 rt=73.904007 gt=1.380775
+[20:57:04] SKTR|WAKE|n=3 reasons=Timer bounty=0 price=0 rt=74.803001 gt=1.380931
+[20:57:14] SKTR|WAITT|place=NA phase=final timer24=1 rt=84.136002 gt=1.382552
+[20:57:14] SKTR|DONE|P013|mode=Wait session=waitna when=Start rt=84.204002 gt=1.382563

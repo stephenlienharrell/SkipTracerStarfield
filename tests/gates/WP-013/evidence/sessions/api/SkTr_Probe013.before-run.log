@@ -1,0 +1,32 @@
+[19:53:01] SkTr_Probe013 log opened (PC-64)
+[19:53:01] SKTR|PROBE|init fallback=30.000000 debounce=2.000000 rt=47.377003 gt=0.333566
+[19:53:11] SKTR|DRIVER|start mode=API session=API when=Start waited=0.000000 place=NA cell=[Cell <NewAtlantisSpaceport (000125B6)>] rt=57.570004 gt=0.335339
+[19:53:12] SKTR|EV|HOMESHIPSET|ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] previous=None src=NA e=1 rt=58.270004 gt=0.335461
+[19:53:12] SKTR|SHIP|repoint why=HOMESHIPSET from=None to=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] alias=true rt=58.371002 gt=0.335478
+[19:53:12] SKTR|EV|Landing|complete=true src=current e=2 rt=58.638004 gt=0.335525
+[19:53:14] SKTR|WAKE|n=1 reasons=HomeShip+Landing bounty=0 price=0 rt=60.937004 gt=0.335918
+[19:53:17] SKTR|DRIVER|homeship given=true ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] cell=[Cell <SkyCell (FF013DB2)>] rt=63.804005 gt=0.336415
+[19:53:25] SKTR|API|crime fac=uc t0=0 nv0=0 v0=0 t1=250 nv1=250 v1=0 t2=400 nv2=250 v2=150 t3=0 nv3=0 v3=0 t4=0 rt=71.770004 gt=0.337798
+[19:53:33] SKTR|API|crime fac=Freestar t0=0 nv0=0 v0=0 t1=250 nv1=250 v1=0 t2=400 nv2=250 v2=150 t3=0 nv3=0 v3=0 t4=0 rt=79.737007 gt=0.339182
+[19:53:33] SKTR|WAKE|n=2 reasons=Timer bounty=0 price=0 rt=80.072006 gt=0.339241
+[19:53:37] SKTR|EV|Kill|victim=[Actor < (FF02256B)>] fleet=true src=NA e=3 rt=83.604004 gt=0.339854
+[19:53:37] SKTR|API|kill tag=cf1 spawned=True victim=[Actor < (FF02256B)>] fleet=true dead=true price0=0 price1=0 rt=83.638000 gt=0.339860
+[19:53:37] SKTR|PRICE|add=100 via=Player victim=[Actor < (FF02256B)>] total=100 rt=83.705002 gt=0.339872
+[19:53:39] SKTR|WAKE|n=3 reasons=Kill bounty=0 price=100 rt=85.870003 gt=0.340248
+[19:53:41] SKTR|EV|Kill|victim=[Actor < (FF0225EA)>] fleet=true src=NA e=4 rt=87.537003 gt=0.340538
+[19:53:41] SKTR|API|kill tag=cf2 spawned=True victim=[Actor < (FF0225EA)>] fleet=true dead=true price0=100 price1=100 rt=87.637001 gt=0.340555
+[19:53:41] SKTR|PRICE|add=100 via=Player victim=[Actor < (FF0225EA)>] total=200 rt=87.637001 gt=0.340555
+[19:53:43] SKTR|WAKE|n=4 reasons=Kill bounty=0 price=200 rt=89.804001 gt=0.340932
+[19:53:45] SKTR|EV|Kill|victim=[Actor < (FF022669)>] fleet=false src=NA e=5 rt=91.570007 gt=0.341238
+[19:53:45] SKTR|API|kill tag=Spacer spawned=True victim=[Actor < (FF022669)>] fleet=false dead=true price0=200 price1=200 rt=91.670006 gt=0.341255
+[19:53:45] SKTR|MUTE|on period=30.000000 rt=91.804001 gt=0.341278
+[19:53:47] SKTR|WAKE|n=5 reasons=Kill bounty=0 price=200 rt=93.837006 gt=0.341631
+[19:53:49] SKTR|EV|Kill|victim=[Actor < (FF022796)>] fleet=false src=NA e=6 rt=95.671005 gt=0.341950
+[19:53:49] SKTR|API|kill tag=muted spawned=True victim=[Actor < (FF022796)>] fleet=false dead=true price0=200 price1=200 rt=95.704002 gt=0.341955
+[19:53:49] SKTR|MUTED|Kill| rt=95.737007 gt=0.341961
+[19:54:04] SKTR|WAKE|n=6 reasons=Timer bounty=0 price=200 rt=110.403008 gt=0.344509
+[19:54:34] SKTR|WAKE|n=7 reasons=Timer bounty=0 price=200 rt=140.736008 gt=0.349778
+[19:55:04] SKTR|WAKE|n=8 reasons=Timer bounty=0 price=200 rt=171.069016 gt=0.355048
+[19:55:05] SKTR|MUTE|off rt=171.671005 gt=0.355152
+[19:55:14] SKTR|DRIVER|save requested name=SkTr013_api rt=180.701004 gt=0.356588
+[19:55:14] SKTR|DONE|P013|mode=API session=API when=Start rt=180.768005 gt=0.356600

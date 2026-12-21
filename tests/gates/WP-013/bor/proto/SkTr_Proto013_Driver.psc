@@ -221,7 +221,9 @@ Function KillOne(ActorBase akBase, String asTag)
 	Bool fleet = a.IsInFaction(Probe.FleetGroup)
 	Int price0 = Probe.Price.GetValueInt()
 	a.Kill(player)
-	Utility.Wait(3.0)
+	; OnKill reaches the probe about 3 s after Kill() (b22 session 1), then its wake debounce runs 2 s: wait past both, so
+	; the price is read after the event and no wake is pending when the mute window opens
+	Utility.Wait(8.0)
 	Line("SKTR|API|kill tag=" + asTag + " spawned=True victim=" + a + " fleet=" + fleet + " dead=" + a.IsDead() + " price0=" + price0 + " price1=" + Probe.Price.GetValueInt() + Stamp())
 	a.Disable()
 	a.Delete()

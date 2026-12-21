@@ -1,0 +1,16 @@
+[20:58:03] SkTr_Probe013 log opened (PC-64)
+[20:58:03] SKTR|PROBE|init fallback=30.000000 debounce=2.000000 rt=41.687000 gt=0.333644
+[20:58:12] SKTR|DRIVER|start mode=Wait session=waitslow when=Start waited=0.000000 place=Slow cell=[Cell <CityAkilaCityTheRock (00227BA5)>] rt=50.319004 gt=0.335144
+[20:58:12] SKTR|WAITT|place=Slow phase=before gh=8.043465 rt=50.385002 gt=0.335156
+[20:58:13] SKTR|EV|WAITSTOP|interrupted=false src=NA e=2 rt=51.086002 gt=0.359583
+[20:58:13] SKTR|EV|WAITSTART|from=0.335254 to=0.376921 src=NA e=1 rt=51.054001 gt=0.359594
+[20:58:15] SKTR|WAKE|n=1 reasons=Wait bounty=0 price=0 rt=53.370003 gt=0.359976
+[20:58:18] SKTR|WAITT|place=Slow phase=after1 hours=1 gh=8.653044 timer24=0 rt=56.703003 gt=0.360555
+[20:58:19] SKTR|WAITT|place=Slow timer24 fired count=1 rt=57.564003 gt=1.430116
+[20:58:19] SKTR|EV|WAITSTOP|interrupted=false src=NA e=4 rt=57.597004 gt=1.430121
+[20:58:19] SKTR|EV|WAITSTART|from=0.360654 to=1.443987 src=NA e=3 rt=57.564003 gt=1.430133
+[20:58:21] SKTR|WAKE|n=2 reasons=Wait bounty=0 price=0 rt=59.885002 gt=1.430515
+[20:58:35] SKTR|WAITT|place=Slow phase=after26 hours=26 gh=10.388371 timer24=1 rt=73.385002 gt=1.432860
+[20:58:36] SKTR|WAKE|n=3 reasons=Timer bounty=0 price=0 rt=74.585007 gt=1.433069
+[20:58:45] SKTR|WAITT|place=Slow phase=final timer24=1 rt=83.619003 gt=1.434638
+[20:58:45] SKTR|DONE|P013|mode=Wait session=waitslow when=Start rt=83.685005 gt=1.434649

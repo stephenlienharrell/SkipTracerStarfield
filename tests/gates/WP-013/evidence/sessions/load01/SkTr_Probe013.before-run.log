@@ -1,0 +1,362 @@
+[19:59:51] SkTr_Probe013 log opened (PC-64)
+[19:59:51] SKTR|PROBE|init fallback=30.000000 debounce=2.000000 rt=42.104004 gt=0.333568
+[20:00:00] SKTR|DRIVER|start mode=ft session=ft when=Start waited=0.000000 place=NA cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=51.167004 gt=0.335142
+[20:00:01] SKTR|EV|HOMESHIPSET|ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] previous=None src=NA e=1 rt=51.901001 gt=0.335270
+[20:00:01] SKTR|SHIP|repoint why=HOMESHIPSET from=None to=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] alias=true rt=52.001003 gt=0.335287
+[20:00:03] SKTR|WAKE|n=1 reasons=HomeShip bounty=0 price=0 rt=54.168003 gt=0.335664
+[20:00:07] SKTR|DRIVER|homeship given=true ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] cell=[Cell <SkyCell (FF01591B)>] rt=57.334003 gt=0.336214
+[20:00:07] SKTR|DRIVER|ft marker=[ObjectReference < (FF01EF4F)>] cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] ship=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] rt=57.500004 gt=0.336243
+[20:00:07] SKTR|TRIAL|kind=ft-ship n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=57.634003 gt=0.336266
+[20:00:12] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=4 rt=62.908005 gt=0.336272
+[20:00:12] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=2 rt=62.908005 gt=0.336272
+[20:00:12] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=3 rt=62.908005 gt=0.336272
+[20:00:12] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=5 rt=62.941002 gt=0.336272
+[20:00:16] SKTR|EV|Landing|complete=true src=current e=6 rt=66.923004 gt=0.336334
+[20:00:18] SKTR|WAKE|n=2 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=69.144005 gt=0.336731
+[20:00:33] SKTR|WAKE|n=3 reasons=Timer bounty=0 price=0 rt=83.573006 gt=0.339239
+[20:01:03] SKTR|WAKE|n=4 reasons=Timer bounty=0 price=0 rt=113.906006 gt=0.344507
+[20:01:33] SKTR|WAKE|n=5 reasons=Timer bounty=0 price=0 rt=144.239014 gt=0.349776
+[20:01:34] SKTR|ARRIVE|kind=ft-ship n=1 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=144.772003 gt=0.349869
+[20:01:34] SKTR|TRIAL|kind=ft-interior n=1 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=144.905014 gt=0.349892
+[20:01:37] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=9 rt=147.882004 gt=0.466274
+[20:01:37] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=7 rt=147.849014 gt=0.466274
+[20:01:37] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=8 rt=147.882004 gt=0.466274
+[20:01:37] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=10 rt=147.915009 gt=0.466274
+[20:01:40] SKTR|WAKE|n=6 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=150.687012 gt=0.466672
+[20:01:48] SKTR|ARRIVE|kind=ft-interior n=1 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=158.687012 gt=0.468061
+[20:01:48] SKTR|TRIAL|kind=ft-ship n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=158.821014 gt=0.468084
+[20:01:53] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=13 rt=163.361008 gt=0.468090
+[20:01:53] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=11 rt=163.328003 gt=0.468090
+[20:01:53] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=12 rt=163.328003 gt=0.468090
+[20:01:53] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=14 rt=163.361008 gt=0.468090
+[20:01:54] SKTR|EV|Landing|complete=true src=current e=15 rt=165.287003 gt=0.468154
+[20:01:57] SKTR|WAKE|n=7 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=167.478012 gt=0.468546
+[20:02:13] SKTR|WAKE|n=8 reasons=Timer bounty=0 price=0 rt=184.044006 gt=0.471424
+[20:02:44] SKTR|WAKE|n=9 reasons=Timer bounty=0 price=0 rt=214.378006 gt=0.476695
+[20:03:12] SKTR|ARRIVE|kind=ft-ship n=2 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=243.144012 gt=0.481692
+[20:03:12] SKTR|TRIAL|kind=ft-interior n=2 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=243.277008 gt=0.481715
+[20:03:15] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=18 rt=246.299011 gt=0.598097
+[20:03:15] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=16 rt=246.299011 gt=0.598097
+[20:03:15] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=17 rt=246.299011 gt=0.598097
+[20:03:15] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=19 rt=246.332016 gt=0.598097
+[20:03:18] SKTR|WAKE|n=10 reasons=Loc+ShipExit+Teleport+FastTravel+Timer bounty=0 price=0 rt=249.103012 gt=0.598496
+[20:03:26] SKTR|ARRIVE|kind=ft-interior n=2 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=257.104004 gt=0.599885
+[20:03:26] SKTR|TRIAL|kind=ft-ship n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=257.237000 gt=0.599908
+[20:03:31] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=22 rt=261.904999 gt=0.599914
+[20:03:31] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=20 rt=261.872009 gt=0.599914
+[20:03:31] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=21 rt=261.872009 gt=0.599914
+[20:03:31] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=23 rt=261.904999 gt=0.599914
+[20:03:33] SKTR|EV|Landing|complete=true src=current e=24 rt=263.805023 gt=0.599979
+[20:03:35] SKTR|WAKE|n=11 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=265.999023 gt=0.600371
+[20:03:54] SKTR|WAKE|n=12 reasons=Timer bounty=0 price=0 rt=284.633026 gt=0.603607
+[20:04:24] SKTR|WAKE|n=13 reasons=Timer bounty=0 price=0 rt=314.932007 gt=0.608872
+[20:04:51] SKTR|ARRIVE|kind=ft-ship n=3 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=341.665009 gt=0.613515
+[20:04:51] SKTR|TRIAL|kind=ft-interior n=3 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=341.798004 gt=0.613538
+[20:04:54] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=27 rt=344.816010 gt=0.729920
+[20:04:54] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=25 rt=344.816010 gt=0.729920
+[20:04:54] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=26 rt=344.816010 gt=0.729920
+[20:04:54] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=28 rt=344.850006 gt=0.729920
+[20:04:58] SKTR|WAKE|n=14 reasons=Loc+ShipExit+Teleport+FastTravel+Timer bounty=0 price=0 rt=348.755005 gt=0.730515
+[20:05:05] SKTR|ARRIVE|kind=ft-interior n=3 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=355.621002 gt=0.731707
+[20:05:05] SKTR|TRIAL|kind=ft-ship n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=355.755005 gt=0.731730
+[20:05:09] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=31 rt=360.336029 gt=0.731736
+[20:05:09] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=29 rt=360.302002 gt=0.731736
+[20:05:09] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=30 rt=360.302002 gt=0.731736
+[20:05:09] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=32 rt=360.336029 gt=0.731736
+[20:05:11] SKTR|EV|Landing|complete=true src=current e=33 rt=362.237030 gt=0.731796
+[20:05:14] SKTR|WAKE|n=15 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=364.453003 gt=0.732188
+[20:05:34] SKTR|WAKE|n=16 reasons=Timer bounty=0 price=0 rt=385.153015 gt=0.735776
+[20:06:05] SKTR|WAKE|n=17 reasons=Timer bounty=0 price=0 rt=415.486023 gt=0.741034
+[20:06:29] SKTR|ARRIVE|kind=ft-ship n=4 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=440.152008 gt=0.745308
+[20:06:29] SKTR|TRIAL|kind=ft-interior n=4 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=440.286011 gt=0.745331
+[20:06:32] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=36 rt=443.277008 gt=0.861713
+[20:06:32] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=34 rt=443.277008 gt=0.861713
+[20:06:32] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=35 rt=443.277008 gt=0.861713
+[20:06:32] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=37 rt=443.310028 gt=0.861713
+[20:06:35] SKTR|WAKE|n=18 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=446.081024 gt=0.862111
+[20:06:38] SKTR|WAKE|n=19 reasons=Timer bounty=0 price=0 rt=449.282013 gt=0.862667
+[20:06:43] SKTR|ARRIVE|kind=ft-interior n=4 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=454.082031 gt=0.863499
+[20:06:43] SKTR|TRIAL|kind=ft-ship n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=454.215027 gt=0.863522
+[20:06:48] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=40 rt=458.669037 gt=0.863528
+[20:06:48] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=38 rt=458.669037 gt=0.863528
+[20:06:48] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=39 rt=458.669037 gt=0.863528
+[20:06:48] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=41 rt=458.702026 gt=0.863528
+[20:06:50] SKTR|EV|Landing|complete=true src=current e=42 rt=460.656036 gt=0.863594
+[20:06:52] SKTR|WAKE|n=20 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=462.835022 gt=0.863988
+[20:07:15] SKTR|WAKE|n=21 reasons=Timer bounty=0 price=0 rt=485.534027 gt=0.867924
+[20:07:45] SKTR|WAKE|n=22 reasons=Timer bounty=0 price=0 rt=515.868042 gt=0.873187
+[20:08:08] SKTR|ARRIVE|kind=ft-ship n=5 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=538.468018 gt=0.877105
+[20:08:08] SKTR|TRIAL|kind=ft-interior n=5 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=538.600037 gt=0.877128
+[20:08:11] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=45 rt=541.603027 gt=0.993510
+[20:08:11] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=43 rt=541.603027 gt=0.993510
+[20:08:11] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=44 rt=541.603027 gt=0.993510
+[20:08:11] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=46 rt=541.636047 gt=0.993510
+[20:08:14] SKTR|WAKE|n=23 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=544.408020 gt=0.993907
+[20:08:19] SKTR|WAKE|n=24 reasons=Timer bounty=0 price=0 rt=549.675049 gt=0.994821
+[20:08:22] SKTR|ARRIVE|kind=ft-interior n=5 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=552.408020 gt=0.995295
+[20:08:22] SKTR|TRIAL|kind=ft-ship n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=552.541016 gt=0.995318
+[20:08:26] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=49 rt=556.987000 gt=0.995324
+[20:08:26] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=47 rt=556.954041 gt=0.995324
+[20:08:26] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=48 rt=556.987000 gt=0.995324
+[20:08:26] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=50 rt=557.020020 gt=0.995324
+[20:08:28] SKTR|EV|Landing|complete=true src=current e=51 rt=558.883057 gt=0.995387
+[20:08:30] SKTR|WAKE|n=25 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=561.072021 gt=0.995777
+[20:08:55] SKTR|WAKE|n=26 reasons=Timer bounty=0 price=0 rt=585.871033 gt=1.000076
+[20:09:25] SKTR|WAKE|n=27 reasons=Timer bounty=0 price=0 rt=616.204041 gt=1.005335
+[20:09:46] SKTR|ARRIVE|kind=ft-ship n=6 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=636.737061 gt=1.008896
+[20:09:46] SKTR|TRIAL|kind=ft-interior n=6 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=636.870056 gt=1.008920
+[20:09:49] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=54 rt=639.821045 gt=1.125302
+[20:09:49] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=52 rt=639.788025 gt=1.125302
+[20:09:49] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=53 rt=639.788025 gt=1.125302
+[20:09:49] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=55 rt=639.821045 gt=1.125302
+[20:09:52] SKTR|WAKE|n=28 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=642.626038 gt=1.125700
+[20:09:59] SKTR|WAKE|n=29 reasons=Timer bounty=0 price=0 rt=649.960022 gt=1.126973
+[20:10:00] SKTR|ARRIVE|kind=ft-interior n=6 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=650.626038 gt=1.127089
+[20:10:00] SKTR|TRIAL|kind=ft-ship n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=650.760010 gt=1.127112
+[20:10:04] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=58 rt=655.210022 gt=1.127118
+[20:10:04] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=56 rt=655.210022 gt=1.127118
+[20:10:04] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=57 rt=655.210022 gt=1.127118
+[20:10:04] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=59 rt=655.243042 gt=1.127118
+[20:10:06] SKTR|EV|Landing|complete=true src=current e=60 rt=657.107056 gt=1.127177
+[20:10:09] SKTR|WAKE|n=30 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=659.323059 gt=1.127570
+[20:10:35] SKTR|WAKE|n=31 reasons=Timer bounty=0 price=0 rt=686.189026 gt=1.132233
+[20:11:06] SKTR|WAKE|n=32 reasons=Timer bounty=0 price=0 rt=716.522034 gt=1.137497
+[20:11:24] SKTR|ARRIVE|kind=ft-ship n=7 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=735.022034 gt=1.140709
+[20:11:24] SKTR|TRIAL|kind=ft-interior n=7 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=735.155029 gt=1.140733
+[20:11:27] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=63 rt=738.112061 gt=1.257115
+[20:11:27] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=61 rt=738.079041 gt=1.257115
+[20:11:27] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=62 rt=738.112061 gt=1.257115
+[20:11:27] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=64 rt=738.145020 gt=1.257115
+[20:11:30] SKTR|WAKE|n=33 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=740.917053 gt=1.257512
+[20:11:38] SKTR|ARRIVE|kind=ft-interior n=7 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=748.917053 gt=1.258901
+[20:11:38] SKTR|TRIAL|kind=ft-ship n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=749.050049 gt=1.258924
+[20:11:43] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=67 rt=753.694031 gt=1.258930
+[20:11:43] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=65 rt=753.661011 gt=1.258930
+[20:11:43] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=66 rt=753.661011 gt=1.258930
+[20:11:43] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=68 rt=753.694031 gt=1.258930
+[20:11:45] SKTR|EV|Landing|complete=true src=current e=69 rt=755.584045 gt=1.258995
+[20:11:47] SKTR|WAKE|n=34 reasons=Loc+shipenter+Teleport+FastTravel+Landing+Timer bounty=0 price=0 rt=757.767029 gt=1.259387
+[20:12:16] SKTR|WAKE|n=35 reasons=Timer bounty=0 price=0 rt=786.667053 gt=1.264399
+[20:12:46] SKTR|WAKE|n=36 reasons=Timer bounty=0 price=0 rt=817.007019 gt=1.269662
+[20:13:03] SKTR|ARRIVE|kind=ft-ship n=8 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=833.440063 gt=1.272512
+[20:13:03] SKTR|TRIAL|kind=ft-interior n=8 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=833.573059 gt=1.272535
+[20:13:06] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=72 rt=836.547058 gt=1.388917
+[20:13:06] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=70 rt=836.514038 gt=1.388917
+[20:13:06] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=71 rt=836.514038 gt=1.388917
+[20:13:06] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=73 rt=836.547058 gt=1.388917
+[20:13:09] SKTR|WAKE|n=37 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=839.319031 gt=1.389315
+[20:13:17] SKTR|ARRIVE|kind=ft-interior n=8 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=847.319031 gt=1.390705
+[20:13:17] SKTR|TRIAL|kind=ft-ship n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=847.453064 gt=1.390728
+[20:13:21] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=76 rt=852.188049 gt=1.390734
+[20:13:21] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=74 rt=852.188049 gt=1.390734
+[20:13:21] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=75 rt=852.188049 gt=1.390734
+[20:13:21] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=77 rt=852.221069 gt=1.390734
+[20:13:23] SKTR|EV|Landing|complete=true src=current e=78 rt=854.124023 gt=1.390797
+[20:13:26] SKTR|WAKE|n=38 reasons=Loc+shipenter+Teleport+FastTravel+Landing+Timer bounty=0 price=0 rt=856.974060 gt=1.391303
+[20:13:57] SKTR|WAKE|n=39 reasons=Timer bounty=0 price=0 rt=887.308044 gt=1.396573
+[20:14:27] SKTR|WAKE|n=40 reasons=Timer bounty=0 price=0 rt=917.640015 gt=1.401840
+[20:14:41] SKTR|ARRIVE|kind=ft-ship n=9 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=931.973022 gt=1.404330
+[20:14:41] SKTR|TRIAL|kind=ft-interior n=9 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=932.106018 gt=1.404353
+[20:14:44] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=81 rt=935.054016 gt=1.520736
+[20:14:44] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=79 rt=935.021057 gt=1.520736
+[20:14:44] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=80 rt=935.054016 gt=1.520736
+[20:14:44] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=82 rt=935.088074 gt=1.520736
+[20:14:47] SKTR|WAKE|n=41 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=937.859070 gt=1.521133
+[20:14:55] SKTR|ARRIVE|kind=ft-interior n=9 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=945.860046 gt=1.522523
+[20:14:55] SKTR|TRIAL|kind=ft-ship n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=945.993042 gt=1.522546
+[20:15:00] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=85 rt=950.567017 gt=1.522552
+[20:15:00] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=83 rt=950.534058 gt=1.522552
+[20:15:00] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=84 rt=950.534058 gt=1.522552
+[20:15:00] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=86 rt=950.567017 gt=1.522552
+[20:15:02] SKTR|EV|Landing|complete=true src=current e=87 rt=952.460022 gt=1.522616
+[20:15:04] SKTR|WAKE|n=42 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=954.640076 gt=1.523008
+[20:15:07] SKTR|WAKE|n=43 reasons=Timer bounty=0 price=0 rt=957.373047 gt=1.523483
+[20:15:37] SKTR|WAKE|n=44 reasons=Timer bounty=0 price=0 rt=987.706055 gt=1.528753
+[20:16:07] SKTR|WAKE|n=45 reasons=Timer bounty=0 price=0 rt=1018.039062 gt=1.534022
+[20:16:19] SKTR|ARRIVE|kind=ft-ship n=10 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=1030.306030 gt=1.536153
+[20:16:20] SKTR|TRIAL|kind=ft-interior n=10 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1030.439087 gt=1.536176
+[20:16:23] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=90 rt=1033.371094 gt=1.652558
+[20:16:23] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=88 rt=1033.338013 gt=1.652558
+[20:16:23] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=89 rt=1033.338013 gt=1.652558
+[20:16:23] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=91 rt=1033.371094 gt=1.652558
+[20:16:25] SKTR|WAKE|n=46 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=1036.143066 gt=1.652956
+[20:16:33] SKTR|ARRIVE|kind=ft-interior n=10 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=1044.143066 gt=1.654346
+[20:16:33] SKTR|TRIAL|kind=ft-ship n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1044.277100 gt=1.654369
+[20:16:38] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=94 rt=1048.886108 gt=1.654375
+[20:16:38] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=92 rt=1048.853027 gt=1.654375
+[20:16:38] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=93 rt=1048.853027 gt=1.654375
+[20:16:38] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=95 rt=1048.920044 gt=1.654375
+[20:16:40] SKTR|EV|Landing|complete=true src=current e=96 rt=1050.840088 gt=1.654437
+[20:16:42] SKTR|WAKE|n=47 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=1053.055054 gt=1.654833
+[20:16:47] SKTR|WAKE|n=48 reasons=Timer bounty=0 price=0 rt=1057.854004 gt=1.655667
+[20:17:17] SKTR|WAKE|n=49 reasons=Timer bounty=0 price=0 rt=1088.187012 gt=1.660938
+[20:17:48] SKTR|WAKE|n=50 reasons=Timer bounty=0 price=0 rt=1118.520020 gt=1.666206
+[20:17:58] SKTR|ARRIVE|kind=ft-ship n=11 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=1128.718994 gt=1.667976
+[20:17:58] SKTR|TRIAL|kind=ft-interior n=11 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1128.852051 gt=1.668000
+[20:18:01] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=99 rt=1131.770996 gt=1.784382
+[20:18:01] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=97 rt=1131.770996 gt=1.784382
+[20:18:01] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=98 rt=1131.770996 gt=1.784382
+[20:18:01] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=100 rt=1131.804077 gt=1.784382
+[20:18:04] SKTR|WAKE|n=51 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=1134.575073 gt=1.784779
+[20:18:12] SKTR|ARRIVE|kind=ft-interior n=11 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=1142.575073 gt=1.786166
+[20:18:12] SKTR|TRIAL|kind=ft-ship n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1142.708008 gt=1.786190
+[20:18:16] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=103 rt=1147.032104 gt=1.786196
+[20:18:16] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=101 rt=1146.999023 gt=1.786196
+[20:18:16] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=102 rt=1146.999023 gt=1.786196
+[20:18:16] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=104 rt=1147.066040 gt=1.786196
+[20:18:18] SKTR|EV|Landing|complete=true src=current e=105 rt=1149.124023 gt=1.786260
+[20:18:21] SKTR|WAKE|n=52 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=1151.312012 gt=1.786653
+[20:18:27] SKTR|WAKE|n=53 reasons=Timer bounty=0 price=0 rt=1158.178101 gt=1.787843
+[20:18:58] SKTR|WAKE|n=54 reasons=Timer bounty=0 price=0 rt=1188.512085 gt=1.793104
+[20:19:28] SKTR|WAKE|n=55 reasons=Timer bounty=0 price=0 rt=1218.844116 gt=1.798362
+[20:19:36] SKTR|ARRIVE|kind=ft-ship n=12 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=1226.977051 gt=1.799770
+[20:19:36] SKTR|TRIAL|kind=ft-interior n=12 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1227.111084 gt=1.799793
+[20:19:39] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=108 rt=1230.083008 gt=1.916176
+[20:19:39] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=106 rt=1230.083008 gt=1.916176
+[20:19:39] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=107 rt=1230.083008 gt=1.916176
+[20:19:39] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=109 rt=1230.116089 gt=1.916176
+[20:19:42] SKTR|WAKE|n=56 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=1232.887085 gt=1.916573
+[20:19:50] SKTR|ARRIVE|kind=ft-interior n=12 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=1240.887085 gt=1.917960
+[20:19:50] SKTR|TRIAL|kind=ft-ship n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1241.020020 gt=1.917983
+[20:19:55] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=112 rt=1245.367065 gt=1.917989
+[20:19:55] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=110 rt=1245.333008 gt=1.917989
+[20:19:55] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=111 rt=1245.333008 gt=1.917989
+[20:19:55] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=113 rt=1245.367065 gt=1.917989
+[20:19:56] SKTR|EV|Landing|complete=true src=current e=114 rt=1247.190063 gt=1.918048
+[20:19:59] SKTR|WAKE|n=57 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=1249.402100 gt=1.918441
+[20:20:08] SKTR|WAKE|n=58 reasons=Timer bounty=0 price=0 rt=1258.368042 gt=1.919995
+[20:20:38] SKTR|WAKE|n=59 reasons=Timer bounty=0 price=0 rt=1288.707031 gt=1.925253
+[20:21:08] SKTR|WAKE|n=60 reasons=Timer bounty=0 price=0 rt=1319.040039 gt=1.930510
+[20:21:14] SKTR|ARRIVE|kind=ft-ship n=13 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=1325.107056 gt=1.931562
+[20:21:14] SKTR|TRIAL|kind=ft-interior n=13 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1325.240112 gt=1.931585
+[20:21:17] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=117 rt=1328.200073 gt=2.047967
+[20:21:17] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=115 rt=1328.200073 gt=2.047967
+[20:21:17] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=116 rt=1328.200073 gt=2.047967
+[20:21:17] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=118 rt=1328.233032 gt=2.047967
+[20:21:20] SKTR|WAKE|n=61 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=1331.004028 gt=2.048365
+[20:21:28] SKTR|ARRIVE|kind=ft-interior n=13 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=1339.004028 gt=2.049752
+[20:21:28] SKTR|TRIAL|kind=ft-ship n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1339.137085 gt=2.049775
+[20:21:33] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=121 rt=1343.506104 gt=2.049781
+[20:21:33] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=119 rt=1343.506104 gt=2.049781
+[20:21:33] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=120 rt=1343.506104 gt=2.049781
+[20:21:33] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=122 rt=1343.540039 gt=2.049781
+[20:21:34] SKTR|EV|Landing|complete=true src=current e=123 rt=1345.255005 gt=2.049838
+[20:21:37] SKTR|WAKE|n=62 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=1347.471069 gt=2.050231
+[20:21:48] SKTR|WAKE|n=63 reasons=Timer bounty=0 price=0 rt=1358.505005 gt=2.052145
+[20:22:18] SKTR|WAKE|n=64 reasons=Timer bounty=0 price=0 rt=1388.838013 gt=2.057409
+[20:22:48] SKTR|WAKE|n=65 reasons=Timer bounty=0 price=0 rt=1419.171021 gt=2.062666
+[20:22:52] SKTR|ARRIVE|kind=ft-ship n=14 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=1423.170044 gt=2.063360
+[20:22:52] SKTR|TRIAL|kind=ft-interior n=14 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1423.304077 gt=2.063384
+[20:22:55] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=126 rt=1426.257080 gt=2.179766
+[20:22:55] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=124 rt=1426.224121 gt=2.179766
+[20:22:55] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=125 rt=1426.257080 gt=2.179766
+[20:22:55] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=127 rt=1426.291016 gt=2.179766
+[20:22:58] SKTR|WAKE|n=66 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=1429.028076 gt=2.180163
+[20:23:06] SKTR|ARRIVE|kind=ft-interior n=14 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=1437.028076 gt=2.181550
+[20:23:06] SKTR|TRIAL|kind=ft-ship n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1437.161011 gt=2.181573
+[20:23:11] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=130 rt=1441.477051 gt=2.181579
+[20:23:11] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=128 rt=1441.477051 gt=2.181579
+[20:23:11] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=129 rt=1441.477051 gt=2.181579
+[20:23:11] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=131 rt=1441.510010 gt=2.181579
+[20:23:12] SKTR|EV|Landing|complete=true src=current e=132 rt=1443.320068 gt=2.181638
+[20:23:15] SKTR|WAKE|n=67 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=1445.531128 gt=2.182032
+[20:23:28] SKTR|WAKE|n=68 reasons=Timer bounty=0 price=0 rt=1458.630127 gt=2.184303
+[20:23:58] SKTR|WAKE|n=69 reasons=Timer bounty=0 price=0 rt=1488.964111 gt=2.189561
+[20:24:28] SKTR|WAKE|n=70 reasons=Timer bounty=0 price=0 rt=1519.296021 gt=2.194819
+[20:24:30] SKTR|ARRIVE|kind=ft-ship n=15 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=1521.196045 gt=2.195149
+[20:24:31] SKTR|TRIAL|kind=ft-interior n=15 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1521.330078 gt=2.195172
+[20:24:33] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=135 rt=1524.245117 gt=2.311554
+[20:24:33] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=133 rt=1524.245117 gt=2.311554
+[20:24:33] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=134 rt=1524.245117 gt=2.311554
+[20:24:33] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=136 rt=1524.278076 gt=2.311554
+[20:24:36] SKTR|WAKE|n=71 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=1527.049072 gt=2.311952
+[20:24:44] SKTR|ARRIVE|kind=ft-interior n=15 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=1535.049072 gt=2.313339
+[20:24:44] SKTR|TRIAL|kind=ft-ship n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1535.182129 gt=2.313362
+[20:24:49] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=139 rt=1539.548096 gt=2.313368
+[20:24:49] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=137 rt=1539.515015 gt=2.313368
+[20:24:49] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=138 rt=1539.515015 gt=2.313368
+[20:24:49] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=140 rt=1539.548096 gt=2.313368
+[20:24:51] SKTR|EV|Landing|complete=true src=current e=141 rt=1541.312134 gt=2.313431
+[20:24:53] SKTR|WAKE|n=72 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=1543.576050 gt=2.313825
+[20:25:08] SKTR|WAKE|n=73 reasons=Timer bounty=0 price=0 rt=1558.742065 gt=2.316455
+[20:25:38] SKTR|WAKE|n=74 reasons=Timer bounty=0 price=0 rt=1589.082031 gt=2.321716
+[20:26:08] SKTR|ARRIVE|kind=ft-ship n=16 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=1619.248047 gt=2.326945
+[20:26:09] SKTR|WAKE|n=75 reasons=Timer bounty=0 price=0 rt=1619.415039 gt=2.326974
+[20:26:09] SKTR|TRIAL|kind=ft-interior n=16 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1619.549072 gt=2.326998
+[20:26:12] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=144 rt=1622.427124 gt=2.443380
+[20:26:12] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=142 rt=1622.427124 gt=2.443380
+[20:26:12] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=143 rt=1622.427124 gt=2.443380
+[20:26:12] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=145 rt=1622.461060 gt=2.443380
+[20:26:14] SKTR|WAKE|n=76 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=1625.232056 gt=2.443778
+[20:26:22] SKTR|ARRIVE|kind=ft-interior n=16 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=1633.231079 gt=2.445168
+[20:26:23] SKTR|TRIAL|kind=ft-ship n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1633.365112 gt=2.445191
+[20:26:27] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=148 rt=1637.650024 gt=2.445197
+[20:26:27] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=146 rt=1637.617065 gt=2.445197
+[20:26:27] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=147 rt=1637.617065 gt=2.445197
+[20:26:27] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=149 rt=1637.650024 gt=2.445197
+[20:26:29] SKTR|EV|Landing|complete=true src=current e=150 rt=1639.425049 gt=2.445257
+[20:26:31] SKTR|WAKE|n=77 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=1641.655029 gt=2.445651
+[20:26:48] SKTR|WAKE|n=78 reasons=Timer bounty=0 price=0 rt=1658.722046 gt=2.448615
+[20:27:18] SKTR|WAKE|n=79 reasons=Timer bounty=0 price=0 rt=1689.022095 gt=2.453881
+[20:27:47] SKTR|ARRIVE|kind=ft-ship n=17 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=1717.321045 gt=2.458796
+[20:27:47] SKTR|TRIAL|kind=ft-interior n=17 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1717.454102 gt=2.458819
+[20:27:49] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=153 rt=1720.263062 gt=2.575201
+[20:27:49] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=151 rt=1720.229126 gt=2.575201
+[20:27:49] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=152 rt=1720.229126 gt=2.575201
+[20:27:49] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=154 rt=1720.263062 gt=2.575201
+[20:27:52] SKTR|WAKE|n=80 reasons=Loc+ShipExit+Teleport+FastTravel+Timer bounty=0 price=0 rt=1723.034058 gt=2.575599
+[20:28:00] SKTR|ARRIVE|kind=ft-interior n=17 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=1731.034058 gt=2.576989
+[20:28:00] SKTR|TRIAL|kind=ft-ship n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1731.167114 gt=2.577012
+[20:28:05] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=157 rt=1735.532104 gt=2.577018
+[20:28:05] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=155 rt=1735.499023 gt=2.577018
+[20:28:05] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=156 rt=1735.499023 gt=2.577018
+[20:28:05] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=158 rt=1735.532104 gt=2.577018
+[20:28:06] SKTR|EV|Landing|complete=true src=current e=159 rt=1737.284058 gt=2.577073
+[20:28:09] SKTR|WAKE|n=81 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=1739.541138 gt=2.577469
+[20:28:28] SKTR|WAKE|n=82 reasons=Timer bounty=0 price=0 rt=1758.674072 gt=2.580793
+[20:28:58] SKTR|WAKE|n=83 reasons=Timer bounty=0 price=0 rt=1788.973145 gt=2.586057
+[20:29:24] SKTR|ARRIVE|kind=ft-ship n=18 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=1815.240112 gt=2.590619
+[20:29:25] SKTR|TRIAL|kind=ft-interior n=18 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1815.373047 gt=2.590642
+[20:29:27] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=162 rt=1818.312134 gt=2.707025
+[20:29:27] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=160 rt=1818.279053 gt=2.707025
+[20:29:27] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=161 rt=1818.279053 gt=2.707025
+[20:29:27] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=163 rt=1818.312134 gt=2.707025
+[20:29:32] SKTR|WAKE|n=84 reasons=Loc+ShipExit+Teleport+FastTravel+Timer bounty=0 price=0 rt=1822.683105 gt=2.707698
+[20:29:38] SKTR|ARRIVE|kind=ft-interior n=18 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=1829.084106 gt=2.708809
+[20:29:38] SKTR|TRIAL|kind=ft-ship n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1829.217041 gt=2.708832
+[20:29:43] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=166 rt=1833.550049 gt=2.708838
+[20:29:43] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=164 rt=1833.517090 gt=2.708838
+[20:29:43] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=165 rt=1833.517090 gt=2.708838
+[20:29:43] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=167 rt=1833.584106 gt=2.708838
+[20:29:45] SKTR|EV|Landing|complete=true src=current e=168 rt=1835.383057 gt=2.708907
+[20:29:47] SKTR|WAKE|n=85 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=1837.652100 gt=2.709302
+[20:30:08] SKTR|WAKE|n=86 reasons=Timer bounty=0 price=0 rt=1858.718140 gt=2.712954
+[20:30:38] SKTR|WAKE|n=87 reasons=Timer bounty=0 price=0 rt=1889.057129 gt=2.718210
+[20:31:02] SKTR|ARRIVE|kind=ft-ship n=19 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=1913.257080 gt=2.722403
+[20:31:03] SKTR|TRIAL|kind=ft-interior n=19 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1913.390137 gt=2.722426
+[20:31:05] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=171 rt=1916.287109 gt=2.838808
+[20:31:05] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=169 rt=1916.287109 gt=2.838808
+[20:31:05] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=170 rt=1916.287109 gt=2.838808
+[20:31:05] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=172 rt=1916.320068 gt=2.838808
+[20:31:08] SKTR|WAKE|n=88 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=1919.091064 gt=2.839205
+[20:31:12] SKTR|WAKE|n=89 reasons=Timer bounty=0 price=0 rt=1922.758057 gt=2.839841
+[20:31:16] SKTR|ARRIVE|kind=ft-interior n=19 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=1927.092041 gt=2.840592
+[20:31:16] SKTR|TRIAL|kind=ft-ship n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=1927.224121 gt=2.840616
+[20:31:21] SKTR|EV|Teleport|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=175 rt=1931.639038 gt=2.840621
+[20:31:21] SKTR|EV|LOCCHANGE|old=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] new=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=173 rt=1931.639038 gt=2.840621
+[20:31:21] SKTR|EV|shipenter|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=174 rt=1931.639038 gt=2.840621
+[20:31:21] SKTR|EV|FastTravel|loc=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] src=NA e=176 rt=1931.672119 gt=2.840621
+[20:31:23] SKTR|EV|Landing|complete=true src=current e=177 rt=1933.477051 gt=2.840690
+[20:31:25] SKTR|WAKE|n=90 reasons=Loc+shipenter+Teleport+FastTravel+Landing bounty=0 price=0 rt=1935.741089 gt=2.841085
+[20:31:48] SKTR|WAKE|n=91 reasons=Timer bounty=0 price=0 rt=1958.875122 gt=2.845095
+[20:32:18] SKTR|WAKE|n=92 reasons=Timer bounty=0 price=0 rt=1989.207153 gt=2.850351
+[20:32:41] SKTR|ARRIVE|kind=ft-ship n=20 waited=60.000000 dist=340282346638528859811704183484516925440.000000 cell=[Cell <REFRFrontierModularREFID0003f7e8INSTBlueprintInteriorConstellationFrontierTempl (04100136)>] rt=2011.372070 gt=2.854192
+[20:32:41] SKTR|TRIAL|kind=ft-interior n=20 home=[SpaceshipReference <Frontier_ModularREF (0003F7E8)>] piloted=None rt=2011.506104 gt=2.854216
+[20:32:44] SKTR|EV|Teleport|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=180 rt=2014.442139 gt=2.970598
+[20:32:44] SKTR|EV|ShipExit|ship=[ObjectReference <Frontier_ModularREF (0003F7E8)>] src=NA e=178 rt=2014.442139 gt=2.970598
+[20:32:44] SKTR|EV|LOCCHANGE|old=[Location <BlueprintInteriorConstellation_Frontier_TemplateLocationClonedLocation0100ABA7_ (041002B2)>] new=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=179 rt=2014.442139 gt=2.970598
+[20:32:44] SKTR|EV|FastTravel|loc=[Location <CityNewAtlantisLodgeLocation (0027C8ED)>] src=NA e=181 rt=2014.475098 gt=2.970598
+[20:32:46] SKTR|WAKE|n=93 reasons=Loc+ShipExit+Teleport+FastTravel bounty=0 price=0 rt=2017.248047 gt=2.970995
+[20:32:52] SKTR|WAKE|n=94 reasons=Timer bounty=0 price=0 rt=2022.946045 gt=2.971982
+[20:32:54] SKTR|ARRIVE|kind=ft-interior n=20 waited=0.000000 dist=0.000000 cell=[Cell <CityNewAtlantisLodgeInt (0006BB29)>] rt=2025.246094 gt=2.972382
+[20:32:55] SKTR|DONE|P013|mode=ft session=ft when=Start rt=2025.346069 gt=2.972399

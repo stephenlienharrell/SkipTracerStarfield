@@ -121,9 +121,9 @@ class Helpers(unittest.TestCase):
             self.assertIsNone(w.find_save(d / "none", "x", since))
 
     def test_redact(self):
-        os.environ["USERNAME"] = "stephenx"
-        t = w.redact(r"C:\Users\stephenx\Documents and stephenx and C:/Users/Bob/x")
-        self.assertNotIn("stephenx", t)
+        os.environ["USERNAME"] = "Alexandra"
+        t = w.redact(r"C:\Users\Alexandra\Documents and Alexandra and C:/Users/Bob/x")
+        self.assertNotIn("Alexandra", t)
         self.assertNotIn("Bob", t)
         self.assertIn(r"C:\Users\USER", t)
 

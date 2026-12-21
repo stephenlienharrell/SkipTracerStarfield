@@ -1,0 +1,107 @@
+# Dev-only record spec for the WP-014 prototype plugin SkTr_Proto_WP014.esm (leaf-wp-014.2). Never shipped, never in
+# plugin/records/. Built on bor with tests/gates/WP-014/bor/harness/records.config.json (frozen lock in this folder,
+# FormIDs in the WP-014 block 000F00-000FFF). tests/gates/WP-014/bor/wp014_runs.py builds one copy per session plan:
+# it rewrites only the values of Plan, Method, Trials and RowTag below (never a FormID, never another field).
+#
+# The prototype reaches SkipTracer.esm only through Game.GetFormFromFile with the local FormIDs of
+# plugin/records/formids.lock.json in decimal (tools/gates/wp-014/check-harness.mjs keeps every one equal to the lock):
+#   HunterId      2829 = 000B0D SkTr_Grunt_T2_Tracker  (the G-59 stand-in for a named hunter: same alias mechanism)
+#   HostileId     2828 = 000B0C SkTr_Grunt_T1_Fleet    (the three hostiles of a strike; D64 enemies of the hunter)
+#   TeammateId    2830 = 000B0E SkTr_Grunt_T2_Fleet    (made a player teammate: the companion stand-in)
+#   NonHunterId   2561 = 000A01 SkTr_Debug_AuditProbe  (an actor in no hunter faction: "killed by something not a hunter")
+#   FacTrackerId  2818 = 000B02 SkTr_Fac_TrackerHunters, FacFleetId 2819 = 000B03 SkTr_Fac_FleetHunters
+#   KwSpawnedId   2580 = 000A14 SkTr_KW_Spawned
+# and vanilla forms of Starfield.esm, each read in an SF1Edit dump (never invented):
+#   ExplosionId   939855 = 0E574F fragGrenadeExplosion [EXPL] (research/xedit-lookups/2_ms04_full_dump.txt, MS04 script property)
+#   chest base    2C5450 Loot_Storage_BossChest_Military_Rare [CONT] (tests/gates/WP-010/evidence/SkTr_WP010Records.txt)
+#   floor 042591, COC marker 000032, light 011F23, lighting template 0300E2 (tools/gates/wp-006/cells/picks.json)
+# Own-record IDs (BrigCellId, BrigMarkerId, CoreQuestId, GearChestId, HarnessQuestId, YieldGlobalId) are the local
+# FormIDs of formids.lock.json in this folder, in decimal (check-harness.mjs keeps them equal).
+# Properties in name order (PE-3).
+masters: [Starfield.esm]
+records:
+  - kind: Global
+    editorId: SkTr_Proto014_G_Yield
+    value: 0
+    notes: "1 only while a yield trial runs: the dev greeting below is said only then"
+  - kind: Quest
+    editorId: SkTr_Proto014_Core
+    name: SkTr prototype WP-014 control lock owner (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    scripts:
+      - name: SkTr_Proto014Core
+        properties:
+          - {name: HarnessQuestId, type: int, value: 3842}
+          - {name: LogName, type: string, value: SkTr_Proto014}
+          - {name: ProtoPlugin, type: string, value: SkTr_Proto_WP014.esm}
+  - kind: Quest
+    editorId: SkTr_Proto014_Quest
+    name: SkTr prototype WP-014 capture and survival (dev only)
+    flags: [StartGameEnabled]
+    priority: 80
+    scripts:
+      - name: SkTr_Proto014
+        properties:
+          - {name: AttackerDelay, type: float, value: 20.0}
+          - {name: BrigCellId, type: int, value: 3845}
+          - {name: BrigMarkerId, type: int, value: 3847}
+          - {name: CorePlugin, type: string, value: SkipTracer.esm}
+          - {name: CoreQuestId, type: int, value: 3841}
+          - {name: DriverStepPct, type: float, value: 0.15}
+          - {name: ExplosionId, type: int, value: 939855}
+          - {name: ExplosionPlugin, type: string, value: Starfield.esm}
+          - {name: FacFleetId, type: int, value: 2819}
+          - {name: FacTrackerId, type: int, value: 2818}
+          - {name: FadeSeconds, type: float, value: 1.5}
+          - {name: FallHeight, type: float, value: 120.0}
+          - {name: GearChestId, type: int, value: 3849}
+          - {name: GrenadeCount, type: int, value: 3}
+          - {name: HostileId, type: int, value: 2828}
+          - {name: HunterId, type: int, value: 2829}
+          - {name: KwSpawnedId, type: int, value: 2580}
+          - {name: LogName, type: string, value: SkTr_Proto014}
+          - {name: Method, type: string, value: A}
+          - {name: NonHunterId, type: int, value: 2561}
+          - {name: Plan, type: string, value: methods}
+          - {name: PostHitSeconds, type: float, value: 3.0}
+          - {name: ProtoPlugin, type: string, value: SkTr_Proto_WP014.esm}
+          - {name: QuitWhenDone, type: bool, value: true}
+          - {name: ReadyTimeout, type: float, value: 300.0}
+          - {name: Repeats, type: int, value: 5}
+          - {name: RowTag, type: string, value: none}
+          - {name: SaveName, type: string, value: SkTr_WP014}
+          - {name: SettleSeconds, type: float, value: 8.0}
+          - {name: TeammateId, type: int, value: 2830}
+          - {name: ThresholdPct, type: float, value: 0.25}
+          - {name: Trials, type: int, value: 20}
+          - {name: TrialTimeout, type: float, value: 90.0}
+          - {name: YieldGlobalId, type: int, value: 3840}
+    aliases:
+      - {id: 0, name: PlayerEssential, flags: [Optional, Essential]}
+      - {id: 1, name: Hunter, flags: [Optional, Essential]}
+      - {id: 2, name: Hostile0, flags: [Optional]}
+      - {id: 3, name: Hostile1, flags: [Optional]}
+      - {id: 4, name: Hostile2, flags: [Optional]}
+      - {id: 5, name: QuestItem, flags: [Optional, QuestObject]}
+      - {id: 6, name: Teammate, flags: [Optional]}
+    topics:
+      - editorId: SkTr_Proto014_Topic_Yield
+        category: Misc
+        subtype: Greeting
+        subtypeName: Greeting
+        priority: 90
+        responses:
+          - editorId: SkTr_Proto014_Info_Yield
+            lines: ["Prototype test line, dev only. I yield."]
+            conditions:
+              - {function: GetGlobalValue, global: SkTr_Proto014_G_Yield, op: EqualTo, value: 1}
+  - kind: Cell
+    editorId: SkTr_Proto014_Brig
+    name: Skip Tracer Prototype Brig (dev only)
+    lightingTemplate: "0300E2:Starfield.esm"
+    refs:
+      - {editorId: SkTr_Proto014_Brig_Floor, base: "042591:Starfield.esm", position: [0, 0, 0], rotation: [0, 0, 0]}
+      - {editorId: SkTr_Proto014_Brig_Marker, base: "000032:Starfield.esm", position: [0, 0, 0], rotation: [0, 0, 0], persistent: true}
+      - {editorId: SkTr_Proto014_Brig_Light, base: "011F23:Starfield.esm", position: [0, 0, 4], rotation: [0, 0, 0]}
+      - {editorId: SkTr_Proto014_Brig_GearChest, base: "2C5450:Starfield.esm", position: [5, 5, 0], rotation: [0, 0, 0], persistent: true}

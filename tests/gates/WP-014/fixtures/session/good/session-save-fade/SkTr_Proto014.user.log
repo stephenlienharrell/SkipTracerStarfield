@@ -1,0 +1,11 @@
+[16:00:01] SkTr_Proto014 log opened (PC-64)
+[16:00:02] SKTR|H014|core|init loadreg=yes
+[16:00:03] SKTR|H014|START plan=savefade method=A trials=20 repeats=5 row=none
+[16:00:04] SKTR|H014|ready|p3d=true waited=0.000000
+[16:00:05] SKTR|H014|forms|core=[SkTr_Proto014Core <SkTr_Proto014_Core (FD090F01)>] hunter=[ActorBase < (FD080B0D)>] hostile=[ActorBase < (FD080B0C)>] mate=[ActorBase < (FD080B0E)>] nonhunter=[ActorBase < (FD080A01)>] kw=[Keyword <SkTr_KW_Spawned (FD080A14)>] expl=[Explosion <fragGrenadeExplosion (000E574F)>] brig=[Cell <SkTr_Proto014_Brig (FD090F05)>] marker=[ObjectReference < (FD090F07)>] chest=[ObjectReference < (FD090F09)>] ok=yes
+[16:00:06] SKTR|H014|where|when=start interior=no cell=[Cell < (0000F2A1)>] planet=[Planet <Jemison (0001A0B2)>] space=no ship=None sit=0
+[16:00:07] SKTR|H014|trial|n=1 tag=savefade method=A threat=oneshot maxhp=310.000000 net=no
+[16:00:08] SKTR|H014|defeat|n=1 defeat=yes detect=bleedout hp=0.000000 by=none driver=no dead=no secs=0.250000 bleedafter=no hpnow=0.000000
+[16:00:09] SKTR|H014|lock|on owner=capture created=yes layers=1 move=false
+[16:00:10] SKTR|H014|save|name=SkTr_WP014_fade kind=fade live=yes lock=yes
+[16:00:11] SKTR|DONE|H014|plan=savefade trials=1 defeats=1 captures=0 deaths=0

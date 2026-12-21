@@ -1,0 +1,28 @@
+{
+ "format": "sktr-records-config/1",
+ "note": "WP-014 dev-only prototype plugin SkTr_Proto_WP014 (leaf-wp-014.2; MASTER-PLAN WP-014 Outputs 'throwaway plugin SkTr_Proto_WP014.esm on bor only, never committed' and section 2.6 'dev-only harness'): built only on bor from this spec, in its own MO2 mod SkTr-Proto014, enabled only for the WP-014 sessions, never shipped. Masters: Starfield.esm only; it reaches SkipTracer.esm (grunt templates, factions, the spawned keyword) through Game.GetFormFromFile with the local IDs of plugin/records/formids.lock.json (tools/gates/wp-014/check-harness.mjs keeps them equal). FormIDs inside the WP-014 block 000F00-000FFF (tools/records/records.config.json blocks).",
+ "plugin": "SkTr_Proto_WP014.esp",
+ "esm": "SkTr_Proto_WP014.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "tests/gates/WP-014/bor/harness/records",
+ "lockFile": "tests/gates/WP-014/bor/harness/formids.lock.json",
+ "outDir": "tools/records/out/proto014",
+ "allowedMasters": {
+  "Starfield.esm": "Full"
+ },
+ "firstFormId": "000F00",
+ "lastFormId": "000FFF",
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {
+  "version": "0.41.0",
+  "package": "Spriggit.Yaml.Starfield",
+  "exportDir": "tools/records/out/proto014/spriggit"
+ },
+ "bor": {
+  "note": "Defaults for Stephen's PC (MASTER-PLAN section 2.11 layout). Override any of them with the matching command-line option or SKTR_* environment variable.",
+  "gameData": "E:\\SkipTracerDev\\Stock Game\\Data",
+  "dotnetRoot": "E:\\SkipTracerDev\\Tools\\dotnet",
+  "spriggitCli": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe"
+ }
+}

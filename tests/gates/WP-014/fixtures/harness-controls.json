@@ -1,0 +1,223 @@
+{
+ "format": "sktr-wp014-harness-controls/1",
+ "note": "Positive controls of tools/gates/wp-014/check-harness.mjs --controls: one committed edit of a prototype script each (file driver = SkTr_Proto014.psc, core = SkTr_Proto014Core.psc); each must be flagged with its code.",
+ "controls": [
+  {
+   "id": "second-layer",
+   "file": "core",
+   "code": "H_LOCK_OWNER",
+   "find": "\tIf CaptureLayer == None\n\t\tCaptureLayer = InputEnableLayer.Create()",
+   "replace": "\tIf True\n\t\tCaptureLayer = InputEnableLayer.Create()"
+  },
+  {
+   "id": "driver-layer",
+   "file": "driver",
+   "code": "H_LOCK_OWNER",
+   "find": "Function StartCapture(String asMethod)\n\tActor p = Game.GetPlayer()",
+   "replace": "Function StartCapture(String asMethod)\n\tActor p = Game.GetPlayer()\n\tInputEnableLayer extra = InputEnableLayer.Create()"
+  },
+  {
+   "id": "no-load-registration",
+   "file": "core",
+   "code": "H_LOCK_LOAD",
+   "find": "bLoadRegistered = RegisterForRemoteEvent(Game.GetPlayer(), \"OnPlayerLoadGame\")",
+   "replace": "bLoadRegistered = False"
+  },
+  {
+   "id": "load-releases-always",
+   "file": "core",
+   "code": "H_LOCK_LOAD",
+   "find": "\tIf !bCaptureLive\n\t\tUnlockControls(\"load\")\n\tEndIf",
+   "replace": "\tUnlockControls(\"load\")"
+  },
+  {
+   "id": "load-keeps-stale",
+   "file": "core",
+   "code": "H_LOCK_LOAD",
+   "find": "\tIf !bCaptureLive\n\t\tUnlockControls(\"load\")\n\tEndIf",
+   "replace": "\tIf !bCaptureLive\n\tEndIf"
+  },
+  {
+   "id": "shutdown-lock-last",
+   "file": "core",
+   "code": "H_LOCK_SHUTDOWN",
+   "find": "\tUnlockControls(\"shutdown\")\n\tLine(\"SKTR|H014|shutdown|step=1 what=lock\")\n\tbCaptureLive = False",
+   "replace": "\tbCaptureLive = False\n\tUnlockControls(\"shutdown\")\n\tLine(\"SKTR|H014|shutdown|step=1 what=lock\")"
+  },
+  {
+   "id": "ghost-after-defeat",
+   "file": "driver",
+   "code": "H_IMMUNE",
+   "find": "\t\t\tfHpAtDetect = akSender.GetValue(HealthAV)\n\t\t\takSender.SetGhost(True)\n\t\t\tbDefeat = True",
+   "replace": "\t\t\tfHpAtDetect = akSender.GetValue(HealthAV)\n\t\t\tbDefeat = True\n\t\t\takSender.SetGhost(True)"
+  },
+  {
+   "id": "threshold-no-ghost",
+   "file": "driver",
+   "code": "H_IMMUNE",
+   "find": "\t\tp.SetGhost(True)\n\t\tbDefeat = True\n\t\tfHpAtDetect = hp",
+   "replace": "\t\tbDefeat = True\n\t\tfHpAtDetect = hp"
+  },
+  {
+   "id": "handler-waits",
+   "file": "driver",
+   "code": "H_IMMUNE",
+   "find": "\t\tBool lateNow = hp <= 0.0",
+   "replace": "\t\tUtility.Wait(0.5)\n\t\tBool lateNow = hp <= 0.0"
+  },
+  {
+   "id": "alias-never-cleared",
+   "file": "driver",
+   "code": "H_ALIAS_A",
+   "find": "\tBool inCell = p.GetParentCell() == BrigCell\n\tSlot(ALIAS_PLAYER).Clear()",
+   "replace": "\tBool inCell = p.GetParentCell() == BrigCell"
+  },
+  {
+   "id": "alias-filled-at-start",
+   "file": "driver",
+   "code": "H_ALIAS_A",
+   "find": "\tAnchor = p.PlaceAtMe(",
+   "replace": "\tSlot(ALIAS_PLAYER).ForceRefTo(p)\n\tAnchor = p.PlaceAtMe("
+  },
+  {
+   "id": "threshold-always",
+   "file": "driver",
+   "code": "H_B_EVENT",
+   "find": "\tIf asMethod == \"B\"\n\t\tRegisterForActorValueLessThanEvent(p, HealthAV, fMaxHp * ThresholdPct)\n\tEndIf",
+   "replace": "\tRegisterForActorValueLessThanEvent(p, HealthAV, fMaxHp * ThresholdPct)"
+  },
+  {
+   "id": "polling-timer",
+   "file": "driver",
+   "code": "H_B_EVENT",
+   "find": "Function PrepPlayer()",
+   "replace": "Event OnTimer(Int aiTimerID)\nEndEvent\n\nFunction PrepPlayer()"
+  },
+  {
+   "id": "no-stay-faded",
+   "file": "driver",
+   "code": "H_TRANSPORT",
+   "find": "Game.FadeOutGame(True, True, 0.0, FadeSeconds, True)",
+   "replace": "Game.FadeOutGame(True, True, 0.0, FadeSeconds, False)"
+  },
+  {
+   "id": "move-before-gear",
+   "file": "driver",
+   "code": "H_TRANSPORT",
+   "find": "\tp.RemoveAllItems(GearChest, True)\n",
+   "replace": "\tp.MoveTo(BrigMarker)\n\tp.RemoveAllItems(GearChest, True)\n"
+  },
+  {
+   "id": "ghost-off-early",
+   "file": "driver",
+   "code": "H_TRANSPORT",
+   "find": "\tSlot(ALIAS_PLAYER).Clear()\n\tGame.FadeOutGame(False, True, 0.0, FadeSeconds)\n\tUtility.Wait(FadeSeconds + 0.5)\n\tp.SetGhost(False)",
+   "replace": "\tSlot(ALIAS_PLAYER).Clear()\n\tp.SetGhost(False)\n\tGame.FadeOutGame(False, True, 0.0, FadeSeconds)\n\tUtility.Wait(FadeSeconds + 0.5)"
+  },
+  {
+   "id": "unlock-while-immune",
+   "file": "driver",
+   "code": "H_TRANSPORT",
+   "find": "\tp.SetGhost(False)\n\tc.SetCaptureLive(False)\n\tc.UnlockControls(\"capture-end\")",
+   "replace": "\tc.UnlockControls(\"capture-end\")\n\tp.SetGhost(False)\n\tc.SetCaptureLive(False)"
+  },
+  {
+   "id": "hunter-not-stopped",
+   "file": "driver",
+   "code": "H_HUNTER",
+   "find": "\t\t\takSender.SetGhost(True)\n\t\t\takSender.StopCombat()\n\t\t\tbHunterBleed = True",
+   "replace": "\t\t\tbHunterBleed = True"
+  },
+  {
+   "id": "hunter-set-essential",
+   "file": "driver",
+   "code": "H_HUNTER",
+   "find": "\tRegisterForRemoteEvent(h, \"OnEnterBleedout\")",
+   "replace": "\th.SetEssential(True)\n\tRegisterForRemoteEvent(h, \"OnEnterBleedout\")"
+  },
+  {
+   "id": "hunter-no-fade",
+   "file": "driver",
+   "code": "H_HUNTER",
+   "find": "\th.Disable(True)",
+   "replace": "\th.Disable()"
+  },
+  {
+   "id": "kill-call",
+   "file": "driver",
+   "code": "H_NO_KILL",
+   "find": "\t\tp.DamageValue(HealthAV, p.GetValue(HealthAV) * 3.0 + 100.0)",
+   "replace": "\t\tp.Kill()"
+  },
+  {
+   "id": "notification",
+   "file": "driver",
+   "code": "H_TEXT",
+   "find": "Function Done()\n",
+   "replace": "Function Done()\n\tDebug.Notification(\"done\")\n"
+  },
+  {
+   "id": "fail-literal",
+   "file": "driver",
+   "code": "H_TEXT",
+   "find": "\" ok=\" + YesNo(back >= want)",
+   "replace": "\" FAIL=\" + YesNo(back >= want)"
+  },
+  {
+   "id": "done-line-changed",
+   "file": "driver",
+   "code": "H_TEXT",
+   "find": "\"SKTR|DONE|H014|plan=\"",
+   "replace": "\"SKTR|DONE|H14|plan=\""
+  },
+  {
+   "id": "field-not-printed",
+   "file": "driver",
+   "code": "H_READS",
+   "find": "\" essential=\" + YesNo(SlotActor(ALIAS_PLAYER) != None) + \" secs=\"",
+   "replace": "\" alias=\" + YesNo(SlotActor(ALIAS_PLAYER) != None) + \" secs=\""
+  },
+  {
+   "id": "kind-not-printed",
+   "file": "driver",
+   "code": "H_READS",
+   "find": "\"SKTR|H014|escape|n=\"",
+   "replace": "\"SKTR|H014|escaped|n=\""
+  },
+  {
+   "id": "literal-formid",
+   "file": "driver",
+   "code": "H_IDS",
+   "find": "Game.GetFormFromFile(STARFIELD_XMARKERHEADING, \"Starfield.esm\")",
+   "replace": "Game.GetFormFromFile(52, \"Starfield.esm\")"
+  },
+  {
+   "id": "actor-variable",
+   "file": "driver",
+   "code": "H_ACTOR_VARS",
+   "find": "ObjectReference Anchor\n",
+   "replace": "ObjectReference Anchor\nActor HunterRef\n"
+  },
+  {
+   "id": "log-user-only",
+   "file": "core",
+   "code": "H_LOG",
+   "find": "\tDebug.Trace(\"SkTr_Proto014 \" + s)",
+   "replace": ""
+  },
+  {
+   "id": "doc-too-long",
+   "file": "core",
+   "code": "H_DOC",
+   "find": "  SKTR|H014|shutdown|step=<k> what=<s>}",
+   "replace": "  SKTR|H014|shutdown|step=<k> what=<s>\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}"
+  },
+  {
+   "id": "undocumented-kind",
+   "file": "driver",
+   "code": "H_DESIGN",
+   "find": "Line(\"SKTR|H014|return|n=\"",
+   "replace": "Line(\"SKTR|H014|returned|n=\""
+  }
+ ]
+}

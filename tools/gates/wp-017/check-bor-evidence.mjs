@@ -82,7 +82,7 @@ export function judgeMode(dir, mode) {
     for (const [w, want] of [["a", 4], ["b", 2]]) {
       const blk = (t.split(/^FILE=/m).find((b) => b.startsWith(PLUG[w] + "\n")) || "");
       if (!blk) { f.push(`headergate.txt has no block for ${PLUG[w]}`); continue; }
-      if (!/^MASTERS=Starfield\.esm,SFBGS003\.esm$/m.test(blk)) f.push(`${PLUG[w]}: masters are not exactly Starfield.esm,SFBGS003.esm`);
+      if (!/^MASTERS=Starfield\.esm,SFBGS003\.esm$/im.test(blk)) f.push(`${PLUG[w]}: masters are not exactly Starfield.esm,SFBGS003.esm`);
       const m = /^COUNTS RECORDS=(\d+) OWN=(\d+) OVERRIDES=(\d+) HITME=(\d+) OUTOFRANGE=(\d+)/m.exec(blk);
       if (!m || m[1] !== m[2] || m[3] !== "0" || m[4] !== "0" || m[5] !== "0") f.push(`${PLUG[w]}: ${m ? m[0] : "no COUNTS line"}`);
       const ob = /MINOBJ=([0-9A-F]{6}) MAXOBJ=([0-9A-F]{6})/.exec(blk);

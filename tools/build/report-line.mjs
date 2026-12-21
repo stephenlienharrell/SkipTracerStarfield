@@ -36,7 +36,7 @@ export function checkReport(text, files) {
     const r = mine[0];
     const missing = FIELDS.filter((f) => !(f in r));
     if (missing.length) { problems.push(file + ": the report line lacks " + missing.join(", ")); continue; }
-    if (r.MASTERS !== masters.join(",")) problems.push(file + ": MASTERS=" + r.MASTERS + ", want exactly " + masters.join(","));
+    if ((r.MASTERS || "").toLowerCase() !== masters.join(",").toLowerCase()) problems.push(file + ": MASTERS=" + r.MASTERS + ", want exactly " + masters.join(","));
     for (const [k, v] of Object.entries(WANT)) if (r[k] !== v) problems.push(file + ": " + k + "=" + r[k] + ", want " + v);
     if (!/^\d+$/.test(r.RECORDS)) problems.push(file + ": RECORDS=" + r.RECORDS + " is not a count");
     lines.push("REPORT LINE FILE=" + r.FILE + " " + FIELDS.map((f) => f + "=" + r[f]).join(" "));

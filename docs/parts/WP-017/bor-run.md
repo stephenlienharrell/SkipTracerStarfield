@@ -47,7 +47,10 @@ node tools\gates\wp-017\check-bor-evidence.mjs --build
 Game\Data`; `--data <folder>` overrides). It must print `BUILD OK SkTr_Proto_WP017.esm <sha256>` and `BUILD OK
 SkTr_Proto_WP017b.esm <sha256>`; `build-a.txt` shows `ESM OK ... records=17 own=17`, `build-b.txt` `records=6 own=6`.
 The check must print `BUILD EVIDENCE OK A=17 B=6 readback=clean`. If a build stops with `E_NO_SOURCE`, report the
-line: a vanilla FormID of the spec is not in this game's data. Gates: B2.
+line: a vanilla FormID of the spec is not in this game's data. b23: the game's SFBGS003.esm names its master
+`starfield.esm` in lower case; the generator now compares master names without case and writes the config's spelling
+`Starfield.esm` into our headers, so an `E_MASTERS_DIFF`, `E_MASTER_NOT_ALLOWED` or an `E_VALUE_DIFF` that differs
+only in the case of a plugin name no longer happens: report it if it does. Gates: B2.
 
 ### A3 Compile the harness (never -release)
 ```

@@ -129,13 +129,38 @@ public static class Program
         var cacheKey = (Path.GetFullPath(data), key);
         if (!Open.TryGetValue(cacheKey, out var m))
         {
-            var path = Path.Combine(data, key.FileName.String);
-            if (!File.Exists(path)) return null;
+            var path = DataFile(data, key.FileName.String);
+            if (path == null) return null;
+            // The header's own spelling of each master (the game's SFBGS003.esm says "starfield.esm"), its style read
+            // from the file found without regard to case: Windows finds either spelling, a Linux Data folder does not
+            // (wp-017 b23), so the master styles are given instead of looked up by name.
+            var known = MasterCase.Read(path).Select(n => new KeyedMasterStyle(ModKey.FromFileName(n),
+                StyleOf(DataFile(data, n) ?? throw new InvalidDataException($"E_NO_MASTER: {key.FileName} needs {n}, not in {data}")))).ToArray();
             m = StarfieldMod.Create(StarfieldRelease.Starfield).FromPath(path)
-                .WithLoadOrderFromHeaderMasters().WithDataFolder(data).Construct();
+                .WithLoadOrder(known.Select(k => k.ModKey).Append(key).ToArray()).WithNoDataFolder().WithKnownMasters(known).Construct();
             Open[cacheKey] = m;
         }
         return m;
+    }
+
+    /// <summary>A file of the Data folder by name, found without regard to case (Windows semantics); null if none.</summary>
+    static string? DataFile(string data, string name)
+    {
+        var exact = Path.Combine(data, name);
+        if (File.Exists(exact)) return exact;
+        return Directory.Exists(data)
+            ? Directory.EnumerateFiles(data).FirstOrDefault(f => string.Equals(Path.GetFileName(f), name, StringComparison.OrdinalIgnoreCase))
+            : null;
+    }
+
+    /// <summary>A plugin's master style from its TES4 flags (0x400 medium, 0x100 small; tools/records/recordslib/esp.py).</summary>
+    static MasterStyle StyleOf(string path)
+    {
+        using var f = File.OpenRead(path);
+        var head = new byte[12];
+        f.ReadExactly(head);
+        var flags = BitConverter.ToUInt32(head, 8);
+        return (flags & 0x400) != 0 ? MasterStyle.Medium : (flags & 0x100) != 0 ? MasterStyle.Small : MasterStyle.Full;
     }
 
     /// <summary>Vanilla NPC lookup for copyFrom.</summary>
@@ -200,7 +225,16 @@ public static class Io
         // dropped --next-formid (bor F11). RecordWriter.Build already sets it to max+1.
         if (data != null) choice.WithDataFolder(data).WithExtraIncludedMasters(masters).NoNextFormIDProcessing().Write();
         else choice.WithKnownMasters(KnownMasters(plan)).WithExtraIncludedMasters(masters).NoNextFormIDProcessing().Write();
+        CanonicalMasters(outPath, plan);
     }
+
+    /// <summary>
+    /// Spells every master in the written header as the plan (from the config's allowedMasters) does: a link copied
+    /// from SFBGS003.esm carries its "starfield.esm" spelling, which Mutagen may write (wp-017 b23; MasterCase.cs).
+    /// </summary>
+    public static int CanonicalMasters(string outPath, JsonObject plan) =>
+        MasterCase.Respell(outPath, (plan["masterStyles"] as JsonObject ?? new JsonObject()).Select(kv => kv.Key)
+            .Concat(Plan.Arr(plan, "masters").Select(m => m!.GetValue<string>())));
 
     public record MediumReport(int Records, int Own, int MediumIndex);
 
@@ -230,12 +264,15 @@ public static class Io
         var masters = PlanMasters(plan);
         if (data != null) choice.WithDataFolder(data).WithExtraIncludedMasters(masters).NoModKeySync().Write();
         else choice.WithKnownMasters(KnownMasters(plan)).WithExtraIncludedMasters(masters).NoModKeySync().Write();
+        CanonicalMasters(outPath, plan);
         var medium = masters.Count(m => MediumStyle(plan, m));
         return new MediumReport(mod.EnumerateMajorRecords().Count(), own.Count, medium);
     }
 
     static bool MediumStyle(JsonObject plan, ModKey master) =>
-        (plan["masterStyles"] as JsonObject)?[master.FileName.String] is JsonValue v && v.GetValue<string>() == "Medium";
+        (plan["masterStyles"] as JsonObject ?? new JsonObject()).Any(kv =>
+            string.Equals(kv.Key, master.FileName.String, StringComparison.OrdinalIgnoreCase)
+            && kv.Value is JsonValue v && v.GetValue<string>() == "Medium");
 
     public static StarfieldMod ReadMutable(string path, JsonObject plan, string? data)
     {

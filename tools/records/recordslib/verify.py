@@ -6,8 +6,26 @@ compared with float32 tolerance because the plugin stores single-precision value
 from __future__ import annotations
 
 import math
+import re
 
 from .planner import load_schema
+
+# "XXXXXX:Plugin.esm": the plugin part is a Windows file name, so it compares without case (wp-017 b23: the game's
+# SFBGS003.esm spells its master "starfield.esm" and copied records carried that spelling).
+_FORMKEY = re.compile(r"^([0-9A-Fa-f]{1,8}):([^:/\\]+\.(?:esm|esp|esl))$", re.I)
+
+
+def fold_formkey(v):
+    """A FormKey string with the object ID upper case and the plugin name lower case; other values unchanged."""
+    if isinstance(v, str):
+        m = _FORMKEY.match(v)
+        if m:
+            return f"{int(m.group(1), 16):06X}:{m.group(2).lower()}"
+    return v
+
+
+def fold_masters(masters):
+    return [m.lower() if isinstance(m, str) else m for m in masters] if isinstance(masters, list) else masters
 
 
 def _num(x):
@@ -43,6 +61,8 @@ def _cmp(path, want, got, out, skip_null):
         if not math.isclose(float(want), float(got), rel_tol=1e-6, abs_tol=1e-6):
             out.append(("E_VALUE_DIFF", path, want, got))
         return
+    if isinstance(want, str) and isinstance(got, str) and fold_formkey(want) == fold_formkey(got):
+        return
     if want != got:
         out.append(("E_FIELD_MISSING" if got is None and want is not None else "E_VALUE_DIFF", path, want, got))
 
@@ -65,7 +85,7 @@ def verify(plan, dump, schema=None):
     schema = schema or load_schema()
     kinds = schema["fields"]["kinds"]
     out = []
-    if dump.get("masters") != plan.get("masters"):
+    if fold_masters(dump.get("masters")) != fold_masters(plan.get("masters")):
         out.append(("E_MASTERS_DIFF", "masters", plan.get("masters"), dump.get("masters")))
     got = {r.get("formId"): r for r in dump.get("records", [])}
     for rec in plan["records"]:

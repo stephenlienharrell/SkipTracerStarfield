@@ -101,7 +101,7 @@ if (!has("--hash-only")) {
   // Q7: recompute the last children from the export fixture.
   const fx = loadJson(CHILDREN);
   const last = (b, masters) => {
-    const kids = fx.branches[b].children.filter((k) => masters.includes(k.master));
+    const kids = fx.branches[b].children.filter((k) => masters.some((m) => m.toLowerCase() === String(k.master).toLowerCase()));
     const named = new Set(kids.map((k) => k.previous));
     const ends = kids.filter((k) => !named.has(k.formId));
     return ends.length === 1 ? ends[0].formId : `ambiguous(${ends.map((k) => k.formId).join(",")})`;

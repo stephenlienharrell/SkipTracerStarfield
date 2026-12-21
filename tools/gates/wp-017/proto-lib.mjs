@@ -21,7 +21,8 @@ const isVanilla = (fk) => /^(starfield|sfbgs003)\.esm$/.test(plugin(fk));
 export function lastChild(children, branch, masters = ["Starfield.esm", "SFBGS003.esm"]) {
   const b = Object.values(children.branches).find((x) => x.formId.slice(-6) === branch || x.formId === branch);
   if (!b) return null;
-  const kids = b.children.filter((k) => masters.includes(k.master));
+  const ms = masters.map((m) => m.toLowerCase());
+  const kids = b.children.filter((k) => ms.includes(String(k.master).toLowerCase()));
   const named = new Set(kids.map((k) => k.previous));
   const ends = kids.filter((k) => !named.has(k.formId));
   return ends.length === 1 ? ends[0].formId.slice(-6) : null;

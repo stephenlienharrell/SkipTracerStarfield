@@ -17,6 +17,7 @@
   {"id": "big-array", "expect": "E_INIT", "find": "Slots = new ObjectReference[5]", "replace": "Slots = new ObjectReference[200]"},
   {"id": "length-var", "expect": "E_LENGTH", "find": "Int Phase = 0\n", "replace": "Int Phase = 0\nInt Length = 0\n"},
   {"id": "unread-tag", "expect": "E_TAGS", "find": "\"SKTR|P017|move|to=\"", "replace": "\"SKTR|P017|moved|to=\""},
+  {"id": "skyrim-units", "expect": "E_METRES", "find": "MovePlayer(HQBoard, 3.0, 0.0, \"hq\")", "replace": "MovePlayer(HQBoard, 210.0, 0.0, \"hq\")"},
   {"id": "comment", "expect": "pass", "find": "; ------------------------------------------------------------------ session S1", "replace": "; ------------------------------------------------------------------ session S1 (control comment)"}
  ]
 }

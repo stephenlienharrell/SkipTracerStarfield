@@ -1,0 +1,48 @@
+{
+ "format": "sktr-wp201-answer/1",
+ "answer": "No",
+ "branch": "fallback: two identical encounter quests used in turn (MASTER-PLAN WP-201; pair block passed 20/20)",
+ "routine": {
+  "cycles": 50,
+  "passed": 48,
+  "failed": [
+   {
+    "k": 17,
+    "reasons": [
+     "no shutdown line (RunOnStop stage)",
+     "an alias is still filled after the stop",
+     "scene: still playing after the stop"
+    ]
+   },
+   {
+    "k": 33,
+    "reasons": [
+     "a ping was handled after the cleanup request"
+    ]
+   }
+  ]
+ },
+ "forced": {
+  "busy": "clean",
+  "navmesh": "clean",
+  "ship": "clean",
+  "after": "clean"
+ },
+ "pair": {
+  "cycles": 20,
+  "passed": 20,
+  "endsStopped": true
+ },
+ "quick": {
+  "cycles": 20,
+  "refused": 20,
+  "setUp": 0,
+  "notSetUp": 0
+ },
+ "raw": {
+  "cycles": 50,
+  "complete": 50
+ },
+ "sceneEverPlayed": true,
+ "log": "tests/gates/WP-201/fixtures/session-routine-bad.user.log"
+}

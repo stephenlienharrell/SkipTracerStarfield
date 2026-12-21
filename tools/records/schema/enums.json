@@ -726,6 +726,19 @@
     "AllowShiftUp": 64,
     "DoAllBeforeRepeating": 256
    }
+  },
+  "Scene.Flag": {
+   "flags": true,
+   "members": {
+    "BeginOnQuestStart": 1,
+    "StopOnQuestEnd": 2,
+    "ShowAllText": 4,
+    "RepeatConditionsWhileTrue": 8,
+    "Interruptable": 16,
+    "PreventPlayerExitDialogue": 64,
+    "DisableDialogueCamera": 2048,
+    "NoFollowerIdleChatter": 4096
+   }
   }
  }
 }

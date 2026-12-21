@@ -63,6 +63,18 @@
     "sktrNotAWriterField"
    ]
   },
+  "Scene": {
+   "group": "Quests (nested in the owning quest; WP-201 dev-only test plugins, config allowSceneProbe)",
+   "fields": [
+    "editorId",
+    "formId",
+    "quest",
+    "flags",
+    "phases",
+    "actions",
+    "lastActionIndex"
+   ]
+  },
   "DialogTopic": {
    "group": "Quests (nested in the owning quest)",
    "fields": [

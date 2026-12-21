@@ -1,0 +1,149 @@
+{
+ "format": "sktr-records-plan/1",
+ "plugin": "SkTr_Proto_WP016.esp",
+ "esm": "SkTr_Proto_WP016.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "mutagen": "0.54.4",
+ "masters": [
+  "Starfield.esm"
+ ],
+ "masterStyles": {
+  "Starfield.esm": "Full"
+ },
+ "records": [
+  {
+   "kind": "Quest",
+   "editorId": "SkTr_Proto016_Harness",
+   "formId": "001200",
+   "name": "SkTr harness WP-016 (dev only)",
+   "flags": [
+    "StartGameEnabled"
+   ],
+   "priority": 50,
+   "questType": "None",
+   "scripts": [
+    {
+     "name": "SkTr_Proto016_Harness",
+     "properties": [
+      {
+       "name": "AvMantisId",
+       "type": "int",
+       "value": 360275
+      },
+      {
+       "name": "AvMaxSpeedId",
+       "type": "int",
+       "value": 2591112
+      },
+      {
+       "name": "AvModuleId",
+       "type": "int",
+       "value": 4624
+      },
+      {
+       "name": "AvRegId",
+       "type": "int",
+       "value": 808369
+      },
+      {
+       "name": "CndfMantisId",
+       "type": "int",
+       "value": 360276
+      },
+      {
+       "name": "EventTimeout",
+       "type": "float",
+       "value": 20.0
+      },
+      {
+       "name": "LandingMarkerId",
+       "type": "int",
+       "value": 144901
+      },
+      {
+       "name": "LogName",
+       "type": "string",
+       "value": "SkTr_Harness016"
+      },
+      {
+       "name": "OwnPlugin",
+       "type": "string",
+       "value": "SkTr_Proto_WP016.esm"
+      },
+      {
+       "name": "QuitWhenDone",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "ReadyTimeout",
+       "type": "float",
+       "value": 300.0
+      },
+      {
+       "name": "SampleSeconds",
+       "type": "float",
+       "value": 6.0
+      },
+      {
+       "name": "SampleStep",
+       "type": "float",
+       "value": 0.5
+      },
+      {
+       "name": "SettleSeconds",
+       "type": "float",
+       "value": 10.0
+      },
+      {
+       "name": "ShipCamulusId",
+       "type": "int",
+       "value": 345361
+      },
+      {
+       "name": "ShipModAvId",
+       "type": "int",
+       "value": 4628
+      },
+      {
+       "name": "ShipModMantisId",
+       "type": "int",
+       "value": 4629
+      },
+      {
+       "name": "ShipPlainId",
+       "type": "int",
+       "value": 4627
+      },
+      {
+       "name": "ShipRazorId",
+       "type": "int",
+       "value": 183404
+      },
+      {
+       "name": "SpawnTimeout",
+       "type": "float",
+       "value": 30.0
+      },
+      {
+       "name": "TakeoffSeconds",
+       "type": "float",
+       "value": 12.0
+      },
+      {
+       "name": "VanillaPlugin",
+       "type": "string",
+       "value": "Starfield.esm"
+      }
+     ]
+    }
+   ],
+   "fragmentScript": null,
+   "fragments": [],
+   "stages": [],
+   "objectives": [],
+   "aliases": []
+  }
+ ],
+ "fragmentSources": []
+}

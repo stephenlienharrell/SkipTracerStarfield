@@ -1,0 +1,60 @@
+[19:06:33] SkTr_Harness016 log opened (PC-64)
+[19:06:33] SKTR|H016|START when=start
+[19:06:33] SKTR|H016|ready|p3d=true waited=0.000000
+[19:06:44] SKTR|H016|forms|resolved=10 of=10 missing=
+[19:06:44] SKTR|H016|home0|ship=None owned=0
+[19:06:44] SKTR|H016|mute|sq=true
+[19:06:46] SKTR|H016|spawn|tag=vRazor ok=True base_same=true p3d=true waited=0.500000
+[19:06:47] SKTR|H016|read|tag=vRazor via=ref mantis=1.000000 modav=0.000000 reg=0.000000 maxspeed=150.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=true
+[19:06:47] SKTR|H016|event|n=1 ship=[SpaceshipReference < (FF01F8D0)>] prev=None
+[19:06:47] SKTR|H016|home|tag=vRazor owned=false try=true is_home=true event=true ev_ship=true ev_prev=true prev_none=true poll_changed=true waited=0.500000
+[19:06:48] SKTR|H016|read|tag=vRazor via=home mantis=1.000000 modav=0.000000 reg=0.000000 maxspeed=150.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=true
+[19:06:48] SKTR|H016|cndf|tag=vRazor none=true player=true
+[19:06:48] SKTR|H016|reg|tag=vRazor before=0.000000 after=1.000000 restored=0.000000
+[19:06:52] SKTR|H016|powerup|tag=vRazor set2=2 back=0
+[19:06:52] SKTR|H016|power|tag=vRazor engines=1 p=0, set0=0 restored=0
+[19:07:00] SKTR|H016|speed|tag=vRazor phase=landed samples=12 max=0.000000 mean=0.000000 moved=0.000000 landed_after=true paused=false
+[19:07:07] SKTR|H016|spawn|tag=vCamulus ok=True base_same=true p3d=true waited=0.500000
+[19:07:07] SKTR|H016|read|tag=vCamulus via=ref mantis=0.000000 modav=0.000000 reg=0.000000 maxspeed=100.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=false
+[19:07:07] SKTR|H016|event|n=2 ship=[SpaceshipReference < (FF020106)>] prev=[SpaceshipReference < (FF01F8D0)>]
+[19:07:07] SKTR|H016|home|tag=vCamulus owned=false try=true is_home=true event=true ev_ship=true ev_prev=true prev_none=false poll_changed=true waited=0.500000
+[19:07:08] SKTR|H016|read|tag=vCamulus via=home mantis=0.000000 modav=0.000000 reg=0.000000 maxspeed=100.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=false
+[19:07:08] SKTR|H016|cndf|tag=vCamulus none=false player=false
+[19:07:08] SKTR|H016|reg|tag=vCamulus before=0.000000 after=1.000000 restored=0.000000
+[19:07:16] SKTR|H016|speed|tag=vCamulus phase=landed samples=12 max=0.000000 mean=0.000000 moved=0.000000 landed_after=true paused=false
+[19:07:32] SKTR|H016|speed|tag=vCamulus phase=takeoff samples=24 max=377.685181 mean=130.932632 moved=1474.449707 landed_after=false paused=false
+[19:07:37] SKTR|H016|powerup|tag=vCamulus set2=2 back=0
+[19:07:37] SKTR|H016|power|tag=vCamulus engines=1 p=0, set0=0 restored=0
+[19:07:37] SKTR|H016|cleanup|tag=vRazor removed=true disabled=true
+[19:07:42] SKTR|H016|spawn|tag=cPlain ok=True base_same=true p3d=true waited=0.000000
+[19:07:42] SKTR|H016|read|tag=cPlain via=ref mantis=0.000000 modav=0.000000 reg=0.000000 maxspeed=150.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=false
+[19:07:43] SKTR|H016|event|n=3 ship=[SpaceshipReference < (FF02280E)>] prev=[SpaceshipReference < (FF020106)>]
+[19:07:43] SKTR|H016|home|tag=cPlain owned=false try=true is_home=true event=true ev_ship=true ev_prev=true prev_none=false poll_changed=true waited=0.500000
+[19:07:43] SKTR|H016|read|tag=cPlain via=home mantis=0.000000 modav=0.000000 reg=0.000000 maxspeed=150.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=false
+[19:07:43] SKTR|H016|cndf|tag=cPlain none=false player=false
+[19:07:43] SKTR|H016|reg|tag=cPlain before=0.000000 after=1.000000 restored=0.000000
+[19:07:44] SKTR|H016|cleanup|tag=vCamulus removed=true disabled=true
+[19:07:49] SKTR|H016|spawn|tag=cModAV ok=True base_same=true p3d=true waited=0.000000
+[19:07:49] SKTR|H016|read|tag=cModAV via=ref mantis=0.000000 modav=0.000000 reg=0.000000 maxspeed=150.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=false
+[19:07:49] SKTR|H016|event|n=4 ship=[SpaceshipReference < (FF023A0A)>] prev=[SpaceshipReference < (FF02280E)>]
+[19:07:50] SKTR|H016|home|tag=cModAV owned=false try=true is_home=true event=true ev_ship=true ev_prev=true prev_none=false poll_changed=true waited=0.500000
+[19:07:50] SKTR|H016|read|tag=cModAV via=home mantis=0.000000 modav=0.000000 reg=0.000000 maxspeed=150.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=false
+[19:07:50] SKTR|H016|cndf|tag=cModAV none=false player=false
+[19:07:50] SKTR|H016|reg|tag=cModAV before=0.000000 after=1.000000 restored=0.000000
+[19:07:50] SKTR|H016|cleanup|tag=cPlain removed=true disabled=true
+[19:07:56] SKTR|H016|spawn|tag=cModMantis ok=True base_same=true p3d=true waited=0.000000
+[19:07:56] SKTR|H016|read|tag=cModMantis via=ref mantis=0.000000 modav=0.000000 reg=0.000000 maxspeed=150.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=false
+[19:07:56] SKTR|H016|event|n=5 ship=[SpaceshipReference < (FF023ADD)>] prev=[SpaceshipReference < (FF023A0A)>]
+[19:07:56] SKTR|H016|home|tag=cModMantis owned=false try=true is_home=true event=true ev_ship=true ev_prev=true prev_none=false poll_changed=true waited=0.500000
+[19:07:57] SKTR|H016|read|tag=cModMantis via=home mantis=0.000000 modav=0.000000 reg=0.000000 maxspeed=150.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=false
+[19:07:57] SKTR|H016|cndf|tag=cModMantis none=false player=false
+[19:07:57] SKTR|H016|reg|tag=cModMantis before=0.000000 after=1.000000 restored=0.000000
+[19:07:57] SKTR|H016|cleanup|tag=cModAV removed=true disabled=true
+[19:08:02] SKTR|H016|spawn|tag=fly ok=True base_same=true p3d=true waited=0.000000
+[19:08:10] SKTR|H016|speed|tag=fly phase=landed samples=12 max=0.000000 mean=0.000000 moved=0.000000 landed_after=true paused=false
+[19:08:26] SKTR|H016|speed|tag=fly phase=takeoff samples=24 max=393.149261 mean=130.524521 moved=1469.290161 landed_after=false paused=false
+[19:08:31] SKTR|H016|powerup|tag=fly set2=2 back=0
+[19:08:31] SKTR|H016|power|tag=fly engines=1 p=0, set0=0 restored=0
+[19:08:31] SKTR|H016|cleanup|tag=fly removed=True disabled=true
+[19:08:31] SKTR|H016|restore|home0=none try=False is_home=False kept=cModMantis
+[19:08:31] SKTR|DONE|H016|ships=5 events=5 menus=0

@@ -1,0 +1,12 @@
+COMMAND=E:\SkipTracerDev\repo\.venv\Scripts\python.exe E:\SkipTracerDev\repo\tools\records\sktr_records.py --config E:\SkipTracerDev\repo\tests\gates\WP-016\bor\proto\records.config.json build --frozen --out E:\SkipTracerDev\scratch\WP016\gen --data none
+EXIT=0
+PLAN OK records=1 masters=Starfield.esm lockChanged=false Quest=1
+WRITE OK E:\SkipTracerDev\scratch\WP016\gen\SkTr_Proto_WP016.esp records=1 bytes=762
+DUMP OK E:\SkipTracerDev\scratch\WP016\gen\dump.json records=1
+VERIFY OK records=1
+ESM OK E:\SkipTracerDev\scratch\WP016\gen\SkTr_Proto_WP016.esm records=1 own=1 ownPrefix=FD00 bytes=762
+REENCODE OK {"records": 1, "own": 1, "ownPrefix": "FD00xxxx", "reencodedHeaders": 1, "reencodedGroupLabels": 0, "reencodedFieldIds": 0, "flagsAfter": "0x401"}
+DUMP OK E:\SkipTracerDev\scratch\WP016\gen\dump-esm.json records=1
+VERIFY OK records=1
+HEADER OK {"flags": 1025, "master": true, "medium": true, "light": false, "localized": false, "masters": ["Starfield.esm"], "author": "Skip Tracer: Settled Systems (records generator)", "hedr": {"version": 0.96, "numRecords": 3, "nextObjectId": 4609}, "headerBytes": 117}
+BUILD OK E:\SkipTracerDev\scratch\WP016\gen\SkTr_Proto_WP016.esm

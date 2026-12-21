@@ -182,6 +182,7 @@ public static class ShipTool
             if (own.Values.Contains(existing.FormKey)) throw new InvalidDataException($"E_BLOCK: {existing.FormKey} is already used by {existing.EditorID}");
 
         var recReport = new JsonArray();
+        var nextCell = 0x001220u;
         foreach (var r in spec.Records)
         {
             var op = r["op"]!.GetValue<string>();
@@ -213,6 +214,7 @@ public static class ShipTool
                         if (full == null) { full = new FullNameComponent(); comps.Add(full); }
                         full.Name = r["name"]?.GetValue<string>() ?? edid;
                         EditSheet(g, r, spec, own, row);
+                        if (op == "copyShip") nextCell = OwnBlueprintCells(mod, g, spec, src, ownKey, nextCell, row, lines);
                         if (op == "copyShip") SwapParts(g, r, spec, own, row);
                         else if (r["swapPart"] != null) throw new InvalidDataException($"E_SPEC: swapPart is for copyShip only ({edid})");
                         var bp = g.Components.OfType<BlueprintComponent>().FirstOrDefault();
@@ -304,6 +306,47 @@ public static class ShipTool
             if (hit.Count == 0) sheet.Properties.Add(new ObjectProperty { ActorValue = new FormLink<IActorValueInformationGetter>(av), Value = value });
             else foreach (var p in hit) p.Value = value;
         }
+    }
+
+    /// <summary>The winning template links its two blueprint cells (BlueprintInterior/BlueprintExterior<Ship>), which live
+    /// in BlueprintShips-Starfield.esm. Linking them needs a second master, a whole copy does not fit the WP-016 block
+    /// (the Razorleaf's exterior cell alone holds 1007 refs), and a ship with no linked cells never finishes spawning
+    /// (bor b22, try 4). So each copy gets its own copy of the two cell records WITHOUT their child records (refs,
+    /// navmeshes, snap links); IDs from 001220 up. Every one is listed in the report (cellCopies) and in ships.txt.</summary>
+    static uint OwnBlueprintCells(StarfieldMod mod, GenericBaseForm g, Spec spec, Sources src, ModKey ownKey, uint next, JsonObject row, List<string> lines)
+    {
+        var made = new JsonArray();
+        foreach (var l in g.Components.OfType<FormLinkDataComponent>().SelectMany(c => c.Links ?? new ExtendedList<FormLinkComponentLink>()))
+        {
+            var from = l.LinkedForm.FormKey;
+            if (from.IsNull || spec.AllowedMasters.Contains(from.ModKey) || from.ModKey == ownKey) continue;
+            // a link that does not resolve to a vanilla cell stays as it is, and the E_MASTER check below refuses it
+            ICellGetter? cg = null;
+            for (var n = src.List.Count - 1; n >= 0 && cg == null; n--)
+                if (src.List[n].Cache.TryResolve<ICellGetter>(from, out var found)) cg = found;
+            if (cg == null) continue;
+            if (next > spec.BlockHi) throw new InvalidDataException("E_BLOCK: no FormID left for a blueprint cell");
+            var cell = (Cell)cg.Duplicate(new FormKey(ownKey, next++));
+            cell.EditorID = $"{g.EditorID}_Cell{made.Count}";
+            cell.Temporary.Clear();
+            cell.Persistent.Clear();
+            cell.NavigationMeshes.Clear();
+            cell.ShipBlueprintSnapLinks = null;
+            // the cell record itself may link one more record of the blueprint plugin (its location): cleared and listed
+            var outside = cell.EnumerateFormLinks().Where(x => !x.FormKey.IsNull && !spec.AllowedMasters.Contains(x.FormKey.ModKey) && x.FormKey.ModKey != ownKey).Select(x => x.FormKey).Distinct().ToList();
+            cell.RemapLinks(outside.ToDictionary(x => x, _ => FormKey.Null));
+            int block = (int)(cell.FormKey.ID % 10), sub = (int)(cell.FormKey.ID / 10 % 10);
+            var b = mod.Cells.Records.FirstOrDefault(x => x.BlockNumber == block);
+            if (b == null) { b = new CellBlock { BlockNumber = block, GroupType = GroupTypeEnum.InteriorCellBlock }; mod.Cells.Records.Add(b); }
+            var sb = b.SubBlocks.FirstOrDefault(x => x.BlockNumber == sub);
+            if (sb == null) { sb = new CellSubBlock { BlockNumber = sub, GroupType = GroupTypeEnum.InteriorCellSubBlock }; b.SubBlocks.Add(sb); }
+            sb.Cells.Add(cell);
+            l.LinkedForm.SetTo(cell.FormKey);
+            made.Add(new JsonObject { ["from"] = from.ToString(), ["formId"] = cell.FormKey.ID.ToString("X6"), ["editorId"] = cell.EditorID });
+            lines.Add($"CELL {cell.FormKey.ID:X6} {cell.EditorID} from={from} children=none cleared={string.Join(",", outside)}");
+        }
+        row["cellCopies"] = made;
+        return next;
     }
 
     /// <summary>swapPart {from, to, count}: the first `count` blueprint items whose base is `from` get base `to`

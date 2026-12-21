@@ -7,7 +7,7 @@ spec and the vanilla facts).
 
 Run once per session (coc start). It waits for the player's 3D, then for each test ship in turn (vanilla Razorleaf,
 vanilla Camulus, our plain Razorleaf copy, our copy with the own-AV module, our copy with the Mantis-AV module):
-  spawn it PlaceShipAtMeOffset in front of the player; read the AVs on the reference; make it the player's home ship
+  spawn it PlaceShipAtMeOffset at the New Atlantis ship landing marker; read the AVs on the reference; make it the player's home ship
   (AddPlayerOwnedShip, TrySetPlayerHomeSpaceShip) and wait for OnHomeShipSet; read the AVs again through
   Game.GetPlayerHomeSpaceShip() and the vanilla condition form MS04_Player_MantisCheck (ConditionForm.IsTrue); read and
   set SpaceshipRegistration; read engine power with GetPartCount/GetPartPower and set one engine to 0 and back;
@@ -20,12 +20,14 @@ treats them as a harness failure). Lines (user log LogName via Debug.TraceUser, 
   SKTR|H016|ready|p3d=<bool> waited=<s>
   SKTR|H016|forms|resolved=<n> of=<n> missing=<names>
   SKTR|H016|home0|ship=<ref> owned=<n>
+  SKTR|H016|mute|sq=<bool>     (fact only)
   SKTR|H016|spawn|tag=<tag> ok=<bool> base_same=<bool> p3d=<bool> waited=<s>
   SKTR|H016|read|tag=<tag> via=<ref|home> mantis=<f> modav=<f> reg=<f> maxspeed=<f> weapons=<n> engines=<n> shields=<n> grav=<n> reactors=<n> razor_base=<bool>
   SKTR|H016|home|tag=<tag> owned=<bool> try=<bool> is_home=<bool> event=<bool> ev_ship=<bool> ev_prev=<bool> prev_none=<bool> poll_changed=<bool> waited=<s>
   SKTR|H016|cndf|tag=<tag> none=<bool> player=<bool>
   SKTR|H016|reg|tag=<tag> before=<f> after=<f> restored=<f>
   SKTR|H016|power|tag=<tag> engines=<n> p=<list> set0=<n> restored=<n>
+  SKTR|H016|powerup|tag=<tag> set2=<n> back=<n>     (fact only)
   SKTR|H016|speed|tag=<tag> phase=<landed|takeoff> samples=<n> max=<f> mean=<f> moved=<f> landed_after=<bool> paused=<bool>
   SKTR|H016|event|n=<n> ship=<ref> prev=<ref>       (each Actor.OnHomeShipSet on the player)
   SKTR|H016|menu|name=MessageBoxMenu opening=<bool> n=<n>
@@ -45,6 +47,8 @@ Int Property AvRegId = 808369 Auto Const
 Int Property CndfMantisId = 360276 Auto Const
 {057F54:Starfield.esm CNDF MS04_Player_MantisCheck}
 Float Property EventTimeout = 20.0 Auto Const
+Int Property LandingMarkerId = 144901 Auto Const
+{023605:Starfield.esm REFR NewAtlantisShipLandingMarker; a ship spawned on the ground needs a ship landing marker (ObjectReference.psc:844), and only while no enabled ship stands on it (bor b22)}
 String Property LogName = "SkTr_Harness016" Auto Const
 String Property OwnPlugin = "SkTr_Proto_WP016.esm" Auto Const
 Bool Property QuitWhenDone = True Auto Const
@@ -62,8 +66,6 @@ Int Property ShipPlainId = 4627 Auto Const
 {001213 own GBFM SkTr_Proto016_ShipPlain}
 Int Property ShipRazorId = 183404 Auto Const
 {02CC6C:Starfield.esm GBFM MantisShip_Template (the Razorleaf)}
-Float Property SpawnDistance = 150.0 Auto Const
-{metres in front of the player}
 Float Property SpawnTimeout = 30.0 Auto Const
 Float Property TakeoffSeconds = 12.0 Auto Const
 String Property VanillaPlugin = "Starfield.esm" Auto Const
@@ -195,6 +197,7 @@ Function Run()
 	EndIf
 	Line("SKTR|H016|home0|ship=" + home0 + " owned=" + ownedCount)
 
+	MuteTutorial()
 	SpaceshipReference prior = None
 	String priorTag = ""
 	Int ships = 0
@@ -202,18 +205,25 @@ Function Run()
 	While i < bases.Length
 		SpaceshipReference ship = None
 		If bases[i]
-			ship = Spawn(bases[i], tags[i])
+			ship = Spawn(bases[i], tags[i], prior)
 		Else
 			Line("SKTR|H016|spawn|tag=" + tags[i] + " ok=False base_same=False p3d=False waited=0.0")
 		EndIf
 		If ship
 			ships += 1
-			Read(tags[i], ship, "ref")
+			Read(tags[i], ship, False)
 			MakeHome(tags[i], ship)
 			Registration(tags[i], ship)
 			If i == 0
 				Power(tags[i], ship)
-				Speed(tags[i], ship, "landed", SampleSeconds)
+				Speed(tags[i], ship, " phase=landed samples=", SampleSeconds)
+			EndIf
+			If i == 1
+				; fact only (the judge reads fly): the same take-off on a vanilla ship, before any copied ship is tried
+				Speed(tags[i], ship, " phase=landed samples=", SampleSeconds)
+				ship.TakeOff()
+				Speed(tags[i], ship, " phase=takeoff samples=", TakeoffSeconds)
+				Power(tags[i], ship)
 			EndIf
 		EndIf
 		If ship
@@ -228,11 +238,11 @@ Function Run()
 
 	; the moving case: a plain copy, not owned, told to take off
 	If bases[2]
-		SpaceshipReference fly = Spawn(bases[2], "fly")
+		SpaceshipReference fly = Spawn(bases[2], "fly", prior)
 		If fly
-			Speed("fly", fly, "landed", SampleSeconds)
+			Speed("fly", fly, " phase=landed samples=", SampleSeconds)
 			fly.TakeOff()
-			Speed("fly", fly, "takeoff", TakeoffSeconds)
+			Speed("fly", fly, " phase=takeoff samples=", TakeoffSeconds)
 			Power("fly", fly)
 			fly.Disable()
 			fly.Delete()
@@ -261,8 +271,28 @@ Function Run()
 	EndIf
 EndFunction
 
-SpaceshipReference Function Spawn(Form akBase, String asTag)
-	SpaceshipReference s = player.PlaceShipAtMeOffset(akBase, 0.0, SpawnDistance, 0.0, 4, False, False, False, True, None, None, True)
+; SQ_PlayerShip opens a message box on the first home-ship switch that has a previous ship (SQ_PlayerShipScript.psc:863-866;
+; seen on bor b22, try 3). An unattended run cannot close it, so the quest is stopped for this unsaved session; the engine
+; event itself still reaches this script (try 4).
+Function MuteTutorial()
+	SQ_PlayerShipScript sq = Get(95394, VanillaPlugin) as SQ_PlayerShipScript ; 0174A2 QUST SQ_PlayerShip
+	If sq
+		sq.Stop()
+	EndIf
+	Line("SKTR|H016|mute|sq=" + (sq != None))
+EndFunction
+
+SpaceshipReference Function Spawn(Form akBase, String asTag, SpaceshipReference akParked)
+	SpaceshipReference s = None
+	ObjectReference marker = Get(LandingMarkerId, VanillaPlugin) as ObjectReference
+	; free the pad: the ship before it is only disabled here (still owned and home, so the switch has a previous ship)
+	If akParked
+		akParked.Disable()
+		Utility.WaitMenuPause(3.0)
+	EndIf
+	If marker
+		s = marker.PlaceShipAtMeOffset(akBase, 0.0, 0.0, 0.0, 4, False, False, False, True, None, None, True)
+	EndIf
 	Float waited = 0.0
 	If s
 		While !s.Is3DLoaded() && waited < SpawnTimeout
@@ -284,8 +314,14 @@ Float Function Val(SpaceshipReference akShip, ActorValue akAv)
 	Return -1.0
 EndFunction
 
-Function Read(String asTag, SpaceshipReference akShip, String asVia)
-	Line("SKTR|H016|read|tag=" + asTag + " via=" + asVia + " mantis=" + Val(akShip, avMantis) + " modav=" + Val(akShip, avModule) + " reg=" + Val(akShip, avReg) + " maxspeed=" + Val(akShip, avMaxSpeed) + " weapons=" + akShip.GetPartCount(0) + " engines=" + akShip.GetPartCount(1) + " shields=" + akShip.GetPartCount(2) + " grav=" + akShip.GetPartCount(3) + " reactors=" + akShip.GetPartCount(4) + " razor_base=" + (akShip.GetBaseObject() == razorBase))
+; the game folds a whole string literal to the case it met first ("ref" is logged as "Ref"), so via= and phase= are
+; written inside longer literals
+Function Read(String asTag, SpaceshipReference akShip, Bool abHome)
+	String via = " via=ref mantis="
+	If abHome
+		via = " via=home mantis="
+	EndIf
+	Line("SKTR|H016|read|tag=" + asTag + via + Val(akShip, avMantis) + " modav=" + Val(akShip, avModule) + " reg=" + Val(akShip, avReg) + " maxspeed=" + Val(akShip, avMaxSpeed) + " weapons=" + akShip.GetPartCount(0) + " engines=" + akShip.GetPartCount(1) + " shields=" + akShip.GetPartCount(2) + " grav=" + akShip.GetPartCount(3) + " reactors=" + akShip.GetPartCount(4) + " razor_base=" + (akShip.GetBaseObject() == razorBase))
 EndFunction
 
 Float Function WaitEvent(Int aiBefore)
@@ -308,7 +344,7 @@ Function MakeHome(String asTag, SpaceshipReference akShip)
 	Bool fired = iEvents > ev0
 	Line("SKTR|H016|home|tag=" + asTag + " owned=" + owned + " try=" + ok + " is_home=" + (home == akShip) + " event=" + fired + " ev_ship=" + (fired && evShip == akShip) + " ev_prev=" + (fired && evPrev == prev) + " prev_none=" + (prev == None) + " poll_changed=" + (home != prev) + " waited=" + waited)
 	If home
-		Read(asTag, home, "home")
+		Read(asTag, home, True)
 	EndIf
 	Bool viaNone = False
 	Bool viaPlayer = False
@@ -348,6 +384,13 @@ Function Power(String asTag, SpaceshipReference akShip)
 		akShip.SetPartPower(1, 0, p0)
 		Utility.WaitMenuPause(1.0)
 		restored = akShip.GetPartPower(1, 0)
+		; fact only (no gate reads it): a parked ship's engine rests at 0, so also show a value above 0 being set and read
+		akShip.SetPartPower(1, 0, 2)
+		Utility.WaitMenuPause(1.0)
+		Int set2 = akShip.GetPartPower(1, 0)
+		akShip.SetPartPower(1, 0, p0)
+		Utility.WaitMenuPause(1.0)
+		Line("SKTR|H016|powerup|tag=" + asTag + " set2=" + set2 + " back=" + akShip.GetPartPower(1, 0))
 	EndIf
 	Line("SKTR|H016|power|tag=" + asTag + " engines=" + n + " p=" + powers + " set0=" + set0 + " restored=" + restored)
 EndFunction
@@ -391,7 +434,7 @@ Function Speed(String asTag, SpaceshipReference akShip, String asPhase, Float af
 		mean = sumV / n
 	EndIf
 	Float moved = Math.Sqrt((x0 - xs) * (x0 - xs) + (y0 - ys) * (y0 - ys) + (z0 - zs) * (z0 - zs))
-	Line("SKTR|H016|speed|tag=" + asTag + " phase=" + asPhase + " samples=" + n + " max=" + maxV + " mean=" + mean + " moved=" + moved + " landed_after=" + akShip.IsLanded() + " paused=" + (paused || iMenus != menus0))
+	Line("SKTR|H016|speed|tag=" + asTag + asPhase + n + " max=" + maxV + " mean=" + mean + " moved=" + moved + " landed_after=" + akShip.IsLanded() + " paused=" + (paused || iMenus != menus0))
 EndFunction
 
 Function Cleanup(String asTag, SpaceshipReference akShip)

@@ -1,0 +1,22 @@
+COMMAND=E:\SkipTracerDev\Tools\dotnet\dotnet.exe run --project E:\SkipTracerDev\repo\tests\gates\WP-016\bor\shiptool\Proto016Ships\Proto016Ships.csproj -c Release -- build --spec E:\SkipTracerDev\repo\tests\gates\WP-016\bor\proto\ships.json --in E:\SkipTracerDev\scratch\WP016\gen\SkTr_Proto_WP016.esm --out-dir E:\SkipTracerDev\scratch\WP016\out --data "E:\SkipTracerDev\Stock Game\Data" --report E:\SkipTracerDev\repo\tests\gates\WP-016\evidence\ships-report.json
+EXIT=0
+FACT 057F53:Starfield.esm AVIF MS04_MantisShip_PartCount from=Starfield.esm ok
+FACT 057F54:Starfield.esm CNDF MS04_Player_MantisCheck from=Starfield.esm ok
+FACT 0C55B1:Starfield.esm AVIF SpaceshipRegistration from=Starfield.esm ok
+FACT 278988:Starfield.esm AVIF SpaceshipEnginePartMaxForwardSpeed from=Starfield.esm ok
+FACT 02CC6C:Starfield.esm GBFM MantisShip_Template from=BlueprintShips-Starfield.esm ok
+FACT 054511:Starfield.esm GBFM SE_ZW15LegendaryEclipticShipBuilt_Template from=BlueprintShips-Starfield.esm ok
+FACT 26512F:Starfield.esm GBFM SMS_CargoShielded_Sextant_100CM_Ballast from=Starfield.esm ok
+ADDED 001210 SkTr_Proto016_ModuleAV copyAvif from=057F53:Starfield.esm winner=Starfield.esm
+ADDED 001211 SkTr_Proto016_ModTestAV copyModule from=26512F:Starfield.esm winner=Starfield.esm
+ADDED 001212 SkTr_Proto016_ModMantis copyModule from=26512F:Starfield.esm winner=Starfield.esm
+CELL 001220 SkTr_Proto016_ShipPlain_Cell0 from=042D73:BlueprintShips-Starfield.esm children=none cleared=042D74:BlueprintShips-Starfield.esm
+CELL 001221 SkTr_Proto016_ShipPlain_Cell1 from=042D75:BlueprintShips-Starfield.esm children=none cleared=042D76:BlueprintShips-Starfield.esm
+ADDED 001213 SkTr_Proto016_ShipPlain copyShip from=02CC6C:Starfield.esm winner=BlueprintShips-Starfield.esm
+CELL 001222 SkTr_Proto016_ShipModAV_Cell0 from=042D73:BlueprintShips-Starfield.esm children=none cleared=042D74:BlueprintShips-Starfield.esm
+CELL 001223 SkTr_Proto016_ShipModAV_Cell1 from=042D75:BlueprintShips-Starfield.esm children=none cleared=042D76:BlueprintShips-Starfield.esm
+ADDED 001214 SkTr_Proto016_ShipModAV copyShip from=02CC6C:Starfield.esm winner=BlueprintShips-Starfield.esm
+CELL 001224 SkTr_Proto016_ShipModMantis_Cell0 from=042D73:BlueprintShips-Starfield.esm children=none cleared=042D74:BlueprintShips-Starfield.esm
+CELL 001225 SkTr_Proto016_ShipModMantis_Cell1 from=042D75:BlueprintShips-Starfield.esm children=none cleared=042D76:BlueprintShips-Starfield.esm
+ADDED 001215 SkTr_Proto016_ShipModMantis copyShip from=02CC6C:Starfield.esm winner=BlueprintShips-Starfield.esm
+SHIPS OK records=13 added=6 masters=Starfield.esm

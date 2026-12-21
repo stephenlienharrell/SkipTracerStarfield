@@ -1,0 +1,11 @@
+COMMAND=E:\SkipTracerDev\Tools\dotnet\dotnet.exe test E:\SkipTracerDev\repo\tests\gates\WP-016\bor\shiptool\Proto016Ships.Tests\Proto016Ships.Tests.csproj -c Release
+EXIT=0
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  SkTrRecords -> E:\SkipTracerDev\repo\tools\records\SkTrRecords\bin\Release\net10.0\SkTrRecords.dll
+  Proto016Ships -> E:\SkipTracerDev\repo\tests\gates\WP-016\bor\shiptool\Proto016Ships\bin\Release\net10.0\Proto016Ships.dll
+  Proto016Ships.Tests -> E:\SkipTracerDev\repo\tests\gates\WP-016\bor\shiptool\Proto016Ships.Tests\bin\Release\net10.0\Proto016Ships.Tests.dll
+Test run for E:\SkipTracerDev\repo\tests\gates\WP-016\bor\shiptool\Proto016Ships.Tests\bin\Release\net10.0\Proto016Ships.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 1 s - Proto016Ships.Tests.dll (net10.0)

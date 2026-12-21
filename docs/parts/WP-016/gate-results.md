@@ -82,5 +82,16 @@ for both AVs.
 ## Measured answers
 
 <!-- answers:begin -->
-Not measured yet: the bor run (leaf-wp-016.2) writes this block.
+
+Measured on bor from `tests/gates/WP-016/evidence/session/SkTr_Harness016.user.log` (controls ok).
+
+| Gate | Answer | Why | Branch |
+|---|---|---|---|
+| G-03 | **Yes** | the AV reads >= 1 through Game.GetPlayerHomeSpaceShip() with the Razorleaf as home ship and 0 with the Camulus; the vanilla condition form MS04_Player_MantisCheck agrees | Marker detection works with other mods (read the AV on the home ship; MS04_Player_MantisCheck usable in conditions) |
+| G-05 | **Yes** | power: Yes (GetPartCount(1)=1 engines, GetPartPower read 0, and followed SetPartPower to 0 and back); speed: Yes (position sampling: 0.000000 m/s landed, up to 393.149261 m/s taking off); measured at a spaceport (landed and taking off), not in space | "Run silent" hiding (engine power read with GetPartPower; stillness from position samples) |
+| G-21 | **Yes** | home-ship change: Yes (5 switches, OnHomeShipSet with the right ship and previous ship on 5, polled change on 5); unregistered: Yes (SpaceshipRegistration 0 on every newly owned ship, settable to 1, as vanilla MQ_TutorialQuestScript tests it) | Ship-heat tells (D57): stored home-ship ref per player + OnHomeShipSet; unregistered = SpaceshipRegistration 0 |
+| G-22 | **No** | a ship built with our module reads 0.000000 for the module's AV (the module's property sheet does not reach the ship) | Cargo items instead of modules (fallback; also the uninstall-safe branch, RT-14) |
+
+G-03 transponder module (F-59): No. G-05 power Yes, speed Yes. G-21 change Yes, unregistered Yes.
+
 <!-- answers:end -->

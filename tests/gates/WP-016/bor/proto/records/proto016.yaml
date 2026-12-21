@@ -33,6 +33,7 @@ records:
           - {name: AvRegId, type: int, value: 808369}
           - {name: CndfMantisId, type: int, value: 360276}
           - {name: EventTimeout, type: float, value: 20.0}
+          - {name: LandingMarkerId, type: int, value: 144901}
           - {name: LogName, type: string, value: SkTr_Harness016}
           - {name: OwnPlugin, type: string, value: SkTr_Proto_WP016.esm}
           - {name: QuitWhenDone, type: bool, value: true}
@@ -45,7 +46,6 @@ records:
           - {name: ShipModMantisId, type: int, value: 4629}
           - {name: ShipPlainId, type: int, value: 4627}
           - {name: ShipRazorId, type: int, value: 183404}
-          - {name: SpawnDistance, type: float, value: 150.0}
           - {name: SpawnTimeout, type: float, value: 30.0}
           - {name: TakeoffSeconds, type: float, value: 12.0}
           - {name: VanillaPlugin, type: string, value: Starfield.esm}

@@ -1,0 +1,21 @@
+[18:32:04] SkTr_Harness016 log opened (PC-64)
+[18:32:04] SKTR|H016|START when=start
+[18:32:04] SKTR|H016|ready|p3d=true waited=0.000000
+[18:32:14] SKTR|H016|forms|resolved=10 of=10 missing=
+[18:32:14] SKTR|H016|home0|ship=None owned=0
+[18:32:17] SKTR|H016|spawn|tag=vRazor ok=True base_same=true p3d=true waited=0.500000
+[18:32:17] SKTR|H016|read|tag=vRazor via=Ref mantis=1.000000 modav=0.000000 reg=0.000000 maxspeed=150.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=true
+[18:32:17] SKTR|H016|event|n=1 ship=[SpaceshipReference < (FF01E7C5)>] prev=None
+[18:32:18] SKTR|H016|home|tag=vRazor owned=false try=true is_home=true event=true ev_ship=true ev_prev=true prev_none=true poll_changed=true waited=0.500000
+[18:32:18] SKTR|H016|read|tag=vRazor via=Home mantis=1.000000 modav=0.000000 reg=0.000000 maxspeed=150.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=true
+[18:32:18] SKTR|H016|cndf|tag=vRazor none=true player=true
+[18:32:18] SKTR|H016|reg|tag=vRazor before=0.000000 after=1.000000 restored=0.000000
+[18:32:20] SKTR|H016|power|tag=vRazor engines=1 p=0, set0=0 restored=0
+[18:32:28] SKTR|H016|speed|tag=vRazor phase=Landed samples=12 max=0.000000 mean=0.000000 moved=0.000000 landed_after=true paused=false
+[18:32:28] SKTR|H016|spawn|tag=vCamulus ok=False base_same=False p3d=False waited=0.0
+[18:32:29] SKTR|H016|spawn|tag=cPlain ok=False base_same=False p3d=False waited=0.0
+[18:32:29] SKTR|H016|spawn|tag=cModAV ok=False base_same=False p3d=False waited=0.0
+[18:32:29] SKTR|H016|spawn|tag=cModMantis ok=False base_same=False p3d=False waited=0.0
+[18:32:29] SKTR|H016|spawn|tag=fly ok=False base_same=False p3d=False waited=0.0
+[18:32:29] SKTR|H016|restore|home0=none try=False is_home=False kept=vRazor
+[18:32:29] SKTR|DONE|H016|ships=1 events=1 menus=0

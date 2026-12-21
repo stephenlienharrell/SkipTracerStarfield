@@ -1,0 +1,24 @@
+[18:34:30] SkTr_Harness016 log opened (PC-64)
+[18:34:30] SKTR|H016|START when=start
+[18:34:30] SKTR|H016|ready|p3d=true waited=0.000000
+[18:34:41] SKTR|H016|forms|resolved=10 of=10 missing=
+[18:34:41] SKTR|H016|home0|ship=None owned=0
+[18:34:44] SKTR|H016|spawn|tag=vRazor ok=True base_same=true p3d=true waited=0.500000
+[18:34:44] SKTR|H016|read|tag=vRazor via=ref mantis=1.000000 modav=0.000000 reg=0.000000 maxspeed=150.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=true
+[18:34:44] SKTR|H016|event|n=1 ship=[SpaceshipReference < (FF01F733)>] prev=None
+[18:34:44] SKTR|H016|home|tag=vRazor owned=false try=true is_home=true event=true ev_ship=true ev_prev=true prev_none=true poll_changed=true waited=0.500000
+[18:34:45] SKTR|H016|read|tag=vRazor via=home mantis=1.000000 modav=0.000000 reg=0.000000 maxspeed=150.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=true
+[18:34:45] SKTR|H016|cndf|tag=vRazor none=true player=true
+[18:34:45] SKTR|H016|reg|tag=vRazor before=0.000000 after=1.000000 restored=0.000000
+[18:34:49] SKTR|H016|powerup|tag=vRazor set2=2 back=0
+[18:34:49] SKTR|H016|power|tag=vRazor engines=1 p=0, set0=0 restored=0
+[18:34:58] SKTR|H016|speed|tag=vRazor phase=landed samples=12 max=0.000000 mean=0.000000 moved=0.000000 landed_after=true paused=false
+[18:35:04] SKTR|H016|spawn|tag=vCamulus ok=True base_same=true p3d=true waited=0.500000
+[18:35:04] SKTR|H016|read|tag=vCamulus via=ref mantis=0.000000 modav=0.000000 reg=0.000000 maxspeed=100.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=false
+[18:35:04] SKTR|H016|event|n=2 ship=[SpaceshipReference < (FF01FF73)>] prev=[SpaceshipReference < (FF01F733)>]
+[18:35:05] SKTR|H016|home|tag=vCamulus owned=false try=true is_home=true event=true ev_ship=true ev_prev=true prev_none=false poll_changed=true waited=0.500000
+[18:35:05] SKTR|H016|read|tag=vCamulus via=home mantis=0.000000 modav=0.000000 reg=0.000000 maxspeed=100.000000 weapons=3 engines=1 shields=1 grav=1 reactors=0 razor_base=false
+[18:35:05] SKTR|H016|menu|name=MessageBoxMenu opening=true n=1
+[18:35:05] SKTR|H016|cndf|tag=vCamulus none=false player=false
+[18:35:05] SKTR|H016|reg|tag=vCamulus before=0.000000 after=1.000000 restored=0.000000
+[18:35:05] SKTR|H016|cleanup|tag=vRazor removed=true disabled=true

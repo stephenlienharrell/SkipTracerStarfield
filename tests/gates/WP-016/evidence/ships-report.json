@@ -1,0 +1,256 @@
+{
+  "format": "sktr-wp016-ships-report/1",
+  "plugin": "SkTr_Proto_WP016.esm",
+  "facts": [
+    {
+      "formKey": "057F53:Starfield.esm",
+      "sig": "AVIF",
+      "editorId": "MS04_MantisShip_PartCount",
+      "from": "Starfield.esm",
+      "ok": true
+    },
+    {
+      "formKey": "057F54:Starfield.esm",
+      "sig": "CNDF",
+      "editorId": "MS04_Player_MantisCheck",
+      "from": "Starfield.esm",
+      "ok": true
+    },
+    {
+      "formKey": "0C55B1:Starfield.esm",
+      "sig": "AVIF",
+      "editorId": "SpaceshipRegistration",
+      "from": "Starfield.esm",
+      "ok": true
+    },
+    {
+      "formKey": "278988:Starfield.esm",
+      "sig": "AVIF",
+      "editorId": "SpaceshipEnginePartMaxForwardSpeed",
+      "from": "Starfield.esm",
+      "ok": true
+    },
+    {
+      "formKey": "02CC6C:Starfield.esm",
+      "sig": "GBFM",
+      "editorId": "MantisShip_Template",
+      "from": "BlueprintShips-Starfield.esm",
+      "ok": true
+    },
+    {
+      "formKey": "054511:Starfield.esm",
+      "sig": "GBFM",
+      "editorId": "SE_ZW15LegendaryEclipticShipBuilt_Template",
+      "from": "BlueprintShips-Starfield.esm",
+      "ok": true
+    },
+    {
+      "formKey": "26512F:Starfield.esm",
+      "sig": "GBFM",
+      "editorId": "SMS_CargoShielded_Sextant_100CM_Ballast",
+      "from": "Starfield.esm",
+      "ok": true
+    }
+  ],
+  "records": [
+    {
+      "editorId": "SkTr_Proto016_ModuleAV",
+      "formId": "001210",
+      "op": "copyAvif",
+      "from": "057F53:Starfield.esm",
+      "winner": "Starfield.esm",
+      "readBack": true
+    },
+    {
+      "editorId": "SkTr_Proto016_ModTestAV",
+      "formId": "001211",
+      "op": "copyModule",
+      "from": "26512F:Starfield.esm",
+      "winner": "Starfield.esm",
+      "sheetBefore": [
+        {
+          "av": "00ACDB:Starfield.esm",
+          "value": 48
+        },
+        {
+          "av": "02B344:Starfield.esm",
+          "value": 160
+        },
+        {
+          "av": "0002D4:Starfield.esm",
+          "value": 5
+        }
+      ],
+      "blueprintItems": 0,
+      "readBack": true,
+      "sheetAfter": [
+        {
+          "av": "00ACDB:Starfield.esm",
+          "value": 48
+        },
+        {
+          "av": "02B344:Starfield.esm",
+          "value": 160
+        },
+        {
+          "av": "0002D4:Starfield.esm",
+          "value": 5
+        },
+        {
+          "av": "001210:SkTr_Proto_WP016.esm",
+          "value": 1
+        }
+      ],
+      "partsAfter": 0,
+      "ownPartsAfter": 0
+    },
+    {
+      "editorId": "SkTr_Proto016_ModMantis",
+      "formId": "001212",
+      "op": "copyModule",
+      "from": "26512F:Starfield.esm",
+      "winner": "Starfield.esm",
+      "sheetBefore": [
+        {
+          "av": "00ACDB:Starfield.esm",
+          "value": 48
+        },
+        {
+          "av": "02B344:Starfield.esm",
+          "value": 160
+        },
+        {
+          "av": "0002D4:Starfield.esm",
+          "value": 5
+        }
+      ],
+      "blueprintItems": 0,
+      "readBack": true,
+      "sheetAfter": [
+        {
+          "av": "00ACDB:Starfield.esm",
+          "value": 48
+        },
+        {
+          "av": "02B344:Starfield.esm",
+          "value": 160
+        },
+        {
+          "av": "0002D4:Starfield.esm",
+          "value": 5
+        },
+        {
+          "av": "057F53:Starfield.esm",
+          "value": 1
+        }
+      ],
+      "partsAfter": 0,
+      "ownPartsAfter": 0
+    },
+    {
+      "editorId": "SkTr_Proto016_ShipPlain",
+      "formId": "001213",
+      "op": "copyShip",
+      "from": "02CC6C:Starfield.esm",
+      "winner": "BlueprintShips-Starfield.esm",
+      "sheetBefore": [
+        {
+          "av": "057F53:Starfield.esm",
+          "value": 1
+        }
+      ],
+      "cellCopies": [
+        {
+          "from": "042D73:BlueprintShips-Starfield.esm",
+          "formId": "001220",
+          "editorId": "SkTr_Proto016_ShipPlain_Cell0"
+        },
+        {
+          "from": "042D75:BlueprintShips-Starfield.esm",
+          "formId": "001221",
+          "editorId": "SkTr_Proto016_ShipPlain_Cell1"
+        }
+      ],
+      "swapped": 0,
+      "blueprintItems": 28,
+      "readBack": true,
+      "sheetAfter": [],
+      "partsAfter": 28,
+      "ownPartsAfter": 0
+    },
+    {
+      "editorId": "SkTr_Proto016_ShipModAV",
+      "formId": "001214",
+      "op": "copyShip",
+      "from": "02CC6C:Starfield.esm",
+      "winner": "BlueprintShips-Starfield.esm",
+      "sheetBefore": [
+        {
+          "av": "057F53:Starfield.esm",
+          "value": 1
+        }
+      ],
+      "cellCopies": [
+        {
+          "from": "042D73:BlueprintShips-Starfield.esm",
+          "formId": "001222",
+          "editorId": "SkTr_Proto016_ShipModAV_Cell0"
+        },
+        {
+          "from": "042D75:BlueprintShips-Starfield.esm",
+          "formId": "001223",
+          "editorId": "SkTr_Proto016_ShipModAV_Cell1"
+        }
+      ],
+      "swapped": 1,
+      "swappedPartIds": [
+        18
+      ],
+      "blueprintItems": 28,
+      "readBack": true,
+      "sheetAfter": [],
+      "partsAfter": 28,
+      "ownPartsAfter": 1
+    },
+    {
+      "editorId": "SkTr_Proto016_ShipModMantis",
+      "formId": "001215",
+      "op": "copyShip",
+      "from": "02CC6C:Starfield.esm",
+      "winner": "BlueprintShips-Starfield.esm",
+      "sheetBefore": [
+        {
+          "av": "057F53:Starfield.esm",
+          "value": 1
+        }
+      ],
+      "cellCopies": [
+        {
+          "from": "042D73:BlueprintShips-Starfield.esm",
+          "formId": "001224",
+          "editorId": "SkTr_Proto016_ShipModMantis_Cell0"
+        },
+        {
+          "from": "042D75:BlueprintShips-Starfield.esm",
+          "formId": "001225",
+          "editorId": "SkTr_Proto016_ShipModMantis_Cell1"
+        }
+      ],
+      "swapped": 1,
+      "swappedPartIds": [
+        18
+      ],
+      "blueprintItems": 28,
+      "readBack": true,
+      "sheetAfter": [],
+      "partsAfter": 28,
+      "ownPartsAfter": 1
+    }
+  ],
+  "masters": [
+    "Starfield.esm"
+  ],
+  "recordsTotal": 13,
+  "added": 6,
+  "sha256": "d9cbce7f2622da3ed4c404cca430448cbfb70bd76396ff24417d3e8875d19a13"
+}

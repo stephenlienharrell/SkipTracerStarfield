@@ -40,6 +40,7 @@ let harness = fs.readFileSync(path.join(PROTO, "SkTr_Proto201_Harness.psc"), "ut
 
 if (control === "no-reset") life = life.replace(/(Function OnStartup\(\)\n[^]*?)\tResetState\(\)\n/, "$1");
 else if (control === "no-unregister") life = life.replace("\tUnregisterForAllEvents()\n", "");
+else if (control === "scene-in-startup") life = life.replace("\tStartTimer(SceneStartSeconds, SCENE_START)\n", "\tTheScene.Start()\n");
 else if (control === "watchdog-stop") harness = harness.replace("\t\tq.SetStage(STAGE_CLEANUP)\n", "\t\tq.Stop()\n");
 else if (control === "no-guard") life = life.replace("\tIf !IsRunning() || !bReady\n\t\tiIgnored += 1", "\tIf False\n\t\tiIgnored += 1");
 else if (control && control !== "scene-no-actor") { console.error(`FAIL unknown --control ${control}`); process.exit(2); }
@@ -114,16 +115,21 @@ const setup = body("Setup");
 const pos = (re) => { const m = re.exec(setup); return m ? m.index : -1; };
 const checksEnd = Math.max(pos(/Skip\("hunter"\)/), pos(/Skip\("busy"\)/), pos(/Skip\("navmesh"\)/), pos(/Skip\("ship"\)/));
 for (const w of ["hunter", "busy", "navmesh", "ship"]) if (pos(new RegExp(`Skip\\("${w}"\\)`)) < 0) flag(`Setup: no Skip("${w}") check`);
-for (const [what, re] of [["ForceRefTo", /ForceRefTo\(/], ["PlaceAtMe", /PlaceAtMe\(/], ["RegisterForRemoteEvent", /RegisterForRemoteEvent\(/], ["StartTimer", /StartTimer\(/], ["scene start", /TheScene\.Start\(\)/]]) {
+for (const [what, re] of [["ForceRefTo", /ForceRefTo\(/], ["PlaceAtMe", /PlaceAtMe\(/], ["RegisterForRemoteEvent", /RegisterForRemoteEvent\(/], ["StartTimer", /StartTimer\(/], ["scene start timer", /StartTimer\(SceneStartSeconds, SCENE_START\)/]]) {
   const p = pos(re);
   if (p < 0) flag(`Setup: no ${what}`);
   else if (p < checksEnd) flag(`Setup: ${what} comes before the last check`);
 }
 if (!/StartTimer\(TickSeconds, iRun\)/.test(setup)) flag("Setup: the timer ID is not the run token");
+// bor b23: Scene.Start() in the startup stage fails ("parent quest was not running"); the scene starts from a timer once IsRunning().
+if (/TheScene\.Start\(\)/.test(setup)) flag("Setup: starts the scene inside the startup stage (the quest is not running yet)");
+{ const ss = body("StartSceneWhenRunning"); const ir = ss.indexOf("If !IsRunning()"), st = ss.indexOf("TheScene.Start()");
+  if (ir < 0 || st < 0 || st < ir) flag("StartSceneWhenRunning: does not wait for IsRunning() before TheScene.Start()"); }
+if (!/If aiTimerID == SCENE_START\s*\n\s*StartSceneWhenRunning\(\)/.test(body("OnTimer"))) flag("OnTimer: SCENE_START does not call StartSceneWhenRunning()");
 if (!/SetStage\(STAGE_CLEANUP\)/.test(body("Skip"))) flag("Skip: does not ask for the cleanup stage");
 if (!/\bStop\(\)/.test(body("OnCleanup"))) flag("OnCleanup: no Stop()");
 const sd = body("OnShutdown");
-for (const [what, re] of [["CancelTimer(iRun)", /CancelTimer\(iRun\)/], ["CancelTimer(TICK_RAW)", /CancelTimer\(TICK_RAW\)/], ["UnregisterForRemoteEvent", /UnregisterForRemoteEvent\(Beacon, "OnStageSet"\)/],
+for (const [what, re] of [["CancelTimer(iRun)", /CancelTimer\(iRun\)/], ["CancelTimer(TICK_RAW)", /CancelTimer\(TICK_RAW\)/], ["CancelTimer(SCENE_START)", /CancelTimer\(SCENE_START\)/], ["UnregisterForRemoteEvent", /UnregisterForRemoteEvent\(Beacon, "OnStageSet"\)/],
   ["UnregisterForAllEvents", /UnregisterForAllEvents\(\)/], ["scene Stop", /TheScene\.Stop\(\)/], ["Hold Clear", /HoldAlias\(\)\.Clear\(\)/], ["Spot Clear", /SpotAlias\(\)\.Clear\(\)/], ["marker Delete", /rSpot\.Delete\(\)/]])
   if (!re.test(sd)) flag(`OnShutdown: no ${what}`);
 const routinePart = (b) => (("\n" + b).split(/\n\tIf !Routine\n[^]*?\n\tEndIf\n/)[1] || "");

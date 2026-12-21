@@ -49,8 +49,8 @@ Float Property TickSeconds = 0.25 Auto Const
 Int Property STAGE_CLEANUP = 900 AutoReadOnly
 Int Property TICK_RAW = 7 AutoReadOnly
 ; bor b23 (PROVEN): Scene.Start() inside the startup stage fails with "its parent quest was not running".
-; The scene starts from this timer once IsRunning() is true (negative id: never a run token).
-Int Property SCENE_START = -201 AutoReadOnly
+; The scene starts from this timer once IsRunning() is true. bor b23: a timer started with id -201 arrived as id 0, so the id is positive and above every run token.
+Int Property SCENE_START = 900201 AutoReadOnly
 Float Property SceneStartSeconds = 0.1 Auto Const
 Int Property SceneStartTries = 50 AutoReadOnly
 Int Property ALIAS_HOLD = 0 AutoReadOnly

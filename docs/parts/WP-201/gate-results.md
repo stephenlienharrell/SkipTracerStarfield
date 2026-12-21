@@ -19,7 +19,7 @@ and the answer and table below are that re-reading of the b22 log until the b23 
 ## Answer
 
 <!-- WP201-ANSWER-BEGIN -->
-**Answer: No.** Fallback: two identical encounter quests used in turn (MASTER-PLAN WP-201; pair block passed 0/20). Routine 0/50 cycles passed; forced failures all clean; pair 0/20; Start() right after Stop(): refused 0/20. (Recorded by tools/gates/wp-201/record-answer.mjs from tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log.)
+**Answer: Yes.** One quest per encounter type, restarted through the start routine (F-30 lifecycle rules); no pair needed. Routine 50/50 cycles passed; forced failures all clean; pair 20/20; Start() right after Stop(): refused 0/20. (Recorded by tools/gates/wp-201/record-answer.mjs from tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log.)
 <!-- WP201-ANSWER-END -->
 
 ## Behaviour table
@@ -30,15 +30,15 @@ refused. Counts are cycles out of the cycles observed; "pings the control saw" m
 harness's own listener count (a ping that reached nobody says nothing).
 
 <!-- WP201-TABLE-BEGIN -->
-| Item | After a plain Stop() (raw, 50 cycles) | At the next Start() (raw, 49 restarts) | With the start routine (50 cycles, 0 passed) |
+| Item | After a plain Stop() (raw, 50 cycles) | At the next Start() (raw, 49 restarts) | With the start routine (50 cycles, 50 passed) |
 |---|---|---|---|
 | Quest state | right after Stop(): stopping 0, stopped 50, still running 0; stopped within 10 s: 50/50 (longest 0.0 s) | Start() true: 50/50; OnQuestInit ran: 50/50; running: 50/50 | not stopped in time: 0; no shutdown stage: 0 |
 | Script variables | (not read until the next start) | previous run's values seen in OnQuestInit: kept 0/49, wiped 49/49, other 0 | ResetState first: missing or late 0; token mismatches 0 |
 | Timer (StartTimer, re-armed in OnTimer) | still ticking after the stop: 1/50 | ticking after the start: 50/50 | ticked after the stop: 0; did not tick: 0; stale events during a run: 0 |
 | Remote registration (Beacon.OnStageSet) | a ping is still handled after the stop: 0/50 (pings the control saw) | handled per ping after the restart: once 50, twice or more 0, never 0 (of 50) | handled after the cleanup request or the stop: 0; not once per ping: 0 |
 | Reference alias | still filled after the stop: 0/50 | still filled when OnQuestInit ran: 0/49 | filled after the stop: 0; wrong or empty in a run: 0 |
-| Scene (one actor, one timer action, 3600 s) | still playing after the stop: 0/50 | playing after the start: 50/50 | not playing in a run: 50; playing after the stop: 0 |
-| Start() right after Stop() (quick, 20 cycles) | IsStopping right after Stop(): 20/20; already stopped: 0/20 | refused (false): 0; accepted and set up: 17; accepted but not set up for the new request: 3 | the routine waits for IsStopped() before Start() |
+| Scene (one actor, one timer action, 3600 s) | still playing after the stop: 0/50 | playing after the start: 50/50 | not playing in a run: 0; playing after the stop: 0 |
+| Start() right after Stop() (quick, 20 cycles) | IsStopping right after Stop(): 20/20; already stopped: 0/20 | refused (false): 0; accepted and set up: 6; accepted but not set up for the new request: 14 | the routine waits for IsStopped() before Start() |
 <!-- WP201-TABLE-END -->
 
 ## The start routine (what passed 50 times, or what failed)

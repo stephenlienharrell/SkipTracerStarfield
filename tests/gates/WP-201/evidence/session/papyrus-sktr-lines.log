@@ -1,400 +1,400 @@
-[12:00:25] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:00:25] error: SkTr_Proto201_EncB_Scene (FD08160A): cannot start scene because its parent quest was not running.
-	[SkTr_Proto201_EncB_Scene (FD08160A)].Scene.Start() - "<native>" Line ?
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.Setup() - "SkTr_Proto201_Life.psc" Line 202
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.OnStartup() - "SkTr_Proto201_Life.psc" Line 152
-	[SkTr_Proto201_EncB (FD081609)].Fragments:Quests:QF_SkTr_Proto201_EncB_00001609.Fragment_Stage_0000_Item_00() - "QF_SkTr_Proto201_EncB_00001609.psc" Line 13
-[12:00:25] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=84 result=ok hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF023EBF)>]
-[12:00:25] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=10 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=84 stamp=R84 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF023EBF)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:27] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=10 phase=Run ctl=1 waited=0.000000 run=84 stamp=R84 ready=true ticks=6 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF023EBF)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:27] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=84
-[12:00:27] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=11 run=85 hunter=[ObjectReference < (FF01E675)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
-[12:00:27] SkTr_Proto201_Life SKTR|P201|stale|tag=EncB what=timer id=84 run=84 running=false ready=false
-[12:00:28] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:00:28] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=84 shutdowns=1
-[12:00:28] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:00:28] error: SkTr_Proto201_EncA_Scene (FD081608): cannot start scene because its parent quest was not running.
-	[SkTr_Proto201_EncA_Scene (FD081608)].Scene.Start() - "<native>" Line ?
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.Setup() - "SkTr_Proto201_Life.psc" Line 202
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.OnStartup() - "SkTr_Proto201_Life.psc" Line 152
-	[SkTr_Proto201_EncA (FD081607)].Fragments:Quests:QF_SkTr_Proto201_EncA_00001607.Fragment_Stage_0000_Item_00() - "QF_SkTr_Proto201_EncA_00001607.psc" Line 13
-[12:00:28] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=85 result=ok hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF023F1B)>]
-[12:00:28] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=11 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=85 stamp=R85 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF023F1B)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:30] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=11 phase=Run ctl=1 waited=0.000000 run=85 stamp=R85 ready=true ticks=6 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF023F1B)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:30] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=85
-[12:00:30] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=12 run=86 hunter=[ObjectReference < (FF01E677)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
-[12:00:30] SkTr_Proto201_Life SKTR|P201|stale|tag=EncA what=timer id=85 run=85 running=false ready=false
-[12:00:31] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:00:31] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=85 shutdowns=1
-[12:00:31] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:00:31] error: SkTr_Proto201_EncB_Scene (FD08160A): cannot start scene because its parent quest was not running.
-	[SkTr_Proto201_EncB_Scene (FD08160A)].Scene.Start() - "<native>" Line ?
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.Setup() - "SkTr_Proto201_Life.psc" Line 202
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.OnStartup() - "SkTr_Proto201_Life.psc" Line 152
-	[SkTr_Proto201_EncB (FD081609)].Fragments:Quests:QF_SkTr_Proto201_EncB_00001609.Fragment_Stage_0000_Item_00() - "QF_SkTr_Proto201_EncB_00001609.psc" Line 13
-[12:00:31] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=86 result=ok hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF023F7C)>]
-[12:00:31] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=12 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=86 stamp=R86 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF023F7C)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:33] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=12 phase=Run ctl=1 waited=0.000000 run=86 stamp=R86 ready=true ticks=6 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF023F7C)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:33] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=86
-[12:00:33] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=13 run=87 hunter=[ObjectReference < (FF01E675)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
-[12:00:33] SkTr_Proto201_Life SKTR|P201|stale|tag=EncB what=timer id=86 run=86 running=false ready=false
-[12:00:34] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:00:34] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=86 shutdowns=1
-[12:00:34] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:00:34] error: SkTr_Proto201_EncA_Scene (FD081608): cannot start scene because its parent quest was not running.
-	[SkTr_Proto201_EncA_Scene (FD081608)].Scene.Start() - "<native>" Line ?
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.Setup() - "SkTr_Proto201_Life.psc" Line 202
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.OnStartup() - "SkTr_Proto201_Life.psc" Line 152
-	[SkTr_Proto201_EncA (FD081607)].Fragments:Quests:QF_SkTr_Proto201_EncA_00001607.Fragment_Stage_0000_Item_00() - "QF_SkTr_Proto201_EncA_00001607.psc" Line 13
-[12:00:34] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=87 result=ok hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF023FE0)>]
-[12:00:34] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=13 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=87 stamp=R87 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF023FE0)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:36] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=13 phase=Run ctl=1 waited=0.000000 run=87 stamp=R87 ready=true ticks=6 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF023FE0)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:36] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=87
-[12:00:36] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=14 run=88 hunter=[ObjectReference < (FF01E677)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
-[12:00:37] SkTr_Proto201_Life SKTR|P201|stale|tag=EncA what=timer id=87 run=87 running=false ready=false
-[12:00:37] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:00:37] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=87 shutdowns=1
-[12:00:37] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:00:37] error: SkTr_Proto201_EncB_Scene (FD08160A): cannot start scene because its parent quest was not running.
-	[SkTr_Proto201_EncB_Scene (FD08160A)].Scene.Start() - "<native>" Line ?
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.Setup() - "SkTr_Proto201_Life.psc" Line 202
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.OnStartup() - "SkTr_Proto201_Life.psc" Line 152
-	[SkTr_Proto201_EncB (FD081609)].Fragments:Quests:QF_SkTr_Proto201_EncB_00001609.Fragment_Stage_0000_Item_00() - "QF_SkTr_Proto201_EncB_00001609.psc" Line 13
-[12:00:37] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=88 result=ok hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF024043)>]
-[12:00:37] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=14 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=88 stamp=R88 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF024043)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:39] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=14 phase=Run ctl=1 waited=0.000000 run=88 stamp=R88 ready=true ticks=6 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF024043)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:40] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=88
-[12:00:40] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=15 run=89 hunter=[ObjectReference < (FF01E675)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
-[12:00:40] SkTr_Proto201_Life SKTR|P201|stale|tag=EncB what=timer id=88 run=88 running=false ready=false
-[12:00:40] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:00:40] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=88 shutdowns=1
-[12:00:40] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:00:40] error: SkTr_Proto201_EncA_Scene (FD081608): cannot start scene because its parent quest was not running.
-	[SkTr_Proto201_EncA_Scene (FD081608)].Scene.Start() - "<native>" Line ?
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.Setup() - "SkTr_Proto201_Life.psc" Line 202
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.OnStartup() - "SkTr_Proto201_Life.psc" Line 152
-	[SkTr_Proto201_EncA (FD081607)].Fragments:Quests:QF_SkTr_Proto201_EncA_00001607.Fragment_Stage_0000_Item_00() - "QF_SkTr_Proto201_EncA_00001607.psc" Line 13
-[12:00:40] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=89 result=ok hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF02409F)>]
-[12:00:40] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=15 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=89 stamp=R89 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF02409F)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:42] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=15 phase=Run ctl=1 waited=0.000000 run=89 stamp=R89 ready=true ticks=6 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF02409F)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:43] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=89
-[12:00:43] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=16 run=90 hunter=[ObjectReference < (FF01E677)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
-[12:00:43] SkTr_Proto201_Life SKTR|P201|stale|tag=EncA what=timer id=89 run=89 running=false ready=false
-[12:00:43] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:00:43] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=89 shutdowns=1
-[12:00:43] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:00:43] error: SkTr_Proto201_EncB_Scene (FD08160A): cannot start scene because its parent quest was not running.
-	[SkTr_Proto201_EncB_Scene (FD08160A)].Scene.Start() - "<native>" Line ?
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.Setup() - "SkTr_Proto201_Life.psc" Line 202
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.OnStartup() - "SkTr_Proto201_Life.psc" Line 152
-	[SkTr_Proto201_EncB (FD081609)].Fragments:Quests:QF_SkTr_Proto201_EncB_00001609.Fragment_Stage_0000_Item_00() - "QF_SkTr_Proto201_EncB_00001609.psc" Line 13
-[12:00:43] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=90 result=ok hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF0240FB)>]
-[12:00:43] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=16 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=90 stamp=R90 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF0240FB)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:45] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
-[12:00:46] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=16 phase=Run ctl=1 waited=0.000000 run=90 stamp=R90 ready=true ticks=6 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF0240FB)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:46] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=90
-[12:00:46] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=17 run=91 hunter=[ObjectReference < (FF01E675)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
-[12:00:46] SkTr_Proto201_Life SKTR|P201|stale|tag=EncB what=timer id=90 run=90 running=false ready=false
-[12:00:46] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:00:46] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=90 shutdowns=1
-[12:00:46] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:00:46] error: SkTr_Proto201_EncA_Scene (FD081608): cannot start scene because its parent quest was not running.
-	[SkTr_Proto201_EncA_Scene (FD081608)].Scene.Start() - "<native>" Line ?
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.Setup() - "SkTr_Proto201_Life.psc" Line 202
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.OnStartup() - "SkTr_Proto201_Life.psc" Line 152
-	[SkTr_Proto201_EncA (FD081607)].Fragments:Quests:QF_SkTr_Proto201_EncA_00001607.Fragment_Stage_0000_Item_00() - "QF_SkTr_Proto201_EncA_00001607.psc" Line 13
-[12:00:46] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=91 result=ok hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF024160)>]
-[12:00:47] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=17 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=91 stamp=R91 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF024160)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:49] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=17 phase=Run ctl=1 waited=0.000000 run=91 stamp=R91 ready=true ticks=6 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF024160)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:49] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=91
-[12:00:49] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=18 run=92 hunter=[ObjectReference < (FF01E677)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
-[12:00:49] SkTr_Proto201_Life SKTR|P201|stale|tag=EncA what=timer id=91 run=91 running=false ready=false
-[12:00:49] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:00:49] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=91 shutdowns=1
-[12:00:49] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:00:49] error: SkTr_Proto201_EncB_Scene (FD08160A): cannot start scene because its parent quest was not running.
-	[SkTr_Proto201_EncB_Scene (FD08160A)].Scene.Start() - "<native>" Line ?
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.Setup() - "SkTr_Proto201_Life.psc" Line 202
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.OnStartup() - "SkTr_Proto201_Life.psc" Line 152
-	[SkTr_Proto201_EncB (FD081609)].Fragments:Quests:QF_SkTr_Proto201_EncB_00001609.Fragment_Stage_0000_Item_00() - "QF_SkTr_Proto201_EncB_00001609.psc" Line 13
-[12:00:49] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=92 result=ok hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF0241BD)>]
-[12:00:50] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=18 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=92 stamp=R92 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF0241BD)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:52] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=18 phase=Run ctl=1 waited=0.000000 run=92 stamp=R92 ready=true ticks=6 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF0241BD)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:52] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=92
-[12:00:52] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=19 run=93 hunter=[ObjectReference < (FF01E675)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
-[12:00:52] SkTr_Proto201_Life SKTR|P201|stale|tag=EncB what=timer id=92 run=92 running=false ready=false
-[12:00:52] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:00:52] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=92 shutdowns=1
-[12:00:52] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:00:52] error: SkTr_Proto201_EncA_Scene (FD081608): cannot start scene because its parent quest was not running.
-	[SkTr_Proto201_EncA_Scene (FD081608)].Scene.Start() - "<native>" Line ?
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.Setup() - "SkTr_Proto201_Life.psc" Line 202
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.OnStartup() - "SkTr_Proto201_Life.psc" Line 152
-	[SkTr_Proto201_EncA (FD081607)].Fragments:Quests:QF_SkTr_Proto201_EncA_00001607.Fragment_Stage_0000_Item_00() - "QF_SkTr_Proto201_EncA_00001607.psc" Line 13
-[12:00:52] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=93 result=ok hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF02421D)>]
-[12:00:53] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=19 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=93 stamp=R93 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF02421D)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:55] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=19 phase=Run ctl=1 waited=0.000000 run=93 stamp=R93 ready=true ticks=6 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF02421D)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:55] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=93
-[12:00:55] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=20 run=94 hunter=[ObjectReference < (FF01E677)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
-[12:00:55] SkTr_Proto201_Life SKTR|P201|stale|tag=EncA what=timer id=93 run=93 running=false ready=false
-[12:00:55] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:00:55] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=93 shutdowns=1
-[12:00:55] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:00:55] error: SkTr_Proto201_EncB_Scene (FD08160A): cannot start scene because its parent quest was not running.
-	[SkTr_Proto201_EncB_Scene (FD08160A)].Scene.Start() - "<native>" Line ?
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.Setup() - "SkTr_Proto201_Life.psc" Line 202
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.OnStartup() - "SkTr_Proto201_Life.psc" Line 152
-	[SkTr_Proto201_EncB (FD081609)].Fragments:Quests:QF_SkTr_Proto201_EncB_00001609.Fragment_Stage_0000_Item_00() - "QF_SkTr_Proto201_EncB_00001609.psc" Line 13
-[12:00:55] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=94 result=ok hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF024279)>]
-[12:00:56] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=20 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=94 stamp=R94 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF024279)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:58] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=20 phase=Run ctl=1 waited=0.000000 run=94 stamp=R94 ready=true ticks=6 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E677)>] spot=[ObjectReference < (FF024279)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:00:58] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:00:58] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:00:58] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=94 result=Busy hold=None spot=None
-[12:00:58] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=94
-[12:00:58] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=94 shutdowns=1
-[12:00:59] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=94
-[12:00:59] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=94 shutdowns=1
-[12:00:59] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
+[14:14:53] SkTr_Proto201_Harness SKTR|P201|obs|tag=QUICK k=21 phase=End ctl=0 waited=0.000000 run=85 stamp=R85 ready=false ticks=1 stale=1 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=OK
+[14:14:53] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=1 run=86 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:14:53] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:14:53] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:14:53] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=86 result=ok hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF023E48)>]
+[14:14:54] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=1 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=86 stamp=R86 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF023E48)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:14:56] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=1 phase=Run ctl=1 waited=0.000000 run=86 stamp=R86 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF023E48)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:14:56] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=86
+[14:14:56] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=2 run=87 hunter=[ObjectReference < (FF01E739)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:14:56] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=86 shutdowns=1
+[14:14:56] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:14:56] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:14:57] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=87 result=ok hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF023EAD)>]
+[14:14:57] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=2 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=87 stamp=R87 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF023EAD)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:14:59] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=2 phase=Run ctl=1 waited=0.000000 run=87 stamp=R87 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF023EAD)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:14:59] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=87
+[14:14:59] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=3 run=88 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:00] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=87 shutdowns=1
+[14:15:00] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:00] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:00] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=88 result=ok hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF023F0F)>]
+[14:15:00] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=3 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=88 stamp=R88 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF023F0F)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:02] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=3 phase=Run ctl=1 waited=0.000000 run=88 stamp=R88 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF023F0F)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:03] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=88
+[14:15:03] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=4 run=89 hunter=[ObjectReference < (FF01E739)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:03] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=88 shutdowns=1
+[14:15:03] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:03] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:03] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=89 result=ok hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF023F71)>]
+[14:15:04] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=4 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=89 stamp=R89 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF023F71)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:06] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=4 phase=Run ctl=1 waited=0.000000 run=89 stamp=R89 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF023F71)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:06] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=89
+[14:15:06] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=5 run=90 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:06] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=89 shutdowns=1
+[14:15:06] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:06] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:06] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=90 result=ok hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF023FD4)>]
+[14:15:07] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=5 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=90 stamp=R90 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF023FD4)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:09] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=5 phase=Run ctl=1 waited=0.000000 run=90 stamp=R90 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF023FD4)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:09] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=90
+[14:15:09] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=6 run=91 hunter=[ObjectReference < (FF01E739)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:09] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=90 shutdowns=1
+[14:15:09] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:09] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:10] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=91 result=ok hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF024037)>]
+[14:15:10] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=6 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=91 stamp=R91 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF024037)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:12] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=6 phase=Run ctl=1 waited=0.000000 run=91 stamp=R91 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF024037)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:12] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=91
+[14:15:12] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=7 run=92 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:13] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:13] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=91 shutdowns=1
+[14:15:13] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:13] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=92 result=ok hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF024099)>]
+[14:15:13] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=7 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=92 stamp=R92 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF024099)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:15] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=7 phase=Run ctl=1 waited=0.000000 run=92 stamp=R92 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF024099)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:16] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=92
+[14:15:16] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=8 run=93 hunter=[ObjectReference < (FF01E739)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:16] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=92 shutdowns=1
+[14:15:16] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:16] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:16] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=93 result=ok hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF0240FC)>]
+[14:15:17] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=8 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=93 stamp=R93 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF0240FC)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:19] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=8 phase=Run ctl=1 waited=0.000000 run=93 stamp=R93 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF0240FC)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:19] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=93
+[14:15:19] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=9 run=94 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:19] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=93 shutdowns=1
+[14:15:19] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:19] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:19] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=94 result=ok hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF02420A)>]
+[14:15:20] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=9 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=94 stamp=R94 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF02420A)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:22] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=9 phase=Run ctl=1 waited=0.000000 run=94 stamp=R94 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF02420A)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:22] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=94
+[14:15:22] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=10 run=95 hunter=[ObjectReference < (FF01E739)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:22] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=94 shutdowns=1
+[14:15:22] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:22] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:23] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=95 result=ok hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF02426D)>]
+[14:15:23] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=10 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=95 stamp=R95 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF02426D)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:25] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=10 phase=Run ctl=1 waited=0.000000 run=95 stamp=R95 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF02426D)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:25] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=95
+[14:15:25] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=11 run=96 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:26] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:26] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=95 shutdowns=1
+[14:15:26] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:26] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=96 result=ok hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF0242CF)>]
+[14:15:26] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=11 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=96 stamp=R96 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF0242CF)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:28] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=11 phase=Run ctl=1 waited=0.000000 run=96 stamp=R96 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF0242CF)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:29] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=96
+[14:15:29] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=12 run=97 hunter=[ObjectReference < (FF01E739)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:29] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=96 shutdowns=1
+[14:15:29] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:29] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:29] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=97 result=ok hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF024331)>]
+[14:15:30] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=12 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=97 stamp=R97 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF024331)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:32] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=12 phase=Run ctl=1 waited=0.000000 run=97 stamp=R97 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF024331)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:32] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=97
+[14:15:32] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=13 run=98 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:32] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=97 shutdowns=1
+[14:15:32] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:32] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:33] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=98 result=ok hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF02439B)>]
+[14:15:33] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=13 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=98 stamp=R98 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF02439B)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:35] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=13 phase=Run ctl=1 waited=0.000000 run=98 stamp=R98 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF02439B)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:35] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=98
+[14:15:35] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=14 run=99 hunter=[ObjectReference < (FF01E739)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:35] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=98 shutdowns=1
+[14:15:35] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:36] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:36] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=99 result=ok hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF0243FD)>]
+[14:15:36] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=14 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=99 stamp=R99 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF0243FD)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:38] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=14 phase=Run ctl=1 waited=0.000000 run=99 stamp=R99 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF0243FD)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:38] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=99
+[14:15:38] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=15 run=100 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:39] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:39] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=99 shutdowns=1
+[14:15:39] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:39] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=100 result=ok hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF02445F)>]
+[14:15:39] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=15 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=100 stamp=R100 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF02445F)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:41] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=15 phase=Run ctl=1 waited=0.000000 run=100 stamp=R100 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF02445F)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:42] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=100
+[14:15:42] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=16 run=101 hunter=[ObjectReference < (FF01E739)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:42] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:42] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=100 shutdowns=1
+[14:15:42] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:42] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=101 result=ok hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF0244C1)>]
+[14:15:43] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=16 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=101 stamp=R101 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF0244C1)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:45] warning: LoadElevator_FloorMarkerDUPLICATE112DUPLICATE003 (000B2B03): Sound did not play because emitter is out of range.
+[14:15:45] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=16 phase=Run ctl=1 waited=0.000000 run=101 stamp=R101 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF0244C1)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:45] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=101
+[14:15:45] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=17 run=102 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:45] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=101 shutdowns=1
+[14:15:45] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:45] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:46] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=102 result=ok hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF024529)>]
+[14:15:46] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=17 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=102 stamp=R102 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF024529)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:48] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=17 phase=Run ctl=1 waited=0.000000 run=102 stamp=R102 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF024529)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:48] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=102
+[14:15:48] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=18 run=103 hunter=[ObjectReference < (FF01E739)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:48] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:48] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=102 shutdowns=1
+[14:15:49] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:49] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=103 result=ok hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF02458E)>]
+[14:15:49] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=18 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=103 stamp=R103 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF02458E)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:51] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=18 phase=Run ctl=1 waited=0.000000 run=103 stamp=R103 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF02458E)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:51] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=103
+[14:15:51] SkTr_Proto201_Harness SKTR|P201|req|tag=PairA k=19 run=104 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:52] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:52] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=103 shutdowns=1
+[14:15:52] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:52] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=104 result=ok hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF0245F0)>]
+[14:15:52] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairA k=19 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=104 stamp=R104 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF0245F0)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:54] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=19 phase=Run ctl=1 waited=0.000000 run=104 stamp=R104 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF0245F0)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:55] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=104
+[14:15:55] SkTr_Proto201_Harness SKTR|P201|req|tag=PairB k=20 run=105 hunter=[ObjectReference < (FF01E739)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:15:55] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=104 shutdowns=1
+[14:15:55] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:55] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:55] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=105 result=ok hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF024653)>]
+[14:15:56] SkTr_Proto201_Harness SKTR|P201|cyc|tag=PairB k=20 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=105 stamp=R105 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF024653)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:58] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=20 phase=Run ctl=1 waited=0.000000 run=105 stamp=R105 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E739)>] spot=[ObjectReference < (FF024653)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:15:58] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:15:58] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:15:58] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=105 result=busy hold=None spot=None
+[14:15:58] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=105
+[14:15:59] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=105 shutdowns=1
+[14:15:59] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=105
+[14:15:59] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=105 shutdowns=1
+[14:15:59] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.PairBlock() - "SkTr_Proto201_Harness.psc" Line 341
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 208
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:00:59] warning: Assigning None to a non-object variable named "::temp12"
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:15:59] warning: Assigning None to a non-object variable named "::temp12"
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.PairBlock() - "SkTr_Proto201_Harness.psc" Line 341
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 208
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:00:59] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=21 phase=End ctl=0 waited=0.000000 run=94 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=Busy
-[12:00:59] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:15:59] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairA k=21 phase=End ctl=0 waited=0.000000 run=105 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=busy
+[14:15:59] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.PairBlock() - "SkTr_Proto201_Harness.psc" Line 342
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 208
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:00:59] warning: Assigning None to a non-object variable named "::temp12"
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:15:59] warning: Assigning None to a non-object variable named "::temp12"
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.PairBlock() - "SkTr_Proto201_Harness.psc" Line 342
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 208
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:00:59] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=21 phase=End ctl=0 waited=0.100000 run=94 stamp=R94 ready=false ticks=10 stale=0 pings=1 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=OK
-[12:00:59] SkTr_Proto201_Harness SKTR|P201|req|tag=ForcedA k=1 run=95 hunter=[ObjectReference < (FF01E675)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
-[12:00:59] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:01:00] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:01:00] error: SkTr_Proto201_EncA_Scene (FD081608): cannot start scene because its parent quest was not running.
-	[SkTr_Proto201_EncA_Scene (FD081608)].Scene.Start() - "<native>" Line ?
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.Setup() - "SkTr_Proto201_Life.psc" Line 202
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.OnStartup() - "SkTr_Proto201_Life.psc" Line 152
-	[SkTr_Proto201_EncA (FD081607)].Fragments:Quests:QF_SkTr_Proto201_EncA_00001607.Fragment_Stage_0000_Item_00() - "QF_SkTr_Proto201_EncA_00001607.psc" Line 13
-[12:01:00] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=95 result=ok hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF024305)>]
-[12:01:00] SkTr_Proto201_Harness SKTR|P201|cyc|tag=ForcedA k=1 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=95 stamp=R95 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF024305)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:01:00] SkTr_Proto201_Harness SKTR|P201|forced|case=holder tag=EncA ok=true result=OK qresult=OK
-[12:01:00] SkTr_Proto201_Harness SKTR|P201|req|tag=ForcedB k=1 run=96 hunter=[ObjectReference < (FF01E675)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
-[12:01:00] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:01:00] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:01:01] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=96 result=Busy hold=None spot=None
-[12:01:01] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=96
-[12:01:01] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=96 shutdowns=1
-[12:01:01] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:15:59] SkTr_Proto201_Harness SKTR|P201|obs|tag=PairB k=21 phase=End ctl=0 waited=0.100000 run=105 stamp=R105 ready=false ticks=11 stale=0 pings=1 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=OK
+[14:15:59] SkTr_Proto201_Harness SKTR|P201|req|tag=ForcedA k=1 run=106 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:16:00] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:16:00] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:16:00] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=106 result=ok hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF0246E6)>]
+[14:16:00] SkTr_Proto201_Harness SKTR|P201|cyc|tag=ForcedA k=1 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=106 stamp=R106 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF0246E6)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:16:00] SkTr_Proto201_Harness SKTR|P201|forced|case=holder tag=EncA ok=true result=OK qresult=OK
+[14:16:00] SkTr_Proto201_Harness SKTR|P201|req|tag=ForcedB k=1 run=107 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:16:01] SkTr_Proto201_Life SKTR|P201|init|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:16:01] SkTr_Proto201_Life SKTR|P201|reset|tag=EncB seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:16:01] SkTr_Proto201_Life SKTR|P201|setup|tag=EncB run=107 result=busy hold=None spot=None
+[14:16:01] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncB run=107
+[14:16:01] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncB run=107 shutdowns=1
+[14:16:01] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.StartRoutine() - "SkTr_Proto201_Harness.psc" Line 184
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 353
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:01] warning: Assigning None to a non-object variable named "::temp12"
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:01] warning: Assigning None to a non-object variable named "::temp12"
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.StartRoutine() - "SkTr_Proto201_Harness.psc" Line 184
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 353
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:01] SkTr_Proto201_Harness SKTR|P201|cyc|tag=ForcedB k=1 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=true noted=true run=96 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=Busy
-[12:01:01] SkTr_Proto201_Harness SKTR|P201|forced|case=busy tag=EncB ok=false result=Busy qresult=Busy
-[12:01:01] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:02] SkTr_Proto201_Harness SKTR|P201|cyc|tag=ForcedB k=1 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=true noted=true run=107 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=busy
+[14:16:02] SkTr_Proto201_Harness SKTR|P201|forced|case=busy tag=EncB ok=false result=busy qresult=busy
+[14:16:02] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.forced() - "SkTr_Proto201_Harness.psc" Line 389
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 355
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:01] warning: Assigning None to a non-object variable named "::temp12"
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:02] warning: Assigning None to a non-object variable named "::temp12"
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.forced() - "SkTr_Proto201_Harness.psc" Line 389
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 355
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:01] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedB k=1 phase=skip0 ctl=0 waited=0.000000 run=96 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=Busy
-[12:01:03] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:02] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedB k=1 phase=skip0 ctl=0 waited=0.000000 run=107 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=busy
+[14:16:04] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.forced() - "SkTr_Proto201_Harness.psc" Line 392
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 355
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:03] warning: Assigning None to a non-object variable named "::temp12"
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:04] warning: Assigning None to a non-object variable named "::temp12"
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncB (FD081609)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.forced() - "SkTr_Proto201_Harness.psc" Line 392
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 355
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:04] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedB k=1 phase=skip1 ctl=1 waited=0.000000 run=96 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=Busy
-[12:01:04] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=1 phase=Holder ctl=1 waited=0.000000 run=95 stamp=R95 ready=true ticks=14 stale=0 pings=2 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF024305)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:01:05] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=95
-[12:01:05] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=95 shutdowns=1
-[12:01:05] SkTr_Proto201_Harness SKTR|P201|req|tag=ForcedA k=2 run=97 hunter=[ObjectReference < (FF01E675)>] ship=[STATIC < (0000003B)>] anchor=None
-[12:01:05] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:01:05] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:01:05] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=97 result=navmesh hold=None spot=None
-[12:01:05] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=97
-[12:01:06] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=97 shutdowns=1
-[12:01:06] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:04] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedB k=1 phase=skip1 ctl=1 waited=0.000000 run=107 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=busy
+[14:16:05] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=1 phase=Holder ctl=1 waited=0.000000 run=106 stamp=R106 ready=true ticks=14 stale=0 pings=2 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF0246E6)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:16:05] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=106
+[14:16:05] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=106 shutdowns=1
+[14:16:05] SkTr_Proto201_Harness SKTR|P201|req|tag=ForcedA k=2 run=108 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=None
+[14:16:06] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:16:06] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:16:06] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=108 result=navmesh hold=None spot=None
+[14:16:06] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=108
+[14:16:06] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=108 shutdowns=1
+[14:16:06] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.StartRoutine() - "SkTr_Proto201_Harness.psc" Line 184
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 361
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:06] warning: Assigning None to a non-object variable named "::temp12"
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:06] warning: Assigning None to a non-object variable named "::temp12"
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.StartRoutine() - "SkTr_Proto201_Harness.psc" Line 184
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 361
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:06] SkTr_Proto201_Harness SKTR|P201|cyc|tag=ForcedA k=2 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=true noted=true run=97 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=navmesh
-[12:01:06] SkTr_Proto201_Harness SKTR|P201|forced|case=navmesh tag=EncA ok=false result=navmesh qresult=navmesh
-[12:01:06] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:06] SkTr_Proto201_Harness SKTR|P201|cyc|tag=ForcedA k=2 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=true noted=true run=108 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=navmesh
+[14:16:06] SkTr_Proto201_Harness SKTR|P201|forced|case=navmesh tag=EncA ok=false result=navmesh qresult=navmesh
+[14:16:06] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.forced() - "SkTr_Proto201_Harness.psc" Line 389
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 363
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:06] warning: Assigning None to a non-object variable named "::temp12"
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:06] warning: Assigning None to a non-object variable named "::temp12"
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.forced() - "SkTr_Proto201_Harness.psc" Line 389
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 363
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:06] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=2 phase=skip0 ctl=0 waited=0.000000 run=97 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=navmesh
-[12:01:08] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:07] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=2 phase=skip0 ctl=0 waited=0.000000 run=108 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=navmesh
+[14:16:08] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.forced() - "SkTr_Proto201_Harness.psc" Line 392
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 363
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:08] warning: Assigning None to a non-object variable named "::temp12"
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:08] warning: Assigning None to a non-object variable named "::temp12"
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.forced() - "SkTr_Proto201_Harness.psc" Line 392
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 363
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:08] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=2 phase=skip1 ctl=1 waited=0.000000 run=97 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=navmesh
-[12:01:08] SkTr_Proto201_Harness SKTR|P201|req|tag=ForcedA k=3 run=98 hunter=[ObjectReference < (FF01E675)>] ship=None anchor=[Actor < (00000014)>]
-[12:01:08] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:01:08] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:01:08] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=98 result=Ship hold=None spot=None
-[12:01:09] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=98
-[12:01:09] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=98 shutdowns=1
-[12:01:09] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:08] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=2 phase=skip1 ctl=1 waited=0.000000 run=108 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=navmesh
+[14:16:08] SkTr_Proto201_Harness SKTR|P201|req|tag=ForcedA k=3 run=109 hunter=[ObjectReference < (FF01E737)>] ship=None anchor=[Actor < (00000014)>]
+[14:16:09] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:16:09] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:16:09] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=109 result=Ship hold=None spot=None
+[14:16:09] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=109
+[14:16:09] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=109 shutdowns=1
+[14:16:09] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.StartRoutine() - "SkTr_Proto201_Harness.psc" Line 184
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 365
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:09] warning: Assigning None to a non-object variable named "::temp12"
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:09] warning: Assigning None to a non-object variable named "::temp12"
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.StartRoutine() - "SkTr_Proto201_Harness.psc" Line 184
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 365
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:09] SkTr_Proto201_Harness SKTR|P201|cyc|tag=ForcedA k=3 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=true noted=true run=98 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=Ship
-[12:01:09] SkTr_Proto201_Harness SKTR|P201|forced|case=ship tag=EncA ok=false result=Ship qresult=Ship
-[12:01:09] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:09] SkTr_Proto201_Harness SKTR|P201|cyc|tag=ForcedA k=3 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=true noted=true run=109 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=Ship
+[14:16:09] SkTr_Proto201_Harness SKTR|P201|forced|case=ship tag=EncA ok=false result=Ship qresult=Ship
+[14:16:10] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.forced() - "SkTr_Proto201_Harness.psc" Line 389
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 367
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:09] warning: Assigning None to a non-object variable named "::temp12"
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:10] warning: Assigning None to a non-object variable named "::temp12"
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.forced() - "SkTr_Proto201_Harness.psc" Line 389
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 367
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:09] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=3 phase=skip0 ctl=0 waited=0.000000 run=98 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=Ship
-[12:01:11] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:10] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=3 phase=skip0 ctl=0 waited=0.000000 run=109 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=Ship
+[14:16:12] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.forced() - "SkTr_Proto201_Harness.psc" Line 392
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 367
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:11] warning: Assigning None to a non-object variable named "::temp12"
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:12] warning: Assigning None to a non-object variable named "::temp12"
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.forced() - "SkTr_Proto201_Harness.psc" Line 392
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 367
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:11] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=3 phase=skip1 ctl=1 waited=0.000000 run=98 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=Ship
-[12:01:11] SkTr_Proto201_Harness SKTR|P201|req|tag=ForcedA k=4 run=99 hunter=[ObjectReference < (FF01E675)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
-[12:01:11] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
-[12:01:12] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
-[12:01:12] error: SkTr_Proto201_EncA_Scene (FD081608): cannot start scene because its parent quest was not running.
-	[SkTr_Proto201_EncA_Scene (FD081608)].Scene.Start() - "<native>" Line ?
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.Setup() - "SkTr_Proto201_Life.psc" Line 202
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.OnStartup() - "SkTr_Proto201_Life.psc" Line 152
-	[SkTr_Proto201_EncA (FD081607)].Fragments:Quests:QF_SkTr_Proto201_EncA_00001607.Fragment_Stage_0000_Item_00() - "QF_SkTr_Proto201_EncA_00001607.psc" Line 13
-[12:01:12] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=99 result=ok hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF02446E)>]
-[12:01:12] SkTr_Proto201_Harness SKTR|P201|cyc|tag=ForcedA k=4 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=99 stamp=R99 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF02446E)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:01:12] SkTr_Proto201_Harness SKTR|P201|forced|case=after tag=EncA ok=true result=OK qresult=OK
-[12:01:14] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=4 phase=Run ctl=1 waited=0.000000 run=99 stamp=R99 ready=true ticks=6 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E675)>] spot=[ObjectReference < (FF02446E)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
-[12:01:14] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=99
-[12:01:14] SkTr_Proto201_Life SKTR|P201|stale|tag=EncA what=timer id=99 run=99 running=false ready=false
-[12:01:15] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=99 shutdowns=1
-[12:01:15] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:12] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=3 phase=skip1 ctl=1 waited=0.000000 run=109 stamp= ready=false ticks=0 stale=0 pings=0 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=Ship
+[14:16:12] SkTr_Proto201_Harness SKTR|P201|req|tag=ForcedA k=4 run=110 hunter=[ObjectReference < (FF01E737)>] ship=[STATIC < (0000003B)>] anchor=[Actor < (00000014)>]
+[14:16:12] SkTr_Proto201_Life SKTR|P201|init|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None inits=1
+[14:16:12] SkTr_Proto201_Life SKTR|P201|reset|tag=EncA seen_run=0 seen_stamp= seen_ready=false seen_ticks=0 seen_pings=0 seen_hold=None seen_scene=false startups=1
+[14:16:12] SkTr_Proto201_Life SKTR|P201|setup|tag=EncA run=110 result=ok hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF024857)>]
+[14:16:13] SkTr_Proto201_Harness SKTR|P201|cyc|tag=ForcedA k=4 phase=start ok=true waitedstop=0.000000 waitedready=0.000000 stage900done=false noted=true run=110 stamp=R110 ready=true ticks=0 stale=0 pings=0 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF024857)>] scene=false running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:16:13] SkTr_Proto201_Harness SKTR|P201|forced|case=after tag=EncA ok=true result=OK qresult=OK
+[14:16:15] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=4 phase=Run ctl=1 waited=0.000000 run=110 stamp=R110 ready=true ticks=7 stale=0 pings=1 ignored=0 hold=[ObjectReference < (FF01E737)>] spot=[ObjectReference < (FF024857)>] scene=true running=true stopping=false stopped=false inits=1 startups=1 shutdowns=0 result=OK
+[14:16:15] SkTr_Proto201_Life SKTR|P201|cleanup|tag=EncA run=110
+[14:16:15] SkTr_Proto201_Life SKTR|P201|shutdown|tag=EncA run=110 shutdowns=1
+[14:16:15] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 376
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:15] warning: Assigning None to a non-object variable named "::temp12"
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 100
-	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 124
+[14:16:15] warning: Assigning None to a non-object variable named "::temp12"
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.ScenePlaying() - "SkTr_Proto201_Life.psc" Line 106
+	[SkTr_Proto201_EncA (FD081607)].SkTr_Proto201_Life.StateLine() - "SkTr_Proto201_Life.psc" Line 130
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Obs() - "SkTr_Proto201_Harness.psc" Line 157
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.ForcedBlock() - "SkTr_Proto201_Harness.psc" Line 376
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.Run() - "SkTr_Proto201_Harness.psc" Line 209
 	[SkTr_Proto201_Harness (FD08160B)].SkTr_Proto201_Harness.OnTimer() - "SkTr_Proto201_Harness.psc" Line 125
-[12:01:15] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=4 phase=stopped0 ctl=0 waited=0.100000 run=99 stamp=R99 ready=false ticks=7 stale=1 pings=1 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=OK
-[12:01:15] SkTr_Proto201_Harness SKTR|DONE|H201|raw=50 routine=50 quick=20 pair=20 forced=4 pings=275 cycles=50
+[14:16:16] SkTr_Proto201_Harness SKTR|P201|obs|tag=ForcedA k=4 phase=stopped0 ctl=0 waited=0.200000 run=110 stamp=R110 ready=false ticks=8 stale=0 pings=1 ignored=0 hold=None spot=None scene=false running=false stopping=false stopped=true inits=1 startups=1 shutdowns=1 result=OK
+[14:16:16] SkTr_Proto201_Harness SKTR|DONE|H201|raw=50 routine=50 quick=20 pair=20 forced=4 pings=275 cycles=50

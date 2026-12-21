@@ -1,143 +1,3 @@
-APPROVAL REQUIRED leaf-wp-201.2:B0
-    CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/WP-201/leaf-wp-201.2.md
-    EXPECT: LEDGER LINT OK manual=0
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\0f7e5a461f202e33b464ccb410e9746afb5ccc5237e9b7d6040d253ab11684c3.json
-APPROVAL REQUIRED leaf-wp-201.2:B1
-    CHECK: node tools/gates/wp-201/check-dotnet-scene.mjs --host Windows
-    EXPECT: DOTNET SCENE TESTS PASSED facts=4
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\1b8a4408d82e3c3cad13ca9b7346e41d9bd2c0afabe074775094efb1cedcc3f8.json
-APPROVAL REQUIRED leaf-wp-201.2:B1c
-    CHECK: node tools/gates/wp-201/check-dotnet-scene.mjs --evidence tests/gates/WP-201/fixtures/dotnet-test-before-wp201.json --must-flag
-    EXPECT: DOTNET SCENE CONTROL FLAGGED
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\df3c6daab468800e1e26afa388cd4bfe97981ac133e86008cdb013acc7adf53f.json
-APPROVAL REQUIRED leaf-wp-201.2:B2
-    CHECK: node tools/gates/wp-201/check-bor-evidence.mjs --build
-    EXPECT: BUILD EVIDENCE OK
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\ef48a7d3d059d2df19ece08e5d8d829cdce769582a582bbebcd32ad9d3791fe8.json
-APPROVAL REQUIRED leaf-wp-201.2:B3
-    CHECK: node tools/gates/wp-201/scene-layout.mjs --plugin E:/SkipTracerDev/scratch/WP201/out/SkTr_Proto_WP201.esm --expect-sha256-file tests/gates/WP-201/proto/SkTr_Proto_WP201.esm.sha256 --min-scenes 5 --vanilla-shaped --out tests/gates/WP-201/evidence/proto-scenes.txt
-    EXPECT: SCENES VANILLA-SHAPED count=5
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\31cdceab01f3bdd37427a211589e8b279c10a5c16004b62c95bef3810af45db2.json
-APPROVAL REQUIRED leaf-wp-201.2:B4
-    CHECK: node tools/gates/wp-201/scene-layout.mjs --plugin "E:/SkipTracerDev/Stock Game/Data/Starfield.esm" --stats --out tests/gates/WP-201/evidence/vanilla-scene-stats.json
-    EXPECT: SCENE STATS RECORDED
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\4bd80876705fc95c2fe5f31f8b67cef41a7bee2a941c77ebcec7d064305e7914.json
-APPROVAL REQUIRED leaf-wp-201.2:B4c
-    CHECK: node tools/gates/wp-201/scene-layout.mjs --plugin E:/SkipTracerDev/scratch/WP201/out/SkTr_Proto_WP201.esm --compare tests/gates/WP-201/evidence/vanilla-scene-stats.json --out tests/gates/WP-201/evidence/scene-compare.txt
-    EXPECT: SCENE LAYOUT MATCHED scenes=5
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\12794cc920378cc71318997a08214f8374ffe60807bf168b42c0ded3ce4372b9.json
-APPROVAL REQUIRED leaf-wp-201.2:B5
-    CHECK: node tools/gates/wp-201/check-bor-evidence.mjs --compile
-    EXPECT: COMPILE EVIDENCE OK scripts=6
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\52e07509e85865914fc2b000fa647445effde21d235f2b7548c25e93a65d31ef.json
-APPROVAL REQUIRED leaf-wp-201.2:B6
-    CHECK: node tools/gates/wp-201/check-bor-evidence.mjs --deploy
-    EXPECT: DEPLOY EVIDENCE OK files=7
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\bfa68ba6fdb76545717cadbe5a20fa32789e3d82dd0db26c73aa0feda4f7b5cc.json
-APPROVAL REQUIRED leaf-wp-201.2:B7
-    CHECK: node tools/gates/wp-201/check-bor-evidence.mjs --session
-    EXPECT: SESSION EVIDENCE OK
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\6e204db4e9bf3fc6c5580d2b0be1e79c3d5e420c0021c3c624a14d9f4031572c.json
-APPROVAL REQUIRED leaf-wp-201.2:B8
-    CHECK: node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --table --out tests/gates/WP-201/evidence/behaviour-table.md
-    EXPECT: BEHAVIOUR TABLE RECORDED cycles=50 complete=50 quick=20
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\e8b252c1bf67638516bd7372a1a904cb070d165bb6e76c746fa799c3bccabb08.json
-APPROVAL REQUIRED leaf-wp-201.2:B8c
-    CHECK: node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --table --mutate fold-case --same-unmutated && node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --routine --mutate fold-case --same-unmutated && node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --forced --mutate fold-case --same-unmutated && node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --pair --mutate fold-case --same-unmutated
-    EXPECT: PAIR SAME UNDER fold-case
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\de63f5ade996f1af02be6c9315ef66934fffd0ceef7fd43a6c0090f0fa911a17.json
-APPROVAL REQUIRED leaf-wp-201.2:B9
-    CHECK: node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --routine --out tests/gates/WP-201/evidence/routine-result.txt
-    EXPECT: START ROUTINE OK cycles=50 failed=0
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\9227190ab8b3168512c6d272d6b4fd88dd227316ac22b38090fda7ed279986c8.json
-APPROVAL REQUIRED leaf-wp-201.2:B9c
-    CHECK: node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --routine --mutate drop-shutdown --must-flag
-    EXPECT: ROUTINE CONTROL FLAGGED
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\0876048d3803f7afca177830e28c21b6db9cd86a8ba4ef94858d92d3450d7ac2.json
-APPROVAL REQUIRED leaf-wp-201.2:B9d
-    CHECK: node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --routine --mutate handle-stale-ping --must-flag
-    EXPECT: ROUTINE CONTROL FLAGGED
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\c844807183d54e140cac129a7544c942a5829174ca7fd0f274c7d6154d357116.json
-APPROVAL REQUIRED leaf-wp-201.2:B10
-    CHECK: node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --forced --out tests/gates/WP-201/evidence/forced-result.txt
-    EXPECT: FORCED FAILURES CLEAN cases=3 after=ok
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\4dd269fd609f79bf3ee909d63b3a385ee39ae4b67f942890ff5a316e84f00dbe.json
-APPROVAL REQUIRED leaf-wp-201.2:B10c
-    CHECK: node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --forced --mutate orphan-skip --must-flag
-    EXPECT: FORCED CONTROL FLAGGED
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\5bd43f8d280b8133f1cfdb6249236ed9bdbff344cff480f01611b881362273b9.json
-APPROVAL REQUIRED leaf-wp-201.2:B11
-    CHECK: node tools/gates/wp-201/check-session.mjs --log tests/gates/WP-201/evidence/session/SkTr_Harness201.user.log --pair --out tests/gates/WP-201/evidence/pair-result.txt
-    EXPECT: PAIR RECORDED cycles=20
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\9114bea24757f0fc680cbc718ea5de38b233ef5e00a030618f79a384322edb3f.json
-APPROVAL REQUIRED leaf-wp-201.2:B12
-    CHECK: node tools/gates/wp-201/record-answer.mjs --check
-    EXPECT: ANSWER RECORDED
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\1134431eb07610432afa93e11876d32c38cbae9fdf1c7ee9d48c17326dd97c97.json
-APPROVAL REQUIRED leaf-wp-201.2:B13
-    CHECK: node tools/gates/wp-141/records/check-dotnet-evidence.mjs --evidence tests/gates/WP-141/records/evidence/dotnet-test.json --root tools/records
-    EXPECT: RECORDS DOTNET TESTS PASSED
-    CWD: E:\SkipTracerDev\wt-wp201
-    SHELL: C:\WINDOWS\system32\cmd.exe
-    PATH: E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
-    APPROVED: C:\Users\USER\.unlazy\approved\167a662f09e29973a13a127a26628f52d263c4daee4ef654399d01111a399db0.json
   RUN  leaf-wp-201.2:B0 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\wt-wp201 PATH=E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
   RUN  leaf-wp-201.2:B1 shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\wt-wp201 PATH=E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
   RUN  leaf-wp-201.2:B1c shell=C:\WINDOWS\system32\cmd.exe cwd=E:\SkipTracerDev\wt-wp201 PATH=E:\SkipTracerDev\Tools\dotnet;E:\SkipTracerDev\Tools\node;E:\SkipTracerDev\Tools\PortableGit\cmd;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\dotnet\;C:\Program Files\PuTTY\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\WSL\;C:\Users\USER\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\USER\AppData\Local\Programs\Python\Python312\;C:\Users\USER\AppData\Local\Programs\Python\Launcher\;C:\Users\USER\AppData\Local\Microsoft\WindowsApps;C:\Users\USER\.dotnet\tools;C:\Users\USER\AppData\Local\Programs\Python\Python312
@@ -179,25 +39,25 @@ APPROVAL REQUIRED leaf-wp-201.2:B13
   PASS leaf-wp-201.2:B7: the game session ran to the harness DONE line and quit by itself; sktr_game.py restored the profile and LOCALAPPDATA files and found MO2's overwrite empty (exit 0)
        exit=0; EXPECT=matched; output=sha256=e528c12d37225f11eba98440e91a41a1d44ccf09ff5628eccded5389ae483846; bytes=20
   PASS leaf-wp-201.2:B8: WP-201 acceptance: 50 raw stop/start cycles logged with each item's state (aliases, timer ticks, remote registration, scene, script variables, running/stopping/stopped) right after Stop(), 1 s later and after the next Start(); the behaviour table is written to tests/gates/WP-201/evidence/behaviour-table.md
-       exit=0; EXPECT=matched; output=sha256=afbe5c46fcdcd1d1f67f685cf0b4224eebdf17d60648ab1701d92614b27376d3; bytes=1670
+       exit=0; EXPECT=matched; output=sha256=a2a351c0bd519d0709cbcce2077601d1f237765770bd51ab61b91358243efcd2; bytes=1670
   PASS leaf-wp-201.2:B8c: the game folds equal string literals to one case (b22: QUICK and Quick), and the session checks give the same table, routine, forced and pair results on this log with every tag, type and word value in the other case
-       exit=0; EXPECT=matched; output=sha256=5f525f6542ab5eb94f0b43b4938a3b5da77d4bc01eb7a717ff38ce96f726fe27; bytes=145
-  FAIL leaf-wp-201.2:B9: WP-201 acceptance: the start routine (Start() result checked; ResetState first in the startup stage; the shutdown stage cancels every timer and unregisters every event; handlers return unless running and the run token matches; the watchdog only asks for the cleanup stage) fails 0 of 50 cycles
-       exit=1; EXPECT=not matched; output=FAIL routine cycle 1: scene: the scene is not playing | FAIL routine cycle 2: scene: the scene is not playing | FAIL routine cycle 3: scene: the scene is not playing | FAIL routine cycle 4: scene: the scene is not playing | FAIL routine cycle 5: scene: the scene is not playing | FAIL routine cycle 6: scene: the scene is not playing | ... | FAIL routine cycle 49: scene: the scene is not playing | FAIL routine cycle 50: scene: the scene is not playing
+       exit=0; EXPECT=matched; output=sha256=fb1339c9638ab4771ec7dd7390d9eb30a6ddce976969f8426d1893888885bd96; bytes=144
+  PASS leaf-wp-201.2:B9: WP-201 acceptance: the start routine (Start() result checked; ResetState first in the startup stage; the shutdown stage cancels every timer and unregisters every event; handlers return unless running and the run token matches; the watchdog only asks for the cleanup stage) fails 0 of 50 cycles
+       exit=0; EXPECT=matched; output=sha256=776abe45875c43232076f397d35c24f191278d9b66619810afdfe1935f331bf9; bytes=36
   PASS leaf-wp-201.2:B9c: control: the same session log with one routine shutdown line removed is flagged by the routine check
-       exit=0; EXPECT=matched; output=sha256=a776d0efd9bdcdd9c77a0f83794cb4630820e598fb8aaf855427d59a0818a494; bytes=362
+       exit=0; EXPECT=matched; output=sha256=fec36781bdc5b5e018d9e8a6307fc196b50c5e393edd29146a10d80ece55860b; bytes=96
   PASS leaf-wp-201.2:B9d: control: the same session log with one ping handled after a stop is flagged by the routine check
-       exit=0; EXPECT=matched; output=sha256=a50e9fde62a4ab3ed7dfeda484c78a9dfe743292d71b0afeab5a16e4f25764e0; bytes=361
+       exit=0; EXPECT=matched; output=sha256=5897a67e138cceeb71ea5ad91fe94107d5ce92f35b980f0eb01104e57fb7995b; bytes=95
   PASS leaf-wp-201.2:B10: WP-201 acceptance (RT-21): the forced failures (hunter held by the other encounter quest, no navmesh point, ship form None) each end in a clean skip with no orphan quest, nothing placed or registered, and a normal start of the same quest works afterwards
        exit=0; EXPECT=matched; output=sha256=279e1a40b7007e5ae822b424af2a7d4ba974ea11d06293136b270e9fe7eabdd6; bytes=39
   PASS leaf-wp-201.2:B10c: control: the same session log with the busy skip left running is flagged by the forced check
        exit=0; EXPECT=matched; output=sha256=ed97607a18352e371050627911a86634c3ad81e805fe2e4c7130cf29fcb81ad4; bytes=117
   PASS leaf-wp-201.2:B11: the fallback's evidence (two identical encounter quests used in turn, 20 cycles) is recorded whatever the answer is
-       exit=0; EXPECT=matched; output=sha256=dafa9a07eced3f1ddf1dde44c06cb0eaba8906cb49dcec0f3e381950aa887902; bytes=1266
+       exit=0; EXPECT=matched; output=sha256=96e303984dd76250d44462f2863338756c538fbab4d8227c2226679cc854dac1; bytes=507
   PASS leaf-wp-201.2:B12: the WP-201 answer (Yes, Partial or No), its branch, the counts and the behaviour table are recorded in tests/gates/WP-201/evidence/answer.json and docs/parts/WP-201/gate-results.md and equal a recomputation from the session log
-       exit=0; EXPECT=matched; output=sha256=3a6934f30fb0cb64c1ae223d294c9f2d1e6b9177616fe5111818b4f3809a2f7c; bytes=55
+       exit=0; EXPECT=matched; output=sha256=9c5ee09cdc65120059d677fe1210fed7d9d44cc5dd2e846b01dec9697386e999; bytes=58
   PASS leaf-wp-201.2:B13: regression: the WP-141 generator's .NET gate (leaf-wp-141.3 G10) passes again for the changed C# source
        exit=0; EXPECT=matched; output=sha256=0187b1354333103db3b04b6cff43f6c1ccd2b43212eeb9811245dddc5dc7e17c; bytes=28
 leaf-wp-201.2.md: 20 gates
-UNMET: 2 (met: 18, reran: 20, previously met reverified: 0)
-  leaf-wp-201.2:B4c, leaf-wp-201.2:B9
+UNMET: 1 (met: 19, reran: 20, previously met reverified: 18)
+  leaf-wp-201.2:B4c

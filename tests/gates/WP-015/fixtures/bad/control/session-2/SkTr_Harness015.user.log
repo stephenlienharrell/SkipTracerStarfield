@@ -1,0 +1,44 @@
+[12:57:10] SkTr_Harness015 log opened (PC-64)
+[12:57:17] SKTR|H015|START when=load session=2
+[12:57:24] SKTR|H015|ready|p3d=yes waited=3.000000
+[12:57:31] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=5 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
+[12:57:38] SKTR|H015|block|program=control block=2 start_cycle=11
+[12:57:45] SKTR|H015|cycle|n=11 spawned=no boarded=no
+[12:57:52] SKTR|H015|audit|phase=cycle11 kw=0 live=0 aliases=0 persist=0 vars=0
+[12:57:59] SKTR|H015|probe|phase=cycle11 ff=1A016
+[12:58:06] SKTR|H015|cycle|n=12 spawned=no boarded=no
+[12:58:13] SKTR|H015|audit|phase=cycle12 kw=0 live=0 aliases=0 persist=0 vars=0
+[12:58:20] SKTR|H015|probe|phase=cycle12 ff=1A018
+[12:58:27] SKTR|H015|cycle|n=13 spawned=no boarded=no
+[12:58:34] SKTR|H015|audit|phase=cycle13 kw=0 live=0 aliases=0 persist=0 vars=0
+[12:58:41] SKTR|H015|probe|phase=cycle13 ff=1A01A
+[12:58:48] SKTR|H015|cycle|n=14 spawned=no boarded=no
+[12:58:55] SKTR|H015|audit|phase=cycle14 kw=0 live=0 aliases=0 persist=0 vars=0
+[12:59:02] SKTR|H015|probe|phase=cycle14 ff=1A01C
+[12:59:09] SKTR|H015|cycle|n=15 spawned=no boarded=no
+[12:59:16] SKTR|H015|audit|phase=cycle15 kw=0 live=0 aliases=0 persist=0 vars=0
+[12:59:23] SKTR|H015|probe|phase=cycle15 ff=1A01E
+[12:59:30] SKTR|H015|cycle|n=16 spawned=no boarded=no
+[12:59:37] SKTR|H015|audit|phase=cycle16 kw=0 live=0 aliases=0 persist=0 vars=0
+[12:59:44] SKTR|H015|probe|phase=cycle16 ff=1A020
+[12:59:51] SKTR|H015|cycle|n=17 spawned=no boarded=no
+[12:59:58] SKTR|H015|audit|phase=cycle17 kw=0 live=0 aliases=0 persist=0 vars=0
+[13:00:05] SKTR|H015|probe|phase=cycle17 ff=1A022
+[13:00:12] SKTR|H015|cycle|n=18 spawned=no boarded=no
+[13:00:19] SKTR|H015|audit|phase=cycle18 kw=0 live=0 aliases=0 persist=0 vars=0
+[13:00:26] SKTR|H015|probe|phase=cycle18 ff=1A024
+[13:00:33] SKTR|H015|cycle|n=19 spawned=no boarded=no
+[13:00:40] SKTR|H015|audit|phase=cycle19 kw=0 live=0 aliases=0 persist=0 vars=0
+[13:00:47] SKTR|H015|probe|phase=cycle19 ff=1A026
+[13:00:54] SKTR|H015|cycle|n=20 spawned=no boarded=no
+[13:01:01] SKTR|H015|audit|phase=cycle20 kw=0 live=0 aliases=0 persist=0 vars=0
+[13:01:08] SKTR|H015|probe|phase=cycle20 ff=1A028
+[13:01:15] SKTR|H015|travel|block=2 ok=yes dest=FF002001 idx=1 loc_changed=yes in_space=yes
+[13:01:22] SKTR|H015|audit|phase=control_measure_b2 kw=0 live=0 aliases=0 persist=0 vars=0
+[13:01:29] SKTR|H015|probe|phase=control_measure_b2 ff=1A029
+[13:01:36] SKTR|H015|save|name=wp015-control-b2-m1
+[13:01:43] SKTR|H015|save|name=wp015-control-b2-m2
+[13:01:50] SKTR|H015|save|name=wp015-control-b2-m3
+[13:01:57] SKTR|H015|measure|program=control block=2 cycle=20 saves=3
+[13:02:04] SKTR|H015|save|name=wp015-control-next2
+[13:02:11] SKTR|DONE|H015|program=control session=2 next=wp015-control-next2

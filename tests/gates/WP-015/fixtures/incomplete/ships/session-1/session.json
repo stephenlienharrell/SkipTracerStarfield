@@ -1,0 +1,16 @@
+{
+ "format": "sktr-wp015-session/1",
+ "program": "ships",
+ "session": 1,
+ "bat": "coc NewAtlantisSpaceport",
+ "plugins": [
+  "SkTr_Proto_WP015.esm",
+  "SkTr_Proto_WP015_Ships.esm",
+  "SkTr_Proto_WP015_Mode.esm"
+ ],
+ "mods": [
+  "SkTr-Proto-WP015",
+  "SkTr-Proto-WP015-Mode"
+ ],
+ "exit": 7
+}

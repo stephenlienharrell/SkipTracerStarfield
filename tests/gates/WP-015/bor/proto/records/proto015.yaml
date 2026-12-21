@@ -1,0 +1,48 @@
+# Dev-only record spec for SkTr_Proto_WP015.esm (leaf-wp-015.2 / leaf-wp-015.3). MASTER-PLAN section 1.1 rule 4: a
+# throwaway test plugin of a verify WP, built only on bor with tests/gates/WP-015/bor/proto/records.config.json, in
+# its own MO2 mod SkTr-Proto-WP015, never in the committed load order or the package; the repo keeps this spec, its
+# lock and the built file's hash.
+# The ships themselves are not here (the generator writes no ship records): tools/gates/wp-015/ships copies them into
+# SkTr_Proto_WP015_Ships.esm and BlueprintShips-SkTr_Proto_WP015.esm, and the harness reaches them with GetFormFromFile.
+# Aliases: IDs 0-9 are fixed; the harness takes them with GetAlias(id) (check-harness.mjs keeps the two in step).
+# Vanilla FormID (never from memory): 15E264:Starfield.esm LvlCrimsonFleet_Assault_Aggro (NPC_), the boarder template
+#   (plugin/dump/SkipTracer.esm/LVLN/SkTr_LL_Grunt_T1_Fleet.txt: "@REF NPC_:Starfield.esm:15E264").
+# Properties in name order (PE-3).
+masters: [Starfield.esm]
+records:
+  - kind: Keyword
+    editorId: SkTr_Proto015_KW_Spawned
+    name: SkTr WP-015 spawned by the harness (dev only)
+  - kind: Message
+    editorId: SkTr_Proto015_HailMsg
+    name: Incoming hail
+    text: "This is the hunter ship Cutter. You have a bounty on you. Power down and prepare to be boarded."
+    flags: [MessageBox]
+    ownerQuest: SkTr_Proto015_Harness
+    buttons: [Pay the bounty, Talk your way out, Fight]
+  - kind: Quest
+    editorId: SkTr_Proto015_Harness
+    name: SkTr WP-015 harness (dev only)
+    flags: [StartGameEnabled]
+    priority: 50
+    aliases:
+      - {id: 0, name: P015_Hunter, flags: [Optional]}
+      - {id: 1, name: P015_Target, flags: [Optional]}
+      - {id: 2, name: P015_Boarder0, flags: [Optional]}
+      - {id: 3, name: P015_Boarder1, flags: [Optional]}
+      - {id: 4, name: P015_Boarder2, flags: [Optional]}
+      - {id: 5, name: P015_Boarder3, flags: [Optional]}
+      - {id: 6, name: P015_PersistA, flags: [Optional]}
+      - {id: 7, name: P015_PersistB, flags: [Optional]}
+      - {id: 8, name: P015_Captain, flags: [Optional]}
+      - {id: 9, name: P015_LandMarker, flags: [Optional]}
+    scripts:
+      - name: SkTr_Proto015_Harness
+        properties:
+          - {name: BoarderBase, type: object, value: "15E264:Starfield.esm"}
+          - {name: HailMsg, type: object, value: SkTr_Proto015_HailMsg}
+          - {name: LogName, type: string, value: SkTr_Harness015}
+          - {name: QuitWhenDone, type: bool, value: true}
+          - {name: ReadyTimeout, type: float, value: 300.0}
+          - {name: SettleSeconds, type: float, value: 10.0}
+          - {name: SpawnedKeyword, type: object, value: SkTr_Proto015_KW_Spawned}

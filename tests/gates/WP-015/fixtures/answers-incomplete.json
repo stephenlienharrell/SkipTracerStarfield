@@ -1,0 +1,108 @@
+{
+ "format": "sktr-wp015-answers/1",
+ "evidence": "tests/gates/WP-015/fixtures/incomplete",
+ "answers": {
+  "g04": {
+   "answer": null,
+   "branch": "",
+   "facts": {},
+   "notes": [],
+   "missing": [
+    "ships: no DONE line"
+   ]
+  },
+  "records": {
+   "answer": null,
+   "branch": "",
+   "facts": {},
+   "notes": [],
+   "missing": [
+    "ships: no DONE line"
+   ]
+  },
+  "companion": {
+   "answer": null,
+   "branch": "",
+   "facts": {},
+   "notes": [],
+   "missing": [
+    "ships: no DONE line"
+   ]
+  },
+  "g20": {
+   "answer": null,
+   "branch": "",
+   "facts": {},
+   "notes": [],
+   "missing": [
+    "dock: no DONE line"
+   ]
+  },
+  "guard": {
+   "answer": null,
+   "branch": "",
+   "facts": {},
+   "notes": [],
+   "missing": [
+    "guard sessions 1 and 2"
+   ]
+  },
+  "g13": {
+   "answer": null,
+   "branch": "",
+   "facts": {},
+   "notes": [],
+   "missing": [
+    "soak: 3/5 sessions",
+    "control: 3/5 sessions",
+    "sizes.json"
+   ]
+  },
+  "probe": {
+   "answer": null,
+   "branch": "",
+   "facts": {},
+   "notes": [],
+   "missing": [
+    "soak: 3/5 sessions"
+   ]
+  },
+  "long": {
+   "answer": null,
+   "branch": "",
+   "facts": {},
+   "notes": [],
+   "missing": [
+    "long: no DONE line",
+    "sizes.json long (needs the LONG save from WP-009a)"
+   ]
+  },
+  "g60": {
+   "answer": null,
+   "branch": "",
+   "facts": {},
+   "notes": [],
+   "missing": [
+    "g60: 4/20 sessions"
+   ]
+  },
+  "g61": {
+   "answer": null,
+   "branch": "",
+   "facts": {},
+   "notes": [],
+   "missing": [
+    "g61: no DONE line"
+   ]
+  },
+  "hail": {
+   "answer": null,
+   "branch": "",
+   "facts": {},
+   "notes": [],
+   "missing": [
+    "hail: no DONE line"
+   ]
+  }
+ }
+}

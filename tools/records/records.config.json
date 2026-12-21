@@ -51,6 +51,11 @@
    "last": "000FFF",
    "allocated": "2026-12-20 by the orchestrator (wave-2 brief, WP-014); used so far only by the dev-only prototype plugin SkTr_Proto_WP014 (tests/gates/WP-014/bor/harness/records.config.json), no record in plugin/records yet"
   },
+  "WP-015": {
+   "first": "001000",
+   "last": "0011FF",
+   "allocated": "2026-12-20 by the orchestrator (WP-015 brief, wave 2); so far only dev-only test plugins use it: 001000-0010FF SkTr_Proto_WP015 (tests/gates/WP-015/bor/proto), 001100-0011FF the ship tool's copies (tools/gates/wp-015/ships)"
+  },
   "WP-018": {
    "first": "001400",
    "last": "0014FF",

@@ -1,0 +1,28 @@
+{
+ "format": "sktr-records-config/1",
+ "note": "WP-015 throwaway test plugin SkTr_Proto_WP015 (leaf-wp-015.2 and leaf-wp-015.3; MASTER-PLAN section 1.1 rule 4: built only on bor, in its own MO2 mod SkTr-Proto-WP015, enabled only for WP-015 sessions, never shipped): the harness quest with ten optional reference aliases, the spawned-ref keyword and the fallback Message-form hail. Masters: Starfield.esm only. IDs 001000-0010FF of the WP-015 block (001100-0011FF are the ship tool's: tools/gates/wp-015/ships).",
+ "plugin": "SkTr_Proto_WP015.esp",
+ "esm": "SkTr_Proto_WP015.esm",
+ "author": "Skip Tracer: Settled Systems (records generator)",
+ "specDir": "tests/gates/WP-015/bor/proto/records",
+ "lockFile": "tests/gates/WP-015/bor/proto/formids.lock.json",
+ "outDir": "tools/records/out/proto015",
+ "allowedMasters": {
+  "Starfield.esm": "Full"
+ },
+ "firstFormId": "001000",
+ "lastFormId": "0010FF",
+ "mutagen": "0.54.4",
+ "dotnetSdk": "10.0.100",
+ "spriggit": {
+  "version": "0.41.0",
+  "package": "Spriggit.Yaml.Starfield",
+  "exportDir": "tools/records/out/proto015/spriggit"
+ },
+ "bor": {
+  "note": "Defaults for Stephen's PC (MASTER-PLAN section 2.11 layout). Override any of them with the matching command-line option or SKTR_* environment variable.",
+  "gameData": "E:\\SkipTracerDev\\Stock Game\\Data",
+  "dotnetRoot": "E:\\SkipTracerDev\\Tools\\dotnet",
+  "spriggitCli": "E:\\SkipTracerDev\\Tools\\Spriggit\\Spriggit.CLI.exe"
+ }
+}

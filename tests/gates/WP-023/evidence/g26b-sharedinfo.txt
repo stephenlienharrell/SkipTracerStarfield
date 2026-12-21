@@ -1,0 +1,292 @@
+SKTR_WP023_SHAREDINFO v1
+@@WANTED KEY=0024EB0F FOUND=1 FILE=Starfield.esm EDID=
+ENAM - Response flags\Flags = 0000000000000000000000000000000000000000000000000000000000000000
+ENAM - Response flags\Reset Hours = 0.00
+INAM - Subtitle Priority = Normal
+NAM0 - Start Scene Phase = 
+Responses\Response[0000]\Animation\ATAC - Action = NULL - Null Reference [00000000]
+Responses\Response[0000]\Animation\BNAM - NPC Anim = @REF IDLE:Starfield.esm:002C02F2 Lib_Anims
+Responses\Response[0000]\Animation\FLAV - Anim Flavor = NULL - Null Reference [00000000]
+Responses\Response[0000]\Animation\FLMV - Anim Face Archetype = NULL - Null Reference [00000000]
+Responses\Response[0000]\Animation\LVCR - Delay Start Time Action = 0.000000
+Responses\Response[0000]\Animation\QUAL - Use Dialogue Animation = 
+Responses\Response[0000]\Animation\STRV - Animation Subgraph = $(Subgraph)\relaxed_lib_irritated_m02.af
+Responses\Response[0000]\Animation\VCLR - Anim Body Archetype = NULL - Null Reference [00000000]
+Responses\Response[0000]\Animation\XNAM - Marker = 
+Responses\Response[0000]\NAM1 - Response Text = If either of you want to fly with the Crimson Fleet, then you need to follow one simple rule.
+Responses\Response[0000]\NAM2 - Script Notes = 
+Responses\Response[0000]\NAM3 - Edits = 
+Responses\Response[0000]\NAM4 - Alternate LIP Text = 
+Responses\Response[0000]\NAM9 - Text Hash = F0 00 49 11 FE AF D7 01
+Responses\Response[0000]\TRDA - Response Data\Emotion = @REF KYWD:Starfield.esm:000C8670 AnimFaceArchetypeIrritated
+Responses\Response[0000]\TRDA - Response Data\Emotion Out = 3.633333
+Responses\Response[0000]\TRDA - Response Data\WEM File = 003A5FF4
+Responses\Response[0001]\Animation\ATAC - Action = NULL - Null Reference [00000000]
+Responses\Response[0001]\Animation\BNAM - NPC Anim = @REF IDLE:Starfield.esm:002C02F2 Lib_Anims
+Responses\Response[0001]\Animation\FLAV - Anim Flavor = NULL - Null Reference [00000000]
+Responses\Response[0001]\Animation\FLMV - Anim Face Archetype = NULL - Null Reference [00000000]
+Responses\Response[0001]\Animation\LVCR - Delay Start Time Action = 0.000000
+Responses\Response[0001]\Animation\QUAL - Use Dialogue Animation = 
+Responses\Response[0001]\Animation\STRV - Animation Subgraph = $(Subgraph)\relaxed_lib_irritated_l02.af
+Responses\Response[0001]\Animation\VCLR - Anim Body Archetype = NULL - Null Reference [00000000]
+Responses\Response[0001]\Animation\XNAM - Marker = 
+Responses\Response[0001]\NAM1 - Response Text = When you're on a job, you do exactly what I say, no questions asked.
+Responses\Response[0001]\NAM2 - Script Notes = 
+Responses\Response[0001]\NAM3 - Edits = 
+Responses\Response[0001]\NAM4 - Alternate LIP Text = 
+Responses\Response[0001]\NAM9 - Text Hash = 60 35 13 8E F9 AF D7 01
+Responses\Response[0001]\TRDA - Response Data\Emotion = @REF KYWD:Starfield.esm:00029A41 AnimFaceArchetypeSerious
+Responses\Response[0001]\TRDA - Response Data\Emotion Out = 5.566667
+Responses\Response[0001]\TRDA - Response Data\WEM File = 0017F885
+Topic = @REF DIAL:Starfield.esm:0024EB5B 
+@@WANTED KEY=0024F993 FOUND=1 FILE=Starfield.esm EDID=
+Conditions\Condition[0000]\CTDA - CTDA\Comparison Value = 0.000000
+Conditions\Condition[0000]\CTDA - CTDA\Function = GetStageDone
+Conditions\Condition[0000]\CTDA - CTDA\Parameter #1 = @REF QUST:Starfield.esm:0024FB39 RIR06
+Conditions\Condition[0000]\CTDA - CTDA\Parameter #2 = 250 Operative Speech Challenge: Pass
+Conditions\Condition[0000]\CTDA - CTDA\Parameter #3 = -1
+Conditions\Condition[0000]\CTDA - CTDA\Reference = 0
+Conditions\Condition[0000]\CTDA - CTDA\Run On = Subject
+Conditions\Condition[0000]\CTDA - CTDA\Type = 10000000
+Conditions\Condition[0000]\CTDA - CTDA\Unused = 00 00
+Conditions\Condition[0000]\CTDA - CTDA\Unused = 00 00 00
+Conditions\Condition[0001]\CTDA - CTDA\Comparison Value = 0.000000
+Conditions\Condition[0001]\CTDA - CTDA\Function = GetStageDone
+Conditions\Condition[0001]\CTDA - CTDA\Parameter #1 = @REF QUST:Starfield.esm:0024FB39 RIR06
+Conditions\Condition[0001]\CTDA - CTDA\Parameter #2 = 260 Operative Speech Challenge: Fail
+Conditions\Condition[0001]\CTDA - CTDA\Parameter #3 = -1
+Conditions\Condition[0001]\CTDA - CTDA\Reference = 0
+Conditions\Condition[0001]\CTDA - CTDA\Run On = Subject
+Conditions\Condition[0001]\CTDA - CTDA\Type = 10000000
+Conditions\Condition[0001]\CTDA - CTDA\Unused = 00 00
+Conditions\Condition[0001]\CTDA - CTDA\Unused = 00 00 00
+ENAM - Response flags\Flags = 0000000000000000000000000000000000000000000000000000000000000000
+ENAM - Response flags\Reset Hours = 0.00
+INAM - Subtitle Priority = Normal
+NAM0 - Start Scene Phase = 
+Responses\Response\NAM1 - Response Text = I'm letting you live. Be reasonable.
+Responses\Response\NAM2 - Script Notes = 
+Responses\Response\NAM3 - Edits = 
+Responses\Response\NAM4 - Alternate LIP Text = 
+Responses\Response\NAM9 - Text Hash = 10 A7 1A 2E A4 60 D6 01
+Responses\Response\TRDA - Response Data\Emotion = FFFF - None Reference [FFFFFFFF]
+Responses\Response\TRDA - Response Data\Emotion Out = 0.000000
+Responses\Response\TRDA - Response Data\WEM File = 00B48E14
+Topic = @REF DIAL:Starfield.esm:0024F9CB 
+@@WANTED KEY=0028B75F FOUND=1 FILE=Starfield.esm EDID=
+ENAM - Response flags\Flags\Random = 1
+ENAM - Response flags\Reset Hours = 0.00
+GNAM - INFO group = @REF INFO:Starfield.esm:002955F1 
+INAM - Subtitle Priority = Normal
+NAM0 - Start Scene Phase = 
+Responses\Response\NAM1 - Response Text = I'm not here to start a fight.
+Responses\Response\NAM2 - Script Notes = 
+Responses\Response\NAM3 - Edits = 
+Responses\Response\NAM4 - Alternate LIP Text = 
+Responses\Response\NAM9 - Text Hash = E0 36 BC 71 B8 37 D8 01
+Responses\Response\TRDA - Response Data\Emotion = @REF KYWD:Starfield.esm:000FA84C AnimFaceArchetypeConcerned
+Responses\Response\TRDA - Response Data\Emotion Out = 9.700001
+Responses\Response\TRDA - Response Data\WEM File = 00D52D27
+Responses\Response\Unknown\TROT - Unknown[0000]\Emotion Out = 3.233334
+Responses\Response\Unknown\TROT - Unknown[0000]\Voice Type = @REF VTYP:Starfield.esm:0026FDB8 MarineMale02
+Responses\Response\Unknown\TROT - Unknown[0001]\Emotion Out = 3.233334
+Responses\Response\Unknown\TROT - Unknown[0001]\Voice Type = @REF VTYP:Starfield.esm:0026FDB9 MarineMale01
+Topic = @REF DIAL:Starfield.esm:0029560D 
+@@FILE NAME=Starfield.esm INFOS=126347 DNAM=4295 DNAM_NORESP=4295 DNAM_WITHRESP=0 TROI=0 TROI_SAMEWEM=0 TROI_OTHERWEM=0
+@@DNAM INFO=00000AD1 EDID= RESP=0 TARGET=INFO:Starfield.esm:00022CEC MQ202SharedInfo01 TARGETRESP=1 WEMS= TARGETWEMS=006730D5
+@@DNAM INFO=00000B5E EDID= RESP=0 TARGET=INFO:Starfield.esm:0028BFB0 DialogueGenericScumSharedInfo01 TARGETRESP=1 WEMS= TARGETWEMS=002EB933
+@@DNAM INFO=00000B8D EDID= RESP=0 TARGET=INFO:Starfield.esm:0006652F DialogueUCVigilance_MarineShared01 TARGETRESP=1 WEMS= TARGETWEMS=00ECC1D8
+@@DNAM INFO=00001195 EDID= RESP=0 TARGET=INFO:Starfield.esm:001A548B DialogueGenericPiracyShipsSharedInfo14 TARGETRESP=1 WEMS= TARGETWEMS=00E46EB9
+@@DNAM INFO=00001196 EDID= RESP=0 TARGET=INFO:Starfield.esm:001A548A DialogueGenericPiracyShipsSharedInfo15 TARGETRESP=1 WEMS= TARGETWEMS=00BC9327
+@@DNAM INFO=00001741 EDID= RESP=0 TARGET=INFO:Starfield.esm:0013D686 CF03SharedInfo01 TARGETRESP=1 WEMS= TARGETWEMS=002A3C67
+@@DNAM INFO=000018FC EDID= RESP=0 TARGET=INFO:Starfield.esm:00320D20 BQ01_BarrettSharedInfo01 TARGETRESP=1 WEMS= TARGETWEMS=008C5F74
+@@DNAM INFO=000018FD EDID= RESP=0 TARGET=INFO:Starfield.esm:00320D20 BQ01_BarrettSharedInfo01 TARGETRESP=1 WEMS= TARGETWEMS=008C5F74
+@@DNAM INFO=00001DE7 EDID= RESP=0 TARGET=INFO:Starfield.esm:000241E9 UC09SharedInfo30 TARGETRESP=1 WEMS= TARGETWEMS=0071181B
+@@DNAM INFO=00001DF9 EDID= RESP=0 TARGET=INFO:Starfield.esm:000241E9 UC09SharedInfo30 TARGETRESP=1 WEMS= TARGETWEMS=0071181B
+@@DNAM INFO=0000261F EDID= RESP=0 TARGET=INFO:Starfield.esm:001D21D9 LC044_ConfrontGreeting01 TARGETRESP=1 WEMS= TARGETWEMS=001CF979
+@@DNAM INFO=00002620 EDID= RESP=0 TARGET=INFO:Starfield.esm:001D21D8 LC044_ConfrontGreeting02 TARGETRESP=1 WEMS= TARGETWEMS=0054C7F5
+@@DNAM INFO=00002626 EDID= RESP=0 TARGET=INFO:Starfield.esm:001D21D7 LC044_ConfrontGreeting03 TARGETRESP=1 WEMS= TARGETWEMS=00AB4777
+@@DNAM INFO=000032F9 EDID= RESP=0 TARGET=INFO:Starfield.esm:00226568 MQ207C_Announcement_LockdownIsActive TARGETRESP=1 WEMS= TARGETWEMS=0015D560
+@@DNAM INFO=00003A10 EDID= RESP=0 TARGET=INFO:Starfield.esm:0004BD4B OE_AustinF_PredatorsAttackGuard_SharedInfo_LetsGo TARGETRESP=1 WEMS= TARGETWEMS=00FAB061
+@@DNAM INFO=00003A11 EDID= RESP=0 TARGET=INFO:Starfield.esm:0004BD4B OE_AustinF_PredatorsAttackGuard_SharedInfo_LetsGo TARGETRESP=1 WEMS= TARGETWEMS=00FAB061
+@@DNAM INFO=00003A14 EDID= RESP=0 TARGET=INFO:Starfield.esm:0004BD4B OE_AustinF_PredatorsAttackGuard_SharedInfo_LetsGo TARGETRESP=1 WEMS= TARGETWEMS=00FAB061
+@@DNAM INFO=00003ED4 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABFC OE_SharedInfos_Hellos_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=00003F5E EDID= RESP=0 TARGET=INFO:Starfield.esm:001B1C43 COM_Companion_Barrett_SharedInfo_CeremonyBreakup_Response04altEllie TARGETRESP=1 WEMS= TARGETWEMS=001E4851
+@@DNAM INFO=00003F5F EDID= RESP=0 TARGET=INFO:Starfield.esm:001B1C42 COM_Companion_Barrett_SharedInfo_CeremonyBreakup_Response04alt TARGETRESP=1 WEMS= TARGETWEMS=00E33EEC
+@@DNAM INFO=00003F79 EDID= RESP=0 TARGET=INFO:Starfield.esm:00170C00 RI06_Sean_Stealing01 TARGETRESP=1 WEMS= TARGETWEMS=00DD2BB9
+@@DNAM INFO=00003F7A EDID= RESP=0 TARGET=INFO:Starfield.esm:00170BFF RI06_DrLane_Stealing01 TARGETRESP=1 WEMS= TARGETWEMS=0067CE79
+@@DNAM INFO=00003F7B EDID= RESP=0 TARGET=INFO:Starfield.esm:00170C00 RI06_Sean_Stealing01 TARGETRESP=1 WEMS= TARGETWEMS=00DD2BB9
+@@DNAM INFO=00003F7C EDID= RESP=0 TARGET=INFO:Starfield.esm:00170BFF RI06_DrLane_Stealing01 TARGETRESP=1 WEMS= TARGETWEMS=0067CE79
+@@DNAM INFO=00003F7E EDID= RESP=0 TARGET=INFO:Starfield.esm:00170BF4 RI06_Sean_Trespass01 TARGETRESP=1 WEMS= TARGETWEMS=006C0929
+@@DNAM INFO=00003F7F EDID= RESP=0 TARGET=INFO:Starfield.esm:00170BF5 RI06_Sean_Trespass02 TARGETRESP=1 WEMS= TARGETWEMS=0025ED76
+@@DNAM INFO=000040BD EDID= RESP=0 TARGET=INFO:Starfield.esm:00022CEC MQ202SharedInfo01 TARGETRESP=1 WEMS= TARGETWEMS=006730D5
+@@DNAM INFO=000041C4 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010AC00 OE_SharedInfos_Hellos_Injured_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=000041C5 EDID= RESP=0 TARGET=INFO:Starfield.esm:00170BF3 RI06_Sean_Trespass03 TARGETRESP=1 WEMS= TARGETWEMS=00C572EC
+@@DNAM INFO=000041C7 EDID= RESP=0 TARGET=INFO:Starfield.esm:00170BEF RI06_DrLane_Trespass01 TARGETRESP=1 WEMS= TARGETWEMS=00766A9A
+@@DNAM INFO=00004253 EDID= RESP=0 TARGET=INFO:Starfield.esm:00019381 BE_KT04_Shared05 TARGETRESP=1 WEMS= TARGETWEMS=008501EB
+@@DNAM INFO=00004254 EDID= RESP=0 TARGET=INFO:Starfield.esm:00019381 BE_KT04_Shared05 TARGETRESP=1 WEMS= TARGETWEMS=008501EB
+@@DNAM INFO=00004255 EDID= RESP=0 TARGET=INFO:Starfield.esm:0001B400 BE_KT04_Shared02 TARGETRESP=1 WEMS= TARGETWEMS=0015F07B
+@@DNAM INFO=00004256 EDID= RESP=0 TARGET=INFO:Starfield.esm:00019381 BE_KT04_Shared05 TARGETRESP=1 WEMS= TARGETWEMS=008501EB
+@@DNAM INFO=00004257 EDID= RESP=0 TARGET=INFO:Starfield.esm:00019381 BE_KT04_Shared05 TARGETRESP=1 WEMS= TARGETWEMS=008501EB
+@@DNAM INFO=0000425C EDID= RESP=0 TARGET=INFO:Starfield.esm:000C9094 FFCydoniaZ05_Shared01 TARGETRESP=1 WEMS= TARGETWEMS=00E8F107
+@@DNAM INFO=00004A8A EDID= RESP=0 TARGET=INFO:Starfield.esm:00170BF1 RI06_DrLane_Trespass02 TARGETRESP=1 WEMS= TARGETWEMS=00472B60
+@@DNAM INFO=00004AA2 EDID= RESP=0 TARGET=INFO:Starfield.esm:00170BF0 RI06_DrLane_Trespass03 TARGETRESP=1 WEMS= TARGETWEMS=0001BCA4
+@@DNAM INFO=00004AA4 EDID= RESP=0 TARGET=INFO:Starfield.esm:00170BF4 RI06_Sean_Trespass01 TARGETRESP=1 WEMS= TARGETWEMS=006C0929
+@@DNAM INFO=00004AB0 EDID= RESP=0 TARGET=INFO:Starfield.esm:00170BF5 RI06_Sean_Trespass02 TARGETRESP=1 WEMS= TARGETWEMS=0025ED76
+@@WANTED KEY=FD000E0A FOUND=1 FILE=SFBGS003.esm EDID=
+ENAM - Response flags\Flags = 0000000000000000000000000000000000000000000000000000000000000000
+ENAM - Response flags\Reset Hours = 0.00
+INAM - Subtitle Priority = Normal
+INTV - Unknown = 07 00 00 00
+NAM0 - Start Scene Phase = Questions01
+Responses\Response[0000]\Animation\ATAC - Action = NULL - Null Reference [00000000]
+Responses\Response[0000]\Animation\BNAM - NPC Anim = @REF IDLE:Starfield.esm:002C02F2 Lib_Anims
+Responses\Response[0000]\Animation\FLAV - Anim Flavor = NULL - Null Reference [00000000]
+Responses\Response[0000]\Animation\FLMV - Anim Face Archetype = NULL - Null Reference [00000000]
+Responses\Response[0000]\Animation\LVCR - Delay Start Time Action = 0.000000
+Responses\Response[0000]\Animation\QUAL - Use Dialogue Animation = 
+Responses\Response[0000]\Animation\STRV - Animation Subgraph = $(Subgraph)\Relaxed_Lib_FriendlyNo_M01.af
+Responses\Response[0000]\Animation\VCLR - Anim Body Archetype = NULL - Null Reference [00000000]
+Responses\Response[0000]\Animation\XNAM - Marker = 
+Responses\Response[0000]\NAM1 - Response Text = You don't. Nor do we need you, specifically.
+Responses\Response[0000]\NAM2 - Script Notes = Very matter-of-fact
+Responses\Response[0000]\NAM3 - Edits = 
+Responses\Response[0000]\NAM4 - Alternate LIP Text = 
+Responses\Response[0000]\NAM9 - Text Hash = 60 B5 FD 08 4A 22 DA 01
+Responses\Response[0000]\TRDA - Response Data\Emotion = FFFF - None Reference [FFFFFFFF]
+Responses\Response[0000]\TRDA - Response Data\Emotion Out = -1.000000
+Responses\Response[0000]\TRDA - Response Data\WEM File = FD087CF6
+Responses\Response[0001]\NAM1 - Response Text = Our partnership can be mutually beneficial. You would have access to valuable bounties you might otherwise not.
+Responses\Response[0001]\NAM2 - Script Notes = 
+Responses\Response[0001]\NAM3 - Edits = 
+Responses\Response[0001]\NAM4 - Alternate LIP Text = 
+Responses\Response[0001]\NAM9 - Text Hash = 20 D7 CE CD 4A 22 DA 01
+Responses\Response[0001]\TRDA - Response Data\Emotion = FFFF - None Reference [FFFFFFFF]
+Responses\Response[0001]\TRDA - Response Data\Emotion Out = -1.000000
+Responses\Response[0001]\TRDA - Response Data\WEM File = FD83CE7A
+Responses\Response[0002]\NAM1 - Response Text = In turn, your skills will be useful to us as we seek to retrieve our most elusive quarries.
+Responses\Response[0002]\NAM2 - Script Notes = 
+Responses\Response[0002]\NAM3 - Edits = 
+Responses\Response[0002]\NAM4 - Alternate LIP Text = 
+Responses\Response[0002]\NAM9 - Text Hash = 20 3E E4 5B 4A 22 DA 01
+Responses\Response[0002]\TRDA - Response Data\Emotion = FFFF - None Reference [FFFFFFFF]
+Responses\Response[0002]\TRDA - Response Data\Emotion Out = -1.000000
+Responses\Response[0002]\TRDA - Response Data\WEM File = FDA6250D
+Topic = @REF DIAL:SFBGS003.esm:FD000D8C 
+TSCE - Start Scene = @REF SCEN:SFBGS003.esm:FD000EA5 DialogueTAHQ_AgentNo1_Greeting
+@@WANTED KEY=FD000E4F FOUND=1 FILE=SFBGS003.esm EDID=
+ENAM - Response flags\Flags\Random = 1
+ENAM - Response flags\Reset Hours = 0.00
+GNAM - INFO group = @REF INFO:SFBGS003.esm:FD000E4C TAHQ_Goodbye_Inevitable
+INAM - Subtitle Priority = Normal
+NAM0 - Start Scene Phase = 
+Responses\Response\Animation\ATAC - Action = NULL - Null Reference [00000000]
+Responses\Response\Animation\BNAM - NPC Anim = @REF IDLE:Starfield.esm:002C02F2 Lib_Anims
+Responses\Response\Animation\FLAV - Anim Flavor = NULL - Null Reference [00000000]
+Responses\Response\Animation\FLMV - Anim Face Archetype = NULL - Null Reference [00000000]
+Responses\Response\Animation\LVCR - Delay Start Time Action = 0.000000
+Responses\Response\Animation\QUAL - Use Dialogue Animation = 
+Responses\Response\Animation\STRV - Animation Subgraph = $(Subgraph)\Relaxed_Lib_Yes_L04.af
+Responses\Response\Animation\VCLR - Anim Body Archetype = NULL - Null Reference [00000000]
+Responses\Response\Animation\XNAM - Marker = 
+Responses\Response\NAM1 - Response Text = Until we speak again.
+Responses\Response\NAM2 - Script Notes = 
+Responses\Response\NAM3 - Edits = 
+Responses\Response\NAM4 - Alternate LIP Text = 
+Responses\Response\NAM9 - Text Hash = A0 08 10 50 F0 1B DA 01
+Responses\Response\TRDA - Response Data\Emotion = @REF KYWD:Starfield.esm:00029A41 AnimFaceArchetypeSerious
+Responses\Response\TRDA - Response Data\Emotion Out = 6.033334
+Responses\Response\TRDA - Response Data\WEM File = FD31C914
+Topic = @REF DIAL:SFBGS003.esm:FD000DA8 
+@@WANTED KEY=FD00E29B FOUND=1 FILE=SFBGS003.esm EDID=
+ENAM - Response flags\Flags = 0000000000000000000000000000000000000000000000000000000000000000
+ENAM - Response flags\Reset Hours = 0.00
+INAM - Subtitle Priority = Normal
+INTV - Unknown = 01 00 00 00
+NAM0 - Start Scene Phase = Questions01
+Responses\Response\Animation\ATAC - Action = NULL - Null Reference [00000000]
+Responses\Response\Animation\BNAM - NPC Anim = @REF IDLE:Starfield.esm:002C02F2 Lib_Anims
+Responses\Response\Animation\FLAV - Anim Flavor = NULL - Null Reference [00000000]
+Responses\Response\Animation\FLMV - Anim Face Archetype = NULL - Null Reference [00000000]
+Responses\Response\Animation\LVCR - Delay Start Time Action = 0.000000
+Responses\Response\Animation\QUAL - Use Dialogue Animation = 
+Responses\Response\Animation\STRV - Animation Subgraph = $(Subgraph)\relaxed_lib_deepbreaths_l03_lhonhip.af
+Responses\Response\Animation\VCLR - Anim Body Archetype = NULL - Null Reference [00000000]
+Responses\Response\Animation\XNAM - Marker = 
+Responses\Response\NAM1 - Response Text = Then don't come. Or, come when you are ready. No one's forcing you to do anything.
+Responses\Response\NAM2 - Script Notes = 
+Responses\Response\NAM3 - Edits = 
+Responses\Response\NAM4 - Alternate LIP Text = 
+Responses\Response\NAM9 - Text Hash = F0 FA 28 4D A8 74 DA 01
+Responses\Response\TRDA - Response Data\Emotion = FFFF - None Reference [FFFFFFFF]
+Responses\Response\TRDA - Response Data\Emotion Out = 6.233334
+Responses\Response\TRDA - Response Data\WEM File = FD547519
+Topic = @REF DIAL:SFBGS003.esm:FD00E25D 
+TSCE - Start Scene = @REF SCEN:SFBGS003.esm:FD000099 SFBGS003_MiscPointer_Inevitable_Greeting02
+@@WANTED KEY=FD00E2DB FOUND=1 FILE=SFBGS003.esm EDID=
+Conditions\Condition\CTDA - CTDA\Comparison Value = 1.000000
+Conditions\Condition\CTDA - CTDA\Function = GetQuestCompleted
+Conditions\Condition\CTDA - CTDA\Parameter #1 = @REF QUST:SFBGS003.esm:FD000CF2 SFBGS003_MiscPointer
+Conditions\Condition\CTDA - CTDA\Parameter #2 = 00 00 00 00
+Conditions\Condition\CTDA - CTDA\Parameter #3 = -1
+Conditions\Condition\CTDA - CTDA\Reference = 0
+Conditions\Condition\CTDA - CTDA\Run On = Subject
+Conditions\Condition\CTDA - CTDA\Type = 10000000
+Conditions\Condition\CTDA - CTDA\Unused = 00 00
+Conditions\Condition\CTDA - CTDA\Unused = 00 00 00
+ENAM - Response flags\Flags\Random = 1
+ENAM - Response flags\Reset Hours = 0.00
+GNAM - INFO group = @REF INFO:SFBGS003.esm:FD000E68 TAHQ_Hello_Inevitable
+INAM - Subtitle Priority = Normal
+NAM0 - Start Scene Phase = 
+Responses\Response\NAM1 - Response Text = Good to see you again.
+Responses\Response\NAM2 - Script Notes = 
+Responses\Response\NAM3 - Edits = 
+Responses\Response\NAM4 - Alternate LIP Text = 
+Responses\Response\NAM9 - Text Hash = 10 54 2F 85 17 6C DA 01
+Responses\Response\TRDA - Response Data\Emotion = @REF KYWD:Starfield.esm:00029A41 AnimFaceArchetypeSerious
+Responses\Response\TRDA - Response Data\Emotion Out = 4.933333
+Responses\Response\TRDA - Response Data\WEM File = FD54AF04
+Topic = @REF DIAL:SFBGS003.esm:FD000DA7 
+@@FILE NAME=SFBGS003.esm INFOS=3029 DNAM=1048 DNAM_NORESP=1048 DNAM_WITHRESP=0 TROI=0 TROI_SAMEWEM=0 TROI_OTHERWEM=0
+@@DNAM INFO=FD000F47 EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD0055B8 SFBGS003_SharedInfo_Player_Goodbye_00 TARGETRESP=1 WEMS= TARGETWEMS=FD6631C3
+@@DNAM INFO=FD000F6D EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD00F5D0 SFBGS003_SharedInfo_Player_Goodbye_02 TARGETRESP=1 WEMS= TARGETWEMS=FD549F5D
+@@DNAM INFO=FD00441B EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD0055B8 SFBGS003_SharedInfo_Player_Goodbye_00 TARGETRESP=1 WEMS= TARGETWEMS=FD6631C3
+@@DNAM INFO=FD00441C EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABF4 OE_SharedInfos_Goodbyes_Friendly_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD00441D EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABEC OE_SharedInfos_Goodbyes_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD004421 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABF4 OE_SharedInfos_Goodbyes_Friendly_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD004423 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABEC OE_SharedInfos_Goodbyes_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD004424 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABF4 OE_SharedInfos_Goodbyes_Friendly_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD004425 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABEC OE_SharedInfos_Goodbyes_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD004427 EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD00F5D0 SFBGS003_SharedInfo_Player_Goodbye_02 TARGETRESP=1 WEMS= TARGETWEMS=FD549F5D
+@@DNAM INFO=FD00442A EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABF4 OE_SharedInfos_Goodbyes_Friendly_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD00442B EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABEC OE_SharedInfos_Goodbyes_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD004435 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABF4 OE_SharedInfos_Goodbyes_Friendly_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD004436 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABEC OE_SharedInfos_Goodbyes_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD00443C EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD00B9C2 SFBGS003_ScannerBounty_Player_Surrender_04 TARGETRESP=1 WEMS= TARGETWEMS=FD02DFE6
+@@DNAM INFO=FD00443D EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABF4 OE_SharedInfos_Goodbyes_Friendly_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD00443E EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABEC OE_SharedInfos_Goodbyes_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD00443F EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD00B9C1 SFBGS003_ScannerBounty_Player_Surrender_03 TARGETRESP=1 WEMS= TARGETWEMS=FD3FCD08
+@@DNAM INFO=FD004440 EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD00B9C0 SFBGS003_ScannerBounty_Player_Surrender_02 TARGETRESP=1 WEMS= TARGETWEMS=FD95249B
+@@DNAM INFO=FD004442 EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD00B9BF SFBGS003_ScannerBounty_Player_Surrender_01 TARGETRESP=1 WEMS= TARGETWEMS=FD349F7B
+@@DNAM INFO=FD004443 EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD00B9BE SFBGS003_ScannerBounty_Player_Surrender_00 TARGETRESP=1 WEMS= TARGETWEMS=FDDAECF4
+@@DNAM INFO=FD004445 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABF4 OE_SharedInfos_Goodbyes_Friendly_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD004446 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABEC OE_SharedInfos_Goodbyes_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD00444D EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABF4 OE_SharedInfos_Goodbyes_Friendly_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD00444E EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABEC OE_SharedInfos_Goodbyes_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD005402 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABF4 OE_SharedInfos_Goodbyes_Friendly_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD005403 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABEC OE_SharedInfos_Goodbyes_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD005404 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABF4 OE_SharedInfos_Goodbyes_Friendly_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD005405 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABEC OE_SharedInfos_Goodbyes_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD005408 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABF4 OE_SharedInfos_Goodbyes_Friendly_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD005409 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABEC OE_SharedInfos_Goodbyes_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD005414 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABF4 OE_SharedInfos_Goodbyes_Friendly_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD005415 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABEC OE_SharedInfos_Goodbyes_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD005417 EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD00F5D3 SFBGS003_SharedInfo_Player_Bribe_02 TARGETRESP=1 WEMS= TARGETWEMS=FDF3B19E
+@@DNAM INFO=FD00541E EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD00F5D2 SFBGS003_SharedInfo_Player_Bribe_01 TARGETRESP=1 WEMS= TARGETWEMS=FDB3E2EE
+@@DNAM INFO=FD005427 EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD00F5D3 SFBGS003_SharedInfo_Player_Bribe_02 TARGETRESP=1 WEMS= TARGETWEMS=FDF3B19E
+@@DNAM INFO=FD005428 EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD00F5D2 SFBGS003_SharedInfo_Player_Bribe_01 TARGETRESP=1 WEMS= TARGETWEMS=FDB3E2EE
+@@DNAM INFO=FD005431 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABF4 OE_SharedInfos_Goodbyes_Friendly_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD005432 EDID= RESP=0 TARGET=INFO:Starfield.esm:0010ABEC OE_SharedInfos_Goodbyes_Neutral_InfoGroup TARGETRESP=0 WEMS= TARGETWEMS=
+@@DNAM INFO=FD006687 EDID= RESP=0 TARGET=INFO:SFBGS003.esm:FD00BA14 SFBGS003_Bounty_SC_SharedInfo_00_Regret TARGETRESP=1 WEMS= TARGETWEMS=FD4A1A51
+SKTR_WP023_SHAREDINFO_END files=2

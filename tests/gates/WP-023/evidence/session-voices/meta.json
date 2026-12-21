@@ -1,0 +1,42 @@
+{
+ "cell": "NewAtlantisSpaceport",
+ "exit": 0,
+ "format": "sktr-wp023-session/2",
+ "mode": 1,
+ "plugin_mode": {
+  "built_value": 7.0,
+  "deployed_sha256": "6cfe84078b02c22d0c3f4369c45f2b667120aff8007a13efaf647eec27a0a825",
+  "global": "SkTr_P023_G_Mode",
+  "restored": true,
+  "restored_sha256": "6cfe84078b02c22d0c3f4369c45f2b667120aff8007a13efaf647eec27a0a825",
+  "session_sha256": "fc70d9b2e93665fcbdcfe024dc151a9ed1a1851a05d9781ec2b4e9a56177374b",
+  "session_value": 1.0
+ },
+ "recorded_utc": "2026-12-17T23:57:54Z",
+ "recording": {
+  "error": null,
+  "sha256": "7c41d3fb95302f39018804175edc91c1809f837c48356b77d0fc5e5162268cdf",
+  "started_local": "2026-12-17 17:54:59.452258",
+  "wav": "E:\\SFVoiceWork\\WP023\\sessions\\voices.wav"
+ },
+ "shots": [
+  {
+   "exit": 1,
+   "name": "L-Mags_a1-splice-0",
+   "out": "ERROR: no screenshot: printwindow: capture failed: NO_MAIN_WINDOW"
+  },
+  {
+   "exit": 1,
+   "name": "L-Brask_k1-splice-1",
+   "out": "ERROR: no screenshot: printwindow: capture failed: NO_MAIN_WINDOW"
+  },
+  {
+   "exit": 1,
+   "name": "L-Patience_e5-splice-2",
+   "out": "ERROR: no screenshot: printwindow: capture failed: NO_MAIN_WINDOW"
+  }
+ ],
+ "shots_dir": "E:\\SFVoiceWork\\WP023\\sessions\\shots-voices",
+ "shots_status": "stopped after 3 failed captures in a row (last exit 1: ERROR: no screenshot: printwindow: capture failed: NO_MAIN_WINDOW)",
+ "tag": "voices"
+}

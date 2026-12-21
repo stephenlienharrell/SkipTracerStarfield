@@ -1,0 +1,31 @@
+n,line_key,variant,voice_type,wem_file,source,lip,note
+1,Mags_a1,splice,crimsonfleetfemale01,00230101,master:Mags_a1,ck,WAV master -> WwiseConsole
+2,Brask_k1,splice,crimsonfleetmale01,00230201,master:Brask_k1,ck,WAV master -> WwiseConsole
+3,Patience_e5,splice,genericfemale10,00230301,master:Patience_e5,ck,WAV master -> WwiseConsole
+4,Pell_p3,splice,marinemale01,00230401,master:Pell_p3,ck,WAV master -> WwiseConsole
+5,Harrow_p5,splice,eclipticfemale01,00230501,master:Harrow_p5,ck,WAV master -> WwiseConsole
+6,Merriday_k1,splice,genericmale03,00230601,master:Merriday_k1,ck,WAV master -> WwiseConsole
+7,Brask_t5,splice,crimsonfleetmale01,00230701,master:Brask_t5,ck,WAV master -> WwiseConsole
+8,Mags_h1,splice,crimsonfleetfemale01,00230801,master:Mags_h1.comms,ck,WAV master -> WwiseConsole; filter comms
+9,Plumb_s4,splice,genericmale02,00230901,master:Plumb_s4.comms,ck,WAV master -> WwiseConsole; filter comms
+10,Brask_s1,splice,crimsonfleetmale01,00230a01,master:Brask_s1.PA,ck,WAV master -> WwiseConsole; filter PA
+11,Marrick_m2,splice,genericmalerough,00230b01,master:Marrick_m2.helmet,ck,WAV master -> WwiseConsole; filter helmet
+12,AgentNo1_a16,trim,sfbgs003_npcxagentno1,00230c01,master:AgentNo1_a16,ck,WAV master -> WwiseConsole
+13,Delgado_d10,bytecopy,npcmdelgado,00230d01,bytecopy:sound\voice\starfield.esm\npcmdelgado\0017f885.wem,vanilla-renamed,"vanilla .wem and .ffxanim copied under our number, no re-encode"
+13,Delgado_d10,ref-troi,npcmdelgado,0017f885,none,none,reference variant: no file of ours (the vanilla file must play)
+13,Delgado_d10,ref-dnam,npcmdelgado,00230d03,none,none,reference variant: no file of ours (the vanilla file must play)
+13,Delgado_d10,ctl-nopath,npcmdelgado,0017f885,none,none,control: vanilla WEM number without TROI or DNAM: expect silence (FH-8a)
+14,Harrow_p2,ref-dnam,eclipticfemale01,00230e02,none,none,reference variant: no file of ours (the vanilla file must play)
+14,Harrow_p2,ref-troi,eclipticfemale01,00d52d27,none,none,reference variant: no file of ours (the vanilla file must play)
+14,Harrow_p2,bytecopy,eclipticfemale01,00230e04,bytecopy:sound\voice\starfield.esm\eclipticfemale01\00d52d27.wem,vanilla-renamed,"vanilla .wem and .ffxanim copied under our number, no re-encode"
+15,PLAYER_Harrow_p6,player-bytecopy,playervoicefemale01,00230f01,bytecopy:sound\voice\starfield.esm\playervoicefemale01\00b48e14.wem,vanilla-renamed,"vanilla .wem and .ffxanim copied under our number, no re-encode"
+15,PLAYER_Harrow_p6,player-bytecopy,playervoicemale01,00230f01,bytecopy:sound\voice\starfield.esm\playervoicemale01\00b48e14.wem,vanilla-renamed,"vanilla .wem and .ffxanim copied under our number, no re-encode"
+15,PLAYER_Harrow_p6,player-ref-dnam,playervoicefemale01,00230f02,none,none,reference variant: no file of ours (the vanilla file must play)
+15,PLAYER_Harrow_p6,player-ref-dnam,playervoicemale01,00230f02,none,none,reference variant: no file of ours (the vanilla file must play)
+16,Inevitable_i1,filtered,sfbgs003_npcfinevitable,00231001,master:Inevitable_i1.comms,vanilla-renamed,WAV master -> WwiseConsole; filter comms
+16,Inevitable_i1,ref-dnam,sfbgs003_npcfinevitable,00231002,none,none,reference variant: no file of ours (the vanilla file must play)
+16,Inevitable_i1,ref-troi,sfbgs003_npcfinevitable,0054af04,none,none,reference variant: no file of ours (the vanilla file must play)
+16,Inevitable_i1,bytecopy,sfbgs003_npcfinevitable,00231004,bytecopy:sound\voice\sfbgs003.esm\sfbgs003_npcfinevitable\0054af04.wem,vanilla-renamed,"vanilla .wem and .ffxanim copied under our number, no re-encode"
+17,Inevitable_i2,filtered,sfbgs003_npcfinevitable,00231101,master:Inevitable_i2.comms,vanilla-renamed,WAV master -> WwiseConsole; filter comms
+18,Inevitable_i3,filtered,sfbgs003_npcfinevitable,00231201,master:Inevitable_i3.comms,vanilla-renamed,WAV master -> WwiseConsole; filter comms
+99,LIPFAIL_control,lipfail,crimsonfleetmale01,00239901,lipfail-wav,ck-fail-expected,"lip-run positive control: an empty WAV; its lip must be flat (the size floor of a failed lip); never played, never converted"

@@ -1,0 +1,44 @@
+{
+ "format": "sktr-wp023-filters/1",
+ "note": "The three named filter chains for G-38 (comms, PA, helmet), baked into the audio (no engine-side comms filter was found in any source: MASTER-PLAN WP-023, story/dialogue/README.md 'Staging and speaker model'). Plain DSP only: RBJ biquads, tanh drive, fixed delay taps, seeded white noise (wp023_dsp.apply_chain). No machine-learning tool touches the audio (D25). v1 values are a starting point for Stephen's approval on the three sample lines (selection.json filterSamples); a change he asks for is a new version here (v2 ...), never an edit of an approved version.",
+ "chains": {
+  "comms": {
+   "name": "SkTr-Comms-v1",
+   "intent": "ship-to-ship or suit radio: telephone band, a little grit, a faint carrier hiss",
+   "tail_ms": 60,
+   "steps": [
+    {"type": "highpass", "f": 320, "order": 2},
+    {"type": "lowpass", "f": 3400, "order": 2},
+    {"type": "peak", "f": 1800, "q": 1.0, "gain_db": 4.0},
+    {"type": "drive", "amount": 2.2},
+    {"type": "noise", "db": -44, "highpass": 400, "lowpass": 3200, "seed": 23}
+   ],
+   "out_peak_db": -1.0
+  },
+  "PA": {
+   "name": "SkTr-PA-v1",
+   "intent": "station public address: wider band than comms, horn-like mid lift, short hall slap",
+   "tail_ms": 320,
+   "steps": [
+    {"type": "highpass", "f": 220, "order": 2},
+    {"type": "lowpass", "f": 5200, "order": 2},
+    {"type": "peak", "f": 2500, "q": 0.9, "gain_db": 3.0},
+    {"type": "drive", "amount": 1.5},
+    {"type": "echo", "taps": [[95, -12], [180, -17], [290, -23]]}
+   ],
+   "out_peak_db": -1.0
+  },
+  "helmet": {
+   "name": "SkTr-Helmet-v1",
+   "intent": "sealed helmet, heard from outside: muffled top end, boxy low mids, very short reflections",
+   "tail_ms": 30,
+   "steps": [
+    {"type": "highpass", "f": 120, "order": 1},
+    {"type": "lowpass", "f": 4200, "order": 2},
+    {"type": "peak", "f": 900, "q": 1.2, "gain_db": 5.0},
+    {"type": "echo", "taps": [[3, -10], [7, -14]]}
+   ],
+   "out_peak_db": -1.0
+  }
+ }
+}

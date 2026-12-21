@@ -1,0 +1,30 @@
+line_key,ref,text
+Mags_a1,story/dialogue/plumb-and-mags.md:168,| a1 | Mags | You're not crew yet. | [SPLICE] 3 cuts; one take only: crew | At the locked door. | in-person |
+Mags_a1,story/dialogue/plumb-and-mags.md:257,- **a1** You're not crew yet. -> [you're not]001D21D7#1 + [crew]001AC927#1 + [yet]00064003#1
+Brask_k1,story/dialogue/tally-brask.md:42,| k1 | Brask | Make yourself at home. | [SPLICE] 3 cuts | Through the bars. Calm take. | in-person |
+Brask_k1,story/dialogue/tally-brask.md:155,- **k1** Make yourself at home. -> [make]002CC9C4 + [yourself]0020640E + [at home]0008CBBC
+Patience_e5,story/dialogue/patience-varrick.md:115,| e5 | Patience | Take it. I'm done with this. | [SPLICE] 3 cuts | Break: she hands over the rifle and her codename (prop). 3 cuts. | in-person |
+Patience_e5,story/dialogue/patience-varrick.md:156,- **e5** Take it. I'm done with this. -> [take it]002CC02D + [i'm done]001F3AEE + [with this]0005ED06
+Pell_p3,story/dialogue/boss-hunters.md:209,| p3 | Pell | I don't want your credits. | [SPLICE] 3 cuts | Any buy-off attempt. | in-person |
+Pell_p3,story/dialogue/boss-hunters.md:239,- **p3** I don't want your credits. -> [i don't want]0028B75E#1 + [your]0038BC30#1 + [credits]0033DA20#1
+Harrow_p5,story/dialogue/boss-hunters.md:142,"| p5 | Harrow | Stand down. You're done. | [SPLICE] 2 cuts | Accepting, to her own crew: her contract is over. | in-person |"
+Harrow_p5,story/dialogue/boss-hunters.md:164,- **p5** Stand down. You're done. -> [stand down]00294952#1 + [you're done]0028B6EF#1
+Merriday_k1,story/dialogue/merriday.md:31,| k1 | Merriday | Nothing personal. | [SPLICE] 2 cuts; one take only: personal | Capture: through the bars. | in-person |
+Merriday_k1,story/dialogue/merriday.md:72,- **k1** Nothing personal. -> [nothing]00030F68#1 + [personal]00232230#1
+Brask_t5,story/dialogue/tally-brask.md:32,| t5 | Brask | You don't cross the Fleet without paying the price. | [SPLICE] 1 cut from 001BF9DA | Band 3. | in-person |
+Brask_t5,story/dialogue/tally-brask.md:154,- **t5** You don't cross the Fleet without paying the price. -> cut from 001BF9DA
+Mags_h1,story/dialogue/plumb-and-mags.md:159,"| h1 | Mags | Get in, get the cargo, get out. | [SPLICE] 4 cuts | **Comms only** (4 cuts). | comms |"
+Mags_h1,story/dialogue/plumb-and-mags.md:255,"- **h1** Get in, get the cargo, get out. -> [get in]001D222D#1 + [get the]00269BCD#1 + [cargo]0009C2B7#1 + [get out]00012FB2#1"
+Plumb_s4,story/dialogue/plumb-and-mags.md:20,"| s4 | Plumb | Dead pays faster. | [SPLICE] 3 cuts; one take only: pays | Comms. Half 2 (reuse the one ""pays"" take for both halves). | comms |"
+Plumb_s4,story/dialogue/plumb-and-mags.md:107,- **s4** Dead pays faster. -> [dead]001F3B4C#1 + [pays]00376E9C#1 + [faster]000A7297#1
+Brask_s1,story/dialogue/tally-brask.md:108,"| s1 | Brask | The last one made it this far. | [SPLICE] 3 cuts; one take only: far | PA. Replaces ""The last Tracker made it this far"" (""Tracker"" never recorded). | PA |"
+Brask_s1,story/dialogue/tally-brask.md:168,- **s1** The last one made it this far. -> [the last one]00012FAC + [made it]00254384 + [this far]00064E0D
+Marrick_m2,story/dialogue/marrick.md:20,"| m2 | Marrick | You're wearing her name. | [SPLICE] 4 cuts; one take only: wearing, name | Helmet filter required. His thesis line, fixed for D160 (was ""a dead man's name""; the Mantis before you was Doriane). | helmet |"
+Marrick_m2,story/dialogue/marrick.md:92,- **m2** You're wearing her name. -> [you're]00030E06#1 + [wearing]00199914#1 + [her]000F3F0E#1 + [name]00124535#1
+AgentNo1_a16,story/dialogue/vanilla-characters.md:32,"| a16 | Agent No. 1 | Our partnership can be mutually beneficial. | [TRIM FD000E0A r2] | F2: the offer. Response 2 of 3, last sentence dropped (""You would have access to valuable bounties...""). The terms slate carries the buyout and the truce. | in-person |"
+Delgado_d10,story/dialogue/vanilla-characters.md:136,"| d10 | Delgado | When you're on a job, you do exactly what I say, no questions asked. | [TRIM 0024EB0F r2] | The order; details on the slate. Response 2 of 2; response 1 (""If either of you want to fly with the Crimson Fleet..."") is not played. | in-person |"
+Harrow_p2,story/dialogue/boss-hunters.md:137,| p2 | Harrow | I'm not here to start a fight. | [WHOLE 0028B75F] | Buy-off refused (code): she never takes the mark's money. | in-person |
+PLAYER_Harrow_p6,story/dialogue/boss-hunters.md:139,| p6 | PLAYER | I'm letting you live. Be reasonable. | [PLAYER 0024F993] | Break (her final defeat). | in-person |
+Inevitable_i1,story/dialogue/vanilla-characters.md:62,"| i1 | Inevitable | Good to see you again. | [WHOLE FD00E2DB] | Narrative quote, whole. | comms |"
+Inevitable_i2,story/dialogue/vanilla-characters.md:63,"| i2 | Inevitable | Then don't come. Or, come when you are ready. No one's forcing you to do anything. | [WHOLE FD00E29B] | Expulsion (D101): points back to the kiosk without promising anything. | comms |"
+Inevitable_i3,story/dialogue/vanilla-characters.md:64,"| i3 | Inevitable | Until we speak again. | [WHOLE FD000E4F] | Narrative quote, whole. Closes the message. | comms |"

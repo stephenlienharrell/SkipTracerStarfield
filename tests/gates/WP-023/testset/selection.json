@@ -1,0 +1,24 @@
+{
+ "format": "sktr-wp023-selection/1",
+ "note": "Hand-picked stratified test set for WP-023 G-26a (MASTER-PLAN WP-023 acceptance, P-46, VO-08). Every line comes from the build sheets (story/dialogue/) through research/vanilla-voices/08-line-index.csv; tools/gates/wp-023/make-testset.mjs turns this file into sources/ and cutspec.json, and tools/gates/wp-023/check-testset.mjs re-checks the counts. 16 test items, 18 lines: Inevitable's Burned message is one item of three lines (i1-i3, story/dialogue/vanilla-characters.md section 2). Choice rules: one voice per character as cast; prefer voices not already in the set; the in-person 3-cut lines include the 'one take only' line and the LISTEN line the acceptance names; the smallest voice (eclipticfemale01) is Harrow, who gives the 2-cut line and the WHOLE line; the three filter samples for G-38 are the comms 4-cut, the PA and the helmet line.",
+ "items": [
+  {"item": "IP3-ONETAKE", "category": "IP3", "lines": ["Mags_a1"], "why": "in-person 3-cut, 'one take only: crew' (build sheet)"},
+  {"item": "IP3-LISTEN", "category": "IP3", "lines": ["Brask_k1"], "why": "in-person 3-cut with a LISTEN cut ('at home'); the only in-person 3-cut lines with LISTEN are Brask k1 and k3"},
+  {"item": "IP3-A", "category": "IP3", "lines": ["Patience_e5"], "why": "in-person 3-cut, two sentences, genericfemale10"},
+  {"item": "IP3-B", "category": "IP3", "lines": ["Pell_p3"], "why": "in-person 3-cut, marinemale01, a one-word middle cut ('your')"},
+  {"item": "IP2-ECLIPTIC", "category": "IP2", "lines": ["Harrow_p5"], "why": "in-person 2-cut from the smallest voice, eclipticfemale01"},
+  {"item": "IP2-B", "category": "IP2", "lines": ["Merriday_k1"], "why": "in-person 2-cut, genericmale03, 'one take only: personal'"},
+  {"item": "C1", "category": "C1", "lines": ["Brask_t5"], "why": "one-cut line: a whole sentence cut from the start of a longer response"},
+  {"item": "COMMS-4CUT", "category": "COMMS4", "lines": ["Mags_h1"], "why": "the comms 4+-cut line; also the comms-filter sample for G-38"},
+  {"item": "COMMS-B", "category": "COMMS", "lines": ["Plumb_s4"], "why": "comms 3-cut with a LISTEN cut and 'one take only: pays', genericmale02"},
+  {"item": "PA", "category": "PA", "lines": ["Brask_s1"], "why": "PA line (only Brask has PA lines); PA-filter sample for G-38"},
+  {"item": "HELMET", "category": "HELMET", "lines": ["Marrick_m2"], "why": "sealed-helmet 4-cut with a LISTEN cut, genericmalerough; helmet-filter sample for G-38"},
+  {"item": "TRIM-A16", "category": "TRIM", "lines": ["AgentNo1_a16"], "why": "named by the acceptance: Agent No. 1 a16 FD000E0A r2, a sentence trim with word timing"},
+  {"item": "TRIM-D10", "category": "TRIM", "lines": ["Delgado_d10"], "why": "named by the acceptance: Delgado d10 0024EB0F r2, a whole response of a two-response INFO (no timing)"},
+  {"item": "WHOLE-REF", "category": "WHOLE", "lines": ["Harrow_p2"], "why": "WHOLE single-response line played by reference (G-26b), eclipticfemale01, in person"},
+  {"item": "PLAYER", "category": "PLAYER", "lines": ["PLAYER_Harrow_p6"], "why": "player line 0024F993, present for playervoicefemale01 and playervoicemale01 (G-26c)"},
+  {"item": "INEVITABLE-BURNED", "category": "INEVITABLE", "lines": ["Inevitable_i1", "Inevitable_i2", "Inevitable_i3"], "why": "Inevitable's Burned message, the whole message (D111; comms)"}
+ ],
+ "filterSamples": {"comms": "Mags_h1", "PA": "Brask_s1", "helmet": "Marrick_m2"},
+ "speakerModel": {"whole": "Inevitable_i1", "splice": "Mags_h1"}
+}

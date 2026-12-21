@@ -1,0 +1,1877 @@
+{
+ "format": "sktr-wp023-delivery-proposal/1",
+ "status": "proposal: not in cutspec.json until Stephen has heard the pairs",
+ "gaps_ms": {
+  "": 40,
+  ",": 120,
+  ".": 220
+ },
+ "lines": [
+  {
+   "n": 1,
+   "line_key": "Mags_a1",
+   "speaker": "Mags",
+   "voice_type": "crimsonfleetfemale01",
+   "text": "You're not crew yet.",
+   "wanted": [
+    "normal"
+   ],
+   "pitch_readable": true,
+   "old": [
+    {
+     "text": "you're not",
+     "wem": "00ab4777",
+     "start_s": 0.0,
+     "end_s": 0.24,
+     "edge": "start",
+     "prob": 0.93,
+     "cls": "raised",
+     "score": 1.045,
+     "span_score": 2.434,
+     "f0_st": 20.051,
+     "tilt_db": -2.176,
+     "loud_db": -22.453,
+     "cut_in_db": 30.0,
+     "cut_out_db": -0.787,
+     "info": "001D21D7",
+     "quest": "DialogueCrimeGuards",
+     "context": "Miscellaneous/Shared Info"
+    },
+    {
+     "text": "crew",
+     "wem": "00a6d58d",
+     "start_s": 3.64,
+     "end_s": 3.96,
+     "edge": "mid",
+     "prob": 0.999,
+     "cls": "normal",
+     "score": 0.033,
+     "span_score": -0.755,
+     "f0_st": 8.056,
+     "tilt_db": -8.563,
+     "loud_db": -33.202,
+     "cut_in_db": 12.304,
+     "cut_out_db": -0.226,
+     "info": "001AC927",
+     "quest": "RQ_Settlement_KillHostileHumans_02",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "yet",
+     "wem": "004b7729",
+     "start_s": 1.24,
+     "end_s": 1.6,
+     "edge": "end",
+     "prob": 0.995,
+     "cls": "yell",
+     "score": 2.606,
+     "span_score": 1.766,
+     "f0_st": 22.247,
+     "tilt_db": -12.193,
+     "loud_db": -36.738,
+     "cut_in_db": -4.432,
+     "cut_out_db": 30.0,
+     "info": "00064003",
+     "quest": "DialogueCrimsonFleet",
+     "context": "Combat/Ranged Attack"
+    }
+   ],
+   "old_spread": {
+    "score": 2.57,
+    "f0_st": 14.19,
+    "tilt_db": 10.02
+   },
+   "available": {
+    "You're": {
+     "quiet": 4,
+     "normal": 23,
+     "raised": 16,
+     "yell": 17
+    },
+    "You're not": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 2,
+     "yell": 2
+    },
+    "not": {
+     "quiet": 6,
+     "normal": 18,
+     "raised": 10,
+     "yell": 6
+    },
+    "crew": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 0
+    },
+    "yet.": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 2,
+     "yell": 2
+    }
+   },
+   "result": "one tone, but the words are not heard cleanly",
+   "pad_ms": -30,
+   "heard": "You're not breathing yet.",
+   "heard_match": 0.75,
+   "heard_prob": 0.72,
+   "sets_built": 60,
+   "wavs_heard": 174,
+   "sets_heard_right": 0,
+   "delivery": "normal",
+   "cost": 20.29,
+   "new": [
+    {
+     "text": "You're",
+     "wem": "00aaf672",
+     "start_s": 1.68,
+     "end_s": 2.16,
+     "edge": "mid",
+     "stop": "",
+     "prob": 0.999,
+     "cls": "normal",
+     "score": 0.298,
+     "span_score": 0.598,
+     "f0_st": 16.811,
+     "tilt_db": -11.165,
+     "loud_db": -27.192,
+     "cut_in_db": 20.789,
+     "cut_out_db": 12.539,
+     "info": "001D2237",
+     "quest": "DialogueCrimeGuards",
+     "context": "Miscellaneous/Shared Info"
+    },
+    {
+     "text": "not",
+     "wem": "0033c6dd",
+     "start_s": 1.62,
+     "end_s": 1.8,
+     "edge": "mid",
+     "stop": "",
+     "prob": 0.999,
+     "cls": "normal",
+     "score": 0.09,
+     "span_score": -0.723,
+     "f0_st": 10.861,
+     "tilt_db": -12.19,
+     "loud_db": -29.689,
+     "cut_in_db": 41.935,
+     "cut_out_db": 8.219,
+     "info": "000F42AB",
+     "quest": "BE_City_CY_RedTape02",
+     "context": "Miscellaneous/Hello"
+    },
+    {
+     "text": "crew",
+     "wem": "00a6d58d",
+     "start_s": 3.64,
+     "end_s": 3.96,
+     "edge": "mid",
+     "stop": "",
+     "prob": 0.999,
+     "cls": "normal",
+     "score": 0.033,
+     "span_score": -0.755,
+     "f0_st": 8.056,
+     "tilt_db": -8.563,
+     "loud_db": -33.202,
+     "cut_in_db": 12.304,
+     "cut_out_db": -0.226,
+     "info": "001AC927",
+     "quest": "RQ_Settlement_KillHostileHumans_02",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "yet.",
+     "wem": "00ea339d",
+     "start_s": 1.0,
+     "end_s": 1.38,
+     "edge": "end",
+     "stop": ".",
+     "prob": 0.992,
+     "cls": "normal",
+     "score": 0.333,
+     "span_score": -1.528,
+     "f0_st": 9.485,
+     "tilt_db": -21.511,
+     "loud_db": -33.831,
+     "cut_in_db": -4.412,
+     "cut_out_db": 30.0,
+     "info": "000B39CB",
+     "quest": "SpeechChallenge",
+     "context": "Scene/Custom Scene"
+    }
+   ],
+   "new_spread": {
+    "score": 0.3,
+    "f0_st": 8.75,
+    "tilt_db": 12.95
+   },
+   "joins": [
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    },
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    },
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "line_key": "Brask_k1",
+   "speaker": "Brask",
+   "voice_type": "crimsonfleetmale01",
+   "text": "Make yourself at home.",
+   "wanted": [
+    "normal"
+   ],
+   "pitch_readable": true,
+   "old": [
+    {
+     "text": "make",
+     "wem": "0073bc13",
+     "start_s": 0.94,
+     "end_s": 1.12,
+     "edge": "mid",
+     "prob": 1.0,
+     "cls": "yell",
+     "score": 2.505,
+     "span_score": 1.471,
+     "f0_st": 3.756,
+     "tilt_db": 6.537,
+     "loud_db": -32.309,
+     "cut_in_db": 13.634,
+     "cut_out_db": 21.344,
+     "info": "002CC9C4",
+     "quest": "SE_Player_Raid01",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "yourself",
+     "wem": "008b4a6f",
+     "start_s": 0.4,
+     "end_s": 0.72,
+     "edge": "mid",
+     "prob": 0.994,
+     "cls": "quiet",
+     "score": -1.093,
+     "span_score": -0.694,
+     "f0_st": 2.831,
+     "tilt_db": -11.931,
+     "loud_db": -31.801,
+     "cut_in_db": 8.293,
+     "cut_out_db": 8.282,
+     "info": "0020640E",
+     "quest": "RL082",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "at home",
+     "wem": "005c94b4",
+     "start_s": 6.68,
+     "end_s": 7.14,
+     "edge": "end",
+     "prob": 0.993,
+     "cls": "normal",
+     "score": 0.104,
+     "span_score": 0.397,
+     "f0_st": 8.85,
+     "tilt_db": -13.615,
+     "loud_db": -31.394,
+     "cut_in_db": -0.929,
+     "cut_out_db": 30.0,
+     "info": "0008CBBC",
+     "quest": "DialogueCFTheKey",
+     "context": "Scene/Custom Scene"
+    }
+   ],
+   "old_spread": {
+    "score": 3.6,
+    "f0_st": 6.02,
+    "tilt_db": 20.15
+   },
+   "available": {
+    "Make": {
+     "quiet": 1,
+     "normal": 3,
+     "raised": 3,
+     "yell": 3
+    },
+    "yourself": {
+     "quiet": 1,
+     "normal": 2,
+     "raised": 1,
+     "yell": 3
+    },
+    "at": {
+     "quiet": 3,
+     "normal": 9,
+     "raised": 1,
+     "yell": 3
+    },
+    "at home.": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 0
+    },
+    "home.": {
+     "quiet": 0,
+     "normal": 2,
+     "raised": 1,
+     "yell": 0
+    }
+   },
+   "result": "one tone, but the words are not heard cleanly",
+   "pad_ms": -30,
+   "heard": "Make yourself here at home.",
+   "heard_match": 0.89,
+   "heard_prob": 0.7,
+   "sets_built": 60,
+   "wavs_heard": 138,
+   "sets_heard_right": 0,
+   "delivery": "normal",
+   "cost": 14.35,
+   "new": [
+    {
+     "text": "Make",
+     "wem": "006082df",
+     "start_s": 3.14,
+     "end_s": 3.44,
+     "edge": "end",
+     "stop": "",
+     "prob": 1.0,
+     "cls": "normal",
+     "score": -0.182,
+     "span_score": 0.144,
+     "f0_st": 7.497,
+     "tilt_db": -12.522,
+     "loud_db": -26.487,
+     "cut_in_db": 12.332,
+     "cut_out_db": 30.0,
+     "info": "00012FAC",
+     "quest": "DialogueCrimsonFleet",
+     "context": "Combat/Accept Yield"
+    },
+    {
+     "text": "yourself",
+     "wem": "0044b0dc",
+     "start_s": 3.56,
+     "end_s": 3.84,
+     "edge": "end",
+     "stop": "",
+     "prob": 1.0,
+     "cls": "normal",
+     "score": 0.099,
+     "span_score": -0.323,
+     "f0_st": 4.454,
+     "tilt_db": -13.165,
+     "loud_db": -25.371,
+     "cut_in_db": 37.237,
+     "cut_out_db": 30.0,
+     "info": "000235F2",
+     "quest": "DialogueCFTheKey_RandomConvo01",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "at home.",
+     "wem": "005c94b4",
+     "start_s": 6.68,
+     "end_s": 7.14,
+     "edge": "end",
+     "stop": ".",
+     "prob": 0.993,
+     "cls": "normal",
+     "score": 0.104,
+     "span_score": 0.397,
+     "f0_st": 8.85,
+     "tilt_db": -13.615,
+     "loud_db": -31.394,
+     "cut_in_db": -0.929,
+     "cut_out_db": 30.0,
+     "info": "0008CBBC",
+     "quest": "DialogueCFTheKey",
+     "context": "Scene/Custom Scene"
+    }
+   ],
+   "new_spread": {
+    "score": 0.29,
+    "f0_st": 4.4,
+    "tilt_db": 1.09
+   },
+   "joins": [
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    },
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "line_key": "Patience_e5",
+   "speaker": "Patience",
+   "voice_type": "genericfemale10",
+   "text": "Take it. I'm done with this.",
+   "wanted": [
+    "normal",
+    "raised"
+   ],
+   "pitch_readable": true,
+   "old": [
+    {
+     "text": "take it",
+     "wem": "00dbe78d",
+     "start_s": 1.74,
+     "end_s": 1.94,
+     "edge": "mid",
+     "prob": 1.0,
+     "cls": "normal",
+     "score": 0.079,
+     "span_score": -0.451,
+     "f0_st": 9.688,
+     "tilt_db": -14.002,
+     "loud_db": -29.074,
+     "cut_in_db": 10.401,
+     "cut_out_db": 19.394,
+     "info": "002CC02D",
+     "quest": "DialogueWaggonerFarm",
+     "context": "Miscellaneous/Hello"
+    },
+    {
+     "text": "i'm done",
+     "wem": "00c2d4f1",
+     "start_s": 1.76,
+     "end_s": 2.2,
+     "edge": "end",
+     "prob": 0.994,
+     "cls": "yell",
+     "score": 3.008,
+     "span_score": 2.202,
+     "f0_st": 15.61,
+     "tilt_db": -0.358,
+     "loud_db": -30.289,
+     "cut_in_db": 16.612,
+     "cut_out_db": 30.0,
+     "info": "001F3AEE",
+     "quest": "DialogueGenericCitizensShips",
+     "context": "Combat/Taunt"
+    },
+    {
+     "text": "with this",
+     "wem": "00cd141a",
+     "start_s": 6.18,
+     "end_s": 6.7,
+     "edge": "mid",
+     "prob": 1.0,
+     "cls": "normal",
+     "score": 0.055,
+     "span_score": 0.249,
+     "f0_st": 8.883,
+     "tilt_db": -10.341,
+     "loud_db": -30.564,
+     "cut_in_db": 6.657,
+     "cut_out_db": 3.996,
+     "info": "0005ED06",
+     "quest": "SE_Player_ZW16b",
+     "context": "Scene/Custom Scene"
+    }
+   ],
+   "old_spread": {
+    "score": 2.95,
+    "f0_st": 6.73,
+    "tilt_db": 13.64
+   },
+   "available": {
+    "Take": {
+     "quiet": 12,
+     "normal": 37,
+     "raised": 18,
+     "yell": 13
+    },
+    "Take it.": {
+     "quiet": 0,
+     "normal": 5,
+     "raised": 3,
+     "yell": 3
+    },
+    "it.": {
+     "quiet": 62,
+     "normal": 158,
+     "raised": 62,
+     "yell": 36
+    },
+    "I'm": {
+     "quiet": 42,
+     "normal": 121,
+     "raised": 44,
+     "yell": 32
+    },
+    "I'm done": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 1
+    },
+    "done": {
+     "quiet": 3,
+     "normal": 18,
+     "raised": 2,
+     "yell": 6
+    },
+    "done with": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 0
+    },
+    "done with this.": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 0
+    },
+    "with": {
+     "quiet": 14,
+     "normal": 45,
+     "raised": 18,
+     "yell": 3
+    },
+    "with this.": {
+     "quiet": 1,
+     "normal": 3,
+     "raised": 0,
+     "yell": 0
+    },
+    "this.": {
+     "quiet": 48,
+     "normal": 171,
+     "raised": 31,
+     "yell": 34
+    }
+   },
+   "result": "consistent",
+   "pad_ms": 0,
+   "heard": "take it. I'm done with this.",
+   "heard_match": 1.0,
+   "heard_prob": 0.86,
+   "sets_built": 60,
+   "wavs_heard": 209,
+   "sets_heard_right": 4,
+   "delivery": "normal",
+   "cost": 13.71,
+   "new": [
+    {
+     "text": "Take it.",
+     "wem": "0018b64b",
+     "start_s": 2.6,
+     "end_s": 3.06,
+     "edge": "end",
+     "stop": ".",
+     "prob": 0.999,
+     "cls": "normal",
+     "score": 0.28,
+     "span_score": -0.184,
+     "f0_st": 9.147,
+     "tilt_db": -10.034,
+     "loud_db": -27.041,
+     "cut_in_db": 14.862,
+     "cut_out_db": 30.0,
+     "info": "0017A6F8",
+     "quest": "DialogueGenericPiracyShips",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "I'm",
+     "wem": "0045a1c1",
+     "start_s": 0.0,
+     "end_s": 0.24,
+     "edge": "start",
+     "stop": "",
+     "prob": 0.991,
+     "cls": "normal",
+     "score": 0.078,
+     "span_score": 0.007,
+     "f0_st": 6.469,
+     "tilt_db": -3.015,
+     "loud_db": -29.328,
+     "cut_in_db": 30.0,
+     "cut_out_db": 8.744,
+     "info": "00013187",
+     "quest": "SpeechChallenge",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "done with this.",
+     "wem": "0017f693",
+     "start_s": 4.0,
+     "end_s": 4.7,
+     "edge": "mid",
+     "stop": ".",
+     "prob": 1.0,
+     "cls": "normal",
+     "score": 0.033,
+     "span_score": -0.035,
+     "f0_st": 11.497,
+     "tilt_db": -14.697,
+     "loud_db": -28.124,
+     "cut_in_db": 9.098,
+     "cut_out_db": 5.921,
+     "info": "001D8C30",
+     "quest": "DialogueTrackersAllianceAgents",
+     "context": "Scene/Custom Scene"
+    }
+   ],
+   "new_spread": {
+    "score": 0.25,
+    "f0_st": 5.03,
+    "tilt_db": 11.68
+   },
+   "joins": [
+    {
+     "gap_ms": 220,
+     "xfade_ms": 8
+    },
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "line_key": "Pell_p3",
+   "speaker": "Pell",
+   "voice_type": "marinemale01",
+   "text": "I don't want your credits.",
+   "wanted": [
+    "normal"
+   ],
+   "pitch_readable": true,
+   "old": [
+    {
+     "text": "i don't want",
+     "wem": "00770825",
+     "start_s": 0.0,
+     "end_s": 0.32,
+     "edge": "start",
+     "prob": 0.878,
+     "cls": "raised",
+     "score": 0.513,
+     "span_score": 0.927,
+     "f0_st": 10.898,
+     "tilt_db": -13.161,
+     "loud_db": -26.246,
+     "cut_in_db": 30.0,
+     "cut_out_db": 1.556,
+     "info": "0028B75E",
+     "quest": "DialogueGenericEclipticANDSoldiers",
+     "context": "Combat/Threat Backdown"
+    },
+    {
+     "text": "your",
+     "wem": "007746b1",
+     "start_s": 0.18,
+     "end_s": 0.3,
+     "edge": "mid",
+     "prob": 0.999,
+     "cls": "quiet",
+     "score": -0.944,
+     "span_score": 0.059,
+     "f0_st": 9.248,
+     "tilt_db": -19.187,
+     "loud_db": -26.6,
+     "cut_in_db": 2.829,
+     "cut_out_db": 1.661,
+     "info": "0038BC30",
+     "quest": "RQ_Settlement_Convince_01",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "credits",
+     "wem": "00ecfea4",
+     "start_s": 0.22,
+     "end_s": 0.5,
+     "edge": "mid",
+     "prob": 0.979,
+     "cls": "raised",
+     "score": 1.282,
+     "span_score": -0.001,
+     "f0_st": 5.825,
+     "tilt_db": -12.105,
+     "loud_db": -24.103,
+     "cut_in_db": 10.159,
+     "cut_out_db": 7.336,
+     "info": "0033DA20",
+     "quest": "RQ_Dialogue",
+     "context": "Player/Custom"
+    }
+   ],
+   "old_spread": {
+    "score": 2.23,
+    "f0_st": 5.07,
+    "tilt_db": 7.08
+   },
+   "available": {
+    "I": {
+     "quiet": 59,
+     "normal": 176,
+     "raised": 57,
+     "yell": 45
+    },
+    "I don't": {
+     "quiet": 3,
+     "normal": 17,
+     "raised": 10,
+     "yell": 4
+    },
+    "I don't want": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 1,
+     "yell": 0
+    },
+    "don't": {
+     "quiet": 18,
+     "normal": 41,
+     "raised": 24,
+     "yell": 10
+    },
+    "don't want": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 2,
+     "yell": 0
+    },
+    "want": {
+     "quiet": 4,
+     "normal": 16,
+     "raised": 6,
+     "yell": 8
+    },
+    "your": {
+     "quiet": 8,
+     "normal": 63,
+     "raised": 33,
+     "yell": 6
+    },
+    "credits.": {
+     "quiet": 0,
+     "normal": 2,
+     "raised": 3,
+     "yell": 1
+    }
+   },
+   "result": "consistent",
+   "pad_ms": 0,
+   "heard": "I don't want your credits.",
+   "heard_match": 1.0,
+   "heard_prob": 0.77,
+   "sets_built": 60,
+   "wavs_heard": 124,
+   "sets_heard_right": 1,
+   "delivery": "normal",
+   "cost": 14.14,
+   "new": [
+    {
+     "text": "I don't want",
+     "wem": "00aa3357",
+     "start_s": 0.6,
+     "end_s": 1.14,
+     "edge": "mid",
+     "stop": "",
+     "prob": 0.958,
+     "cls": "normal",
+     "score": 0.06,
+     "span_score": 0.286,
+     "f0_st": 8.752,
+     "tilt_db": -17.697,
+     "loud_db": -22.373,
+     "cut_in_db": 47.493,
+     "cut_out_db": 2.917,
+     "info": "0001319A",
+     "quest": "SpeechChallenge",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "your",
+     "wem": "007b9c45",
+     "start_s": 1.84,
+     "end_s": 1.96,
+     "edge": "mid",
+     "stop": "",
+     "prob": 0.999,
+     "cls": "normal",
+     "score": 0.446,
+     "span_score": -0.64,
+     "f0_st": 4.734,
+     "tilt_db": -14.106,
+     "loud_db": -26.135,
+     "cut_in_db": 25.261,
+     "cut_out_db": 11.835,
+     "info": "002FF69D",
+     "quest": "LC082_Generic_Convo_MarineMale01_02_02",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "credits.",
+     "wem": "00a9c21f",
+     "start_s": 2.0,
+     "end_s": 2.28,
+     "edge": "end",
+     "stop": ".",
+     "prob": 0.994,
+     "cls": "normal",
+     "score": 0.108,
+     "span_score": 1.017,
+     "f0_st": 3.251,
+     "tilt_db": -17.171,
+     "loud_db": -38.123,
+     "cut_in_db": 1.328,
+     "cut_out_db": 30.0,
+     "info": "0033DA1F",
+     "quest": "RQ_Dialogue",
+     "context": "Player/Custom"
+    }
+   ],
+   "new_spread": {
+    "score": 0.39,
+    "f0_st": 5.5,
+    "tilt_db": 3.59
+   },
+   "joins": [
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    },
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "line_key": "Harrow_p5",
+   "speaker": "Harrow",
+   "voice_type": "eclipticfemale01",
+   "text": "Stand down. You're done.",
+   "wanted": [
+    "normal",
+    "raised"
+   ],
+   "pitch_readable": false,
+   "old": [
+    {
+     "text": "stand down",
+     "wem": "00c53cb9",
+     "start_s": 0.0,
+     "end_s": 0.42,
+     "edge": "start",
+     "prob": 0.927,
+     "cls": "raised",
+     "score": 0.284,
+     "span_score": 0.284,
+     "f0_st": 0.0,
+     "tilt_db": 0.53,
+     "loud_db": -27.826,
+     "cut_in_db": 30.0,
+     "cut_out_db": 1.086,
+     "info": "00294952",
+     "quest": "DialogueGenericEclipticANDSoldiers",
+     "context": "Detection/Lost To Normal"
+    },
+    {
+     "text": "you're done",
+     "wem": "0021f609",
+     "start_s": 0.0,
+     "end_s": 0.42,
+     "edge": "both",
+     "prob": 0.82,
+     "cls": "yell",
+     "score": 1.897,
+     "span_score": 1.897,
+     "f0_st": 0.0,
+     "tilt_db": 6.4,
+     "loud_db": -25.576,
+     "cut_in_db": 30.0,
+     "cut_out_db": 30.0,
+     "info": "0028B6EF",
+     "quest": "DialogueGenericEclipticANDSoldiers",
+     "context": "Combat/Taunt"
+    }
+   ],
+   "old_spread": {
+    "score": 1.61,
+    "f0_st": 0.0,
+    "tilt_db": 5.87
+   },
+   "available": {
+    "Stand": {
+     "quiet": 0,
+     "normal": 0,
+     "raised": 2,
+     "yell": 0
+    },
+    "Stand down.": {
+     "quiet": 0,
+     "normal": 0,
+     "raised": 2,
+     "yell": 0
+    },
+    "down.": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 12,
+     "yell": 12
+    },
+    "You're": {
+     "quiet": 0,
+     "normal": 4,
+     "raised": 1,
+     "yell": 2
+    },
+    "You're done.": {
+     "quiet": 0,
+     "normal": 0,
+     "raised": 0,
+     "yell": 1
+    },
+    "done.": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 1,
+     "yell": 2
+    }
+   },
+   "result": "no consistent set: rewrite or re-voice",
+   "delivery": null,
+   "new": []
+  },
+  {
+   "n": 6,
+   "line_key": "Merriday_k1",
+   "speaker": "Merriday",
+   "voice_type": "genericmale03",
+   "text": "Nothing personal.",
+   "wanted": [
+    "normal"
+   ],
+   "pitch_readable": true,
+   "old": [
+    {
+     "text": "nothing",
+     "wem": "001f2cb0",
+     "start_s": 0.0,
+     "end_s": 0.24,
+     "edge": "start",
+     "prob": 0.896,
+     "cls": "quiet",
+     "score": -1.288,
+     "span_score": -1.549,
+     "f0_st": 0.197,
+     "tilt_db": -18.908,
+     "loud_db": -23.397,
+     "cut_in_db": 30.0,
+     "cut_out_db": 16.036,
+     "info": "00030F68",
+     "quest": "RQ_Settlement_Convince_01",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "personal",
+     "wem": "00af3704",
+     "start_s": 4.5,
+     "end_s": 5.2,
+     "edge": "mid",
+     "prob": 0.998,
+     "cls": "normal",
+     "score": -0.694,
+     "span_score": -2.428,
+     "f0_st": -0.368,
+     "tilt_db": -31.09,
+     "loud_db": -27.075,
+     "cut_in_db": 0.407,
+     "cut_out_db": 11.098,
+     "info": "00232230",
+     "quest": "MQ202",
+     "context": "Scene/Custom Scene"
+    }
+   ],
+   "old_spread": {
+    "score": 0.59,
+    "f0_st": 0.57,
+    "tilt_db": 12.18
+   },
+   "available": {
+    "Nothing": {
+     "quiet": 12,
+     "normal": 12,
+     "raised": 3,
+     "yell": 2
+    },
+    "personal.": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 0
+    }
+   },
+   "result": "consistent",
+   "pad_ms": 20,
+   "heard": "Nothing personal.",
+   "heard_match": 1.0,
+   "heard_prob": 0.91,
+   "sets_built": 11,
+   "wavs_heard": 39,
+   "sets_heard_right": 6,
+   "delivery": "normal",
+   "cost": 9.86,
+   "new": [
+    {
+     "text": "Nothing",
+     "wem": "00197a75",
+     "start_s": 0.0,
+     "end_s": 0.56,
+     "edge": "start",
+     "stop": "",
+     "prob": 0.878,
+     "cls": "normal",
+     "score": -0.685,
+     "span_score": -1.319,
+     "f0_st": 3.634,
+     "tilt_db": -23.297,
+     "loud_db": -23.796,
+     "cut_in_db": 30.0,
+     "cut_out_db": 23.488,
+     "info": "000039FD",
+     "quest": "DialogueFCNeon",
+     "context": "Miscellaneous/Hello"
+    },
+    {
+     "text": "personal.",
+     "wem": "00af3704",
+     "start_s": 4.5,
+     "end_s": 5.2,
+     "edge": "mid",
+     "stop": ".",
+     "prob": 0.998,
+     "cls": "normal",
+     "score": -0.694,
+     "span_score": -2.428,
+     "f0_st": -0.368,
+     "tilt_db": -31.09,
+     "loud_db": -27.075,
+     "cut_in_db": 0.407,
+     "cut_out_db": 11.098,
+     "info": "00232230",
+     "quest": "MQ202",
+     "context": "Scene/Custom Scene"
+    }
+   ],
+   "new_spread": {
+    "score": 0.01,
+    "f0_st": 4.0,
+    "tilt_db": 7.79
+   },
+   "joins": [
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "line_key": "Mags_h1",
+   "speaker": "Mags",
+   "voice_type": "crimsonfleetfemale01",
+   "text": "Get in, get the cargo, get out.",
+   "wanted": [
+    "normal",
+    "raised"
+   ],
+   "pitch_readable": true,
+   "old": [
+    {
+     "text": "get in",
+     "wem": "0032b72c",
+     "start_s": 3.94,
+     "end_s": 4.24,
+     "edge": "mid",
+     "prob": 0.997,
+     "cls": "quiet",
+     "score": -0.83,
+     "span_score": -1.126,
+     "f0_st": 9.62,
+     "tilt_db": -14.992,
+     "loud_db": -28.874,
+     "cut_in_db": 31.328,
+     "cut_out_db": 7.096,
+     "info": "001D222D",
+     "quest": "DialogueCrimeGuards",
+     "context": "Miscellaneous/Shared Info"
+    },
+    {
+     "text": "get the",
+     "wem": "006d4723",
+     "start_s": 0.72,
+     "end_s": 1.08,
+     "edge": "mid",
+     "prob": 0.997,
+     "cls": "raised",
+     "score": 0.935,
+     "span_score": 0.829,
+     "f0_st": 14.946,
+     "tilt_db": -7.582,
+     "loud_db": -23.779,
+     "cut_in_db": 0.248,
+     "cut_out_db": 47.289,
+     "info": "00269BCD",
+     "quest": "DialogueCrimeGuards",
+     "context": "Miscellaneous/Shared Info"
+    },
+    {
+     "text": "cargo",
+     "wem": "00ea5bf2",
+     "start_s": 1.06,
+     "end_s": 1.42,
+     "edge": "mid",
+     "prob": 0.998,
+     "cls": "normal",
+     "score": -0.387,
+     "span_score": 0.3,
+     "f0_st": 12.722,
+     "tilt_db": -6.207,
+     "loud_db": -26.481,
+     "cut_in_db": 14.37,
+     "cut_out_db": 19.494,
+     "info": "0009C2B7",
+     "quest": "DialogueCrimsonFleetShips",
+     "context": "Miscellaneous/Hello"
+    },
+    {
+     "text": "get out",
+     "wem": "003a345a",
+     "start_s": 0.0,
+     "end_s": 0.28,
+     "edge": "start",
+     "prob": 0.901,
+     "cls": "normal",
+     "score": -0.55,
+     "span_score": -0.673,
+     "f0_st": 11.961,
+     "tilt_db": -15.105,
+     "loud_db": -23.211,
+     "cut_in_db": 30.0,
+     "cut_out_db": 4.333,
+     "info": "00012FB2",
+     "quest": "DialogueCrimsonFleet",
+     "context": "Combat/Trespass"
+    }
+   ],
+   "old_spread": {
+    "score": 1.76,
+    "f0_st": 5.33,
+    "tilt_db": 8.9
+   },
+   "available": {
+    "Get": {
+     "quiet": 6,
+     "normal": 12,
+     "raised": 9,
+     "yell": 13
+    },
+    "Get in,": {
+     "quiet": 1,
+     "normal": 0,
+     "raised": 0,
+     "yell": 0
+    },
+    "in,": {
+     "quiet": 5,
+     "normal": 17,
+     "raised": 6,
+     "yell": 8
+    },
+    "get": {
+     "quiet": 6,
+     "normal": 12,
+     "raised": 9,
+     "yell": 13
+    },
+    "get the": {
+     "quiet": 2,
+     "normal": 1,
+     "raised": 1,
+     "yell": 0
+    },
+    "the": {
+     "quiet": 24,
+     "normal": 55,
+     "raised": 25,
+     "yell": 51
+    },
+    "cargo,": {
+     "quiet": 0,
+     "normal": 2,
+     "raised": 0,
+     "yell": 1
+    },
+    "get out.": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 2,
+     "yell": 3
+    },
+    "out.": {
+     "quiet": 1,
+     "normal": 18,
+     "raised": 13,
+     "yell": 13
+    }
+   },
+   "result": "one tone, but the words are not heard cleanly",
+   "pad_ms": 20,
+   "heard": "Get the star card. Get out.",
+   "heard_match": 0.62,
+   "heard_prob": 0.73,
+   "sets_built": 60,
+   "wavs_heard": 102,
+   "sets_heard_right": 0,
+   "delivery": "normal",
+   "cost": 26.1,
+   "new": [
+    {
+     "text": "Get",
+     "wem": "003a345a",
+     "start_s": 0.0,
+     "end_s": 0.1,
+     "edge": "start",
+     "stop": "",
+     "prob": 0.901,
+     "cls": "normal",
+     "score": -0.55,
+     "span_score": -0.537,
+     "f0_st": 12.762,
+     "tilt_db": -15.105,
+     "loud_db": -20.055,
+     "cut_in_db": 30.0,
+     "cut_out_db": 1.676,
+     "info": "00012FB2",
+     "quest": "DialogueCrimsonFleet",
+     "context": "Combat/Trespass"
+    },
+    {
+     "text": "in,",
+     "wem": "00f77324",
+     "start_s": 0.8,
+     "end_s": 0.96,
+     "edge": "mid",
+     "stop": ",",
+     "prob": 0.926,
+     "cls": "normal",
+     "score": -0.266,
+     "span_score": -0.279,
+     "f0_st": 12.277,
+     "tilt_db": -10.639,
+     "loud_db": -29.451,
+     "cut_in_db": 10.442,
+     "cut_out_db": 13.896,
+     "info": "002EB1F8",
+     "quest": "DialogueCFTheKey",
+     "context": "Miscellaneous/Hello"
+    },
+    {
+     "text": "get",
+     "wem": "007f2a09",
+     "start_s": 0.78,
+     "end_s": 0.92,
+     "edge": "mid",
+     "stop": "",
+     "prob": 0.999,
+     "cls": "normal",
+     "score": -0.27,
+     "span_score": -0.125,
+     "f0_st": 13.01,
+     "tilt_db": -11.471,
+     "loud_db": -23.041,
+     "cut_in_db": 16.29,
+     "cut_out_db": 0.547,
+     "info": "000F42A8",
+     "quest": "BE_City_CY_RedTape02",
+     "context": "Miscellaneous/Hello"
+    },
+    {
+     "text": "the",
+     "wem": "00d28fbf",
+     "start_s": 0.62,
+     "end_s": 0.8,
+     "edge": "mid",
+     "stop": "",
+     "prob": 0.991,
+     "cls": "normal",
+     "score": -0.281,
+     "span_score": -0.083,
+     "f0_st": 13.517,
+     "tilt_db": -11.596,
+     "loud_db": -29.112,
+     "cut_in_db": 44.828,
+     "cut_out_db": 33.349,
+     "info": "0032AAA0",
+     "quest": "DialogueCrimsonFleet",
+     "context": "Miscellaneous/Hello"
+    },
+    {
+     "text": "cargo,",
+     "wem": "00614ac7",
+     "start_s": 3.36,
+     "end_s": 3.8,
+     "edge": "mid",
+     "stop": ",",
+     "prob": 0.997,
+     "cls": "normal",
+     "score": -0.324,
+     "span_score": -0.036,
+     "f0_st": 11.195,
+     "tilt_db": -7.337,
+     "loud_db": -28.645,
+     "cut_in_db": 19.686,
+     "cut_out_db": 15.361,
+     "info": "00050AA2",
+     "quest": "DialogueCFTheKey_RandomConvo10",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "get out.",
+     "wem": "003a345a",
+     "start_s": 0.0,
+     "end_s": 0.28,
+     "edge": "start",
+     "stop": ".",
+     "prob": 0.901,
+     "cls": "normal",
+     "score": -0.55,
+     "span_score": -0.673,
+     "f0_st": 11.961,
+     "tilt_db": -15.105,
+     "loud_db": -23.211,
+     "cut_in_db": 30.0,
+     "cut_out_db": 4.333,
+     "info": "00012FB2",
+     "quest": "DialogueCrimsonFleet",
+     "context": "Combat/Trespass"
+    }
+   ],
+   "new_spread": {
+    "score": 0.28,
+    "f0_st": 2.32,
+    "tilt_db": 7.77
+   },
+   "joins": [
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    },
+    {
+     "gap_ms": 120,
+     "xfade_ms": 8
+    },
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    },
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    },
+    {
+     "gap_ms": 120,
+     "xfade_ms": 8
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "line_key": "Plumb_s4",
+   "speaker": "Plumb",
+   "voice_type": "genericmale02",
+   "text": "Dead pays faster.",
+   "wanted": [
+    "normal"
+   ],
+   "pitch_readable": true,
+   "old": [
+    {
+     "text": "dead",
+     "wem": "00ee3fa0",
+     "start_s": 1.6,
+     "end_s": 1.76,
+     "edge": "end",
+     "prob": 1.0,
+     "cls": "yell",
+     "score": 2.97,
+     "span_score": 2.406,
+     "f0_st": 14.486,
+     "tilt_db": -5.415,
+     "loud_db": -33.956,
+     "cut_in_db": 6.847,
+     "cut_out_db": 30.0,
+     "info": "001F3B4C",
+     "quest": "DialogueGenericCitizensShips",
+     "context": "Combat/Ship Engines Down"
+    },
+    {
+     "text": "pays",
+     "wem": "007ee181",
+     "start_s": 0.92,
+     "end_s": 1.16,
+     "edge": "mid",
+     "prob": 0.996,
+     "cls": "normal",
+     "score": -0.339,
+     "span_score": -0.282,
+     "f0_st": 3.18,
+     "tilt_db": -9.191,
+     "loud_db": -24.801,
+     "cut_in_db": 0.714,
+     "cut_out_db": 7.412,
+     "info": "00376E9C",
+     "quest": "City_AC_FAB_Quest02",
+     "context": "Miscellaneous/Hello"
+    },
+    {
+     "text": "faster",
+     "wem": "0072cb7b",
+     "start_s": 1.28,
+     "end_s": 1.88,
+     "edge": "mid",
+     "prob": 0.992,
+     "cls": "normal",
+     "score": 0.281,
+     "span_score": 0.54,
+     "f0_st": 3.086,
+     "tilt_db": -1.867,
+     "loud_db": -23.873,
+     "cut_in_db": 57.496,
+     "cut_out_db": -1.534,
+     "info": "000A7297",
+     "quest": "DialogueHopeTown",
+     "context": "Miscellaneous/Hello"
+    }
+   ],
+   "old_spread": {
+    "score": 3.31,
+    "f0_st": 11.4,
+    "tilt_db": 7.32
+   },
+   "available": {
+    "Dead": {
+     "quiet": 1,
+     "normal": 3,
+     "raised": 3,
+     "yell": 5
+    },
+    "pays": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 0
+    },
+    "faster.": {
+     "quiet": 0,
+     "normal": 2,
+     "raised": 0,
+     "yell": 0
+    }
+   },
+   "result": "one tone, but the words are not heard cleanly",
+   "pad_ms": 20,
+   "heard": "Dead",
+   "heard_match": 0.5,
+   "heard_prob": 0.66,
+   "sets_built": 6,
+   "wavs_heard": 16,
+   "sets_heard_right": 0,
+   "delivery": "normal",
+   "cost": 18.1,
+   "new": [
+    {
+     "text": "Dead",
+     "wem": "00dd7c36",
+     "start_s": 2.04,
+     "end_s": 3.44,
+     "edge": "end",
+     "stop": "",
+     "prob": 0.814,
+     "cls": "normal",
+     "score": 0.153,
+     "span_score": 0.96,
+     "f0_st": 10.934,
+     "tilt_db": -11.603,
+     "loud_db": -32.148,
+     "cut_in_db": 22.766,
+     "cut_out_db": 30.0,
+     "info": "000F3EFF",
+     "quest": "DialogueGenericCitizens",
+     "context": "Detection/Normal To Lost"
+    },
+    {
+     "text": "pays",
+     "wem": "007ee181",
+     "start_s": 0.92,
+     "end_s": 1.16,
+     "edge": "mid",
+     "stop": "",
+     "prob": 0.996,
+     "cls": "normal",
+     "score": -0.339,
+     "span_score": -0.282,
+     "f0_st": 3.18,
+     "tilt_db": -9.191,
+     "loud_db": -24.801,
+     "cut_in_db": 0.714,
+     "cut_out_db": 7.412,
+     "info": "00376E9C",
+     "quest": "City_AC_FAB_Quest02",
+     "context": "Miscellaneous/Hello"
+    },
+    {
+     "text": "faster.",
+     "wem": "00080e9a",
+     "start_s": 1.18,
+     "end_s": 1.5,
+     "edge": "mid",
+     "stop": ".",
+     "prob": 0.998,
+     "cls": "normal",
+     "score": -0.207,
+     "span_score": -0.285,
+     "f0_st": 1.123,
+     "tilt_db": -4.274,
+     "loud_db": -28.826,
+     "cut_in_db": 38.954,
+     "cut_out_db": -0.694,
+     "info": "002D6AAA",
+     "quest": "CF05",
+     "context": "Miscellaneous/Hello"
+    }
+   ],
+   "new_spread": {
+    "score": 0.49,
+    "f0_st": 9.81,
+    "tilt_db": 7.33
+   },
+   "joins": [
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    },
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "line_key": "Brask_s1",
+   "speaker": "Brask",
+   "voice_type": "crimsonfleetmale01",
+   "text": "The last one made it this far.",
+   "wanted": [
+    "normal",
+    "raised"
+   ],
+   "pitch_readable": true,
+   "old": [
+    {
+     "text": "the last one",
+     "wem": "006082df",
+     "start_s": 1.92,
+     "end_s": 2.6,
+     "edge": "mid",
+     "prob": 0.999,
+     "cls": "normal",
+     "score": -0.182,
+     "span_score": 0.18,
+     "f0_st": 6.44,
+     "tilt_db": -10.89,
+     "loud_db": -23.793,
+     "cut_in_db": 17.424,
+     "cut_out_db": 3.135,
+     "info": "00012FAC",
+     "quest": "DialogueCrimsonFleet",
+     "context": "Combat/Accept Yield"
+    },
+    {
+     "text": "made it",
+     "wem": "00865db3",
+     "start_s": 2.66,
+     "end_s": 3.1,
+     "edge": "mid",
+     "prob": 1.0,
+     "cls": "normal",
+     "score": 0.33,
+     "span_score": 0.364,
+     "f0_st": 8.43,
+     "tilt_db": -12.432,
+     "loud_db": -23.182,
+     "cut_in_db": 10.922,
+     "cut_out_db": 13.002,
+     "info": "00254384",
+     "quest": "RL082",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "this far",
+     "wem": "009a18c3",
+     "start_s": 2.08,
+     "end_s": 2.62,
+     "edge": "mid",
+     "prob": 0.919,
+     "cls": "yell",
+     "score": 2.392,
+     "span_score": 2.677,
+     "f0_st": 17.445,
+     "tilt_db": -7.594,
+     "loud_db": -25.761,
+     "cut_in_db": 18.909,
+     "cut_out_db": 0.845,
+     "info": "00064E0D",
+     "quest": "MQ101",
+     "context": "Combat/Taunt"
+    }
+   ],
+   "old_spread": {
+    "score": 2.57,
+    "f0_st": 11.0,
+    "tilt_db": 4.84
+   },
+   "available": {
+    "The": {
+     "quiet": 20,
+     "normal": 73,
+     "raised": 39,
+     "yell": 38
+    },
+    "The last": {
+     "quiet": 0,
+     "normal": 2,
+     "raised": 0,
+     "yell": 0
+    },
+    "The last one": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 0
+    },
+    "last": {
+     "quiet": 0,
+     "normal": 8,
+     "raised": 1,
+     "yell": 2
+    },
+    "last one": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 2
+    },
+    "one": {
+     "quiet": 5,
+     "normal": 16,
+     "raised": 9,
+     "yell": 10
+    },
+    "made": {
+     "quiet": 0,
+     "normal": 2,
+     "raised": 0,
+     "yell": 0
+    },
+    "made it": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 0
+    },
+    "it": {
+     "quiet": 11,
+     "normal": 40,
+     "raised": 15,
+     "yell": 18
+    },
+    "it this": {
+     "quiet": 0,
+     "normal": 0,
+     "raised": 0,
+     "yell": 1
+    },
+    "it this far.": {
+     "quiet": 0,
+     "normal": 0,
+     "raised": 0,
+     "yell": 1
+    },
+    "this": {
+     "quiet": 7,
+     "normal": 36,
+     "raised": 30,
+     "yell": 19
+    },
+    "this far.": {
+     "quiet": 0,
+     "normal": 0,
+     "raised": 0,
+     "yell": 1
+    },
+    "far.": {
+     "quiet": 0,
+     "normal": 0,
+     "raised": 0,
+     "yell": 1
+    }
+   },
+   "result": "no consistent set: rewrite or re-voice",
+   "delivery": null,
+   "new": []
+  },
+  {
+   "n": 11,
+   "line_key": "Marrick_m2",
+   "speaker": "Marrick",
+   "voice_type": "genericmalerough",
+   "text": "You're wearing her name.",
+   "wanted": [
+    "normal"
+   ],
+   "pitch_readable": true,
+   "old": [
+    {
+     "text": "you're",
+     "wem": "0059eaa5",
+     "start_s": 0.2,
+     "end_s": 0.38,
+     "edge": "mid",
+     "prob": 0.993,
+     "cls": "raised",
+     "score": 0.621,
+     "span_score": 0.159,
+     "f0_st": 5.498,
+     "tilt_db": -9.613,
+     "loud_db": -20.648,
+     "cut_in_db": -1.63,
+     "cut_out_db": 5.735,
+     "info": "00030E06",
+     "quest": "RQ_Settlement_Convince_01",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "wearing",
+     "wem": "0073ad1f",
+     "start_s": 0.48,
+     "end_s": 0.84,
+     "edge": "mid",
+     "prob": 0.919,
+     "cls": "quiet",
+     "score": -0.792,
+     "span_score": -1.438,
+     "f0_st": 4.812,
+     "tilt_db": -23.251,
+     "loud_db": -22.812,
+     "cut_in_db": 4.648,
+     "cut_out_db": 0.287,
+     "info": "00199914",
+     "quest": "DialogueGenericCitizensShips",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "her",
+     "wem": "007d2a0d",
+     "start_s": 0.78,
+     "end_s": 1.04,
+     "edge": "end",
+     "prob": 0.998,
+     "cls": "quiet",
+     "score": -0.924,
+     "span_score": -0.046,
+     "f0_st": 5.072,
+     "tilt_db": -10.212,
+     "loud_db": -21.896,
+     "cut_in_db": 2.708,
+     "cut_out_db": 30.0,
+     "info": "000F3F0E",
+     "quest": "DialogueGenericCitizens",
+     "context": "Detection/Combat To Lost"
+    },
+    {
+     "text": "name",
+     "wem": "0037ffe1",
+     "start_s": 0.98,
+     "end_s": 1.22,
+     "edge": "mid",
+     "prob": 1.0,
+     "cls": "normal",
+     "score": -0.273,
+     "span_score": 0.026,
+     "f0_st": 5.716,
+     "tilt_db": -11.723,
+     "loud_db": -28.136,
+     "cut_in_db": 10.017,
+     "cut_out_db": 3.081,
+     "info": "00124535",
+     "quest": "SE_TradeShip_TradeAuthority",
+     "context": "Scene/Custom Scene"
+    }
+   ],
+   "old_spread": {
+    "score": 1.55,
+    "f0_st": 0.9,
+    "tilt_db": 13.64
+   },
+   "available": {
+    "You're": {
+     "quiet": 21,
+     "normal": 121,
+     "raised": 47,
+     "yell": 21
+    },
+    "wearing": {
+     "quiet": 1,
+     "normal": 0,
+     "raised": 0,
+     "yell": 0
+    },
+    "her": {
+     "quiet": 6,
+     "normal": 9,
+     "raised": 2,
+     "yell": 2
+    },
+    "name.": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 0
+    }
+   },
+   "result": "no consistent set: rewrite or re-voice",
+   "delivery": null,
+   "new": []
+  }
+ ]
+}

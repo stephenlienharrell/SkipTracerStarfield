@@ -1,0 +1,236 @@
+{
+ "format": "sktr-wave2-ledger-runs/1",
+ "ledgers": {
+  "leaf-wp-006.1": {
+   "ledger": "tests/gates/WP-006/leaf-wp-006.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "e112c9b95c452ff7d0c647c56bf00816d053bf48ad17c38dcc365e09f4bebfbb",
+   "exit": 0,
+   "met": 41,
+   "total": 41,
+   "unmet": [],
+   "seconds": 25
+  },
+  "leaf-wp-044.1": {
+   "ledger": "tests/gates/WP-044/leaf-wp-044.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "31c8f5c7a4ad4e896859af84c24a44199b9c27d8ac166f110d5e79d3b574900e",
+   "exit": 0,
+   "met": 30,
+   "total": 30,
+   "unmet": [],
+   "seconds": 44
+  },
+  "leaf-wp-141.1": {
+   "ledger": "tests/gates/WP-141/leaf-wp-141.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "83ebfd9da29467d37b8e87614b6d067b7bbbfd3f2a612c4b59d64a847c1a84a3",
+   "exit": 1,
+   "met": 19,
+   "total": 20,
+   "unmet": [
+    "G4"
+   ],
+   "seconds": 2
+  },
+  "leaf-wp-141.2": {
+   "ledger": "tests/gates/WP-141/leaf-wp-141.2.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "95cdd57720c525146663924c28fc95b10c2048f245744733dd0f1ad36ce661ef",
+   "exit": 1,
+   "met": 17,
+   "total": 19,
+   "unmet": [
+    "G9",
+    "G16"
+   ],
+   "seconds": 18
+  },
+  "leaf-wp-141.3": {
+   "ledger": "tests/gates/WP-141/leaf-wp-141.3.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "30f097b498092b0288663d12dae1493ffa0a2340bdc357881c90ad71ed64f8a3",
+   "exit": 0,
+   "met": 22,
+   "total": 22,
+   "unmet": [],
+   "seconds": 8
+  },
+  "leaf-wp-206.1": {
+   "ledger": "tests/gates/WP-206/leaf-wp-206.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "70f0c3c64e580f29f7d1187c2fe728a861bfb50de251d5fd10504b1f724c02f0",
+   "exit": 0,
+   "met": 28,
+   "total": 28,
+   "unmet": [],
+   "seconds": 6
+  },
+  "leaf-wp-005.1": {
+   "ledger": "tests/gates/WP-005/leaf-wp-005.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "2186c52802142fc90e62d5d52a70da07ccc7bef770fd05fd5c77627d7f44009b",
+   "exit": 0,
+   "met": 36,
+   "total": 36,
+   "unmet": [],
+   "seconds": 16
+  },
+  "leaf-fix-b21.1": {
+   "ledger": "tests/gates/WP-006/leaf-fix-b21.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "9c8af035069c830fe3bdb10b57e8ff4219232b7966966d33d3371ca1bafa772e",
+   "exit": 0,
+   "met": 23,
+   "total": 23,
+   "unmet": [],
+   "seconds": 37
+  },
+  "leaf-wp-201.1": {
+   "ledger": "tests/gates/WP-201/leaf-wp-201.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "aa78382c404db330553cf0220f4d8bb415a7f17566aa8a6df183d819120d1cde",
+   "exit": 0,
+   "met": 41,
+   "total": 41,
+   "unmet": [],
+   "seconds": 25
+  },
+  "leaf-wp-016.1": {
+   "ledger": "tests/gates/WP-016/leaf-wp-016.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "504192d215a6eb4a7934b364043a6fed794506abfac9ebd5de4d973134945207",
+   "exit": 0,
+   "met": 28,
+   "total": 28,
+   "unmet": [],
+   "seconds": 32
+  },
+  "leaf-wp-018.1": {
+   "ledger": "tests/gates/WP-018/leaf-wp-018.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "225f1b2f9e535a5689d58bc217aa1c13f2b150fd193f91dc513815b1a2953a8e",
+   "exit": 0,
+   "met": 34,
+   "total": 34,
+   "unmet": [],
+   "seconds": 38
+  },
+  "leaf-wp-012.1": {
+   "ledger": "tests/gates/WP-012/leaf-wp-012.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "d38f46f72ae7aeb84e68d4183a646555c3d8599b041a2b46cc2b1147bf58c2ba",
+   "exit": 0,
+   "met": 26,
+   "total": 26,
+   "unmet": [],
+   "seconds": 27
+  },
+  "leaf-wp-013.1": {
+   "ledger": "tests/gates/WP-013/leaf-wp-013.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "195d435f004a760a0013bf92599971b5c49a26479fca5f0f2d4088e81b3c97da",
+   "exit": 0,
+   "met": 49,
+   "total": 49,
+   "unmet": [],
+   "seconds": 59
+  },
+  "leaf-wp-014.1": {
+   "ledger": "tests/gates/WP-014/leaf-wp-014.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "47cbce21ea04d1243977138a526b125bef2f96331ec5542d9aab428aa5a72355",
+   "exit": 0,
+   "met": 19,
+   "total": 19,
+   "unmet": [],
+   "seconds": 25
+  },
+  "leaf-wp-019.1": {
+   "ledger": "tests/gates/WP-019/leaf-wp-019.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "4b3b59ccd1032ff4241f251423025375f6545b4dc4dfcd9b0a72455de7b14498",
+   "exit": 0,
+   "met": 27,
+   "total": 27,
+   "unmet": [],
+   "seconds": 19
+  },
+  "leaf-wp-011.1": {
+   "ledger": "tests/gates/WP-011/leaf-wp-011.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "3e7f4a6a468783cd8a2834010ebcde8ad70ac325cd1e5300ed4696109eb7fc0c",
+   "exit": 0,
+   "met": 34,
+   "total": 34,
+   "unmet": [],
+   "seconds": 42
+  },
+  "leaf-wp-017.1": {
+   "ledger": "tests/gates/WP-017/leaf-wp-017.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "48c32d332a7285e325ccc5620bc9a7ae35db64890b1b16c21c2ba6677cb332bf",
+   "exit": 0,
+   "met": 26,
+   "total": 26,
+   "unmet": [],
+   "seconds": 79
+  },
+  "leaf-wp-015.1": {
+   "ledger": "tests/gates/WP-015/leaf-wp-015.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "8649b70dd522261ccea1373e4e3309c998775d319ee1eaa669dfac1b0966c119",
+   "exit": 0,
+   "met": 23,
+   "total": 23,
+   "unmet": [],
+   "seconds": 38
+  },
+  "leaf-wp-023.1": {
+   "ledger": "tests/gates/WP-023/leaf-wp-023.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "34e8c193276075f3a6a2a0614a6c47c7e14dc9cc71188a49bb0aa23b42ccd135",
+   "exit": 0,
+   "met": 31,
+   "total": 31,
+   "unmet": [],
+   "seconds": 54
+  },
+  "leaf-wp-023.4": {
+   "ledger": "tests/gates/WP-023/leaf-wp-023.4.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "04a8ef611ab34cfdf0756ba7c7543b55a1b6e20cd8ffb739ff22f809231d2fd9",
+   "exit": 0,
+   "met": 22,
+   "total": 22,
+   "unmet": [],
+   "seconds": 48
+  },
+  "leaf-prep-b1.1": {
+   "ledger": "tests/gates/WP-006/leaf-prep-b1.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "409e34adeed8b5201dcb4f3920a291d0f351c66d05fd84756e5c845454ae8d91",
+   "exit": 1,
+   "met": 17,
+   "total": 18,
+   "unmet": [
+    "G3"
+   ],
+   "seconds": 8
+  },
+  "leaf-wp-004.1": {
+   "ledger": "tests/gates/WP-004/leaf-wp-004.1.md",
+   "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c",
+   "outputSha256": "0a7d8af66d2ef1e303f03d8b19acba9a23fbc01e6a5519dfdbe0fd452054e741",
+   "exit": 1,
+   "met": 35,
+   "total": 37,
+   "unmet": [
+    "G17",
+    "G21"
+   ],
+   "seconds": 8
+  }
+ },
+ "sourceSha256": "62d1b8403f6b22ddaf19db867cac24839aa4455a3014dfa891f343cf8426ed1c"
+}

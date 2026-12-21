@@ -1,0 +1,133 @@
+APPROVAL REQUIRED leaf-wave2-integrate.1:G0
+    CHECK: node tools/gates/wp-004/lint-ledger.mjs .unlazy/m0/gates/leaf-wave2-integrate.1.md
+    EXPECT: LEDGER LINT OK manual=0
+    CWD: /root/wint2
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/cdbd10acbe67d5de6c33c2a6b88eb4dc3aace7800cbfe95793eb3d8dab72d9ff.json
+APPROVAL REQUIRED leaf-wave2-integrate.1:G1
+    CHECK: node tools/gates/wave2/check-ledgers.mjs
+    EXPECT: /^LEDGERS ALL MET n=22 gates=\d+ preexisting=leaf-wp-141\.1:G4,leaf-wp-141\.2:G9\+G16,leaf-prep-b1\.1:G3,leaf-wp-004\.1:G17\+G21$/m
+    CWD: /root/wint2
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/fad338f4b472dd32301b0ce79c223d19714de1c3ab028a3ba27219b8e09c77a1.json
+APPROVAL REQUIRED leaf-wave2-integrate.1:G1c
+    CHECK: node tools/gates/wave2/check-ledgers.mjs --control
+    EXPECT: LEDGERS CONTROL FLAGGED E_UNMET,E_COUNT,E_STALE
+    CWD: /root/wint2
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/fcdac05eb78e8bac2fafdde7d1ec0dcfc335acd53ad48979e5f646e0c2ce8e8d.json
+APPROVAL REQUIRED leaf-wave2-integrate.1:G2
+    CHECK: node tools/gates/wave2/check-merges.mjs
+    EXPECT: MERGES OK branches=13 evidence-edits=8
+    CWD: /root/wint2
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/8a19ce14b0f6431c3521476e3c975e62978702b07054a03e49182d99a5ebf418.json
+APPROVAL REQUIRED leaf-wave2-integrate.1:G2c
+    CHECK: node tools/gates/wave2/check-merges.mjs --control
+    EXPECT: MERGES CONTROL FLAGGED E_EVIDENCE_EDIT,E_NOT_MERGED
+    CWD: /root/wint2
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/6fe59d1491823493f61b01b51499fc05b9302d88f0412ab9707f16bc33b75a17.json
+APPROVAL REQUIRED leaf-wave2-integrate.1:G3
+    CHECK: node tools/gates/wave2/check-suites.mjs
+    EXPECT: /^SUITES OK python-records=(\d+)\/\1 dotnet=(\d+)\/\2 evidence=\2$/m
+    CWD: /root/wint2
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/947004f7e7523519ebd2629712986cc10c61b7757215deaea471dfeb709ff24b.json
+APPROVAL REQUIRED leaf-wave2-integrate.1:G3c
+    CHECK: node tools/gates/wave2/check-suites.mjs --control && node tools/gates/wp-006/run-py-tests.mjs --control
+    EXPECT: PY TESTS CONTROL FLAGGED E_FLOOR,E_SUITE,E_EMPTY
+    CWD: /root/wint2
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/b810ea6e90386072fb732216dbf3cfe7cb172f46f9390e0629753e78cba1519b.json
+APPROVAL REQUIRED leaf-wave2-integrate.1:G4
+    CHECK: node tools/gates/wave2/check-proto-hashes.mjs --table tests/gates/WAVE2/evidence/proto-hashes.json
+    EXPECT: /^PROTO HASHES IDENTICAL plugins=26 configs=13$/m
+    CWD: /root/wint2
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/fde6e9ef28f55a1bafbf187ebf75320c0e0f1689b75479ba19e89d86f8a37c6c.json
+APPROVAL REQUIRED leaf-wave2-integrate.1:G4c
+    CHECK: node tools/gates/wave2/check-proto-hashes.mjs --control
+    EXPECT: PROTO HASH CONTROL FLAGGED E_HASH_DIFF,E_BUILD
+    CWD: /root/wint2
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/d6a60b92da9c5c61a9c633af428f72ee648f58d683a2be2d24e240e88b4994e8.json
+APPROVAL REQUIRED leaf-wave2-integrate.1:G5
+    CHECK: node tools/gates/wave2/check-shipping.mjs
+    EXPECT: /^SHIPPING UNCHANGED records=81 blocks=10 overlaps=0$/m
+    CWD: /root/wint2
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/cb4b08ecabbb48cad370b9499840fc26cbcd12a9d2c4957cbe8feb92161fff53.json
+APPROVAL REQUIRED leaf-wave2-integrate.1:G5c
+    CHECK: node tools/gates/wave2/check-shipping.mjs --control
+    EXPECT: SHIPPING CONTROL FLAGGED E_OVERLAP,E_PLAN_DIFF
+    CWD: /root/wint2
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/86c713f172eaea73687dc81d8d0bdbdda267eca783e1add0337203d7e533664e.json
+APPROVAL REQUIRED leaf-wave2-integrate.1:G6
+    CHECK: node tools/gates/wave2/check-hygiene.mjs
+    EXPECT: /^WAVE2 HYGIENE OK files=\d+ fixtures=\d+$/m
+    CWD: /root/wint2
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/88e5e821a60318db17be72dc4ba75850cece10640f36eb1e4920d84d5cabf84b.json
+APPROVAL REQUIRED leaf-wave2-integrate.1:G6c
+    CHECK: node tools/gates/wave2/check-hygiene.mjs --control
+    EXPECT: WAVE2 HYGIENE CONTROL FLAGGED E_USER_FOLDER,E_EMAIL,BANNED_WORD,BINARY
+    CWD: /root/wint2
+    SHELL: /bin/sh
+    PATH: /root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    APPROVED: /root/.unlazy/approved/431c7382dadcd7f2d3cf714c5974f7d581b42d9aab1311dfa04df9f38dccec79.json
+  RUN  leaf-wave2-integrate.1:G0 shell=/bin/sh cwd=/root/wint2 PATH=/root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wave2-integrate.1:G1 shell=/bin/sh cwd=/root/wint2 PATH=/root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wave2-integrate.1:G1c shell=/bin/sh cwd=/root/wint2 PATH=/root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wave2-integrate.1:G2 shell=/bin/sh cwd=/root/wint2 PATH=/root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wave2-integrate.1:G2c shell=/bin/sh cwd=/root/wint2 PATH=/root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wave2-integrate.1:G3 shell=/bin/sh cwd=/root/wint2 PATH=/root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wave2-integrate.1:G3c shell=/bin/sh cwd=/root/wint2 PATH=/root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wave2-integrate.1:G4 shell=/bin/sh cwd=/root/wint2 PATH=/root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wave2-integrate.1:G4c shell=/bin/sh cwd=/root/wint2 PATH=/root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wave2-integrate.1:G5 shell=/bin/sh cwd=/root/wint2 PATH=/root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wave2-integrate.1:G5c shell=/bin/sh cwd=/root/wint2 PATH=/root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wave2-integrate.1:G6 shell=/bin/sh cwd=/root/wint2 PATH=/root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  RUN  leaf-wave2-integrate.1:G6c shell=/bin/sh cwd=/root/wint2 PATH=/root/.claude/rm-guard/58e809ec38f40c2c2d2c2011d941a728/refuse:/root/.claude/rm-guard/0804b65e68073588977eee2d2eb5e343:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  PASS leaf-wave2-integrate.1:G0: this ledger passes strict lint (no manual gates)
+       exit=0; EXPECT=matched; output=sha256=c149a60212c8393ba9c59aa91d7f084d1b271398bbb7c1d7d79c26c55318f227; bytes=24
+  PASS leaf-wave2-integrate.1:G1: every ledger of tools/gates/wave2/ledgers.mjs (006.1, 044.1, 141.1-141.3, 206.1, 005.1, fix-b21.1, 201.1, 016.1, 018.1, 012.1, 013.1, 014.1, 019.1, 011.1, 017.1, 015.1, 023.1, 023.4, and prep-b1.1 and 004.1 for their known gaps) was re-run on this tree by tools/gates/wave2/run-ledgers.mjs (gate-check --reverify --approve --timeout 900 through tools/gates/wp-200/redact-gate-check.mjs, committed ledgers left byte-identical), the evidence is for this tree (source hash) and each ends ALL MET with its committed gate count, or unmet only on gates already unmet on a68793d (141.1 G4, 141.2 G9/G16, prep-b1.1 G3, 004.1 G17/G21)
+       exit=0; EXPECT=matched; output=sha256=ac272625c7f3184c83f5590682dbe336c240ae1b426e7dd54f05733a00fbfa77; bytes=770
+  PASS leaf-wave2-integrate.1:G1c: positive controls: the same judge flags a real output edited to end UNMET on a gate that was met before wave 2, an output whose gate count is one off the ledger's, and an index whose source hash no longer matches after a one-byte edit of a file the ledgers ran over
+       exit=0; EXPECT=matched; output=sha256=424577482646b4e1caf85878a010763a110e99418df958fb916b2d8b852b27ea; bytes=48
+  PASS leaf-wave2-integrate.1:G2: wave2-integrate holds a68793d and a --no-ff merge of each pinned wave-2 tip (wp-023-voice inside wp-023-tone), and no docs/parts/WP-*/ or tests/gates/WP-*/ file differs from the base and every merged tip except the listed ones the merge needed (each printed with its reason)
+       exit=0; EXPECT=matched; output=sha256=341b34574e06e71a212323764ab7182d5c859514fb2f07404ddb5b448e5b148d; bytes=1276
+  PASS leaf-wave2-integrate.1:G2c: positive controls: an edited evidence file left off the list and a tip that is not merged are flagged
+       exit=0; EXPECT=matched; output=sha256=f41f12484157907f130d093072a863d4ca40aeb51ae1404c3bc6cb04d09feaf9; bytes=52
+  PASS leaf-wave2-integrate.1:G3: the records Python suite passes with "Ran" equal to a separately collected count (tools/gates/wp-006/run-py-tests.mjs), the .NET suite passes in a copy of this tree with the run total equal to `dotnet test --list-tests`, and the committed WP-141 .NET evidence holds that same total with 0 failed
+       exit=0; EXPECT=matched; output=sha256=f3b9e2815a56dc36e06badcb2e7d395d79856d8eac38159f47d28b2063ee60de; bytes=58
+  PASS leaf-wave2-integrate.1:G3c: positive controls: one deliberately failing [Fact] added to a copy is flagged as the only failure; the Python count judge flags a floor above the measured count, a suite with a module that fails to import and an empty suite
+       exit=0; EXPECT=matched; output=sha256=eea474e15b76c7d9586f67aeeba92b68fed5e393bb46d92e2280954fba3de09e; bytes=88
+  PASS leaf-wave2-integrate.1:G4: every wave-2 dev-only prototype plugin tools/records builds (WP-201, 016, 018, 012 proto and generator fixture, 013, 014 harness, 019, 011 proto and auto, 017 proto and protob, 015) has the same sha256 per output plugin when built from its branch tip's tree with that tree's generator and from this tree with the merged generator (same specs, locks and data: none, WP-017's stand-in masters, or a stand-in Starfield.esm for the WP-011/012 copies); the WP-015 and WP-016 ship tools and their inputs are unchanged
+       exit=0; EXPECT=matched; output=sha256=0ac7541f4fa862d2afe7a6eac4377bf1d92ce2e3a64bc7a222796712a80377f4; bytes=3665
+  PASS leaf-wave2-integrate.1:G4c: positive controls: a one-value edit of the WP-201 prototype spec on the merged side changes the hash and is flagged, and a generator run that fails is flagged rather than read as "nothing differs"
+       exit=0; EXPECT=matched; output=sha256=2897adb4f47fc869558b4aaafe647a94b5c6015e67ac5bf2dca2d88689070d11; bytes=47
+  PASS leaf-wave2-integrate.1:G5: the shipping plugin: plugin/ byte-identical to a68793d, the frozen plan of the merged generator equal to the base generator's (records=81, lock unchanged), the plugin both build from it identical, tools/build.ps1 and the example config's navmeshFrom/navmeshBlock exactly wp-006-fixes-b21's; records.config.json blocks inside the FormID range, none overlapping, every branch's block kept
+       exit=0; EXPECT=matched; output=sha256=e33ffaafe2ec578ce31192fad207af5d148aeb7739ae361bfe4496ce28ec83e7; bytes=919
+  PASS leaf-wave2-integrate.1:G5c: positive controls: WP-012's block moved onto WP-011's is flagged as an overlap, and a one-value edit of plugin/records/core.yaml in a copy changes the plan
+       exit=0; EXPECT=matched; output=sha256=77215eb56e0729c96b0c3d9d0eb5810495464dbd9a4776a9dc0aa647d2692b41; bytes=47
+  PASS leaf-wave2-integrate.1:G6: hygiene over every file wave 2 changed or added (banned word, Windows user folders other than the made-up names of redaction self-tests, Steam IDs, e-mail addresses) and no tracked binary in the repo
+       exit=0; EXPECT=matched; output=sha256=8b426c4210b006925cb3cafb28e061e0df7082a189988d43f37e9beb211dbf85; bytes=39
+  PASS leaf-wave2-integrate.1:G6c: positive controls: the fixture rule passes only a made-up name in a test or redaction script (a real-looking name, a doc file and an e-mail are refused), the hygiene checker flags a planted user folder, the banned-word checker its fixture, and the binary scan a force-added fake plugin
+       exit=0; EXPECT=matched; output=sha256=5580a0f633034f4c0512ec89242581f36d340bae922472603b64b3b50b7fdab0; bytes=71
+leaf-wave2-integrate.1.md: 13 gates
+ALL MET (13 met, reran: 13, previously met reverified: 13)
+LEDGER UNCHANGED leaf-wave2-integrate.1.md sha256=0c9e412042a4 (gate-check ran on a temp copy: /tmp/sktr-gate-check-ledgers/6365480b7653/leaf-wave2-integrate.1.md)

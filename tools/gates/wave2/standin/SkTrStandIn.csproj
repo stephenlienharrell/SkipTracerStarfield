@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Wave-2 integration (leaf-wave2-integrate.1 G4): writes a stand-in Starfield.esm holding one record for every
+       copyFrom FormKey of the given plans, so prototype plugins whose specs copy vanilla records (WP-011, WP-012) can be
+       built in the cloud with two generators from identical inputs. Not game data; the hashes are for the comparison
+       only. Same pinned Mutagen as tools/records. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SkTrStandIn</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mutagen.Bethesda.Starfield" Version="[0.54.4]" />
+  </ItemGroup>
+
+</Project>

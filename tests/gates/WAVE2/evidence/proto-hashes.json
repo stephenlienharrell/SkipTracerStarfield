@@ -1,0 +1,265 @@
+{
+ "format": "sktr-wave2-proto-hashes/1",
+ "rows": [
+  {
+   "wp": "WP-201",
+   "branch": "wp-201-quest-lifecycle",
+   "tip": "198e471",
+   "config": "tests/gates/WP-201/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP201.esm",
+   "branchSha256": "e5047234534983ff987987fb9221f9973edbc93f5700b9fe82dd7cd93f5ff4ec",
+   "mergedSha256": "e5047234534983ff987987fb9221f9973edbc93f5700b9fe82dd7cd93f5ff4ec",
+   "identical": true
+  },
+  {
+   "wp": "WP-201",
+   "branch": "wp-201-quest-lifecycle",
+   "tip": "198e471",
+   "config": "tests/gates/WP-201/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP201.esp",
+   "branchSha256": "25f28b771423b65e9e989d5a77494bb4df77d78e9d2dbdb219cf5123867e8001",
+   "mergedSha256": "25f28b771423b65e9e989d5a77494bb4df77d78e9d2dbdb219cf5123867e8001",
+   "identical": true
+  },
+  {
+   "wp": "WP-016",
+   "branch": "wp-016-ship-reads",
+   "tip": "0e1d174",
+   "config": "tests/gates/WP-016/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP016.esm",
+   "branchSha256": "f975a7fd0e66105e81e21f92d2272c7df6b171d7d4c2492f6a05f1362433fec1",
+   "mergedSha256": "f975a7fd0e66105e81e21f92d2272c7df6b171d7d4c2492f6a05f1362433fec1",
+   "identical": true
+  },
+  {
+   "wp": "WP-016",
+   "branch": "wp-016-ship-reads",
+   "tip": "0e1d174",
+   "config": "tests/gates/WP-016/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP016.esp",
+   "branchSha256": "9868ffb51176d648aac8f8f1c41883ccd74985d0d087e1793d6a7df71959c9c9",
+   "mergedSha256": "9868ffb51176d648aac8f8f1c41883ccd74985d0d087e1793d6a7df71959c9c9",
+   "identical": true
+  },
+  {
+   "wp": "WP-018",
+   "branch": "wp-018-security-scanner-bounty",
+   "tip": "881a36c",
+   "config": "tests/gates/WP-018/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP018.esm",
+   "branchSha256": "59c713e7429624907a789fad4a6874075f2cef5d87440458458b02bcf2d18683",
+   "mergedSha256": "59c713e7429624907a789fad4a6874075f2cef5d87440458458b02bcf2d18683",
+   "identical": true
+  },
+  {
+   "wp": "WP-018",
+   "branch": "wp-018-security-scanner-bounty",
+   "tip": "881a36c",
+   "config": "tests/gates/WP-018/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP018.esp",
+   "branchSha256": "38e2bb05870142ff2ccc619b5a82426e591693ce249662af2c9936ff79467535",
+   "mergedSha256": "38e2bb05870142ff2ccc619b5a82426e591693ce249662af2c9936ff79467535",
+   "identical": true
+  },
+  {
+   "wp": "WP-012",
+   "branch": "wp-012-persist-names",
+   "tip": "7346511",
+   "config": "tests/gates/WP-012/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP012.esm",
+   "branchSha256": "2d9169e5c7d1dc959c0e7bfcf673b41b5e3e5c2896c7e8cd7dcf30a5ddeb9b2a",
+   "mergedSha256": "2d9169e5c7d1dc959c0e7bfcf673b41b5e3e5c2896c7e8cd7dcf30a5ddeb9b2a",
+   "identical": true
+  },
+  {
+   "wp": "WP-012",
+   "branch": "wp-012-persist-names",
+   "tip": "7346511",
+   "config": "tests/gates/WP-012/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP012.esp",
+   "branchSha256": "e8dc27d56ff17d98119b5b4ffa979768c578df8922e5713ccf3850c82109e348",
+   "mergedSha256": "e8dc27d56ff17d98119b5b4ffa979768c578df8922e5713ccf3850c82109e348",
+   "identical": true
+  },
+  {
+   "wp": "WP-012",
+   "branch": "wp-012-persist-names",
+   "tip": "7346511",
+   "config": "tests/gates/WP-012/fixtures/generator/records.config.json",
+   "plugin": "SkTr_Fixture012.esm",
+   "branchSha256": "4b057a85cc9dffde408ed9088c254d6ce2bfd0f82a8daf7bff540cd8ccd8809e",
+   "mergedSha256": "4b057a85cc9dffde408ed9088c254d6ce2bfd0f82a8daf7bff540cd8ccd8809e",
+   "identical": true
+  },
+  {
+   "wp": "WP-012",
+   "branch": "wp-012-persist-names",
+   "tip": "7346511",
+   "config": "tests/gates/WP-012/fixtures/generator/records.config.json",
+   "plugin": "SkTr_Fixture012.esp",
+   "branchSha256": "3d917eb5215dc8e80823cd88f2588729f1f83ac54043d8c7b4132dc401390081",
+   "mergedSha256": "3d917eb5215dc8e80823cd88f2588729f1f83ac54043d8c7b4132dc401390081",
+   "identical": true
+  },
+  {
+   "wp": "WP-013",
+   "branch": "wp-013-crime-events",
+   "tip": "393309a",
+   "config": "tests/gates/WP-013/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP013.esm",
+   "branchSha256": "30c3141d5e61a9632ed43171e003cc512893e82f3212a7881033c4309d54f4c3",
+   "mergedSha256": "30c3141d5e61a9632ed43171e003cc512893e82f3212a7881033c4309d54f4c3",
+   "identical": true
+  },
+  {
+   "wp": "WP-013",
+   "branch": "wp-013-crime-events",
+   "tip": "393309a",
+   "config": "tests/gates/WP-013/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP013.esp",
+   "branchSha256": "9929747a3f8ec7e76d0bf59662a9730acb24537c721fce7299b2011cb4949dbe",
+   "mergedSha256": "9929747a3f8ec7e76d0bf59662a9730acb24537c721fce7299b2011cb4949dbe",
+   "identical": true
+  },
+  {
+   "wp": "WP-014",
+   "branch": "wp-014-capture",
+   "tip": "ad4c1c6",
+   "config": "tests/gates/WP-014/bor/harness/records.config.json",
+   "plugin": "SkTr_Proto_WP014.esm",
+   "branchSha256": "701ddbd21aad960f06d613eee29cfa8667d6da5cb8924e0a85710437bd964977",
+   "mergedSha256": "701ddbd21aad960f06d613eee29cfa8667d6da5cb8924e0a85710437bd964977",
+   "identical": true
+  },
+  {
+   "wp": "WP-014",
+   "branch": "wp-014-capture",
+   "tip": "ad4c1c6",
+   "config": "tests/gates/WP-014/bor/harness/records.config.json",
+   "plugin": "SkTr_Proto_WP014.esp",
+   "branchSha256": "1d9c7c73a088f85c10471a01095d256123f944bdec51311e82245b6602869d5e",
+   "mergedSha256": "1d9c7c73a088f85c10471a01095d256123f944bdec51311e82245b6602869d5e",
+   "identical": true
+  },
+  {
+   "wp": "WP-019",
+   "branch": "wp-019-cruise-pcm",
+   "tip": "74a643f",
+   "config": "tests/gates/WP-019/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP019.esm",
+   "branchSha256": "97df8df43741b37941e0ff283d846c87ad00235aa38f03100976e57392946805",
+   "mergedSha256": "97df8df43741b37941e0ff283d846c87ad00235aa38f03100976e57392946805",
+   "identical": true
+  },
+  {
+   "wp": "WP-019",
+   "branch": "wp-019-cruise-pcm",
+   "tip": "74a643f",
+   "config": "tests/gates/WP-019/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP019.esp",
+   "branchSha256": "1030d50831a9b5d8a70d0907b5e318ba777458aefa69ecd2959c739873e67b0c",
+   "mergedSha256": "1030d50831a9b5d8a70d0907b5e318ba777458aefa69ecd2959c739873e67b0c",
+   "identical": true
+  },
+  {
+   "wp": "WP-011",
+   "branch": "wp-011-tracker-terminal",
+   "tip": "7e0d037",
+   "config": "tests/gates/WP-011/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP011.esm",
+   "branchSha256": "c427594bc85529d57e9dde010064129e887bcec5434a81b320e855ad4d02d310",
+   "mergedSha256": "c427594bc85529d57e9dde010064129e887bcec5434a81b320e855ad4d02d310",
+   "identical": true
+  },
+  {
+   "wp": "WP-011",
+   "branch": "wp-011-tracker-terminal",
+   "tip": "7e0d037",
+   "config": "tests/gates/WP-011/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP011.esp",
+   "branchSha256": "9b2e3aa035be197785ab723a3dd8b15c7f5b5ca232d17223bc00675c7e59a8d4",
+   "mergedSha256": "9b2e3aa035be197785ab723a3dd8b15c7f5b5ca232d17223bc00675c7e59a8d4",
+   "identical": true
+  },
+  {
+   "wp": "WP-011",
+   "branch": "wp-011-tracker-terminal",
+   "tip": "7e0d037",
+   "config": "tests/gates/WP-011/bor/auto/records.config.json",
+   "plugin": "SkTr_Proto_WP011_Auto.esm",
+   "branchSha256": "19a97ca6191deeada8496aad6ab8deeeff748369bec2c4e2451ca581b500782b",
+   "mergedSha256": "19a97ca6191deeada8496aad6ab8deeeff748369bec2c4e2451ca581b500782b",
+   "identical": true
+  },
+  {
+   "wp": "WP-011",
+   "branch": "wp-011-tracker-terminal",
+   "tip": "7e0d037",
+   "config": "tests/gates/WP-011/bor/auto/records.config.json",
+   "plugin": "SkTr_Proto_WP011_Auto.esp",
+   "branchSha256": "39b2182905867a01a375966fb5b993a9c726c2b514a074529af6491e450a7613",
+   "mergedSha256": "39b2182905867a01a375966fb5b993a9c726c2b514a074529af6491e450a7613",
+   "identical": true
+  },
+  {
+   "wp": "WP-017",
+   "branch": "wp-017-boards",
+   "tip": "76fcb06",
+   "config": "tests/gates/WP-017/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP017.esm",
+   "branchSha256": "f9f03f4ea2bcd4f4d648de06e5b9a787995712acc79c3bc82f301b68456afcc4",
+   "mergedSha256": "f9f03f4ea2bcd4f4d648de06e5b9a787995712acc79c3bc82f301b68456afcc4",
+   "identical": true
+  },
+  {
+   "wp": "WP-017",
+   "branch": "wp-017-boards",
+   "tip": "76fcb06",
+   "config": "tests/gates/WP-017/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP017.esp",
+   "branchSha256": "4ee0fc1879ff7ba86d08d308a7d5b67db584a9b372fe64372ded21ddb2791e00",
+   "mergedSha256": "4ee0fc1879ff7ba86d08d308a7d5b67db584a9b372fe64372ded21ddb2791e00",
+   "identical": true
+  },
+  {
+   "wp": "WP-017",
+   "branch": "wp-017-boards",
+   "tip": "76fcb06",
+   "config": "tests/gates/WP-017/bor/protob/records.config.json",
+   "plugin": "SkTr_Proto_WP017b.esm",
+   "branchSha256": "1ab3a815579e55378909b9fe4c9d804a0c89916c60814ea391f232fac39ad112",
+   "mergedSha256": "1ab3a815579e55378909b9fe4c9d804a0c89916c60814ea391f232fac39ad112",
+   "identical": true
+  },
+  {
+   "wp": "WP-017",
+   "branch": "wp-017-boards",
+   "tip": "76fcb06",
+   "config": "tests/gates/WP-017/bor/protob/records.config.json",
+   "plugin": "SkTr_Proto_WP017b.esp",
+   "branchSha256": "065b70aff39bb0137fa3fa8e643b1e928309d9b27df1fc2afcf80d77072ada03",
+   "mergedSha256": "065b70aff39bb0137fa3fa8e643b1e928309d9b27df1fc2afcf80d77072ada03",
+   "identical": true
+  },
+  {
+   "wp": "WP-015",
+   "branch": "wp-015-ships",
+   "tip": "6b7c678",
+   "config": "tests/gates/WP-015/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP015.esm",
+   "branchSha256": "881362ae43fbea72096ad97ba833929b648d04fa27fdf81659da0491cb0ad018",
+   "mergedSha256": "881362ae43fbea72096ad97ba833929b648d04fa27fdf81659da0491cb0ad018",
+   "identical": true
+  },
+  {
+   "wp": "WP-015",
+   "branch": "wp-015-ships",
+   "tip": "6b7c678",
+   "config": "tests/gates/WP-015/bor/proto/records.config.json",
+   "plugin": "SkTr_Proto_WP015.esp",
+   "branchSha256": "0e5ca056b7294c12912696987bbb78818b4eac5a1bf6f46becb988ef1dfbd9f6",
+   "mergedSha256": "0e5ca056b7294c12912696987bbb78818b4eac5a1bf6f46becb988ef1dfbd9f6",
+   "identical": true
+  }
+ ]
+}

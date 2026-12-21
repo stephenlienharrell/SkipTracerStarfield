@@ -1,0 +1,10 @@
+COMMAND=E:\SkipTracerDev\wt-wp017\.venv\Scripts\python.exe E:\SkipTracerDev\wt-wp017\tools\pc\sktr_xedit.py run E:\SkipTracerDev\wt-wp017\tools\xedit\SkTr_HeaderGate.pas --profile SkTr-dev --timeout 900 --launch mo2 --short --extra SkTr_Proto_WP017.esm --extra SkTr_Proto_WP017b.esm --out E:\SkipTracerDev\wt-wp017\tests\gates\WP-017\evidence\headergate.txt
+EXIT=0
+MODLIST_RESTORED=True
+RUN E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run E:\SkipTracerDev\Tools\SF1Edit\SF1Edit64.exe -a "\"-D:E:\SkipTracerDev\Stock Game\Data\\\\\" -P:E:\SkipTracerDev\work\short-plugins-SkTr-dev.txt -autoload -nobuildrefs -script:SkTr_HeaderGate.pas -autoexit"
+SIG QUST 2
+SIG SMQN 2
+ENDFILE
+REF FILE=SFBGS003.esm FLAGS=0x00000481 FLAGNAMES=Master;Localized;Medium
+SKTR_HEADERGATE_END files=3
+XEDIT OK script=SkTr_HeaderGate.pas report=E:\SkipTracerDev\wt-wp017\tests\gates\WP-017\evidence\headergate.txt sha256=63586c26bd85acd865c47035ccbff4fe63ceeb7ede25203be92386c0a6f76448 overwrite=empty

@@ -101,6 +101,7 @@ Float Property ANCHOR_TOLERANCE = 2.0 AutoReadOnly
 
 Int Phase = 0
 Bool LoadRan = False
+Bool LoadSeen = False
 Int CycleCount = 0
 ObjectReference[] Slots
 Float[] SlotX
@@ -123,6 +124,7 @@ Event OnQuestInit()
 EndEvent
 
 Event Actor.OnPlayerLoadGame(Actor akSender)
+	LoadSeen = True
 	If Phase == 1 && !LoadRan
 		StartTimer(SettleSeconds, T_LOADED)
 	EndIf
@@ -173,6 +175,10 @@ Function RunFresh()
 	L("SKTR|P017|save|name=" + SaveName)
 	Game.RequestSaveByName(SaveName)
 	Utility.Wait(8.0)
+	If LoadSeen
+		; the save holds this waiting function: loaded in S2 it goes on here and would end S2 (WP-005 handbook notes)
+		Return
+	EndIf
 	L("SKTR|DONE|P017|phase=fresh cycles=" + CycleCount)
 	If QuitWhenDone
 		Debug.QuitGame()

@@ -1,0 +1,400 @@
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.OnTimer() - "MissionStealQuestScript.psc" Line 44
+[13:19:01] error: Cannot call SetValue() on a None object, aborting function call
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.GetActualReward() - "MissionStealQuestScript.psc" Line 60
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 118
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.InitializeCargo() - "MissionStealQuestScript.psc" Line 89
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.OnTimer() - "MissionStealQuestScript.psc" Line 44
+[13:19:01] error: Cannot call CargoMiscObject() on a None object, aborting function call
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.GetActualReward() - "MissionStealQuestScript.psc" Line 63
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 118
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.InitializeCargo() - "MissionStealQuestScript.psc" Line 89
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.OnTimer() - "MissionStealQuestScript.psc" Line 44
+[13:19:01] error: Cannot call GetGoldValue() on a None object, aborting function call
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.GetActualReward() - "MissionStealQuestScript.psc" Line 63
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 118
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.InitializeCargo() - "MissionStealQuestScript.psc" Line 89
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.OnTimer() - "MissionStealQuestScript.psc" Line 44
+[13:19:01] warning: Assigning None to a non-object variable named "::temp16"
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.GetActualReward() - "MissionStealQuestScript.psc" Line 63
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 118
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.InitializeCargo() - "MissionStealQuestScript.psc" Line 89
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.OnTimer() - "MissionStealQuestScript.psc" Line 44
+[13:19:01] error: SkTr_Proto017_MissionKeyShared (FD09130C): attempting to start event scoped quest outside of story manager.
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.SetCurrentStageID() - "<native>" Line ?
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.setStage() - "Quest.psc" Line 218
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 130
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.InitializeCargo() - "MissionStealQuestScript.psc" Line 89
+	[SkTr_Proto017_MissionKeyShared (FD09130C)].MissionStealQuestScript.OnTimer() - "MissionStealQuestScript.psc" Line 44
+[13:19:01] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKeyShared (FD09130C)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:01] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKeyShared (FD09130C)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:01] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKeyShared (FD09130C)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:04] error: Cannot clear a None array
+[13:19:04] error: Cannot clear a None array
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnAliasShutdown() - "DefaultCollectionAliasParent.psc" Line 109
+[13:19:04] error: Cannot clear a None array
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnAliasShutdown() - "DefaultCollectionAliasParent.psc" Line 109
+[13:19:05] error: Cannot call SetValue() on a None object, aborting function call
+[13:19:05] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:19:05] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:19:05] error: Cannot register for an event from a None object
+[13:19:05] error: Cannot register for an event from a None object
+[13:19:05] error: Cannot register for an event from a None object
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:06] error: Cannot call Enable() on a None object, aborting function call
+[13:19:06] warning: Assigning None to a non-object variable named "::temp21"
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:06] error: Cannot call SetValue() on a None object, aborting function call
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:06] error: Cannot call SetValue() on a None object, aborting function call
+	[SkTr_Proto017b_MissionKey (FD081303)].MissionStealQuestScript.GetActualReward() - "MissionStealQuestScript.psc" Line 60
+	[SkTr_Proto017b_MissionKey (FD081303)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 118
+	[SkTr_Proto017b_MissionKey (FD081303)].MissionStealQuestScript.InitializeCargo() - "MissionStealQuestScript.psc" Line 89
+	[SkTr_Proto017b_MissionKey (FD081303)].MissionStealQuestScript.OnTimer() - "MissionStealQuestScript.psc" Line 44
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:06] error: Cannot call SetValue() on a None object, aborting function call
+	[SkTr_Proto017_MissionKey (FD09130B)].MissionStealQuestScript.GetActualReward() - "MissionStealQuestScript.psc" Line 60
+	[SkTr_Proto017_MissionKey (FD09130B)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 118
+	[SkTr_Proto017_MissionKey (FD09130B)].MissionStealQuestScript.InitializeCargo() - "MissionStealQuestScript.psc" Line 89
+	[SkTr_Proto017_MissionKey (FD09130B)].MissionStealQuestScript.OnTimer() - "MissionStealQuestScript.psc" Line 44
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:07] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:07] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:07] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:07] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:10] SKTR|P017|board|Key|i=3 vanilla=1 vlist=10 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:19:11] error: Cannot clear a None array
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKeyShared (FD09130C)].defaultcollectionaliasoncontainerto.OnAliasShutdown() - "DefaultCollectionAliasParent.psc" Line 109
+[13:19:12] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020935 route=PassTime
+[13:19:15] error: Cannot clear a None array
+[13:19:16] error: Cannot clear a None array
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnAliasShutdown() - "DefaultCollectionAliasParent.psc" Line 109
+[13:19:16] error: Cannot clear a None array
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnAliasShutdown() - "DefaultCollectionAliasParent.psc" Line 109
+[13:19:16] error: Cannot call SetValue() on a None object, aborting function call
+[13:19:16] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:19:16] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:19:17] error: Cannot register for an event from a None object
+[13:19:17] error: Cannot register for an event from a None object
+[13:19:17] error: Cannot register for an event from a None object
+[13:19:17] error: Cannot call Enable() on a None object, aborting function call
+[13:19:17] warning: Assigning None to a non-object variable named "::temp21"
+[13:19:17] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:17] error: Cannot call SetValue() on a None object, aborting function call
+[13:19:17] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:17] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:17] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:17] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:17] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:17] error: Cannot call SetValue() on a None object, aborting function call
+[13:19:17] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:17] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:17] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:17] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:17] error: Cannot call SetValue() on a None object, aborting function call
+	[SkTr_Proto017b_MissionKey (FD081303)].MissionStealQuestScript.GetActualReward() - "MissionStealQuestScript.psc" Line 60
+	[SkTr_Proto017b_MissionKey (FD081303)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 118
+	[SkTr_Proto017b_MissionKey (FD081303)].MissionStealQuestScript.InitializeCargo() - "MissionStealQuestScript.psc" Line 89
+	[SkTr_Proto017b_MissionKey (FD081303)].MissionStealQuestScript.OnTimer() - "MissionStealQuestScript.psc" Line 44
+[13:19:17] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:17] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:18] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:18] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:18] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:18] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:18] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:18] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:21] SKTR|P017|board|Key|i=4 vanilla=2 vlist=11 own=0 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:19:23] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020935 route=PassTime
+[13:19:26] error: Cannot clear a None array
+[13:19:26] error: Cannot clear a None array
+[13:19:27] error: Cannot clear a None array
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnAliasShutdown() - "DefaultCollectionAliasParent.psc" Line 109
+[13:19:28] error: Cannot register for an event from a None object
+[13:19:28] error: Cannot register for an event from a None object
+[13:19:28] error: Cannot register for an event from a None object
+[13:19:28] error: Cannot call SetValue() on a None object, aborting function call
+[13:19:28] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:19:28] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:19:28] error: Cannot call Enable() on a None object, aborting function call
+[13:19:28] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:28] error: Cannot call SetValue() on a None object, aborting function call
+[13:19:28] warning: Assigning None to a non-object variable named "::temp21"
+[13:19:28] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:28] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:28] error: Cannot call SetValue() on a None object, aborting function call
+[13:19:28] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:28] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:28] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:28] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:28] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:28] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:28] error: Cannot call SetValue() on a None object, aborting function call
+	[SkTr_Proto017b_MissionKey (FD081303)].MissionStealQuestScript.GetActualReward() - "MissionStealQuestScript.psc" Line 60
+	[SkTr_Proto017b_MissionKey (FD081303)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 118
+	[SkTr_Proto017b_MissionKey (FD081303)].MissionStealQuestScript.InitializeCargo() - "MissionStealQuestScript.psc" Line 89
+	[SkTr_Proto017b_MissionKey (FD081303)].MissionStealQuestScript.OnTimer() - "MissionStealQuestScript.psc" Line 44
+[13:19:29] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:29] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:29] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:29] error: Cannot call SetValue() on a None object, aborting function call
+	[SkTr_Proto017_MissionKey (FD09130B)].MissionStealQuestScript.GetActualReward() - "MissionStealQuestScript.psc" Line 60
+	[SkTr_Proto017_MissionKey (FD09130B)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 118
+	[SkTr_Proto017_MissionKey (FD09130B)].MissionStealQuestScript.InitializeCargo() - "MissionStealQuestScript.psc" Line 89
+	[SkTr_Proto017_MissionKey (FD09130B)].MissionStealQuestScript.OnTimer() - "MissionStealQuestScript.psc" Line 44
+[13:19:29] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:29] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:29] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:29] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:29] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:29] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:19:32] SKTR|P017|board|Key|i=5 vanilla=2 vlist=11 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:19:32] SKTR|P017|move|to=hq
+[13:19:35] error: Cannot call IsCrew() on a None object, aborting function call
+[13:19:35] warning: Assigning None to a non-object variable named "::temp64"
+[13:19:35] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:19:35] error: Cannot call IsSameLocation() on a None object, aborting function call
+[13:19:35] warning: Assigning None to a non-object variable named "::temp20"
+[13:19:39] SKTR|P017|ready|p3d=true waited=0.000000 cell=[Cell <SFBGS003TrackersAllianceHQ (FD000A2B)>] loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:19:40] SKTR|P017|slot|when=hq1 slot=0 ref=[ObjectReference < (FF01BE0C)>] deleted=false disabled=false samecell=true moved=0.000000 linked=NA items=0
+[13:19:40] SKTR|P017|slot|when=hq1 slot=1 ref=[ObjectReference < (FF01BE10)>] deleted=false disabled=false samecell=true moved=0.000000 linked=NA items=0
+[13:19:40] error:  (FF01BE11): is not a container.
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.CheckSlots() - "SkTr_Proto017.psc" Line 554
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.RunLoaded() - "SkTr_Proto017.psc" Line 201
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.OnTimer() - "SkTr_Proto017.psc" Line 138
+[13:19:40] SKTR|P017|slot|when=hq1 slot=2 ref=[ObjectReference < (FF01BE11)>] deleted=false disabled=false samecell=true moved=0.000000 linked=true items=0
+[13:19:41] error:  (FF01BE12): is not a container.
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.CheckSlots() - "SkTr_Proto017.psc" Line 554
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.RunLoaded() - "SkTr_Proto017.psc" Line 201
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.OnTimer() - "SkTr_Proto017.psc" Line 138
+[13:19:41] SKTR|P017|slot|when=hq1 slot=3 ref=[ObjectReference < (FF01BE12)>] deleted=false disabled=false samecell=true moved=0.000000 linked=true items=0
+[13:19:41] SKTR|P017|slot|when=hq1 slot=4 ref=none
+[13:19:41] SKTR|P017|placecount|tag=hq1 hq=1 key=0 buttons=0
+[13:19:41] SKTR|P017|probe|cell=hq when=hq1 count=1 loaded=true
+[13:19:41] SKTR|P017|posterboard|when=hq1 count=1 done=0 questrunning=true
+[13:19:41] SKTR|P017|reg|board=Ta when=before mp=[missionparentscript <MB_Parent (00015300)>] types=23 quests=99 vanilla=types1/quests1 own=types0/quests0 b=types0/quests0
+[13:19:41] SKTR|P017|reg|board=Ta when=registered mp=[missionparentscript <MB_Parent (00015300)>] types=25 quests=101 vanilla=types1/quests1 own=types1/quests1 b=types1/quests1
+[13:19:43] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021133 route=PassTime
+[13:19:47] error: MB_SurveyTrait22 (001953F6): attempting to start event scoped quest outside of story manager.
+[13:19:47] error: Cannot clear a None array
+[13:19:47] error: Cannot clear a None array
+[13:19:47] error: Cannot clear a None array
+[13:19:47] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:19:47] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:19:47] error: Cannot call SetValue() on a None object, aborting function call
+[13:19:47] error: Cannot call IsInFaction() on a None object, aborting function call
+[13:19:47] warning: Assigning None to a non-object variable named "::temp21"
+[13:19:47] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:19:47] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:19:47] error: Cannot clear a None array
+	[alias StealItemCollection on quest SkTr_Proto017_MissionKey (FD09130B)].defaultcollectionaliasoncontainerto.OnAliasShutdown() - "DefaultCollectionAliasParent.psc" Line 109
+[13:19:47] error: Cannot clear a None array
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnAliasShutdown() - "DefaultCollectionAliasParent.psc" Line 109
+[13:19:48] error: Cannot call SetValue() on a None object, aborting function call
+[13:19:48] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:19:48] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:19:49] error: Cannot register for an event from a None object
+[13:19:49] error: Cannot register for an event from a None object
+[13:19:49] error: Cannot register for an event from a None object
+[13:19:49] error:  (FF03CCC8): cannot enable an object with an enable state parent.
+[13:19:49] error: Cannot call Enable() on a None object, aborting function call
+[13:19:49] warning: Assigning None to a non-object variable named "::temp21"
+[13:19:53] SKTR|P017|board|Ta|i=1 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:19:55] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021137 route=PassTime
+[13:19:57] error: MB_SurveyTrait00 (0021C203): attempting to start event scoped quest outside of story manager.
+[13:19:59] error: Cannot clear a None array
+[13:19:59] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:19:59] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:19:59] error: Cannot call SetValue() on a None object, aborting function call
+[13:19:59] error: Cannot call IsInFaction() on a None object, aborting function call
+[13:19:59] warning: Assigning None to a non-object variable named "::temp21"
+[13:19:59] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:19:59] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:20:00] error: Cannot call SetValue() on a None object, aborting function call
+[13:20:00] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:20:00] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:20:00] error: Cannot register for an event from a None object
+[13:20:00] error: Cannot register for an event from a None object
+[13:20:00] error: Cannot register for an event from a None object
+[13:20:00] error: Cannot call Enable() on a None object, aborting function call
+[13:20:00] warning: Assigning None to a non-object variable named "::temp21"
+[13:20:04] SKTR|P017|board|Ta|i=2 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:20:06] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021133 route=PassTime
+[13:20:10] error: MB_SurveyTrait13 (0021C204): attempting to start event scoped quest outside of story manager.
+[13:20:10] error: Cannot clear a None array
+[13:20:10] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:20:10] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:20:10] error: Cannot call SetValue() on a None object, aborting function call
+[13:20:10] error: Cannot call IsInFaction() on a None object, aborting function call
+[13:20:10] warning: Assigning None to a non-object variable named "::temp21"
+[13:20:10] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:20:10] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:20:12] error: Cannot call SetValue() on a None object, aborting function call
+[13:20:12] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:20:12] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:20:12] error: Cannot register for an event from a None object
+[13:20:12] error: Cannot register for an event from a None object
+[13:20:12] error: Cannot register for an event from a None object
+[13:20:12] error: Cannot call Enable() on a None object, aborting function call
+[13:20:12] warning: Assigning None to a non-object variable named "::temp21"
+[13:20:16] SKTR|P017|board|Ta|i=3 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:20:18] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021133 route=PassTime
+[13:20:22] error: MB_SurveyTrait19 (001953F9): attempting to start event scoped quest outside of story manager.
+[13:20:22] error: Cannot clear a None array
+[13:20:22] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:20:22] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:20:22] error: Cannot call SetValue() on a None object, aborting function call
+[13:20:22] error: Cannot call IsInFaction() on a None object, aborting function call
+[13:20:22] warning: Assigning None to a non-object variable named "::temp21"
+[13:20:22] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:20:22] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:20:23] error: Cannot call SetValue() on a None object, aborting function call
+[13:20:23] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:20:23] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:20:23] error: Cannot register for an event from a None object
+[13:20:23] error: Cannot register for an event from a None object
+[13:20:23] error: Cannot register for an event from a None object
+[13:20:23] error: Cannot call Enable() on a None object, aborting function call
+[13:20:23] warning: Assigning None to a non-object variable named "::temp21"
+[13:20:28] SKTR|P017|board|Ta|i=4 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:20:30] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021137 route=PassTime
+[13:20:34] error: MB_SurveyTrait08 (00195403): attempting to start event scoped quest outside of story manager.
+[13:20:34] error: Cannot clear a None array
+[13:20:34] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:20:34] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:20:34] error: Cannot call SetValue() on a None object, aborting function call
+[13:20:34] error: Cannot call IsInFaction() on a None object, aborting function call
+[13:20:34] warning: Assigning None to a non-object variable named "::temp21"
+[13:20:34] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:20:34] error: Cannot call RemoveFromFaction() on a None object, aborting function call
+[13:20:35] error: Cannot call SetValue() on a None object, aborting function call
+[13:20:35] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:20:35] error: Cannot call AddKeyword() on a None object, aborting function call
+[13:20:35] error: Cannot register for an event from a None object
+[13:20:35] error: Cannot register for an event from a None object
+[13:20:35] error: Cannot register for an event from a None object
+[13:20:36] error: Cannot call Enable() on a None object, aborting function call
+[13:20:36] warning: Assigning None to a non-object variable named "::temp21"
+[13:20:39] SKTR|P017|board|Ta|i=5 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:20:45] SKTR|P017|skip|tag=reset-key want=31.000000 moved=30.989891 route=PassTime
+[13:20:45] SKTR|P017|move|to=Key
+[13:20:47] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:20:47] error: Cannot call IsSameLocation() on a None object, aborting function call
+[13:20:47] warning: Assigning None to a non-object variable named "::temp20"
+[13:20:52] SKTR|P017|ready|p3d=true waited=0.000000 cell=[Cell <StationTheKeyShipInterior (00234E05)>] loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:20:52] SKTR|P017|slot|when=key2 slot=0 ref=[ObjectReference < (FF01BE0C)>] deleted=false disabled=false samecell=true moved=0.000000 linked=NA items=0
+[13:20:53] SKTR|P017|slot|when=key2 slot=1 ref=[ObjectReference < (FF01BE10)>] deleted=false disabled=false samecell=true moved=0.000000 linked=NA items=3
+[13:20:53] error:  (FF01BE11): is not a container.
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.CheckSlots() - "SkTr_Proto017.psc" Line 554
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.RunLoaded() - "SkTr_Proto017.psc" Line 207
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.OnTimer() - "SkTr_Proto017.psc" Line 138
+[13:20:53] SKTR|P017|slot|when=key2 slot=2 ref=[ObjectReference < (FF01BE11)>] deleted=false disabled=false samecell=true moved=0.000000 linked=true items=0
+[13:20:53] error:  (FF01BE12): is not a container.
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.CheckSlots() - "SkTr_Proto017.psc" Line 554
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.RunLoaded() - "SkTr_Proto017.psc" Line 207
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.OnTimer() - "SkTr_Proto017.psc" Line 138
+[13:20:53] SKTR|P017|slot|when=key2 slot=3 ref=[ObjectReference < (FF01BE12)>] deleted=false disabled=false samecell=true moved=0.000000 linked=true items=0
+[13:20:53] SKTR|P017|slot|when=key2 slot=4 ref=none
+[13:20:53] SKTR|P017|placecount|tag=key2 hq=0 key=1 buttons=2
+[13:20:53] SKTR|P017|probe|cell=Key when=key2 count=1 loaded=true
+[13:20:54] SKTR|P017|cycle|button=Left linked=true samedisplay=true n=4
+[13:20:55] SKTR|P017|cyclecheck|when=key2 slot=2 button=[ObjectReference < (FF01BE11)>] fired=1
+[13:21:03] SKTR|P017|skip|tag=reset-hq want=31.000000 moved=30.979263 route=PassTime
+[13:21:03] SKTR|P017|move|to=hq
+[13:21:05] error: Cannot call IsCrew() on a None object, aborting function call
+[13:21:05] warning: Assigning None to a non-object variable named "::temp64"
+[13:21:05] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:21:05] error: Cannot call IsSameLocation() on a None object, aborting function call
+[13:21:05] warning: Assigning None to a non-object variable named "::temp20"
+[13:21:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:21:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:21:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:21:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:21:06] error: Cannot call SetValue() on a None object, aborting function call
+[13:21:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:21:06] error: Cannot call SetValue() on a None object, aborting function call
+[13:21:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:21:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:21:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:21:06] error: Cannot call SetValue() on a None object, aborting function call
+	[SkTr_Proto017b_MissionKey (FD081303)].MissionStealQuestScript.GetActualReward() - "MissionStealQuestScript.psc" Line 60
+	[SkTr_Proto017b_MissionKey (FD081303)].missionquestscript.OnQuestStarted() - "MissionQuestScript.psc" Line 118
+	[SkTr_Proto017b_MissionKey (FD081303)].MissionStealQuestScript.InitializeCargo() - "MissionStealQuestScript.psc" Line 89
+	[SkTr_Proto017b_MissionKey (FD081303)].MissionStealQuestScript.OnTimer() - "MissionStealQuestScript.psc" Line 44
+[13:21:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:21:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:21:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:21:06] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:21:07] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:21:07] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:21:07] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[13:21:07] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:21:07] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:21:07] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:21:07] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+	[alias StealItemCollection on quest SkTr_Proto017b_MissionKey (FD081303)].defaultcollectionaliasoncontainerto.OnContainerChanged() - "DefaultCollectionAliasOnContainerTo.psc" Line 10
+[13:21:10] SKTR|P017|ready|p3d=true waited=0.000000 cell=[Cell <SFBGS003TrackersAllianceHQ (FD000A2B)>] loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:21:10] SKTR|P017|slot|when=hq2 slot=0 ref=[ObjectReference < (FF01BE0C)>] deleted=false disabled=false samecell=true moved=0.000000 linked=NA items=0
+[13:21:10] SKTR|P017|slot|when=hq2 slot=1 ref=[ObjectReference < (FF01BE10)>] deleted=false disabled=false samecell=true moved=0.000000 linked=NA items=0
+[13:21:11] error:  (FF01BE11): is not a container.
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.CheckSlots() - "SkTr_Proto017.psc" Line 554
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.RunLoaded() - "SkTr_Proto017.psc" Line 212
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.OnTimer() - "SkTr_Proto017.psc" Line 138
+[13:21:11] SKTR|P017|slot|when=hq2 slot=2 ref=[ObjectReference < (FF01BE11)>] deleted=false disabled=false samecell=true moved=0.000000 linked=true items=0
+[13:21:11] error:  (FF01BE12): is not a container.
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.CheckSlots() - "SkTr_Proto017.psc" Line 554
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.RunLoaded() - "SkTr_Proto017.psc" Line 212
+	[SkTr_Proto017_Harness (FD091300)].SkTr_Proto017.OnTimer() - "SkTr_Proto017.psc" Line 138
+[13:21:11] SKTR|P017|slot|when=hq2 slot=3 ref=[ObjectReference < (FF01BE12)>] deleted=false disabled=false samecell=true moved=0.000000 linked=true items=0
+[13:21:11] SKTR|P017|slot|when=hq2 slot=4 ref=none
+[13:21:11] SKTR|P017|placecount|tag=hq2 hq=1 key=0 buttons=0
+[13:21:11] SKTR|P017|probe|cell=hq when=hq2 count=1 loaded=true
+[13:21:11] SKTR|P017|posterboard|when=hq2 count=1 done=0 questrunning=true
+[13:21:11] SKTR|DONE|P017|phase=loaded cycles=4

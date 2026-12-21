@@ -293,9 +293,10 @@ def user_log_path() -> Path:
     return sktr_game.mygames() / "Logs" / "Script" / "User" / ("%s.0.log" % USER_LOG)
 
 
-def save_path() -> Path:
-    import sktr_game
-    return sktr_game.mygames() / "Saves" / (SAVE_NAME + ".sfs")
+def save_path(profile: str) -> Path:
+    # b23 (bor): MO2 keeps the dev profile's saves in the profile folder, not in Documents
+    import sktr_mo2
+    return sktr_mo2.profile_dir(profile) / "saves" / (SAVE_NAME + ".sfs")
 
 
 def shots_during(popen, session: str, out: Path, poll: float = 1.0) -> list:
@@ -317,13 +318,13 @@ def shots_during(popen, session: str, out: Path, poll: float = 1.0) -> list:
 
 def cmd_run(a) -> int:
     s = a.session
-    if s == "s2" and not save_path().is_file():
+    if s == "s2" and not save_path(a.profile).is_file():
         raise SystemExit("ERROR: no %s save (run --session s1 first)" % SAVE_NAME)
     out = EVIDENCE / ("session-" + s)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    save_before = save_path().stat().st_mtime if save_path().is_file() else None
+    save_before = save_path(a.profile).stat().st_mtime if save_path(a.profile).is_file() else None
     cmd = [sys.executable, str(REPO / "tools" / "pc" / "sktr_game.py")] + game_args(s, out, a.profile)
     popen = subprocess.Popen(cmd, cwd=str(REPO), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                              encoding="utf-8", errors="replace")
@@ -337,7 +338,7 @@ def cmd_run(a) -> int:
     for p in out.rglob("*"):
         if p.is_file() and p.suffix.lower() in (".log", ".txt", ".md", ".json"):
             write_lf(p, redact(p.read_text(encoding="utf-8", errors="replace")))
-    sp = save_path()
+    sp = save_path(a.profile)
     save_json(out / "run.json", {"format": "sktr-wp017-run/1", "session": s, "recorded_utc": utc(), "exit": code,
                                  "order": [PLUGINS[w] for w in SESSIONS[s]["order"]], "bat": SESSIONS[s]["bat"],
                                  "shots": len(rows), "shots_ok": sum(1 for r in rows if " exit=0 " in r + " "),

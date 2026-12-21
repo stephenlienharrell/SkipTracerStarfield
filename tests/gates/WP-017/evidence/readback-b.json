@@ -1,0 +1,938 @@
+{
+  "format": "sktr-records-dump/1",
+  "plugin": "SkTr_Proto_WP017b.esm",
+  "headerFlags": "401",
+  "author": "Skip Tracer: Settled Systems (records generator)",
+  "masters": [
+    "Starfield.esm",
+    "SFBGS003.esm"
+  ],
+  "records": [
+    {
+      "kind": "Keyword",
+      "editorId": "SkTr_Proto017b_KW_TA",
+      "formId": "001300",
+      "name": null,
+      "keywordType": "None",
+      "notes": null
+    },
+    {
+      "kind": "Keyword",
+      "editorId": "SkTr_Proto017b_KW_Key",
+      "formId": "001301",
+      "name": null,
+      "keywordType": "None",
+      "notes": null
+    },
+    {
+      "kind": "Quest",
+      "editorId": "SkTr_Proto017b_MissionTA",
+      "formId": "001302",
+      "name": "SkTr Test Job B (Trackers)",
+      "flags": [
+        "WarnOnAliasFillFailure"
+      ],
+      "priority": 15,
+      "questType": "None",
+      "scripts": [
+        {
+          "name": "MissionBountyQuestScript",
+          "properties": [
+            {
+              "name": "FailStage",
+              "type": "int",
+              "value": 950
+            },
+            {
+              "name": "PlayerStarSystemLocation",
+              "type": "object",
+              "value": "001302:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "CompleteStage",
+              "type": "int",
+              "value": 900
+            },
+            {
+              "name": "PlayerShip",
+              "type": "object",
+              "value": "001302:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "RewardAmountGlobalActual",
+              "type": "object",
+              "value": "00005C:SFBGS003.esm"
+            },
+            {
+              "name": "MissionParent",
+              "type": "object",
+              "value": "015300:Starfield.esm"
+            },
+            {
+              "name": "EnemyType",
+              "type": "object",
+              "value": "001302:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "AcceptStage",
+              "type": "int",
+              "value": 100
+            },
+            {
+              "name": "TargetSystemLocation",
+              "type": "object",
+              "value": "001302:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "PrimaryRef",
+              "type": "object",
+              "value": "001302:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "TargetPlanetLocation",
+              "type": "object",
+              "value": "001302:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "RewardAmountGlobal",
+              "type": "object",
+              "value": "00005B:SFBGS003.esm"
+            },
+            {
+              "name": "TargetLocation",
+              "type": "object",
+              "value": "001302:SkTr_Proto_WP017b.esm"
+            }
+          ]
+        },
+        {
+          "name": "SFBGS003_SQ_Bounty_QuestScript",
+          "properties": [
+            {
+              "name": "SurrenderedStage",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "SFBGS003_CooldownNextBounty",
+              "type": "object",
+              "value": "00050F:SFBGS003.esm"
+            },
+            {
+              "name": "PlayerEnemyFaction",
+              "type": "object",
+              "value": "106C2F:Starfield.esm"
+            },
+            {
+              "name": "OnUnconsciousStage",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "SFBGS003_SQ_BGS003_Actor_Surrendered_Keyword",
+              "type": "object",
+              "value": "00BA6C:SFBGS003.esm"
+            },
+            {
+              "name": "Aggression",
+              "type": "object",
+              "value": "0002BC:Starfield.esm"
+            },
+            {
+              "name": "Credits",
+              "type": "object",
+              "value": "00000F:Starfield.esm"
+            },
+            {
+              "name": "AlwaysDead",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "NPCSitFloorCaptive_Kneeling",
+              "type": "object",
+              "value": "047707:Starfield.esm"
+            },
+            {
+              "name": "SFBGS003_SQ_Bounty_AmountAV",
+              "type": "object",
+              "value": "00F56B:SFBGS003.esm"
+            },
+            {
+              "name": "BountyTargetAlias",
+              "type": "object",
+              "value": "001302:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "SFBGS003_BountyScanner_Timestamp",
+              "type": "object",
+              "value": "00050E:SFBGS003.esm"
+            },
+            {
+              "name": "QuestReadyStage",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "SFBGS003_TrackersAllianceSupportQuest",
+              "type": "object",
+              "value": "000CF5:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_Keyword_WantedDead",
+              "type": "object",
+              "value": "00F566:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_BountyWantedAliveAV",
+              "type": "object",
+              "value": "00578A:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_Bounties_Total",
+              "type": "object",
+              "value": "004CAE:SFBGS003.esm"
+            },
+            {
+              "name": "companion",
+              "type": "object",
+              "value": "001302:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "SFBGS003_Global_BountySpawnChance",
+              "type": "object",
+              "value": "00E090:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_SQ_BGS003_Actor_Flee_Keyword",
+              "type": "object",
+              "value": "000490:SFBGS003.esm"
+            },
+            {
+              "name": "SFBGS003_Keyword_WantedAlive",
+              "type": "object",
+              "value": "00F568:SFBGS003.esm"
+            },
+            {
+              "name": "BountyScannedStage",
+              "type": "int",
+              "value": 200
+            },
+            {
+              "name": "BountyTargetLocation",
+              "type": "object",
+              "value": "001302:SkTr_Proto_WP017b.esm"
+            }
+          ]
+        }
+      ],
+      "fragmentScript": "Fragments:Quests:QF_MB_Bounty06_TA_FD00004A",
+      "fragments": [
+        {
+          "stage": 150,
+          "stageIndex": 0,
+          "function": "Fragment_Stage_0150_Item_00"
+        },
+        {
+          "stage": 100,
+          "stageIndex": 0,
+          "function": "Fragment_Stage_0100_Item_00"
+        },
+        {
+          "stage": 900,
+          "stageIndex": 0,
+          "function": "Fragment_Stage_0900_Item_00"
+        },
+        {
+          "stage": 700,
+          "stageIndex": 0,
+          "function": "Fragment_Stage_0700_Item_00"
+        },
+        {
+          "stage": 950,
+          "stageIndex": 0,
+          "function": "Fragment_Stage_0950_Item_00"
+        }
+      ],
+      "stages": [
+        {
+          "index": 5,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": "Ready stage."
+            }
+          ]
+        },
+        {
+          "index": 100,
+          "flags": [
+            "KeepInstanceDataFromHereOn"
+          ],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": "Mission Accepted"
+            }
+          ]
+        },
+        {
+          "index": 150,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": "Player entered the Bounty Location."
+            }
+          ]
+        },
+        {
+          "index": 200,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": "Target Scanned"
+            }
+          ]
+        },
+        {
+          "index": 300,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": "Target is Dying."
+            }
+          ]
+        },
+        {
+          "index": 700,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": "Target is dead."
+            }
+          ]
+        },
+        {
+          "index": 900,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [
+                "CompleteQuest"
+              ],
+              "entry": null,
+              "note": "Mission Complete"
+            }
+          ]
+        },
+        {
+          "index": 950,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [
+                "FailQuest"
+              ],
+              "entry": null,
+              "note": "Mission Failed"
+            }
+          ]
+        }
+      ],
+      "objectives": [
+        {
+          "index": 100,
+          "flags": [],
+          "text": "Confront \u003CAlias=PrimaryRef\u003E"
+        }
+      ],
+      "aliases": [
+        {
+          "type": "location",
+          "id": 28,
+          "name": "EventLocation",
+          "flags": [
+            "AllowCleared",
+            "AllowReserved",
+            "AllowReuseInQuest",
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "location",
+          "id": 22,
+          "name": "PlayerStarSystemLocation",
+          "flags": [
+            "AllowCleared",
+            "AllowReserved",
+            "AllowReuseInQuest"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "location",
+          "id": 17,
+          "name": "TargetLocation",
+          "flags": [
+            "AllowCleared",
+            "AllowReserved",
+            "AllowReuseInQuest",
+            "IsCompanion",
+            "Optional",
+            "StoresText"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 3,
+          "name": "PrimaryRef",
+          "flags": [
+            "Optional",
+            "Protected",
+            "StoresText"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 11,
+          "name": "MapMarker",
+          "flags": [
+            "AllowDisabled",
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "location",
+          "id": 8,
+          "name": "TargetSystemLocation",
+          "flags": [
+            "AllowCleared",
+            "AllowReserved",
+            "AllowReuseInQuest",
+            "Optional",
+            "StoresText"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "location",
+          "id": 2,
+          "name": "TargetPlanetLocation",
+          "flags": [
+            "AllowCleared",
+            "AllowReserved",
+            "AllowReuseInQuest",
+            "Optional",
+            "StoresText"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 9,
+          "name": "PlayerShip",
+          "flags": [
+            "ExternalAliasLinked",
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 26,
+          "name": "EnemyType",
+          "flags": [
+            "Optional",
+            "StoresText"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 23,
+          "name": "companion",
+          "flags": [
+            "ExternalAliasLinked",
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 15,
+          "name": "BountyLocationCenterMarker",
+          "flags": [
+            "Optional",
+            "StoresText"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 24,
+          "name": "RewardContainer",
+          "flags": [
+            "InitiallyDisabled",
+            "Optional",
+            "ReservesLocationOrReference",
+            "StoresText",
+            "UsesStoredText"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        }
+      ]
+    },
+    {
+      "kind": "Quest",
+      "editorId": "SkTr_Proto017b_MissionKey",
+      "formId": "001303",
+      "name": "SkTr Test Job B (The Key)",
+      "flags": [],
+      "priority": 15,
+      "questType": "None",
+      "scripts": [
+        {
+          "name": "MissionStealQuestScript",
+          "properties": [
+            {
+              "name": "StealItemCollection",
+              "type": "object",
+              "value": "001303:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "LocTypeStarstationExterior",
+              "type": "object",
+              "value": "08A8F9:Starfield.esm"
+            },
+            {
+              "name": "TargetContainer",
+              "type": "object",
+              "value": "001303:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "PlayerShip",
+              "type": "object",
+              "value": "001303:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "ReturnLocation",
+              "type": "object",
+              "value": "001303:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "MissionBoardCargoValueMult",
+              "type": "object",
+              "value": "280164:Starfield.esm"
+            },
+            {
+              "name": "MissionParent",
+              "type": "object",
+              "value": "015300:Starfield.esm"
+            },
+            {
+              "name": "LocTypeStarstation",
+              "type": "object",
+              "value": "01674D:Starfield.esm"
+            },
+            {
+              "name": "TargetPlanetLocation",
+              "type": "object",
+              "value": "001303:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "TargetLocation",
+              "type": "object",
+              "value": "001303:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "MissionType",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "CargoItemCountMax",
+              "type": "int",
+              "value": 9
+            },
+            {
+              "name": "CargoItemCountMin",
+              "type": "int",
+              "value": 3
+            },
+            {
+              "name": "TargetSystemLocation",
+              "type": "object",
+              "value": "001303:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "RewardAmountGlobalActual",
+              "type": "object",
+              "value": "19AC47:Starfield.esm"
+            },
+            {
+              "name": "PlayerStarSystemLocation",
+              "type": "object",
+              "value": "001303:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "PrimaryRef",
+              "type": "object",
+              "value": "001303:SkTr_Proto_WP017b.esm"
+            },
+            {
+              "name": "RewardAmountGlobal",
+              "type": "object",
+              "value": "19AC46:Starfield.esm"
+            }
+          ]
+        }
+      ],
+      "fragmentScript": "Fragments:Quests:QF_MB_Steal01Far_CFR03_0019B984",
+      "fragments": [
+        {
+          "stage": 200,
+          "stageIndex": 0,
+          "function": "Fragment_Stage_0200_Item_00"
+        },
+        {
+          "stage": 50,
+          "stageIndex": 0,
+          "function": "Fragment_Stage_0050_Item_00"
+        },
+        {
+          "stage": 10,
+          "stageIndex": 0,
+          "function": "Fragment_Stage_0010_Item_00"
+        },
+        {
+          "stage": 100,
+          "stageIndex": 0,
+          "function": "Fragment_Stage_0100_Item_00"
+        }
+      ],
+      "stages": [
+        {
+          "index": 5,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": "Ready stage"
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "flags": [
+            "KeepInstanceDataFromHereOn"
+          ],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": "Mission Accepted"
+            }
+          ]
+        },
+        {
+          "index": 50,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [],
+              "entry": null,
+              "note": "Items stolen"
+            }
+          ]
+        },
+        {
+          "index": 100,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [
+                "CompleteQuest"
+              ],
+              "entry": null,
+              "note": "Mission Complete"
+            }
+          ]
+        },
+        {
+          "index": 200,
+          "flags": [],
+          "logEntries": [
+            {
+              "flags": [
+                "FailQuest"
+              ],
+              "entry": null,
+              "note": "Mission Failed"
+            }
+          ]
+        }
+      ],
+      "objectives": [
+        {
+          "index": 10,
+          "flags": [],
+          "text": "Steal \u003CAlias=PrimaryRef\u003E from \u003CAlias=TargetContainerLocation\u003E"
+        },
+        {
+          "index": 20,
+          "flags": [],
+          "text": "Deliver \u003CAlias=PrimaryRef\u003E to \u003CAlias=ReturnLocation\u003E"
+        }
+      ],
+      "aliases": [
+        {
+          "type": "location",
+          "id": 0,
+          "name": "PlayerStarSystemLocation",
+          "flags": [
+            "AllowReserved",
+            "AllowReuseInQuest"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "location",
+          "id": 16,
+          "name": "SourceLocation",
+          "flags": [
+            "AllowCleared",
+            "AllowReuseInQuest"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "location",
+          "id": 5,
+          "name": "TargetLocation",
+          "flags": [
+            "AllowCleared",
+            "AllowReuseInQuest",
+            "StoresText"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "location",
+          "id": 10,
+          "name": "TargetContainerLocation",
+          "flags": [
+            "AllowCleared",
+            "AllowReuseInQuest",
+            "ReservesLocationOrReference",
+            "StoresText"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 11,
+          "name": "TargetContainer",
+          "flags": [
+            "AllowDisabled",
+            "ReservesLocationOrReference"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 17,
+          "name": "GuardSpawn",
+          "flags": [
+            "AllowDead",
+            "AllowDisabled",
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 3,
+          "name": "PrimaryRef",
+          "flags": [
+            "CreateRefTemp",
+            "StoresText"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "location",
+          "id": 8,
+          "name": "TargetSystemLocation",
+          "flags": [
+            "AllowReserved",
+            "AllowReuseInQuest",
+            "StoresText"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "location",
+          "id": 2,
+          "name": "TargetPlanetLocation",
+          "flags": [
+            "AllowReserved",
+            "AllowReuseInQuest",
+            "StoresText"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 9,
+          "name": "PlayerShip",
+          "flags": [
+            "ExternalAliasLinked",
+            "Optional"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "location",
+          "id": 13,
+          "name": "ReturnLocation",
+          "flags": [
+            "AllowCleared",
+            "AllowReserved",
+            "StoresText"
+          ],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": "01535B:Starfield.esm",
+          "layout": "vanilla"
+        },
+        {
+          "type": "reference",
+          "id": 15,
+          "name": "ReturnLocationMarker",
+          "flags": [],
+          "uniqueActor": null,
+          "forcedReference": null,
+          "specificLocation": null,
+          "layout": "vanilla"
+        },
+        {
+          "type": "unsupported:QuestCollectionAlias"
+        }
+      ]
+    },
+    {
+      "kind": "Copy",
+      "editorId": "SkTr_Proto017b_NodeTA",
+      "formId": "001304",
+      "recordType": "StoryManagerQuestNode",
+      "copyFrom": null,
+      "copyFromProperty": null,
+      "name": null,
+      "dropScripts": false,
+      "parent": "000057:SFBGS003.esm",
+      "previousSibling": "000058:SFBGS003.esm",
+      "quests": [
+        "001302:SkTr_Proto_WP017b.esm"
+      ],
+      "eventKeyword": "001300:SkTr_Proto_WP017b.esm"
+    },
+    {
+      "kind": "Copy",
+      "editorId": "SkTr_Proto017b_NodeKey",
+      "formId": "001305",
+      "recordType": "StoryManagerQuestNode",
+      "copyFrom": null,
+      "copyFromProperty": null,
+      "name": null,
+      "dropScripts": false,
+      "parent": "015302:Starfield.esm",
+      "previousSibling": "1941F8:Starfield.esm",
+      "quests": [
+        "001303:SkTr_Proto_WP017b.esm"
+      ],
+      "eventKeyword": "001301:SkTr_Proto_WP017b.esm"
+    }
+  ]
+}

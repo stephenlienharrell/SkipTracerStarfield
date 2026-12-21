@@ -1,0 +1,117 @@
+[13:08:56] SkTr_Proto017 log opened (PC-64)
+[13:08:56] SKTR|P017|START phase=fresh pluginb=true gametime=0.333706
+[13:09:00] SKTR|P017|ready|p3d=true waited=0.000000 cell=[Cell <SFBGS003TrackersAllianceHQ (FD000A2B)>] loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:09:00] SKTR|P017|forms|poster=[MiscObject < (FD091302)>] posterquest=[sfbgs003:sfbgs003_wantedposterquestscript <SkTr_Proto017_PosterQuest (FD091301)>] display=[Form < (FD091304)>] button=[Form < (FD091305)>] probe=[Form < (FD091306)>] hqboard=[ObjectReference < (FD00F9CE)>] keyanchor=[ObjectReference <CFTheKey_InitialNovaScene01Ref (0008CBD1)>] kwta=[Keyword <SkTr_Proto017_KW_TA (FD091307)>] kwkey=[Keyword <SkTr_Proto017_KW_Key (FD091308)>] bta=[MissionBountyQuestScript <SkTr_Proto017b_MissionTA (FD081302)>] bkey=[MissionStealQuestScript <SkTr_Proto017b_MissionKey (FD081303)>]
+[13:09:00] SKTR|P017|poster|stage=pre sfta00=false started=false count=0 before=0 mp400=false mp1000=false
+[13:09:02] SKTR|P017|poster|stage=synthetic route=Complete sfta00=true
+[13:09:04] SKTR|P017|poster|stage=post sfta00=true started=true count=1 running=true system=true
+[13:09:07] SKTR|SHOT|poster_front
+[13:09:17] SKTR|SHOT|poster_back
+[13:09:23] SKTR|P017|reg|board=Ta when=before mp=[missionparentscript <MB_Parent (00015300)>] types=21 quests=97 vanilla=types1/quests1 own=types0/quests0 b=types0/quests0
+[13:09:23] SKTR|P017|reg|board=Ta when=registered mp=[missionparentscript <MB_Parent (00015300)>] types=23 quests=99 vanilla=types1/quests1 own=types1/quests1 b=types1/quests1
+[13:09:25] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:09:35] SKTR|P017|board|Ta|i=1 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:09:37] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:09:46] SKTR|P017|board|Ta|i=2 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:09:48] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:09:58] SKTR|P017|board|Ta|i=3 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:09:59] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021136 route=PassTime
+[13:10:09] SKTR|P017|board|Ta|i=4 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:10:11] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:10:20] SKTR|P017|board|Ta|i=5 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:10:22] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021136 route=PassTime
+[13:10:32] SKTR|P017|board|Ta|i=6 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:10:34] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021134 route=PassTime
+[13:10:43] SKTR|P017|board|Ta|i=7 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:10:45] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:10:55] SKTR|P017|board|Ta|i=8 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:10:57] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:11:06] SKTR|P017|board|Ta|i=9 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:11:08] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021136 route=PassTime
+[13:11:18] SKTR|P017|board|Ta|i=10 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:11:19] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:11:29] SKTR|P017|board|Ta|i=11 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:11:31] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:11:40] SKTR|P017|board|Ta|i=12 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:11:42] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:11:52] SKTR|P017|board|Ta|i=13 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:11:54] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:12:03] SKTR|P017|board|Ta|i=14 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:12:05] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:12:15] SKTR|P017|board|Ta|i=15 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:12:17] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021134 route=PassTime
+[13:12:26] SKTR|P017|board|Ta|i=16 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:12:28] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:12:38] SKTR|P017|board|Ta|i=17 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:12:40] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:12:49] SKTR|P017|board|Ta|i=18 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:12:51] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:13:00] SKTR|P017|board|Ta|i=19 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:13:02] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.021135 route=PassTime
+[13:13:12] SKTR|P017|board|Ta|i=20 vanilla=3 vlist=1110 own=1 shared=0 b=0 loc=[Location <SFBGS003TrackersAllianceHQLocation (FD000CA1)>]
+[13:13:12] SKTR|P017|place|tag=hq slot=0 result=placed ref=[ObjectReference < (FF06294F)>] cell=[Cell <SFBGS003TrackersAllianceHQ (FD000A2B)>]
+[13:13:12] SKTR|P017|place|tag=hq-again slot=0 result=kept ref=[ObjectReference < (FF06294F)>]
+[13:13:12] SKTR|P017|placecount|tag=hq count=1
+[13:13:13] SKTR|P017|probe|cell=hq when=placed count=1 loaded=true
+[13:13:13] SKTR|P017|move|to=Key
+[13:13:19] SKTR|P017|ready|p3d=true waited=0.000000 cell=[Cell <StationTheKeyShipInterior (00234E05)>] loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:13:20] SKTR|P017|place|tag=Key slot=1 result=placed ref=[ObjectReference < (FF06AB45)>] cell=[Cell <StationTheKeyShipInterior (00234E05)>]
+[13:13:20] SKTR|P017|place|tag=key-again slot=1 result=kept ref=[ObjectReference < (FF06AB45)>]
+[13:13:20] SKTR|P017|placecount|tag=key count=1
+[13:13:20] SKTR|P017|place|tag=btnleft slot=2 result=placed ref=[ObjectReference < (FF06AB46)>] cell=[Cell <StationTheKeyShipInterior (00234E05)>]
+[13:13:21] SKTR|P017|place|tag=btnright slot=3 result=placed ref=[ObjectReference < (FF06AB47)>] cell=[Cell <StationTheKeyShipInterior (00234E05)>]
+[13:13:21] SKTR|P017|keydisplay|items=3 left=true right=true
+[13:13:24] SKTR|SHOT|key_before
+[13:13:31] SKTR|P017|cycle|button=Right linked=true samedisplay=true n=1
+[13:13:32] SKTR|P017|cyclecheck|when=s1 slot=3 button=[ObjectReference < (FF06AB47)>] fired=1
+[13:13:32] SKTR|P017|cycle|button=Left linked=true samedisplay=true n=2
+[13:13:34] SKTR|P017|cyclecheck|when=s1 slot=2 button=[ObjectReference < (FF06AB46)>] fired=1
+[13:13:37] SKTR|SHOT|key_after
+[13:13:44] SKTR|P017|place|tag=anchoroff slot=4 result=anchor_off
+[13:13:44] SKTR|P017|anchoroff|slot=None anchorenabled=true
+[13:13:44] SKTR|P017|probe|cell=Key when=placed count=1 loaded=true
+[13:13:44] SKTR|P017|reg|board=Key when=before mp=[missionparentscript <MB_Parent (00015300)>] types=23 quests=99 vanilla=types1/quests1 own=types0/quests0 b=types0/quests0
+[13:13:44] SKTR|P017|reg|board=Key when=registered mp=[missionparentscript <MB_Parent (00015300)>] types=25 quests=101 vanilla=types1/quests1 own=types1/quests1 b=types1/quests1
+[13:13:46] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020933 route=PassTime
+[13:13:56] SKTR|P017|board|Key|i=1 vanilla=1 vlist=10 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:13:58] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020933 route=PassTime
+[13:14:08] SKTR|P017|board|Key|i=2 vanilla=1 vlist=10 own=0 shared=0 b=0 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:14:10] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020933 route=PassTime
+[13:14:19] SKTR|P017|board|Key|i=3 vanilla=1 vlist=10 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:14:21] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020933 route=PassTime
+[13:14:31] SKTR|P017|board|Key|i=4 vanilla=2 vlist=11 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:14:33] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020935 route=PassTime
+[13:14:42] SKTR|P017|board|Key|i=5 vanilla=2 vlist=11 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:14:44] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020933 route=PassTime
+[13:14:54] SKTR|P017|board|Key|i=6 vanilla=1 vlist=10 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:14:56] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020933 route=PassTime
+[13:15:05] SKTR|P017|board|Key|i=7 vanilla=1 vlist=10 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:15:07] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020933 route=PassTime
+[13:15:17] SKTR|P017|board|Key|i=8 vanilla=1 vlist=10 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:15:19] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020933 route=PassTime
+[13:15:28] SKTR|P017|board|Key|i=9 vanilla=1 vlist=10 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:15:30] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020933 route=PassTime
+[13:15:40] SKTR|P017|board|Key|i=10 vanilla=2 vlist=11 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:15:42] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020933 route=PassTime
+[13:15:51] SKTR|P017|board|Key|i=11 vanilla=1 vlist=10 own=1 shared=0 b=0 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:15:53] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020935 route=PassTime
+[13:16:03] SKTR|P017|board|Key|i=12 vanilla=1 vlist=10 own=0 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:16:05] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020935 route=PassTime
+[13:16:14] SKTR|P017|board|Key|i=13 vanilla=1 vlist=10 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:16:16] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020931 route=PassTime
+[13:16:26] SKTR|P017|board|Key|i=14 vanilla=2 vlist=11 own=1 shared=0 b=0 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:16:28] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020931 route=PassTime
+[13:16:37] SKTR|P017|board|Key|i=15 vanilla=1 vlist=10 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:16:39] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020935 route=PassTime
+[13:16:48] SKTR|P017|board|Key|i=16 vanilla=2 vlist=11 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:16:50] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020935 route=PassTime
+[13:17:00] SKTR|P017|board|Key|i=17 vanilla=1 vlist=10 own=1 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:17:02] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020935 route=PassTime
+[13:17:11] SKTR|P017|board|Key|i=18 vanilla=1 vlist=10 own=1 shared=0 b=0 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:17:13] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020935 route=PassTime
+[13:17:23] SKTR|P017|board|Key|i=19 vanilla=1 vlist=10 own=0 shared=0 b=0 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:17:25] SKTR|P017|skip|tag=refresh want=1.041667 moved=1.020931 route=PassTime
+[13:17:34] SKTR|P017|board|Key|i=20 vanilla=1 vlist=10 own=0 shared=0 b=1 loc=[Location <StationTheKeyInteriorLocation (0001535A)>]
+[13:17:34] SKTR|P017|posterboard|when=s1-end count=1 done=0 questrunning=true
+[13:17:34] SKTR|P017|save|name=SkTr_WP017_S1
+[13:17:42] SKTR|DONE|P017|phase=fresh cycles=2

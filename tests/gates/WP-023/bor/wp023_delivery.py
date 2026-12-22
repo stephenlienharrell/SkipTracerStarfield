@@ -28,6 +28,8 @@ ab        <work>\\delivery-ab-tone\\: NN_<line>_B20.wav (the cut in the game so 
           _option-A.wav ... for the rewrite options, and README.txt: Stephen's interim test, no game needed.
 seed      copies the text evidence into tests\\gates\\WP-023\\evidence-tone\\ (the tone run's own evidence folder; the
           leaf-wp-023.2 evidence stays as it is).
+rough     after ab: one line's options with no clean set (default Marrick_m2), built with a looser cut rule and named _ROUGH, to
+          judge the wording only; delivery\\rough-<line>.json names the words with no clean piece.
 masters   writes the new masters of the test lines (only where a tone set exists) and evidence-tone\\cut.json.
 """
 from __future__ import annotations
@@ -49,6 +51,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import wp023_dsp as dsp  # noqa: E402
 import wp023_pick as pick  # noqa: E402
+import wp023_spec as wspec  # noqa: E402
 
 WP = HERE.parent
 REPO = WP.parent.parent.parent
@@ -67,7 +70,8 @@ PLUGIN = "starfield.esm"
 
 
 def spec() -> dict:
-    return json.loads((WP / "testset" / "cutspec.json").read_text(encoding="utf-8"))
+    """The cut spec with Stephen's picked wordings (delivery/rewrite-options.json, 'chosen')."""
+    return wspec.apply_picks(json.loads((WP / "testset" / "cutspec.json").read_text(encoding="utf-8")))
 
 
 def spliced(s: dict) -> list:
@@ -587,7 +591,7 @@ def targets(s: dict) -> list:
     out = []
     for ln in spliced(s):
         out.append((ln["line_key"], {"n": ln["n"], "line_key": ln["line_key"], "speaker": ln["speaker"], "voice_type": ln["voice_type"],
-                                     "text": ln["text"], "staging": ln["staging"]}, INTENT.get(ln["line_key"], ("normal", "raised")), ln))
+                                     "text": ln["text"], "staging": ln["staging"], **({"picked": ln["picked"]} if ln.get("picked") else {})}, tuple(ln.get("picked_classes") or INTENT.get(ln["line_key"], ("normal", "raised"))), ln))
     if REWRITES.is_file():
         rw = json.loads(REWRITES.read_text(encoding="utf-8"))
         for line in rw["lines"]:
@@ -703,6 +707,7 @@ def cmd_ab(a) -> int:
              "  NN_<line>_TONE.wav  the new cut: all pieces of one delivery, every cut in a measured pause",
              "  NN_<line>_option-A.wav, -B, -C   other wordings for lines that cannot be built in one tone",
              "    (pick one per line in plan/asks/2026-12-21-voice-rewrite-options.md)",
+             "  NN_<line>_option-A_ROUGH.wav   one tone, but one cut is not in a clean pause: only to judge the wording",
              "No radio, PA or helmet effect is added here, so the tone is easier to judge. Every piece is an original",
              "Starfield recording, cut and joined. No AI voice, no generated sound.", ""]
     for r in prop["lines"]:
@@ -713,7 +718,7 @@ def cmd_ab(a) -> int:
             if old.is_file() and not (d / (stem + "_B20.wav")).exists():
                 x, rate = dsp.read_wav(old)
                 dsp.write_wav(d / (stem + "_B20.wav"), x, rate)
-            lines.append("%s  %s: \"%s\"" % (stem, r["speaker"], r["text"]))
+            lines.append("%s  %s: \"%s\"%s" % (stem, r["speaker"], r["text"], "  (Stephen picked option %s)" % r["picked"] if r.get("picked") else ""))
         else:
             lines.append("%s  %s, option %s: \"%s\"" % (stem, r["speaker"], r["option"], r["text"]))
         if r["new"]:
@@ -731,6 +736,78 @@ def cmd_ab(a) -> int:
     (d / "README.txt").write_bytes("\r\n".join(lines).encode("utf-8"))
     (OUT / "ab-tone.json").write_text(json.dumps({"format": "sktr-wp023-ab-tone/1", "folder": str(d), "files": sums}, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("AB OK %s files=%d" % (d, len(sums)))
+    return 0
+
+
+ROUGH_DIP_DB = 4.0  # 'rough' only: the cut rule loosened from MIN_DIP_DB, every other hard rule unchanged
+
+
+def cmd_rough(a) -> int:
+    """After ab: the options of one line that have no clean set, built with cuts of at least ROUGH_DIP_DB, so Stephen can
+    judge the wording. Named _ROUGH, never used for a master. Says which words have no clean piece."""
+    s, meta = spec(), meta_json()
+    line = next(x for x in json.loads(REWRITES.read_text(encoding="utf-8"))["lines"] if x["line_key"] == a.line)
+    d, tries = WORK / AB, WORK / "delivery-cache" / "tries-rough"
+    tries.mkdir(parents=True, exist_ok=True)
+    for f in tries.glob("*.wav"):
+        f.unlink()
+    voice, todo, out = Voice(line["voice_type"], meta), {}, []
+    clean = pick.MIN_DIP_DB
+    for o in line["options"]:
+        toks = pick.tokens(o["text"])
+        no_clean = []
+        for t in toks:
+            ok = [p for p in voice.find([norm_word(t)]) if not pick.piece_violations(p, stop_of(t), None, voice.cuts[2], "measured")]
+            if not any(p["cls"] in o["classes"] for p in ok):
+                no_clean.append(t)
+        rec = {"option": o["option"], "text": o["text"], "words_without_clean_piece": no_clean}
+        out.append(rec)
+        if choose(voice, o["text"], tuple(o["classes"]), line["staging"])[0]:
+            rec["result"] = "has a clean set: see ab"
+            continue
+        pick.MIN_DIP_DB = ROUGH_DIP_DB
+        try:
+            sets, _have = choose(voice, o["text"], tuple(o["classes"]), line["staging"])
+        finally:
+            pick.MIN_DIP_DB = clean
+        rec["result"] = "rough" if sets else "no one-tone set"
+        for k, (c, cl, path) in enumerate(sets):
+            joins = [{"gap_ms": GAP[p["stop"]], "xfade_ms": 8} for p in path[:-1]]
+            for off in OFFSETS:
+                b = build(voice, path, joins, off, s)
+                if b is not None:
+                    name = "%s.%03d.%d.wav" % (o["option"], k, off)
+                    dsp.write_wav(tries / name, b[0], b[1])
+                    todo[name] = (rec, c, cl, path, off, b)
+    heard = listen(tries) if todo else {}
+    best = {}
+    for name, (rec, c, cl, path, off, b) in todo.items():
+        h = heard[name]
+        r = (-match(h["text"], rec["text"]), c - 6.0 * h["prob"])
+        if rec["option"] not in best or r < best[rec["option"]][0]:
+            best[rec["option"]] = (r, name, cl, path, off, b, h)
+    stem = "%02d_%s" % (line["n"], line["line_key"])
+    for f in d.glob(stem + "_option-*_ROUGH.wav"):
+        f.unlink()
+    notes = ["", "%s: rough previews of the options (one tone, one cut not in a clean pause)" % stem]
+    for rec in out:
+        if rec["option"] in best:
+            r, _name, cl, path, off, b, h = best[rec["option"]]
+            wav = "%s_option-%s_ROUGH.wav" % (stem, rec["option"])
+            dsp.write_wav(d / wav, b[0], b[1])
+            rec.update(file=wav, delivery=cl, heard=h["text"], heard_match=round(-r[0], 2), offset_ms=off, seconds=round(len(b[0]) / b[1], 2), new=[slim(voice, p) for p in path],
+                       rough_cuts=[v for v in pick.violations(path, rec["text"], line["staging"], voice.cuts[2], "measured")])
+            notes.append("    %s: \"%s\", all pieces %s. The speech recognizer hears: \"%s\"" % (wav, rec["text"], cl, h["text"]))
+        else:
+            notes.append("    option %s \"%s\": %s" % (rec["option"], rec["text"], rec["result"]))
+        if rec["words_without_clean_piece"]:
+            notes.append("        no clean recording in this voice and tone for: %s" % ", ".join(rec["words_without_clean_piece"]))
+        print("ROUGH %s.%s %s -> %s heard=%r no_clean=%s" % (line["line_key"], rec["option"], rec["text"], rec["result"], rec.get("heard"), rec["words_without_clean_piece"]))
+    with open(d / "README.txt", "ab") as f:
+        f.write("\r\n".join(notes + [""]).encode("utf-8"))
+    (OUT / ("rough-%s.json" % line["line_key"])).write_text(json.dumps({"format": "sktr-wp023-rough/1", "line_key": line["line_key"], "rough_dip_db": ROUGH_DIP_DB,
+                                                                        "min_dip_db": clean, "options": out}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    print("ROUGH OK files=%d" % len(best))
     return 0
 
 
@@ -793,9 +870,11 @@ def main(argv=None) -> int:
     c.add_argument("--verbose", action="store_true")
     for name in ("sentences", "coverage", "select", "ab", "seed", "masters"):
         sub.add_parser(name)
+    r = sub.add_parser("rough")
+    r.add_argument("--line", default="Marrick_m2")
     a = ap.parse_args(argv)
     return {"features": cmd_features, "classify": cmd_classify, "sentences": cmd_sentences, "coverage": cmd_coverage, "select": cmd_select,
-            "ab": cmd_ab, "seed": cmd_seed, "masters": cmd_masters}[a.cmd](a)
+            "ab": cmd_ab, "rough": cmd_rough, "seed": cmd_seed, "masters": cmd_masters}[a.cmd](a)
 
 
 if __name__ == "__main__":

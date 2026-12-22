@@ -26,6 +26,39 @@
    "delivery": "normal",
    "heard_match": 0.86
   },
+  "05_Harrow_p5_TONE": {
+   "seconds": 1.4,
+   "gains_db": [
+    0.85,
+    -0.77
+   ],
+   "cuts_s": [
+    [
+     0.0,
+     0.5275
+    ],
+    [
+     0.0,
+     0.6475
+    ]
+   ],
+   "delivery": "raised",
+   "heard_match": 1.0
+  },
+  "10_Brask_s1_TONE": {
+   "seconds": 1.12,
+   "gains_db": [
+    0.0
+   ],
+   "cuts_s": [
+    [
+     3.9875,
+     5.1075
+    ]
+   ],
+   "delivery": "normal",
+   "heard_match": 1.0
+  },
   "01_Mags_a1_option-A": {
    "seconds": 1.59,
    "gains_db": [

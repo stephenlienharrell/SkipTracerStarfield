@@ -41,6 +41,7 @@ HERE = Path(__file__).resolve().parent
 WP = HERE.parent
 PROTO = HERE / "proto"
 CUTSPEC = WP / "testset" / "cutspec.json"
+REWRITES = WP / "delivery" / "rewrite-options.json"  # Stephen's wording picks: "chosen" per line (apply_picks)
 RECORDS = PROTO / "records" / "proto023.yaml"
 LOCK = PROTO / "formids.lock.json"
 PATCHES = PROTO / "patches.json"
@@ -67,8 +68,33 @@ LIPFAIL = {"line_key": "LIPFAIL_control", "variant": "lipfail", "voice_type": "c
            "text": "Lip generation control line."}
 
 
+def chosen_option(line: dict):
+    """The rewrite option Stephen picked for a line of rewrite-options.json, or None."""
+    c = line.get("chosen")
+    if not c:
+        return None
+    o = next((x for x in line["options"] if x["option"] == c), None)
+    if o is None:
+        raise SystemExit("ERROR: %s: chosen option %r is not among its options" % (line["line_key"], c))
+    return o
+
+
+def apply_picks(s: dict, rewrites: dict | None = None) -> dict:
+    """The cut spec with Stephen's picked wordings as the lines' text. testset/cutspec.json stays as the cloud generated
+    it; 'fragments' stay the b20 cut, 'text_b20' keeps the old wording, 'picked' the option letter."""
+    if rewrites is None:
+        rewrites = json.loads(REWRITES.read_text(encoding="utf-8")) if REWRITES.is_file() else {"lines": []}
+    by_key = {ln["line_key"]: ln for ln in s["lines"]}
+    for line in rewrites["lines"]:
+        o = chosen_option(line)
+        if o is not None:
+            ln = by_key[line["line_key"]]
+            ln.update(text_b20=ln["text"], text=o["text"], picked=o["option"], picked_classes=list(o["classes"]))
+    return s
+
+
 def spec() -> dict:
-    return json.loads(CUTSPEC.read_text(encoding="utf-8"))
+    return apply_picks(json.loads(CUTSPEC.read_text(encoding="utf-8")))
 
 
 def voice_sex(s: dict) -> dict:

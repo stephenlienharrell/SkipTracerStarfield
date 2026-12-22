@@ -235,6 +235,30 @@ class SpecTests(unittest.TestCase):
             spec.stored_fid("FD01E2DB:SFBGS003.esm")
 
 
+class PickedWordingTests(unittest.TestCase):
+    """Stephen's wording picks (delivery/rewrite-options.json, 'chosen') reach the plugin text; the cut spec stays."""
+
+    def test_committed_picks_reach_the_records(self):
+        s = spec.spec()
+        by = {ln["line_key"]: ln for ln in s["lines"]}
+        rw = json.loads(spec.REWRITES.read_text(encoding="utf-8"))
+        for line in rw["lines"]:
+            o = spec.chosen_option(line)
+            self.assertEqual(by[line["line_key"]]["text"], o["text"] if o else line["text"])
+            if o:
+                self.assertIn(json.dumps(o["text"]), spec.records_yaml(s))
+                self.assertNotIn(json.dumps(line["text"]), spec.records_yaml(s))
+
+    def test_unknown_option_is_refused(self):
+        with self.assertRaises(SystemExit):
+            spec.chosen_option({"line_key": "X", "chosen": "D", "options": [{"option": "A", "text": "a"}]})
+
+    def test_no_pick_changes_nothing(self):
+        s = {"lines": [{"line_key": "X", "text": "old"}]}
+        spec.apply_picks(s, {"lines": [{"line_key": "X", "options": []}]})
+        self.assertEqual(s, {"lines": [{"line_key": "X", "text": "old"}]})
+
+
 class PipelineTests(unittest.TestCase):
     """index, extract, decode, playercheck, cut, filter, abclip, convert, stage on a fake game folder."""
 

@@ -688,14 +688,21 @@
    "line_key": "Harrow_p5",
    "speaker": "Harrow",
    "voice_type": "eclipticfemale01",
-   "text": "Stand down. You're done.",
+   "text": "Enough. Stand down.",
    "staging": "in-person",
+   "picked": "B",
    "wanted": [
     "normal",
     "raised"
    ],
    "pitch_readable": false,
    "available": {
+    "Enough.": {
+     "quiet": 0,
+     "normal": 0,
+     "raised": 1,
+     "yell": 1
+    },
     "Stand": {
      "quiet": 0,
      "normal": 0,
@@ -713,24 +720,6 @@
      "normal": 1,
      "raised": 12,
      "yell": 12
-    },
-    "You're": {
-     "quiet": 0,
-     "normal": 4,
-     "raised": 1,
-     "yell": 2
-    },
-    "You're done.": {
-     "quiet": 0,
-     "normal": 0,
-     "raised": 0,
-     "yell": 1
-    },
-    "done.": {
-     "quiet": 0,
-     "normal": 1,
-     "raised": 1,
-     "yell": 2
     }
    },
    "old": [
@@ -788,9 +777,85 @@
     "f0_st": 0.0,
     "tilt_db": 5.87
    },
-   "result": "no consistent set: rewrite",
-   "delivery": null,
-   "new": []
+   "result": "consistent",
+   "offset_ms": 0,
+   "heard": "Enough. Stand down.",
+   "heard_match": 1.0,
+   "heard_prob": 0.93,
+   "sets_built": 2,
+   "wavs_heard": 6,
+   "sets_heard_right": 2,
+   "delivery": "raised",
+   "cost": 7.45,
+   "new": [
+    {
+     "text": "Enough.",
+     "wem": "006e75a1",
+     "i": 0,
+     "j": 0,
+     "start_s": 0.0,
+     "end_s": 0.24,
+     "edge": "start",
+     "stop": ".",
+     "src_stop": ".",
+     "prob": 0.904,
+     "cls": "raised",
+     "score": 0.928,
+     "span_score": 0.928,
+     "f0_st": 0.0,
+     "tilt_db": 3.299,
+     "loud_db": -27.065,
+     "gap_before_s": null,
+     "gap_after_s": 0.5,
+     "dip_in_db": null,
+     "dip_out_db": 16.99,
+     "info": "0009DE87",
+     "quest": "UC07",
+     "context": "Scene/Custom Scene"
+    },
+    {
+     "text": "Stand down.",
+     "wem": "00bd6812",
+     "i": 0,
+     "j": 1,
+     "start_s": 0.0,
+     "end_s": 0.42,
+     "edge": "start",
+     "stop": ".",
+     "src_stop": ".",
+     "prob": 0.933,
+     "cls": "raised",
+     "score": 0.651,
+     "span_score": 0.651,
+     "f0_st": 0.0,
+     "tilt_db": 0.679,
+     "loud_db": -26.931,
+     "gap_before_s": null,
+     "gap_after_s": 0.38,
+     "dip_in_db": null,
+     "dip_out_db": 72.12,
+     "info": "001AD829",
+     "quest": "DialogueGenericEclipticANDSoldiers",
+     "context": "Detection/Lost To Normal"
+    }
+   ],
+   "new_spread": {
+    "score": 0.28,
+    "f0_st": 0.0,
+    "tilt_db": 2.62
+   },
+   "continuity": {
+    "score": 0.28,
+    "pitch_st": null,
+    "loud_db": 0.13,
+    "tilt_db": 2.62
+   },
+   "joins": [
+    {
+     "gap_ms": 220,
+     "xfade_ms": 8
+    }
+   ]
   },
   {
    "n": 6,
@@ -1170,97 +1235,74 @@
    "line_key": "Brask_s1",
    "speaker": "Brask",
    "voice_type": "crimsonfleetmale01",
-   "text": "The last one made it this far.",
+   "text": "You're not walking out.",
    "staging": "PA",
+   "picked": "C",
    "wanted": [
     "normal",
     "raised"
    ],
    "pitch_readable": true,
    "available": {
-    "The": {
-     "quiet": 20,
-     "normal": 73,
-     "raised": 39,
-     "yell": 38
+    "You're": {
+     "quiet": 9,
+     "normal": 22,
+     "raised": 18,
+     "yell": 12
     },
-    "The last": {
+    "You're not": {
      "quiet": 0,
      "normal": 2,
-     "raised": 0,
-     "yell": 0
-    },
-    "The last one": {
-     "quiet": 0,
-     "normal": 1,
-     "raised": 0,
-     "yell": 0
-    },
-    "last": {
-     "quiet": 0,
-     "normal": 8,
      "raised": 1,
-     "yell": 2
+     "yell": 1
     },
-    "last one": {
+    "You're not walking": {
      "quiet": 0,
      "normal": 1,
      "raised": 0,
-     "yell": 2
+     "yell": 0
     },
-    "one": {
-     "quiet": 5,
-     "normal": 16,
-     "raised": 9,
-     "yell": 10
+    "You're not walking out.": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 0
     },
-    "made": {
+    "not": {
+     "quiet": 7,
+     "normal": 20,
+     "raised": 11,
+     "yell": 7
+    },
+    "not walking": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 0
+    },
+    "not walking out.": {
+     "quiet": 0,
+     "normal": 1,
+     "raised": 0,
+     "yell": 0
+    },
+    "walking": {
      "quiet": 0,
      "normal": 2,
      "raised": 0,
      "yell": 0
     },
-    "made it": {
+    "walking out.": {
      "quiet": 0,
      "normal": 1,
      "raised": 0,
      "yell": 0
     },
-    "it": {
-     "quiet": 11,
-     "normal": 40,
-     "raised": 15,
-     "yell": 18
-    },
-    "it this": {
-     "quiet": 0,
-     "normal": 0,
-     "raised": 0,
-     "yell": 1
-    },
-    "it this far.": {
-     "quiet": 0,
-     "normal": 0,
-     "raised": 0,
-     "yell": 1
-    },
-    "this": {
-     "quiet": 7,
-     "normal": 36,
-     "raised": 30,
-     "yell": 19
-    },
-    "this far.": {
-     "quiet": 0,
-     "normal": 0,
-     "raised": 0,
-     "yell": 1
-    },
-    "far.": {
-     "quiet": 0,
-     "normal": 0,
-     "raised": 0,
-     "yell": 1
+    "out.": {
+     "quiet": 5,
+     "normal": 24,
+     "raised": 9,
+     "yell": 16
     }
    },
    "old": [
@@ -1342,9 +1384,55 @@
     "f0_st": 11.0,
     "tilt_db": 4.84
    },
-   "result": "no consistent set: rewrite",
-   "delivery": null,
-   "new": []
+   "result": "consistent",
+   "offset_ms": 0,
+   "heard": "you're not walking out.",
+   "heard_match": 1.0,
+   "heard_prob": 0.92,
+   "sets_built": 60,
+   "wavs_heard": 125,
+   "sets_heard_right": 3,
+   "delivery": "normal",
+   "cost": 4.42,
+   "new": [
+    {
+     "text": "You're not walking out.",
+     "wem": "00101c1c",
+     "i": 16,
+     "j": 19,
+     "start_s": 4.0,
+     "end_s": 5.04,
+     "edge": "mid",
+     "stop": ".",
+     "src_stop": ".",
+     "prob": 0.999,
+     "cls": "normal",
+     "score": 0.132,
+     "span_score": -0.134,
+     "f0_st": 4.915,
+     "tilt_db": -11.786,
+     "loud_db": -25.824,
+     "gap_before_s": 0.0,
+     "gap_after_s": 0.06,
+     "dip_in_db": 6.06,
+     "dip_out_db": 5.75,
+     "info": "001AC928",
+     "quest": "RQ_Settlement_KillHostileHumans_02",
+     "context": "Scene/Custom Scene"
+    }
+   ],
+   "new_spread": {
+    "score": 0.0,
+    "f0_st": 0.0,
+    "tilt_db": 0.0
+   },
+   "continuity": {
+    "score": 0.0,
+    "pitch_st": 0.0,
+    "loud_db": 0.0,
+    "tilt_db": 0.0
+   },
+   "joins": []
   },
   {
    "n": 11,

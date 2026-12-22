@@ -1,0 +1,154 @@
+{
+ "format": "sktr-wp023-cut-tone/1",
+ "kept_b20": [
+  "Mags_a1",
+  "Brask_k1",
+  "Pell_p3",
+  "Merriday_k1",
+  "Mags_h1",
+  "Plumb_s4",
+  "Marrick_m2"
+ ],
+ "lines": {
+  "Brask_s1": {
+   "delivery": "normal",
+   "fragments": [
+    {
+     "cls": "normal",
+     "cut_s": [
+      3.9875,
+      5.1075
+     ],
+     "wem": "00101c1c",
+     "words": [
+      16,
+      19
+     ]
+    }
+   ],
+   "gains_db": [
+    0.0
+   ],
+   "joins": [],
+   "joins_s": [],
+   "peak_db": -3.83,
+   "rate": 44100,
+   "rms_db": -21.54,
+   "seconds": 1.12,
+   "sha256": "6cf497a7b777c84b88583c8b584f3fb87194224f0da57b3d7f0d68980c7ecbda"
+  },
+  "Harrow_p5": {
+   "delivery": "raised",
+   "fragments": [
+    {
+     "cls": "raised",
+     "cut_s": [
+      0.0,
+      0.5275
+     ],
+     "wem": "006e75a1",
+     "words": [
+      0,
+      0
+     ]
+    },
+    {
+     "cls": "raised",
+     "cut_s": [
+      0.0,
+      0.6475
+     ],
+     "wem": "00bd6812",
+     "words": [
+      0,
+      1
+     ]
+    }
+   ],
+   "gains_db": [
+    0.85,
+    -0.77
+   ],
+   "joins": [
+    {
+     "gap_ms": 220,
+     "xfade_ms": 8
+    }
+   ],
+   "joins_s": [
+    0.6375
+   ],
+   "peak_db": -8.81,
+   "rate": 44100,
+   "rms_db": -26.18,
+   "seconds": 1.395,
+   "sha256": "0f76c31a5e3301718129013dbae166a7533de1677435670108467d5334bb2c77"
+  },
+  "Patience_e5": {
+   "delivery": "normal",
+   "fragments": [
+    {
+     "cls": "normal",
+     "cut_s": [
+      2.6275,
+      null
+     ],
+     "wem": "0018b64b",
+     "words": [
+      10,
+      11
+     ]
+    },
+    {
+     "cls": "normal",
+     "cut_s": [
+      1.9775,
+      null
+     ],
+     "wem": "00f51503",
+     "words": [
+      7,
+      8
+     ]
+    },
+    {
+     "cls": "normal",
+     "cut_s": [
+      0.5025,
+      1.0275
+     ],
+     "wem": "00fbe891",
+     "words": [
+      3,
+      4
+     ]
+    }
+   ],
+   "gains_db": [
+    4.44,
+    0.0,
+    -1.55
+   ],
+   "joins": [
+    {
+     "gap_ms": 220,
+     "xfade_ms": 8
+    },
+    {
+     "gap_ms": 40,
+     "xfade_ms": 8
+    }
+   ],
+   "joins_s": [
+    0.7841,
+    1.9015
+   ],
+   "peak_db": -2.48,
+   "rate": 44100,
+   "rms_db": -23.82,
+   "seconds": 2.446,
+   "sha256": "e6b468450964c960d69d76b2d1f288b7fc707d72181688106fb2eb7d10605468"
+  }
+ },
+ "problems": []
+}

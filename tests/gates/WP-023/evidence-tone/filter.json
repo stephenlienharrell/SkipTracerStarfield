@@ -1,0 +1,75 @@
+{
+ "chains": {
+  "PA": "SkTr-PA-v1",
+  "comms": "SkTr-Comms-v1",
+  "helmet": "SkTr-Helmet-v1"
+ },
+ "files": {
+  "Brask_s1.PA": {
+   "chain": "SkTr-PA-v1",
+   "outside_band_share": 0.0,
+   "outside_band_share_raw": 0.0089,
+   "peak_db": -1.0,
+   "rms_db": -18.36,
+   "seconds": 1.44,
+   "sha256": "53625748c445eddc209f67d75591465f50fec337c5c70b8a3611718114fff749"
+  },
+  "Inevitable_i1.comms": {
+   "chain": "SkTr-Comms-v1",
+   "outside_band_share": 0.0025,
+   "outside_band_share_raw": 0.2383,
+   "peak_db": -1.0,
+   "rms_db": -15.45,
+   "seconds": 1.283,
+   "sha256": "cb3fc09b59c43fb1b4c6c8d1163cb111e8ec995fba5e66a5989b32dc4817efdb"
+  },
+  "Inevitable_i2.comms": {
+   "chain": "SkTr-Comms-v1",
+   "outside_band_share": 0.0007,
+   "outside_band_share_raw": 0.0483,
+   "peak_db": -1.0,
+   "rms_db": -20.0,
+   "seconds": 5.883,
+   "sha256": "7f33a38c4aab12b1191a602dca992b9ef612973fa9c1e93b877dd1dc5de7df71"
+  },
+  "Inevitable_i3.comms": {
+   "chain": "SkTr-Comms-v1",
+   "outside_band_share": 0.0018,
+   "outside_band_share_raw": 0.1577,
+   "peak_db": -1.0,
+   "rms_db": -15.67,
+   "seconds": 1.47,
+   "sha256": "65208d2ab1a4579de40612ef11396c14ce8b3d4ffbbed9fd50920d96a031cde6"
+  },
+  "Mags_h1.comms": {
+   "chain": "SkTr-Comms-v1",
+   "outside_band_share": 0.0004,
+   "outside_band_share_raw": 0.0069,
+   "peak_db": -1.0,
+   "rms_db": -16.38,
+   "seconds": 1.702,
+   "sha256": "f57b8a3a991e9d4ed88ba82a8c5ae51d469faec7cccf2993d67e88a626fe3f18"
+  },
+  "Marrick_m2.helmet": {
+   "chain": "SkTr-Helmet-v1",
+   "outside_band_share": 0.0,
+   "outside_band_share_raw": 0.0076,
+   "peak_db": -1.0,
+   "rms_db": -15.81,
+   "seconds": 1.427,
+   "sha256": "a2ba2428fef833c82c99fcaad884368c42dfcb1c0eb282c53b2b748cdc84230b"
+  },
+  "Plumb_s4.comms": {
+   "chain": "SkTr-Comms-v1",
+   "outside_band_share": 0.0005,
+   "outside_band_share_raw": 0.0521,
+   "peak_db": -1.0,
+   "rms_db": -17.39,
+   "seconds": 1.148,
+   "sha256": "fc70afab86b41605f93aead3c52e69c7a6283cedc4067486b424e9039d4c258a"
+  }
+ },
+ "format": "sktr-wp023-filter/1",
+ "problems": [],
+ "recorded_utc": "2026-12-22T00:16:30Z"
+}

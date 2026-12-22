@@ -1,0 +1,204 @@
+{
+ "ck_log_lines": [
+  "compiling CrimsonFleetFemale01_00230101/00230101...",
+  "compiling CrimsonFleetFemale01_00230801/00230801...",
+  "generating x86/CrimsonFleetFemale01_00230101/00230101...",
+  "generating x86/CrimsonFleetFemale01_00230801/00230801...",
+  "compiling EclipticFemale01_00230501/00230501...",
+  "compiling GenericFemale10_00230301/00230301...",
+  "generating x86/EclipticFemale01_00230501/00230501...",
+  "generating x86/GenericFemale10_00230301/00230301..."
+ ],
+ "control": "00239901",
+ "control_failed_in_log": false,
+ "control_has_lip": true,
+ "facefx_log": {
+  "copied": 13,
+  "done": true,
+  "found": true,
+  "fresh": true,
+  "mtime": 1797898758.507,
+  "path": "E:\\SkipTracerDev\\wt-wp023\\tests\\gates\\WP-023\\evidence-tone\\w2\\facefx-run.log",
+  "searched_folders": [
+   "EclipticFemale01",
+   "GenericFemaleEvenToned",
+   "GenericMaleEvenToned",
+   "NPCMDelgado",
+   "SFBGS003_NPCFInevitable"
+  ],
+  "skipped": 12
+ },
+ "failed_from_log": [],
+ "ffxc": {
+  "animations": 4,
+  "seconds": 2.496,
+  "seconds_per_file": 0.624
+ },
+ "files": {
+  "00230101": {
+   "bytes": 9768,
+   "from": "E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\Sound\\Voice\\SkTr_Proto_WP023.esm\\crimsonfleetfemale01\\00230101.ffxanim",
+   "from_folder": "crimsonfleetfemale01",
+   "line_key": "Mags_a1",
+   "mtime": 1797898756.45,
+   "route": "speaker",
+   "sha256": "70819272286c5823ac909e2bc57089019abffb23d3f951139f5c99f39d2a704a",
+   "voice_type": "crimsonfleetfemale01"
+  },
+  "00230201": {
+   "bytes": 13248,
+   "from": "E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\Sound\\Voice\\SkTr_Proto_WP023.esm\\crimsonfleetmale01\\00230201.ffxanim",
+   "from_folder": "crimsonfleetmale01",
+   "line_key": "Brask_k1",
+   "mtime": 1797898757.484,
+   "route": "speaker",
+   "sha256": "8383f9cfffe25fe306d96e3f8b988d7d739766c154b5a17ed23ff6ab18a5a242",
+   "voice_type": "crimsonfleetmale01"
+  },
+  "00230301": {
+   "bytes": 14772,
+   "from": "E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\Sound\\Voice\\SkTr_Proto_WP023.esm\\genericfemale10\\00230301.ffxanim",
+   "from_folder": "genericfemale10",
+   "line_key": "Patience_e5",
+   "mtime": 1797898756.702,
+   "route": "speaker",
+   "sha256": "58dad71b4c56b065c9b596830d760b35e097d9db818da242e8247842d9ad0132",
+   "voice_type": "genericfemale10"
+  },
+  "00230401": {
+   "bytes": 12780,
+   "from": "E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\Sound\\Voice\\SkTr_Proto_WP023.esm\\marinemale01\\00230401.ffxanim",
+   "from_folder": "marinemale01",
+   "line_key": "Pell_p3",
+   "mtime": 1797898755.828,
+   "route": "speaker",
+   "sha256": "76585b7e908c0a546188a76e737625173efa6b8125b245fd44794e72925a80a6",
+   "voice_type": "marinemale01"
+  },
+  "00230501": {
+   "bytes": 11628,
+   "from": "E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\Sound\\Voice\\SkTr_Proto_WP023.esm\\eclipticfemale01\\00230501.ffxanim",
+   "from_folder": "eclipticfemale01",
+   "line_key": "Harrow_p5",
+   "mtime": 1797898756.702,
+   "route": "speaker",
+   "sha256": "5bce7cb5ba3046d445b3771c64d2aa06de0d30552cec37669118d863494a801f",
+   "voice_type": "eclipticfemale01"
+  },
+  "00230601": {
+   "bytes": 9876,
+   "from": "E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\Sound\\Voice\\SkTr_Proto_WP023.esm\\genericmale03\\00230601.ffxanim",
+   "from_folder": "genericmale03",
+   "line_key": "Merriday_k1",
+   "mtime": 1797898755.859,
+   "route": "speaker",
+   "sha256": "a2fa2f1eb98a19691a1c20e9c50aeeca50b391ea7731664149dfd8df14761ecf",
+   "voice_type": "genericmale03"
+  },
+  "00230701": {
+   "bytes": 23544,
+   "from": "E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\Sound\\Voice\\SkTr_Proto_WP023.esm\\crimsonfleetmale01\\00230701.ffxanim",
+   "from_folder": "crimsonfleetmale01",
+   "line_key": "Brask_t5",
+   "mtime": 1797898757.493,
+   "route": "speaker",
+   "sha256": "cfd635aa4b67c500574cdc04b40fa746e7bfd0248bdad31967cd664eb9e6d058",
+   "voice_type": "crimsonfleetmale01"
+  },
+  "00230801": {
+   "bytes": 12804,
+   "from": "E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\Sound\\Voice\\SkTr_Proto_WP023.esm\\crimsonfleetfemale01\\00230801.ffxanim",
+   "from_folder": "crimsonfleetfemale01",
+   "line_key": "Mags_h1",
+   "mtime": 1797898756.45,
+   "route": "speaker",
+   "sha256": "13c69acb73714642ed6a61477921a1a10a7e28a01fe3575a003195d2751398f6",
+   "voice_type": "crimsonfleetfemale01"
+  },
+  "00230901": {
+   "bytes": 9168,
+   "from": "E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\Sound\\Voice\\SkTr_Proto_WP023.esm\\genericmale02\\00230901.ffxanim",
+   "from_folder": "genericmale02",
+   "line_key": "Plumb_s4",
+   "mtime": 1797898755.818,
+   "route": "speaker",
+   "sha256": "8441fad8337a01d54d4378bc107c9ba64268ee216a7cc4d832a49586b287e65d",
+   "voice_type": "genericmale02"
+  },
+  "00230a01": {
+   "bytes": 14112,
+   "from": "E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\Sound\\Voice\\SkTr_Proto_WP023.esm\\crimsonfleetmale01\\00230a01.ffxanim",
+   "from_folder": "crimsonfleetmale01",
+   "line_key": "Brask_s1",
+   "mtime": 1797898757.493,
+   "route": "speaker",
+   "sha256": "735ae6e733799ab8e1827b4bf46f4105db91e409a32721b323c871cf17e6ea37",
+   "voice_type": "crimsonfleetmale01"
+  },
+  "00230b01": {
+   "bytes": 10116,
+   "from": "E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\Sound\\Voice\\SkTr_Proto_WP023.esm\\genericmalerough\\00230b01.ffxanim",
+   "from_folder": "genericmalerough",
+   "line_key": "Marrick_m2",
+   "mtime": 1797898755.819,
+   "route": "speaker",
+   "sha256": "48c92e903762944535e4a18745e4becab6a02901449c6715e23c59069b2f187c",
+   "voice_type": "genericmalerough"
+  },
+  "00230c01": {
+   "bytes": 24000,
+   "from": "E:\\SkipTracerDev\\MO2\\mods\\SkTr-Proto-WP023\\Sound\\Voice\\SkTr_Proto_WP023.esm\\sfbgs003_npcxagentno1\\00230c01.ffxanim",
+   "from_folder": "sfbgs003_npcxagentno1",
+   "line_key": "AgentNo1_a16",
+   "mtime": 1797898756.066,
+   "route": "speaker",
+   "sha256": "73383ee154827dc40c72fce75ced301e61edd9bd038c17c88fb8010721b8948c",
+   "voice_type": "sfbgs003_npcxagentno1"
+  },
+  "00239901": {
+   "bytes": 2220,
+   "from": "E:\\SkipTracerDev\\MO2\\overwrite\\Sound\\Voice\\SkTr_Proto_WP023.esm\\crimsonfleetmale01\\00239901.ffxanim",
+   "from_folder": "crimsonfleetmale01",
+   "line_key": "LIPFAIL_control",
+   "mtime": 1797898757.494,
+   "route": "speaker",
+   "sha256": "f13650ab1dc5817162bd01489202603013f65c52775c34c78508b93d4291dced",
+   "voice_type": "crimsonfleetmale01"
+  }
+ },
+ "flat_lip_rule": {
+  "control_bytes": 2220,
+  "control_flat": true,
+  "flat": [],
+  "min_real_bytes": 9168,
+  "ratio": 2.0
+ },
+ "format": "sktr-wp023-lips/3",
+ "generated": 13,
+ "moved_out": 1,
+ "moved_to": "E:\\SFVoiceWork\\WP023\\ck-out\\20261222T002114Z",
+ "problems": [],
+ "recorded_utc": "2026-12-22T00:21:14Z",
+ "routes": {
+  "speaker": [
+   "00230101",
+   "00230201",
+   "00230301",
+   "00230401",
+   "00230501",
+   "00230601",
+   "00230701",
+   "00230801",
+   "00230901",
+   "00230a01",
+   "00230b01",
+   "00230c01",
+   "00239901"
+  ]
+ },
+ "run_start_epoch": 1797898614.857,
+ "seconds_per_file_from_mtimes": 0.14,
+ "staged": 13,
+ "stale": {},
+ "stale_ck_logs": []
+}

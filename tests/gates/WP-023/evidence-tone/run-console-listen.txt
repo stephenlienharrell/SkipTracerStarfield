@@ -1,0 +1,17 @@
+COMMAND=E:\SkipTracerDev\wt-wp023\.venv\Scripts\python.exe E:\SkipTracerDev\wt-wp023\tools\pc\sktr_game.py run --id wp023-listen --profile SkTr-dev --user-log SkTr_Harness023 --done SKTR\|DONE\|P023\| --timeout 3600.0 --out E:\SkipTracerDev\wt-wp023\tests\gates\WP-023\evidence\session-listen --bat-line "coc qasmoke" --mod SkTr-Proto-WP023 --plugin SkTr_Proto_WP023.esm --ini Papyrus:bEnableLogging=1 --ini Papyrus:bEnableTrace=1 --ini Papyrus:bLoadDebugInformation=1 --ini General:bAlwaysActive=1 --ini General:bPauseOnAltTab=0
+EXIT=1
+mod organizer done
+bat=coc qasmoke
+command=E:\SkipTracerDev\MO2\ModOrganizer.exe -p SkTr-dev run -e "Starfield (dev)"
+started_utc=2026-12-20T19:52:10.182Z
+game_started_s=2.3
+game_exit_s=250.9
+finished_utc=2026-12-20T19:56:21.915Z
+exit_reason=SELF
+log_done=0
+log_pass=0
+log_fail=0
+restored_utc=2026-12-20T19:56:21.995Z
+restore_ok=yes
+overwrite_after=EMPTY
+EXIT_REASON=SELF

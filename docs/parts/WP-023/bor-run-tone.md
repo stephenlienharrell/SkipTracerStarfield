@@ -135,7 +135,9 @@ Expected:
 - `FILTER OK files=7`, `CONVERT OK files=15 ...`, `STAGE OK ... ck_lips_missing=12 ...`, `DEPLOY OK ...`,
   `LIPSTAGE OK wavs=13 ...`, and each `... EVIDENCE OK`
 
-The plugin is not rebuilt: its lines, INFOs and WEM File numbers do not change, only the audio.
+In b24 lines 05 and 10 got Stephen's picked wording (`tests/gates/WP-023/delivery/rewrite-options.json`, `chosen`). The
+plugin was rebuilt for the two texts (`build`, `patch`, `compile`, all with `SKTR_WP023_EVIDENCE=evidence-tone`); INFOs and
+WEM File numbers did not change. Any later pick needs the same three steps before `stage`.
 
 ## Part W: GUI, the CK lip run (a Stephen block, or the UIA route of b16), about 20 min
 
@@ -178,7 +180,9 @@ Expected:
   Stop: that is fine)
 - `SESSION OK said=<n> choices=<n>`
 
-Lines 05, 10 and 11 still play the b20 cut (mixed tone) until Stephen picks a wording. He can press Continue on them.
+State after b24: lines 03, 05 and 10 play new one-tone cuts; 05 is now "Enough. Stand down." and 10 "You're not walking
+out." (the listening sheet still prints the old wording for these two, because it is made from `cutspec.json`). The other
+seven spliced lines still play the b20 cut, line 11 included. He can press Continue on them.
 `check-evidence --step session` is not used here: it counts each clip once, and Repeat or Stop is expected.
 
 Stephen's marks go into `tests\gates\WP-023\marks\marks.csv` as in `bor-run.md` Part M: one row per line, pass,

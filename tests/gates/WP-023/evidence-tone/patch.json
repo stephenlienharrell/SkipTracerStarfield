@@ -1,0 +1,32 @@
+{
+ "built_sha256": "92e0ddd803d06141fecae87641648b93a52116acc6aa09f30a439dd110132548",
+ "format": "sktr-wp023-patch/1",
+ "npc_problems": [],
+ "ops": [
+  "troi SkTr_P023_I13_RefTroi 0024EB0F",
+  "dnam SkTr_P023_I13_RefDnam 0024EB0F",
+  "strip SkTr_P023_I13_RefDnam ",
+  "dnam SkTr_P023_I14_RefDnam 0028B75F",
+  "strip SkTr_P023_I14_RefDnam ",
+  "troi SkTr_P023_I14_RefTroi 0028B75F",
+  "dnam SkTr_P023_I15_PlayerRefDnam 0024F993",
+  "strip SkTr_P023_I15_PlayerRefDnam ",
+  "dnam SkTr_P023_I16_RefDnam FD00E2DB",
+  "strip SkTr_P023_I16_RefDnam ",
+  "troi SkTr_P023_I16_RefTroi FD00E2DB",
+  "height SkTr_P023_Npc_Crimsonfleetfemale01 1.0",
+  "height SkTr_P023_Npc_Crimsonfleetmale01 1.0",
+  "height SkTr_P023_Npc_Genericfemale10 1.0",
+  "height SkTr_P023_Npc_Marinemale01 1.0",
+  "height SkTr_P023_Npc_Eclipticfemale01 1.0",
+  "height SkTr_P023_Npc_Genericmale03 1.0",
+  "height SkTr_P023_Npc_Genericmale02 1.0",
+  "height SkTr_P023_Npc_Genericmalerough 1.0",
+  "height SkTr_P023_Npc_Sfbgs003Npcxagentno1 1.0",
+  "height SkTr_P023_Npc_Npcmdelgado 1.0",
+  "height SkTr_P023_Npc_Sfbgs003Npcfinevitable 1.0"
+ ],
+ "patched_sha256": "a0e56ae15ce6753edb1940267555d81bc5a442a875fea8420f21daa7ef70e0f8",
+ "patches_sha256": "19813b1022e63adba5d28ebad4db872adf2504e1f3a592af7213cba9969fcdc4",
+ "recorded_utc": "2026-12-22T00:16:42Z"
+}

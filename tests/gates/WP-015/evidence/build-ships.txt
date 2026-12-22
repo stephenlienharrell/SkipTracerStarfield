@@ -1,5 +1,10 @@
 COMMAND=E:\SkipTracerDev\Tools\dotnet\dotnet.exe run --project E:\SkipTracerDev\wt-wp015\tools\gates\wp-015\ships -c Release -- build --plan E:\SkipTracerDev\wt-wp015\tests\gates\WP-015\bor\ships\ships.plan.json --data "E:\SkipTracerDev\Stock Game\Data" --out-dir E:\SkipTracerDev\scratch\WP015\out --report E:\SkipTracerDev\wt-wp015\tests\gates\WP-015\evidence\build-ships.json --source winner
 EXIT=0
-PLUGIN SkTr_Proto_WP015_Ships.esm records=11 masters=["Starfield.esm"] stale=0
+PLUGIN SkTr_Proto_WP015_Ships.esm records=14 masters=["Starfield.esm"] stale=1
+COPY camulus pilot=001106:SkTr_Proto_WP015_Ships.esm diff_other=0 captain_diff_other=0 dropped_scripts=0
+COPY cutter pilot=00110A:SkTr_Proto_WP015_Ships.esm diff_other=0 captain_diff_other=0 dropped_scripts=0
+COPY camulusVanillaPilot pilot=054512:Starfield.esm diff_other=0 captain=none
 PLUGIN BlueprintShips-SkTr_Proto_WP015.esm records=9 masters=["Starfield.esm"] stale=0
+COPY camulus pilot=001184:BlueprintShips-SkTr_Proto_WP015.esm diff_other=0 captain_diff_other=0 dropped_scripts=0
+COPY cutter pilot=001188:BlueprintShips-SkTr_Proto_WP015.esm diff_other=0 captain_diff_other=0 dropped_scripts=0
 BUILD SHIPS OK plugins=2 source=winner

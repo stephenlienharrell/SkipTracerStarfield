@@ -46,6 +46,39 @@ function fightOk(f) {
   return { flies, fights, ours: yes(f.captain_ours) };
 }
 
+// b24: the fight controls of the ships session. Every Fight line read as a control (tags and words without regard to
+// case, lib.mjs kv): damage = target hull lost, for vanilla_camulus (vanilla ship, vanilla pilot), copy_a (our copy,
+// our captain), cutter_a and pilot_vanilla (our Camulus copy flown by the vanilla pilot, ships.plan.json pilotVariants).
+// The verdict compares only fights that ran with the wanted pilot:
+//   captain       pilot_vanilla hurts the target while copy_a does not: our captain is why the copies do no damage
+//   ship_record   pilot_vanilla does no damage either while vanilla_camulus does: the copied ship record is why
+//   copies_fight  copy_a hurts the target (nothing to explain)
+//   not_run       a fight needed for the comparison is missing, did not run or flew the wrong pilot
+//   unclear       anything else (e.g. vanilla_camulus did no damage this session)
+// the committed cases (tests/gates/WP-015/fixtures/pilot/<case>, written by fixtures.mjs) and the verdict each must give
+export const PILOT_CASES = { captain: "captain", ship_record: "ship_record", folded: "captain", not_run: "not_run", wrong_pilot: "not_run", wrong_token: "not_run" };
+export const CONTROL_TAGS = ["vanilla_camulus", "copy_a", "copy_b", "cutter_a", "pilot_vanilla"];
+export function fightControls(dir) {
+  const s = readSessions(path.join(dir, "ships"))[0];
+  const rows = {};
+  for (const tag of CONTROL_TAGS) {
+    const l = s && s.log ? one(s.log, "fight", (f) => f.tag === tag) : null;
+    if (!l) { rows[tag] = { ran: false }; continue; }
+    const f = l.f, h0 = num(f.target_hull_start), h1 = num(f.target_hull_end);
+    rows[tag] = { ran: yes(f.ran), damage: Number.isFinite(h0) && Number.isFinite(h1) ? Math.max(0, h0 - h1) : NaN, dead: yes(f.target_dead),
+      moved: num(f.moved), pilotbase: f.pilotbase, wanted_pilot: yes(f.captain_ours), combat: yes(f.combat) };
+  }
+  const hurt = (r) => r.ran && (r.damage > 0 || r.dead);
+  const ok = (r) => r.ran && Number.isFinite(r.damage);
+  const v = rows.vanilla_camulus, a = rows.copy_a, p = rows.pilot_vanilla;
+  let verdict = "unclear";
+  if (ok(a) && hurt(a)) verdict = "copies_fight";
+  else if (!ok(v) || !ok(a) || !ok(p) || !a.wanted_pilot || !p.wanted_pilot) verdict = "not_run";
+  else if (hurt(p)) verdict = "captain";
+  else if (hurt(v)) verdict = "ship_record";
+  return { verdict, rows };
+}
+
 function pluginOf(c, label) {
   return c.build && (c.build.plugins || []).find((p) => p.label === label);
 }
@@ -76,6 +109,10 @@ export function g04(dir) {
       cleanFile: !!pf && pf.extraMasters.length === 0 && pf.ownOnly && pf.stale === 0 };
   }
   r.facts = { copy_a: per.a, copy_b: per.b, vanilla_camulus: shipOk((one(s.log, "ship", (f) => f.tag === "vanilla_camulus") || {}).f) };
+  // b24: the fight controls are facts, not part of the answer
+  const fc = fightControls(dir);
+  r.facts.fightControls = fc;
+  r.notes.push(`fight controls verdict=${fc.verdict}`);
   const full = (x) => x.spawns && x.flies && x.fights && x.ours && x.cleanFile;
   const works = (x) => x.spawns && x.flies && x.fights;
   if (full(per.a) || full(per.b)) {

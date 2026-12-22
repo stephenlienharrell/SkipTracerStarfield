@@ -10,9 +10,9 @@ WP-015 acceptance -> gate (block copied whole in tests/gates/WP-015/wp-015-block
   CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/WP-015/leaf-wp-015.2.md
   EXPECT: LEDGER LINT OK manual=0
 
-- [ ] B1: the ship tool builds and its eight xunit facts pass on bor's .NET 10 (the copy owns childless copies of its blueprint cells and links them, the cell copy clears links outside the allowed masters, the control without the cell, the stale-link check, the block allocator, a medium master on Starfield.esm only with the 0x800 bit, the mode plugin, the landing marker picked by size from the plan's list)
+- [ ] B1: the ship tool builds and its twelve xunit facts pass on bor's .NET 10 (b24: plus the copy-vs-vanilla diff and the vanilla-pilot variant; the copy owns childless copies of its blueprint cells and links them, the cell copy clears links outside the allowed masters, the control without the cell, the stale-link check, the block allocator, a medium master on Starfield.esm only with the 0x800 bit, the mode plugin, the landing marker picked by size from the plan's list)
   CHECK: node tools/gates/wp-015/run-dotnet-tests.mjs
-  EXPECT: DOTNET SHIPS TESTS PASSED facts=8
+  EXPECT: DOTNET SHIPS TESTS PASSED facts=12
 
 - [ ] B1c: positive control: the tool with the link remap taken out fails the blueprint-cell test
   CHECK: node tools/gates/wp-015/run-dotnet-tests.mjs --mutant

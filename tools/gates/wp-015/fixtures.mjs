@@ -6,11 +6,13 @@
 //   tests/gates/WP-015/fixtures/bad/         every question answered No (each a realistic failure, named below)
 //   tests/gates/WP-015/fixtures/incomplete/  sessions cut short (no DONE, missing sessions): no answer at all
 //   tests/gates/WP-015/fixtures/badbuild/    the windowless bor steps gone wrong (controls of check-bor-evidence.mjs)
+//   tests/gates/WP-015/fixtures/pilot/<case>/ b24: ships logs for the fight controls (decide.mjs fightControls)
 // The fixtures are generated, committed and checked for freshness: node tools/gates/wp-015/fixtures.mjs --check
-// prints FIXTURES FRESH trees=4 files=<n>; without --check it rewrites them.
+// prints FIXTURES FRESH trees=5 files=<n>; without --check it rewrites them.
 import fs from "node:fs";
 import path from "node:path";
 import { FIXTURES, USER_LOG, rel } from "./lib.mjs";
+import { PILOT_CASES } from "./decide.mjs";
 
 const F = (x) => Number(x).toFixed(6);
 const files = new Map();
@@ -56,15 +58,28 @@ function copiesOf(file, first) {
     return { key, source: SOURCE[key].src, sourceVersion: "winner", ship, captain, captainSource: "0055E3:Starfield.esm", cells,
       refs: 0, navmeshes: 0, snapLinks: 0, sourceRefs: SOURCE[key].refs, sourceNavmeshes: SOURCE[key].nav, sourceSnapLinks: 40,
       cellLinksCleared: [], blueprintItems: 60, components: ["BlueprintComponent", "FormLinkDataComponent"], unresolvedCellLinks: [],
-      shipCellLinks: cells.map((x) => ({ formKey: x.copy, own: true, inFile: true, refs: 0, navmeshes: 0, snapLinks: 0 })) };
+      shipCellLinks: cells.map((x) => ({ formKey: x.copy, own: true, inFile: true, refs: 0, navmeshes: 0, snapLinks: 0 })),
+      pilot: captain, diffVsSource: { expected: ["Components[17 FullNameComponent].Name"], other: [] },
+      captainDiffVsPilot: { expected: ["Name"], other: [] }, captainDroppedScripts: [] };
   });
+}
+
+// b24: plugin A's pilot variant (ships.plan.json pilotVariants): our Camulus copy flown by the vanilla pilot
+function variantOf(file, first) {
+  const hex = (i) => (first + i).toString(16).toUpperCase().padStart(6, "0") + ":" + file;
+  const cells = SOURCE.camulus.cells.map((c, i) => ({ source: `${c}:BlueprintShips-Starfield.esm`, copy: hex(i + 1), kind: i ? "Exterior" : "Interior" }));
+  return { key: "camulusVanillaPilot", variant: "pilot", source: SOURCE.camulus.src, sourceVersion: "winner", ship: hex(0), captain: null, captainSource: null, cells,
+    refs: 0, navmeshes: 0, snapLinks: 0, sourceRefs: SOURCE.camulus.refs, sourceNavmeshes: 0, sourceSnapLinks: 40, cellLinksCleared: [], blueprintItems: 60,
+    components: ["BlueprintComponent", "FormLinkDataComponent"], unresolvedCellLinks: [],
+    shipCellLinks: cells.map((x) => ({ formKey: x.copy, own: true, inFile: true, refs: 0, navmeshes: 0, snapLinks: 0 })),
+    pilot: "0055E3:Starfield.esm", diffVsSource: { expected: ["Components[17 FullNameComponent].Name"], other: [] } };
 }
 
 function buildReport(bad) {
   const plugin = (label, file, masters, extra = {}) => ({ label, file, blueprint: label === "B", records: label === "A" ? 11 : 9, own: label === "A" ? 11 : 9,
-    idsUsed: label === "A" ? 11 : 9, masters,
+    idsUsed: label === "A" ? 14 : 9, masters,
     headerFlags: label === "B" ? "0xC01" : "0x401", linkOrigins: { "Starfield.esm": 900 }, staleLinks: [], formLists: [], unresolved: [],
-    copies: copiesOf(file, label === "A" ? 0x1103 : 0x1181), sha256: (label === "A" ? "a" : "b").repeat(64), ...extra });
+    copies: label === "A" ? [...copiesOf(file, 0x1103), variantOf(file, 0x110B)] : copiesOf(file, 0x1181), sha256: (label === "A" ? "a" : "b").repeat(64), ...extra });
   return { format: "sktr-wp015-build/1", source: "winner", resolved: {}, travel: [0, 1, 2, 3, 4].map((i) => ({ formKey: `0${i}0001:Starfield.esm`, space: `System${i}`, editorId: `ArrivalMarker${i}` })),
     landing: [
       { formKey: "100001:Starfield.esm", space: "JemisonFlatlands", editorId: null },
@@ -287,6 +302,24 @@ put("badbuild", "compile.txt", "COMMAND=PapyrusCompiler.exe SkTr_Proto015_Harnes
 put("badbuild", "deploy.json", { files: { "SkTr_Proto_WP015.esm": "3".repeat(64), "Scripts/SkTr_Proto015_Harness.pex": "4".repeat(64) } });
 put("badbuild", "sizes.json", { format: "sktr-wp015-sizes/1", soak: { b1: { sizes: [1, 2, 3], median: 2 } } });
 
+// b24: the fight controls (decide.mjs fightControls), one ships log per case under pilot/<case>/; the harness's Fight
+// line format; check-session.mjs --fight-controls wants each case's verdict (PILOT_CASES)
+function pilotCase(name) {
+  clock = 0;
+  const log = new Log(); boot(log, "start", 1, 1); space(log);
+  const fight = (tag, end, dead, ours, pilot) => log.l(`fight|tag=${tag} ran=yes seconds=${F(dead ? 7 : 60)} combat=yes target_hull_start=${F(469)} target_hull_end=${F(end)} target_dead=${dead ? "yes" : "no"} moved=${F(860)} pilot=FF0202CC pilotbase=${pilot} captain=${ours ? pilot : "None"} captain_ours=${ours ? "yes" : "no"}`);
+  fight("vanilla_camulus", 0, true, false, "00054512");
+  fight("copy_a", 469, false, true, "FD091106");
+  fight("cutter_a", 469, false, false, "FD09110A");
+  if (name !== "not_run") fight(name === "wrong_token" ? "pilot_vanila" : "pilot_vanilla", name === "ship_record" ? 469 : 120, false, name !== "wrong_pilot", "00054512");
+  log.done("ships", 1, "end");
+  let text = log.text();
+  // the game's case folding (bor b22): topics upper-cased, tags and words capitalised
+  if (name === "folded") text = text.replace(/\|fight\|/g, "|FIGHT|").replace(/=([a-z][a-z0-9_]*)(?=\s|$)/gm, (m, v) => "=" + v[0].toUpperCase() + v.slice(1));
+  put(`pilot/${name}`, `ships/session-1/${USER_LOG}`, text);
+}
+for (const c of Object.keys(PILOT_CASES)) pilotCase(c);
+
 tree("good", false, false);
 tree("bad", true, false);
 tree("incomplete", false, true);
@@ -301,7 +334,7 @@ for (const [rp, content] of files) {
 if (check) {
   const want = new Set([...files.keys()].map((k) => path.join(FIXTURES, k)));
   const walk = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]) : [];
-  for (const t of ["good", "bad", "incomplete", "badbuild"]) for (const f of walk(path.join(FIXTURES, t))) if (!want.has(f)) stale.push(rel(f) + " (extra)");
+  for (const t of ["good", "bad", "incomplete", "badbuild", "pilot"]) for (const f of walk(path.join(FIXTURES, t))) if (!want.has(f)) stale.push(rel(f) + " (extra)");
   if (stale.length) { for (const s of stale.slice(0, 20)) console.error("FAIL stale " + s); process.exit(1); }
-  console.log(`FIXTURES FRESH trees=4 files=${files.size}`);
-} else console.log(`FIXTURES WRITTEN trees=4 files=${files.size}`);
+  console.log(`FIXTURES FRESH trees=5 files=${files.size}`);
+} else console.log(`FIXTURES WRITTEN trees=5 files=${files.size}`);

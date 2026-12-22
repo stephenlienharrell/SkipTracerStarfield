@@ -79,6 +79,8 @@ Int Property F_SQ_PLAYER_SHIP = 10 AutoReadOnly
 Int Property F_LINK_SHIP_LOAD_DOOR = 11 AutoReadOnly
 Int Property F_TELEPORT_MARKER_KW = 12 AutoReadOnly
 Int Property F_DEBUG_GO_TO_SPACE = 13 AutoReadOnly
+Int Property F_CAMULUS_VANILLA_PILOT = 14 AutoReadOnly
+{b24: our Camulus copy whose pilot link is the vanilla pilot 054512 (ships.plan.json pilotVariants; XMarker when off)}
 
 Int Property P_SHIPS = 1 AutoReadOnly
 Int Property P_DOCK = 2 AutoReadOnly
@@ -643,9 +645,10 @@ Function RunShips()
 	; b23 (bor): controls: the vanilla Camulus and our small ship in the same fight
 	Fight("vanilla_camulus", Entry(F_VANILLA_CAMULUS), None)
 	Fight("cutter_a", Entry(F_CUTTER), None)
-	; b24 (bor): the swap control: is it the pilot or the ship? Our hull with the vanilla pilot, the vanilla hull with our captain
-	SwapFight("swapA", Entry(F_CAMULUS), Game.GetFormFromFile(VANILLA_CAPTAIN_ID, "Starfield.esm"))
-	SwapFight("swapV", Entry(F_VANILLA_CAMULUS), Entry(F_CAMULUS_CAPTAIN))
+	; b24 (bor): is it the pilot or the ship? The runtime swap (SwapFight) never took (swap_none twice), so the ship tool
+	; writes the variant as a record: our Camulus copy flown by the vanilla pilot, in the same fight. Read it against
+	; copy_a (same hull, our captain) and vanilla_camulus. captain_ours=yes here means the vanilla pilot flew it.
+	Fight("pilot_vanilla", Entry(F_CAMULUS_VANILLA_PILOT), Game.GetFormFromFile(VANILLA_CAPTAIN_ID, "Starfield.esm"))
 	Utility.Wait(5.0)
 	Audit("ships_end")
 	Done("ships", "end")
@@ -675,9 +678,10 @@ Function Fight(String asTag, Form akShip, Form akCaptain)
 		Return
 	EndIf
 	Utility.Wait(3.0)
-	Float x0 = s.GetPositionX()
-	Float y0 = s.GetPositionY()
-	Float z0 = s.GetPositionZ()
+	; b23 (bor): GetPositionX/Y/Z of a ship in space stays fixed while it flies (handbook), so movement is read from
+	; GetDistance to the home ship: moved = the largest change of that distance during the fight, sampled every second
+	Float d0 = s.GetDistance(Home())
+	Float moved = 0.0
 	Float h0 = t.GetValue(healthAV)
 	t.SetEssential(False)
 	s.StartCombat(t, True)
@@ -685,15 +689,14 @@ Function Fight(String asTag, Form akShip, Form akCaptain)
 	While waited < FightSeconds * 3.0 && !t.IsDead()
 		Utility.Wait(1.0)
 		waited += 1.0
+		Float dd = Math.abs(s.GetDistance(Home()) - d0)
+		If dd > moved
+			moved = dd
+		EndIf
 		If (waited as Int) % 10 == 0
-			; b23 (bor): moved read 0.0 after 60 s of combat: a trace shows whether the ship, the target or only the reading stands still
-			Line("SKTR|H015|fighttrace|tag=" + asTag + " t=" + waited + " x=" + s.GetPositionX() + " y=" + s.GetPositionY() + " z=" + s.GetPositionZ() + " to_target=" + s.GetDistance(t) + " to_home=" + s.GetDistance(Home()) + " target_to_home=" + t.GetDistance(Home()) + " combat=" + YN(s.IsInCombat()) + " target_combat=" + YN(t.IsInCombat()) + " hull=" + s.GetValue(healthAV) + " target_hull=" + t.GetValue(healthAV))
+			Line("SKTR|H015|fighttrace|tag=" + asTag + " t=" + waited + " to_target=" + s.GetDistance(t) + " to_home=" + s.GetDistance(Home()) + " target_to_home=" + t.GetDistance(Home()) + " combat=" + YN(s.IsInCombat()) + " target_combat=" + YN(t.IsInCombat()) + " hull=" + s.GetValue(healthAV) + " target_hull=" + t.GetValue(healthAV))
 		EndIf
 	EndWhile
-	Float dx = s.GetPositionX() - x0
-	Float dy = s.GetPositionY() - y0
-	Float dz = s.GetPositionZ() - z0
-	Float moved = Math.sqrt(dx * dx + dy * dy + dz * dz)
 	Actor ai = s.GetSpaceshipAutopilotAI()
 	Bool ours = ai != None && akCaptain != None && ai.GetBaseObject() == akCaptain
 	Line("SKTR|H015|fight|tag=" + asTag + " ran=yes seconds=" + waited + " combat=" + YN(s.IsInCombat()) + " target_hull_start=" + h0 + " target_hull_end=" + t.GetValue(healthAV) + " target_dead=" + YN(t.IsDead()) + " moved=" + moved + " pilot=" + Hex(ai) + " pilotbase=" + BaseHex(ai) + " captain=" + Hex(akCaptain) + " captain_ours=" + YN(ours))

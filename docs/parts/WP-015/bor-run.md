@@ -55,7 +55,7 @@ Both print `LEDGER LINT OK manual=0`. Gates: B0, C0
 node tools\gates\wp-015\run-dotnet-tests.mjs
 node tools\gates\wp-015\run-dotnet-tests.mjs --mutant
 ```
-`DOTNET SHIPS TESTS PASSED facts=8`, then `DOTNET SHIPS MUTANT FLAGGED failed=CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks`. If `dotnet`
+`DOTNET SHIPS TESTS PASSED facts=12`, then `DOTNET SHIPS MUTANT FLAGGED failed=CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks`. If `dotnet`
 is not on PATH, run `set DOTNET_ROOT=E:\SkipTracerDev\Tools\dotnet` first (the node script reads it; nothing else
 needs it). Gates: B1, B1c
 
@@ -139,6 +139,47 @@ first: only `swap_held` is a swap (the wanted pilot flew in every sample); `swap
 `swap_none` that no try changed it and the ship fought with its own pilot (`swapstep` shows each try).
 b24 result: both `swap_none`. No script call changes the pilot, and after the tries even the vanilla Camulus with its own
 pilot did not enter combat, so neither fight can be compared with the normal ones.
+
+### B1b pilot-variant run (b25; PC free, about 15 min: build 5-10 min windowless, then one ships session about 6 min)
+
+The swap could not be done at runtime, so the ship tool now writes it as a record (`ships.plan.json`
+`"pilotVariants": true`): `camulusVanillaPilot` in plugin A is our Camulus copy (same childless blueprint cells as
+`camulus`) whose pilot link still names the vanilla pilot 054512. The ships session fights it as `pilot_vanilla` right
+after `cutter_a` (the swap fights are no longer run). Fights now measure movement with `GetDistance` to the home ship
+(`moved` = the largest change of that distance; the fighttrace has no positions). The build report also lists, per
+copy, every field of the written ship that differs from the vanilla record once our own links are mapped back
+(`diffVsSource`), and for the captain against the vanilla pilot (`captainDiffVsPilot`, `captainDroppedScripts`).
+Build, compile and deploy are windowless; only `run` needs the PC free. No other program is needed.
+```
+git fetch origin
+git checkout wp-015-ships
+git pull --ff-only
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py build-ships
+type tests\gates\WP-015\evidence\build-ships.txt
+node tools\gates\wp-015\check-bor-evidence.mjs --build-ships
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py compile
+node tools\gates\wp-015\check-bor-evidence.mjs --compile
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py deploy
+node tools\gates\wp-015\check-bor-evidence.mjs --deploy
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program ships
+node tools\gates\wp-015\check-bor-evidence.mjs --sessions ships
+node tools\gates\wp-015\check-session.mjs --question g04
+```
+Expected: `BUILD SHIPS OK (evidence\build-ships.json)`; in build-ships.txt
+`PLUGIN SkTr_Proto_WP015_Ships.esm records=14 masters=["Starfield.esm"] stale=0`, `PLUGIN
+BlueprintShips-SkTr_Proto_WP015.esm records=9 masters=["Starfield.esm"] stale=0`, one `COPY` line per copy:
+`COPY camulus pilot=001106:SkTr_Proto_WP015_Ships.esm diff_other=<n> captain_diff_other=<n> dropped_scripts=<n>` and
+`COPY camulusVanillaPilot pilot=054512:Starfield.esm diff_other=<n> captain=none`, then
+`BUILD SHIPS OK plugins=2 source=winner`. `diff_other=0` means the written copy equals the vanilla record apart from
+its name (the cloud tests show that for the synthetic ship); any field listed in brackets is a real difference: report
+it (a `COPY <key> diff_error=...` line means the comparison failed, the build still counts). Then
+`SHIPS BUILD EVIDENCE OK plugins=2 masters=Starfield.esm`, `COMPILE OK`, `COMPILE EVIDENCE OK`,
+`DEPLOY OK SkTr-Proto-WP015`, `DEPLOY EVIDENCE OK`, `RUN DONE ships sessions=1`, `SESSIONS OK ships sessions=1`.
+The log line to read is `SKTR|H015|fight|tag=pilot_vanilla ran=yes ... pilotbase=00054512 ... captain_ours=yes`
+(yes: the vanilla pilot flew it). check-session prints the `fightControls` facts (damage per fight) and the note
+`fight controls verdict=<v>`: `captain` (the copy fights with the vanilla pilot, so our captain is the cause),
+`ship_record` (no damage with the vanilla pilot either while the vanilla Camulus kills: the copied ship is the cause),
+`not_run` (a fight is missing or flew the wrong pilot), `copies_fight` or `unclear`. The g04 answer itself may stay No.
 
 ### B2 dock: G-20 (1 session, about 4 min)
 ```

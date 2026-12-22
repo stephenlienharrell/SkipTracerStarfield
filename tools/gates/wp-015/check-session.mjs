@@ -7,14 +7,31 @@
 //     runs every decider on the committed fixture trees (tests/gates/WP-015/fixtures/): good must give Yes, bad must
 //     give No, incomplete must give no answer, for every question; this is the positive control of each decider.
 //     Prints DECIDERS OK questions=<n> good=Yes bad=No incomplete=none
+//   node tools/gates/wp-015/check-session.mjs --fight-controls
+//     b24: the ships session's fight controls (decide.mjs fightControls) on tests/gates/WP-015/fixtures/pilot/<case>:
+//     each case gives its verdict (PILOT_CASES), tokens read without regard to case -> FIGHT CONTROLS OK cases=6 ...
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { decide, QUESTIONS } from "./decide.mjs";
+import { decide, fightControls, PILOT_CASES, QUESTIONS } from "./decide.mjs";
 import { EVIDENCE, FIXTURES, REPO, opt } from "./lib.mjs";
 
 const argv = process.argv.slice(2);
 const show = (r) => `ANSWER ${r.question} ${r.answer ?? "none"} branch=${r.branch || "-"}`;
+
+if (argv.includes("--fight-controls")) {
+  // b24: the fight controls read on the committed pilot cases: each case gives its verdict; the folded case (the game's
+  // case folding) must equal the plain one, and the wrong-pilot and wrong-token cases (controls) must not reach a verdict
+  const fails = [];
+  for (const [c, want] of Object.entries(PILOT_CASES)) {
+    const r = fightControls(path.join(FIXTURES, "pilot", c));
+    console.log(`${c.padEnd(12)} verdict=${r.verdict}`);
+    if (r.verdict !== want) fails.push(`${c}: verdict ${r.verdict}, want ${want}`);
+  }
+  if (fails.length) { for (const f of fails) console.error("FAIL " + f); process.exit(1); }
+  console.log(`FIGHT CONTROLS OK cases=${Object.keys(PILOT_CASES).length} captain=captain ship=ship_record folded=captain controls=not_run`);
+  process.exit(0);
+}
 
 if (argv.includes("--self-test")) {
   const fails = [];

@@ -37,6 +37,9 @@ public sealed class Vanilla
         Module = new GenericBaseForm(new FormKey(Sf.ModKey, 0x000A01), StarfieldRelease.Starfield) { EditorID = "SMod_Cockpit" };
         Sf.GenericBaseForms.Add(Module);
         Pilot = new Npc(new FormKey(Sf.ModKey, 0x000A02), StarfieldRelease.Starfield) { EditorID = "Ship_AutopilotAI", Name = "Pilot" };
+        // b24: a pilot script, so the captain copy has something to drop (the diff must name only Name and the VMAD)
+        Pilot.VirtualMachineAdapter = new VirtualMachineAdapter();
+        Pilot.VirtualMachineAdapter.Scripts.Add(new ScriptEntry { Name = "TestPilotScript" });
         Sf.Npcs.Add(Pilot);
         Interior = new Cell(new FormKey(Bp.ModKey, 0x000C01), StarfieldRelease.Starfield) { EditorID = "BlueprintInteriorTestShip", Flags = Cell.Flag.IsInteriorCell };
         RefA = new PlacedObject(new FormKey(Bp.ModKey, 0x000C02), StarfieldRelease.Starfield) { Position = new P3Float(1, 2, 3) };
@@ -61,6 +64,17 @@ public sealed class Vanilla
         item.BaseItem.SetTo(Module.FormKey);
         bp.Items.Add(item);
         Ship.Components.Add(bp);
+        // b24: the weapon and equipment components as the SF1Edit tree of the Camulus shows them (weapon slots 225, 240,
+        // 243 = blueprint part IDs; ESSF the essential flag), and a property sheet with a vanilla AV
+        Ship.Components.Add(new SpaceshipWeaponBindingsComponent { Slot1 = 225, Slot2 = 240, Slot3 = 243 });
+        Ship.Components.Add(new SpaceshipEquipmentComponent { ESSF = new MemorySlice<byte>(new byte[] { 0 }) });
+        var av = new ActorValueInformation(new FormKey(Sf.ModKey, 0x000A03), StarfieldRelease.Starfield) { EditorID = "Invulnerable" };
+        Sf.ActorValueInformation.Add(av);
+        var ps = new PropertySheetComponent { Properties = new ExtendedList<ObjectProperty>() };
+        var prop = new ObjectProperty { Value = 1f };
+        prop.ActorValue.SetTo(av.FormKey);
+        ps.Properties.Add(prop);
+        Ship.Components.Add(ps);
         var ai = new SpaceshipAIActorComponent();
         ai.SpaceshipAIActor.SetTo(Pilot.FormKey);
         Ship.Components.Add(ai);
@@ -308,5 +322,157 @@ public class CopierTests
             Assert.Equal(4f, ((Global)g.DeepCopy()).Data);
         }
         dir.Delete(true);
+    }
+
+    // ------------------------------------------------------------------ b24: pilot variants and the copy-vs-vanilla diff
+
+    static StarfieldMod WriteAndRead(StarfieldMod mod, string dir)
+    {
+        var path = Path.Combine(dir, mod.ModKey.FileName.String);
+        Builder.WriteMedium(mod, path, null);
+        using var back = StarfieldMod.Create(StarfieldRelease.Starfield).FromPath(path)
+            .WithLoadOrder(Program.Starfield, Program.Sfbgs003, Program.Blueprint)
+            .WithNoDataFolder().WithKnownMasters(new KeyedMasterStyle(Program.Starfield, MasterStyle.Full), new KeyedMasterStyle(Program.Sfbgs003, MasterStyle.Medium), new KeyedMasterStyle(Program.Blueprint, MasterStyle.Full))
+            .Construct();
+        return (StarfieldMod)back.DeepCopy();
+    }
+
+    static Dictionary<FormKey, FormKey> Back(CopyResult res, Vanilla v)
+    {
+        var m = new Dictionary<FormKey, FormKey> { [res.Ship] = v.Ship.FormKey };
+        foreach (var c in res.Cells) m[c.Copy] = c.Source;
+        if (res.Captain != null) m[res.Captain.Value] = v.Pilot.FormKey;
+        return m;
+    }
+
+    [Fact]
+    public void WrittenCopyDiffersFromVanillaOnlyInTheNameAndTheCaptainOnlyInNameAndScripts()
+    {
+        // b24 (bor): the copies fly but do no damage. Read back from the written bytes, the copy's weapon bindings,
+        // equipment, property sheet, blueprint items and pilot link equal the vanilla record once our own links are
+        // mapped back; the only difference is the name we gave it. The captain differs from the vanilla pilot only in
+        // name and the dropped script.
+        var (mod, res, v, _) = CopyWithCells();
+        var dir = Directory.CreateTempSubdirectory("wp015-diff-");
+        var back = WriteAndRead(mod, dir.FullName);
+        var ship = back.GenericBaseForms.Single(g => g.FormKey == res.Ship);
+        var diff = RecordDiff.Diff(v.Ship, ship, Back(res, v));
+        Assert.Equal(new[] { "Components[0 FullNameComponent].Name" }, diff);
+        var cap = back.Npcs.Single(n => n.FormKey == res.Captain);
+        var capDiff = RecordDiff.Diff(v.Pilot, cap, Back(res, v));
+        Assert.Equal(new[] { "Name", "VirtualMachineAdapter" }, capDiff.OrderBy(x => x, StringComparer.Ordinal).ToArray());
+        Assert.Equal(new[] { "TestPilotScript" }, RecordDiff.ScriptNames(v.Pilot));
+        dir.Delete(true);
+    }
+
+    [Fact]
+    public void DiffNamesAChangedWeaponBindingAndAnUnmappedPilot()
+    {
+        // positive control of the test above: one changed weapon slot is named by its path, and without the
+        // captain-to-pilot mapping the pilot link is named too
+        var (mod, res, v, _) = CopyWithCells();
+        var ship = mod.GenericBaseForms.Single();
+        ship.Components.OfType<SpaceshipWeaponBindingsComponent>().Single().Slot2 = 241;
+        var diff = RecordDiff.Diff(v.Ship, ship, Back(res, v));
+        Assert.Contains(diff, d => d.EndsWith("SpaceshipWeaponBindingsComponent].Slot2"));
+        Assert.DoesNotContain(diff, d => d.EndsWith("].Slot1"));
+        var noCaptain = Back(res, v);
+        noCaptain.Remove(res.Captain!.Value);
+        Assert.Contains(RecordDiff.Diff(v.Ship, ship, noCaptain), d => d.EndsWith("SpaceshipAIActorComponent].SpaceshipAIActor"));
+    }
+
+    [Fact]
+    public void VanillaPilotVariantKeepsTheVanillaPilotLink()
+    {
+        // b24: the pilot variant is our copy (own childless cells) whose pilot link still names the vanilla pilot: no
+        // captain copy, nothing else changed; the normal copy (control) names our captain.
+        var v = new Vanilla();
+        var mod = new StarfieldMod(Target, StarfieldRelease.Starfield);
+        var ids = new IdAllocator(Target, 0x001100, 0x00117F);
+        var res = ShipCopier.Copy(mod, new CopyRequest { Source = v.Ship, EditorId = "SkTr_Proto015_CamulusVanillaPilot_A", Name = "Proto Camulus Vanilla Pilot",
+            CellSource = v.CellOf, NpcSource = v.Npc, CaptainEditorId = null }, ids);
+        var ship = mod.GenericBaseForms.Single();
+        Assert.Null(res.Captain);
+        Assert.Empty(mod.Npcs);
+        Assert.Equal(2u, ids.Used);                                    // ship + cell
+        Assert.Equal(v.Pilot.FormKey, ship.Components.OfType<SpaceshipAIActorComponent>().Single().SpaceshipAIActor.FormKey);
+        Assert.Equal(new[] { "Components[0 FullNameComponent].Name" }, RecordDiff.Diff(v.Ship, ship, Back(res, v)));
+        var (mod2, res2, _, _) = CopyWithCells();
+        Assert.Equal(res2.Captain, mod2.GenericBaseForms.Single().Components.OfType<SpaceshipAIActorComponent>().Single().SpaceshipAIActor.FormKey);
+    }
+
+    /// <summary>A stand-in Data folder shaped like the game: Starfield.esm holds the ship (no cell link), a module,
+    /// the pilot NPC and the keyword; BlueprintShips-Starfield.esm holds the blueprint cell and the winning ship version
+    /// that links it.</summary>
+    static string ShipData()
+    {
+        var v = new Vanilla();
+        var dir = Directory.CreateTempSubdirectory("wp015-build-").FullName;
+        var sf = v.Sf;
+        sf.IsMaster = true;
+        var winner = (GenericBaseForm)v.Ship.DeepCopy();
+        v.Ship.Components.RemoveAll(c => c is FormLinkDataComponent);   // the Starfield.esm version links no cell
+        sf.WriteToBinary(Path.Combine(dir, "Starfield.esm"));
+        var bp = v.Bp;
+        bp.IsMaster = true;
+        bp.GenericBaseForms.Add(winner);
+        bp.BeginWrite.ToPath(Path.Combine(dir, "BlueprintShips-Starfield.esm")).WithLoadOrder(sf.ModKey, bp.ModKey).WithDataFolder(dir).Write();
+        return dir;
+    }
+
+    static System.Text.Json.Nodes.JsonObject BuildPlan(bool variants) => System.Text.Json.Nodes.JsonNode.Parse("""
+        {"pilotVariants": VARIANTS,
+         "plugins": {"A": {"file": "SkTr_Proto_WP015_Ships.esm", "first": "001100", "last": "00117F", "formLists": ["SkTr_Proto015_Forms_A"],
+                           "formListItems": [["camulus", "camulusCaptain", "camulusVanillaPilot"]]}},
+         "ships": [
+          {"key": "camulus", "source": "054511:Starfield.esm", "editorId": "SkTr_Proto015_Camulus", "name": "Proto Camulus Copy",
+           "captainEditorId": "SkTr_Proto015_CaptainCamulus", "captainName": "Proto Captain Camulus", "plugins": ["A"]},
+          {"key": "camulusVanillaPilot", "variant": "pilot", "pilot": "vanilla", "source": "054511:Starfield.esm",
+           "editorId": "SkTr_Proto015_CamulusVanillaPilot", "name": "Proto Camulus Vanilla Pilot", "plugins": ["A"]}],
+         "resolve": [], "travel": {"editorIdRegex": "ArrivalMarker"}, "landing": {"scanCap": 10}}
+        """.Replace("VARIANTS", variants ? "true" : "false"))!.AsObject();
+
+    [Fact]
+    public void PilotVariantIsBuiltOnlyWithThePlanOptionAndTheBuildReportsTheDiff()
+    {
+        // the whole build path on stand-in game files: with "pilotVariants": true plugin A holds the variant, which the
+        // read-back flies with the vanilla pilot, and the report's diff of each written ship against its vanilla source
+        // lists nothing but the name; with false (control) the variant is skipped, its FormList entry is the XMarker
+        // placeholder and is not counted as unresolved.
+        var data = ShipData();
+        try
+        {
+            using var game = GameData.Open(data);
+            var on = Builder.Build(game, BuildPlan(true), Path.Combine(data, "on"), "winner", data);
+            var a = on["plugins"]![0]!.AsObject();
+            var copies = a["copies"]!.AsArray().ToDictionary(c => c!["key"]!.GetValue<string>(), c => c!.AsObject());
+            Assert.Equal(new[] { "camulus", "camulusVanillaPilot" }, copies.Keys.OrderBy(k => k, StringComparer.Ordinal).ToArray());
+            Assert.Equal("000A02:Starfield.esm", copies["camulusVanillaPilot"]["pilot"]!.GetValue<string>());
+            Assert.Equal("pilot", copies["camulusVanillaPilot"]["variant"]!.GetValue<string>());
+            Assert.Null(copies["camulusVanillaPilot"]["captain"]);
+            Assert.Equal(copies["camulus"]["captain"]!.GetValue<string>(), copies["camulus"]["pilot"]!.GetValue<string>());
+            foreach (var c in copies.Values)
+            {
+                Assert.Empty(c["diffVsSource"]!["other"]!.AsArray());
+                Assert.Single(c["diffVsSource"]!["expected"]!.AsArray());
+            }
+            Assert.Empty(copies["camulus"]["captainDiffVsPilot"]!["other"]!.AsArray());
+            Assert.Equal("TestPilotScript", copies["camulus"]["captainDroppedScripts"]![0]!.GetValue<string>());
+            Assert.Empty(a["unresolved"]!.AsArray());
+            Assert.Empty(a["skipped"]!.AsArray());
+            Assert.Equal(new[] { "Starfield.esm" }, a["masters"]!.AsArray().Select(x => x!.GetValue<string>()).ToArray());
+
+            var off = Builder.Build(game, BuildPlan(false), Path.Combine(data, "off"), "winner", data);
+            var b = off["plugins"]![0]!.AsObject();
+            Assert.Equal(new[] { "camulus" }, b["copies"]!.AsArray().Select(c => c!["key"]!.GetValue<string>()).ToArray());
+            Assert.Equal(new[] { "camulusVanillaPilot" }, b["skipped"]!.AsArray().Select(x => x!.GetValue<string>()).ToArray());
+            Assert.Empty(b["unresolved"]!.AsArray());
+            Assert.Equal(Program.XMarker.ToString(), b["formLists"]![0]!["items"]![2]!.GetValue<string>());
+        }
+        finally
+        {
+            GC.Collect(); GC.WaitForPendingFinalizers();
+            try { Directory.Delete(data, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        }
     }
 }

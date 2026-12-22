@@ -9,7 +9,8 @@
 //                  both ships copied into A and B, each with its own blueprint cells (b23: childless copies of the
 //                  cell records, the WP-016 design PROVEN on bor b22): in the written file the ship links exactly its
 //                  cell copies, each one our own record with no refs, navmeshes or snap links, IDs inside the
-//                  plugin's range, no unresolved cell link; no FormList entry unresolved; IDs used inside each range
+//                  plugin's range, no unresolved cell link; no FormList entry unresolved; IDs used inside each range;
+//                  b24: pilot variants only in A, the vanilla-pilot variant flying the vanilla pilot, a copy its captain
 //                                                                                        -> SHIPS BUILD EVIDENCE OK
 //   --controls     positive controls of --inspect and --build-ships on the good fixture tree (it must pass) and on
 //                  one-field mutations of it, each of which must be flagged
@@ -72,8 +73,18 @@ export function checkBuildShips(t, j, h) {
   if (!/^EXIT=0\s*$/m.test(t) || !/BUILD SHIPS OK/.test(t)) f.push("build-ships did not end BUILD SHIPS OK with exit 0");
   for (const p of j.plugins || []) {
     if (!/^[0-9a-f]{64}$/.test(p.sha256 || "") || h[p.file] !== p.sha256) f.push(`${p.file}: hash ${p.sha256} differs from the recorded ${h[p.file]}`);
-    const keys = (p.copies || []).map((c) => c.key).sort().join(",");
+    const keys = (p.copies || []).filter((c) => !c.variant).map((c) => c.key).sort().join(",");
     if (keys !== "camulus,cutter") f.push(`${p.file}: copies ${keys}, want camulus,cutter`);
+    // b24: dev-only pilot variants (ships.plan.json pilotVariants) only in plugin A; the vanilla-pilot variant flies the
+    // vanilla pilot (no captain copy, the pilot link not one of our records) - the same NPC our Camulus captain copies;
+    // a normal copy flies its captain
+    const cam = (p.copies || []).find((c) => c.key === "camulus" && !c.variant);
+    for (const c of p.copies || []) {
+      if (c.variant && p.label !== "A") f.push(`${p.file}: variant ${c.key} outside plugin A`);
+      if (c.variant === "pilot" && (c.captain || !c.pilot || ownKey(c.pilot, p.file) || (cam && cam.captainSource && c.pilot !== cam.captainSource)))
+        f.push(`${p.file}: variant ${c.key} flies ${c.pilot || "nobody"} (captain ${c.captain || "none"}), want the vanilla pilot ${cam ? cam.captainSource : "?"}`);
+      if (!c.variant && c.pilot !== undefined && c.pilot !== c.captain) f.push(`${p.file}: copy ${c.key} flies ${c.pilot}, not its captain ${c.captain}`);
+    }
     if ((p.unresolved || []).length) f.push(`${p.file}: unresolved FormList entries ${p.unresolved.join(",")}`);
     const [lo, hi] = RANGES[p.label] || [0, -1];
     // a copied ship whose blueprint-cell links are dropped or left unresolved makes PlaceShipAtMe never return (bor b22,
@@ -122,6 +133,8 @@ if (argv.includes("--controls")) {
     "ship-links-vanilla-cell": (j) => { const l = j.plugins[1].copies[0].shipCellLinks[1]; l.formKey = "0426CDF7:BlueprintShips-Starfield.esm"; l.own = false; },
     "cell-outside-range": (j) => { j.plugins[1].copies[1].cells[0].copy = "001100:BlueprintShips-SkTr_Proto_WP015.esm"; },
     "ids-over-block": (j) => { j.plugins[0].idsUsed = 13050; },
+    "variant-flies-our-captain": (j) => { const v = j.plugins[0].copies.find((c) => c.variant); v.pilot = j.plugins[0].copies[0].captain; },
+    "variant-in-B": (j) => { j.plugins[1].copies.push(clone(j.plugins[0].copies.find((c) => c.variant))); },
   };
   let fi = 0, fb = 0;
   for (const [n, m] of Object.entries(im)) { const j = clone(ij); m(j); const r = checkInspect(it, j); if (r.fails.length) fi++; else bad.push(`inspect mutation ${n} not flagged`); }

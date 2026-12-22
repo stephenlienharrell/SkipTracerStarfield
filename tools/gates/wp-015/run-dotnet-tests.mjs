@@ -2,7 +2,7 @@
 // WP-015: builds the ship tool and runs its xunit tests (tools/gates/wp-015/ships.Tests; in-memory, no game files)
 // with the .NET 10 SDK, and reads the results from a TRX file (every [Fact] by name, so a skipped or missing test
 // counts as not passed).
-//   default     the real sources: every one of the eight facts must pass -> DOTNET SHIPS TESTS PASSED facts=8
+//   default     the real sources: every one of the twelve facts must pass -> DOTNET SHIPS TESTS PASSED facts=12
 //   --mutant    positive control: a temp copy of the tool with the link remap in ShipCopier.cs taken out
 //               (rec.RemapLinks(map) deleted) must make CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks fail
 //               -> DOTNET SHIPS MUTANT FLAGGED failed=<required> also=<other failed facts or ->
@@ -19,6 +19,9 @@ const FACTS = [
   "WithoutTheCellTheLinkAndItsMasterStay", "StaleLinkCheckFindsAMissedRemap",
   "AllocatorRefusesToLeaveTheBlock", "WrittenPluginIsAMediumMasterOnStarfieldOnlyAndTakesTheBlueprintFlag", "ModePluginHoldsOneGlobalAndNoMasters",
   "LandingMarkerIsPickedBySizeFromTheConfigList",
+  // b24: the pilot variant and the diff of each written copy against its vanilla source
+  "WrittenCopyDiffersFromVanillaOnlyInTheNameAndTheCaptainOnlyInNameAndScripts", "DiffNamesAChangedWeaponBindingAndAnUnmappedPilot",
+  "VanillaPilotVariantKeepsTheVanillaPilotLink", "PilotVariantIsBuiltOnlyWithThePlanOptionAndTheBuildReportsTheDiff",
 ];
 const MUTANT_MUST_FAIL = ["CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks"];
 

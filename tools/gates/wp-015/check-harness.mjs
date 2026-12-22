@@ -25,6 +25,7 @@ const FMAP = {
   F_LANDING_MARKER: "resolved:landingMarker", F_ENGINE_HEALTH: "resolved:engineHealth", F_SPACESHIP_CREW: "resolved:spaceshipCrew",
   F_ACTOR_TYPE_NPC: "resolved:actorTypeNpc", F_SQ_PLAYER_SHIP: "resolved:sqPlayerShip", F_LINK_SHIP_LOAD_DOOR: "resolved:linkShipLoadDoor",
   F_TELEPORT_MARKER_KW: "resolved:teleportMarkerKw", F_DEBUG_GO_TO_SPACE: "resolved:debugGoToSpace",
+  F_CAMULUS_VANILLA_PILOT: "camulusVanillaPilot", // b24: the pilot variant (ships.plan.json pilotVariants)
 };
 const ALIASES = { P015_Hunter: "HunterAlias", P015_Target: "TargetAlias", P015_Boarder0: "Boarder0", P015_Boarder1: "Boarder1",
   P015_Boarder2: "Boarder2", P015_Boarder3: "Boarder3", P015_PersistA: "PersistA", P015_PersistB: "PersistB",

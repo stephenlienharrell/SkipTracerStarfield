@@ -60,7 +60,17 @@ public static class Program
                         var rep = Builder.Build(game, plan, outDir, source, data);
                         Write(Opt("--report") ?? throw new ArgumentException("--report"), rep);
                         foreach (var p in rep["plugins"]!.AsArray())
+                        {
                             Console.WriteLine($"PLUGIN {p!["file"]} records={p["records"]} masters={p["masters"]!.ToJsonString()} stale={p["staleLinks"]!.AsArray().Count}");
+                            foreach (var c in p["copies"]!.AsArray())
+                            {
+                                var other = c!["diffVsSource"]?["other"]?.AsArray().Select(x => x!.GetValue<string>()).ToList();
+                                var cap = c["captainDiffVsPilot"]?["other"]?.AsArray().Select(x => x!.GetValue<string>()).ToList();
+                                if (c["diffError"] != null) Console.WriteLine($"COPY {c["key"]} diff_error={c["diffError"]}");
+                                Console.WriteLine($"COPY {c["key"]} pilot={c["pilot"]} diff_other={(other == null ? "?" : other.Count + (other.Count > 0 ? " [" + string.Join(" ", other.Take(12)) + "]" : ""))}"
+                                    + (cap == null ? " captain=none" : $" captain_diff_other={cap.Count}{(cap.Count > 0 ? " [" + string.Join(" ", cap.Take(12)) + "]" : "")} dropped_scripts={c["captainDroppedScripts"]!.AsArray().Count}"));
+                            }
+                        }
                         Console.WriteLine($"BUILD SHIPS OK plugins={rep["plugins"]!.AsArray().Count} source={source}");
                         return 0;
                     }
@@ -429,10 +439,15 @@ public static class Builder
             var entries = new Dictionary<string, FormKey>();
             var replaced = new List<FormKey>();
             var allResults = new List<CopyResult>();
+            var sources = new Dictionary<string, (IGenericBaseFormGetter Src, CopyResult Res)>();
+            var skipped = new HashSet<string>();
             foreach (var s in plan["ships"]!.AsArray())
             {
                 if (!s!["plugins"]!.AsArray().Any(x => x!.GetValue<string>() == label)) continue;
                 var key = s["key"]!.GetValue<string>();
+                // b24: dev-only test variants (e.g. our copy flown by the vanilla pilot) only with "pilotVariants": true
+                if (s["variant"] != null && plan["pilotVariants"]?.GetValue<bool>() != true) { skipped.Add(key); continue; }
+                var vanillaPilot = s["pilot"]?.GetValue<string>() == "vanilla";
                 var fk = Program.Key(s["source"]!.GetValue<string>());
                 var src = (source == "base" ? game.Base<IGenericBaseFormGetter>(fk) : game.Winner<IGenericBaseFormGetter>(fk))
                     ?? throw new InvalidDataException($"E_NO_SHIP: {fk} not found in {string.Join(", ", game.Mods.Select(m => m.ModKey))}");
@@ -443,18 +458,21 @@ public static class Builder
                     Name = s["name"]?.GetValue<string>(),
                     CellSource = c => game.Winner<ICellGetter>(c),
                     NpcSource = n => game.Winner<INpcGetter>(n),
-                    CaptainEditorId = s["captainEditorId"]?.GetValue<string>() + "_" + label,
+                    // no captain copy: the ship keeps the vanilla pilot link unchanged (pilot variant)
+                    CaptainEditorId = vanillaPilot || s["captainEditorId"] == null ? null : s["captainEditorId"]!.GetValue<string>() + "_" + label,
                     CaptainName = s["captainName"]?.GetValue<string>(),
                 }, ids);
                 allResults.Add(res);
                 replaced.Add(src.FormKey);
                 replaced.AddRange(res.Cells.Select(c => c.Source));
                 if (res.CaptainSource != null) replaced.Add(res.CaptainSource.Value);
+                sources[key] = (src, res);
                 entries[key] = res.Ship;
                 if (res.Captain != null) entries[key + "Captain"] = res.Captain.Value;
                 copies.Add(new JsonObject
                 {
                     ["key"] = key,
+                    ["variant"] = s["variant"]?.GetValue<string>(),
                     ["source"] = src.FormKey.ToString(),
                     ["sourceVersion"] = source,
                     ["ship"] = res.Ship.ToString(),
@@ -496,7 +514,7 @@ public static class Builder
                         var idx = int.Parse(name.Substring(name.IndexOf(':') + 1));
                         if (idx < arr.Count) fk = FormKey.Factory(arr[idx]!["formKey"]!.GetValue<string>());
                     }
-                    if (fk == null) unresolved.Add(name);
+                    if (fk == null && !skipped.Contains(name)) unresolved.Add(name);
                     lists[i].Items.Add(new FormLink<IStarfieldMajorRecordGetter>(fk ?? Program.XMarker));
                 }
             }
@@ -531,6 +549,28 @@ public static class Builder
                         ["snapLinks"] = bc == null ? null : bc.ShipBlueprintSnapLinks?.Count ?? 0,
                     };
                 }).ToArray());
+                // b24: who flies the written ship, and every field of the written ship (and captain) that differs from its
+                // vanilla source once our own links are mapped back (expected: the name; anything else is a finding)
+                var (src, res) = sources[cj["key"]!.GetValue<string>()];
+                cj["pilot"] = g?.Components.OfType<ISpaceshipAIActorComponentGetter>().FirstOrDefault()?.SpaceshipAIActor.FormKeyNullable?.ToString();
+                var back2 = new Dictionary<FormKey, FormKey> { [res.Ship] = src.FormKey };
+                foreach (var c in res.Cells) back2[c.Copy] = c.Source;
+                if (res.Captain != null && res.CaptainSource != null) back2[res.Captain.Value] = res.CaptainSource.Value;
+                // a diagnostic only: a failure to compare is reported in the build report, it never stops the build
+                try
+                {
+                    if (g != null) cj["diffVsSource"] = Split(RecordDiff.Diff(src, g, back2), d => d.Contains("FullNameComponent]"));
+                    if (res.Captain != null && res.CaptainSource != null && game.Winner<INpcGetter>(res.CaptainSource.Value) is { } pilotSrc
+                        && back.Npcs.FirstOrDefault(n => n.FormKey == res.Captain.Value) is { } capBack)
+                    {
+                        cj["captainDiffVsPilot"] = Split(RecordDiff.Diff(pilotSrc, capBack, back2), d => d == "Name" || d.StartsWith("VirtualMachineAdapter"));
+                        cj["captainDroppedScripts"] = new JsonArray(RecordDiff.ScriptNames(pilotSrc).Select(n => (JsonNode)JsonValue.Create(n)).ToArray());
+                    }
+                }
+                catch (Exception e)
+                {
+                    cj["diffError"] = e.GetType().Name + ": " + e.Message;
+                }
             }
             plugins.Add(new JsonObject
             {
@@ -546,6 +586,7 @@ public static class Builder
                 ["staleLinks"] = new JsonArray(stale.Select(x => (JsonNode)JsonValue.Create(x)).ToArray()),
                 ["formLists"] = new JsonArray(lists.Select(l => (JsonNode)new JsonObject { ["editorId"] = l.EditorID, ["formKey"] = l.FormKey.ToString(), ["items"] = new JsonArray(l.Items.Select(x => (JsonNode)JsonValue.Create(x.FormKey.ToString())).ToArray()) }).ToArray()),
                 ["unresolved"] = unresolved,
+                ["skipped"] = new JsonArray(skipped.Select(x => (JsonNode)JsonValue.Create(x)).ToArray()),
                 ["copies"] = copies,
                 ["sha256"] = Sha256(path),
             });
@@ -567,6 +608,13 @@ public static class Builder
         foreach (var kv in d) o[kv.Key] = kv.Value;
         return o;
     }
+
+    /// <summary>{expected: [...], other: [...]}: "other" lists differences the copy was not meant to make.</summary>
+    static JsonObject Split(List<string> diffs, Func<string, bool> expected) => new()
+    {
+        ["expected"] = new JsonArray(diffs.Where(expected).Select(x => (JsonNode)JsonValue.Create(x)).ToArray()),
+        ["other"] = new JsonArray(diffs.Where(d => !expected(d)).Select(x => (JsonNode)JsonValue.Create(x)).ToArray()),
+    };
 
     /// <summary>Write as a medium master (the real SkipTracer.esm's format): Mutagen re-encodes own records as
     /// FD&lt;medium masters&gt;xxxx once the plugin is registered (MediumEncoding.cs). Masters are what the links need.</summary>

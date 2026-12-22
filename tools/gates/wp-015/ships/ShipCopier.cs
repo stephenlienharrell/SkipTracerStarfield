@@ -17,6 +17,7 @@ using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Starfield;
+using Mutagen.Bethesda.Strings;
 using Noggog;
 
 namespace SkTrShips015;
@@ -223,6 +224,75 @@ public static class ShipCopier
                 if (old.Contains(l.FormKey)) bad.Add($"{rec.FormKey} -> {l.FormKey}");
         return bad;
     }
+}
+
+/// <summary>b24 (bor): our copies fly but do no damage while the vanilla Camulus kills the target in 7 s. Field-level
+/// differences between a record as written (read back from the file) and its vanilla source, after mapping the copy's
+/// own links back to the records they replace (cell copies to the vanilla cells, our captain to the vanilla pilot), so
+/// only what the copy or the write really changed is listed. Paths only (e.g.
+/// "Components[12 SpaceshipWeaponBindingsComponent].Slot1"), never values.</summary>
+public static class RecordDiff
+{
+    static readonly HashSet<string> Skip = new() { "FormKey", "EditorID", "TitleString", "Registration", "StaticRegistration" };
+
+    public static List<string> Diff(IMajorRecordGetter source, IMajorRecordGetter copy, IReadOnlyDictionary<FormKey, FormKey> copyToSource)
+    {
+        var b = (IMajorRecord)copy.DeepCopy();
+        b.RemapLinks(copyToSource);
+        var a = (IMajorRecord)source.DeepCopy();
+        var res = new List<string>();
+        Compare("", a, b, res, 0);
+        return res;
+    }
+
+    static void Compare(string path, object? x, object? y, List<string> res, int depth)
+    {
+        if (x == null && y == null) return;
+        if (x == null || y == null) { res.Add(path == "" ? "(record)" : path); return; }
+        switch (x)
+        {
+            case string or Enum or FormKey or P3Float or System.Drawing.Color:
+                if (!x.Equals(y)) res.Add(path);
+                return;
+            case IFormLinkGetter fx:
+                if (y is not IFormLinkGetter fy || fx.FormKeyNullable != fy.FormKeyNullable) res.Add(path);
+                return;
+            case ITranslatedStringGetter tx:
+                if (y is not ITranslatedStringGetter ty || tx.String != ty.String) res.Add(path);
+                return;
+            case System.Collections.IEnumerable ex when y is System.Collections.IEnumerable ey:
+                {
+                    var la = ex.Cast<object?>().ToList();
+                    var lb = ey.Cast<object?>().ToList();
+                    if (la.Count != lb.Count) { res.Add($"{path}.Count"); return; }
+                    for (var i = 0; i < la.Count; i++)
+                    {
+                        var name = la[i]?.GetType().Name.Replace("BinaryOverlay", "");
+                        var label = la[i] == null || la[i]!.GetType().IsPrimitive ? $"{i}" : $"{i} {name}";
+                        if (la[i]?.GetType() != lb[i]?.GetType()) { res.Add($"{path}[{label}].Type"); continue; }
+                        Compare($"{path}[{label}]", la[i], lb[i], res, depth + 1);
+                    }
+                    return;
+                }
+        }
+        var t = x.GetType();
+        if (t.IsPrimitive || t.IsValueType || depth > 8)
+        {
+            if (!x.Equals(y)) res.Add(path);
+            return;
+        }
+        foreach (var p in t.GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance))
+        {
+            if (Skip.Contains(p.Name) || p.GetIndexParameters().Length > 0 || !p.CanRead) continue;
+            if (typeof(Type).IsAssignableFrom(p.PropertyType) || p.PropertyType.Name.Contains("Registration")) continue;
+            Compare(path == "" ? p.Name : $"{path}.{p.Name}", p.GetValue(x), p.GetValue(y), res, depth + 1);
+        }
+    }
+
+    /// <summary>The script names a record's VMAD carries (the captain copy drops them: CellsAndScripts.DropScripts).</summary>
+    public static List<string> ScriptNames(IMajorRecordGetter r) =>
+        r.GetType().GetProperty("VirtualMachineAdapter")?.GetValue(r) is IAVirtualMachineAdapterGetter vm
+            ? vm.Scripts.Select(s => s.Name).ToList() : new List<string>();
 }
 
 public static class CellsAndScripts

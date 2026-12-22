@@ -1,6 +1,8 @@
 {
  "format": "sktr-wp015-ships/1",
  "note": "WP-015 dev-only ship test plugins (leaf-wp-015.2/.3), written on bor by tools/gates/wp-015/ships (SkTrShips015) from the game files (read-only). Never shipped, never in the committed load order (MASTER-PLAN 1.1 rule 4). FormIDs only from the WP-015 block 001000-0011FF: the generator-built harness plugin SkTr_Proto_WP015.esm takes 001000-0010FF, plugin A 001100-00117F, plugin B 001180-0011EF, the mode plugin 0011F0. Vanilla FormKeys (never from memory): 054511 Camulus GBFM and 02CC6C Razorleaf GBFM (research/xedit-lookups/README.md sections 2-3, SF1Edit read); every other vanilla form is looked up by EditorID on bor (resolve) and recorded in the build report. The harness reads plugin A's first FormList by index: keep formListItems[0] in step with SkTr_Proto015_Harness.psc (tools/gates/wp-015/check-harness.mjs checks it).",
+ "pilotVariants": true,
+ "pilotVariantsNote": "b24 (bor): our copies fly but do 0 damage in the 60 s fight while the vanilla Camulus with its vanilla pilot kills the target in 7 s, and the game keeps each ship's own pilot at runtime. With pilotVariants true the tool also writes the ships with \"variant\" into plugin A: camulusVanillaPilot is our Camulus copy (own childless blueprint cells, as camulus) whose pilot link still names the vanilla pilot 054512 (no captain copy), so copy_a against pilot_vanilla isolates the pilot. False skips them (their FormList entries become the XMarker placeholder, listed under skipped). Dev-only; never in SkipTracer.esm.",
  "block": {
   "first": "001000",
   "last": "0011FF"
@@ -31,7 +33,8 @@
      "resolved:sqPlayerShip",
      "resolved:linkShipLoadDoor",
      "resolved:teleportMarkerKw",
-     "resolved:debugGoToSpace"
+     "resolved:debugGoToSpace",
+     "camulusVanillaPilot"
     ],
     [
      "travel:0",
@@ -98,6 +101,17 @@
    "plugins": [
     "A",
     "B"
+   ]
+  },
+  {
+   "key": "camulusVanillaPilot",
+   "variant": "pilot",
+   "pilot": "vanilla",
+   "source": "054511:Starfield.esm",
+   "editorId": "SkTr_Proto015_CamulusVanillaPilot",
+   "name": "Proto Camulus Vanilla Pilot",
+   "plugins": [
+    "A"
    ]
   }
  ],

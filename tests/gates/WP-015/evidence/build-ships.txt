@@ -7,4 +7,11 @@ COPY camulusVanillaPilot pilot=054512:Starfield.esm diff_other=0 captain=none
 PLUGIN BlueprintShips-SkTr_Proto_WP015.esm records=9 masters=["Starfield.esm"] stale=0
 COPY camulus pilot=001184:BlueprintShips-SkTr_Proto_WP015.esm diff_other=0 captain_diff_other=0 dropped_scripts=0
 COPY cutter pilot=001188:BlueprintShips-SkTr_Proto_WP015.esm diff_other=0 captain_diff_other=0 dropped_scripts=0
-BUILD SHIPS OK plugins=2 source=winner
+PLUGIN SkTr_Proto_WP015_FullCell.esm records=14059 masters=["Starfield.esm"] stale=0
+CELLS camulusFullCell children=full refs=11142 navmeshes=1 snap_links=638 source_refs=11142 dropped_base=0 external_cleared=584 weapon_slots=[225 240 243] slot_refs={"225":4,"240":4,"243":4} part_origin_refs=11142 file_cells=[4410/1/0 6732/0/638]
+COPY camulusFullCell pilot=054512:Starfield.esm diff_other=0 captain=none
+CELLS cutterFullCell children=full refs=1898 navmeshes=1 snap_links=30 source_refs=1898 dropped_base=0 external_cleared=61 weapon_slots=[22 24 26] slot_refs={"22":3,"24":3,"26":3} part_origin_refs=1898 file_cells=[891/1/0 1007/0/30]
+COPY cutterFullCell pilot=02CC6D:Starfield.esm diff_other=0 captain=none
+CELLS cutterExteriorCell children=exterior refs=1007 navmeshes=0 snap_links=30 source_refs=1898 dropped_base=0 external_cleared=12 weapon_slots=[22 24 26] slot_refs={"22":3,"24":3,"26":3} part_origin_refs=1898 file_cells=[0/0/0 1007/0/30]
+COPY cutterExteriorCell pilot=02CC6D:Starfield.esm diff_other=0 captain=none
+BUILD SHIPS OK plugins=3 source=winner

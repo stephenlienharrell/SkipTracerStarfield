@@ -1834,6 +1834,9 @@
       "label": "A",
       "file": "SkTr_Proto_WP015_Ships.esm",
       "blueprint": false,
+      "devOnly": false,
+      "first": "001100",
+      "last": "00117F",
       "records": 14,
       "own": 14,
       "idsUsed": 14,
@@ -1954,6 +1957,24 @@
             "MagicTargetFormComponent"
           ],
           "unresolvedCellLinks": [],
+          "cellChildren": "childless",
+          "childRecords": 0,
+          "refsDroppedExternalBase": 0,
+          "droppedBaseSamples": [],
+          "externalLinksCleared": 0,
+          "externalByPlugin": {},
+          "externalSamples": [],
+          "weaponSlots": [
+            225,
+            240,
+            243
+          ],
+          "sourcePartOriginRefs": 11142,
+          "sourceWeaponSlotRefs": {
+            "225": 4,
+            "240": 4,
+            "243": 4
+          },
           "shipCellLinks": [
             {
               "formKey": "001104:SkTr_Proto_WP015_Ships.esm",
@@ -2042,6 +2063,24 @@
             "MagicTargetFormComponent"
           ],
           "unresolvedCellLinks": [],
+          "cellChildren": "childless",
+          "childRecords": 0,
+          "refsDroppedExternalBase": 0,
+          "droppedBaseSamples": [],
+          "externalLinksCleared": 0,
+          "externalByPlugin": {},
+          "externalSamples": [],
+          "weaponSlots": [
+            22,
+            24,
+            26
+          ],
+          "sourcePartOriginRefs": 1898,
+          "sourceWeaponSlotRefs": {
+            "22": 3,
+            "24": 3,
+            "26": 3
+          },
           "shipCellLinks": [
             {
               "formKey": "001108:SkTr_Proto_WP015_Ships.esm",
@@ -2130,6 +2169,24 @@
             "MagicTargetFormComponent"
           ],
           "unresolvedCellLinks": [],
+          "cellChildren": "childless",
+          "childRecords": 0,
+          "refsDroppedExternalBase": 0,
+          "droppedBaseSamples": [],
+          "externalLinksCleared": 0,
+          "externalByPlugin": {},
+          "externalSamples": [],
+          "weaponSlots": [
+            225,
+            240,
+            243
+          ],
+          "sourcePartOriginRefs": 11142,
+          "sourceWeaponSlotRefs": {
+            "225": 4,
+            "240": 4,
+            "243": 4
+          },
           "shipCellLinks": [
             {
               "formKey": "00110C:SkTr_Proto_WP015_Ships.esm",
@@ -2163,6 +2220,9 @@
       "label": "B",
       "file": "BlueprintShips-SkTr_Proto_WP015.esm",
       "blueprint": true,
+      "devOnly": false,
+      "first": "001180",
+      "last": "0011EF",
       "records": 9,
       "own": 9,
       "idsUsed": 9,
@@ -2245,6 +2305,24 @@
             "MagicTargetFormComponent"
           ],
           "unresolvedCellLinks": [],
+          "cellChildren": "childless",
+          "childRecords": 0,
+          "refsDroppedExternalBase": 0,
+          "droppedBaseSamples": [],
+          "externalLinksCleared": 0,
+          "externalByPlugin": {},
+          "externalSamples": [],
+          "weaponSlots": [
+            225,
+            240,
+            243
+          ],
+          "sourcePartOriginRefs": 11142,
+          "sourceWeaponSlotRefs": {
+            "225": 4,
+            "240": 4,
+            "243": 4
+          },
           "shipCellLinks": [
             {
               "formKey": "001182:BlueprintShips-SkTr_Proto_WP015.esm",
@@ -2333,6 +2411,24 @@
             "MagicTargetFormComponent"
           ],
           "unresolvedCellLinks": [],
+          "cellChildren": "childless",
+          "childRecords": 0,
+          "refsDroppedExternalBase": 0,
+          "droppedBaseSamples": [],
+          "externalLinksCleared": 0,
+          "externalByPlugin": {},
+          "externalSamples": [],
+          "weaponSlots": [
+            22,
+            24,
+            26
+          ],
+          "sourcePartOriginRefs": 1898,
+          "sourceWeaponSlotRefs": {
+            "22": 3,
+            "24": 3,
+            "26": 3
+          },
           "shipCellLinks": [
             {
               "formKey": "001186:BlueprintShips-SkTr_Proto_WP015.esm",
@@ -2368,6 +2464,393 @@
         }
       ],
       "sha256": "cdc272a5372c92ea803daf9852b4037d82fdfdf0ffaa8c852cb61c4f4b292b68"
+    },
+    {
+      "label": "C",
+      "file": "SkTr_Proto_WP015_FullCell.esm",
+      "blueprint": false,
+      "devOnly": true,
+      "first": "002000",
+      "last": "00FFFF",
+      "records": 14059,
+      "own": 14059,
+      "idsUsed": 14059,
+      "masters": [
+        "Starfield.esm"
+      ],
+      "headerFlags": "0x401",
+      "linkOrigins": {
+        "SkTr_Proto_WP015_FullCell.esm": 37850,
+        "Starfield.esm": 90534
+      },
+      "staleLinks": [],
+      "formLists": [
+        {
+          "editorId": "SkTr_Proto015_Forms_C",
+          "formKey": "002000:SkTr_Proto_WP015_FullCell.esm",
+          "items": [
+            "002001:SkTr_Proto_WP015_FullCell.esm",
+            "004B8B:SkTr_Proto_WP015_FullCell.esm",
+            "0052F9:SkTr_Proto_WP015_FullCell.esm"
+          ]
+        }
+      ],
+      "unresolved": [],
+      "skipped": [],
+      "copies": [
+        {
+          "key": "camulusFullCell",
+          "variant": "cells",
+          "source": "054511:Starfield.esm",
+          "sourceVersion": "winner",
+          "ship": "002001:SkTr_Proto_WP015_FullCell.esm",
+          "captain": null,
+          "captainSource": null,
+          "cells": [
+            {
+              "source": "26CDF7:BlueprintShips-Starfield.esm",
+              "copy": "002002:SkTr_Proto_WP015_FullCell.esm",
+              "kind": "Interior"
+            },
+            {
+              "source": "26CDF9:BlueprintShips-Starfield.esm",
+              "copy": "00313E:SkTr_Proto_WP015_FullCell.esm",
+              "kind": "Exterior"
+            }
+          ],
+          "refs": 11142,
+          "navmeshes": 1,
+          "snapLinks": 638,
+          "sourceRefs": 11142,
+          "sourceNavmeshes": 1,
+          "sourceSnapLinks": 638,
+          "cellLinksCleared": [],
+          "blueprintItems": 249,
+          "components": [
+            "StoredTraversalsComponent",
+            "AddToInventoryOnDestroyComponent",
+            "AnimationGraphComponent",
+            "AttachParentArrayComponent",
+            "ExternalDataSourceComponent",
+            "ForcedLocRefTypeComponent",
+            "LinkedVoiceTypeComponent",
+            "PapyrusScriptsComponent",
+            "PathingDataComponent",
+            "PropertySheetComponent",
+            "SpaceshipAIActorComponent",
+            "SpaceshipEquipmentComponent",
+            "SpaceshipWeaponBindingsComponent",
+            "FormLinkDataComponent",
+            "BlueprintComponent",
+            "DestructibleObjectComponent",
+            "KeywordFormComponent",
+            "ContainerComponent",
+            "FullNameComponent",
+            "ModelComponent",
+            "MagicTargetFormComponent"
+          ],
+          "unresolvedCellLinks": [],
+          "cellChildren": "full",
+          "childRecords": 11143,
+          "refsDroppedExternalBase": 0,
+          "droppedBaseSamples": [],
+          "externalLinksCleared": 584,
+          "externalByPlugin": {
+            "BlueprintShips-Starfield.esm": 584
+          },
+          "externalSamples": [
+            "002C73:SkTr_Proto_WP015_FullCell.esm -\u003E 07C03B:BlueprintShips-Starfield.esm",
+            "002C74:SkTr_Proto_WP015_FullCell.esm -\u003E 07C03B:BlueprintShips-Starfield.esm",
+            "002C75:SkTr_Proto_WP015_FullCell.esm -\u003E 07C03B:BlueprintShips-Starfield.esm",
+            "00313A:SkTr_Proto_WP015_FullCell.esm -\u003E 07C03B:BlueprintShips-Starfield.esm",
+            "002002:SkTr_Proto_WP015_FullCell.esm -\u003E 26CDF8:BlueprintShips-Starfield.esm",
+            "003CA2:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D0:BlueprintShips-Starfield.esm",
+            "003CA3:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D0:BlueprintShips-Starfield.esm",
+            "003CA4:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D6:BlueprintShips-Starfield.esm",
+            "003CA5:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D6:BlueprintShips-Starfield.esm",
+            "003CA6:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D6:BlueprintShips-Starfield.esm",
+            "003CA7:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D0:BlueprintShips-Starfield.esm",
+            "003CA8:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D6:BlueprintShips-Starfield.esm",
+            "003CA9:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D6:BlueprintShips-Starfield.esm",
+            "003CAA:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D0:BlueprintShips-Starfield.esm",
+            "003CAB:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D0:BlueprintShips-Starfield.esm",
+            "003CAC:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D0:BlueprintShips-Starfield.esm",
+            "003CAD:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D0:BlueprintShips-Starfield.esm",
+            "003CAE:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D0:BlueprintShips-Starfield.esm",
+            "003CAF:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D0:BlueprintShips-Starfield.esm",
+            "003CB0:SkTr_Proto_WP015_FullCell.esm -\u003E 07A6D6:BlueprintShips-Starfield.esm"
+          ],
+          "weaponSlots": [
+            225,
+            240,
+            243
+          ],
+          "sourcePartOriginRefs": 11142,
+          "sourceWeaponSlotRefs": {
+            "225": 4,
+            "240": 4,
+            "243": 4
+          },
+          "shipCellLinks": [
+            {
+              "formKey": "002002:SkTr_Proto_WP015_FullCell.esm",
+              "own": true,
+              "inFile": true,
+              "refs": 4410,
+              "navmeshes": 1,
+              "snapLinks": 0
+            },
+            {
+              "formKey": "00313E:SkTr_Proto_WP015_FullCell.esm",
+              "own": true,
+              "inFile": true,
+              "refs": 6732,
+              "navmeshes": 0,
+              "snapLinks": 638
+            }
+          ],
+          "pilot": "054512:Starfield.esm",
+          "diffVsSource": {
+            "expected": [
+              "Components[18 FullNameComponent].Name"
+            ],
+            "other": []
+          }
+        },
+        {
+          "key": "cutterFullCell",
+          "variant": "cells",
+          "source": "02CC6C:Starfield.esm",
+          "sourceVersion": "winner",
+          "ship": "004B8B:SkTr_Proto_WP015_FullCell.esm",
+          "captain": null,
+          "captainSource": null,
+          "cells": [
+            {
+              "source": "042D73:BlueprintShips-Starfield.esm",
+              "copy": "004B8C:SkTr_Proto_WP015_FullCell.esm",
+              "kind": "Interior"
+            },
+            {
+              "source": "042D75:BlueprintShips-Starfield.esm",
+              "copy": "004F09:SkTr_Proto_WP015_FullCell.esm",
+              "kind": "Exterior"
+            }
+          ],
+          "refs": 1898,
+          "navmeshes": 1,
+          "snapLinks": 30,
+          "sourceRefs": 1898,
+          "sourceNavmeshes": 1,
+          "sourceSnapLinks": 30,
+          "cellLinksCleared": [],
+          "blueprintItems": 28,
+          "components": [
+            "StoredTraversalsComponent",
+            "AddToInventoryOnDestroyComponent",
+            "AnimationGraphComponent",
+            "AttachParentArrayComponent",
+            "ExternalDataSourceComponent",
+            "ForcedLocRefTypeComponent",
+            "LinkedVoiceTypeComponent",
+            "PapyrusScriptsComponent",
+            "PathingDataComponent",
+            "PropertySheetComponent",
+            "SpaceshipAIActorComponent",
+            "SpaceshipEquipmentComponent",
+            "SpaceshipWeaponBindingsComponent",
+            "FormLinkDataComponent",
+            "BlueprintComponent",
+            "DestructibleObjectComponent",
+            "KeywordFormComponent",
+            "ContainerComponent",
+            "FullNameComponent",
+            "ModelComponent",
+            "MagicTargetFormComponent"
+          ],
+          "unresolvedCellLinks": [],
+          "cellChildren": "full",
+          "childRecords": 1899,
+          "refsDroppedExternalBase": 0,
+          "droppedBaseSamples": [],
+          "externalLinksCleared": 61,
+          "externalByPlugin": {
+            "BlueprintShips-Starfield.esm": 61
+          },
+          "externalSamples": [
+            "004CB4:SkTr_Proto_WP015_FullCell.esm -\u003E 022158:BlueprintShips-Starfield.esm",
+            "004CB5:SkTr_Proto_WP015_FullCell.esm -\u003E 022158:BlueprintShips-Starfield.esm",
+            "004CB6:SkTr_Proto_WP015_FullCell.esm -\u003E 022158:BlueprintShips-Starfield.esm",
+            "004D7A:SkTr_Proto_WP015_FullCell.esm -\u003E 022159:BlueprintShips-Starfield.esm",
+            "004D7B:SkTr_Proto_WP015_FullCell.esm -\u003E 022159:BlueprintShips-Starfield.esm",
+            "004D7C:SkTr_Proto_WP015_FullCell.esm -\u003E 022159:BlueprintShips-Starfield.esm",
+            "004D8F:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm",
+            "004D90:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm",
+            "004D91:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm",
+            "004D92:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm",
+            "004D93:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm",
+            "004D94:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm",
+            "004D95:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm",
+            "004D96:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm",
+            "004D97:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm",
+            "004D98:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm",
+            "004D99:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm",
+            "004D9A:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm",
+            "004D9B:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm",
+            "004D9C:SkTr_Proto_WP015_FullCell.esm -\u003E 02215A:BlueprintShips-Starfield.esm"
+          ],
+          "weaponSlots": [
+            22,
+            24,
+            26
+          ],
+          "sourcePartOriginRefs": 1898,
+          "sourceWeaponSlotRefs": {
+            "22": 3,
+            "24": 3,
+            "26": 3
+          },
+          "shipCellLinks": [
+            {
+              "formKey": "004B8C:SkTr_Proto_WP015_FullCell.esm",
+              "own": true,
+              "inFile": true,
+              "refs": 891,
+              "navmeshes": 1,
+              "snapLinks": 0
+            },
+            {
+              "formKey": "004F09:SkTr_Proto_WP015_FullCell.esm",
+              "own": true,
+              "inFile": true,
+              "refs": 1007,
+              "navmeshes": 0,
+              "snapLinks": 30
+            }
+          ],
+          "pilot": "02CC6D:Starfield.esm",
+          "diffVsSource": {
+            "expected": [
+              "Components[18 FullNameComponent].Name"
+            ],
+            "other": []
+          }
+        },
+        {
+          "key": "cutterExteriorCell",
+          "variant": "cells",
+          "source": "02CC6C:Starfield.esm",
+          "sourceVersion": "winner",
+          "ship": "0052F9:SkTr_Proto_WP015_FullCell.esm",
+          "captain": null,
+          "captainSource": null,
+          "cells": [
+            {
+              "source": "042D73:BlueprintShips-Starfield.esm",
+              "copy": "0052FA:SkTr_Proto_WP015_FullCell.esm",
+              "kind": "Interior"
+            },
+            {
+              "source": "042D75:BlueprintShips-Starfield.esm",
+              "copy": "0052FB:SkTr_Proto_WP015_FullCell.esm",
+              "kind": "Exterior"
+            }
+          ],
+          "refs": 1007,
+          "navmeshes": 0,
+          "snapLinks": 30,
+          "sourceRefs": 1898,
+          "sourceNavmeshes": 1,
+          "sourceSnapLinks": 30,
+          "cellLinksCleared": [
+            "042D74:BlueprintShips-Starfield.esm"
+          ],
+          "blueprintItems": 28,
+          "components": [
+            "StoredTraversalsComponent",
+            "AddToInventoryOnDestroyComponent",
+            "AnimationGraphComponent",
+            "AttachParentArrayComponent",
+            "ExternalDataSourceComponent",
+            "ForcedLocRefTypeComponent",
+            "LinkedVoiceTypeComponent",
+            "PapyrusScriptsComponent",
+            "PathingDataComponent",
+            "PropertySheetComponent",
+            "SpaceshipAIActorComponent",
+            "SpaceshipEquipmentComponent",
+            "SpaceshipWeaponBindingsComponent",
+            "FormLinkDataComponent",
+            "BlueprintComponent",
+            "DestructibleObjectComponent",
+            "KeywordFormComponent",
+            "ContainerComponent",
+            "FullNameComponent",
+            "ModelComponent",
+            "MagicTargetFormComponent"
+          ],
+          "unresolvedCellLinks": [],
+          "cellChildren": "exterior",
+          "childRecords": 1007,
+          "refsDroppedExternalBase": 0,
+          "droppedBaseSamples": [],
+          "externalLinksCleared": 12,
+          "externalByPlugin": {
+            "BlueprintShips-Starfield.esm": 12
+          },
+          "externalSamples": [
+            "00568C:SkTr_Proto_WP015_FullCell.esm -\u003E 022162:BlueprintShips-Starfield.esm",
+            "00568E:SkTr_Proto_WP015_FullCell.esm -\u003E 022162:BlueprintShips-Starfield.esm",
+            "005694:SkTr_Proto_WP015_FullCell.esm -\u003E 022162:BlueprintShips-Starfield.esm",
+            "005695:SkTr_Proto_WP015_FullCell.esm -\u003E 022162:BlueprintShips-Starfield.esm",
+            "005696:SkTr_Proto_WP015_FullCell.esm -\u003E 022162:BlueprintShips-Starfield.esm",
+            "005698:SkTr_Proto_WP015_FullCell.esm -\u003E 022162:BlueprintShips-Starfield.esm",
+            "005699:SkTr_Proto_WP015_FullCell.esm -\u003E 022162:BlueprintShips-Starfield.esm",
+            "00569A:SkTr_Proto_WP015_FullCell.esm -\u003E 022162:BlueprintShips-Starfield.esm",
+            "00569B:SkTr_Proto_WP015_FullCell.esm -\u003E 022162:BlueprintShips-Starfield.esm",
+            "0056D8:SkTr_Proto_WP015_FullCell.esm -\u003E 170E01:BlueprintShips-Starfield.esm",
+            "0056E3:SkTr_Proto_WP015_FullCell.esm -\u003E 170DFD:BlueprintShips-Starfield.esm",
+            "0052FB:SkTr_Proto_WP015_FullCell.esm -\u003E 042D76:BlueprintShips-Starfield.esm"
+          ],
+          "weaponSlots": [
+            22,
+            24,
+            26
+          ],
+          "sourcePartOriginRefs": 1898,
+          "sourceWeaponSlotRefs": {
+            "22": 3,
+            "24": 3,
+            "26": 3
+          },
+          "shipCellLinks": [
+            {
+              "formKey": "0052FA:SkTr_Proto_WP015_FullCell.esm",
+              "own": true,
+              "inFile": true,
+              "refs": 0,
+              "navmeshes": 0,
+              "snapLinks": 0
+            },
+            {
+              "formKey": "0052FB:SkTr_Proto_WP015_FullCell.esm",
+              "own": true,
+              "inFile": true,
+              "refs": 1007,
+              "navmeshes": 0,
+              "snapLinks": 30
+            }
+          ],
+          "pilot": "02CC6D:Starfield.esm",
+          "diffVsSource": {
+            "expected": [
+              "Components[18 FullNameComponent].Name"
+            ],
+            "other": []
+          }
+        }
+      ],
+      "sha256": "28bb66abd71cd013f81db7566fb98b40cd6dd66f23fef0d53cacaee1c5f4d410"
     }
   ]
 }

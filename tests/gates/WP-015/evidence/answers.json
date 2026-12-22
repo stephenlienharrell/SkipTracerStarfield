@@ -3,14 +3,16 @@
  "evidence": "tests/gates/WP-015/evidence",
  "answers": {
   "g04": {
-   "answer": "No",
-   "branch": "no copy of the Camulus spawned, flew and fought: legendary ships use the vanilla Camulus record placed with our captain (fallback in the WP-015 block)",
+   "answer": "Yes",
+   "branch": "copy in plugin A (plain medium master): spawns, flies, fights, our captain pilots, masters Starfield.esm+SFBGS003.esm only, no override",
    "facts": {
     "copy_a": {
      "spawns": true,
-     "flies": false,
+     "flies": true,
      "fights": true,
      "ours": true,
+     "combat": true,
+     "damage": 469,
      "plugin": {
       "file": "SkTr_Proto_WP015_Ships.esm",
       "masters": [
@@ -19,6 +21,7 @@
       "extraMasters": [],
       "ownOnly": true,
       "stale": 0,
+      "staleAllowed": 0,
       "headerFlags": "0x401",
       "unresolved": 0
      },
@@ -26,9 +29,11 @@
     },
     "copy_b": {
      "spawns": true,
-     "flies": false,
-     "fights": true,
+     "flies": true,
+     "fights": false,
      "ours": true,
+     "combat": true,
+     "damage": 0,
      "plugin": {
       "file": "BlueprintShips-SkTr_Proto_WP015.esm",
       "masters": [
@@ -37,14 +42,155 @@
       "extraMasters": [],
       "ownOnly": true,
       "stale": 0,
+      "staleAllowed": 0,
       "headerFlags": "0xC01",
       "unresolved": 0
      },
      "cleanFile": true
     },
-    "vanilla_camulus": true
+    "vanilla_camulus": true,
+    "fightControls": {
+     "verdict": "copies_fight",
+     "rows": {
+      "vanilla_camulus": {
+       "ran": true,
+       "damage": 469,
+       "dead": true,
+       "moved": 414.021606,
+       "pilotbase": "00054512",
+       "wanted_pilot": false,
+       "combat": true
+      },
+      "copy_a": {
+       "ran": true,
+       "damage": 469,
+       "dead": true,
+       "moved": 351.594238,
+       "pilotbase": "FD094B8A",
+       "wanted_pilot": true,
+       "combat": true
+      },
+      "copy_b": {
+       "ran": true,
+       "damage": 0,
+       "dead": false,
+       "moved": 1619.839355,
+       "pilotbase": "FD0A4B8A",
+       "wanted_pilot": true,
+       "combat": true
+      },
+      "cutter_a": {
+       "ran": true,
+       "damage": 223,
+       "dead": false,
+       "moved": 1430.270386,
+       "pilotbase": "FD09C76E",
+       "wanted_pilot": false,
+       "combat": false
+      },
+      "pilot_vanilla": {
+       "ran": false,
+       "damage": null,
+       "dead": false,
+       "moved": null,
+       "wanted_pilot": false,
+       "combat": false
+      }
+     }
+    },
+    "fullCellControls": {
+     "verdict": "not_run",
+     "bases": {
+      "camulus": "not_run",
+      "cutter": "not_run"
+     },
+     "exterior": "not_run",
+     "rows": {
+      "vanilla_camulus": {
+       "ran": true,
+       "damage": 469,
+       "hurt": true,
+       "combat": true,
+       "wanted_pilot": false,
+       "pilotbase": "00054512"
+      },
+      "pilot_vanilla": {
+       "ran": false,
+       "damage": 0,
+       "hurt": false,
+       "combat": false,
+       "wanted_pilot": false
+      },
+      "camulus_full": {
+       "ran": false,
+       "damage": 0,
+       "hurt": false,
+       "combat": false,
+       "wanted_pilot": false
+      },
+      "vanilla_cutter": {
+       "ran": true,
+       "damage": 402.812744,
+       "hurt": true,
+       "combat": true,
+       "wanted_pilot": true,
+       "pilotbase": "0002CC6D"
+      },
+      "cutter_a": {
+       "ran": true,
+       "damage": 223,
+       "hurt": true,
+       "combat": false,
+       "wanted_pilot": false,
+       "pilotbase": "FD09C76E"
+      },
+      "cutter_full": {
+       "ran": false,
+       "damage": 0,
+       "hurt": false,
+       "combat": false,
+       "wanted_pilot": false
+      },
+      "cutter_exterior": {
+       "ran": false,
+       "damage": 0,
+       "hurt": false,
+       "combat": false,
+       "wanted_pilot": false
+      },
+      "cutter_childless": {
+       "ran": true,
+       "damage": 0,
+       "hurt": false,
+       "combat": true,
+       "wanted_pilot": false,
+       "pilotbase": "FD091106"
+      }
+     }
+    },
+    "defaultCopyControls": {
+     "verdict": "full_fights",
+     "cutter_a": {
+      "flies": true,
+      "fights": true,
+      "ours": false,
+      "combat": false,
+      "damage": 223
+     },
+     "cutter_childless": {
+      "flies": true,
+      "fights": false,
+      "ours": false,
+      "combat": true,
+      "damage": 0
+     }
+    }
    },
-   "notes": [],
+   "notes": [
+    "fight controls verdict=copies_fight",
+    "full cell verdict=not_run camulus=not_run cutter=not_run exterior=not_run",
+    "default copy verdict=full_fights"
+   ],
    "missing": []
   },
   "records": {
@@ -60,6 +206,7 @@
       "extraMasters": [],
       "ownOnly": true,
       "stale": 0,
+      "staleAllowed": 0,
       "headerFlags": "0x401",
       "unresolved": 0
      },
@@ -75,6 +222,7 @@
       "extraMasters": [],
       "ownOnly": true,
       "stale": 0,
+      "staleAllowed": 0,
       "headerFlags": "0xC01",
       "unresolved": 0
      },
@@ -357,6 +505,54 @@
    "missing": [
     "hail/session-1 user log"
    ]
+  },
+  "board": {
+   "answer": "Yes",
+   "branch": "the full copy docks, shows its dock door, boards, is a ship interior and seats the player like the vanilla Razorleaf, the childless copy does not: docking and boarding kept (D235)",
+   "facts": {
+    "vanilla_cutter": {
+     "ran": true,
+     "doors": 1,
+     "ramps": 1,
+     "docked": true,
+     "dock_door": false,
+     "aboard": true,
+     "loc_ship": true,
+     "seat": true,
+     "at_seat": true,
+     "back_home": true,
+     "released": true
+    },
+    "cutter_a": {
+     "ran": true,
+     "doors": 1,
+     "ramps": 1,
+     "docked": true,
+     "dock_door": false,
+     "aboard": true,
+     "loc_ship": true,
+     "seat": true,
+     "at_seat": true,
+     "back_home": true,
+     "released": true
+    },
+    "cutter_childless": {
+     "ran": true,
+     "doors": 0,
+     "ramps": 0,
+     "docked": true,
+     "dock_door": false,
+     "aboard": true,
+     "loc_ship": false,
+     "seat": false,
+     "at_seat": false,
+     "back_home": true,
+     "released": true
+    },
+    "differs": []
+   },
+   "notes": [],
+   "missing": []
   }
  }
 }

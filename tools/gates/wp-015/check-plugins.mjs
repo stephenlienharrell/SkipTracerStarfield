@@ -5,6 +5,7 @@
 //                                        own object IDs 001000-0010FF
 //   SkTr_Proto_WP015_Ships.esm      (A)  ESM+medium, no blueprint bit, own IDs 001100-00117F
 //   BlueprintShips-SkTr_Proto_WP015.esm (B) ESM+medium+blueprint bit 0x800, own IDs 001180-0011EF
+//   SkTr_Proto_WP015_FullCell.esm   (C)  b26 dev-only full-cell copies: ESM+medium, no blueprint bit, own IDs 002000-00FFFF
 //   SkTr_Proto_WP015_Mode.esm            ESM, no masters, exactly one GLOB 0011F0
 // Every file: no override of a master's record (D26), no invalid FormID, masters only from Starfield.esm,
 // SFBGS003.esm and BlueprintShips-Starfield.esm (the last is reported: needing it is decision RT-23, not a byte fault).
@@ -23,6 +24,9 @@ export const FILES = {
   proto: { file: "SkTr_Proto_WP015.esm", first: 0x1000, last: 0x10ff, flags: FLAG_ESM | FLAG_MEDIUM, notFlags: BLUEPRINT, masters: ["Starfield.esm"] },
   A: { file: "SkTr_Proto_WP015_Ships.esm", first: 0x1100, last: 0x117f, flags: FLAG_ESM | FLAG_MEDIUM, notFlags: BLUEPRINT },
   B: { file: "BlueprintShips-SkTr_Proto_WP015.esm", first: 0x1180, last: 0x11ef, flags: FLAG_ESM | FLAG_MEDIUM | BLUEPRINT, notFlags: 0 },
+  // b26: the dev-only full-cell plugin (ships.plan.json fullCellVariants): its own block 002000-00FFFF; checked only
+  // when named in --only or present in the folder
+  C: { file: "SkTr_Proto_WP015_FullCell.esm", first: 0x2000, last: 0xffff, flags: FLAG_ESM | FLAG_MEDIUM, notFlags: BLUEPRINT, optional: true },
   mode: { file: "SkTr_Proto_WP015_Mode.esm", first: 0x11f0, last: 0x11f0, flags: FLAG_ESM, notFlags: FLAG_MEDIUM | BLUEPRINT, masters: [], mode: true },
 };
 
@@ -94,7 +98,7 @@ const masters = new Set();
 for (const [k, spec] of Object.entries(FILES)) {
   if (only && !only.split(",").includes(k)) continue;
   const p = path.resolve(REPO, dir, spec.file);
-  if (!fs.existsSync(p)) { fails.push(`missing ${spec.file}`); continue; }
+  if (!fs.existsSync(p)) { if (!(spec.optional && !only)) fails.push(`missing ${spec.file}`); continue; }
   const r = checkOne(fs.readFileSync(p), spec);
   console.log(r.summary);
   readPlugin(p).masters.forEach((m) => masters.add(m));

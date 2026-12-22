@@ -412,6 +412,262 @@
     }
    ],
    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  {
+   "label": "C",
+   "file": "SkTr_Proto_WP015_FullCell.esm",
+   "blueprint": false,
+   "devOnly": true,
+   "first": "002000",
+   "last": "00FFFF",
+   "records": 14059,
+   "own": 14059,
+   "idsUsed": 14059,
+   "masters": [
+    "Starfield.esm"
+   ],
+   "headerFlags": "0x401",
+   "linkOrigins": {
+    "Starfield.esm": 30000
+   },
+   "staleLinks": [],
+   "formLists": [],
+   "unresolved": [],
+   "skipped": [],
+   "copies": [
+    {
+     "key": "camulusFullCell",
+     "variant": "cells",
+     "cellChildren": "full",
+     "source": "054511:Starfield.esm",
+     "sourceVersion": "winner",
+     "ship": "002001:SkTr_Proto_WP015_FullCell.esm",
+     "captain": null,
+     "captainSource": null,
+     "cells": [
+      {
+       "source": "0426CDF6:BlueprintShips-Starfield.esm",
+       "copy": "002002:SkTr_Proto_WP015_FullCell.esm",
+       "kind": "Interior"
+      },
+      {
+       "source": "0426CDF7:BlueprintShips-Starfield.esm",
+       "copy": "002003:SkTr_Proto_WP015_FullCell.esm",
+       "kind": "Exterior"
+      }
+     ],
+     "refs": 11142,
+     "navmeshes": 1,
+     "snapLinks": 638,
+     "sourceRefs": 11142,
+     "sourceNavmeshes": 1,
+     "sourceSnapLinks": 40,
+     "cellLinksCleared": [],
+     "blueprintItems": 60,
+     "components": [
+      "BlueprintComponent",
+      "FormLinkDataComponent"
+     ],
+     "unresolvedCellLinks": [],
+     "childRecords": 11143,
+     "refsDroppedExternalBase": 0,
+     "droppedBaseSamples": [],
+     "externalLinksCleared": 0,
+     "externalByPlugin": {},
+     "externalSamples": [],
+     "weaponSlots": [
+      149,
+      143,
+      153
+     ],
+     "sourcePartOriginRefs": 120,
+     "sourceWeaponSlotRefs": {
+      "143": 1,
+      "149": 1,
+      "153": 1
+     },
+     "shipCellLinks": [
+      {
+       "formKey": "002002:SkTr_Proto_WP015_FullCell.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 4410,
+       "navmeshes": 1,
+       "snapLinks": 0
+      },
+      {
+       "formKey": "002003:SkTr_Proto_WP015_FullCell.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 6732,
+       "navmeshes": 0,
+       "snapLinks": 638
+      }
+     ],
+     "pilot": "0055E3:Starfield.esm",
+     "diffVsSource": {
+      "expected": [
+       "Components[17 FullNameComponent].Name"
+      ],
+      "other": []
+     }
+    },
+    {
+     "key": "cutterFullCell",
+     "variant": "cells",
+     "cellChildren": "full",
+     "source": "02CC6C:Starfield.esm",
+     "sourceVersion": "winner",
+     "ship": "004B8B:SkTr_Proto_WP015_FullCell.esm",
+     "captain": null,
+     "captainSource": null,
+     "cells": [
+      {
+       "source": "04015A1C:BlueprintShips-Starfield.esm",
+       "copy": "004B8C:SkTr_Proto_WP015_FullCell.esm",
+       "kind": "Interior"
+      },
+      {
+       "source": "04015A1D:BlueprintShips-Starfield.esm",
+       "copy": "004B8D:SkTr_Proto_WP015_FullCell.esm",
+       "kind": "Exterior"
+      }
+     ],
+     "refs": 1898,
+     "navmeshes": 1,
+     "snapLinks": 30,
+     "sourceRefs": 1898,
+     "sourceNavmeshes": 1,
+     "sourceSnapLinks": 40,
+     "cellLinksCleared": [],
+     "blueprintItems": 60,
+     "components": [
+      "BlueprintComponent",
+      "FormLinkDataComponent"
+     ],
+     "unresolvedCellLinks": [],
+     "childRecords": 1899,
+     "refsDroppedExternalBase": 0,
+     "droppedBaseSamples": [],
+     "externalLinksCleared": 0,
+     "externalByPlugin": {},
+     "externalSamples": [],
+     "weaponSlots": [
+      149,
+      143,
+      153
+     ],
+     "sourcePartOriginRefs": 120,
+     "sourceWeaponSlotRefs": {
+      "143": 1,
+      "149": 1,
+      "153": 1
+     },
+     "shipCellLinks": [
+      {
+       "formKey": "004B8C:SkTr_Proto_WP015_FullCell.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 891,
+       "navmeshes": 1,
+       "snapLinks": 0
+      },
+      {
+       "formKey": "004B8D:SkTr_Proto_WP015_FullCell.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 1007,
+       "navmeshes": 0,
+       "snapLinks": 30
+      }
+     ],
+     "pilot": "02CC6D:Starfield.esm",
+     "diffVsSource": {
+      "expected": [
+       "Components[17 FullNameComponent].Name"
+      ],
+      "other": []
+     }
+    },
+    {
+     "key": "cutterExteriorCell",
+     "variant": "cells",
+     "cellChildren": "exterior",
+     "source": "02CC6C:Starfield.esm",
+     "sourceVersion": "winner",
+     "ship": "0052F9:SkTr_Proto_WP015_FullCell.esm",
+     "captain": null,
+     "captainSource": null,
+     "cells": [
+      {
+       "source": "04015A1C:BlueprintShips-Starfield.esm",
+       "copy": "0052FA:SkTr_Proto_WP015_FullCell.esm",
+       "kind": "Interior"
+      },
+      {
+       "source": "04015A1D:BlueprintShips-Starfield.esm",
+       "copy": "0052FB:SkTr_Proto_WP015_FullCell.esm",
+       "kind": "Exterior"
+      }
+     ],
+     "refs": 1007,
+     "navmeshes": 0,
+     "snapLinks": 30,
+     "sourceRefs": 1898,
+     "sourceNavmeshes": 1,
+     "sourceSnapLinks": 40,
+     "cellLinksCleared": [],
+     "blueprintItems": 60,
+     "components": [
+      "BlueprintComponent",
+      "FormLinkDataComponent"
+     ],
+     "unresolvedCellLinks": [],
+     "childRecords": 1007,
+     "refsDroppedExternalBase": 0,
+     "droppedBaseSamples": [],
+     "externalLinksCleared": 0,
+     "externalByPlugin": {},
+     "externalSamples": [],
+     "weaponSlots": [
+      149,
+      143,
+      153
+     ],
+     "sourcePartOriginRefs": 120,
+     "sourceWeaponSlotRefs": {
+      "143": 1,
+      "149": 1,
+      "153": 1
+     },
+     "shipCellLinks": [
+      {
+       "formKey": "0052FA:SkTr_Proto_WP015_FullCell.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 0,
+       "navmeshes": 0,
+       "snapLinks": 0
+      },
+      {
+       "formKey": "0052FB:SkTr_Proto_WP015_FullCell.esm",
+       "own": true,
+       "inFile": true,
+       "refs": 1007,
+       "navmeshes": 0,
+       "snapLinks": 30
+      }
+     ],
+     "pilot": "02CC6D:Starfield.esm",
+     "diffVsSource": {
+      "expected": [
+       "Components[17 FullNameComponent].Name"
+      ],
+      "other": []
+     }
+    }
+   ],
+   "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
   }
  ]
 }

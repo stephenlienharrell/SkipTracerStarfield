@@ -10,7 +10,10 @@
 //                  cell records, the WP-016 design PROVEN on bor b22): in the written file the ship links exactly its
 //                  cell copies, each one our own record with no refs, navmeshes or snap links, IDs inside the
 //                  plugin's range, no unresolved cell link; no FormList entry unresolved; IDs used inside each range;
-//                  b24: pilot variants only in A, the vanilla-pilot variant flying the vanilla pilot, a copy its captain
+//                  b24: pilot variants only in A, the vanilla-pilot variant flying the vanilla pilot, a copy its captain;
+//                  b26: plugin C (fullCellVariants) checked by checkFullCell: dev-only, own block 002000-00FFFF, cells
+//                  variants flown by their vanilla pilots, their written cells keeping children (full: both, exterior:
+//                  the exterior only)
 //                                                                                        -> SHIPS BUILD EVIDENCE OK
 //   --controls     positive controls of --inspect and --build-ships on the good fixture tree (it must pass) and on
 //                  one-field mutations of it, each of which must be flagged
@@ -38,7 +41,7 @@ const hashes = () => {
   return Object.fromEntries(fs.readFileSync(hashFile, "utf8").split(/\r?\n/).filter(Boolean).map((l) => l.split(/\s+/)).map(([h, n]) => [n, h]));
 };
 const PROGRAM_SESSIONS = { ships: 1, dock: 1, guard: 2, soak: 5, control: 5, g60: 20, g61: 1, hail: 1, long: 1 };
-const RANGES = { A: [0x1100, 0x117f], B: [0x1180, 0x11ef] };
+const RANGES = { A: [0x1100, 0x117f], B: [0x1180, 0x11ef], C: [0x2000, 0xffff] };
 let token = "";
 
 // inspect.json as the ship tool writes it (Inspector.Inspect): per ship {key, source, versions, winner, base,
@@ -73,6 +76,7 @@ export function checkBuildShips(t, j, h) {
   if (!/^EXIT=0\s*$/m.test(t) || !/BUILD SHIPS OK/.test(t)) f.push("build-ships did not end BUILD SHIPS OK with exit 0");
   for (const p of j.plugins || []) {
     if (!/^[0-9a-f]{64}$/.test(p.sha256 || "") || h[p.file] !== p.sha256) f.push(`${p.file}: hash ${p.sha256} differs from the recorded ${h[p.file]}`);
+    if (p.label === "C") { f.push(...checkFullCell(p)); continue; }
     const keys = (p.copies || []).filter((c) => !c.variant).map((c) => c.key).sort().join(",");
     if (keys !== "camulus,cutter") f.push(`${p.file}: copies ${keys}, want camulus,cutter`);
     // b24: dev-only pilot variants (ships.plan.json pilotVariants) only in plugin A; the vanilla-pilot variant flies the
@@ -80,7 +84,7 @@ export function checkBuildShips(t, j, h) {
     // a normal copy flies its captain
     const cam = (p.copies || []).find((c) => c.key === "camulus" && !c.variant);
     for (const c of p.copies || []) {
-      if (c.variant && p.label !== "A") f.push(`${p.file}: variant ${c.key} outside plugin A`);
+      if (c.variant && (p.label !== "A" || c.variant !== "pilot")) f.push(`${p.file}: variant ${c.key} (${c.variant}) outside its plugin (pilot variants only in A, cell variants only in C)`);
       if (c.variant === "pilot" && (c.captain || !c.pilot || ownKey(c.pilot, p.file) || (cam && cam.captainSource && c.pilot !== cam.captainSource)))
         f.push(`${p.file}: variant ${c.key} flies ${c.pilot || "nobody"} (captain ${c.captain || "none"}), want the vanilla pilot ${cam ? cam.captainSource : "?"}`);
       if (!c.variant && c.pilot !== undefined && c.pilot !== c.captain) f.push(`${p.file}: copy ${c.key} flies ${c.pilot}, not its captain ${c.captain}`);
@@ -108,8 +112,41 @@ export function checkBuildShips(t, j, h) {
     }
     if (!(p.idsUsed > 0 && lo + p.idsUsed - 1 <= hi)) f.push(`${p.file}: ${p.idsUsed} IDs do not fit ${lo.toString(16)}-${hi.toString(16)}`);
   }
-  if ((j.plugins || []).length !== 2) f.push(`report has ${(j.plugins || []).length} plugins, want 2`);
+  // b26: plugin C (the dev-only full-cell copies) only with ships.plan.json fullCellVariants: 2 or 3 plugins
+  const labels = (j.plugins || []).map((p) => p.label).join(",");
+  if (labels !== "A,B" && labels !== "A,B,C") f.push(`report has plugins ${labels || "none"}, want A,B (and C with fullCellVariants)`);
   return { fails: f, token: `SHIPS BUILD EVIDENCE OK plugins=${(j.plugins || []).length} masters=${[...new Set((j.plugins || []).flatMap((p) => p.masters || []))].join("+")}` };
+}
+
+// b26: plugin C, the dev-only full-cell copies: a dev-only plain medium master in its own block 002000-00FFFF; every copy
+// is a "cells" variant flown by its vanilla pilot (no captain copy); it links its own two cell copies, in the file; a full
+// copy's cells both keep children (refs > 0, the interior its navmesh), an exterior-only copy keeps them only in the
+// exterior cell; no stale link; IDs inside the block.
+export function checkFullCell(p) {
+  const f = [];
+  const [lo, hi] = RANGES.C;
+  if (!p.devOnly) f.push(`${p.file}: plugin C is not marked devOnly`);
+  if (p.blueprint) f.push(`${p.file}: plugin C has the blueprint bit`);
+  if ((p.staleLinks || []).length) f.push(`${p.file}: stale links ${p.staleLinks.slice(0, 3).join(", ")}`);
+  if ((p.unresolved || []).length) f.push(`${p.file}: unresolved FormList entries ${p.unresolved.join(",")}`);
+  if (!(p.idsUsed > 0 && lo + p.idsUsed - 1 <= hi)) f.push(`${p.file}: ${p.idsUsed} IDs do not fit ${lo.toString(16)}-${hi.toString(16)}`);
+  if (!(p.copies || []).length) f.push(`${p.file}: no full-cell copies`);
+  for (const c of p.copies || []) {
+    if (c.variant !== "cells") f.push(`${p.file}: copy ${c.key} is not a cells variant`);
+    if (c.captain || !c.pilot || ownKey(c.pilot, p.file)) f.push(`${p.file}: copy ${c.key} flies ${c.pilot || "nobody"} (captain ${c.captain || "none"}), want its vanilla pilot`);
+    const links = c.shipCellLinks || [], cells = c.cells || [];
+    if (links.length !== 2 || cells.length !== 2 || (c.unresolvedCellLinks || []).length) f.push(`${p.file}: copy ${c.key} links ${links.length} cells (${cells.length} copied, ${(c.unresolvedCellLinks || []).length} unresolved), want 2`);
+    for (const x of cells) if (!ownKey(x.copy, p.file) || !(idOf(x.copy) >= lo && idOf(x.copy) <= hi)) f.push(`${p.file}: copy ${c.key} cell ${x.copy} is not our own record inside the block`);
+    const kind = (l) => (cells.find((x) => String(x.copy).toLowerCase() === String(l.formKey).toLowerCase()) || {}).kind;
+    for (const l of links) {
+      if (!l.own || !l.inFile || !ownKey(l.formKey, p.file)) { f.push(`${p.file}: copy ${c.key} links ${l.formKey}, not a cell of this file`); continue; }
+      const want = c.cellChildren === "full" || (c.cellChildren === "exterior" && kind(l) === "Exterior");
+      if (want && !(l.refs > 0)) f.push(`${p.file}: copy ${c.key} cell ${l.formKey} (${kind(l)}) holds no refs in the file (want its children, cells=${c.cellChildren})`);
+      if (!want && (l.refs || l.navmeshes || l.snapLinks)) f.push(`${p.file}: copy ${c.key} cell ${l.formKey} (${kind(l)}) holds children (want none, cells=${c.cellChildren})`);
+    }
+    if (!["full", "exterior"].includes(c.cellChildren)) f.push(`${p.file}: copy ${c.key} cells=${c.cellChildren}, want full or exterior`);
+  }
+  return f;
 }
 
 if (argv.includes("--controls")) {
@@ -135,6 +172,10 @@ if (argv.includes("--controls")) {
     "ids-over-block": (j) => { j.plugins[0].idsUsed = 13050; },
     "variant-flies-our-captain": (j) => { const v = j.plugins[0].copies.find((c) => c.variant); v.pilot = j.plugins[0].copies[0].captain; },
     "variant-in-B": (j) => { j.plugins[1].copies.push(clone(j.plugins[0].copies.find((c) => c.variant))); },
+    // b26: plugin C's full-cell copies
+    "fullcell-childless-in-file": (j) => { const c = j.plugins[2].copies.find((x) => x.cellChildren === "full"); for (const l of c.shipCellLinks) l.refs = 0; },
+    "fullcell-variant-in-A": (j) => { j.plugins[0].copies.push(clone(j.plugins[2].copies[0])); },
+    "fullcell-own-captain": (j) => { const c = j.plugins[2].copies[1]; c.captain = "002100:SkTr_Proto_WP015_FullCell.esm"; c.pilot = c.captain; },
   };
   let fi = 0, fb = 0;
   for (const [n, m] of Object.entries(im)) { const j = clone(ij); m(j); const r = checkInspect(it, j); if (r.fails.length) fi++; else bad.push(`inspect mutation ${n} not flagged`); }
@@ -166,6 +207,8 @@ if (argv.includes("--controls")) {
   const files = d.files || {};
   for (const f of ["SkTr_Proto_WP015.esm", "SkTr_Proto_WP015_Ships.esm", "BlueprintShips-SkTr_Proto_WP015.esm"])
     if (!files[f] || files[f] !== h[f]) fails.push(`deployed ${f} hash differs from the recorded build`);
+  // b26: the dev-only full-cell plugin, when it was deployed, must be the recorded build too
+  if (files["SkTr_Proto_WP015_FullCell.esm"] && files["SkTr_Proto_WP015_FullCell.esm"] !== h["SkTr_Proto_WP015_FullCell.esm"]) fails.push("deployed SkTr_Proto_WP015_FullCell.esm hash differs from the recorded build");
   if (!c.pex || files["Scripts/SkTr_Proto015_Harness.pex"] !== c.pex) fails.push("deployed .pex hash differs from the compiled one");
   token = "DEPLOY EVIDENCE OK";
 } else if (opt(argv, "--sessions")) {

@@ -47,11 +47,14 @@ Float Property DefaultUnitsPerMeter = 1.0 Auto Const
 String Property ShipsA = "SkTr_Proto_WP015_Ships.esm" AutoReadOnly
 String Property ShipsB = "BlueprintShips-SkTr_Proto_WP015.esm" AutoReadOnly
 String Property ModeFile = "SkTr_Proto_WP015_Mode.esm" AutoReadOnly
+String Property ShipsC = "SkTr_Proto_WP015_FullCell.esm" AutoReadOnly
+{b26: the dev-only full-cell plugin C (ships.plan.json fullCellVariants); missing when the option is off}
 Int Property ID_FORMS_A = 0x1100 AutoReadOnly
 Int Property ID_TRAVEL = 0x1101 AutoReadOnly
 Int Property ID_LANDING = 0x1102 AutoReadOnly
 Int Property ID_FORMS_B = 0x1180 AutoReadOnly
 Int Property ID_MODE = 0x11F0 AutoReadOnly
+Int Property ID_FORMS_C = 0x2000 AutoReadOnly
 Int Property XMARKER_ID = 0x0000003B AutoReadOnly
 {XMarker STAT in Starfield.esm: dbg probe's marker (SkTr:Debug) and the build tool's placeholder for a missing entry}
 Int Property PILOT_SEAT_KW_ID = 0x00005627 AutoReadOnly
@@ -81,6 +84,13 @@ Int Property F_TELEPORT_MARKER_KW = 12 AutoReadOnly
 Int Property F_DEBUG_GO_TO_SPACE = 13 AutoReadOnly
 Int Property F_CAMULUS_VANILLA_PILOT = 14 AutoReadOnly
 {b24: our Camulus copy whose pilot link is the vanilla pilot 054512 (ships.plan.json pilotVariants; XMarker when off)}
+
+; FormList C indices (b26, ships.plan.json plugins.C.formListItems[0]; check-harness.mjs keeps them in step)
+Int Property FC_CAMULUS_FULL = 0 AutoReadOnly
+Int Property FC_CUTTER_FULL = 1 AutoReadOnly
+Int Property FC_CUTTER_EXTERIOR = 2 AutoReadOnly
+Int Property VANILLA_CUTTER_PILOT_ID = 0x0002CC6D AutoReadOnly
+{the vanilla Razorleaf's own pilot NPC in Starfield.esm (READ: evidence/inspect.json "pilot", pilotbase=0002CC6D in the b25 log)}
 
 Int Property P_SHIPS = 1 AutoReadOnly
 Int Property P_DOCK = 2 AutoReadOnly
@@ -124,6 +134,7 @@ Int iLoads = 0
 ; ---------------------------------------------------------------- forms resolved each session (not refs)
 FormList formsA
 FormList formsB
+FormList formsC
 FormList travelList
 FormList landingList
 Form xMarker
@@ -278,6 +289,7 @@ Int Function LoadForms()
 	LandMarkerAlias = GetAlias(9) as ReferenceAlias
 	formsA = Game.GetFormFromFile(ID_FORMS_A, ShipsA) as FormList
 	formsB = Game.GetFormFromFile(ID_FORMS_B, ShipsB) as FormList
+	formsC = Game.GetFormFromFile(ID_FORMS_C, ShipsC) as FormList
 	travelList = Game.GetFormFromFile(ID_TRAVEL, ShipsA) as FormList
 	landingList = Game.GetFormFromFile(ID_LANDING, ShipsA) as FormList
 	GlobalVariable mode = Game.GetFormFromFile(ID_MODE, ModeFile) as GlobalVariable
@@ -292,6 +304,7 @@ Int Function LoadForms()
 		program = mode.GetValueInt()
 	EndIf
 	Line("SKTR|H015|forms|aliases=" + CountAliases() + " a=" + Hex(formsA) + " a_count=" + Count(formsA) + " b=" + Hex(formsB) + " b_count=" + Count(formsB) + " travel=" + Count(travelList) + " landing=" + Count(landingList) + " mode=" + Hex(mode) + " program=" + program + " pilotkw=" + Hex(pilotSeatKw) + " engine=" + Hex(engineHealth) + " crew=" + Hex(spaceshipCrew) + " npckw=" + Hex(actorTypeNpc))
+	Line("SKTR|H015|formsc|c=" + Hex(formsC) + " c_count=" + Count(formsC))
 	Return program
 EndFunction
 
@@ -649,6 +662,18 @@ Function RunShips()
 	; writes the variant as a record: our Camulus copy flown by the vanilla pilot, in the same fight. Read it against
 	; copy_a (same hull, our captain) and vanilla_camulus. captain_ours=yes here means the vanilla pilot flew it.
 	Fight("pilot_vanilla", Entry(F_CAMULUS_VANILLA_PILOT), Game.GetFormFromFile(VANILLA_CAPTAIN_ID, "Starfield.esm"))
+	; b26 (bor b25 verdict ship_record): do the blueprint cells' children (the placed module refs) give a copy its
+	; weapons? Plugin C's copies keep them (all, or the exterior cell's only) and fly with the vanilla pilot of their
+	; base; the vanilla Razorleaf is the control of its own base, vanilla_camulus (above) of the Camulus. A missing
+	; plugin C gives ship ref=none and fight ran=no lines (the decider then says not_run).
+	Form cutterPilot = Game.GetFormFromFile(VANILLA_CUTTER_PILOT_ID, "Starfield.esm")
+	SpawnAndDescribe("camulus_full", ListEntry(formsC, FC_CAMULUS_FULL))
+	SpawnAndDescribe("cutter_full", ListEntry(formsC, FC_CUTTER_FULL))
+	SpawnAndDescribe("cutter_exterior", ListEntry(formsC, FC_CUTTER_EXTERIOR))
+	Fight("vanilla_cutter", Entry(F_VANILLA_TARGET), cutterPilot)
+	Fight("camulus_full", ListEntry(formsC, FC_CAMULUS_FULL), Game.GetFormFromFile(VANILLA_CAPTAIN_ID, "Starfield.esm"))
+	Fight("cutter_full", ListEntry(formsC, FC_CUTTER_FULL), cutterPilot)
+	Fight("cutter_exterior", ListEntry(formsC, FC_CUTTER_EXTERIOR), cutterPilot)
 	Utility.Wait(5.0)
 	Audit("ships_end")
 	Done("ships", "end")

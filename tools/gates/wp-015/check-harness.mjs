@@ -3,7 +3,8 @@
 //   E_PROP     every spec script property is declared in the script (and Mandatory ones are in the spec), in name order
 //   E_START    the harness quest is start-game enabled; the lock holds every spec record inside 001000-0010FF
 //   E_ALIAS    the script takes alias i with GetAlias(i) for the spec's alias IDs 0-9 (names in step)
-//   E_FINDEX   every F_* index points at the plan's formListItems[0] entry of that name
+//   E_FINDEX   every F_* index points at the plan's formListItems[0] entry of that name (b26: every FC_* index at
+//              plugin C's list entry; ID_FORMS_C and ShipsC name plugin C's first ID and file)
 //   E_BLIST    plugin B's list repeats plugin A's first four entries (the script reads both with the same F_*)
 //   E_FORMID   ID_FORMS_A/ID_TRAVEL/ID_LANDING = plugin A's first three IDs, ID_FORMS_B = B's first, ID_MODE = mode
 //   E_FILE     ShipsA/ShipsB/ModeFile name the plan's files
@@ -27,6 +28,8 @@ const FMAP = {
   F_TELEPORT_MARKER_KW: "resolved:teleportMarkerKw", F_DEBUG_GO_TO_SPACE: "resolved:debugGoToSpace",
   F_CAMULUS_VANILLA_PILOT: "camulusVanillaPilot", // b24: the pilot variant (ships.plan.json pilotVariants)
 };
+// b26: plugin C (the dev-only full-cell copies, ships.plan.json fullCellVariants), read by its own FC_* indices
+const CMAP = { FC_CAMULUS_FULL: "camulusFullCell", FC_CUTTER_FULL: "cutterFullCell", FC_CUTTER_EXTERIOR: "cutterExteriorCell" };
 const ALIASES = { P015_Hunter: "HunterAlias", P015_Target: "TargetAlias", P015_Boarder0: "Boarder0", P015_Boarder1: "Boarder1",
   P015_Boarder2: "Boarder2", P015_Boarder3: "Boarder3", P015_PersistA: "PersistA", P015_PersistB: "PersistB",
   P015_Captain: "CaptainAlias", P015_LandMarker: "LandMarkerAlias" };
@@ -71,6 +74,15 @@ export function check({ psc, spec, lock, plan }) {
   for (const f of fUsed) if (!(f in FMAP)) add("E_FINDEX", `${f} is not in the checker's map`);
   const listB = plan.plugins.B.formListItems[0];
   if (listB.join(",") !== listA.slice(0, listB.length).join(",")) add("E_BLIST", `plugin B list ${listB.join(",")} differs from A's first entries`);
+  // b26: plugin C's list, its first ID and its file name
+  if (plan.plugins.C) {
+    const listC = plan.plugins.C.formListItems[0];
+    for (const [f, name] of Object.entries(CMAP)) { const i = intProp(f); if (listC[i] !== name) add("E_FINDEX", `${f} = ${i} gives ${listC[i]}, want ${name}`); }
+    if (intProp("ID_FORMS_C") !== parseInt(plan.plugins.C.first, 16)) add("E_FORMID", `ID_FORMS_C = ${intProp("ID_FORMS_C")}, want ${parseInt(plan.plugins.C.first, 16)}`);
+    if (strProp("ShipsC") !== plan.plugins.C.file) add("E_FILE", `ShipsC = ${strProp("ShipsC")}, want ${plan.plugins.C.file}`);
+  }
+  const cUsed = new Set([...code.matchAll(/\bFC_[A-Z_]+\b/g)].map((m) => m[0]));
+  for (const f of cUsed) if (!(f in CMAP)) add("E_FINDEX", `${f} is not in the checker's C map`);
   const hex = (s) => parseInt(s, 16);
   const ids = { ID_FORMS_A: hex(plan.plugins.A.first), ID_TRAVEL: hex(plan.plugins.A.first) + 1, ID_LANDING: hex(plan.plugins.A.first) + 2,
     ID_FORMS_B: hex(plan.plugins.B.first), ID_MODE: hex(plan.mode.formId) };
@@ -112,6 +124,7 @@ const read = () => ({ psc: readText(HARNESS), spec: readText(SPEC), lock: readJs
 const CONTROLS = [
   ["E_FINDEX", "psc", "Int Property F_CUTTER = 1 AutoReadOnly", "Int Property F_CUTTER = 2 AutoReadOnly"],
   ["E_FORMID", "psc", "Int Property ID_FORMS_B = 0x1180 AutoReadOnly", "Int Property ID_FORMS_B = 0x1181 AutoReadOnly"],
+  ["E_FINDEX", "psc", "Int Property FC_CUTTER_FULL = 1 AutoReadOnly", "Int Property FC_CUTTER_FULL = 2 AutoReadOnly"],
   ["E_FILE", "psc", 'String Property ShipsB = "BlueprintShips-SkTr_Proto_WP015.esm"', 'String Property ShipsB = "SkTr_Proto_WP015_B.esm"'],
   ["E_PROP", "spec", "          - {name: SpawnedKeyword, type: object, value: SkTr_Proto015_KW_Spawned}\n", ""],
   ["E_PROP", "spec", "          - {name: BoarderBase, type: object, value: \"15E264:Starfield.esm\"}\n          - {name: HailMsg, type: object, value: SkTr_Proto015_HailMsg}\n", "          - {name: HailMsg, type: object, value: SkTr_Proto015_HailMsg}\n          - {name: BoarderBase, type: object, value: \"15E264:Starfield.esm\"}\n"],

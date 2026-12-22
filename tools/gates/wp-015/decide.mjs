@@ -39,11 +39,15 @@ function shipOk(f) {
   return f && f.ref !== "none" && yes(f.enabled) && yes(f.p3d) && num(f.weapons) + num(f.engines) > 0;
 }
 
-function fightOk(f) {
-  if (!f || !yes(f.ran)) return { flies: false, fights: false, ours: false };
+// b26: "fights" means the target took damage (its hull dropped or it died). bor b23-b25: our copies were in combat for
+// 60 s and did 0 damage, so combat=Yes alone is no fight (check-session.mjs --g04-controls has the control).
+export function fightOk(f) {
+  if (!f || !yes(f.ran)) return { flies: false, fights: false, ours: false, combat: false, damage: 0 };
   const flies = num(f.moved) > 100;
-  const fights = yes(f.combat) || yes(f.target_dead) || num(f.target_hull_end) < num(f.target_hull_start);
-  return { flies, fights, ours: yes(f.captain_ours) };
+  const h0 = num(f.target_hull_start), h1 = num(f.target_hull_end);
+  const damage = Number.isFinite(h0) && Number.isFinite(h1) ? Math.max(0, h0 - h1) : 0;
+  const fights = yes(f.target_dead) || damage > 0;
+  return { flies, fights, ours: yes(f.captain_ours), combat: yes(f.combat), damage };
 }
 
 // b24: the fight controls of the ships session. Every Fight line read as a control (tags and words without regard to
@@ -79,6 +83,56 @@ export function fightControls(dir) {
   return { verdict, rows };
 }
 
+// b26: the full-cell controls (ships.plan.json fullCellVariants, plugin C). Each base compares its full-cell copy (both
+// blueprint cells keep their placed refs, navmeshes and snap links; vanilla pilot) with its childless copy and with the
+// vanilla ship of the same base, all against the same vanilla Razorleaf target; damage = target hull lost or dead
+// (combat alone is not damage):
+//   camulus: camulus_full vs pilot_vanilla (childless, vanilla pilot) and vanilla_camulus
+//   cutter:  cutter_full  vs cutter_a (childless) and vanilla_cutter
+// per base: cells (the full copy hurts the target and the childless one does not: the cells' children give the weapons),
+// full_fights (both hurt), not_cells (the full copy does no damage while the vanilla control does), not_run (the full
+// fight is missing, did not run or flew another pilot), unclear (e.g. the vanilla control did no damage either).
+// verdict: cells if a base says cells; not_cells if every base that ran says not_cells; not_run if none ran; else
+// unclear. exterior: what cutter_exterior (only the exterior cell keeps its children) did: hurts, no_damage, not_run.
+export const FULL_CELL_CASES = { cells: "cells", not_cells: "not_cells", combat_only: "not_cells", folded: "cells", not_run: "not_run", wrong_pilot: "not_run" };
+export const FULL_CELL_TAGS = ["vanilla_camulus", "pilot_vanilla", "camulus_full", "vanilla_cutter", "cutter_a", "cutter_full", "cutter_exterior"];
+export function fullCellControls(dir) {
+  const s = readSessions(path.join(dir, "ships"))[0];
+  const rows = {};
+  for (const tag of FULL_CELL_TAGS) {
+    const l = s && s.log ? one(s.log, "fight", (f) => f.tag === tag) : null;
+    const o = fightOk(l && l.f);
+    rows[tag] = { ran: !!l && yes(l.f.ran), damage: o.damage, hurt: o.fights, combat: o.combat, wanted_pilot: o.ours, pilotbase: l ? l.f.pilotbase : undefined };
+  }
+  const base = (full, childless, control) => {
+    const f = rows[full], c = rows[childless], v = rows[control];
+    if (!f.ran || !f.wanted_pilot) return "not_run";
+    if (f.hurt && c.ran && !c.hurt) return "cells";
+    if (f.hurt) return "full_fights";
+    if (v.ran && v.hurt) return "not_cells";
+    return "unclear";
+  };
+  const bases = { camulus: base("camulus_full", "pilot_vanilla", "vanilla_camulus"), cutter: base("cutter_full", "cutter_a", "vanilla_cutter") };
+  const vals = Object.values(bases), ran = vals.filter((v) => v !== "not_run");
+  let verdict = "unclear";
+  if (vals.includes("cells")) verdict = "cells";
+  else if (!ran.length) verdict = "not_run";
+  else if (ran.every((v) => v === "not_cells")) verdict = "not_cells";
+  const e = rows.cutter_exterior;
+  const exterior = !e.ran || !e.wanted_pilot ? "not_run" : e.hurt ? "hurts" : "no_damage";
+  return { verdict, bases, exterior, rows };
+}
+
+// b26: stale links a dev-only variant makes on purpose. The pilot variant ("variant": "pilot") keeps the vanilla pilot
+// link that our Camulus captain copy replaces, so the plugin's stale list holds "<variant ship> -> <its pilot>". Only that
+// exact link of that variant is allowed; any other stale link still counts (check-session.mjs --g04-controls).
+export const STALE_ALLOW = { pilot: (c) => (c.ship && c.pilot ? [`${c.ship} -> ${c.pilot}`] : []) };
+export function staleSplit(p) {
+  const ok = new Set((p.copies || []).flatMap((c) => (c.variant && STALE_ALLOW[c.variant] ? STALE_ALLOW[c.variant](c) : [])).map((x) => x.toLowerCase()));
+  const all = p.staleLinks || [];
+  return { allowed: all.filter((x) => ok.has(String(x).toLowerCase())), unexpected: all.filter((x) => !ok.has(String(x).toLowerCase())) };
+}
+
 function pluginOf(c, label) {
   return c.build && (c.build.plugins || []).find((p) => p.label === label);
 }
@@ -88,7 +142,7 @@ function pluginFacts(p) {
   const masters = p.masters || [];
   return {
     file: p.file, masters, extraMasters: masters.filter((m) => !ALLOWED_MASTERS.includes(m)),
-    ownOnly: p.own === p.records, stale: (p.staleLinks || []).length, headerFlags: p.headerFlags,
+    ownOnly: p.own === p.records, stale: staleSplit(p).unexpected.length, staleAllowed: staleSplit(p).allowed.length, headerFlags: p.headerFlags,
     unresolved: (p.unresolved || []).length,
   };
 }
@@ -113,6 +167,10 @@ export function g04(dir) {
   const fc = fightControls(dir);
   r.facts.fightControls = fc;
   r.notes.push(`fight controls verdict=${fc.verdict}`);
+  // b26: the full-cell controls (plugin C), facts only
+  const fcc = fullCellControls(dir);
+  r.facts.fullCellControls = fcc;
+  r.notes.push(`full cell verdict=${fcc.verdict} camulus=${fcc.bases.camulus} cutter=${fcc.bases.cutter} exterior=${fcc.exterior}`);
   const full = (x) => x.spawns && x.flies && x.fights && x.ours && x.cleanFile;
   const works = (x) => x.spawns && x.flies && x.fights;
   if (full(per.a) || full(per.b)) {

@@ -10,10 +10,18 @@
 //   node tools/gates/wp-015/check-session.mjs --fight-controls
 //     b24: the ships session's fight controls (decide.mjs fightControls) on tests/gates/WP-015/fixtures/pilot/<case>:
 //     each case gives its verdict (PILOT_CASES), tokens read without regard to case -> FIGHT CONTROLS OK cases=6 ...
+//   node tools/gates/wp-015/check-session.mjs --full-cell-controls
+//     b26: the full-cell controls (decide.mjs fullCellControls) on tests/gates/WP-015/fixtures/fullcell/<case>: each case
+//     gives its verdict (FULL_CELL_CASES); combat=yes with no damage is not damage -> FULL CELL CONTROLS OK cases=6 ...
+//   node tools/gates/wp-015/check-session.mjs --g04-controls
+//     b26: g04 on copies of the good tree: unchanged Yes; the copies in combat with 0 damage (b23-b25) not Yes; the pilot
+//     variant's deliberate vanilla-pilot stale link in plugin A still Yes (allow-list); any other stale link not Yes
+//     (plugin A's clean-file test: allowed -> clean, another stale link or the pilot link on a normal copy -> not clean)
+//     -> G04 CONTROLS OK damage=Yes combat_only=No allowed_stale=clean unexpected_stale=not_clean captain_stale=not_clean
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { decide, fightControls, PILOT_CASES, QUESTIONS } from "./decide.mjs";
+import { decide, fightControls, fullCellControls, FULL_CELL_CASES, PILOT_CASES, QUESTIONS } from "./decide.mjs";
 import { EVIDENCE, FIXTURES, REPO, opt } from "./lib.mjs";
 
 const argv = process.argv.slice(2);
@@ -30,6 +38,54 @@ if (argv.includes("--fight-controls")) {
   }
   if (fails.length) { for (const f of fails) console.error("FAIL " + f); process.exit(1); }
   console.log(`FIGHT CONTROLS OK cases=${Object.keys(PILOT_CASES).length} captain=captain ship=ship_record folded=captain controls=not_run`);
+  process.exit(0);
+}
+
+if (argv.includes("--full-cell-controls")) {
+  const fails = [];
+  for (const [c, want] of Object.entries(FULL_CELL_CASES)) {
+    const r = fullCellControls(path.join(FIXTURES, "fullcell", c));
+    console.log(`${c.padEnd(12)} verdict=${r.verdict} camulus=${r.bases.camulus} cutter=${r.bases.cutter} exterior=${r.exterior}`);
+    if (r.verdict !== want) fails.push(`${c}: verdict ${r.verdict}, want ${want}`);
+  }
+  const ext = fullCellControls(path.join(FIXTURES, "fullcell", "cells")).exterior, ext0 = fullCellControls(path.join(FIXTURES, "fullcell", "not_cells")).exterior;
+  if (ext !== "hurts" || ext0 !== "no_damage") fails.push(`exterior: cells case ${ext} (want hurts), not_cells case ${ext0} (want no_damage)`);
+  if (fails.length) { for (const f of fails) console.error("FAIL " + f); process.exit(1); }
+  console.log(`FULL CELL CONTROLS OK cases=${Object.keys(FULL_CELL_CASES).length} cells=cells not_cells=not_cells combat_only=not_cells folded=cells controls=not_run exterior=${ext}/${ext0}`);
+  process.exit(0);
+}
+
+if (argv.includes("--g04-controls")) {
+  // copies of the good tree, each with one change; g04 read fresh on each
+  const fails = [];
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wp015-g04-"));
+  const copy = (from, to) => { fs.mkdirSync(to, { recursive: true }); for (const e of fs.readdirSync(from, { withFileTypes: true })) { const a = path.join(from, e.name), b = path.join(to, e.name);
+    if (e.isDirectory()) copy(a, b); else fs.copyFileSync(a, b); } };
+  const variant = (name, edit) => { const d = path.join(tmp, name); copy(path.join(FIXTURES, "good"), d); edit(d); return decide("g04", d); };
+  const editLog = (d, f) => { const p = path.join(d, "ships", "session-1", "SkTr_Harness015.user.log"); fs.writeFileSync(p, f(fs.readFileSync(p, "utf8"))); };
+  const editBuild = (d, f) => { const p = path.join(d, "build-ships.json"); const j = JSON.parse(fs.readFileSync(p, "utf8")); f(j); fs.writeFileSync(p, JSON.stringify(j)); };
+  const base = decide("g04", path.join(FIXTURES, "good"));
+  // bor b23-b25: in combat for the whole fight, the target's hull never dropped
+  const combatOnly = variant("combat_only", (d) => editLog(d, (t) => t.replace(/(\|fight\|tag=copy_[ab] [^\n]*?)target_hull_end=[0-9.]+/g, "$1target_hull_end=900.000000")));
+  const sameText = fs.readFileSync(path.join(tmp, "combat_only", "ships", "session-1", "SkTr_Harness015.user.log"), "utf8");
+  if (!/tag=copy_a ran=yes seconds=\S+ combat=yes target_hull_start=900\.000000 target_hull_end=900\.000000/.test(sameText)) fails.push("combat_only: the log edit did not take (stale control)");
+  // the pilot variant's own stale link (bor b25: 00110B -> 054512) is allowed; a stale link to a vanilla cell is not
+  const pilotLink = (j) => { const a = j.plugins.find((p) => p.label === "A"); const v = a.copies.find((c) => c.variant === "pilot"); return [a, `${v.ship} -> ${v.pilot}`]; };
+  const allowed = variant("allowed_stale", (d) => editBuild(d, (j) => { const [a, l] = pilotLink(j); a.staleLinks = [l]; }));
+  const unexpected = variant("unexpected_stale", (d) => editBuild(d, (j) => { const [a, l] = pilotLink(j); a.staleLinks = [l, `${a.copies[0].ship} -> 0426CDF7:BlueprintShips-Starfield.esm`]; }));
+  const captainStale = variant("captain_stale", (d) => editBuild(d, (j) => { const [a] = pilotLink(j); a.staleLinks = [`${a.copies[0].ship} -> ${a.copies.find((c) => c.variant === "pilot").pilot}`]; }));
+  fs.rmSync(tmp, { recursive: true, force: true });
+  const show2 = (n, r) => console.log(`${n.padEnd(17)} ANSWER g04 ${r.answer} a_clean=${r.facts.copy_a ? r.facts.copy_a.cleanFile : "?"} branch=${r.branch}`);
+  show2("good", base); show2("combat_only", combatOnly); show2("allowed_stale", allowed); show2("unexpected_stale", unexpected); show2("captain_stale", captainStale);
+  if (base.answer !== "Yes") fails.push(`good tree: g04 ${base.answer}, want Yes`);
+  if (combatOnly.answer === "Yes" || combatOnly.facts.copy_a.fights) fails.push(`combat_only: g04 ${combatOnly.answer}, fights=${combatOnly.facts.copy_a.fights} (combat without damage must not count)`);
+  if (allowed.answer !== "Yes" || allowed.facts.copy_a.plugin.staleAllowed !== 1) fails.push(`allowed_stale: g04 ${allowed.answer} staleAllowed=${allowed.facts.copy_a.plugin.staleAllowed}, want Yes and 1`);
+  // plugin A's clean-file test (B, clean, may still carry the answer)
+  if (allowed.facts.copy_a.cleanFile !== true) fails.push("allowed_stale: plugin A is not clean");
+  if (unexpected.facts.copy_a.cleanFile !== false || unexpected.facts.copy_a.plugin.stale !== 1) fails.push(`unexpected_stale: plugin A clean=${unexpected.facts.copy_a.cleanFile} stale=${unexpected.facts.copy_a.plugin.stale}, want false and 1`);
+  if (captainStale.facts.copy_a.cleanFile !== false) fails.push("captain_stale: the vanilla pilot link on our normal copy (not the variant) is allowed");
+  if (fails.length) { for (const f of fails) console.error("FAIL " + f); process.exit(1); }
+  console.log(`G04 CONTROLS OK damage=Yes combat_only=${combatOnly.answer} allowed_stale=clean unexpected_stale=not_clean captain_stale=not_clean`);
   process.exit(0);
 }
 

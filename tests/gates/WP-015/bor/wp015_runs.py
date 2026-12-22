@@ -28,7 +28,8 @@ The game command (PC free only):
                runs the program's sessions one after another through tools\\pc\\sktr_game.py: the first starts with
                "coc <cell>" (long: "load <--start-save>"), each later one with "load <the save the harness named in
                its DONE line>". Mods SkTr-Proto-WP015 and SkTr-Proto-WP015-Mode and the plugins SkTr_Proto_WP015.esm,
-               SkTr_Proto_WP015_Ships.esm and SkTr_Proto_WP015_Mode.esm are on for each session only. The companion
+               SkTr_Proto_WP015_Ships.esm (b26: + SkTr_Proto_WP015_FullCell.esm with fullCellVariants) and
+               SkTr_Proto_WP015_Mode.esm are on for each session only. The companion
                BlueprintShips-SkTr_Proto_WP015.esm is never listed: the ships program tests that it auto-activates.
                Evidence: evidence\\<program>\\session-<k>\\ (user log, Papyrus lines, exit.txt, session.json).
 """
@@ -64,6 +65,7 @@ HASHES = WP_DIR / "proto" / "plugins.sha256"
 PROTO = "SkTr_Proto_WP015.esm"
 SHIPS_A = "SkTr_Proto_WP015_Ships.esm"
 SHIPS_B = "BlueprintShips-SkTr_Proto_WP015.esm"
+SHIPS_C = "SkTr_Proto_WP015_FullCell.esm"  # b26: dev-only full-cell plugin, only with ships.plan.json fullCellVariants
 MODE = "SkTr_Proto_WP015_Mode.esm"
 MOD = "SkTr-Proto-WP015"
 MODE_MOD = "SkTr-Proto-WP015-Mode"
@@ -75,7 +77,7 @@ INI = ("Papyrus:bEnableLogging=1", "Papyrus:bEnableTrace=1", "Papyrus:bLoadDebug
 
 # program -> (number in the harness, sessions, timeout per session in seconds)
 PROGRAMS = {
-    "ships": (1, 1, 1200),
+    "ships": (1, 1, 1800),  # b26: four more fights (full-cell copies and the vanilla Razorleaf)
     "dock": (2, 1, 900),
     "guard": (3, 2, 1200),
     "soak": (4, 5, 2400),
@@ -141,9 +143,21 @@ def compile_args(cfg: dict, out: Path, imports: list) -> list:
     return [HARNESS_PSC.name, "-f=" + cfg["papyrusFlags"], "-i=" + ";".join(str(i) for i in imports), "-o=" + str(out)]
 
 
-def session_plugins() -> list:
-    """The plugins listed for every session: never the companion (the ships program tests its auto-activation)."""
-    return [PROTO, SHIPS_A, MODE]
+def full_cell(plan: dict | None = None) -> bool:
+    """b26: ships.plan.json "fullCellVariants": true adds the dev-only plugin C (SkTr_Proto_WP015_FullCell.esm)."""
+    plan = plan if plan is not None else json.loads(read_text(SHIPS_PLAN))
+    return plan.get("fullCellVariants") is True and "C" in plan.get("plugins", {})
+
+
+def ship_files(plan: dict | None = None) -> list:
+    """The ship plugins the build writes: A and B, plus C with fullCellVariants."""
+    return [SHIPS_A, SHIPS_B] + ([SHIPS_C] if full_cell(plan) else [])
+
+
+def session_plugins(plan: dict | None = None) -> list:
+    """The plugins listed for every session: never the companion (the ships program tests its auto-activation);
+    b26: plugin C (a plain medium master) with fullCellVariants."""
+    return [PROTO, SHIPS_A] + ([SHIPS_C] if full_cell(plan) else []) + [MODE]
 
 
 def first_bat_line(program: str, start_save: str | None) -> str:
@@ -221,7 +235,7 @@ def cmd_inspect(a) -> int:
 def cmd_build_ships(a) -> int:
     out = guard_write(scratch("out"))
     out.mkdir(parents=True, exist_ok=True)
-    for f in (SHIPS_A, SHIPS_B):
+    for f in (SHIPS_A, SHIPS_B, SHIPS_C):
         if (out / f).exists():
             (out / f).unlink()
     report = EVIDENCE / "build-ships.json"
@@ -229,9 +243,9 @@ def cmd_build_ships(a) -> int:
                                    "--source", a.source), EVIDENCE / "build-ships.txt")
     if report.is_file():
         write_text_lf(report, redact(read_text(report)))
-    ok = rc == 0 and (out / SHIPS_A).is_file() and (out / SHIPS_B).is_file()
+    ok = rc == 0 and all((out / f).is_file() for f in ship_files())
     if ok:
-        for f in (SHIPS_A, SHIPS_B):
+        for f in ship_files():
             record_hash(f, sha256_file(out / f))
     print("BUILD SHIPS %s (evidence\\build-ships.json)" % ("OK" if ok else "FAILED exit %d" % rc))
     return 0 if ok else 1
@@ -287,7 +301,7 @@ def cmd_deploy(a, procs=None) -> int:
     sktr_mo2.require_closed(procs)
     out = scratch("out")
     pex = scratch("pex") / HARNESS_PSC.with_suffix(".pex").name
-    files = [out / PROTO, out / SHIPS_A, out / SHIPS_B]
+    files = [out / PROTO] + [out / f for f in ship_files()]
     for f in files + [pex]:
         if not f.is_file():
             raise SystemExit("ERROR: missing %s (run build-proto, build-ships and compile first)" % f)

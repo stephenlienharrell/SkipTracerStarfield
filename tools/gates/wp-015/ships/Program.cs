@@ -67,6 +67,8 @@ public static class Program
                                 var other = c!["diffVsSource"]?["other"]?.AsArray().Select(x => x!.GetValue<string>()).ToList();
                                 var cap = c["captainDiffVsPilot"]?["other"]?.AsArray().Select(x => x!.GetValue<string>()).ToList();
                                 if (c["diffError"] != null) Console.WriteLine($"COPY {c["key"]} diff_error={c["diffError"]}");
+                                if (c["cellChildren"]?.GetValue<string>() is { } cc && cc != "childless")
+                                    Console.WriteLine($"CELLS {c["key"]} children={cc} refs={c["refs"]} navmeshes={c["navmeshes"]} snap_links={c["snapLinks"]} source_refs={c["sourceRefs"]} dropped_base={c["refsDroppedExternalBase"]} external_cleared={c["externalLinksCleared"]} weapon_slots=[{string.Join(" ", c["weaponSlots"]!.AsArray().Select(x => x!.ToString()))}] slot_refs={c["sourceWeaponSlotRefs"]!.ToJsonString()} part_origin_refs={c["sourcePartOriginRefs"]} file_cells=[{string.Join(" ", c["shipCellLinks"]!.AsArray().Select(l => $"{l!["refs"]}/{l["navmeshes"]}/{l["snapLinks"]}"))}]");
                                 Console.WriteLine($"COPY {c["key"]} pilot={c["pilot"]} diff_other={(other == null ? "?" : other.Count + (other.Count > 0 ? " [" + string.Join(" ", other.Take(12)) + "]" : ""))}"
                                     + (cap == null ? " captain=none" : $" captain_diff_other={cap.Count}{(cap.Count > 0 ? " [" + string.Join(" ", cap.Take(12)) + "]" : "")} dropped_scripts={c["captainDroppedScripts"]!.AsArray().Count}"));
                             }
@@ -425,6 +427,9 @@ public static class Builder
         foreach (var (label, pj) in plan["plugins"]!.AsObject())
         {
             var p = pj!.AsObject();
+            // b26: a plugin that needs a plan option (the dev-only full-cell plugin C: "requires": "fullCellVariants") is
+            // not written at all without it
+            if (p["requires"]?.GetValue<string>() is { } needs && plan[needs]?.GetValue<bool>() != true) continue;
             var file = p["file"]!.GetValue<string>();
             var mod = new StarfieldMod(ModKey.FromFileName(file), Program.Release);
             var ids = new IdAllocator(mod.ModKey, Program.Hex(p["first"]), Program.Hex(p["last"]));
@@ -446,7 +451,16 @@ public static class Builder
                 if (!s!["plugins"]!.AsArray().Any(x => x!.GetValue<string>() == label)) continue;
                 var key = s["key"]!.GetValue<string>();
                 // b24: dev-only test variants (e.g. our copy flown by the vanilla pilot) only with "pilotVariants": true
-                if (s["variant"] != null && plan["pilotVariants"]?.GetValue<bool>() != true) { skipped.Add(key); continue; }
+                // b26: full-cell variants ("variant": "cells") only with "fullCellVariants": true
+                var option = s["variant"]?.GetValue<string>() == "cells" ? "fullCellVariants" : "pilotVariants";
+                if (s["variant"] != null && plan[option]?.GetValue<bool>() != true) { skipped.Add(key); continue; }
+                var children = (s["cells"]?.GetValue<string>() ?? "childless") switch
+                {
+                    "childless" => CellChildren.None,
+                    "full" => CellChildren.All,
+                    "exterior" => CellChildren.ExteriorOnly,
+                    var x => throw new ArgumentException($"E_PLAN: ship {key} cells={x} (childless, full, exterior)"),
+                };
                 var vanillaPilot = s["pilot"]?.GetValue<string>() == "vanilla";
                 var fk = Program.Key(s["source"]!.GetValue<string>());
                 var src = (source == "base" ? game.Base<IGenericBaseFormGetter>(fk) : game.Winner<IGenericBaseFormGetter>(fk))
@@ -461,11 +475,19 @@ public static class Builder
                     // no captain copy: the ship keeps the vanilla pilot link unchanged (pilot variant)
                     CaptainEditorId = vanillaPilot || s["captainEditorId"] == null ? null : s["captainEditorId"]!.GetValue<string>() + "_" + label,
                     CaptainName = s["captainName"]?.GetValue<string>(),
+                    Children = children,
                 }, ids);
                 allResults.Add(res);
                 replaced.Add(src.FormKey);
                 replaced.AddRange(res.Cells.Select(c => c.Source));
                 if (res.CaptainSource != null) replaced.Add(res.CaptainSource.Value);
+                // b26: a kept cell's source children are replaced too (a link left on one is a missed remap)
+                if (res.Children.Count > 0)
+                    foreach (var (cs, _, _) in res.Cells)
+                        if (game.Winner<ICellGetter>(cs) is { } sc)
+                            foreach (var ch in (sc.Temporary ?? Array.Empty<IPlacedGetter>()).Concat(sc.Persistent ?? Array.Empty<IPlacedGetter>()).Select(x => x.FormKey)
+                                .Concat((sc.NavigationMeshes ?? Array.Empty<INavigationMeshGetter>()).Select(x => x.FormKey)))
+                                replaced.Add(ch);
                 sources[key] = (src, res);
                 entries[key] = res.Ship;
                 if (res.Captain != null) entries[key + "Captain"] = res.Captain.Value;
@@ -489,6 +511,17 @@ public static class Builder
                     ["blueprintItems"] = res.BlueprintItems,
                     ["components"] = new JsonArray(res.Components.Select(c => (JsonNode)JsonValue.Create(c)).ToArray()),
                     ["unresolvedCellLinks"] = new JsonArray(res.UnresolvedCellLinks.Select(c => (JsonNode)JsonValue.Create(c.ToString())).ToArray()),
+                    // b26: what the blueprint cells keep (childless by default) and the weapon evidence from the source cells
+                    ["cellChildren"] = s["cells"]?.GetValue<string>() ?? "childless",
+                    ["childRecords"] = res.Children.Count,
+                    ["refsDroppedExternalBase"] = res.RefsDroppedExternalBase,
+                    ["droppedBaseSamples"] = new JsonArray(res.DroppedBaseSamples.Select(x => (JsonNode)JsonValue.Create(x)).ToArray()),
+                    ["externalLinksCleared"] = res.ExternalLinksCleared,
+                    ["externalByPlugin"] = ToJson(res.ExternalByPlugin),
+                    ["externalSamples"] = new JsonArray(res.ExternalSamples.Select(x => (JsonNode)JsonValue.Create(x)).ToArray()),
+                    ["weaponSlots"] = new JsonArray(res.WeaponSlots.Select(x => (JsonNode)JsonValue.Create(x)).ToArray()),
+                    ["sourcePartOriginRefs"] = res.SourcePartOriginRefs,
+                    ["sourceWeaponSlotRefs"] = ToJson(new SortedDictionary<string, int>(res.SourceWeaponSlotRefs.ToDictionary(kv => kv.Key.ToString(), kv => kv.Value))),
                 });
             }
             // FormList contents: plan order; an entry that did not resolve gets the XMarker placeholder (the harness
@@ -526,8 +559,9 @@ public static class Builder
             using var back = StarfieldMod.Create(Program.Release).FromPath(path).WithLoadOrderFromHeaderMasters().WithDataFolder(data).Construct();
             var records = back.EnumerateMajorRecords().ToList();
             var own = records.Count(r => r.FormKey.ModKey == back.ModKey);
-            var mine2 = allResults.SelectMany(r => r.Records).ToList();
+            var mine2 = allResults.SelectMany(r => r.Records.Concat(r.Children)).ToList();
             var stale = allResults.SelectMany(r => ShipCopier.StaleLinks(back, r, replaced)).Distinct().ToList();
+            // b26: the build line reads the counts of the copies' cells from the written file (below)
             // b23: what the written file says about each copy's blueprint cells (the evidence checker reads these):
             // the ship's FLFM links, and for each linked cell whether it is our own record and how many children it has.
             var backCells = back.Cells.SelectMany(b => b.SubBlocks).SelectMany(sb => sb.Cells).ToDictionary(c => c.FormKey);
@@ -577,6 +611,9 @@ public static class Builder
                 ["label"] = label,
                 ["file"] = file,
                 ["blueprint"] = blueprint,
+                ["devOnly"] = p["devOnly"]?.GetValue<bool>() ?? false,
+                ["first"] = p["first"]!.GetValue<string>(),
+                ["last"] = p["last"]!.GetValue<string>(),
                 ["records"] = records.Count,
                 ["own"] = own,
                 ["idsUsed"] = ids.Used,

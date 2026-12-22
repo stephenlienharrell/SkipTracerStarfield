@@ -47,6 +47,12 @@ public sealed class IdAllocator
     }
 }
 
+/// <summary>b26: what a copied blueprint cell keeps. None is the default copier (childless cell records, the WP-016
+/// design); All keeps every placed ref, navmesh and snap link of both cells under new FormIDs; ExteriorOnly keeps them
+/// only in the exterior cell (the ship's modules and weapons; the interior cell stays childless). Dev-only test variants
+/// (ships.plan.json fullCellVariants): a whole Camulus needs about 11,150 IDs, so they live in their own plugin.</summary>
+public enum CellChildren { None, All, ExteriorOnly }
+
 public sealed class CopyRequest
 {
     public required IGenericBaseFormGetter Source { get; init; }
@@ -58,6 +64,8 @@ public sealed class CopyRequest
     public Func<FormKey, INpcGetter?> NpcSource { get; init; } = _ => null;
     public string? CaptainEditorId { get; init; }
     public string? CaptainName { get; init; }
+    /// <summary>b26: keep the blueprint cells' children (default None: childless cells, unchanged).</summary>
+    public CellChildren Children { get; init; } = CellChildren.None;
 }
 
 public sealed class CopyResult
@@ -81,6 +89,21 @@ public sealed class CopyResult
     /// <summary>Links of the ship's cell links that did not resolve (kept as they are).</summary>
     public List<FormKey> UnresolvedCellLinks { get; } = new();
     public List<FormKey> Records { get; } = new();
+    /// <summary>b26: the children (refs, navmeshes) copied with a kept cell, under new FormIDs.</summary>
+    public List<FormKey> Children { get; } = new();
+    /// <summary>b26: source refs left out because their base record lives outside the allowed masters.</summary>
+    public int RefsDroppedExternalBase { get; set; }
+    public List<string> DroppedBaseSamples { get; } = new();
+    /// <summary>b26: links of the kept children that still pointed outside our plugin and the allowed masters after the
+    /// remap (a record of BlueprintShips-Starfield.esm not copied, or a child of a cell kept childless): cleared.</summary>
+    public int ExternalLinksCleared { get; set; }
+    public SortedDictionary<string, int> ExternalByPlugin { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public List<string> ExternalSamples { get; } = new();
+    /// <summary>b26 evidence for the weapon hypothesis: the ship's weapon-binding slots (blueprint part IDs) and, in the
+    /// SOURCE cells, how many placed refs carry a Blueprint Part Origin (XBPO) and how many of them name each slot.</summary>
+    public List<int> WeaponSlots { get; } = new();
+    public int SourcePartOriginRefs { get; set; }
+    public SortedDictionary<int, int> SourceWeaponSlotRefs { get; } = new();
 }
 
 public static class ShipCopier
@@ -96,8 +119,10 @@ public static class ShipCopier
         var res = new CopyResult { Ship = ship.FormKey };
         res.Records.Add(ship.FormKey);
 
+        var kept = new List<Cell>();
         foreach (var c in ship.Components)
         {
+            if (c is SpaceshipWeaponBindingsComponent wb) res.WeaponSlots.AddRange(new[] { wb.Slot1, wb.Slot2, wb.Slot3 }.Where(x => x >= 0));
             res.Components.Add(c.GetType().Name);
             if (c is BlueprintComponent bp) res.BlueprintItems += bp.Items?.Count ?? 0;
             if (c is FullNameComponent fn && req.Name != null) fn.Name = req.Name;
@@ -121,6 +146,21 @@ public static class ShipCopier
             res.SourceRefs += (src.Temporary?.Count ?? 0) + (src.Persistent?.Count ?? 0);
             res.SourceNavmeshes += src.NavigationMeshes?.Count ?? 0;
             res.SourceSnapLinks += src.ShipBlueprintSnapLinks?.Count ?? 0;
+            foreach (var po in (src.Temporary ?? Array.Empty<IPlacedGetter>()).Concat(src.Persistent ?? Array.Empty<IPlacedGetter>()).OfType<IPlacedObjectGetter>())
+            {
+                if (po.BlueprintPartOrigin is not uint part) continue;
+                res.SourcePartOriginRefs++;
+                if (res.WeaponSlots.Contains((int)part)) res.SourceWeaponSlotRefs[(int)part] = res.SourceWeaponSlotRefs.TryGetValue((int)part, out var n) ? n + 1 : 1;
+            }
+            if (req.Children == CellChildren.All || (req.Children == CellChildren.ExteriorOnly && KindOf(src) == "Exterior"))
+            {
+                // b26 (dev-only): keep the children, each under a new FormID from the plugin's own (big) block
+                KeepChildren(src, cell, map, ids, res);
+                kept.Add(cell);
+                res.Cells.Add((src.FormKey, cell.FormKey, KindOf(src)));
+                AddInteriorCell(target, cell);
+                continue;
+            }
             // childless: the record only (WP-016 OwnBlueprintCells, PROVEN to spawn on bor b22)
             cell.Temporary.Clear();
             cell.Persistent.Clear();
@@ -157,9 +197,80 @@ public static class ShipCopier
         }
 
         // Remap every link among the copies (the ship's cell links to the cell copies, its pilot to our captain).
-        foreach (var rec in target.EnumerateMajorRecords().Where(r => res.Records.Contains(r.FormKey)))
+        var mine = res.Records.Concat(res.Children).ToHashSet();
+        foreach (var rec in target.EnumerateMajorRecords().Where(r => mine.Contains(r.FormKey)))
             rec.RemapLinks(map);
+        // b26: what a kept cell (and its children) still links outside our plugin and the allowed masters is cleared and
+        // counted: a record of the blueprint plugin we did not copy, or a child of a cell that stayed childless
+        foreach (var cell in kept) ClearExternal(target.ModKey, cell, res);
         return res;
+    }
+
+    /// <summary>b26: copies the source cell's refs (Temporary, Persistent) and navmeshes into the cell copy, each under a
+    /// new FormID (map: source child -> copy, so the final remap rewires ref-to-ref, snap and navmesh door links); snap
+    /// links stay on the cell (the Duplicate kept them) and are remapped with it. A ref whose base lives outside the
+    /// allowed masters (it could not load without that master) is left out and counted.</summary>
+    static void KeepChildren(ICellGetter src, Cell cell, Dictionary<FormKey, FormKey> map, IdAllocator ids, CopyResult res)
+    {
+        cell.Temporary.Clear();
+        cell.Persistent.Clear();
+        cell.NavigationMeshes.Clear();
+        void Refs(IReadOnlyList<IPlacedGetter>? from, IList<IPlaced> to)
+        {
+            foreach (var p in from ?? Array.Empty<IPlacedGetter>())
+            {
+                var b = p is IPlacedObjectGetter po ? po.Base.FormKeyNullable : p is IPlacedNpcGetter pn ? pn.Base.FormKeyNullable : null;
+                if (b is { } bk && !bk.IsNull && !AllowedMasters.Contains(bk.ModKey))
+                {
+                    res.RefsDroppedExternalBase++;
+                    if (res.DroppedBaseSamples.Count < 20) res.DroppedBaseSamples.Add($"{p.FormKey} base {bk}");
+                    continue;
+                }
+                var copy = (IPlaced)((IMajorRecordGetter)p).Duplicate(ids.Next());
+                map[p.FormKey] = copy.FormKey;
+                res.Children.Add(copy.FormKey);
+                to.Add(copy);
+                res.RefsCopied++;
+            }
+        }
+        Refs(src.Temporary, cell.Temporary);
+        Refs(src.Persistent, cell.Persistent);
+        foreach (var n in src.NavigationMeshes ?? Array.Empty<INavigationMeshGetter>())
+        {
+            var copy = (NavigationMesh)((IMajorRecordGetter)n).Duplicate(ids.Next());
+            map[n.FormKey] = copy.FormKey;
+            res.Children.Add(copy.FormKey);
+            cell.NavigationMeshes.Add(copy);
+            res.NavmeshesCopied++;
+        }
+        res.SnapLinks += cell.ShipBlueprintSnapLinks?.Count ?? 0;
+    }
+
+    static void ClearExternal(ModKey own, Cell cell, CopyResult res)
+    {
+        var outside = new Dictionary<FormKey, FormKey>();
+        void Visit(IMajorRecordGetter rec)
+        {
+            foreach (var l in rec.EnumerateFormLinks())
+            {
+                var k = l.FormKey;
+                if (k.IsNull || k.ModKey == own || AllowedMasters.Contains(k.ModKey)) continue;
+                outside[k] = FormKey.Null;
+                res.ExternalLinksCleared++;
+                var pk = k.ModKey.FileName.String;
+                res.ExternalByPlugin[pk] = res.ExternalByPlugin.TryGetValue(pk, out var n) ? n + 1 : 1;
+                if (res.ExternalSamples.Count < 20) res.ExternalSamples.Add($"{rec.FormKey} -> {k}");
+            }
+        }
+        foreach (var p in cell.Temporary.Concat(cell.Persistent)) Visit(p);
+        foreach (var n in cell.NavigationMeshes) Visit(n);
+        var self = (Cell)cell.DeepCopy();
+        self.Temporary.Clear(); self.Persistent.Clear(); self.NavigationMeshes.Clear();
+        Visit(self);
+        if (outside.Count == 0) return;
+        cell.RemapLinks(outside);
+        foreach (var p in cell.Temporary.Concat(cell.Persistent)) p.RemapLinks(outside);
+        foreach (var n in cell.NavigationMeshes) n.RemapLinks(outside);
     }
 
     static string KindOf(ICellGetter cell)
@@ -217,7 +328,7 @@ public static class ShipCopier
     public static List<string> StaleLinks(IModGetter mod, CopyResult res, IEnumerable<FormKey> replaced)
     {
         var old = replaced.ToHashSet();
-        var mine = res.Records.ToHashSet();
+        var mine = res.Records.Concat(res.Children).ToHashSet();
         var bad = new List<string>();
         foreach (var rec in mod.EnumerateMajorRecords().Where(r => mine.Contains(r.FormKey)))
             foreach (var l in rec.EnumerateFormLinks())

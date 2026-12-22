@@ -3,6 +3,8 @@
  "note": "WP-015 dev-only ship test plugins (leaf-wp-015.2/.3), written on bor by tools/gates/wp-015/ships (SkTrShips015) from the game files (read-only). Never shipped, never in the committed load order (MASTER-PLAN 1.1 rule 4). FormIDs only from the WP-015 block 001000-0011FF: the generator-built harness plugin SkTr_Proto_WP015.esm takes 001000-0010FF, plugin A 001100-00117F, plugin B 001180-0011EF, the mode plugin 0011F0. Vanilla FormKeys (never from memory): 054511 Camulus GBFM and 02CC6C Razorleaf GBFM (research/xedit-lookups/README.md sections 2-3, SF1Edit read); every other vanilla form is looked up by EditorID on bor (resolve) and recorded in the build report. The harness reads plugin A's first FormList by index: keep formListItems[0] in step with SkTr_Proto015_Harness.psc (tools/gates/wp-015/check-harness.mjs checks it).",
  "pilotVariants": true,
  "pilotVariantsNote": "b24 (bor): our copies fly but do 0 damage in the 60 s fight while the vanilla Camulus with its vanilla pilot kills the target in 7 s, and the game keeps each ship's own pilot at runtime. With pilotVariants true the tool also writes the ships with \"variant\" into plugin A: camulusVanillaPilot is our Camulus copy (own childless blueprint cells, as camulus) whose pilot link still names the vanilla pilot 054512 (no captain copy), so copy_a against pilot_vanilla isolates the pilot. False skips them (their FormList entries become the XMarker placeholder, listed under skipped). Dev-only; never in SkipTracer.esm.",
+ "fullCellVariants": true,
+ "fullCellVariantsNote": "b26 (bor b25: our Camulus copy does 0 damage even with the vanilla pilot, verdict ship_record; the copies own CHILDLESS blueprint cells while the vanilla cells hold the ship's placed module refs). With fullCellVariants true the tool also writes the dev-only plugin C (SkTr_Proto_WP015_FullCell.esm, its own block 002000-00FFFF, never the shipping plugin's ranges) with three copies flown by the vanilla pilot: camulusFullCell and cutterFullCell keep every ref, navmesh and snap link of both blueprint cells (new FormIDs, every internal link remapped; a link to a blueprint-plugin record that is not copied is cleared and counted), cutterExteriorCell keeps only the exterior cell's children (the modules and weapons; interior childless). False writes no plugin C. Dev-only; never in SkipTracer.esm.",
  "block": {
   "first": "001000",
   "last": "0011FF"
@@ -71,6 +73,25 @@
      "cutterCaptain"
     ]
    ]
+  },
+  "C": {
+   "file": "SkTr_Proto_WP015_FullCell.esm",
+   "first": "002000",
+   "last": "00FFFF",
+   "devOnly": true,
+   "requires": "fullCellVariants",
+   "blueprint": false,
+   "note": "b26 dev-only throwaway test plugin: its own block (a medium master allows IDs up to 00FFFF; the full Camulus needs about 11,150, the Razorleaf about 1,900 and its exterior-only copy about 1,010). The harness reads its FormList at 002000.",
+   "formLists": [
+    "SkTr_Proto015_Forms_C"
+   ],
+   "formListItems": [
+    [
+     "camulusFullCell",
+     "cutterFullCell",
+     "cutterExteriorCell"
+    ]
+   ]
   }
  },
  "mode": {
@@ -112,6 +133,42 @@
    "name": "Proto Camulus Vanilla Pilot",
    "plugins": [
     "A"
+   ]
+  },
+  {
+   "key": "camulusFullCell",
+   "variant": "cells",
+   "cells": "full",
+   "pilot": "vanilla",
+   "source": "054511:Starfield.esm",
+   "editorId": "SkTr_Proto015_CamulusFullCell",
+   "name": "Proto Camulus Full Cells",
+   "plugins": [
+    "C"
+   ]
+  },
+  {
+   "key": "cutterFullCell",
+   "variant": "cells",
+   "cells": "full",
+   "pilot": "vanilla",
+   "source": "02CC6C:Starfield.esm",
+   "editorId": "SkTr_Proto015_CutterFullCell",
+   "name": "Proto Razorleaf Full Cells",
+   "plugins": [
+    "C"
+   ]
+  },
+  {
+   "key": "cutterExteriorCell",
+   "variant": "cells",
+   "cells": "exterior",
+   "pilot": "vanilla",
+   "source": "02CC6C:Starfield.esm",
+   "editorId": "SkTr_Proto015_CutterExteriorCell",
+   "name": "Proto Razorleaf Exterior Cell",
+   "plugins": [
+    "C"
    ]
   }
  ],

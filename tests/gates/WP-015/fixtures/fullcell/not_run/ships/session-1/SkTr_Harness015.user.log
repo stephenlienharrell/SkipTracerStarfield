@@ -1,0 +1,14 @@
+[12:00:07] SkTr_Harness015 log opened (PC-64)
+[12:00:14] SKTR|H015|START when=start session=1
+[12:00:21] SKTR|H015|ready|p3d=yes waited=3.000000
+[12:00:28] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=1 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
+[12:00:35] SKTR|H015|space|ok=yes how=debug_go_to_space waited=6.000000 ship=FF000D2A aboard=yes sit=3
+[12:00:42] SKTR|H015|fight|tag=vanilla_camulus ran=yes seconds=8.000000 combat=yes target_hull_start=469.000000 target_hull_end=0.000000 target_dead=yes moved=900.000000 pilot=FF0202CC pilotbase=00054512 captain=None captain_ours=no
+[12:00:49] SKTR|H015|fight|tag=copy_a ran=yes seconds=60.000000 combat=no target_hull_start=469.000000 target_hull_end=469.000000 target_dead=no moved=900.000000 pilot=FF0202CC pilotbase=FD091106 captain=FD091106 captain_ours=yes
+[12:00:56] SKTR|H015|fight|tag=cutter_a ran=yes seconds=60.000000 combat=no target_hull_start=469.000000 target_hull_end=469.000000 target_dead=no moved=900.000000 pilot=FF0202CC pilotbase=FD09110A captain=None captain_ours=no
+[12:01:03] SKTR|H015|fight|tag=pilot_vanilla ran=yes seconds=60.000000 combat=no target_hull_start=469.000000 target_hull_end=469.000000 target_dead=no moved=900.000000 pilot=FF0202CC pilotbase=00054512 captain=00054512 captain_ours=yes
+[12:01:10] SKTR|H015|fight|tag=vanilla_cutter ran=yes seconds=8.000000 combat=yes target_hull_start=469.000000 target_hull_end=0.000000 target_dead=yes moved=900.000000 pilot=FF0202CC pilotbase=0002CC6D captain=0002CC6D captain_ours=yes
+[12:01:17] SKTR|H015|fight|tag=camulus_full ran=no
+[12:01:24] SKTR|H015|fight|tag=cutter_full ran=no
+[12:01:31] SKTR|H015|fight|tag=cutter_exterior ran=no
+[12:01:38] SKTR|DONE|H015|program=ships session=1 next=end

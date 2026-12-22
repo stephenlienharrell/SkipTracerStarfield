@@ -7,12 +7,13 @@
 //   tests/gates/WP-015/fixtures/incomplete/  sessions cut short (no DONE, missing sessions): no answer at all
 //   tests/gates/WP-015/fixtures/badbuild/    the windowless bor steps gone wrong (controls of check-bor-evidence.mjs)
 //   tests/gates/WP-015/fixtures/pilot/<case>/ b24: ships logs for the fight controls (decide.mjs fightControls)
+//   tests/gates/WP-015/fixtures/fullcell/<case>/ b26: ships logs for the full-cell controls (decide.mjs fullCellControls)
 // The fixtures are generated, committed and checked for freshness: node tools/gates/wp-015/fixtures.mjs --check
-// prints FIXTURES FRESH trees=5 files=<n>; without --check it rewrites them.
+// prints FIXTURES FRESH trees=6 files=<n>; without --check it rewrites them.
 import fs from "node:fs";
 import path from "node:path";
 import { FIXTURES, USER_LOG, rel } from "./lib.mjs";
-import { PILOT_CASES } from "./decide.mjs";
+import { PILOT_CASES, FULL_CELL_CASES } from "./decide.mjs";
 
 const F = (x) => Number(x).toFixed(6);
 const files = new Map();
@@ -75,6 +76,34 @@ function variantOf(file, first) {
     pilot: "0055E3:Starfield.esm", diffVsSource: { expected: ["Components[17 FullNameComponent].Name"], other: [] } };
 }
 
+// b26: plugin C (ships.plan.json fullCellVariants): the dev-only full-cell copies, flown by the vanilla pilots, in their own
+// block 002000-00FFFF; the written cells keep their children (the exterior-only copy: the exterior cell only)
+function fullCellPlugin() {
+  let id = 0x2001;
+  const file = "SkTr_Proto_WP015_FullCell.esm";
+  const hex = () => (id++).toString(16).toUpperCase().padStart(6, "0") + ":" + file;
+  const copy = (key, src, children, pilot) => {
+    const ship = hex();
+    const n = { refs: src === "camulus" ? [4410, 6732] : [891, 1007], nav: [1, 0], snap: src === "camulus" ? [0, 638] : [0, 30] };
+    const keep = (i) => children === "full" || i === 1;
+    const cells = SOURCE[src].cells.map((c, i) => ({ source: `${c}:BlueprintShips-Starfield.esm`, copy: hex(), kind: i ? "Exterior" : "Interior" }));
+    const links = cells.map((x, i) => ({ formKey: x.copy, own: true, inFile: true, refs: keep(i) ? n.refs[i] : 0, navmeshes: keep(i) ? n.nav[i] : 0, snapLinks: keep(i) ? n.snap[i] : 0 }));
+    const refs = links.reduce((a, l) => a + l.refs, 0), nav = links.reduce((a, l) => a + l.navmeshes, 0);
+    id += refs + nav;
+    return { key, variant: "cells", cellChildren: children, source: SOURCE[src].src, sourceVersion: "winner", ship, captain: null, captainSource: null, cells,
+      refs, navmeshes: nav, snapLinks: links.reduce((a, l) => a + l.snapLinks, 0), sourceRefs: SOURCE[src].refs, sourceNavmeshes: 1, sourceSnapLinks: 40,
+      cellLinksCleared: [], blueprintItems: 60, components: ["BlueprintComponent", "FormLinkDataComponent"], unresolvedCellLinks: [],
+      childRecords: refs + nav, refsDroppedExternalBase: 0, droppedBaseSamples: [], externalLinksCleared: 0, externalByPlugin: {}, externalSamples: [],
+      weaponSlots: [149, 143, 153], sourcePartOriginRefs: 120, sourceWeaponSlotRefs: { 143: 1, 149: 1, 153: 1 },
+      shipCellLinks: links, pilot, diffVsSource: { expected: ["Components[17 FullNameComponent].Name"], other: [] } };
+  };
+  const copies = [copy("camulusFullCell", "camulus", "full", "0055E3:Starfield.esm"), copy("cutterFullCell", "cutter", "full", "02CC6D:Starfield.esm"),
+    copy("cutterExteriorCell", "cutter", "exterior", "02CC6D:Starfield.esm")];
+  const recs = copies.reduce((a, c) => a + 3 + c.childRecords, 1);
+  return { label: "C", file, blueprint: false, devOnly: true, first: "002000", last: "00FFFF", records: recs, own: recs, idsUsed: recs, masters: ["Starfield.esm"],
+    headerFlags: "0x401", linkOrigins: { "Starfield.esm": 30000 }, staleLinks: [], formLists: [], unresolved: [], skipped: [], copies, sha256: "c".repeat(64) };
+}
+
 function buildReport(bad) {
   const plugin = (label, file, masters, extra = {}) => ({ label, file, blueprint: label === "B", records: label === "A" ? 11 : 9, own: label === "A" ? 11 : 9,
     idsUsed: label === "A" ? 14 : 9, masters,
@@ -90,7 +119,7 @@ function buildReport(bad) {
     plugins: bad
       ? [plugin("A", "SkTr_Proto_WP015_Ships.esm", ["Starfield.esm", "BlueprintShips-Starfield.esm"], { staleLinks: ["CELL 0426CDF7:BlueprintShips-Starfield.esm"] }),
         plugin("B", "BlueprintShips-SkTr_Proto_WP015.esm", ["Starfield.esm", "BlueprintShips-Starfield.esm"], { own: 40 })]
-      : [plugin("A", "SkTr_Proto_WP015_Ships.esm", ["Starfield.esm"]), plugin("B", "BlueprintShips-SkTr_Proto_WP015.esm", ["Starfield.esm"])] };
+      : [plugin("A", "SkTr_Proto_WP015_Ships.esm", ["Starfield.esm"]), plugin("B", "BlueprintShips-SkTr_Proto_WP015.esm", ["Starfield.esm"]), fullCellPlugin()] };
 }
 
 function ships(tree, bad, cut) {
@@ -276,8 +305,8 @@ function tree(name, bad, cut) {
   if (name === "good") {
     put(name, "inspect.json", inspectReport());
     put(name, "inspect.txt", "COMMAND=dotnet run\nINSPECT OK ships=2 resolved=8 travel=5 landing=4\nEXIT=0\n");
-    put(name, "build-ships.txt", "COMMAND=dotnet run\nBUILD SHIPS OK plugins=2 source=winner\nEXIT=0\n");
-    put(name, "plugins.sha256", `${"a".repeat(64)}  SkTr_Proto_WP015_Ships.esm\n${"b".repeat(64)}  BlueprintShips-SkTr_Proto_WP015.esm\n`);
+    put(name, "build-ships.txt", "COMMAND=dotnet run\nBUILD SHIPS OK plugins=3 source=winner\nEXIT=0\n");
+    put(name, "plugins.sha256", `${"a".repeat(64)}  SkTr_Proto_WP015_Ships.esm\n${"b".repeat(64)}  BlueprintShips-SkTr_Proto_WP015.esm\n${"c".repeat(64)}  SkTr_Proto_WP015_FullCell.esm\n`);
   }
   ships(name, bad, cut); dock(name, bad, cut); guard(name, bad, cut);
   soakLike(name, "soak", bad, cut); soakLike(name, "control", false, cut);
@@ -320,6 +349,36 @@ function pilotCase(name) {
 }
 for (const c of Object.keys(PILOT_CASES)) pilotCase(c);
 
+// b26: the full-cell controls (decide.mjs fullCellControls), one ships log per case under fullcell/<case>/:
+//   cells        both full-cell copies kill the target, their childless copies do nothing (exterior-only hurts too)
+//   not_cells    the full-cell copies do no damage while both vanilla controls do
+//   combat_only  as not_cells, but every copy reports combat=yes (the control: combat alone is no damage)
+//   folded       cells as the game folds it (FIGHT topic, capitalised tags and words)
+//   not_run      plugin C missing: the full-cell fights ran=no
+//   wrong_pilot  cells, but the full-cell fights flew another pilot (captain_ours=no)
+function fullCellCase(name) {
+  clock = 0;
+  const log = new Log(); boot(log, "start", 1, 1); space(log);
+  const fight = (tag, hurt, ours, pilot) => log.l(`fight|tag=${tag} ran=yes seconds=${F(hurt ? 8 : 60)} combat=${name === "combat_only" || hurt ? "yes" : "no"} target_hull_start=${F(469)} target_hull_end=${F(hurt ? 0 : 469)} target_dead=${hurt ? "yes" : "no"} moved=${F(900)} pilot=FF0202CC pilotbase=${pilot} captain=${ours ? pilot : "None"} captain_ours=${ours ? "yes" : "no"}`);
+  const cells = ["cells", "folded", "wrong_pilot"].includes(name);
+  fight("vanilla_camulus", true, false, "00054512");
+  fight("copy_a", false, true, "FD091106");
+  fight("cutter_a", false, false, "FD09110A");
+  fight("pilot_vanilla", false, true, "00054512");
+  fight("vanilla_cutter", true, true, "0002CC6D");
+  if (name === "not_run") for (const t of ["camulus_full", "cutter_full", "cutter_exterior"]) log.l(`fight|tag=${t} ran=no`);
+  else {
+    fight("camulus_full", cells, name !== "wrong_pilot", name === "wrong_pilot" ? "FD091106" : "00054512");
+    fight("cutter_full", cells, name !== "wrong_pilot", name === "wrong_pilot" ? "FD09110A" : "0002CC6D");
+    fight("cutter_exterior", cells, name !== "wrong_pilot", "0002CC6D");
+  }
+  log.done("ships", 1, "end");
+  let text = log.text();
+  if (name === "folded") text = text.replace(/\|fight\|/g, "|FIGHT|").replace(/=([a-z][a-z0-9_]*)(?=\s|$)/gm, (m, v) => "=" + v[0].toUpperCase() + v.slice(1));
+  put(`fullcell/${name}`, `ships/session-1/${USER_LOG}`, text);
+}
+for (const c of Object.keys(FULL_CELL_CASES)) fullCellCase(c);
+
 tree("good", false, false);
 tree("bad", true, false);
 tree("incomplete", false, true);
@@ -334,7 +393,7 @@ for (const [rp, content] of files) {
 if (check) {
   const want = new Set([...files.keys()].map((k) => path.join(FIXTURES, k)));
   const walk = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]) : [];
-  for (const t of ["good", "bad", "incomplete", "badbuild", "pilot"]) for (const f of walk(path.join(FIXTURES, t))) if (!want.has(f)) stale.push(rel(f) + " (extra)");
+  for (const t of ["good", "bad", "incomplete", "badbuild", "pilot", "fullcell"]) for (const f of walk(path.join(FIXTURES, t))) if (!want.has(f)) stale.push(rel(f) + " (extra)");
   if (stale.length) { for (const s of stale.slice(0, 20)) console.error("FAIL stale " + s); process.exit(1); }
-  console.log(`FIXTURES FRESH trees=5 files=${files.size}`);
-} else console.log(`FIXTURES WRITTEN trees=5 files=${files.size}`);
+  console.log(`FIXTURES FRESH trees=6 files=${files.size}`);
+} else console.log(`FIXTURES WRITTEN trees=6 files=${files.size}`);

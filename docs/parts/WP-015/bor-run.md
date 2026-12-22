@@ -55,7 +55,7 @@ Both print `LEDGER LINT OK manual=0`. Gates: B0, C0
 node tools\gates\wp-015\run-dotnet-tests.mjs
 node tools\gates\wp-015\run-dotnet-tests.mjs --mutant
 ```
-`DOTNET SHIPS TESTS PASSED facts=12`, then `DOTNET SHIPS MUTANT FLAGGED failed=CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks`. If `dotnet`
+`DOTNET SHIPS TESTS PASSED facts=15`, then `DOTNET SHIPS MUTANT FLAGGED failed=CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks,FullCellCopyKeepsEveryChildUnderNewKeysAndRemapsInnerLinks also=...`. If `dotnet`
 is not on PATH, run `set DOTNET_ROOT=E:\SkipTracerDev\Tools\dotnet` first (the node script reads it; nothing else
 needs it). Gates: B1, B1c
 
@@ -78,7 +78,7 @@ BlueprintShips-Starfield.esm), and under `winnerVersion` its components and blue
 .venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py build-ships
 node tools\gates\wp-015\check-bor-evidence.mjs --build-ships
 ```
-`BUILD SHIPS OK`, then `SHIPS BUILD EVIDENCE OK plugins=2 masters=<list>`. Expected masters: `Starfield.esm` (maybe
+`BUILD SHIPS OK`, then `SHIPS BUILD EVIDENCE OK plugins=2 masters=<list>` (b26: `plugins=3` while `fullCellVariants` is true, see B1c). Expected masters: `Starfield.esm` (maybe
 `+SFBGS003.esm`). Each copy in `evidence\build-ships.json` lists its two cell copies (`cells`), `refs=0 navmeshes=0
 snapLinks=0`, what the vanilla cells held (`sourceRefs`, about 11,000 for the Camulus and 1,900 for the Razorleaf),
 any cleared cell link (`cellLinksCleared`, WP-016 found the location) and `shipCellLinks` read back from the written
@@ -170,7 +170,7 @@ Expected: `BUILD SHIPS OK (evidence\build-ships.json)`; in build-ships.txt
 BlueprintShips-SkTr_Proto_WP015.esm records=9 masters=["Starfield.esm"] stale=0`, one `COPY` line per copy:
 `COPY camulus pilot=001106:SkTr_Proto_WP015_Ships.esm diff_other=<n> captain_diff_other=<n> dropped_scripts=<n>` and
 `COPY camulusVanillaPilot pilot=054512:Starfield.esm diff_other=<n> captain=none`, then
-`BUILD SHIPS OK plugins=2 source=winner`. `diff_other=0` means the written copy equals the vanilla record apart from
+`BUILD SHIPS OK plugins=2 source=winner` (3 with b26 `fullCellVariants`). `diff_other=0` means the written copy equals the vanilla record apart from
 its name (the cloud tests show that for the synthetic ship); any field listed in brackets is a real difference: report
 it (a `COPY <key> diff_error=...` line means the comparison failed, the build still counts). Then
 `SHIPS BUILD EVIDENCE OK plugins=2 masters=Starfield.esm`, `COMPILE OK`, `COMPILE EVIDENCE OK`,
@@ -180,6 +180,68 @@ The log line to read is `SKTR|H015|fight|tag=pilot_vanilla ran=yes ... pilotbase
 `fight controls verdict=<v>`: `captain` (the copy fights with the vanilla pilot, so our captain is the cause),
 `ship_record` (no damage with the vanilla pilot either while the vanilla Camulus kills: the copied ship is the cause),
 `not_run` (a fight is missing or flew the wrong pilot), `copies_fight` or `unclear`. The g04 answer itself may stay No.
+
+### B1c full-cell copy run (b26; PC free, about 30 min: build 10-15 min windowless, then one ships session about 12 min)
+
+b25 proved the copied ship record is why our copies do no damage (`fight controls verdict=ship_record`): our Camulus
+copy flown by the vanilla pilot stays in combat for 60 s and does 0 damage, the vanilla Camulus kills the same target in
+6 s. The record diff is clean; what differs is that our copies own **childless** blueprint cells, while the vanilla
+cells hold the ship's placed module refs (Camulus 4410 + 6732, Razorleaf 891 + 1007; b25 also shows our Razorleaf
+copies with `doors=0 ramps=0` where the vanilla one has 1 and 1, and doors and ramps are refs in those cells). With
+`ships.plan.json` `"fullCellVariants": true` the ship tool now also writes the dev-only plugin C
+`SkTr_Proto_WP015_FullCell.esm` (its own block 002000-00FFFF, never the shipping ranges) with three copies flown by the
+vanilla pilot of their base: `camulusFullCell` and `cutterFullCell` keep every ref, navmesh and snap link of both
+cells (new FormIDs, every internal link remapped; a link to a blueprint-plugin record that is not copied is cleared and
+counted), `cutterExteriorCell` keeps only the exterior cell's children. The ships session describes them and fights
+`vanilla_cutter` (the control of the Razorleaf base), `camulus_full`, `cutter_full` and `cutter_exterior` against the
+same vanilla Razorleaf after the b25 fights. Plugin C is enabled for every session while the option is on; A and B
+are unchanged. Build, compile and deploy are windowless (MO2 closed for deploy); only `run` needs the PC free.
+```
+git fetch origin
+git checkout wp-015-ships
+git pull --ff-only
+node tools\gates\wp-015\run-dotnet-tests.mjs
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py build-ships
+type tests\gates\WP-015\evidence\build-ships.txt
+node tools\gates\wp-015\check-bor-evidence.mjs --build-ships
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py build-proto
+node tools\gates\wp-015\check-plugins.mjs --dir E:\SkipTracerDev\scratch\WP015\out --only proto,A,B,C
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py compile
+node tools\gates\wp-015\check-bor-evidence.mjs --compile
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py deploy
+node tools\gates\wp-015\check-bor-evidence.mjs --deploy
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program ships
+node tools\gates\wp-015\check-bor-evidence.mjs --sessions ships
+node tools\gates\wp-015\check-session.mjs --question g04
+```
+Expected: `DOTNET SHIPS TESTS PASSED facts=15`; `BUILD SHIPS OK (evidence\build-ships.json)`; in build-ships.txt the A
+and B lines as in B1b (A still says `stale=1`: the pilot variant's deliberate vanilla-pilot link, which g04 now allows
+by name), then `PLUGIN SkTr_Proto_WP015_FullCell.esm records=<about 14,000> masters=["Starfield.esm"] stale=0`, three
+`COPY` lines whose pilot is `054512:Starfield.esm` (Camulus) or `02CC6D:Starfield.esm` (Razorleaf) with `captain=none`,
+and three `CELLS` lines:
+`CELLS camulusFullCell children=full refs=<up to 11142> navmeshes=1 snap_links=638 ...`,
+`CELLS cutterFullCell children=full refs=<up to 1898> navmeshes=1 snap_links=30 ...`,
+`CELLS cutterExteriorCell children=exterior refs=<up to 1007> navmeshes=0 snap_links=30 ...`, each ending
+`file_cells=[<interior refs/navmeshes/snaps> <exterior ...>]` read back from the written file (the exterior-only copy
+`0/0/0` first). `dropped_base=<n>` counts refs whose base lives in BlueprintShips-Starfield.esm (left out),
+`external_cleared=<n>` links to blueprint-plugin records that were not copied (cleared); `weapon_slots=[...]` are the
+ship's weapon-binding part IDs and `slot_refs={...}` how many source refs carry each as their Blueprint Part Origin
+(XBPO): non-zero numbers there support the hypothesis that the weapons are those refs. Report all three lines. Then
+`BUILD SHIPS OK plugins=3 source=winner`, `SHIPS BUILD EVIDENCE OK plugins=3 masters=Starfield.esm`,
+`BUILD PROTO OK ...`, `PLUGINS OK files=4 masters=Starfield.esm blueprintMaster=no`, `COMPILE OK`,
+`COMPILE EVIDENCE OK`, `DEPLOY OK SkTr-Proto-WP015`, `DEPLOY EVIDENCE OK`, `RUN DONE ships sessions=1`,
+`SESSIONS OK ships sessions=1`. If the tool stops with `E_BLOCK_FULL` or any `E_` error, report it and stop (do not
+edit the plan). In the user log: `SKTR|H015|formsc|c=<id> c_count=3`, `ship|tag=camulus_full ...`,
+`ship|tag=cutter_full ... doors=<n> ramps=<n>` (compare with `vanilla_cutter`), and `fight|tag=` lines for
+`vanilla_cutter`, `camulus_full`, `cutter_full`, `cutter_exterior`. A spawn that never returns ends as `RUN STOPPED`
+or a watchdog kill: report it with `evidence\ships\session-1\` (the last line names the step).
+check-session prints `fight controls verdict=ship_record` (as b25) and the new note
+`full cell verdict=<v> camulus=<c> cutter=<c> exterior=<e>`: `cells` (a full-cell copy damages the target while its
+childless copy does not: the blueprint cells' children give the ship its weapons), `not_cells` (the full-cell copies
+do no damage while the vanilla controls do), `full_fights`, `not_run` (plugin C missing, or a fight flew another pilot)
+or `unclear`; `exterior=hurts|no_damage|not_run` says whether the exterior cell's children alone are enough.
+b26: g04 now counts a fight only when the target's hull dropped or it died (combat alone is not enough), so with the
+b25 numbers the answer is `ANSWER g04 No`; nothing new is needed from Stephen.
 
 ### B2 dock: G-20 (1 session, about 4 min)
 ```

@@ -475,4 +475,220 @@ public class CopierTests
             try { Directory.Delete(data, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
         }
     }
+
+    // ------------------------------------------------------------------ b26: full-cell copies (dev-only test variants)
+
+    /// <summary>Adds what a full-cell copy must carry: a navmesh in the interior cell whose door link names RefA, a ref
+    /// that names a blueprint-plugin location (not copied: cleared), a ref whose base lives in the blueprint plugin
+    /// (dropped), and an exterior cell (linked by the ship) with a weapon ref (XBPO 225 = weapon slot 1) snapped to a
+    /// hull ref and linked to an interior ref (XLTW).</summary>
+    public sealed class FullVanilla
+    {
+        public readonly Vanilla V = new();
+        public readonly Cell Exterior;
+        public readonly PlacedObject Weapon, Hull, BpBaseRef;
+        public readonly NavigationMesh Nav;
+        public readonly Location BpLoc;
+
+        public FullVanilla()
+        {
+            var v = V;
+            Nav = new NavigationMesh(new FormKey(v.Bp.ModKey, 0x000C20), StarfieldRelease.Starfield);
+            var geo = new NavmeshGeometry { Parent = new CellNavmeshParent() };
+            ((CellNavmeshParent)geo.Parent).Parent.SetTo(v.Interior.FormKey);
+            var door = new DoorTriangle { TriangleBeforeDoor = 0 };
+            door.Door.SetTo(v.RefA.FormKey);
+            geo.DoorTriangles.Add(door);
+            Nav.NavmeshGeometry = geo;
+            v.Interior.NavigationMeshes.Add(Nav);
+            BpLoc = new Location(new FormKey(v.Bp.ModKey, 0x000C21), StarfieldRelease.Starfield) { EditorID = "BlueprintLoc" };
+            v.Bp.Locations.Add(BpLoc);
+            v.RefB.PersistentLocation.SetTo(BpLoc.FormKey);
+            var bpBase = new GenericBaseForm(new FormKey(v.Bp.ModKey, 0x000C22), StarfieldRelease.Starfield) { EditorID = "BlueprintOnlyPart" };
+            v.Bp.GenericBaseForms.Add(bpBase);
+            BpBaseRef = new PlacedObject(new FormKey(v.Bp.ModKey, 0x000C23), StarfieldRelease.Starfield);
+            BpBaseRef.Base.SetTo(bpBase.FormKey);
+            v.Interior.Temporary.Add(BpBaseRef);
+
+            var kwExterior = new Keyword(new FormKey(v.Sf.ModKey, 0x00662F), StarfieldRelease.Starfield) { EditorID = "SpaceshipLinkedExterior" };
+            v.Sf.Keywords.Add(kwExterior);
+            Exterior = new Cell(new FormKey(v.Bp.ModKey, 0x000C30), StarfieldRelease.Starfield) { EditorID = "BlueprintExteriorTestShip", Flags = Cell.Flag.IsInteriorCell };
+            Hull = new PlacedObject(new FormKey(v.Bp.ModKey, 0x000C31), StarfieldRelease.Starfield) { BlueprintPartOrigin = 1 };
+            Hull.Base.SetTo(v.Module.FormKey);
+            Weapon = new PlacedObject(new FormKey(v.Bp.ModKey, 0x000C32), StarfieldRelease.Starfield) { BlueprintPartOrigin = 225 };
+            Weapon.Base.SetTo(v.Module.FormKey);
+            Weapon.XLTW.SetTo(v.RefA.FormKey);                          // a link into the interior cell
+            Exterior.Temporary.Add(Hull);
+            Exterior.Temporary.Add(Weapon);
+            Exterior.ShipBlueprintSnapLinks = new ExtendedList<CellShipBlueprintSnapLink>();
+            var snap = new CellShipBlueprintSnapLink { ParentNode = 3, LinkedNode = 4 };
+            snap.ParentReference.SetTo(Hull.FormKey);
+            snap.LinkedReference.SetTo(Weapon.FormKey);
+            Exterior.ShipBlueprintSnapLinks.Add(snap);
+            ShipCopier.AddInteriorCell(v.Bp, Exterior);
+            var link = new FormLinkComponentLink();
+            link.Keyword.SetTo(kwExterior.FormKey);
+            link.LinkedForm.SetTo(Exterior.FormKey);
+            v.Ship.Components.OfType<FormLinkDataComponent>().Single().Links!.Add(link);
+        }
+
+        public ICellGetter? CellOf(FormKey fk) => fk == Exterior.FormKey ? Exterior : V.CellOf(fk);
+    }
+
+    static readonly ModKey FullTarget = ModKey.FromFileName("SkTr_Proto_WP015_FullCell.esm");
+
+    static (StarfieldMod Mod, CopyResult Res, FullVanilla F, IdAllocator Ids) CopyFull(CellChildren children)
+    {
+        var f = new FullVanilla();
+        var mod = new StarfieldMod(FullTarget, StarfieldRelease.Starfield);
+        var ids = new IdAllocator(FullTarget, 0x002000, 0x00FFFF);
+        var res = ShipCopier.Copy(mod, new CopyRequest { Source = f.V.Ship, EditorId = "SkTr_Proto015_CutterFullCell_C", CellSource = f.CellOf,
+            NpcSource = f.V.Npc, CaptainEditorId = null, Children = children }, ids);
+        return (mod, res, f, ids);
+    }
+
+    static Cell CellCopy(StarfieldMod mod, CopyResult res, string kind) =>
+        mod.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells).Single(c => c.FormKey == res.Cells.Single(x => x.Kind == kind).Copy);
+
+    [Fact]
+    public void FullCellCopyKeepsEveryChildUnderNewKeysAndRemapsInnerLinks()
+    {
+        // b26 (bor b25: our copies fly but do no damage; their blueprint cells were childless): with CellChildren.All the
+        // copy keeps every ref, navmesh and snap link of both cells, each under a new FormID of its own block; ref-to-ref,
+        // snap, navmesh door and parent links point at the copies; a blueprint-plugin location is cleared and counted, a
+        // ref whose base lives in the blueprint plugin is dropped and counted; the vanilla pilot link stays.
+        var (mod, res, f, ids) = CopyFull(CellChildren.All);
+        var v = f.V;
+        var inner = CellCopy(mod, res, "Interior");
+        var outer = CellCopy(mod, res, "Exterior");
+        Assert.Equal(2, inner.Temporary.Count);                        // RefA, RefB (the blueprint-base ref dropped)
+        Assert.Single(inner.NavigationMeshes);
+        Assert.Equal(2, outer.Temporary.Count);
+        Assert.Equal((4, 1, 2), (res.RefsCopied, res.NavmeshesCopied, res.SnapLinks));
+        Assert.Equal(1, res.RefsDroppedExternalBase);
+        Assert.Equal(8u, ids.Used);                                    // ship + 2 cells + 5 children (no captain: vanilla pilot)
+        var all = inner.Temporary.Concat(outer.Temporary).Select(r => r.FormKey).Concat(inner.NavigationMeshes.Select(n => n.FormKey)).ToList();
+        Assert.All(all, k => { Assert.Equal(FullTarget, k.ModKey); Assert.InRange(k.ID, 0x002000u, 0x00FFFFu); });
+        Assert.Equal(all.OrderBy(x => x.ID), res.Children.OrderBy(x => x.ID));
+        var a = (PlacedObject)inner.Temporary[0];
+        var b = (PlacedObject)inner.Temporary[1];
+        Assert.Equal(a.FormKey, b.XPWR.FormKey);                       // ref-to-ref inside the cell
+        Assert.Equal(v.Module.FormKey, a.Base.FormKey);                // a Starfield.esm base stays
+        Assert.True(b.PersistentLocation.IsNull);                      // the blueprint location: cleared
+        var snap = inner.ShipBlueprintSnapLinks!.Single();
+        Assert.Equal((a.FormKey, b.FormKey), (snap.ParentReference.FormKey, snap.LinkedReference.FormKey));
+        var nav = inner.NavigationMeshes.Single();
+        Assert.Equal(a.FormKey, nav.NavmeshGeometry!.DoorTriangles.Single().Door.FormKey);
+        Assert.Equal(inner.FormKey, ((CellNavmeshParent)nav.NavmeshGeometry.Parent).Parent.FormKey);
+        var weapon = (PlacedObject)outer.Temporary.Single(r => ((PlacedObject)r).BlueprintPartOrigin == 225);
+        Assert.Equal(a.FormKey, weapon.XLTW.FormKey);                  // exterior -> interior, both kept
+        Assert.Equal(1, res.ExternalLinksCleared);
+        Assert.Equal(new[] { "BlueprintShips-Starfield.esm" }, res.ExternalByPlugin.Keys.ToArray());
+        Assert.Equal(new[] { 225, 240, 243 }, res.WeaponSlots);
+        Assert.Equal(2, res.SourcePartOriginRefs);
+        Assert.Equal(1, res.SourceWeaponSlotRefs[225]);
+        Assert.Equal(v.Pilot.FormKey, mod.GenericBaseForms.Single().Components.OfType<SpaceshipAIActorComponent>().Single().SpaceshipAIActor.FormKey);
+        var origins = ShipCopier.LinkOrigins(mod, res.Records.Concat(res.Children));
+        Assert.DoesNotContain("BlueprintShips-Starfield.esm", origins.Keys);
+        var replaced = new[] { v.Ship.FormKey, v.Interior.FormKey, f.Exterior.FormKey, v.RefA.FormKey, v.RefB.FormKey, f.Nav.FormKey, f.Hull.FormKey, f.Weapon.FormKey };
+        Assert.Empty(ShipCopier.StaleLinks(mod, res, replaced));
+        // the vanilla cells are untouched
+        Assert.Equal(3, v.Interior.Temporary.Count);
+        Assert.Equal(v.RefA.FormKey, f.Weapon.XLTW.FormKey);
+        // written and read back: a medium master on Starfield.esm only, the children in the file
+        var dir = Directory.CreateTempSubdirectory("wp015-full-");
+        var back = WriteAndRead(mod, dir.FullName);
+        Assert.Equal(new[] { "Starfield.esm" }, back.ModHeader.MasterReferences.Select(m => m.Master.FileName.String).ToArray());
+        var cells = back.Cells.SelectMany(x => x.SubBlocks).SelectMany(x => x.Cells).ToDictionary(c => c.FormKey);
+        Assert.Equal(2, cells[inner.FormKey].Temporary.Count);
+        Assert.Single(cells[inner.FormKey].NavigationMeshes);
+        Assert.Equal(2, cells[outer.FormKey].Temporary.Count);
+        Assert.Single(cells[outer.FormKey].ShipBlueprintSnapLinks!);
+        dir.Delete(true);
+    }
+
+    [Fact]
+    public void ExteriorOnlyCopyKeepsTheExteriorChildrenAndClearsLinksIntoTheChildlessInterior()
+    {
+        // b26: the second variant keeps only the exterior cell's children (the ship's modules: hull and the weapon ref
+        // whose part origin is weapon slot 1); the interior stays childless, so the weapon's link into it is cleared and
+        // counted. Control: the default (None) copy stays childless with nothing cleared.
+        var (mod, res, f, ids) = CopyFull(CellChildren.ExteriorOnly);
+        var inner = CellCopy(mod, res, "Interior");
+        var outer = CellCopy(mod, res, "Exterior");
+        Assert.Empty(inner.Temporary);
+        Assert.Empty(inner.NavigationMeshes);
+        Assert.Equal(2, outer.Temporary.Count);
+        Assert.Single(outer.ShipBlueprintSnapLinks!);
+        Assert.Equal(5u, ids.Used);                                    // ship + 2 cells + 2 exterior refs
+        var weapon = (PlacedObject)outer.Temporary.Single(r => ((PlacedObject)r).BlueprintPartOrigin == 225);
+        Assert.True(weapon.XLTW.IsNull);
+        Assert.Contains($"{weapon.FormKey} -> {f.V.RefA.FormKey}", res.ExternalSamples);
+        Assert.Equal(1, res.SourceWeaponSlotRefs[225]);
+        var (mod0, res0, _, ids0) = CopyFull(CellChildren.None);
+        Assert.All(mod0.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells), c => { Assert.Empty(c.Temporary); Assert.Null(c.ShipBlueprintSnapLinks); });
+        Assert.Equal((0, 0, 3u), (res0.Children.Count, res0.ExternalLinksCleared, ids0.Used));
+    }
+
+    [Fact]
+    public void FullCellVariantsAreBuiltOnlyWithThePlanOptionIntoTheirOwnPlugin()
+    {
+        // the whole build path: "fullCellVariants": true writes plugin C (its own block 002000-00FFFF) with the full and
+        // the exterior-only copy flown by the vanilla pilot; plugin A is the same as without the option; with false
+        // (control) plugin C is not written at all and its ships are not copied anywhere.
+        var f = new FullVanilla();
+        var dir = Directory.CreateTempSubdirectory("wp015-fullbuild-").FullName;
+        var sf = f.V.Sf;
+        sf.IsMaster = true;
+        var winner = (GenericBaseForm)f.V.Ship.DeepCopy();
+        f.V.Ship.Components.RemoveAll(c => c is FormLinkDataComponent);
+        sf.WriteToBinary(Path.Combine(dir, "Starfield.esm"));
+        f.V.Bp.IsMaster = true;
+        f.V.Bp.GenericBaseForms.Add(winner);
+        f.V.Bp.BeginWrite.ToPath(Path.Combine(dir, "BlueprintShips-Starfield.esm")).WithLoadOrder(sf.ModKey, f.V.Bp.ModKey).WithDataFolder(dir).Write();
+        System.Text.Json.Nodes.JsonObject Plan(bool on) => System.Text.Json.Nodes.JsonNode.Parse("""
+            {"fullCellVariants": ON,
+             "plugins": {"A": {"file": "SkTr_Proto_WP015_Ships.esm", "first": "001100", "last": "00117F", "formLists": ["SkTr_Proto015_Forms_A"], "formListItems": [["camulus"]]},
+                         "C": {"file": "SkTr_Proto_WP015_FullCell.esm", "first": "002000", "last": "00FFFF", "devOnly": true, "requires": "fullCellVariants",
+                               "formLists": ["SkTr_Proto015_Forms_C"], "formListItems": [["shipFullCell", "shipExteriorCell"]]}},
+             "ships": [
+              {"key": "camulus", "source": "054511:Starfield.esm", "editorId": "SkTr_Proto015_Camulus", "captainEditorId": "SkTr_Proto015_CaptainCamulus", "plugins": ["A"]},
+              {"key": "shipFullCell", "variant": "cells", "cells": "full", "pilot": "vanilla", "source": "054511:Starfield.esm", "editorId": "SkTr_Proto015_FullCell", "plugins": ["C"]},
+              {"key": "shipExteriorCell", "variant": "cells", "cells": "exterior", "pilot": "vanilla", "source": "054511:Starfield.esm", "editorId": "SkTr_Proto015_ExteriorCell", "plugins": ["C"]}],
+             "resolve": [], "travel": {"editorIdRegex": "ArrivalMarker"}, "landing": {"scanCap": 10}}
+            """.Replace("ON", on ? "true" : "false"))!.AsObject();
+        try
+        {
+            using var game = GameData.Open(dir);
+            var on = Builder.Build(game, Plan(true), Path.Combine(dir, "on"), "winner", dir);
+            var plugins = on["plugins"]!.AsArray().ToDictionary(p => p!["label"]!.GetValue<string>(), p => p!.AsObject());
+            Assert.Equal(new[] { "A", "C" }, plugins.Keys.OrderBy(k => k, StringComparer.Ordinal).ToArray());
+            var c = plugins["C"];
+            Assert.True(c["devOnly"]!.GetValue<bool>());
+            Assert.Equal(new[] { "Starfield.esm" }, c["masters"]!.AsArray().Select(x => x!.GetValue<string>()).ToArray());
+            Assert.Empty(c["staleLinks"]!.AsArray());
+            Assert.Empty(c["unresolved"]!.AsArray());
+            var copies = c["copies"]!.AsArray().ToDictionary(x => x!["key"]!.GetValue<string>(), x => x!.AsObject());
+            Assert.Equal("full", copies["shipFullCell"]["cellChildren"]!.GetValue<string>());
+            Assert.Equal(4, copies["shipFullCell"]["refs"]!.GetValue<int>());
+            Assert.Equal(2, copies["shipExteriorCell"]["refs"]!.GetValue<int>());
+            Assert.Equal("000A02:Starfield.esm", copies["shipFullCell"]["pilot"]!.GetValue<string>());
+            var fileRefs = copies["shipFullCell"]["shipCellLinks"]!.AsArray().Select(l => l!["refs"]!.GetValue<int>()).OrderBy(x => x).ToArray();
+            Assert.Equal(new[] { 2, 2 }, fileRefs);
+            var extRefs = copies["shipExteriorCell"]["shipCellLinks"]!.AsArray().Select(l => l!["refs"]!.GetValue<int>()).OrderBy(x => x).ToArray();
+            Assert.Equal(new[] { 0, 2 }, extRefs);
+            Assert.Equal("002000:SkTr_Proto_WP015_FullCell.esm", c["formLists"]![0]!["formKey"]!.GetValue<string>());
+            var off = Builder.Build(game, Plan(false), Path.Combine(dir, "off"), "winner", dir);
+            Assert.Equal(new[] { "A" }, off["plugins"]!.AsArray().Select(p => p!["label"]!.GetValue<string>()).ToArray());
+            Assert.False(File.Exists(Path.Combine(dir, "off", "SkTr_Proto_WP015_FullCell.esm")));
+            var a1 = plugins["A"]; var a0 = off["plugins"]![0]!.AsObject();
+            Assert.Equal(a0["records"]!.GetValue<int>(), a1["records"]!.GetValue<int>());
+            Assert.Equal(a0["sha256"]!.GetValue<string>(), a1["sha256"]!.GetValue<string>());
+        }
+        finally
+        {
+            GC.Collect(); GC.WaitForPendingFinalizers();
+            try { Directory.Delete(dir, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        }
+    }
 }

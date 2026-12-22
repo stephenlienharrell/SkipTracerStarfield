@@ -58,6 +58,10 @@ Int Property PILOT_SEAT_KW_ID = 0x00005627 AutoReadOnly
 {PilotSeatKeyword: vanilla RobotQuestRunner.psc gets it as Game.GetForm(0x00005627) (READ)}
 Int Property DEBUG_GO_TO_SPACE_ID = 0x0029C659 AutoReadOnly
 {DebugGoToSpaceQuest: vanilla fragment file QF_DebugGoToSpaceQuest_0029C659.psc (READ)}
+Int Property VANILLA_CAPTAIN_ID = 0x00054512 AutoReadOnly
+{the vanilla Camulus' own pilot NPC in Starfield.esm (READ: evidence/inspect.json "pilot", and pilotbase=00054512 in the b23 log)}
+Int Property WEAPON_GROUP_1_ID = 0x000003A3 AutoReadOnly
+{ShipSystemWeaponGroup1Health; groups 2 and 3 are the next two IDs, 3A4 and 3A5 (READ: SF1Edit dump, WP-010 evidence)}
 Float Property RADIUS = 20000.0 AutoReadOnly
 
 ; FormList A indices (tests/gates/WP-015/bor/ships/ships.plan.json formListItems[0]; check-harness.mjs keeps them in step)
@@ -639,6 +643,9 @@ Function RunShips()
 	; b23 (bor): controls: the vanilla Camulus and our small ship in the same fight
 	Fight("vanilla_camulus", Entry(F_VANILLA_CAMULUS), None)
 	Fight("cutter_a", Entry(F_CUTTER), None)
+	; b24 (bor): the swap control: is it the pilot or the ship? Our hull with the vanilla pilot, the vanilla hull with our captain
+	SwapFight("swapA", Entry(F_CAMULUS), Game.GetFormFromFile(VANILLA_CAPTAIN_ID, "Starfield.esm"))
+	SwapFight("swapV", Entry(F_VANILLA_CAMULUS), Entry(F_CAMULUS_CAPTAIN))
 	Utility.Wait(5.0)
 	Audit("ships_end")
 	Done("ships", "end")
@@ -694,6 +701,283 @@ Function Fight(String asTag, Form akShip, Form akCaptain)
 	Release(asTag, s, HunterAlias, True)
 	t = None
 	s = None
+EndFunction
+
+; ---------------------------------------------------------------- the swap control (b24)
+; The engine makes a ship's pilot itself when the ship spawns (the GBFM's spaceship AI actor), and vanilla scripts have
+; no function that sets it. So the harness places the wanted pilot, tries to get it to the controls, and then READS who
+; flies: nothing here assumes that a try worked. When no try works the ship gets its own pilot back, the fight still runs
+; (the same fight as the control above, now with the swapsys facts) and swapfight says verdict=swap_none.
+
+; Same target, same time limit and same order as Fight; the pilot is changed before the target arrives.
+Function SwapFight(String asTag, Form akShip, Form akWant)
+	SpaceshipReference s = Spawn(akShip, HunterAlias, 0, 2)
+	If s == None || (akWant as ActorBase) == None
+		Line("SKTR|H015|swapfight|tag=" + asTag + " ran=no verdict=swap_none ship=" + Hex(s) + " want=" + Hex(akWant))
+		Release(asTag, s, HunterAlias, True)
+		Return
+	EndIf
+	Utility.Wait(3.0)
+	Actor was = s.GetSpaceshipAutopilotAI()
+	Float waited = 0.0
+	While was == None && waited < 10.0
+		Utility.Wait(1.0)
+		waited += 1.0
+		was = s.GetSpaceshipAutopilotAI()
+	EndWhile
+	SwapSys(asTag, "native", s, None, None)
+	Bool swapped = SwapPilot(asTag, s, was, akWant as ActorBase)
+	Actor fresh = CaptainAlias.GetActorReference()
+	SwapSys(asTag, "ready", s, None, fresh)
+	SpaceshipReference t = Spawn(Entry(F_VANILLA_TARGET), TargetAlias, 1, 1)
+	If t == None
+		Line("SKTR|H015|swapfight|tag=" + asTag + " ran=no verdict=swap_none target=none")
+	Else
+		Utility.Wait(3.0)
+		Float h0 = t.GetValue(healthAV)
+		Bool okStart = PilotIs(s, fresh, akWant)
+		Actor first = WhoFlies(s, fresh)
+		String firstBase = BaseHex(first)
+		t.SetEssential(False)
+		s.StartCombat(t, True)
+		Int samples = 1
+		Int wrong = SwapTrace(asTag, 0.0, s, t, fresh, akWant)
+		Float t0 = Utility.GetCurrentRealTime()
+		waited = 0.0
+		While waited < FightSeconds * 3.0 && !t.IsDead()
+			Utility.Wait(1.0)
+			waited += 1.0
+			If (waited as Int) == 3 || (waited as Int) % 10 == 0
+				samples += 1
+				wrong += SwapTrace(asTag, waited, s, t, fresh, akWant)
+			EndIf
+		EndWhile
+		Float realSeconds = Utility.GetCurrentRealTime() - t0
+		Bool dead = t.IsDead()
+		Float h1 = t.GetValue(healthAV)
+		Bool okEnd = PilotIs(s, fresh, akWant)
+		Actor last = WhoFlies(s, fresh)
+		String result = "timeout"
+		If dead
+			result = "killed"
+		EndIf
+		String verdict = "swap_none"
+		If swapped && okStart && okEnd && wrong == 0
+			verdict = "swap_held"
+		ElseIf swapped
+			verdict = "swap_lost"
+		EndIf
+		Line("SKTR|H015|swapfight|tag=" + asTag + " ran=yes verdict=" + verdict + " result=" + result + " seconds=" + waited + " real_seconds=" + realSeconds + " target_hull_start=" + h0 + " target_hull_end=" + h1 + " target_dead=" + YN(dead) + " shipbase=" + BaseHex(s) + " want=" + Hex(akWant) + " pilotbase_start=" + firstBase + " pilotbase_end=" + BaseHex(last) + " pilot_end=" + Hex(last) + " pilot_ok_start=" + YN(okStart) + " pilot_ok_end=" + YN(okEnd) + " samples=" + samples + " wrong_pilot_samples=" + wrong + " hull_end=" + s.GetValue(healthAV))
+		first = None
+		last = None
+	EndIf
+	Release(asTag + "_t", t, TargetAlias, True)
+	Release(asTag, s, HunterAlias, True)
+	; the placed pilot goes with its ship; so does the ship's own pilot when the swap had disabled it
+	ClearSwapPilot()
+	If swapped && was
+		was.Delete()
+	EndIf
+	fresh = None
+	was = None
+	t = None
+	s = None
+	Utility.Wait(3.0)
+EndFunction
+
+; Places the wanted pilot and tries, one step at a time and each read back: the pilot seat; the ship's own pilot
+; disabled; the ship's crew list. Returns True only when the read-back names the new pilot and the old one is off.
+Bool Function SwapPilot(String asTag, SpaceshipReference s, Actor akWas, ActorBase akWant)
+	ObjectReference seat = None
+	String seatFrom = "pilot"
+	If akWas
+		seat = akWas.GetFurnitureUsing()
+	EndIf
+	If seat == None
+		seat = PilotSeat(s)
+		seatFrom = "search"
+	EndIf
+	; where the new pilot is placed: the seat, else beside the ship's own pilot, else the ship
+	ObjectReference at = seat
+	String route = "seat"
+	If at == None
+		seatFrom = "none"
+		at = akWas
+		route = "old_pilot"
+	EndIf
+	If at == None
+		at = s
+		route = "ship"
+	EndIf
+	Actor fresh = at.PlaceActorAtMe(akWant, 4, None, False, False, True)
+	If fresh
+		fresh.AddKeyword(SpawnedKeyword)
+		CaptainAlias.ForceRefTo(fresh)
+		Utility.Wait(2.0)
+	EndIf
+	Line("SKTR|H015|swap|tag=" + asTag + " ship=" + Hex(s) + " shipbase=" + BaseHex(s) + " want=" + Hex(akWant) + " native=" + Hex(akWas) + " nativebase=" + BaseHex(akWas) + " placed=" + Hex(fresh) + " route=" + route + " seat=" + Hex(seat) + " seat_from=" + seatFrom + " seat_kw=" + YN(seat != None && pilotSeatKw != None && seat.HasKeyword(pilotSeatKw)))
+	If fresh == None
+		Return False
+	EndIf
+	TakeSeat(fresh, seat)
+	Bool ok = SwapStep(asTag, "seat", s, akWas, fresh)
+	If !ok && akWas
+		akWas.DisableNoWait()
+		Utility.Wait(3.0)
+		TakeSeat(fresh, seat)
+		ok = SwapStep(asTag, "old_off", s, akWas, fresh)
+	EndIf
+	If !ok
+		CrewNoWait(s, "AssignCrew", fresh)
+		Utility.Wait(3.0)
+		TakeSeat(fresh, seat)
+		ok = SwapStep(asTag, "crew", s, akWas, fresh)
+	EndIf
+	If ok && akWas && !akWas.IsDisabled()
+		; the old pilot must not stay aboard and take the controls back
+		akWas.DisableNoWait()
+		Utility.Wait(3.0)
+		ok = SwapStep(asTag, "old_off", s, akWas, fresh)
+	EndIf
+	If !ok
+		CrewNoWait(s, "UnassignCrew", fresh)
+		ClearSwapPilot()
+		If akWas
+			akWas.EnableNoWait()
+		EndIf
+		Utility.Wait(3.0)
+		SwapStep(asTag, "undone", s, akWas, None)
+	EndIf
+	Return ok
+EndFunction
+
+; Disable() on an actor inside a spawned ship's cell never returned in the first b24 run (the session hung), so the swap
+; uses only the calls that do not wait, and reads the result back in the next swapstep line.
+Function ClearSwapPilot()
+	Actor b = CaptainAlias.GetActorReference()
+	CaptainAlias.Clear()
+	If b
+		b.DisableNoWait()
+		b.Delete()
+	EndIf
+EndFunction
+
+Function CrewNoWait(SpaceshipReference s, String asCall, Actor akPilot)
+	Var[] params = new Var[1]
+	params[0] = akPilot
+	s.CallFunctionNoWait(asCall, params)
+EndFunction
+
+Function TakeSeat(Actor akPilot, ObjectReference akSeat)
+	If akPilot == None || akSeat == None
+		Return
+	EndIf
+	akPilot.SnapIntoInteraction(akSeat)
+	Utility.Wait(2.0)
+	If akPilot.GetFurnitureUsing() != akSeat
+		akSeat.Activate(akPilot)
+		Utility.Wait(4.0)
+	EndIf
+EndFunction
+
+; Who flies the ship, read from the engine: its autopilot AI actor; when it has none, the placed pilot if that actor says
+; it is piloting this ship (Actor.GetSpaceship).
+Actor Function WhoFlies(SpaceshipReference s, Actor akFresh)
+	Actor ai = s.GetSpaceshipAutopilotAI()
+	If ai == None && akFresh != None && akFresh.GetSpaceship() == s
+		Return akFresh
+	EndIf
+	Return ai
+EndFunction
+
+Bool Function PilotIs(SpaceshipReference s, Actor akFresh, Form akWant)
+	Actor a = WhoFlies(s, akFresh)
+	Return a != None && akWant != None && a.GetBaseObject() == akWant
+EndFunction
+
+; One try, read back: who flies now, and where the new and the old pilot are.
+Bool Function SwapStep(String asTag, String asStep, SpaceshipReference s, Actor akWas, Actor akFresh)
+	Actor a = WhoFlies(s, akFresh)
+	Bool ok = a != None && a == akFresh
+	Line("SKTR|H015|swapstep|tag=" + asTag + " step=" + asStep + " new_flies=" + YN(ok) + " pilot=" + Hex(a) + " pilotbase=" + BaseHex(a) + " autopilot=" + Hex(s.GetSpaceshipAutopilotAI()) + WhereIs("new", akFresh, s) + WhereIs("old", akWas, s))
+	Return ok
+EndFunction
+
+String Function WhereIs(String asWho, Actor a, SpaceshipReference s)
+	If a == None
+		Return " " + asWho + "=none"
+	EndIf
+	Bool aboard = False
+	Cell c = a.GetParentCell()
+	If c
+		aboard = c.GetParentRef() == s
+	EndIf
+	Return " " + asWho + "=" + Hex(a) + " " + asWho + "_pilots=" + YN(a.GetSpaceship() == s) + " " + asWho + "_cell=" + Hex(c) + " " + asWho + "_aboard=" + YN(aboard) + " " + asWho + "_sit=" + a.GetSitState() + " " + asWho + "_seat=" + Hex(a.GetFurnitureUsing()) + " " + asWho + "_off=" + YN(a.IsDisabled())
+EndFunction
+
+; The fighttrace fields plus who flies; returns 1 when that is not the wanted pilot, else 0.
+Int Function SwapTrace(String asTag, Float afT, SpaceshipReference s, SpaceshipReference t, Actor akFresh, Form akWant)
+	Actor a = WhoFlies(s, akFresh)
+	Bool ok = PilotIs(s, akFresh, akWant)
+	Line("SKTR|H015|swaptrace|tag=" + asTag + " t=" + afT + " to_target=" + s.GetDistance(t) + " to_home=" + s.GetDistance(Home()) + " target_to_home=" + t.GetDistance(Home()) + " combat=" + YN(s.IsInCombat()) + " target_combat=" + YN(t.IsInCombat()) + " hull=" + s.GetValue(healthAV) + " target_hull=" + t.GetValue(healthAV) + " pilot=" + Hex(a) + " pilotbase=" + BaseHex(a) + " pilot_ok=" + YN(ok))
+	SwapSys(asTag, "t" + (afT as Int), s, t, akFresh)
+	If ok
+		Return 0
+	EndIf
+	Return 1
+EndFunction
+
+; What tells ship and pilot apart. Ship: power per part (GetPartPower), the weapon and system health of each weapon group,
+; exterior doors, crew. Pilot: level, combat state (0 no, 1 yes, 2 searching), AI on, whom ship and pilot are fighting.
+Function SwapSys(String asTag, String asWhen, SpaceshipReference s, SpaceshipReference t, Actor akFresh)
+	String guns = ""
+	Int i = 0
+	While i < 3
+		ActorValue av = Game.GetFormFromFile(WEAPON_GROUP_1_ID + i, "Starfield.esm") as ActorValue
+		If av
+			guns += " wg" + (i + 1) + "=" + Hex(s.GetWeaponGroupBaseObject(av)) + " wg" + (i + 1) + "_health=" + s.GetValue(av)
+		Else
+			guns += " wg" + (i + 1) + "=no_av"
+		EndIf
+		i += 1
+	EndWhile
+	ObjectReference[] doors = s.GetExteriorLoadDoors()
+	Int nDoors = 0
+	If doors
+		nDoors = doors.Length
+	EndIf
+	Actor[] crew = s.GetAllCrewMembers()
+	Int nCrew = 0
+	If crew
+		nCrew = crew.Length
+	EndIf
+	Line("SKTR|H015|swapsys|tag=" + asTag + " when=" + asWhen + " weapon_power=" + Power(s, 0) + " engine_power=" + Power(s, 1) + " shield_power=" + Power(s, 2) + " grav_power=" + Power(s, 3) + guns + " doors=" + nDoors + " crew_members=" + nCrew + " ship_ai=" + YN(s.IsAIEnabled()) + " ship_level=" + s.GetLevel())
+	SpaceshipReference st = s.GetCombatTarget()
+	Actor a = WhoFlies(s, akFresh)
+	String who = " pilot=none"
+	If a
+		who = " pilot=" + Hex(a) + " pilotbase=" + BaseHex(a) + " pilot_level=" + a.GetLevel() + " pilot_combat=" + a.GetCombatState() + " pilot_ai=" + YN(a.IsAIEnabled()) + " pilot_unconscious=" + YN(a.IsUnconscious()) + " pilot_off=" + YN(a.IsDisabled()) + " pilot_target=" + Hex(a.GetCombatTarget())
+	EndIf
+	String foe = ""
+	If t
+		foe = " target=" + Hex(t) + " on_target=" + YN(st == t) + " hostile=" + YN(s.IsHostileToSpaceship(t)) + " reaction=" + s.GetFactionReaction(t) + " target_fights_us=" + YN(t.GetCombatTarget() == s)
+	EndIf
+	Line("SKTR|H015|swappilot|tag=" + asTag + " when=" + asWhen + who + " ship_target=" + Hex(st) + foe)
+EndFunction
+
+; The power of every part of a type (0 weapons, 1 engines, 2 shields, 3 grav drives), as "4/4/2"; "none" without parts.
+String Function Power(SpaceshipReference s, Int aiPart)
+	Int n = s.GetPartCount(aiPart)
+	If n < 1
+		Return "none"
+	EndIf
+	String out = "" + s.GetPartPower(aiPart, 0)
+	Int i = 1
+	While i < n && i < 12
+		out += "/" + s.GetPartPower(aiPart, i)
+		i += 1
+	EndWhile
+	Return out
 EndFunction
 
 ; ================================================================ program 2: dock (G-20)

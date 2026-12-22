@@ -1,36 +1,66 @@
-[12:49:10] SkTr_Harness015 log opened (PC-64)
-[12:49:10] SKTR|H015|START when=Start session=1
-[12:49:10] SKTR|H015|ready|p3d=Yes waited=0.000000
-[12:49:21] SKTR|H015|forms|aliases=10 a=FD091100 a_count=14 b=FD0A1180 b_count=4 travel=4 landing=8 mode=040011F0 program=3 pilotkw=00005627 engine=001EF0CD crew=00040CE0 npckw=00013794
-[12:49:30] SKTR|H015|space|ok=Yes how=debug_go_to_space waited=0.000000 ship=0003F7E8 aboard=Yes sit=2
-[12:49:30] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF0202E6 alias=Yes jumped=Yes persist=No
-[12:49:34] SKTR|H015|dock|tag=Docked result1=Yes docked=Yes how=Hunter home_docked_with=Yes hunter_docked_with=Yes
-[12:49:34] SKTR|H015|release|tag=Docked ref=FF0202E6 released=no why=guard
-[12:49:34] SKTR|H015|guard|case=docked step=docked can_release=No released=No
-[12:49:40] SKTR|H015|undock|tag=Docked docked=No
-[12:49:40] SKTR|H015|release|tag=Docked ref=FF0202E6 released=yes
-[12:49:40] SKTR|H015|guard|case=docked step=undocked can_release=Yes released=Yes
-[12:49:41] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF020305 alias=Yes jumped=Yes persist=No
-[12:49:41] SKTR|H015|engines|tag=Aboard engine_health=-99738.000000 av=001EF0CD
-[12:49:44] SKTR|H015|dock|tag=Aboard result1=Yes docked=Yes how=Hunter home_docked_with=Yes hunter_docked_with=Yes
-[12:49:51] SKTR|H015|board|tag=Aboard aboard=Yes ship=FF020305
-[12:49:52] SKTR|H015|release|tag=Aboard ref=FF020305 released=no why=guard
-[12:49:52] SKTR|H015|guard|case=aboard step=aboard can_release=No released=No
-[12:50:02] SKTR|H015|release|tag=Aboard ref=FF020305 released=no why=guard
-[12:50:02] SKTR|H015|guard|case=aboard step=back_home_docked can_release=No released=No
-[12:50:05] SKTR|H015|undock|tag=Aboard docked=No
-[12:50:06] SKTR|H015|release|tag=Aboard ref=FF020305 released=yes
-[12:50:06] SKTR|H015|guard|case=aboard step=undocked can_release=Yes released=Yes
-[12:50:06] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF020332 alias=Yes jumped=Yes persist=No
-[12:50:07] SKTR|H015|engines|tag=Pilot engine_health=-99738.000000 av=001EF0CD
-[12:50:10] SKTR|H015|dock|tag=Pilot result1=Yes docked=Yes how=Hunter home_docked_with=Yes hunter_docked_with=Yes
-[12:50:17] SKTR|H015|board|tag=Pilot aboard=Yes ship=FF020332
-[12:50:22] SKTR|H015|crew|tag=Pilot aboard=0 killed=0
-[12:50:22] SKTR|H015|guard|case=pilot step=seat seat=None sit=0 in_ship=Yes home=No owned=No
-[12:50:22] SKTR|H015|guard|case=pilot step=Cleanup can_release=No enabled=Yes deleted=No alias=No
-[12:50:22] SKTR|H015|guard|case=pilot step=Watchdog can_release=No enabled=Yes deleted=No alias=No
-[12:50:22] SKTR|H015|guard|case=pilot step=Shutdown can_release=No enabled=Yes deleted=No alias=No
-[12:50:23] SKTR|H015|guard|case=pilot step=after_paths enabled=Yes deleted=No cargo=777 alias=No home=No owned=No
-[12:50:23] SKTR|H015|audit|phase=guard_before_save kw=1 live=1 aliases=0 persist=0 vars=0
-[12:50:31] SKTR|H015|save|name=wp015-guard-next
-[12:50:31] SKTR|DONE|H015|program=Guard session=1 next=wp015-guard-next
+[18:22:25] SkTr_Harness015 log opened (PC-64)
+[18:22:25] SKTR|H015|START when=Start session=1
+[18:22:25] SKTR|H015|ready|p3d=Yes waited=0.000000
+[18:22:36] SKTR|H015|forms|aliases=10 a=FD091100 a_count=14 b=FD0A1180 b_count=4 travel=4 landing=8 mode=040011F0 program=1 pilotkw=00005627 engine=001EF0CD crew=00040CE0 npckw=00013794
+[18:22:44] SKTR|H015|space|ok=Yes how=debug_go_to_space waited=0.000000 ship=0003F7E8 aboard=Yes sit=2
+[18:22:45] SKTR|H015|spawn|ok=yes base=00054511 ref=FF01FB8C alias=Yes jumped=Yes persist=No
+[18:22:54] SKTR|H015|ship|tag=vanilla_camulus ref=FF01FB8C base=00054511 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=19502.000000 crew=225.000000 doors=0 ramps=0 cargo=360.000000 pilot=FF01FBAC pilotbase=00054512 length=352.702209
+[18:22:54] SKTR|H015|release|tag=vanilla_camulus ref=FF01FB8C released=yes
+[18:22:58] SKTR|H015|spawn|ok=yes base=FD091103 ref=FF021665 alias=Yes jumped=Yes persist=No
+[18:23:07] SKTR|H015|ship|tag=copy_a ref=FF021665 base=FD091103 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=19502.000000 crew=225.000000 doors=0 ramps=0 cargo=360.000000 pilot=FF02166A pilotbase=FD091106 length=352.702209
+[18:23:07] SKTR|H015|release|tag=copy_a ref=FF021665 released=yes
+[18:23:10] SKTR|H015|spawn|ok=yes base=FD0A1181 ref=FF02166F alias=Yes jumped=Yes persist=No
+[18:23:19] SKTR|H015|ship|tag=copy_b ref=FF02166F base=FD0A1181 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=19502.000000 crew=225.000000 doors=0 ramps=0 cargo=360.000000 pilot=FF021674 pilotbase=FD0A1184 length=352.702209
+[18:23:19] SKTR|H015|release|tag=copy_b ref=FF02166F released=yes
+[18:23:23] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF021679 alias=Yes jumped=Yes persist=No
+[18:23:32] SKTR|H015|ship|tag=vanilla_cutter ref=FF021679 base=0002CC6C enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=469.000000 crew=3.000000 doors=1 ramps=1 cargo=420.000000 pilot=FF0216CE pilotbase=0002CC6D length=42.959583
+[18:23:32] SKTR|H015|release|tag=vanilla_cutter ref=FF021679 released=yes
+[18:23:35] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF021AC2 alias=Yes jumped=Yes persist=No
+[18:23:44] SKTR|H015|ship|tag=cutter_a ref=FF021AC2 base=FD091107 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=469.000000 crew=3.000000 doors=0 ramps=0 cargo=420.000000 pilot=FF021AC5 pilotbase=FD09110A length=42.959583
+[18:23:44] SKTR|H015|release|tag=cutter_a ref=FF021AC2 released=yes
+[18:23:48] SKTR|H015|spawn|ok=yes base=FD0A1185 ref=FF021AC9 alias=Yes jumped=Yes persist=No
+[18:23:56] SKTR|H015|ship|tag=cutter_b ref=FF021AC9 base=FD0A1185 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=469.000000 crew=3.000000 doors=0 ramps=0 cargo=420.000000 pilot=FF021ACC pilotbase=FD0A1188 length=42.959583
+[18:23:56] SKTR|H015|release|tag=cutter_b ref=FF021AC9 released=yes
+[18:24:00] SKTR|H015|spawn|ok=yes base=FD091103 ref=FF021AD1 alias=Yes jumped=Yes persist=No
+[18:24:01] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF021ADB alias=Yes jumped=Yes persist=No
+[18:24:16] SKTR|H015|fighttrace|tag=copy_a t=10.000000 x=-0.033630 y=2777.482910 z=0.000000 to_target=525.787598 to_home=1428.657593 target_to_home=934.365967 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:24:27] SKTR|H015|fighttrace|tag=copy_a t=20.000000 x=-0.033630 y=2777.482910 z=0.000000 to_target=272.754730 to_home=1007.391357 target_to_home=958.227722 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:24:38] SKTR|H015|fighttrace|tag=copy_a t=30.000000 x=-0.033630 y=2777.482910 z=0.000000 to_target=689.813171 to_home=589.817383 target_to_home=1167.168213 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:24:50] SKTR|H015|fighttrace|tag=copy_a t=40.000000 x=-0.033630 y=2777.482910 z=0.000000 to_target=247.919006 to_home=200.486176 target_to_home=432.622101 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:25:01] SKTR|H015|fighttrace|tag=copy_a t=50.000000 x=-0.033630 y=2777.482910 z=0.000000 to_target=350.117645 to_home=303.096985 target_to_home=364.950439 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:25:12] SKTR|H015|fighttrace|tag=copy_a t=60.000000 x=-0.033630 y=2777.482910 z=0.000000 to_target=231.279495 to_home=709.189514 target_to_home=938.308228 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:25:13] SKTR|H015|fight|tag=copy_a ran=yes seconds=60.000000 combat=Yes target_hull_start=469.000000 target_hull_end=469.000000 target_dead=No moved=0.000000 pilot=FF021AD6 pilotbase=FD091106 captain=FD091106 captain_ours=Yes
+[18:25:13] SKTR|H015|release|tag=copy_a_t ref=FF021ADB released=yes
+[18:25:13] SKTR|H015|release|tag=copy_a ref=FF021AD1 released=yes
+[18:25:14] SKTR|H015|spawn|ok=yes base=FD0A1181 ref=FF022018 alias=Yes jumped=Yes persist=No
+[18:25:14] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF022022 alias=Yes jumped=Yes persist=No
+[18:25:29] SKTR|H015|fighttrace|tag=copy_b t=10.000000 x=-0.085205 y=5515.426270 z=0.000000 to_target=488.240692 to_home=1475.797974 target_to_home=1000.026917 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:25:40] SKTR|H015|fighttrace|tag=copy_b t=20.000000 x=-0.085205 y=5515.426270 z=0.000000 to_target=261.295990 to_home=1051.832031 target_to_home=1038.447876 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:25:52] SKTR|H015|fighttrace|tag=copy_b t=30.000000 x=-0.085205 y=5515.426270 z=0.000000 to_target=717.119690 to_home=628.010986 target_to_home=1207.786743 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:26:03] SKTR|H015|fighttrace|tag=copy_b t=40.000000 x=-0.085205 y=5515.426270 z=0.000000 to_target=214.394958 to_home=204.498917 target_to_home=352.563202 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:26:14] SKTR|H015|fighttrace|tag=copy_b t=50.000000 x=-0.085205 y=5515.426270 z=0.000000 to_target=376.461060 to_home=220.960663 target_to_home=567.269348 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:26:26] SKTR|H015|fighttrace|tag=copy_b t=60.000000 x=-0.085205 y=5515.426270 z=0.000000 to_target=251.063675 to_home=644.317566 target_to_home=533.360168 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:26:26] SKTR|H015|fight|tag=copy_b ran=yes seconds=60.000000 combat=Yes target_hull_start=469.000000 target_hull_end=469.000000 target_dead=No moved=0.000000 pilot=FF02201D pilotbase=FD0A1184 captain=FD0A1184 captain_ours=Yes
+[18:26:26] SKTR|H015|release|tag=copy_b_t ref=FF022022 released=yes
+[18:26:26] SKTR|H015|release|tag=copy_b ref=FF022018 released=yes
+[18:26:27] SKTR|H015|spawn|ok=yes base=00054511 ref=FF022587 alias=Yes jumped=Yes persist=No
+[18:26:28] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF023FFA alias=Yes jumped=Yes persist=No
+[18:26:39] SKTR|H015|fight|tag=vanilla_camulus ran=yes seconds=7.000000 combat=Yes target_hull_start=469.000000 target_hull_end=0.000000 target_dead=Yes moved=0.000000 pilot=FF0225A7 pilotbase=00054512 captain=None captain_ours=No
+[18:26:39] SKTR|H015|release|tag=vanilla_camulus_t ref=FF023FFA released=yes
+[18:26:39] SKTR|H015|release|tag=vanilla_camulus ref=FF022587 released=yes
+[18:26:40] SKTR|H015|spawn|ok=yes base=FD091107 ref=FF0246D4 alias=Yes jumped=Yes persist=No
+[18:26:41] SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF0246DB alias=Yes jumped=Yes persist=No
+[18:26:55] SKTR|H015|fighttrace|tag=cutter_a t=10.000000 x=-0.145508 y=8741.643555 z=0.000000 to_target=612.687500 to_home=1493.696533 target_to_home=907.731323 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
+[18:27:07] SKTR|H015|fighttrace|tag=cutter_a t=20.000000 x=-0.145508 y=8741.643555 z=0.000000 to_target=1183.680786 to_home=1076.067993 target_to_home=1233.778809 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
+[18:27:18] SKTR|H015|fighttrace|tag=cutter_a t=30.000000 x=-0.145508 y=8741.643555 z=0.000000 to_target=870.195801 to_home=665.830566 target_to_home=816.706177 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
+[18:27:29] SKTR|H015|fighttrace|tag=cutter_a t=40.000000 x=-0.145508 y=8741.643555 z=0.000000 to_target=82.247658 to_home=296.664490 target_to_home=255.439484 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
+[18:27:41] SKTR|H015|fighttrace|tag=cutter_a t=50.000000 x=-0.145508 y=8741.643555 z=0.000000 to_target=279.504395 to_home=302.915222 target_to_home=324.871246 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
+[18:27:52] SKTR|H015|fighttrace|tag=cutter_a t=60.000000 x=-0.145508 y=8741.643555 z=0.000000 to_target=1367.920776 to_home=674.151672 target_to_home=1853.854980 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
+[18:27:52] SKTR|H015|fight|tag=cutter_a ran=yes seconds=60.000000 combat=Yes target_hull_start=469.000000 target_hull_end=469.000000 target_dead=No moved=0.000000 pilot=FF0246D7 pilotbase=FD09110A captain=None captain_ours=No
+[18:27:52] SKTR|H015|release|tag=cutter_a_t ref=FF0246DB released=yes
+[18:27:52] SKTR|H015|release|tag=cutter_a ref=FF0246D4 released=yes
+[18:27:53] SKTR|H015|spawn|ok=yes base=FD091103 ref=FF024C7B alias=Yes jumped=Yes persist=No
+[18:27:57] SKTR|H015|swapsys|tag=swapA when=native weapon_power=5/5/12 engine_power=24 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:27:57] SKTR|H015|swappilot|tag=swapA when=native pilot=FF024C80 pilotbase=FD091106 pilot_level=55 pilot_combat=1 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=00000014 ship_target=0003F7E8
+[18:27:59] SKTR|H015|swap|tag=swapA ship=FF024C7B shipbase=FD091103 want=00054512 native=FF024C80 nativebase=FD091106 placed=FF024C85 route=old_pilot seat=None seat_from=None seat_kw=No
+[18:28:00] SKTR|H015|swapstep|tag=swapA step=Seat new_flies=No pilot=FF024C80 pilotbase=FD091106 autopilot=FF024C80 new=FF024C85 new_pilots=No new_cell=FF024C7F new_aboard=Yes new_sit=0 new_seat=None new_off=No old=FF024C80 old_pilots=Yes old_cell=FF024C7F old_aboard=Yes old_sit=0 old_seat=None old_off=No

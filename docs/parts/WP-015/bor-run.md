@@ -133,6 +133,13 @@ Spawns and describes the vanilla Camulus, the copies in A and B, the vanilla Raz
 Camulus copy fight a vanilla Razorleaf for up to 60 s. `RUN DONE ships sessions=1`, `SESSIONS OK ships sessions=1`,
 `PLUGINS OK files=1`. Gates: B7, B7m
 
+b24: the session ends with the swap control, about 1 to 4 min more: `swapA` (our Camulus copy, vanilla pilot 054512) and
+`swapV` (the vanilla Camulus, our captain), each in the same fight. No gate reads it. Read the `swapfight` line's `verdict`
+first: only `swap_held` is a swap (the wanted pilot flew in every sample); `swap_lost` means the pilot changed back,
+`swap_none` that no try changed it and the ship fought with its own pilot (`swapstep` shows each try).
+b24 result: both `swap_none`. No script call changes the pilot, and after the tries even the vanilla Camulus with its own
+pilot did not enter combat, so neither fight can be compared with the normal ones.
+
 ### B2 dock: G-20 (1 session, about 4 min)
 ```
 .venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program dock

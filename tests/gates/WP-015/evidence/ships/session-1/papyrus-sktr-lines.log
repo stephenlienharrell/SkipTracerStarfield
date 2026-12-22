@@ -1,400 +1,400 @@
-[14:16:53] error: Unable to bind script City_NA_Well01_QuestScript to City_NA_Well01 (0027071C) because their base types do not match
-[14:16:56] error: Unable to bind script OutpostShipbuilderTerminalScript to  (00299418) because their base types do not match
-[14:16:57] error: Unable to bind script dlc001:SFBGS001_ZGField_HazardEffectScript to  (0112A286) because their base types do not match
-[14:16:57] error: Unable to bind script NewScript_MP_Test to  (0103B732) because their base types do not match
-[14:16:57] error: Unable to bind script dlc001:SFBGS001_VaruunWokButtonScript to  (01158076) because their base types do not match
-[14:16:58] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
-[14:16:58] error: Unable to bind script SFTA03:SFTA03_MantisSpawnScript to  (FD045BDE) because their base types do not match
-[14:16:59] error: Unable to bind script sq_outpostcargolinkshipscript to OutpostCargoLinkShip01_Template (00255CC6) because their base types do not match
-[14:16:59] error: Unable to bind script LC088_DefensiveBatteryScript to DefensiveBattery_Laser_Template (002251EE) because their base types do not match
-[14:16:59] error: Unable to bind script LC088_DefensiveBatteryScript to SFTER_MQ03_ShieldAMPTest (0302C510) because their base types do not match
-[14:17:03] error: Unable to bind script SFTA06:SFTA06OpenRefOnActivate to  (FD07712C) because their base types do not match
-[14:17:06] error: Unable to bind script ENV_Temp_SetPlayerGravityScaleScript to  (00000014) because their base types do not match
-[14:17:07] error: Unable to bind script BQ01_BarrettSceneBackupScript to alias Barrett on quest COM_Quest_Barrett_Q02 (00002FAE) because their base types do not match
-[14:17:07] warning: Property RewardAmount on script COM_CoraBookRemovalScript attached to alias Cora on quest COM_Companion_SamCoe_CoraCoe_Handler (00187BF1) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property iStageToSet on script RI07_OperatingTableAliasScript attached to alias InternalNeuroampCase on quest RI07 (0018B718) cannot be initialized because the script no longer contains that property
-[14:17:07] error: Unable to bind script MQ305PlayerShipPilotSeatScript to alias PlayerShipPilotSeat on quest MQ305 (0024EF9C) because their base types do not match
-[14:17:07] error: Unable to bind script SQ_GenericCrewAliasScript to alias SpawnedGenericCrew on quest SQ_Crew (002A567D) because their base types do not match
-[14:17:07] error: Property StorageContainer on script dlc001:SFBGS001_Z03_HoarderScript attached to alias Trash on quest SFBGS001_VkaiZ03b (01040788) cannot be bound because  (0103E178) is not the right type
-[14:17:07] warning: Property SFBGS001LC60Int02 on script dlc001:SFBGS001_MQIN_FollowerWaitScript attached to alias Player on quest SFBGS001_MQIN (0110AAD5) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property JemisonOrbit on script SFBGS00D:SSFL_SE_EC07_PlayerAliasScript attached to alias Player on quest SFFL_SE_EC07 (0205CE32) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property iStageToSet on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property myQuest on script SFTA03:SFTA03_OnLoadGameScript attached to alias Oleg on quest SFTA03_MiscSupport (FD0421BD) cannot be initialized because the script no longer contains that property
-[14:17:07] error: Unable to bind script SFTA03:SFTA03_ZeroGDeathScript to alias Mantis on quest sfta03 (FD0421BE) because their base types do not match
-[14:17:07] error: Property CombatTargets on script bescript attached to SFFL_BE_RS03 (02070178) cannot be bound because <nullptr alias> (51) on quest SFFL_BE_RS03 (02070178) is not the right type
-[14:17:07] warning: Property MQ305Delay on script SFBGS00D:SQ_StarbornContainerScript attached to SQ_StarbornContainer (020522D4) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property MajorQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property iResetStage on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property AllQuestsList on script sfbgs050:sfter_sq_mqincursionsscript attached to SFTER_MQ03 (03028050) cannot be initialized because the script no longer contains that property
-[14:17:07] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr form> (0112A294) is not the right type
-[14:17:07] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_00 (010D2626) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_00 (010D2626) is not the right type
-[14:17:07] error: Property HailingShip on script SEScript attached to SFFL_SE_RS03 (02080D2E) cannot be bound because <nullptr alias> (38) on quest SFFL_SE_RS03 (02080D2E) is not the right type
-[14:17:07] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to AndrejaREF (000059A9) cannot be initialized because the script no longer contains that property
-[14:17:07] error: Property StopFollowConditions on script DefaultFollowerToggleQuestScript attached to FFCydoniaZ05 (000D6927) cannot be bound because  (000E6F6F) is not the right type
-[14:17:07] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to BarrettREF (00005788) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property COM_CombatResponseCivilianList on script companioncrimeresponsescript attached to SarahMorganREF (00005986) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property VendorContainerKeyword01 on script sq_groups_questscript attached to SQ_Groups (001A9565) cannot be initialized because the script no longer contains that property
-[14:17:07] error: Struct variable of property ChangeLocationStages on script defaultquestchangelocationscript attached to SFFL_SE_KT01_MoldBlobs (02063A89) cannot be bound because <nullptr alias> (97) on quest SFFL_SE_KT01_MoldBlobs (02063A89) is not the right type
-[14:17:07] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C04) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property PlayerAllyFaction on script SFBGS050:SecretDoorAutoTrigger attached to SecretDoor_AutomaticTrigger (03071FE3) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BF7) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068C00) cannot be initialized because the script no longer contains that property
-[14:17:07] error: Property RewardAmountGlobalActual on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr form> (0112A290) is not the right type
-[14:17:07] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local_01 (010D262B) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local_01 (010D262B) is not the right type
-[14:17:07] warning: Property SFFL_MS01_CrimeDialogue_Vote on script SFBGS00D:SFFL_MS01_QuestScript attached to SFFL_MS01_Quest (0202123F) cannot be initialized because the script no longer contains that property
-[14:17:07] error: Property TargetLocation on script missionhuntquestscript attached to SFBGS001_MB_Hunt01Local (010D2623) cannot be bound because <nullptr alias> (2) on quest SFBGS001_MB_Hunt01Local (010D2623) is not the right type
-[14:17:07] error: Property SFBGS001MasterQuest_KillAtBlack on script dlc001:sfbgs001masterquestscript attached to SFBGS001MasterQuest (0100081B) cannot be bound because  (01001CD5) is not the right type
-[14:17:07] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DA) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (01068BFB) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property CF03 on script CFSD01_QuestScript attached to CFSD01 (001E8E2A) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property WaitAfterDetectionMin on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property WaitAfterDetectionMax on script dlc001:SFBGS001_VortexVanishOnCombatScript attached to  (0105C2DB) cannot be initialized because the script no longer contains that property
-[14:17:07] warning: Property SFBGS001_WwiseEvent_QST_MQ06_VortexGate_Burst on script dlc001:sfbgs001lc06questscript attached to SFBGS001LC06 (0101D3C6) cannot be initialized because the script no longer contains that property
-[14:17:07] error: Property SceneScientistMarker on script SFBGS050:SFTER_MS02QuestScript attached to SFTER_MS02 (03043828) cannot be bound because <nullptr form> (03061715) is not the right type
-[14:17:21] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
-[14:17:21] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
-[14:17:21] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
-[14:17:21] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
-[14:17:21] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
-[14:17:21] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
-[14:17:21] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
-[14:17:21] error: alias DerelictShips on quest SFFL_SE_EC08 (02058CDB): Cannot add a None reference to the alias.
-[14:17:21] error: Cannot call GetCurrentLocation() on a None object, aborting function call
-[14:17:21] error:  (00055F2C): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F23): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F2D): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F22): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F28): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F2E): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F2F): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F25): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F24): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F21): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F29): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F20): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F26): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F32): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F27): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F33): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F2B): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F2A): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F30): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F1F): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F31): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F0D): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F0C): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F1A): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F1B): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F12): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F0B): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F17): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F13): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F16): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F0E): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F0A): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F0F): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F1C): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F1D): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F19): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F15): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F14): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F18): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F11): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error:  (00055F10): model was not loaded when we tried to play an animation on it (but it was disabled).
-[14:17:21] error: Cannot call Enable() on a None object, aborting function call
-[14:17:21] warning: Assigning None to a non-object variable named "::temp10"
-[14:17:21] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
-[14:17:21] error: Cannot call Enable() on a None object, aborting function call
-[14:17:21] warning: Assigning None to a non-object variable named "::temp10"
-[14:17:21] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
-[14:17:21] error: Cannot call Enable() on a None object, aborting function call
-[14:17:21] warning: Assigning None to a non-object variable named "::temp10"
-[14:17:21] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
-[14:17:21] error: Cannot call Enable() on a None object, aborting function call
-[14:17:21] warning: Assigning None to a non-object variable named "::temp26"
-[14:17:21] error: Cannot call SetForwardVelocity() on a None object, aborting function call
-[14:17:21] error: Cannot call GetValue() on a None object, aborting function call
-[14:17:21] warning: Assigning None to a non-object variable named "::temp28"
-[14:17:21] error: Cannot call DamageValue() on a None object, aborting function call
-[14:17:21] error: Cannot call Enable() on a None object, aborting function call
-[14:17:21] warning: Assigning None to a non-object variable named "::temp26"
-[14:17:21] error: Cannot call SetForwardVelocity() on a None object, aborting function call
-[14:17:21] error: Cannot call GetValue() on a None object, aborting function call
-[14:17:21] warning: Assigning None to a non-object variable named "::temp28"
-[14:17:21] error: Cannot call DamageValue() on a None object, aborting function call
-[14:17:21] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
-[14:17:21] error: Cannot call AssignButtonName() on a None object, aborting function call
-[14:17:21] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
-[14:17:21] error: Cannot call AssignButtonName() on a None object, aborting function call
-[14:17:21] error:  (FF01559C): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
-[14:17:21] error:  (FF015599): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
-[14:17:21] error:  (001D9D7B): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
-[14:17:22] error: Property Alias_Wilkes on script Fragments:Quests:QF_FFNewAtlantis03_000A47F2 attached to FFNewAtlantis03 (000A47F2) cannot be bound because <nullptr alias> (6) on quest FFNewAtlantis03 (000A47F2) is not the right type
-[14:17:22] error: Property Alias_Chisolm on script Fragments:Quests:QF_FFNewAtlantis03_000A47F2 attached to FFNewAtlantis03 (000A47F2) cannot be bound because <nullptr alias> (5) on quest FFNewAtlantis03 (000A47F2) is not the right type
-[14:17:22] error: Property MansionTerrormorphDeadScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAF) is not the right type
-[14:17:22] error: Property RikuMansionOfficeScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB1) is not the right type
-[14:17:22] error: Property Alias_DealerArrestFurniture on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (14) on quest sfta05 (FD0618A0) is not the right type
-[14:17:22] error: Property MansionTerrormorphIntroScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB0) is not the right type
-[14:17:22] error: Property Alias_UCSupportEnableMarker on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (116) on quest sfta05 (FD0618A0) is not the right type
-[14:17:22] error: Property VillaBasementOpen on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAE) is not the right type
-[14:17:22] error: Property MansionMinigunBoss on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB2) is not the right type
-[14:17:22] error: Property RikuMansionIntercomIntro on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAD) is not the right type
-[14:17:22] error: Property FECell on script SFTA04:Fragments:Quests:QF_SFTA04_FD010461 attached to sfta04 (FD050461) cannot be bound because <nullptr form> (FD050051) is not the right type
-[14:17:22] warning: Property Alias_ShipHatchDoor on script Fragments:Quests:QF_SE_AC01_EliteCrewEncounte_0005B4B0 attached to SE_AC01 (0005B4B0) cannot be initialized because the script no longer contains that property
-[14:17:22] warning: Property Player on script SFBGS050:Fragments:Quests:QF_SFBGS050_CommonWeaponPerk_0205E463 attached to SFBGS050_CommonWeaponPerk_Quest (0305E463) cannot be initialized because the script no longer contains that property
-[14:17:23] error: Cannot call GetBaseObject() on a None object, aborting function call
-[14:17:23] error: Cannot call Is3DLoaded() on a None object, aborting function call
-[14:17:23] warning: Assigning None to a non-object variable named "::temp1"
-[14:17:23] error: None: is not a valid inventory item.
-[14:17:23] error:  (FF01D45E): is not a map marker.
-[14:17:23] error: None: is not a valid inventory item.
-[14:17:23] error: Cannot call GetSize() on a None object, aborting function call
-[14:17:23] warning: Assigning None to a non-object variable named "::temp21"
-[14:17:23] error:  (FF01D45E): is not a map marker.
-[14:17:23] error: EminMacarREF (0029A5F6): cannot enable an object with an enable state parent.
-[14:17:23] error: None: is not a valid inventory item.
-[14:17:23] error: "LooksMenu" is not a valid menu name.
-[14:17:23] error:  (FF01D45E): is not a map marker.
-[14:17:23] error:  (FF01D45E): is not a map marker.
-[14:17:23] error: Cannot register for an event from a None object
-[14:17:24] error:  (0024D02A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
-[14:17:24] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-[14:17:24] warning: Assigning None to a non-object variable named "::temp30"
-[14:17:24] error: Cannot calculate distance between and object and None
-[14:17:24] error:  (0016E1D6): cannot be moved to a None object's location.
-[14:17:24] error: Cannot call IsInLocation() on a None object, aborting function call
-[14:17:24] warning: Assigning None to a non-object variable named "::temp84"
-[14:17:24] error: Cannot call AllowPCDialogue() on a None object, aborting function call
-[14:17:24] error:  (0024D02F): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
-[14:17:24] error: Cannot calculate distance between and object and None
-[14:17:24] error:  (000D87A3): cannot be moved to a None object's location.
-[14:17:24] error: Cannot calculate distance between and object and None
-[14:17:24] error:  (0015CF3C): cannot be moved to a None object's location.
-[14:17:24] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-[14:17:24] error:  (0024D02B): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
-[14:17:24] warning: Assigning None to a non-object variable named "sceneIsPlaying"
-[14:17:24] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-[14:17:24] warning: Assigning None to a non-object variable named "sceneIsPlaying"
-[14:17:24] error:  (0024D02E): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
-[14:17:24] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-[14:17:24] error: Cannot call SetValue() on a None object, aborting function call
-[14:17:24] error: Cannot call AddKeyword() on a None object, aborting function call
-[14:17:24] error: Cannot call AddKeyword() on a None object, aborting function call
-[14:17:24] error: Cannot register for an event from a None object
-[14:17:24] error: Cannot register for an event from a None object
-[14:17:24] error: Cannot register for an event from a None object
-[14:17:24] error:  (0024D02D): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
-[14:17:24] error: Cannot calculate distance between and object and None
-[14:17:24] warning: Assigning None to a non-object variable named "sceneIsPlaying"
-[14:17:24] error:  (00064EEA): cannot be moved to a None object's location.
-[14:17:24] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
-[14:17:24] error: Cannot call Enable() on a None object, aborting function call
-[14:17:24] warning: Assigning None to a non-object variable named "::temp21"
-[14:17:24] error: Cannot call Disable() on a None object, aborting function call
-[14:17:24] error: Cannot calculate distance between and object and None
-[14:17:24] warning: Assigning None to a non-object variable named "sceneIsPlaying"
-[14:17:24] error:  (0024D02C): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
-[14:17:24] error: ShipServices_ClinicRef (0014A7FF): cannot be moved to a None object's location.
-[14:17:24] error: Cannot calculate distance between and object and None
-[14:17:25] error:  (001433E7): cannot be moved to a None object's location.
-[14:17:25] SkTr_Proto015_Harness SKTR|H015|START when=Start session=1
-[14:17:25] SkTr_Proto015_Harness SKTR|H015|ready|p3d=Yes waited=0.000000
-[14:17:36] SkTr_Proto015_Harness SKTR|H015|forms|aliases=10 a=FD091100 a_count=14 b=FD0A1180 b_count=4 travel=4 landing=8 mode=040011F0 program=1 pilotkw=00005627 engine=001EF0CD crew=00040CE0 npckw=00013794
-[14:17:37] error: Cannot call GetCurrentLocation() on a None object, aborting function call
-[14:17:37] error:  (0527D958): cannot be moved.
-[14:17:37] error:  (0527D91C): cannot be moved.
-[14:17:37] error:  (0527D99D): cannot be moved.
-[14:17:37] error: Cannot call IsSameLocation() on a None object, aborting function call
-[14:17:37] warning: Assigning None to a non-object variable named "::temp20"
-[14:17:44] SkTr_Proto015_Harness SKTR|H015|space|ok=Yes how=debug_go_to_space waited=0.000000 ship=0003F7E8 aboard=Yes sit=2
-[14:17:45] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=00054511 ref=FF020507 alias=Yes jumped=Yes persist=No
-[14:17:46] error:  (FF020934): cannot be moved.
-[14:17:46] error:  (FF02093C): cannot be moved.
-[14:17:46] error:  (FF020928): cannot be moved.
-[14:17:46] error:  (FF020937): cannot be moved.
-[14:17:54] error:  (FF020507): Invalid Spaceship Part ID 4..
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Describe() - "SkTr_Proto015_Harness.psc" Line 471
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 654
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 631
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:17:54] SkTr_Proto015_Harness SKTR|H015|ship|tag=vanilla_camulus ref=FF020507 base=00054511 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=19502.000000 crew=225.000000 doors=0 ramps=0 cargo=360.000000 pilot=FF020527 pilotbase=00054512 length=352.702209
-[14:17:54] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 655
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 631
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:17:54] SkTr_Proto015_Harness SKTR|H015|release|tag=vanilla_camulus ref=FF020507 released=yes
-[14:17:58] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091103 ref=FF021FF8 alias=Yes jumped=Yes persist=No
-[14:18:06] error:  (FF021FF8): Invalid Spaceship Part ID 4..
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Describe() - "SkTr_Proto015_Harness.psc" Line 471
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 654
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 632
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:18:07] SkTr_Proto015_Harness SKTR|H015|ship|tag=copy_a ref=FF021FF8 base=FD091103 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=19502.000000 crew=225.000000 doors=0 ramps=0 cargo=360.000000 pilot=FF021FFD pilotbase=FD091106 length=352.702209
-[14:18:07] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 655
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 632
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:18:07] SkTr_Proto015_Harness SKTR|H015|release|tag=copy_a ref=FF021FF8 released=yes
-[14:18:10] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD0A1181 ref=FF022002 alias=Yes jumped=Yes persist=No
-[14:18:19] error:  (FF022002): Invalid Spaceship Part ID 4..
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Describe() - "SkTr_Proto015_Harness.psc" Line 471
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 654
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 633
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:18:19] SkTr_Proto015_Harness SKTR|H015|ship|tag=copy_b ref=FF022002 base=FD0A1181 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=19502.000000 crew=225.000000 doors=0 ramps=0 cargo=360.000000 pilot=FF022007 pilotbase=FD0A1184 length=352.702209
-[14:18:19] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 655
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 633
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:18:19] SkTr_Proto015_Harness SKTR|H015|release|tag=copy_b ref=FF022002 released=yes
-[14:18:23] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF02200C alias=Yes jumped=Yes persist=No
-[14:18:31] error:  (FF02200C): Invalid Spaceship Part ID 4..
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Describe() - "SkTr_Proto015_Harness.psc" Line 471
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 654
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 634
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:18:32] SkTr_Proto015_Harness SKTR|H015|ship|tag=vanilla_cutter ref=FF02200C base=0002CC6C enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=469.000000 crew=3.000000 doors=1 ramps=1 cargo=420.000000 pilot=FF022061 pilotbase=0002CC6D length=42.959583
-[14:18:32] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 655
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 634
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:18:32] SkTr_Proto015_Harness SKTR|H015|release|tag=vanilla_cutter ref=FF02200C released=yes
-[14:18:35] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF022455 alias=Yes jumped=Yes persist=No
-[14:18:44] error:  (FF022455): Invalid Spaceship Part ID 4..
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Describe() - "SkTr_Proto015_Harness.psc" Line 471
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 654
+[18:39:38] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[18:39:38] error: Cannot call Enable() on a None object, aborting function call
+[18:39:38] warning: Assigning None to a non-object variable named "::temp10"
+[18:39:38] error: alias ChosenTerranAttackers on quest SFTER_INC_SE_SpacePatrol01 (030A9B2A): Cannot add a None reference to the alias.
+[18:39:38] error: Cannot call Enable() on a None object, aborting function call
+[18:39:38] warning: Assigning None to a non-object variable named "::temp26"
+[18:39:38] error: Cannot call SetForwardVelocity() on a None object, aborting function call
+[18:39:38] error: Cannot call GetValue() on a None object, aborting function call
+[18:39:38] warning: Assigning None to a non-object variable named "::temp28"
+[18:39:38] error: Cannot call DamageValue() on a None object, aborting function call
+[18:39:38] error: Cannot call Enable() on a None object, aborting function call
+[18:39:38] warning: Assigning None to a non-object variable named "::temp26"
+[18:39:38] error: Cannot call SetForwardVelocity() on a None object, aborting function call
+[18:39:38] error: Cannot call GetValue() on a None object, aborting function call
+[18:39:38] warning: Assigning None to a non-object variable named "::temp28"
+[18:39:38] error: Cannot call DamageValue() on a None object, aborting function call
+[18:39:38] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
+[18:39:38] error: Cannot call AssignButtonName() on a None object, aborting function call
+[18:39:38] error: Cannot call AssignLoadElevatorData() on a None object, aborting function call
+[18:39:38] error: Cannot call AssignButtonName() on a None object, aborting function call
+[18:39:38] error:  (FF0155B8): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[18:39:38] error:  (FF0155B7): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[18:39:38] error:  (FF0155B4): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "Play01".
+[18:39:40] error: Property Alias_Wilkes on script Fragments:Quests:QF_FFNewAtlantis03_000A47F2 attached to FFNewAtlantis03 (000A47F2) cannot be bound because <nullptr alias> (6) on quest FFNewAtlantis03 (000A47F2) is not the right type
+[18:39:40] error: Property Alias_Chisolm on script Fragments:Quests:QF_FFNewAtlantis03_000A47F2 attached to FFNewAtlantis03 (000A47F2) cannot be bound because <nullptr alias> (5) on quest FFNewAtlantis03 (000A47F2) is not the right type
+[18:39:40] error: Property MansionTerrormorphIntroScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB0) is not the right type
+[18:39:40] error: Property Alias_DealerArrestFurniture on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (14) on quest sfta05 (FD0618A0) is not the right type
+[18:39:40] error: Property RikuMansionOfficeScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB1) is not the right type
+[18:39:40] error: Property VillaBasementOpen on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAE) is not the right type
+[18:39:40] error: Property MansionMinigunBoss on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DB2) is not the right type
+[18:39:40] error: Property MansionTerrormorphDeadScene on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAF) is not the right type
+[18:39:40] error: Property Alias_UCSupportEnableMarker on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because <nullptr alias> (116) on quest sfta05 (FD0618A0) is not the right type
+[18:39:40] error: Property RikuMansionIntercomIntro on script SFTA05:Fragments:Quests:QF_SFTA05_FD0118A0 attached to sfta05 (FD0618A0) cannot be bound because  (FD061DAD) is not the right type
+[18:39:40] error: Property FECell on script SFTA04:Fragments:Quests:QF_SFTA04_FD010461 attached to sfta04 (FD050461) cannot be bound because <nullptr form> (FD050051) is not the right type
+[18:39:40] warning: Property Alias_ShipHatchDoor on script Fragments:Quests:QF_SE_AC01_EliteCrewEncounte_0005B4B0 attached to SE_AC01 (0005B4B0) cannot be initialized because the script no longer contains that property
+[18:39:40] warning: Property Player on script SFBGS050:Fragments:Quests:QF_SFBGS050_CommonWeaponPerk_0205E463 attached to SFBGS050_CommonWeaponPerk_Quest (0305E463) cannot be initialized because the script no longer contains that property
+[18:39:40] error: Cannot call GetBaseObject() on a None object, aborting function call
+[18:39:40] error: Cannot call Is3DLoaded() on a None object, aborting function call
+[18:39:40] warning: Assigning None to a non-object variable named "::temp1"
+[18:39:40] error:  (FF01BB83): is not a map marker.
+[18:39:41] error: None: is not a valid inventory item.
+[18:39:41] error: Cannot call GetSize() on a None object, aborting function call
+[18:39:41] warning: Assigning None to a non-object variable named "::temp21"
+[18:39:41] error:  (FF01BB83): is not a map marker.
+[18:39:41] error: None: is not a valid inventory item.
+[18:39:41] error: EminMacarREF (0029A5F6): cannot enable an object with an enable state parent.
+[18:39:41] error: "LooksMenu" is not a valid menu name.
+[18:39:41] error: None: is not a valid inventory item.
+[18:39:41] error:  (FF01BB83): is not a map marker.
+[18:39:41] error:  (FF01BB83): is not a map marker.
+[18:39:41] error: Cannot register for an event from a None object
+[18:39:41] error:  (0024D02A): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[18:39:41] error: Cannot calculate distance between and object and None
+[18:39:41] error:  (0016E1D6): cannot be moved to a None object's location.
+[18:39:42] error: Cannot call AllowPCDialogue() on a None object, aborting function call
+[18:39:42] error: Cannot calculate distance between and object and None
+[18:39:42] error:  (0024D02F): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[18:39:42] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[18:39:42] error:  (000D87A3): cannot be moved to a None object's location.
+[18:39:42] warning: Assigning None to a non-object variable named "::temp30"
+[18:39:42] error: Cannot calculate distance between and object and None
+[18:39:42] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[18:39:42] error:  (0015CF3C): cannot be moved to a None object's location.
+[18:39:42] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[18:39:42] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[18:39:42] error: Cannot call SetValue() on a None object, aborting function call
+[18:39:42] error: Cannot call AddKeyword() on a None object, aborting function call
+[18:39:42] error: Cannot call AddKeyword() on a None object, aborting function call
+[18:39:42] error: Cannot register for an event from a None object
+[18:39:42] error: Cannot register for an event from a None object
+[18:39:42] error: Cannot register for an event from a None object
+[18:39:42] error:  (0024D02B): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[18:39:42] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[18:39:42] error: Cannot call Enable() on a None object, aborting function call
+[18:39:42] warning: Assigning None to a non-object variable named "::temp21"
+[18:39:42] error: Cannot call IsInLocation() on a None object, aborting function call
+[18:39:42] warning: Assigning None to a non-object variable named "::temp84"
+[18:39:42] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[18:39:42] error:  (0024D02E): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[18:39:42] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[18:39:42] error:  (0024D02D): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[18:39:42] error: Cannot calculate distance between and object and None
+[18:39:42] error: Unable to call IsPlaying - no native object bound to the script object, or object is of incorrect type
+[18:39:42] error:  (00064EEA): cannot be moved to a None object's location.
+[18:39:42] warning: Assigning None to a non-object variable named "sceneIsPlaying"
+[18:39:42] error: Cannot calculate distance between and object and None
+[18:39:42] error: ShipServices_ClinicRef (0014A7FF): cannot be moved to a None object's location.
+[18:39:42] error: Cannot calculate distance between and object and None
+[18:39:42] error:  (0024D02C): the animation graph (AnimTextData\Tables\Graphs\HybridStateGraph01.agx) cannot currently process event "StateA_Idle".
+[18:39:42] error:  (001433E7): cannot be moved to a None object's location.
+[18:39:43] SkTr_Proto015_Harness SKTR|H015|START when=Start session=1
+[18:39:43] SkTr_Proto015_Harness SKTR|H015|ready|p3d=Yes waited=0.000000
+[18:39:54] SkTr_Proto015_Harness SKTR|H015|forms|aliases=10 a=FD091100 a_count=14 b=FD0A1180 b_count=4 travel=4 landing=8 mode=040011F0 program=1 pilotkw=00005627 engine=001EF0CD crew=00040CE0 npckw=00013794
+[18:39:55] error: Cannot call GetCurrentLocation() on a None object, aborting function call
+[18:39:55] error:  (0527D99D): cannot be moved.
+[18:39:55] error:  (0527D958): cannot be moved.
+[18:39:55] error:  (0527D91C): cannot be moved.
+[18:39:55] error: Cannot call IsSameLocation() on a None object, aborting function call
+[18:39:55] warning: Assigning None to a non-object variable named "::temp20"
+[18:40:02] SkTr_Proto015_Harness SKTR|H015|space|ok=Yes how=debug_go_to_space waited=0.000000 ship=0003F7E8 aboard=Yes sit=2
+[18:40:03] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=00054511 ref=FF01E355 alias=Yes jumped=Yes persist=No
+[18:40:04] error:  (FF01E789): cannot be moved.
+[18:40:04] error:  (FF01E781): cannot be moved.
+[18:40:04] error:  (FF01E784): cannot be moved.
+[18:40:04] error:  (FF01E775): cannot be moved.
+[18:40:12] error:  (FF01E355): Invalid Spaceship Part ID 4..
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Describe() - "SkTr_Proto015_Harness.psc" Line 475
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 661
 	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 635
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:18:44] SkTr_Proto015_Harness SKTR|H015|ship|tag=cutter_a ref=FF022455 base=FD091107 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=469.000000 crew=3.000000 doors=0 ramps=0 cargo=420.000000 pilot=FF022458 pilotbase=FD09110A length=42.959583
-[14:18:44] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 655
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:40:12] SkTr_Proto015_Harness SKTR|H015|ship|tag=vanilla_camulus ref=FF01E355 base=00054511 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=19502.000000 crew=225.000000 doors=0 ramps=0 cargo=360.000000 pilot=FF01E375 pilotbase=00054512 length=352.702209
+[18:40:12] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 662
 	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 635
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:18:44] SkTr_Proto015_Harness SKTR|H015|release|tag=cutter_a ref=FF022455 released=yes
-[14:18:48] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD0A1185 ref=FF02245C alias=Yes jumped=Yes persist=No
-[14:18:56] error:  (FF02245C): Invalid Spaceship Part ID 4..
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Describe() - "SkTr_Proto015_Harness.psc" Line 471
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 654
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:40:12] SkTr_Proto015_Harness SKTR|H015|release|tag=vanilla_camulus ref=FF01E355 released=yes
+[18:40:16] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091103 ref=FF01FE5B alias=Yes jumped=Yes persist=No
+[18:40:24] error:  (FF01FE5B): Invalid Spaceship Part ID 4..
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Describe() - "SkTr_Proto015_Harness.psc" Line 475
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 661
 	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 636
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:18:56] SkTr_Proto015_Harness SKTR|H015|ship|tag=cutter_b ref=FF02245C base=FD0A1185 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=469.000000 crew=3.000000 doors=0 ramps=0 cargo=420.000000 pilot=FF02245F pilotbase=FD0A1188 length=42.959583
-[14:18:56] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 655
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:40:24] SkTr_Proto015_Harness SKTR|H015|ship|tag=copy_a ref=FF01FE5B base=FD091103 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=19502.000000 crew=225.000000 doors=0 ramps=0 cargo=360.000000 pilot=FF01FE60 pilotbase=FD091106 length=352.702209
+[18:40:25] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 662
 	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 636
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:18:56] SkTr_Proto015_Harness SKTR|H015|release|tag=cutter_b ref=FF02245C released=yes
-[14:19:00] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091103 ref=FF022463 alias=Yes jumped=Yes persist=No
-[14:19:01] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF02246E alias=Yes jumped=Yes persist=No
-[14:19:16] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_a t=10.000000 x=-0.013306 y=2782.087891 z=0.000000 to_target=274.819977 to_home=1078.738159 target_to_home=811.600952 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
-[14:19:27] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_a t=20.000000 x=-0.013306 y=2782.087891 z=0.000000 to_target=206.639374 to_home=657.126831 target_to_home=822.562195 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
-[14:19:38] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_a t=30.000000 x=-0.013306 y=2782.087891 z=0.000000 to_target=224.784225 to_home=244.787857 target_to_home=397.149231 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
-[14:19:50] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_a t=40.000000 x=-0.013306 y=2782.087891 z=0.000000 to_target=221.757065 to_home=219.711426 target_to_home=400.996643 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
-[14:20:01] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_a t=50.000000 x=-0.013306 y=2782.087891 z=0.000000 to_target=485.497589 to_home=629.978882 target_to_home=586.630676 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
-[14:20:12] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_a t=60.000000 x=-0.013306 y=2782.087891 z=0.000000 to_target=512.058533 to_home=1051.551270 target_to_home=880.036499 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
-[14:20:13] SkTr_Proto015_Harness SKTR|H015|fight|tag=copy_a ran=yes seconds=60.000000 combat=Yes target_hull_start=469.000000 target_hull_end=469.000000 target_dead=No moved=0.000000 pilot=FF022468 pilotbase=FD091106 captain=FD091106 captain_ours=Yes
-[14:20:13] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 693
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:40:25] SkTr_Proto015_Harness SKTR|H015|release|tag=copy_a ref=FF01FE5B released=yes
+[18:40:28] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD0A1181 ref=FF01FE65 alias=Yes jumped=Yes persist=No
+[18:40:37] error:  (FF01FE65): Invalid Spaceship Part ID 4..
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Describe() - "SkTr_Proto015_Harness.psc" Line 475
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 661
 	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 637
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:20:13] SkTr_Proto015_Harness SKTR|H015|release|tag=copy_a_t ref=FF02246E released=yes
-[14:20:13] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 694
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:40:37] SkTr_Proto015_Harness SKTR|H015|ship|tag=copy_b ref=FF01FE65 base=FD0A1181 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=19502.000000 crew=225.000000 doors=0 ramps=0 cargo=360.000000 pilot=FF01FE6A pilotbase=FD0A1184 length=352.702209
+[18:40:37] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 662
 	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 637
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:20:13] SkTr_Proto015_Harness SKTR|H015|release|tag=copy_a ref=FF022463 released=yes
-[14:20:14] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD0A1181 ref=FF022968 alias=Yes jumped=Yes persist=No
-[14:20:14] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF022972 alias=Yes jumped=Yes persist=No
-[14:20:29] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_b t=10.000000 x=-0.014404 y=5523.321777 z=0.000000 to_target=512.067749 to_home=1483.688843 target_to_home=989.133789 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
-[14:20:40] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_b t=20.000000 x=-0.014404 y=5523.321777 z=0.000000 to_target=214.051941 to_home=1059.763672 target_to_home=986.182068 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
-[14:20:52] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_b t=30.000000 x=-0.014404 y=5523.321777 z=0.000000 to_target=714.478577 to_home=636.812012 target_to_home=351.892761 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
-[14:21:03] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_b t=40.000000 x=-0.014404 y=5523.321777 z=0.000000 to_target=153.935211 to_home=219.205414 target_to_home=135.872025 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
-[14:21:14] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_b t=50.000000 x=-0.014404 y=5523.321777 z=0.000000 to_target=271.390106 to_home=226.075195 target_to_home=408.221039 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
-[14:21:26] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_b t=60.000000 x=-0.014404 y=5523.321777 z=0.000000 to_target=222.189743 to_home=643.935242 target_to_home=764.521545 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
-[14:21:26] SkTr_Proto015_Harness SKTR|H015|fight|tag=copy_b ran=yes seconds=60.000000 combat=Yes target_hull_start=469.000000 target_hull_end=469.000000 target_dead=No moved=0.000000 pilot=FF02296D pilotbase=FD0A1184 captain=FD0A1184 captain_ours=Yes
-[14:21:26] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 693
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:40:37] SkTr_Proto015_Harness SKTR|H015|release|tag=copy_b ref=FF01FE65 released=yes
+[18:40:41] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF01FE6F alias=Yes jumped=Yes persist=No
+[18:40:49] error:  (FF01FE6F): Invalid Spaceship Part ID 4..
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Describe() - "SkTr_Proto015_Harness.psc" Line 475
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 661
 	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 638
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:21:26] SkTr_Proto015_Harness SKTR|H015|release|tag=copy_b_t ref=FF022972 released=yes
-[14:21:26] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 694
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:40:49] SkTr_Proto015_Harness SKTR|H015|ship|tag=vanilla_cutter ref=FF01FE6F base=0002CC6C enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=469.000000 crew=3.000000 doors=1 ramps=1 cargo=420.000000 pilot=FF01FEC4 pilotbase=0002CC6D length=42.959583
+[18:40:50] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 662
 	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 638
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:21:26] SkTr_Proto015_Harness SKTR|H015|release|tag=copy_b ref=FF022968 released=yes
-[14:21:27] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=00054511 ref=FF022EB7 alias=Yes jumped=Yes persist=No
-[14:21:27] error:  (FF0232C4): cannot be moved.
-[14:21:27] error:  (FF0232D8): cannot be moved.
-[14:21:27] error:  (FF0232D0): cannot be moved.
-[14:21:27] error:  (FF0232D3): cannot be moved.
-[14:21:28] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF024929 alias=Yes jumped=Yes persist=No
-[14:21:39] SkTr_Proto015_Harness SKTR|H015|fight|tag=vanilla_camulus ran=yes seconds=7.000000 combat=Yes target_hull_start=469.000000 target_hull_end=0.000000 target_dead=Yes moved=0.000000 pilot=FF022ED7 pilotbase=00054512 captain=None captain_ours=No
-[14:21:39] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 693
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:40:50] SkTr_Proto015_Harness SKTR|H015|release|tag=vanilla_cutter ref=FF01FE6F released=yes
+[18:40:53] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF0202B8 alias=Yes jumped=Yes persist=No
+[18:41:02] error:  (FF0202B8): Invalid Spaceship Part ID 4..
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Describe() - "SkTr_Proto015_Harness.psc" Line 475
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 661
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 639
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:41:02] SkTr_Proto015_Harness SKTR|H015|ship|tag=cutter_a ref=FF0202B8 base=FD091107 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=469.000000 crew=3.000000 doors=0 ramps=0 cargo=420.000000 pilot=FF0202BB pilotbase=FD09110A length=42.959583
+[18:41:02] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 662
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 639
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:41:02] SkTr_Proto015_Harness SKTR|H015|release|tag=cutter_a ref=FF0202B8 released=yes
+[18:41:06] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD0A1185 ref=FF0202C0 alias=Yes jumped=Yes persist=No
+[18:41:14] error:  (FF0202C0): Invalid Spaceship Part ID 4..
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Describe() - "SkTr_Proto015_Harness.psc" Line 475
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 661
 	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 640
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:21:39] SkTr_Proto015_Harness SKTR|H015|release|tag=vanilla_camulus_t ref=FF024929 released=yes
-[14:21:39] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 694
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:41:14] SkTr_Proto015_Harness SKTR|H015|ship|tag=cutter_b ref=FF0202C0 base=FD0A1185 enabled=Yes p3d=Yes weapons=3 engines=1 shields=1 gravdrives=1 reactors=0 hull=469.000000 crew=3.000000 doors=0 ramps=0 cargo=420.000000 pilot=FF0202C3 pilotbase=FD0A1188 length=42.959583
+[18:41:14] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SpawnAndDescribe() - "SkTr_Proto015_Harness.psc" Line 662
 	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 640
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:21:39] SkTr_Proto015_Harness SKTR|H015|release|tag=vanilla_camulus ref=FF022EB7 released=yes
-[14:21:40] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF02501C alias=Yes jumped=Yes persist=No
-[14:21:41] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF025023 alias=Yes jumped=Yes persist=No
-[14:21:55] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=cutter_a t=10.000000 x=-0.106445 y=8753.882812 z=0.000000 to_target=319.788422 to_home=1097.438843 target_to_home=805.107971 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
-[14:22:07] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=cutter_a t=20.000000 x=-0.106445 y=8753.882812 z=0.000000 to_target=486.711670 to_home=679.036926 target_to_home=1162.019897 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
-[14:22:18] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=cutter_a t=30.000000 x=-0.106445 y=8753.882812 z=0.000000 to_target=1034.553833 to_home=279.622437 target_to_home=1301.851074 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
-[14:22:29] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=cutter_a t=40.000000 x=-0.106445 y=8753.882812 z=0.000000 to_target=190.103699 to_home=235.435837 target_to_home=249.422867 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
-[14:22:41] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=cutter_a t=50.000000 x=-0.106445 y=8753.882812 z=0.000000 to_target=346.259827 to_home=626.765137 target_to_home=794.545593 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
-[14:22:52] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=cutter_a t=60.000000 x=-0.106445 y=8753.882812 z=0.000000 to_target=1359.839111 to_home=1044.171387 target_to_home=1135.569458 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
-[14:22:52] SkTr_Proto015_Harness SKTR|H015|fight|tag=cutter_a ran=yes seconds=60.000000 combat=Yes target_hull_start=469.000000 target_hull_end=469.000000 target_dead=No moved=0.000000 pilot=FF02501F pilotbase=FD09110A captain=None captain_ours=No
-[14:22:52] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 693
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:41:14] SkTr_Proto015_Harness SKTR|H015|release|tag=cutter_b ref=FF0202C0 released=yes
+[18:41:18] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091103 ref=FF0202C7 alias=Yes jumped=Yes persist=No
+[18:41:19] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF0202D1 alias=Yes jumped=Yes persist=No
+[18:41:34] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_a t=10.000000 x=-0.048279 y=2776.664795 z=0.000000 to_target=342.941193 to_home=1114.159546 target_to_home=791.266174 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:41:45] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_a t=20.000000 x=-0.048279 y=2776.664795 z=0.000000 to_target=216.423615 to_home=691.315735 target_to_home=801.145691 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:41:56] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_a t=30.000000 x=-0.048279 y=2776.664795 z=0.000000 to_target=791.909180 to_home=270.851257 target_to_home=982.483337 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:42:08] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_a t=40.000000 x=-0.048279 y=2776.664795 z=0.000000 to_target=249.787003 to_home=167.051422 target_to_home=215.676544 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:42:19] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_a t=50.000000 x=-0.048279 y=2776.664795 z=0.000000 to_target=260.714111 to_home=584.452026 target_to_home=367.175110 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:42:30] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_a t=60.000000 x=-0.048279 y=2776.664795 z=0.000000 to_target=241.259293 to_home=1007.118408 target_to_home=1204.791016 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:42:31] SkTr_Proto015_Harness SKTR|H015|fight|tag=copy_a ran=yes seconds=60.000000 combat=Yes target_hull_start=469.000000 target_hull_end=469.000000 target_dead=No moved=0.000000 pilot=FF0202CC pilotbase=FD091106 captain=FD091106 captain_ours=Yes
+[18:42:31] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 700
 	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 641
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:22:52] SkTr_Proto015_Harness SKTR|H015|release|tag=cutter_a_t ref=FF025023 released=yes
-[14:22:52] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 508
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 694
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:42:31] SkTr_Proto015_Harness SKTR|H015|release|tag=copy_a_t ref=FF0202D1 released=yes
+[18:42:31] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 701
 	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 641
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 204
-	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 177
-[14:22:52] SkTr_Proto015_Harness SKTR|H015|release|tag=cutter_a ref=FF02501C released=yes
-[14:22:57] SkTr_Proto015_Harness SKTR|H015|audit|phase=ships_end kw=0 live=0 aliases=0 persist=0 vars=0
-[14:22:57] SkTr_Proto015_Harness SKTR|DONE|H015|program=Ships session=1 next=End
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:42:31] SkTr_Proto015_Harness SKTR|H015|release|tag=copy_a ref=FF0202C7 released=yes
+[18:42:32] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD0A1181 ref=FF0207FA alias=Yes jumped=Yes persist=No
+[18:42:32] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF020804 alias=Yes jumped=Yes persist=No
+[18:42:47] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_b t=10.000000 x=0.011475 y=5513.415527 z=0.000000 to_target=787.180786 to_home=1777.352417 target_to_home=1014.130127 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:42:58] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_b t=20.000000 x=0.011475 y=5513.415527 z=0.000000 to_target=217.795044 to_home=1357.890015 target_to_home=1191.921997 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:43:10] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_b t=30.000000 x=0.011475 y=5513.415527 z=0.000000 to_target=359.631042 to_home=942.017090 target_to_home=680.866333 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:43:21] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_b t=40.000000 x=0.011475 y=5513.415527 z=0.000000 to_target=411.926697 to_home=538.621277 target_to_home=391.947510 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:43:32] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_b t=50.000000 x=0.011475 y=5513.415527 z=0.000000 to_target=222.554642 to_home=228.028030 target_to_home=215.305573 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:43:44] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=copy_b t=60.000000 x=0.011475 y=5513.415527 z=0.000000 to_target=223.001923 to_home=415.748230 target_to_home=389.780396 combat=Yes target_combat=Yes hull=19502.000000 target_hull=469.000000
+[18:43:44] SkTr_Proto015_Harness SKTR|H015|fight|tag=copy_b ran=yes seconds=60.000000 combat=Yes target_hull_start=469.000000 target_hull_end=469.000000 target_dead=No moved=0.000000 pilot=FF0207FF pilotbase=FD0A1184 captain=FD0A1184 captain_ours=Yes
+[18:43:44] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 700
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 642
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:43:44] SkTr_Proto015_Harness SKTR|H015|release|tag=copy_b_t ref=FF020804 released=yes
+[18:43:44] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 701
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 642
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:43:44] SkTr_Proto015_Harness SKTR|H015|release|tag=copy_b ref=FF0207FA released=yes
+[18:43:45] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=00054511 ref=FF020D68 alias=Yes jumped=Yes persist=No
+[18:43:45] error:  (FF021181): cannot be moved.
+[18:43:45] error:  (FF021189): cannot be moved.
+[18:43:45] error:  (FF021175): cannot be moved.
+[18:43:45] error:  (FF021184): cannot be moved.
+[18:43:46] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF0227DA alias=Yes jumped=Yes persist=No
+[18:43:57] SkTr_Proto015_Harness SKTR|H015|fight|tag=vanilla_camulus ran=yes seconds=7.000000 combat=Yes target_hull_start=469.000000 target_hull_end=0.000000 target_dead=Yes moved=0.000000 pilot=FF020D88 pilotbase=00054512 captain=None captain_ours=No
+[18:43:57] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 700
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 644
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:43:57] SkTr_Proto015_Harness SKTR|H015|release|tag=vanilla_camulus_t ref=FF0227DA released=yes
+[18:43:57] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 701
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 644
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:43:57] SkTr_Proto015_Harness SKTR|H015|release|tag=vanilla_camulus ref=FF020D68 released=yes
+[18:43:58] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091107 ref=FF022DFD alias=Yes jumped=Yes persist=No
+[18:43:59] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF022E04 alias=Yes jumped=Yes persist=No
+[18:44:13] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=cutter_a t=10.000000 x=0.143311 y=8737.992188 z=0.000000 to_target=777.573853 to_home=1436.947998 target_to_home=683.912537 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
+[18:44:25] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=cutter_a t=20.000000 x=0.143311 y=8737.992188 z=0.000000 to_target=538.596802 to_home=1013.410706 target_to_home=973.505493 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
+[18:44:36] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=cutter_a t=30.000000 x=0.143311 y=8737.992188 z=0.000000 to_target=1023.633057 to_home=590.438904 target_to_home=937.608948 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
+[18:44:47] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=cutter_a t=40.000000 x=0.143311 y=8737.992188 z=0.000000 to_target=179.718811 to_home=171.262894 target_to_home=198.211472 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
+[18:44:59] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=cutter_a t=50.000000 x=0.143311 y=8737.992188 z=0.000000 to_target=1407.369141 to_home=262.868225 target_to_home=1308.382202 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
+[18:45:10] SkTr_Proto015_Harness SKTR|H015|fighttrace|tag=cutter_a t=60.000000 x=0.143311 y=8737.992188 z=0.000000 to_target=729.682983 to_home=684.310425 target_to_home=773.522644 combat=Yes target_combat=Yes hull=469.000000 target_hull=469.000000
+[18:45:10] SkTr_Proto015_Harness SKTR|H015|fight|tag=cutter_a ran=yes seconds=60.000000 combat=Yes target_hull_start=469.000000 target_hull_end=469.000000 target_dead=No moved=0.000000 pilot=FF022E00 pilotbase=FD09110A captain=None captain_ours=No
+[18:45:10] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 700
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 645
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:45:10] SkTr_Proto015_Harness SKTR|H015|release|tag=cutter_a_t ref=FF022E04 released=yes
+[18:45:10] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Fight() - "SkTr_Proto015_Harness.psc" Line 701
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 645
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:45:10] SkTr_Proto015_Harness SKTR|H015|release|tag=cutter_a ref=FF022DFD released=yes
+[18:45:11] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=FD091103 ref=FF02342D alias=Yes jumped=Yes persist=No
+[18:45:15] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapA when=native weapon_power=6/6/12 engine_power=22 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:45:15] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapA when=native pilot=FF023432 pilotbase=FD091106 pilot_level=55 pilot_combat=1 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=00000014 ship_target=0003F7E8
+[18:45:17] SkTr_Proto015_Harness SKTR|H015|swap|tag=swapA ship=FF02342D shipbase=FD091103 want=00054512 native=FF023432 nativebase=FD091106 placed=FF023437 route=old_pilot seat=None seat_from=None seat_kw=No
+[18:45:18] SkTr_Proto015_Harness SKTR|H015|swapstep|tag=swapA step=Seat new_flies=No pilot=FF023432 pilotbase=FD091106 autopilot=FF023432 new=FF023437 new_pilots=No new_cell=FF023431 new_aboard=Yes new_sit=0 new_seat=None new_off=No old=FF023432 old_pilots=Yes old_cell=FF023431 old_aboard=Yes old_sit=0 old_seat=None old_off=No
+[18:45:21] SkTr_Proto015_Harness SKTR|H015|swapstep|tag=swapA step=old_off new_flies=No pilot=FF023432 pilotbase=FD091106 autopilot=FF023432 new=FF023437 new_pilots=No new_cell=FF023431 new_aboard=Yes new_sit=0 new_seat=None new_off=No old=FF023432 old_pilots=Yes old_cell=FF023431 old_aboard=Yes old_sit=0 old_seat=None old_off=No
+[18:45:25] SkTr_Proto015_Harness SKTR|H015|swapstep|tag=swapA step=Crew new_flies=No pilot=FF023432 pilotbase=FD091106 autopilot=FF023432 new=FF023437 new_pilots=No new_cell=FF023431 new_aboard=Yes new_sit=0 new_seat=None new_off=No old=FF023432 old_pilots=Yes old_cell=FF023431 old_aboard=Yes old_sit=0 old_seat=None old_off=No
+[18:45:28] SkTr_Proto015_Harness SKTR|H015|swapstep|tag=swapA step=undone new_flies=No pilot=FF023432 pilotbase=FD091106 autopilot=FF023432 new=none old=FF023432 old_pilots=Yes old_cell=FF023431 old_aboard=Yes old_sit=0 old_seat=None old_off=No
+[18:45:29] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapA when=Ready weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:45:29] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapA when=Ready pilot=FF023432 pilotbase=FD091106 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None
+[18:45:30] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF02343A alias=Yes jumped=Yes persist=No
+[18:45:33] error:  (FF02342D): Spaceship is destroyed, cannot start combat.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SwapFight() - "SkTr_Proto015_Harness.psc" Line 742
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 647
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:45:33] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapA t=0.000000 to_target=504.942749 to_home=1164.902100 target_to_home=806.009766 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF023432 pilotbase=FD091106 pilot_ok=No
+[18:45:34] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapA when=t0 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:45:34] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapA when=t0 pilot=FF023432 pilotbase=FD091106 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF02343A on_target=No hostile=No reaction=0 target_fights_us=No
+[18:45:38] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapA t=3.000000 to_target=504.942749 to_home=995.086060 target_to_home=636.465942 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF023432 pilotbase=FD091106 pilot_ok=No
+[18:45:39] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapA when=T3 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:45:39] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapA when=T3 pilot=FF023432 pilotbase=FD091106 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF02343A on_target=No hostile=No reaction=0 target_fights_us=No
+[18:45:47] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapA t=10.000000 to_target=504.942749 to_home=673.057739 target_to_home=323.358307 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF023432 pilotbase=FD091106 pilot_ok=No
+[18:45:48] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapA when=T10 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:45:48] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapA when=T10 pilot=FF023432 pilotbase=FD091106 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF02343A on_target=No hostile=No reaction=0 target_fights_us=No
+[18:46:00] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapA t=20.000000 to_target=504.942749 to_home=296.165009 target_to_home=249.794250 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF023432 pilotbase=FD091106 pilot_ok=No
+[18:46:00] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapA when=T20 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:46:00] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapA when=T20 pilot=FF023432 pilotbase=FD091106 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF02343A on_target=No hostile=No reaction=0 target_fights_us=No
+[18:46:12] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapA t=30.000000 to_target=504.942749 to_home=383.990326 target_to_home=667.259094 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF023432 pilotbase=FD091106 pilot_ok=No
+[18:46:12] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapA when=T30 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:46:13] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapA when=T30 pilot=FF023432 pilotbase=FD091106 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF02343A on_target=No hostile=No reaction=0 target_fights_us=No
+[18:46:24] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapA t=40.000000 to_target=504.942749 to_home=795.090393 target_to_home=1119.398315 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF023432 pilotbase=FD091106 pilot_ok=No
+[18:46:25] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapA when=T40 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:46:25] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapA when=T40 pilot=FF023432 pilotbase=FD091106 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF02343A on_target=No hostile=No reaction=0 target_fights_us=No
+[18:46:37] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapA t=50.000000 to_target=504.942749 to_home=1241.754639 target_to_home=1576.694702 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF023432 pilotbase=FD091106 pilot_ok=No
+[18:46:37] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapA when=T50 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:46:37] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapA when=T50 pilot=FF023432 pilotbase=FD091106 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF02343A on_target=No hostile=No reaction=0 target_fights_us=No
+[18:46:49] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapA t=60.000000 to_target=504.942749 to_home=1696.120605 target_to_home=2035.675903 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF023432 pilotbase=FD091106 pilot_ok=No
+[18:46:49] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapA when=T60 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:46:50] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapA when=T60 pilot=FF023432 pilotbase=FD091106 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF02343A on_target=No hostile=No reaction=0 target_fights_us=No
+[18:46:50] SkTr_Proto015_Harness SKTR|H015|swapfight|tag=swapA ran=yes verdict=swap_none result=timeout seconds=60.000000 real_seconds=75.365997 target_hull_start=469.000000 target_hull_end=469.000000 target_dead=No shipbase=FD091103 want=00054512 pilotbase_start=FD091106 pilotbase_end=FD091106 pilot_end=FF023432 pilot_ok_start=No pilot_ok_end=No samples=8 wrong_pilot_samples=8 hull_end=19502.000000
+[18:46:50] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SwapFight() - "SkTr_Proto015_Harness.psc" Line 774
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 647
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:46:50] SkTr_Proto015_Harness SKTR|H015|release|tag=swapA_t ref=FF02343A released=yes
+[18:46:50] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SwapFight() - "SkTr_Proto015_Harness.psc" Line 775
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 647
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:46:50] SkTr_Proto015_Harness SKTR|H015|release|tag=swapA ref=FF02342D released=yes
+[18:46:54] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=00054511 ref=FF023883 alias=Yes jumped=Yes persist=No
+[18:46:54] error:  (FF023CA4): cannot be moved.
+[18:46:54] error:  (FF023C90): cannot be moved.
+[18:46:54] error:  (FF023C9F): cannot be moved.
+[18:46:54] error:  (FF023C9C): cannot be moved.
+[18:46:58] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapV when=native weapon_power=6/6/12 engine_power=22 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:46:58] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapV when=native pilot=FF0238A3 pilotbase=00054512 pilot_level=55 pilot_combat=1 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=00000014 ship_target=0003F7E8
+[18:47:01] SkTr_Proto015_Harness SKTR|H015|swap|tag=swapV ship=FF023883 shipbase=00054511 want=FD091106 native=FF0238A3 nativebase=00054512 placed=FF025306 route=old_pilot seat=None seat_from=None seat_kw=No
+[18:47:01] SkTr_Proto015_Harness SKTR|H015|swapstep|tag=swapV step=Seat new_flies=No pilot=FF0238A3 pilotbase=00054512 autopilot=FF0238A3 new=FF025306 new_pilots=No new_cell=FF0238A2 new_aboard=Yes new_sit=0 new_seat=None new_off=No old=FF0238A3 old_pilots=Yes old_cell=FF0238A2 old_aboard=Yes old_sit=0 old_seat=None old_off=No
+[18:47:05] SkTr_Proto015_Harness SKTR|H015|swapstep|tag=swapV step=old_off new_flies=No pilot=FF0238A3 pilotbase=00054512 autopilot=FF0238A3 new=FF025306 new_pilots=No new_cell=FF0238A2 new_aboard=Yes new_sit=0 new_seat=None new_off=No old=FF0238A3 old_pilots=Yes old_cell=FF0238A2 old_aboard=Yes old_sit=0 old_seat=None old_off=No
+[18:47:08] SkTr_Proto015_Harness SKTR|H015|swapstep|tag=swapV step=Crew new_flies=No pilot=FF0238A3 pilotbase=00054512 autopilot=FF0238A3 new=FF025306 new_pilots=No new_cell=FF0238A2 new_aboard=Yes new_sit=0 new_seat=None new_off=No old=FF0238A3 old_pilots=Yes old_cell=FF0238A2 old_aboard=Yes old_sit=0 old_seat=None old_off=No
+[18:47:12] SkTr_Proto015_Harness SKTR|H015|swapstep|tag=swapV step=undone new_flies=No pilot=FF0238A3 pilotbase=00054512 autopilot=FF0238A3 new=none old=FF0238A3 old_pilots=Yes old_cell=FF0238A2 old_aboard=Yes old_sit=0 old_seat=None old_off=No
+[18:47:12] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapV when=Ready weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:47:12] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapV when=Ready pilot=FF0238A3 pilotbase=00054512 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None
+[18:47:13] SkTr_Proto015_Harness SKTR|H015|spawn|ok=yes base=0002CC6C ref=FF0253C9 alias=Yes jumped=Yes persist=No
+[18:47:17] error:  (FF023883): Spaceship is destroyed, cannot start combat.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SwapFight() - "SkTr_Proto015_Harness.psc" Line 742
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 648
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:47:17] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapV t=0.000000 to_target=388.087463 to_home=516.154236 target_to_home=615.517944 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF0238A3 pilotbase=00054512 pilot_ok=No
+[18:47:17] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapV when=t0 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:47:18] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapV when=t0 pilot=FF0238A3 pilotbase=00054512 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF0253C9 on_target=No hostile=No reaction=0 target_fights_us=No
+[18:47:22] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapV t=3.000000 to_target=388.709656 to_home=407.884338 target_to_home=444.130249 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF0238A3 pilotbase=00054512 pilot_ok=No
+[18:47:22] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapV when=T3 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:47:23] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapV when=T3 pilot=FF0238A3 pilotbase=00054512 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF0253C9 on_target=No hostile=No reaction=0 target_fights_us=No
+[18:47:31] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapV t=10.000000 to_target=388.709595 to_home=383.050079 target_to_home=136.350220 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF0238A3 pilotbase=00054512 pilot_ok=No
+[18:47:31] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapV when=T10 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:47:32] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapV when=T10 pilot=FF0238A3 pilotbase=00054512 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF0253C9 on_target=No hostile=No reaction=0 target_fights_us=No
+[18:47:43] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapV t=20.000000 to_target=388.709595 to_home=698.614258 target_to_home=378.033722 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF0238A3 pilotbase=00054512 pilot_ok=No
+[18:47:43] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapV when=T20 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:47:44] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapV when=T20 pilot=FF0238A3 pilotbase=00054512 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF0253C9 on_target=No hostile=No reaction=0 target_fights_us=No
+[18:47:55] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapV t=30.000000 to_target=388.709595 to_home=1119.839966 target_to_home=831.808960 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF0238A3 pilotbase=00054512 pilot_ok=No
+[18:47:56] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapV when=T30 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:47:56] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapV when=T30 pilot=FF0238A3 pilotbase=00054512 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF0253C9 on_target=No hostile=No reaction=0 target_fights_us=No
+[18:48:08] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapV t=40.000000 to_target=388.709595 to_home=1563.411133 target_to_home=1290.424194 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF0238A3 pilotbase=00054512 pilot_ok=No
+[18:48:08] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapV when=T40 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:48:09] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapV when=T40 pilot=FF0238A3 pilotbase=00054512 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF0253C9 on_target=No hostile=No reaction=0 target_fights_us=No
+[18:48:20] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapV t=50.000000 to_target=388.709595 to_home=2014.696533 target_to_home=1750.142822 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF0238A3 pilotbase=00054512 pilot_ok=No
+[18:48:20] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapV when=T50 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:48:21] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapV when=T50 pilot=FF0238A3 pilotbase=00054512 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF0253C9 on_target=No hostile=No reaction=0 target_fights_us=No
+[18:48:32] SkTr_Proto015_Harness SKTR|H015|swaptrace|tag=swapV t=60.000000 to_target=388.709595 to_home=2469.468994 target_to_home=2210.283691 combat=No target_combat=No hull=19502.000000 target_hull=469.000000 pilot=FF0238A3 pilotbase=00054512 pilot_ok=No
+[18:48:33] SkTr_Proto015_Harness SKTR|H015|swapsys|tag=swapV when=T60 weapon_power=14/5/11 engine_power=16 shield_power=12 grav_power=0 wg1=00150500 wg1_health=534.000000 wg2=00025FB6 wg2_health=267.000000 wg3=00025FB3 wg3_health=328.000000 doors=0 crew_members=0 ship_ai=Yes ship_level=55
+[18:48:33] SkTr_Proto015_Harness SKTR|H015|swappilot|tag=swapV when=T60 pilot=FF0238A3 pilotbase=00054512 pilot_level=55 pilot_combat=0 pilot_ai=Yes pilot_unconscious=No pilot_off=No pilot_target=None ship_target=None target=FF0253C9 on_target=No hostile=No reaction=0 target_fights_us=No
+[18:48:33] SkTr_Proto015_Harness SKTR|H015|swapfight|tag=swapV ran=yes verdict=swap_none result=timeout seconds=60.000000 real_seconds=75.366028 target_hull_start=469.000000 target_hull_end=469.000000 target_dead=No shipbase=00054511 want=FD091106 pilotbase_start=00054512 pilotbase_end=00054512 pilot_end=FF0238A3 pilot_ok_start=No pilot_ok_end=No samples=8 wrong_pilot_samples=8 hull_end=19502.000000
+[18:48:33] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SwapFight() - "SkTr_Proto015_Harness.psc" Line 774
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 648
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:48:33] SkTr_Proto015_Harness SKTR|H015|release|tag=swapV_t ref=FF0253C9 released=yes
+[18:48:34] error: Cannot delete spaceships. Spaceships have special handling for their associated ship cells and can't be directly deleted. This reference will be disabled instead.
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Release() - "SkTr_Proto015_Harness.psc" Line 512
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.SwapFight() - "SkTr_Proto015_Harness.psc" Line 775
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.RunShips() - "SkTr_Proto015_Harness.psc" Line 648
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.Boot() - "SkTr_Proto015_Harness.psc" Line 208
+	[SkTr_Proto015_Harness (FD081002)].SkTr_Proto015_Harness.OnTimer() - "SkTr_Proto015_Harness.psc" Line 181
+[18:48:34] SkTr_Proto015_Harness SKTR|H015|release|tag=swapV ref=FF023883 released=yes
+[18:48:42] SkTr_Proto015_Harness SKTR|H015|audit|phase=ships_end kw=0 live=0 aliases=0 persist=0 vars=0
+[18:48:42] SkTr_Proto015_Harness SKTR|DONE|H015|program=Ships session=1 next=End

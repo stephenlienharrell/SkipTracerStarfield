@@ -21,8 +21,8 @@ class Args(unittest.TestCase):
         mods = [args[i + 1] for i, x in enumerate(args) if x == "--mod"]
         plugins = [args[i + 1] for i, x in enumerate(args) if x == "--plugin"]
         self.assertEqual(mods, ["SkTr-Proto-WP015", "SkTr-Proto-WP015-Mode"])
-        # b26: the committed plan has fullCellVariants true, so the dev-only plugin C is on too
-        self.assertEqual(plugins, ["SkTr_Proto_WP015.esm", "SkTr_Proto_WP015_Ships.esm", "SkTr_Proto_WP015_FullCell.esm", "SkTr_Proto_WP015_Mode.esm"])
+        # b27: the committed plan has fullCellVariants false again (plugin A's copies are full by default), so plugin C is off
+        self.assertEqual(plugins, ["SkTr_Proto_WP015.esm", "SkTr_Proto_WP015_Ships.esm", "SkTr_Proto_WP015_Mode.esm"])
         self.assertNotIn("BlueprintShips-SkTr_Proto_WP015.esm", args)
         self.assertEqual(args[args.index("--user-log") + 1], "SkTr_Harness015")
         self.assertEqual(args[args.index("--bat-line") + 1], "coc NewAtlantisSpaceport")

@@ -1,18 +1,18 @@
-[12:05:50] SkTr_Harness015 log opened (PC-64)
-[12:05:57] SKTR|H015|START when=start session=1
-[12:06:04] SKTR|H015|ready|p3d=yes waited=3.000000
-[12:06:11] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=3 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
-[12:06:18] SKTR|H015|space|ok=yes how=debug_go_to_space waited=6.000000 ship=FF000D2A aboard=yes sit=3
-[12:06:25] SKTR|H015|guard|case=docked step=docked can_release=yes released=yes
-[12:06:32] SKTR|H015|guard|case=docked step=undocked can_release=yes released=yes
-[12:06:39] SKTR|H015|guard|case=aboard step=aboard can_release=no released=no
-[12:06:46] SKTR|H015|guard|case=aboard step=back_home_docked can_release=no released=no
-[12:06:53] SKTR|H015|guard|case=aboard step=undocked can_release=yes released=yes
-[12:07:00] SKTR|H015|guard|case=pilot step=seat seat=FF0010D9 sit=3 in_ship=yes home=yes owned=yes
-[12:07:07] SKTR|H015|guard|case=pilot step=cleanup can_release=no enabled=yes deleted=no alias=no
-[12:07:14] SKTR|H015|guard|case=pilot step=watchdog can_release=no enabled=yes deleted=no alias=no
-[12:07:21] SKTR|H015|guard|case=pilot step=shutdown can_release=no enabled=yes deleted=no alias=no
-[12:07:28] SKTR|H015|guard|case=pilot step=after_paths enabled=yes deleted=no cargo=777 alias=no home=yes owned=yes
-[12:07:35] SKTR|H015|audit|phase=guard_before_save kw=1 live=1 aliases=0 persist=0 vars=0
-[12:07:42] SKTR|H015|save|name=wp015-guard-next
-[12:07:49] SKTR|DONE|H015|program=guard session=1 next=wp015-guard-next
+[12:06:25] SkTr_Harness015 log opened (PC-64)
+[12:06:32] SKTR|H015|START when=start session=1
+[12:06:39] SKTR|H015|ready|p3d=yes waited=3.000000
+[12:06:46] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=3 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
+[12:06:53] SKTR|H015|space|ok=yes how=debug_go_to_space waited=6.000000 ship=FF000D2A aboard=yes sit=3
+[12:07:00] SKTR|H015|guard|case=docked step=docked can_release=yes released=yes
+[12:07:07] SKTR|H015|guard|case=docked step=undocked can_release=yes released=yes
+[12:07:14] SKTR|H015|guard|case=aboard step=aboard can_release=no released=no
+[12:07:21] SKTR|H015|guard|case=aboard step=back_home_docked can_release=no released=no
+[12:07:28] SKTR|H015|guard|case=aboard step=undocked can_release=yes released=yes
+[12:07:35] SKTR|H015|guard|case=pilot step=seat seat=FF0010D9 sit=3 in_ship=yes home=yes owned=yes
+[12:07:42] SKTR|H015|guard|case=pilot step=cleanup can_release=no enabled=yes deleted=no alias=no
+[12:07:49] SKTR|H015|guard|case=pilot step=watchdog can_release=no enabled=yes deleted=no alias=no
+[12:07:56] SKTR|H015|guard|case=pilot step=shutdown can_release=no enabled=yes deleted=no alias=no
+[12:08:03] SKTR|H015|guard|case=pilot step=after_paths enabled=yes deleted=no cargo=777 alias=no home=yes owned=yes
+[12:08:10] SKTR|H015|audit|phase=guard_before_save kw=1 live=1 aliases=0 persist=0 vars=0
+[12:08:17] SKTR|H015|save|name=wp015-guard-next
+[12:08:24] SKTR|DONE|H015|program=guard session=1 next=wp015-guard-next

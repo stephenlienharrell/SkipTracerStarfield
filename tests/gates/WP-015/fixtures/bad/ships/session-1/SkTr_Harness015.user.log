@@ -23,5 +23,10 @@
 [12:02:41] SKTR|H015|release|tag=cutter_b ref=FF0010A0 released=yes
 [12:02:48] SKTR|H015|fight|tag=copy_a ran=no
 [12:02:55] SKTR|H015|fight|tag=copy_b ran=no
-[12:03:02] SKTR|H015|audit|phase=ships_end kw=0 live=0 aliases=0 persist=0 vars=0
-[12:03:09] SKTR|DONE|H015|program=ships session=1 next=end
+[12:03:02] SKTR|H015|fight|tag=cutter_a ran=yes seconds=9.000000 combat=yes target_hull_start=469.000000 target_hull_end=469.000000 target_dead=no moved=1500.000000 pilot=FF0010A3 pilotbase=FD01C00F captain=None captain_ours=no
+[12:03:09] SKTR|H015|fight|tag=cutter_childless ran=yes seconds=60.000000 combat=yes target_hull_start=469.000000 target_hull_end=469.000000 target_dead=no moved=900.000000 pilot=FF0010A4 pilotbase=FD011106 captain=None captain_ours=no
+[12:03:16] SKTR|H015|boardcheck|tag=vanilla_cutter ran=yes doors=1 ramps=1 docked=yes docked_ships=1 dock_door=yes aboard=yes loc_ship=yes seat=yes at_seat=yes seat_dist=0.600000 back_home=yes released=yes
+[12:03:23] SKTR|H015|boardcheck|tag=cutter_a ran=yes doors=0 ramps=1 docked=yes docked_ships=1 dock_door=no aboard=yes loc_ship=yes seat=no at_seat=no seat_dist=0.600000 back_home=yes released=yes
+[12:03:30] SKTR|H015|boardcheck|tag=cutter_childless ran=yes doors=0 ramps=0 docked=yes docked_ships=1 dock_door=no aboard=no loc_ship=no seat=no at_seat=no seat_dist=-1.000000 back_home=yes released=yes
+[12:03:37] SKTR|H015|audit|phase=ships_end kw=0 live=0 aliases=0 persist=0 vars=0
+[12:03:44] SKTR|DONE|H015|program=ships session=1 next=end

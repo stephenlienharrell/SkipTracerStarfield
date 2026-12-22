@@ -1,10 +1,10 @@
-[13:27:23] SkTr_Harness015 log opened (PC-64)
-[13:27:30] SKTR|H015|START when=load session=9
-[13:27:37] SKTR|H015|ready|p3d=yes waited=3.000000
-[13:27:44] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=6 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
-[13:27:51] SKTR|H015|g60|round=9 stage=1 a=FF0011A0 b=FF0011A1 same_a=yes same_b=yes active_disabled=yes
-[13:27:58] SKTR|H015|g60|round=9 step=arrive jumped=yes enabled=yes essential=yes
-[13:28:05] SKTR|H015|g60|round=9 step=bleedout seen=yes dead=no hull=0.000000 waited=4.000000
-[13:28:12] SKTR|H015|g60|round=9 step=escape disabled=yes deleted=no dead=no
-[13:28:19] SKTR|H015|save|name=wp015-g60-next9
-[13:28:26] SKTR|DONE|H015|program=g60 session=9 next=wp015-g60-next9
+[13:27:58] SkTr_Harness015 log opened (PC-64)
+[13:28:05] SKTR|H015|START when=load session=9
+[13:28:12] SKTR|H015|ready|p3d=yes waited=3.000000
+[13:28:19] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=6 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
+[13:28:26] SKTR|H015|g60|round=9 stage=1 a=FF0011A0 b=FF0011A1 same_a=yes same_b=yes active_disabled=yes
+[13:28:33] SKTR|H015|g60|round=9 step=arrive jumped=yes enabled=yes essential=yes
+[13:28:40] SKTR|H015|g60|round=9 step=bleedout seen=yes dead=no hull=0.000000 waited=4.000000
+[13:28:47] SKTR|H015|g60|round=9 step=escape disabled=yes deleted=no dead=no
+[13:28:54] SKTR|H015|save|name=wp015-g60-next9
+[13:29:01] SKTR|DONE|H015|program=g60 session=9 next=wp015-g60-next9

@@ -10,9 +10,9 @@ WP-015 acceptance -> gate (block copied whole in tests/gates/WP-015/wp-015-block
   CHECK: node tools/gates/wp-004/lint-ledger.mjs tests/gates/WP-015/leaf-wp-015.2.md
   EXPECT: LEDGER LINT OK manual=0
 
-- [ ] B1: the ship tool builds and its fifteen xunit facts pass on bor's .NET 10 (b24: plus the copy-vs-vanilla diff and the vanilla-pilot variant; b26: the dev-only full-cell and exterior-only copies; the copy owns childless copies of its blueprint cells and links them, the cell copy clears links outside the allowed masters, the control without the cell, the stale-link check, the block allocator, a medium master on Starfield.esm only with the 0x800 bit, the mode plugin, the landing marker picked by size from the plan's list)
+- [ ] B1: the ship tool builds and its eighteen xunit facts pass on bor's .NET 10 (b27: full copies are the default, the template locations are copied, external links classified, each ship in its plan range; b24: plus the copy-vs-vanilla diff and the vanilla-pilot variant; b26: the dev-only full-cell and exterior-only copies; the explicit childless copy owns childless copies of its blueprint cells and links them, the cell copy clears links outside the allowed masters, the control without the cell, the stale-link check, the block allocator, a medium master on Starfield.esm only with the 0x800 bit, the mode plugin, the landing marker picked by size from the plan's list)
   CHECK: node tools/gates/wp-015/run-dotnet-tests.mjs
-  EXPECT: DOTNET SHIPS TESTS PASSED facts=15
+  EXPECT: DOTNET SHIPS TESTS PASSED facts=18
 
 - [ ] B1c: positive control: the tool with the link remap taken out fails the blueprint-cell test
   CHECK: node tools/gates/wp-015/run-dotnet-tests.mjs --mutant
@@ -22,7 +22,7 @@ WP-015 acceptance -> gate (block copied whole in tests/gates/WP-015/wp-015-block
   CHECK: node tools/gates/wp-015/check-bor-evidence.mjs --inspect
   EXPECT: INSPECT EVIDENCE OK
 
-- [ ] B3: plugins A and B were written by the ship tool with both ships copied (GBFM, childless copies of its blueprint cells that the written ship links, captain), no FormList entry unresolved, IDs inside each plugin's part of the WP-015 block, hashes recorded in tests/gates/WP-015/proto/plugins.sha256
+- [ ] B3: plugins A and B were written by the ship tool with both ships copied as FULL copies (b27, D235: GBFM, copies of its blueprint cells that keep every ref, navmesh and snap link, their template locations copied, captain; plugin A also the explicit childless cutter, the negative control), no FormList entry unresolved, each copy's IDs inside its range (ships.plan.json shipRanges: the cutter in shipping slot tier1 00C000-00C7FF), hashes recorded in tests/gates/WP-015/proto/plugins.sha256
   CHECK: node tools/gates/wp-015/check-bor-evidence.mjs --build-ships
   EXPECT: SHIPS BUILD EVIDENCE OK
 
@@ -101,6 +101,10 @@ WP-015 acceptance -> gate (block copied whole in tests/gates/WP-015/wp-015-block
 - [ ] B18: the last 10 cycles on LONG answered (needs the LONG save of WP-009a: run --program long --start-save <name>, then sizes)
   CHECK: node tools/gates/wp-015/record-answer.mjs --question long --check
   EXPECT: ANSWER RECORDED long=
+
+- [ ] B20: b27 boarding answered (Yes, Partial or No): does our full Razorleaf copy (plugin A, the shipping default) dock, show its dock door, board, put the player in a ship interior and reach its pilot seat like the vanilla Razorleaf (positive control), while the childless copy (negative control) does not
+  CHECK: node tools/gates/wp-015/record-answer.mjs --question board --check
+  EXPECT: ANSWER RECORDED board=
 
 - [ ] B19: the evidence holds no banned word, no Windows user folder and no binary
   CHECK: node tools/gates/wp-015/check-hygiene.mjs

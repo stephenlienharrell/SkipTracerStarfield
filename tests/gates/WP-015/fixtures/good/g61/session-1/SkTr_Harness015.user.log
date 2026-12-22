@@ -1,35 +1,35 @@
-[13:41:44] SkTr_Harness015 log opened (PC-64)
-[13:41:51] SKTR|H015|START when=start session=1
-[13:41:58] SKTR|H015|ready|p3d=yes waited=3.000000
-[13:42:05] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=7 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
-[13:42:12] SKTR|H015|g61|units player_h=115.200000 upm=64.000000 source=height
-[13:42:19] SKTR|H015|g61|site=0 ref=FF000001 at_site=yes space=no marker_base=2C5F01
-[13:42:26] SKTR|H015|g61|cand site=0 d=12800.000000 ang=0 real=12800.000000 dz=3.000000 can=yes
-[13:42:33] SKTR|H015|g61|land site=0 started=yes landed=yes waited=22.000000 dist=13120.000000 ship_dz=1.000000 ramps=1 p3d=yes
-[13:42:40] SKTR|H015|g61|crew site=0 placed=yes dist_start=12992.000000 dist_after=9600.000000 closer=yes
-[13:42:47] SKTR|H015|g61|takeoff site=0 airborne=yes waited=14.000000
-[13:42:54] SKTR|H015|release|tag=g61 ref=FF0010F0 released=yes
-[13:43:01] SKTR|H015|g61|site=0 done landed=yes tries=1 relief=128.000000 minz=100.000000 maxz=228.000000
-[13:43:08] SKTR|H015|g61|site=1 ref=FF001001 at_site=yes space=no marker_base=2C5F01
-[13:43:15] SKTR|H015|g61|cand site=1 d=12800.000000 ang=0 real=12800.000000 dz=3.000000 can=yes
-[13:43:22] SKTR|H015|g61|land site=1 started=yes landed=yes waited=22.000000 dist=13120.000000 ship_dz=1.000000 ramps=1 p3d=yes
-[13:43:29] SKTR|H015|g61|crew site=1 placed=yes dist_start=12992.000000 dist_after=9600.000000 closer=yes
-[13:43:36] SKTR|H015|g61|takeoff site=1 airborne=yes waited=14.000000
-[13:43:43] SKTR|H015|release|tag=g61 ref=FF0010F0 released=yes
-[13:43:50] SKTR|H015|g61|site=1 done landed=yes tries=1 relief=2240.000000 minz=100.000000 maxz=2340.000000
-[13:43:57] SKTR|H015|g61|site=2 ref=FF002001 at_site=yes space=no marker_base=2C5F01
-[13:44:04] SKTR|H015|g61|cand site=2 d=12800.000000 ang=0 real=12800.000000 dz=3.000000 can=yes
-[13:44:11] SKTR|H015|g61|land site=2 started=yes landed=yes waited=22.000000 dist=13120.000000 ship_dz=1.000000 ramps=1 p3d=yes
-[13:44:18] SKTR|H015|g61|crew site=2 placed=yes dist_start=12992.000000 dist_after=9600.000000 closer=yes
-[13:44:25] SKTR|H015|g61|takeoff site=2 airborne=yes waited=14.000000
-[13:44:32] SKTR|H015|release|tag=g61 ref=FF0010F0 released=yes
-[13:44:39] SKTR|H015|g61|site=2 done landed=yes tries=1 relief=640.000000 minz=100.000000 maxz=740.000000
-[13:44:46] SKTR|H015|g61|site=3 ref=FF003001 at_site=yes space=no marker_base=2C5F01
-[13:44:53] SKTR|H015|g61|cand site=3 d=12800.000000 ang=0 real=12800.000000 dz=3.000000 can=yes
-[13:45:00] SKTR|H015|g61|land site=3 started=yes landed=yes waited=22.000000 dist=13120.000000 ship_dz=1.000000 ramps=1 p3d=yes
-[13:45:07] SKTR|H015|g61|crew site=3 placed=yes dist_start=12992.000000 dist_after=9600.000000 closer=yes
-[13:45:14] SKTR|H015|g61|takeoff site=3 airborne=yes waited=14.000000
-[13:45:21] SKTR|H015|release|tag=g61 ref=FF0010F0 released=yes
-[13:45:28] SKTR|H015|g61|site=3 done landed=yes tries=1 relief=512.000000 minz=100.000000 maxz=612.000000
-[13:45:35] SKTR|H015|audit|phase=g61_end kw=0 live=0 aliases=0 persist=0 vars=0
-[13:45:42] SKTR|DONE|H015|program=g61 session=1 next=end
+[13:42:19] SkTr_Harness015 log opened (PC-64)
+[13:42:26] SKTR|H015|START when=start session=1
+[13:42:33] SKTR|H015|ready|p3d=yes waited=3.000000
+[13:42:40] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=7 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
+[13:42:47] SKTR|H015|g61|units player_h=115.200000 upm=64.000000 source=height
+[13:42:54] SKTR|H015|g61|site=0 ref=FF000001 at_site=yes space=no marker_base=2C5F01
+[13:43:01] SKTR|H015|g61|cand site=0 d=12800.000000 ang=0 real=12800.000000 dz=3.000000 can=yes
+[13:43:08] SKTR|H015|g61|land site=0 started=yes landed=yes waited=22.000000 dist=13120.000000 ship_dz=1.000000 ramps=1 p3d=yes
+[13:43:15] SKTR|H015|g61|crew site=0 placed=yes dist_start=12992.000000 dist_after=9600.000000 closer=yes
+[13:43:22] SKTR|H015|g61|takeoff site=0 airborne=yes waited=14.000000
+[13:43:29] SKTR|H015|release|tag=g61 ref=FF0010F0 released=yes
+[13:43:36] SKTR|H015|g61|site=0 done landed=yes tries=1 relief=128.000000 minz=100.000000 maxz=228.000000
+[13:43:43] SKTR|H015|g61|site=1 ref=FF001001 at_site=yes space=no marker_base=2C5F01
+[13:43:50] SKTR|H015|g61|cand site=1 d=12800.000000 ang=0 real=12800.000000 dz=3.000000 can=yes
+[13:43:57] SKTR|H015|g61|land site=1 started=yes landed=yes waited=22.000000 dist=13120.000000 ship_dz=1.000000 ramps=1 p3d=yes
+[13:44:04] SKTR|H015|g61|crew site=1 placed=yes dist_start=12992.000000 dist_after=9600.000000 closer=yes
+[13:44:11] SKTR|H015|g61|takeoff site=1 airborne=yes waited=14.000000
+[13:44:18] SKTR|H015|release|tag=g61 ref=FF0010F0 released=yes
+[13:44:25] SKTR|H015|g61|site=1 done landed=yes tries=1 relief=2240.000000 minz=100.000000 maxz=2340.000000
+[13:44:32] SKTR|H015|g61|site=2 ref=FF002001 at_site=yes space=no marker_base=2C5F01
+[13:44:39] SKTR|H015|g61|cand site=2 d=12800.000000 ang=0 real=12800.000000 dz=3.000000 can=yes
+[13:44:46] SKTR|H015|g61|land site=2 started=yes landed=yes waited=22.000000 dist=13120.000000 ship_dz=1.000000 ramps=1 p3d=yes
+[13:44:53] SKTR|H015|g61|crew site=2 placed=yes dist_start=12992.000000 dist_after=9600.000000 closer=yes
+[13:45:00] SKTR|H015|g61|takeoff site=2 airborne=yes waited=14.000000
+[13:45:07] SKTR|H015|release|tag=g61 ref=FF0010F0 released=yes
+[13:45:14] SKTR|H015|g61|site=2 done landed=yes tries=1 relief=640.000000 minz=100.000000 maxz=740.000000
+[13:45:21] SKTR|H015|g61|site=3 ref=FF003001 at_site=yes space=no marker_base=2C5F01
+[13:45:28] SKTR|H015|g61|cand site=3 d=12800.000000 ang=0 real=12800.000000 dz=3.000000 can=yes
+[13:45:35] SKTR|H015|g61|land site=3 started=yes landed=yes waited=22.000000 dist=13120.000000 ship_dz=1.000000 ramps=1 p3d=yes
+[13:45:42] SKTR|H015|g61|crew site=3 placed=yes dist_start=12992.000000 dist_after=9600.000000 closer=yes
+[13:45:49] SKTR|H015|g61|takeoff site=3 airborne=yes waited=14.000000
+[13:45:56] SKTR|H015|release|tag=g61 ref=FF0010F0 released=yes
+[13:46:03] SKTR|H015|g61|site=3 done landed=yes tries=1 relief=512.000000 minz=100.000000 maxz=612.000000
+[13:46:10] SKTR|H015|audit|phase=g61_end kw=0 live=0 aliases=0 persist=0 vars=0
+[13:46:17] SKTR|DONE|H015|program=g61 session=1 next=end

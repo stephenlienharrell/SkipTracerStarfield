@@ -14,6 +14,10 @@
 //                  b26: plugin C (fullCellVariants) checked by checkFullCell: dev-only, own block 002000-00FFFF, cells
 //                  variants flown by their vanilla pilots, their written cells keeping children (full: both, exterior:
 //                  the exterior only)
+//                  b27 (D235): the copies of A and B are the plan's ships for that plugin, each with the plan's cells mode
+//                  (cellsDefault full; childless only where the plan names it); a full copy's written cells all hold
+//                  refs, no template location was cleared (externalByType has no Location), its records lie in its own
+//                  range (the plan's shipRanges entry, else the plugin's range) and its IDs fit that range
 //                                                                                        -> SHIPS BUILD EVIDENCE OK
 //   --controls     positive controls of --inspect and --build-ships on the good fixture tree (it must pass) and on
 //                  one-field mutations of it, each of which must be flagged
@@ -28,7 +32,7 @@
 //   --evidence-dir <dir>  read another tree (the fixtures, for the positive controls); --must-flag inverts.
 import fs from "node:fs";
 import path from "node:path";
-import { EVIDENCE, REPO, WP, USER_LOG, opt, readSessions } from "./lib.mjs";
+import { EVIDENCE, REPO, WP, USER_LOG, SHIPS_PLAN, opt, readJson, readSessions } from "./lib.mjs";
 
 const argv = process.argv.slice(2);
 const dir = path.resolve(REPO, opt(argv, "--evidence-dir", EVIDENCE));
@@ -42,6 +46,15 @@ const hashes = () => {
 };
 const PROGRAM_SESSIONS = { ships: 1, dock: 1, guard: 2, soak: 5, control: 5, g60: 20, g61: 1, hail: 1, long: 1 };
 const RANGES = { A: [0x1100, 0x117f], B: [0x1180, 0x11ef], C: [0x2000, 0xffff] };
+const PLAN = readJson(SHIPS_PLAN);
+// b27: what the plan wants in plugin <label>: {key: cells mode} of its non-variant ships, and each ship's ID range
+export function planned(label, plan = PLAN) {
+  const want = {};
+  for (const s of plan.ships || []) if (!s.variant && (s.plugins || []).includes(label)) want[s.key] = s.cells || plan.cellsDefault || "childless";
+  const pl = (plan.plugins || {})[label] || {};
+  const range = (key) => { const r = (pl.shipRanges || {})[key] || [pl.first, pl.last]; return r.map((x) => parseInt(x, 16)); };
+  return { want, range };
+}
 let token = "";
 
 // inspect.json as the ship tool writes it (Inspector.Inspect): per ship {key, source, versions, winner, base,
@@ -77,8 +90,10 @@ export function checkBuildShips(t, j, h) {
   for (const p of j.plugins || []) {
     if (!/^[0-9a-f]{64}$/.test(p.sha256 || "") || h[p.file] !== p.sha256) f.push(`${p.file}: hash ${p.sha256} differs from the recorded ${h[p.file]}`);
     if (p.label === "C") { f.push(...checkFullCell(p)); continue; }
+    const plan = planned(p.label);
     const keys = (p.copies || []).filter((c) => !c.variant).map((c) => c.key).sort().join(",");
-    if (keys !== "camulus,cutter") f.push(`${p.file}: copies ${keys}, want camulus,cutter`);
+    const wantKeys = Object.keys(plan.want).sort().join(",");
+    if (keys !== wantKeys) f.push(`${p.file}: copies ${keys}, want ${wantKeys} (ships.plan.json)`);
     // b24: dev-only pilot variants (ships.plan.json pilotVariants) only in plugin A; the vanilla-pilot variant flies the
     // vanilla pilot (no captain copy, the pilot link not one of our records) - the same NPC our Camulus captain copies;
     // a normal copy flies its captain
@@ -90,27 +105,33 @@ export function checkBuildShips(t, j, h) {
       if (!c.variant && c.pilot !== undefined && c.pilot !== c.captain) f.push(`${p.file}: copy ${c.key} flies ${c.pilot}, not its captain ${c.captain}`);
     }
     if ((p.unresolved || []).length) f.push(`${p.file}: unresolved FormList entries ${p.unresolved.join(",")}`);
-    const [lo, hi] = RANGES[p.label] || [0, -1];
     // a copied ship whose blueprint-cell links are dropped or left unresolved makes PlaceShipAtMe never return (bor b22,
-    // WP-016 try 4); WP-016's copies with their own childless cell records spawned. So: every copy links only its own
-    // cell copies, present in the file, with no children, inside the plugin's range.
+    // WP-016 try 4). Every copy links only its own cell copies, present in the file, inside the copy's range. b27: the
+    // cells keep their children unless the plan names the copy childless.
     for (const c of p.copies || []) {
       const cells = c.cells || [], links = c.shipCellLinks || [];
+      const mode = c.variant ? "childless" : plan.want[c.key];
+      const [lo, hi] = plan.range(c.variant ? "(variant)" : c.key);
       if (!cells.length || (c.unresolvedCellLinks || []).length)
         f.push(`${p.file}: copy ${c.key} has ${cells.length} blueprint cells and ${(c.unresolvedCellLinks || []).length} unresolved cell links (the spawn would never return)`);
-      for (const x of cells) {
-        if (!ownKey(x.copy, p.file) || !(idOf(x.copy) >= lo && idOf(x.copy) <= hi)) f.push(`${p.file}: copy ${c.key} cell ${x.copy} is not our own record inside ${lo.toString(16)}-${hi.toString(16)}`);
+      if (mode && c.cellChildren !== mode) f.push(`${p.file}: copy ${c.key} cells=${c.cellChildren}, the plan wants ${mode}`);
+      for (const x of [...cells.map((y) => y.copy), c.ship, ...(c.locationsCopied || []).map((y) => y.copy)]) {
+        if (!ownKey(x, p.file) || !(idOf(x) >= lo && idOf(x) <= hi)) f.push(`${p.file}: copy ${c.key} record ${x} is not our own record inside ${lo.toString(16)}-${hi.toString(16)}`);
       }
-      if ((c.refs || 0) + (c.navmeshes || 0) + (c.snapLinks || 0) !== 0) f.push(`${p.file}: copy ${c.key} copied ${c.refs} refs, ${c.navmeshes} navmeshes, ${c.snapLinks} snap links (want childless cells)`);
+      if (!(c.idsUsed > 0 && lo + c.idsUsed - 1 <= hi)) f.push(`${p.file}: copy ${c.key} took ${c.idsUsed} IDs, its range ${lo.toString(16)}-${hi.toString(16)} holds ${hi - lo + 1}`);
+      if (mode === "full") {
+        if (!((c.refs || 0) > 0)) f.push(`${p.file}: copy ${c.key} copied ${c.refs} refs (want its cells' children)`);
+        if ((c.externalByType || {}).Location) f.push(`${p.file}: copy ${c.key} cleared ${c.externalByType.Location} location links (want the template locations copied)`);
+      } else if ((c.refs || 0) + (c.navmeshes || 0) + (c.snapLinks || 0) !== 0) f.push(`${p.file}: copy ${c.key} copied ${c.refs} refs, ${c.navmeshes} navmeshes, ${c.snapLinks} snap links (want childless cells)`);
       if (!links.length) f.push(`${p.file}: copy ${c.key}: the written ship links no blueprint cell`);
       for (const l of links) {
         if (!l.own || !l.inFile || !ownKey(l.formKey, p.file)) f.push(`${p.file}: copy ${c.key} links ${l.formKey}, not a cell of this file`);
-        else if (l.refs !== 0 || l.navmeshes !== 0 || l.snapLinks !== 0) f.push(`${p.file}: copy ${c.key} cell ${l.formKey} holds ${l.refs} refs, ${l.navmeshes} navmeshes, ${l.snapLinks} snap links (want none)`);
+        else if (mode === "full" && !(l.refs > 0)) f.push(`${p.file}: copy ${c.key} cell ${l.formKey} holds no refs in the file (want its children)`);
+        else if (mode !== "full" && (l.refs !== 0 || l.navmeshes !== 0 || l.snapLinks !== 0)) f.push(`${p.file}: copy ${c.key} cell ${l.formKey} holds ${l.refs} refs, ${l.navmeshes} navmeshes, ${l.snapLinks} snap links (want none)`);
       }
       const a = links.map((l) => String(l.formKey).toLowerCase()).sort().join(","), b = cells.map((x) => String(x.copy).toLowerCase()).sort().join(",");
       if (links.length && a !== b) f.push(`${p.file}: copy ${c.key} links ${a}, its cell copies are ${b}`);
     }
-    if (!(p.idsUsed > 0 && lo + p.idsUsed - 1 <= hi)) f.push(`${p.file}: ${p.idsUsed} IDs do not fit ${lo.toString(16)}-${hi.toString(16)}`);
   }
   // b26: plugin C (the dev-only full-cell copies) only with ships.plan.json fullCellVariants: 2 or 3 plugins
   const labels = (j.plugins || []).map((p) => p.label).join(",");
@@ -166,10 +187,15 @@ if (argv.includes("--controls")) {
   };
   const bm = {
     "no-cells": (j) => { j.plugins[0].copies[0].cells = []; },
-    "cell-with-children": (j) => { j.plugins[0].copies[1].shipCellLinks[0].refs = 891; },
+    "cell-with-children": (j) => { j.plugins[0].copies.find((c) => c.key === "cutterChildless").shipCellLinks[0].refs = 891; },
     "ship-links-vanilla-cell": (j) => { const l = j.plugins[1].copies[0].shipCellLinks[1]; l.formKey = "0426CDF7:BlueprintShips-Starfield.esm"; l.own = false; },
     "cell-outside-range": (j) => { j.plugins[1].copies[1].cells[0].copy = "001100:BlueprintShips-SkTr_Proto_WP015.esm"; },
-    "ids-over-block": (j) => { j.plugins[0].idsUsed = 13050; },
+    "ids-over-slot": (j) => { j.plugins[0].copies.find((c) => c.key === "cutter").idsUsed = 2100; },
+    // b27: full copies by default
+    "default-copy-childless": (j) => { const c = j.plugins[0].copies.find((x) => x.key === "cutter"); c.cellChildren = "childless"; },
+    "full-cell-empty-in-file": (j) => { j.plugins[0].copies.find((c) => c.key === "camulus").shipCellLinks[1].refs = 0; },
+    "location-cleared": (j) => { j.plugins[1].copies.find((c) => c.key === "cutter").externalByType = { Layer: 59, Location: 2 }; },
+    "childless-copy-in-B": (j) => { j.plugins[1].copies.push(clone(j.plugins[0].copies.find((c) => c.key === "cutterChildless"))); },
     "variant-flies-our-captain": (j) => { const v = j.plugins[0].copies.find((c) => c.variant); v.pilot = j.plugins[0].copies[0].captain; },
     "variant-in-B": (j) => { j.plugins[1].copies.push(clone(j.plugins[0].copies.find((c) => c.variant))); },
     // b26: plugin C's full-cell copies

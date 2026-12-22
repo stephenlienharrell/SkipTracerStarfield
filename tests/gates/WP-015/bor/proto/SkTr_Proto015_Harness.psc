@@ -84,6 +84,10 @@ Int Property F_TELEPORT_MARKER_KW = 12 AutoReadOnly
 Int Property F_DEBUG_GO_TO_SPACE = 13 AutoReadOnly
 Int Property F_CAMULUS_VANILLA_PILOT = 14 AutoReadOnly
 {b24: our Camulus copy whose pilot link is the vanilla pilot 054512 (ships.plan.json pilotVariants; XMarker when off)}
+Int Property F_CUTTER_CHILDLESS = 15 AutoReadOnly
+{b27: our Razorleaf copy with childless blueprint cells (the explicit "cells": "childless" test option, the negative control)}
+Int Property F_LOC_SHIP_INTERIOR = 16 AutoReadOnly
+{b27: keyword LocTypeShipInterior, the template location's keyword (resolved by EditorID in Starfield.esm)}
 
 ; FormList C indices (b26, ships.plan.json plugins.C.formListItems[0]; check-harness.mjs keeps them in step)
 Int Property FC_CAMULUS_FULL = 0 AutoReadOnly
@@ -139,6 +143,7 @@ FormList travelList
 FormList landingList
 Form xMarker
 Keyword pilotSeatKw
+Keyword locShipInterior
 Keyword actorTypeNpc
 ActorValue engineHealth
 ActorValue spaceshipCrew
@@ -299,6 +304,7 @@ Int Function LoadForms()
 	engineHealth = Entry(F_ENGINE_HEALTH) as ActorValue
 	spaceshipCrew = Entry(F_SPACESHIP_CREW) as ActorValue
 	actorTypeNpc = Entry(F_ACTOR_TYPE_NPC) as Keyword
+	locShipInterior = Entry(F_LOC_SHIP_INTERIOR) as Keyword
 	Int program = 0
 	If mode
 		program = mode.GetValueInt()
@@ -674,6 +680,14 @@ Function RunShips()
 	Fight("camulus_full", ListEntry(formsC, FC_CAMULUS_FULL), Game.GetFormFromFile(VANILLA_CAPTAIN_ID, "Starfield.esm"))
 	Fight("cutter_full", ListEntry(formsC, FC_CUTTER_FULL), cutterPilot)
 	Fight("cutter_exterior", ListEntry(formsC, FC_CUTTER_EXTERIOR), cutterPilot)
+	; b27 (D235): plugin A's copies are full copies by default (camulus, cutter above); cutter_childless is the explicit
+	; childless copy, the negative control of the fight (expected: no damage, as b25) and of the boarding check. The
+	; boarding check: the vanilla Razorleaf (positive control), our full Razorleaf copy, our childless copy.
+	SpawnAndDescribe("cutter_childless", Entry(F_CUTTER_CHILDLESS))
+	Fight("cutter_childless", Entry(F_CUTTER_CHILDLESS), None)
+	BoardCheck("vanilla_cutter", Entry(F_VANILLA_TARGET))
+	BoardCheck("cutter_a", Entry(F_CUTTER))
+	BoardCheck("cutter_childless", Entry(F_CUTTER_CHILDLESS))
 	Utility.Wait(5.0)
 	Audit("ships_end")
 	Done("ships", "end")
@@ -729,6 +743,72 @@ Function Fight(String asTag, Form akShip, Form akCaptain)
 	Release(asTag, s, HunterAlias, True)
 	t = None
 	s = None
+EndFunction
+
+; b27: can a ship be docked with and boarded, and its pilot seat reached, by script? Counts its exterior load doors and
+; landing ramps, docks it with the home ship (Dock: InstantDock both ways) and reads the dock door (DockEntry: a door
+; linked to the home ship by LinkShipLoadDoor, the dock port as scripts see it), moves the player aboard (MoveTo the
+; ship, the vanilla debug pattern), reads whether the player's location is a ship interior (the template location's
+; keyword), finds the ship's pilot seat (PilotSeat) and moves the player to it, then back to the home ship's seat,
+; undocks and releases through the guard (forced only if the guard still refuses). Facts only; the decider compares
+; the full copy with the vanilla ship (positive control) and the childless copy (negative control).
+Function BoardCheck(String asTag, Form akBase)
+	SpaceshipReference s = Spawn(akBase, HunterAlias, 0, 1)
+	If s == None
+		Line("SKTR|H015|boardcheck|tag=" + asTag + " ran=no base=" + Hex(akBase))
+		Return
+	EndIf
+	Utility.Wait(8.0)
+	Actor p = Game.GetPlayer()
+	ObjectReference[] doors = s.GetExteriorLoadDoors()
+	ObjectReference[] ramps = s.GetLandingRamps()
+	Int nDoors = 0
+	Int nRamps = 0
+	If doors
+		nDoors = doors.Length
+	EndIf
+	If ramps
+		nRamps = ramps.Length
+	EndIf
+	Bool docked = Dock("board_" + asTag, s)
+	Int nDocked = 0
+	SpaceshipReference[] dockedShips = Home().GetDockedShips()
+	If dockedShips
+		nDocked = dockedShips.Length
+	EndIf
+	Bool dockDoor = False
+	If docked
+		dockDoor = DockEntry(s) != None
+	EndIf
+	Bool aboard = Board("board_" + asTag, s)
+	Bool locShip = False
+	If aboard
+		Location loc = p.GetCurrentLocation()
+		locShip = loc != None && locShipInterior != None && loc.HasKeyword(locShipInterior)
+	EndIf
+	ObjectReference seat = PilotSeat(s)
+	Bool hasSeat = seat != None
+	Bool atSeat = False
+	Float seatDist = -1.0
+	If seat
+		p.MoveTo(seat)
+		Utility.Wait(4.0)
+		atSeat = p.GetCurrentShipRef() == s
+		seatDist = p.GetDistance(seat)
+	EndIf
+	seat = None
+	Bool back = SitInHome()
+	If docked
+		Undock("board_" + asTag)
+	EndIf
+	Bool released = Release("board_" + asTag, s, HunterAlias)
+	If !released
+		Undock("board_" + asTag + "_retry")
+		released = Release("board_" + asTag, s, HunterAlias, True)
+	EndIf
+	Line("SKTR|H015|boardcheck|tag=" + asTag + " ran=yes doors=" + nDoors + " ramps=" + nRamps + " docked=" + YN(docked) + " docked_ships=" + nDocked + " dock_door=" + YN(dockDoor) + " aboard=" + YN(aboard) + " loc_ship=" + YN(locShip) + " seat=" + YN(hasSeat) + " at_seat=" + YN(atSeat) + " seat_dist=" + seatDist + " back_home=" + YN(back) + " released=" + YN(released))
+	s = None
+	Utility.Wait(3.0)
 EndFunction
 
 ; ---------------------------------------------------------------- the swap control (b24)

@@ -97,7 +97,9 @@ public class CopierTests
 {
     static readonly ModKey Target = ModKey.FromFileName("SkTr_Proto_WP015_Ships.esm");
 
-    static (StarfieldMod Mod, CopyResult Res, Vanilla V, IdAllocator Ids) CopyWithCells(bool withCells = true)
+    // b27 (D235): full cells are the copier's default; the b23-b26 childless tests below ask for CellChildren.None
+    // explicitly (the explicit test option, the negative control of the bor boarding check)
+    static (StarfieldMod Mod, CopyResult Res, Vanilla V, IdAllocator Ids) CopyWithCells(bool withCells = true, CellChildren children = CellChildren.None)
     {
         var v = new Vanilla();
         var mod = new StarfieldMod(Target, StarfieldRelease.Starfield);
@@ -111,6 +113,7 @@ public class CopierTests
             NpcSource = v.Npc,
             CaptainEditorId = "SkTr_Proto015_CaptainCamulus_A",
             CaptainName = "Proto Captain",
+            Children = children,
         }, ids);
         return (mod, res, v, ids);
     }
@@ -172,7 +175,7 @@ public class CopierTests
         v.Sf.LightingTemplates.Add(sfLight);
         v.Interior.LightingTemplate.SetTo(sfLight.FormKey);
         var mod = new StarfieldMod(Target, StarfieldRelease.Starfield);
-        var res = ShipCopier.Copy(mod, new CopyRequest { Source = v.Ship, EditorId = "SkTr_X", CellSource = v.CellOf }, new IdAllocator(Target, 0x001100, 0x00117F));
+        var res = ShipCopier.Copy(mod, new CopyRequest { Source = v.Ship, EditorId = "SkTr_X", CellSource = v.CellOf, Children = CellChildren.None }, new IdAllocator(Target, 0x001100, 0x00117F));
         var cell = mod.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells).Single();
         Assert.Equal(new[] { bpLoc.FormKey }, res.CellLinksCleared);
         Assert.True(cell.Location.IsNull);
@@ -390,7 +393,7 @@ public class CopierTests
         var mod = new StarfieldMod(Target, StarfieldRelease.Starfield);
         var ids = new IdAllocator(Target, 0x001100, 0x00117F);
         var res = ShipCopier.Copy(mod, new CopyRequest { Source = v.Ship, EditorId = "SkTr_Proto015_CamulusVanillaPilot_A", Name = "Proto Camulus Vanilla Pilot",
-            CellSource = v.CellOf, NpcSource = v.Npc, CaptainEditorId = null }, ids);
+            CellSource = v.CellOf, NpcSource = v.Npc, CaptainEditorId = null, Children = CellChildren.None }, ids);
         var ship = mod.GenericBaseForms.Single();
         Assert.Null(res.Captain);
         Assert.Empty(mod.Npcs);
@@ -404,9 +407,10 @@ public class CopierTests
     /// <summary>A stand-in Data folder shaped like the game: Starfield.esm holds the ship (no cell link), a module,
     /// the pilot NPC and the keyword; BlueprintShips-Starfield.esm holds the blueprint cell and the winning ship version
     /// that links it.</summary>
-    static string ShipData()
+    static string ShipData(Action<Vanilla>? tweak = null)
     {
         var v = new Vanilla();
+        tweak?.Invoke(v);
         var dir = Directory.CreateTempSubdirectory("wp015-build-").FullName;
         var sf = v.Sf;
         sf.IsMaster = true;
@@ -427,7 +431,7 @@ public class CopierTests
          "ships": [
           {"key": "camulus", "source": "054511:Starfield.esm", "editorId": "SkTr_Proto015_Camulus", "name": "Proto Camulus Copy",
            "captainEditorId": "SkTr_Proto015_CaptainCamulus", "captainName": "Proto Captain Camulus", "plugins": ["A"]},
-          {"key": "camulusVanillaPilot", "variant": "pilot", "pilot": "vanilla", "source": "054511:Starfield.esm",
+          {"key": "camulusVanillaPilot", "variant": "pilot", "pilot": "vanilla", "cells": "childless", "source": "054511:Starfield.esm",
            "editorId": "SkTr_Proto015_CamulusVanillaPilot", "name": "Proto Camulus Vanilla Pilot", "plugins": ["A"]}],
          "resolve": [], "travel": {"editorIdRegex": "ArrivalMarker"}, "landing": {"scanCap": 10}}
         """.Replace("VARIANTS", variants ? "true" : "false"))!.AsObject();
@@ -689,6 +693,159 @@ public class CopierTests
         {
             GC.Collect(); GC.WaitForPendingFinalizers();
             try { Directory.Delete(dir, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        }
+    }
+
+    // ------------------------------------------------------------------ b27: full copies are the default (D235)
+
+    /// <summary>The Razorleaf's interior blueprint cell links a template location in the blueprint plugin whose Master
+    /// Special References name the cell's pilot seat (and its initially-disabled list a chair): READ in the SF1Edit dump of
+    /// BlueprintInteriorMantisShip_TemplateLocation. Here: the interior cell's location names RefA (special ref) and RefB
+    /// (initially disabled).</summary>
+    static Location AddTemplateLocation(Vanilla v)
+    {
+        var pilotSeatType = new LocationReferenceType(new FormKey(v.Sf.ModKey, 0x00B7BA), StarfieldRelease.Starfield) { EditorID = "Ship_PilotSeat_RefType" };
+        v.Sf.LocationReferenceTypes.Add(pilotSeatType);
+        var loc = new Location(new FormKey(v.Bp.ModKey, 0x000C40), StarfieldRelease.Starfield) { EditorID = "BlueprintInteriorTestShip_TemplateLocation" };
+        var sr = new LocationCellStaticReference();
+        sr.LocationRefType.SetTo(pilotSeatType.FormKey);
+        sr.Marker.SetTo(v.RefA.FormKey);
+        sr.Location.SetTo(v.Interior.FormKey);
+        loc.MasterSpecialReferences ??= new ExtendedList<LocationCellStaticReference>();
+        loc.MasterSpecialReferences.Add(sr);
+        loc.MasterInitiallyDisabledReferences ??= new ExtendedList<IFormLinkGetter<IPlacedGetter>>();
+        loc.MasterInitiallyDisabledReferences.Add(new FormLink<IPlacedGetter>(v.RefB.FormKey));
+        v.Bp.Locations.Add(loc);
+        v.Interior.Location.SetTo(loc.FormKey);
+        return loc;
+    }
+
+    [Fact]
+    public void DefaultCopyKeepsFullCellsAndCopiesTheTemplateLocation()
+    {
+        // b27 (bor b26: copies that keep the blueprint cells' children fight, childless ones do not; D235): with no
+        // Children named the copy keeps every ref and snap link, and the cell's template location is copied under a new
+        // key with its special reference (pilot seat) and initially-disabled ref remapped to our ref copies, so no link
+        // is cleared. Control: without a location source the same link is cleared and counted as a Location.
+        var v = new Vanilla();
+        var loc = AddTemplateLocation(v);
+        var mod = new StarfieldMod(Target, StarfieldRelease.Starfield);
+        var ids = new IdAllocator(Target, 0x00C000, 0x00C7FF);
+        var res = ShipCopier.Copy(mod, new CopyRequest { Source = v.Ship, EditorId = "SkTr_Hunter_Tier1", CellSource = v.CellOf, NpcSource = v.Npc,
+            CaptainEditorId = "SkTr_Hunter_Tier1_Captain", LocationSource = k => k == loc.FormKey ? loc : null }, ids);
+        var cell = mod.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells).Single();
+        Assert.Equal(2, cell.Temporary.Count);
+        Assert.Single(cell.ShipBlueprintSnapLinks!);
+        Assert.Equal((2, 0, 1), (res.RefsCopied, res.NavmeshesCopied, res.SnapLinks));
+        Assert.Equal(6u, ids.Used);                                    // ship + cell + 2 refs + location + captain
+        var copyLoc = mod.Locations.Single();
+        Assert.Equal(new[] { (loc.FormKey, copyLoc.FormKey) }, res.LocationsCopied);
+        Assert.InRange(copyLoc.FormKey.ID, 0x00C000u, 0x00C7FFu);
+        Assert.Equal("SkTr_Hunter_Tier1_InteriorLocation", copyLoc.EditorID);
+        Assert.Equal(copyLoc.FormKey, cell.Location.FormKey);
+        var a = cell.Temporary[0].FormKey;
+        var b = cell.Temporary[1].FormKey;
+        Assert.Equal(a, copyLoc.MasterSpecialReferences!.Single().Marker.FormKey);
+        Assert.Equal(cell.FormKey, copyLoc.MasterSpecialReferences!.Single().Location.FormKey);
+        Assert.Equal(b, copyLoc.MasterInitiallyDisabledReferences!.Single().FormKey);
+        Assert.Equal(0, res.ExternalLinksCleared);
+        Assert.Empty(res.CellLinksCleared);
+        Assert.DoesNotContain("BlueprintShips-Starfield.esm", ShipCopier.LinkOrigins(mod, res.Records.Concat(res.Children)).Keys);
+        Assert.Empty(ShipCopier.StaleLinks(mod, res, new[] { v.Ship.FormKey, v.Interior.FormKey, v.RefA.FormKey, v.RefB.FormKey, loc.FormKey, v.Pilot.FormKey }));
+        Assert.Equal(v.RefA.FormKey, loc.MasterSpecialReferences!.Single().Marker.FormKey);   // the vanilla location is untouched
+        // control: no location source -> the link is cleared, counted as a Location, and named with its Describe text
+        var v2 = new Vanilla();
+        var loc2 = AddTemplateLocation(v2);
+        var mod2 = new StarfieldMod(Target, StarfieldRelease.Starfield);
+        var res2 = ShipCopier.Copy(mod2, new CopyRequest { Source = v2.Ship, EditorId = "SkTr_X", CellSource = v2.CellOf,
+            Describe = k => k == loc2.FormKey ? "Location " + loc2.EditorID : null }, new IdAllocator(Target, 0x00C000, 0x00C7FF));
+        Assert.Empty(res2.LocationsCopied);
+        Assert.Equal(1, res2.ExternalLinksCleared);
+        Assert.Equal(1, res2.ExternalByType["Location"]);
+        Assert.Equal((loc2.FormKey, "Location", "Location BlueprintInteriorTestShip_TemplateLocation", 1), res2.ExternalTargets.Single());
+        Assert.True(mod2.Cells.Records.SelectMany(x => x.SubBlocks).SelectMany(x => x.Cells).Single().Location.IsNull);
+    }
+
+    [Fact]
+    public void ExternalLinksAreClassifiedByTargetType()
+    {
+        // b27: bor b26 cleared 584/61/12 links of the Camulus, Razorleaf and exterior-only copies to blueprint-plugin
+        // records that were not copied, reported only as samples. Now each cleared link is classified by what it names:
+        // a Layer (editor grouping), a Location (copied instead when it resolves), or a ref of the ship's own cell that
+        // was kept childless (the exterior-only copy's link into the interior: child_of_childless_cell).
+        var f = new FullVanilla();
+        var layer = new Layer(new FormKey(f.V.Bp.ModKey, 0x000C50), StarfieldRelease.Starfield) { EditorID = "TestShipLayer" };
+        f.V.Bp.Layers.Add(layer);
+        f.V.RefA.Layer.SetTo(layer.FormKey);
+        f.Hull.Layer.SetTo(layer.FormKey);
+        string? Describe(FormKey k) => k == layer.FormKey ? "Layer TestShipLayer" : k == f.BpLoc.FormKey ? "Location BlueprintLoc" : null;
+        var mod = new StarfieldMod(FullTarget, StarfieldRelease.Starfield);
+        var res = ShipCopier.Copy(mod, new CopyRequest { Source = f.V.Ship, EditorId = "SkTr_T", CellSource = f.CellOf, Describe = Describe,
+            LocationSource = k => k == f.BpLoc.FormKey ? f.BpLoc : null }, new IdAllocator(FullTarget, 0x00C000, 0x00C7FF));
+        Assert.Equal(new[] { (f.BpLoc.FormKey, mod.Locations.Single().FormKey) }, res.LocationsCopied);   // RefB's persistent location: copied
+        Assert.Equal(2, res.ExternalLinksCleared);
+        Assert.Equal(new[] { "Layer" }, res.ExternalByType.Keys.ToArray());
+        Assert.Equal((layer.FormKey, "Layer", "Layer TestShipLayer", 2), res.ExternalTargets.Single());
+        var ext = new StarfieldMod(FullTarget, StarfieldRelease.Starfield);
+        var resExt = ShipCopier.Copy(ext, new CopyRequest { Source = f.V.Ship, EditorId = "SkTr_E", CellSource = f.CellOf, Describe = Describe,
+            Children = CellChildren.ExteriorOnly }, new IdAllocator(FullTarget, 0x00C000, 0x00C7FF));
+        Assert.Equal(1, resExt.ExternalByType["child_of_childless_cell"]);   // the weapon's XLTW into the interior
+        Assert.Equal(1, resExt.ExternalByType["Layer"]);                     // the hull's layer
+        Assert.Contains(resExt.ExternalTargets, t => t.Target == f.V.RefA.FormKey && t.Kind == "child_of_childless_cell");
+    }
+
+    [Fact]
+    public void ShipsTakeIdsFromTheirPlanRangesAndChildlessIsOnlyExplicit()
+    {
+        // b27: the build gives a ship listed in the plugin's shipRanges its own allocator (the shipping slot layout:
+        // FormLists and explicit childless copies stay in the plugin's own small range); a ship without "cells" is a full
+        // copy (cellsDefault), "childless" only when named; a range too small stops the build with E_BLOCK_FULL, a range
+        // overlapping the plugin's own one or an unknown cells value with E_PLAN.
+        var data = ShipData(v => AddTemplateLocation(v));
+        System.Text.Json.Nodes.JsonObject Plan(string range, string cells) => System.Text.Json.Nodes.JsonNode.Parse("""
+            {"cellsDefault": "full",
+             "plugins": {"A": {"file": "SkTr_Proto_WP015_Ships.esm", "first": "001100", "last": "00117F", "shipRanges": {"cutter": RANGE},
+                               "formLists": ["SkTr_Proto015_Forms_A"], "formListItems": [["cutter", "cutterChildless"]]}},
+             "ships": [
+              {"key": "cutter", "source": "054511:Starfield.esm", "editorId": "SkTr_Proto015_Cutter", "captainEditorId": "SkTr_Proto015_CaptainCutter", "plugins": ["A"]},
+              {"key": "cutterChildless", "cells": "CELLS", "source": "054511:Starfield.esm", "editorId": "SkTr_Proto015_CutterChildless",
+               "captainEditorId": "SkTr_Proto015_CaptainCutterChildless", "plugins": ["A"]}],
+             "resolve": [], "travel": {"editorIdRegex": "ArrivalMarker"}, "landing": {"scanCap": 10}}
+            """.Replace("RANGE", range).Replace("CELLS", cells))!.AsObject();
+        try
+        {
+            using var game = GameData.Open(data);
+            var rep = Builder.Build(game, Plan("[\"00C000\", \"00C7FF\"]", "childless"), Path.Combine(data, "ok"), "winner", data);
+            var a = rep["plugins"]![0]!.AsObject();
+            var copies = a["copies"]!.AsArray().ToDictionary(c => c!["key"]!.GetValue<string>(), c => c!.AsObject());
+            var full = copies["cutter"];
+            Assert.Equal("full", full["cellChildren"]!.GetValue<string>());
+            Assert.Equal(new[] { "00C000", "00C7FF" }, full["range"]!.AsArray().Select(x => x!.GetValue<string>()).ToArray());
+            Assert.Equal(6, full["idsUsed"]!.GetValue<int>());           // ship + cell + 2 refs + location + captain
+            Assert.Single(full["locationsCopied"]!.AsArray());
+            Assert.Equal(0, full["externalLinksCleared"]!.GetValue<int>());
+            Assert.All(new[] { full["ship"], full["captain"], full["cells"]![0]!["copy"], full["locationsCopied"]![0]!["copy"] },
+                k => Assert.InRange(Convert.ToUInt32(k!.GetValue<string>().Split(':')[0], 16), 0x00C000u, 0x00C7FFu));
+            Assert.Equal(2, full["shipCellLinks"]![0]!["refs"]!.GetValue<int>());
+            var bare = copies["cutterChildless"];
+            Assert.Equal("childless", bare["cellChildren"]!.GetValue<string>());
+            Assert.Equal(new[] { "001100", "00117F" }, bare["range"]!.AsArray().Select(x => x!.GetValue<string>()).ToArray());
+            Assert.Equal(0, bare["shipCellLinks"]![0]!["refs"]!.GetValue<int>());
+            Assert.InRange(Convert.ToUInt32(bare["ship"]!.GetValue<string>().Split(':')[0], 16), 0x001100u, 0x00117Fu);
+            Assert.Equal(1 + 6 + 3, a["idsUsed"]!.GetValue<int>());      // the FormList + the full copy + the childless ship, cell and captain
+            Assert.Empty(a["staleLinks"]!.AsArray());
+            Assert.Equal(new[] { "Starfield.esm" }, a["masters"]!.AsArray().Select(x => x!.GetValue<string>()).ToArray());
+            var small = Assert.Throws<InvalidOperationException>(() => Builder.Build(game, Plan("[\"00C000\", \"00C002\"]", "childless"), Path.Combine(data, "small"), "winner", data));
+            Assert.StartsWith("E_BLOCK_FULL", small.Message);
+            var overlap = Assert.Throws<ArgumentException>(() => Builder.Build(game, Plan("[\"001170\", \"0011FF\"]", "childless"), Path.Combine(data, "overlap"), "winner", data));
+            Assert.StartsWith("E_PLAN", overlap.Message);
+            var bogus = Assert.Throws<ArgumentException>(() => Builder.Build(game, Plan("[\"00C000\", \"00C7FF\"]", "none"), Path.Combine(data, "bogus"), "winner", data));
+            Assert.StartsWith("E_PLAN", bogus.Message);
+        }
+        finally
+        {
+            GC.Collect(); GC.WaitForPendingFinalizers();
+            try { Directory.Delete(data, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
         }
     }
 }

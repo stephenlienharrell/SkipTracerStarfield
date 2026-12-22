@@ -1,13 +1,13 @@
-[13:22:29] SkTr_Harness015 log opened (PC-64)
-[13:22:36] SKTR|H015|START when=load session=5
-[13:22:43] SKTR|H015|ready|p3d=yes waited=3.000000
-[13:22:50] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=6 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
-[13:22:57] SKTR|H015|g60|round=5 stage=1 a=FF0011A0 b=FF0011A1 same_a=yes same_b=yes active_disabled=yes
-[13:23:04] SKTR|H015|g60|round=5 step=arrive jumped=yes enabled=yes essential=yes
-[13:23:11] SKTR|H015|g60|aboard count=3 bases=FD010103,2B4F11,2B4F12, pilot=FF0011A9 pilotbase=FD010103
-[13:23:18] SKTR|H015|g60|captain placed=yes ref=FF0011B0 in_ship=yes dist_seat=35.000000 sit=3
-[13:23:25] SKTR|H015|g60|captain_killed dead=yes alias=yes ship_dead=no ship_essential=yes pilot_after=none pilot_changed=yes ship_hull=800.000000
-[13:23:32] SKTR|H015|g60|round=5 step=bleedout seen=yes dead=no hull=0.000000 waited=4.000000
-[13:23:39] SKTR|H015|g60|round=5 step=escape disabled=yes deleted=no dead=no
-[13:23:46] SKTR|H015|save|name=wp015-g60-next5
-[13:23:53] SKTR|DONE|H015|program=g60 session=5 next=wp015-g60-next5
+[13:23:04] SkTr_Harness015 log opened (PC-64)
+[13:23:11] SKTR|H015|START when=load session=5
+[13:23:18] SKTR|H015|ready|p3d=yes waited=3.000000
+[13:23:25] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=6 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
+[13:23:32] SKTR|H015|g60|round=5 stage=1 a=FF0011A0 b=FF0011A1 same_a=yes same_b=yes active_disabled=yes
+[13:23:39] SKTR|H015|g60|round=5 step=arrive jumped=yes enabled=yes essential=yes
+[13:23:46] SKTR|H015|g60|aboard count=3 bases=FD010103,2B4F11,2B4F12, pilot=FF0011A9 pilotbase=FD010103
+[13:23:53] SKTR|H015|g60|captain placed=yes ref=FF0011B0 in_ship=yes dist_seat=35.000000 sit=3
+[13:24:00] SKTR|H015|g60|captain_killed dead=yes alias=yes ship_dead=no ship_essential=yes pilot_after=none pilot_changed=yes ship_hull=800.000000
+[13:24:07] SKTR|H015|g60|round=5 step=bleedout seen=yes dead=no hull=0.000000 waited=4.000000
+[13:24:14] SKTR|H015|g60|round=5 step=escape disabled=yes deleted=no dead=no
+[13:24:21] SKTR|H015|save|name=wp015-g60-next5
+[13:24:28] SKTR|DONE|H015|program=g60 session=5 next=wp015-g60-next5

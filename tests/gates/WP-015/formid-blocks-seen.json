@@ -1,0 +1,20 @@
+{
+ "format": "sktr-formid-blocks-seen/1",
+ "recorded": "2026-12-22",
+ "note": "Every per-WP FormID block of SkipTracer.esm found on any branch of the repo on 2026-12-22 (records.config.json \"blocks\" of each origin branch, plus the blocks WP-016, WP-017 and WP-019 name in their own ledgers and briefs). check-budget.mjs refuses a WP-015-ships block that overlaps any of them. Gathered with: for each origin branch, git show <branch>:tools/records/records.config.json (blocks) and git grep for 'block 00NNNN-' in its tests/gates and docs/parts. Re-gather before moving the block.",
+ "blocks": {
+  "WP-005": ["000800", "0009FF", "records.config.json (all branches)"],
+  "WP-006": ["000A00", "000AFF", "records.config.json (all branches)"],
+  "WP-044": ["000B00", "000BFF", "records.config.json (all branches)"],
+  "WP-011": ["000C00", "000CFF", "records.config.json (wave2-integrate)"],
+  "WP-012": ["000D00", "000DFF", "records.config.json (wave2-integrate)"],
+  "WP-013": ["000E00", "000EFF", "records.config.json (wave2-integrate)"],
+  "WP-014": ["000F00", "000FFF", "records.config.json (wave2-integrate)"],
+  "WP-015": ["001000", "0011FF", "records.config.json (wp-015-ships, wave2-integrate)"],
+  "WP-016": ["001200", "0012FF", "wp-016-ship-reads ledgers"],
+  "WP-017": ["001300", "0013FF", "wp-017-boards (BLOCK in its tools)"],
+  "WP-018": ["001400", "0014FF", "records.config.json (wave2-integrate)"],
+  "WP-019": ["001500", "0015FF", "wp-019-cruise-pcm ledgers"],
+  "WP-201": ["001600", "0016FF", "records.config.json (wave2-integrate)"]
+ }
+}

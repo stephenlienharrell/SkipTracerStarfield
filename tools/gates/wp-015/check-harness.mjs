@@ -16,6 +16,8 @@
 //   E_UI       no Debug.Notification / Debug.MessageBox (console-safe; the hail is a Message form)
 //   E_FAILWORD no FAIL literal (sktr_game.py reads it as a harness failure)
 //   E_DONE     the DONE line is SKTR|DONE|H015|program=... session=... next=... (the runner's pattern)
+//   E_BOARD    b27: RunShips runs BoardCheck on vanilla_cutter, cutter_a and cutter_childless (in that order), and
+//              BoardCheck undocks and releases through the guard before any forced release
 // --controls applies each committed one-line mutation and requires its code; a comment-only edit must pass.
 // Prints HARNESS STATIC OK checks=<n>, or with --controls: clean=pass controls=<n> flagged=<n>.
 import { HARNESS, SPEC, PROTO_LOCK, SHIPS_PLAN, readText, readJson } from "./lib.mjs";
@@ -27,7 +29,10 @@ const FMAP = {
   F_ACTOR_TYPE_NPC: "resolved:actorTypeNpc", F_SQ_PLAYER_SHIP: "resolved:sqPlayerShip", F_LINK_SHIP_LOAD_DOOR: "resolved:linkShipLoadDoor",
   F_TELEPORT_MARKER_KW: "resolved:teleportMarkerKw", F_DEBUG_GO_TO_SPACE: "resolved:debugGoToSpace",
   F_CAMULUS_VANILLA_PILOT: "camulusVanillaPilot", // b24: the pilot variant (ships.plan.json pilotVariants)
+  F_CUTTER_CHILDLESS: "cutterChildless", F_LOC_SHIP_INTERIOR: "resolved:locTypeShipInterior", // b27: the negative control, the boarding keyword
 };
+// b27: the ships program's boarding check runs on these three, in this order (positive control, the test, negative control)
+const BOARD_TAGS = [["vanilla_cutter", "F_VANILLA_TARGET"], ["cutter_a", "F_CUTTER"], ["cutter_childless", "F_CUTTER_CHILDLESS"]];
 // b26: plugin C (the dev-only full-cell copies, ships.plan.json fullCellVariants), read by its own FC_* indices
 const CMAP = { FC_CAMULUS_FULL: "camulusFullCell", FC_CUTTER_FULL: "cutterFullCell", FC_CUTTER_EXTERIOR: "cutterExteriorCell" };
 const ALIASES = { P015_Hunter: "HunterAlias", P015_Target: "TargetAlias", P015_Boarder0: "Boarder0", P015_Boarder1: "Boarder1",
@@ -111,6 +116,16 @@ export function check({ psc, spec, lock, plan }) {
   }
   const rel = funcs.find((f) => f.name === "Release");
   if (!rel || !/If !abForce && !CanReleaseShip\(s\)/.test(rel.body)) add("E_GUARD", "Release does not go through CanReleaseShip");
+  // b27: the boarding check
+  const runShips = funcs.find((f) => f.name === "RunShips");
+  const calls = runShips ? [...runShips.body.matchAll(/BoardCheck\("(\w+)", Entry\((F_\w+)\)\)/g)].map((m) => [m[1], m[2]]) : [];
+  if (JSON.stringify(calls) !== JSON.stringify(BOARD_TAGS)) add("E_BOARD", `RunShips boards ${calls.map((c) => c.join(":")).join(",") || "nothing"}, want ${BOARD_TAGS.map((c) => c.join(":")).join(",")}`);
+  const bc = funcs.find((f) => f.name === "BoardCheck");
+  if (!bc) add("E_BOARD", "no BoardCheck");
+  else {
+    const iGuard = bc.body.indexOf("released = Release(\"board_\" + asTag, s, HunterAlias)"), iForce = bc.body.indexOf("Release(\"board_\" + asTag, s, HunterAlias, True)");
+    if (iGuard < 0 || iForce < iGuard || !/If docked\s*\n\s*Undock\(/.test(bc.body)) add("E_BOARD", "BoardCheck does not undock and release through the guard first");
+  }
   // UI, FAIL, DONE
   if (/Debug\.(Notification|MessageBox)\b/.test(code)) add("E_UI", "Debug.Notification or Debug.MessageBox");
   if (/"[^"\n]*\bFAIL\b[^"\n]*"/.test(psc)) add("E_FAILWORD", "a FAIL literal");
@@ -138,6 +153,7 @@ const CONTROLS = [
   ["E_UI", "psc", "Function Line(String s)\n", "Function Line(String s)\n\tDebug.Notification(s)\n"],
   ["E_FAILWORD", "psc", '" released=yes")', '" released=yes FAIL")'],
   ["E_DONE", "psc", 'Line("SKTR|DONE|H015|program="', 'Line("SKTR|DONE|H15|program="'],
+  ["E_BOARD", "psc", "\tBoardCheck(\"cutter_childless\", Entry(F_CUTTER_CHILDLESS))\n", ""],
   ["E_BLIST", "plan", null, (p) => { p.plugins.B.formListItems[0] = ["cutter", "camulus", "camulusCaptain", "cutterCaptain"]; }],
 ];
 
@@ -146,7 +162,7 @@ const base = read();
 const clean = check(base);
 if (!argv.includes("--controls")) {
   if (clean.length) { for (const c of clean) console.error("FAIL " + c); process.exit(1); }
-  console.log("HARNESS STATIC OK checks=13");
+  console.log("HARNESS STATIC OK checks=14");
   process.exit(0);
 }
 const fails = [];

@@ -3,8 +3,9 @@
 // record headers):
 //   SkTr_Proto_WP015.esm                 harness plugin (records generator): ESM+medium, masters Starfield.esm only,
 //                                        own object IDs 001000-0010FF
-//   SkTr_Proto_WP015_Ships.esm      (A)  ESM+medium, no blueprint bit, own IDs 001100-00117F
-//   BlueprintShips-SkTr_Proto_WP015.esm (B) ESM+medium+blueprint bit 0x800, own IDs 001180-0011EF
+//   SkTr_Proto_WP015_Ships.esm      (A)  ESM+medium, no blueprint bit, own IDs 001100-00117F or (b27, full copies) one of
+//                                        the plan's shipRanges of A (ships.plan.json: 002000-004FFF, 00C000-00C7FF)
+//   BlueprintShips-SkTr_Proto_WP015.esm (B) ESM+medium+blueprint bit 0x800, own IDs 001180-0011EF or B's shipRanges
 //   SkTr_Proto_WP015_FullCell.esm   (C)  b26 dev-only full-cell copies: ESM+medium, no blueprint bit, own IDs 002000-00FFFF
 //   SkTr_Proto_WP015_Mode.esm            ESM, no masters, exactly one GLOB 0011F0
 // Every file: no override of a master's record (D26), no invalid FormID, masters only from Starfield.esm,
@@ -16,14 +17,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { readPlugin, encoding, classify, hex8, FLAG_ESM, FLAG_MEDIUM, pluginBytes, groupBytes, recordBytes } from "../../build/esm.mjs";
-import { REPO, opt } from "./lib.mjs";
+import { REPO, SHIPS_PLAN, opt, readJson } from "./lib.mjs";
 
 const BLUEPRINT = 0x800;
 const KNOWN = ["Starfield.esm", "SFBGS003.esm", "BlueprintShips-Starfield.esm"];
+// b27: a full copy takes its IDs from its plugin's shipRanges (ships.plan.json), next to the plugin's own range
+const PLAN = readJson(SHIPS_PLAN);
+const extra = (label) => Object.values(((PLAN.plugins || {})[label] || {}).shipRanges || {}).map(([a, b]) => [parseInt(a, 16), parseInt(b, 16)]);
 export const FILES = {
   proto: { file: "SkTr_Proto_WP015.esm", first: 0x1000, last: 0x10ff, flags: FLAG_ESM | FLAG_MEDIUM, notFlags: BLUEPRINT, masters: ["Starfield.esm"] },
-  A: { file: "SkTr_Proto_WP015_Ships.esm", first: 0x1100, last: 0x117f, flags: FLAG_ESM | FLAG_MEDIUM, notFlags: BLUEPRINT },
-  B: { file: "BlueprintShips-SkTr_Proto_WP015.esm", first: 0x1180, last: 0x11ef, flags: FLAG_ESM | FLAG_MEDIUM | BLUEPRINT, notFlags: 0 },
+  A: { file: "SkTr_Proto_WP015_Ships.esm", first: 0x1100, last: 0x117f, also: extra("A"), flags: FLAG_ESM | FLAG_MEDIUM, notFlags: BLUEPRINT },
+  B: { file: "BlueprintShips-SkTr_Proto_WP015.esm", first: 0x1180, last: 0x11ef, also: extra("B"), flags: FLAG_ESM | FLAG_MEDIUM | BLUEPRINT, notFlags: 0 },
   // b26: the dev-only full-cell plugin (ships.plan.json fullCellVariants): its own block 002000-00FFFF; checked only
   // when named in --only or present in the folder
   C: { file: "SkTr_Proto_WP015_FullCell.esm", first: 0x2000, last: 0xffff, flags: FLAG_ESM | FLAG_MEDIUM, notFlags: BLUEPRINT, optional: true },
@@ -43,7 +47,8 @@ export function checkOne(buf, spec) {
     const c = classify(r.formId, enc);
     if (c.kind === "own") {
       own.push(r);
-      if (c.obj < spec.first || c.obj > spec.last) codes.push(`E_RANGE ${spec.file}: ${r.sig} ${hex8(r.formId)} outside ${spec.first.toString(16)}-${spec.last.toString(16)}`);
+      const inside = (c.obj >= spec.first && c.obj <= spec.last) || (spec.also || []).some(([a, b]) => c.obj >= a && c.obj <= b);
+      if (!inside) codes.push(`E_RANGE ${spec.file}: ${r.sig} ${hex8(r.formId)} outside ${[[spec.first, spec.last], ...(spec.also || [])].map(([a, b]) => a.toString(16) + "-" + b.toString(16)).join(",")}`);
     } else if (c.kind === "full" || c.kind === "medium") codes.push(`E_OVERRIDE ${spec.file}: ${r.sig} ${hex8(r.formId)} overrides ${c.master}`);
     else codes.push(`E_OVERRIDE ${spec.file}: ${r.sig} ${hex8(r.formId)} invalid FormID (${c.why})`);
   }
@@ -59,13 +64,14 @@ function synth() {
   const grp = (sig, ids) => groupBytes(sig, ids.map((id) => rec(sig, id)));
   const good = {
     proto: pluginBytes({ flags: FLAG_ESM | FLAG_MEDIUM, masters: ["Starfield.esm"], groups: [grp("KYWD", [own("medium0", 0x1000)]), grp("QUST", [own("medium0", 0x1002)])] }),
-    A: pluginBytes({ flags: FLAG_ESM | FLAG_MEDIUM, masters: ["Starfield.esm"], groups: [grp("FLST", [own("medium0", 0x1100)]), grp("GBFM", [own("medium0", 0x1103)])] }),
+    A: pluginBytes({ flags: FLAG_ESM | FLAG_MEDIUM, masters: ["Starfield.esm"], groups: [grp("FLST", [own("medium0", 0x1100)]), grp("GBFM", [own("medium0", 0x1103), own("medium0", 0xc000)])] }),
     B: pluginBytes({ flags: FLAG_ESM | FLAG_MEDIUM | BLUEPRINT, masters: ["Starfield.esm"], groups: [grp("FLST", [own("medium0", 0x1180)]), grp("GBFM", [own("medium0", 0x1181)])] }),
     mode: pluginBytes({ flags: FLAG_ESM, masters: [], groups: [grp("GLOB", [own("full0", 0x11f0)])] }),
   };
   const bad = [
     ["E_OVERRIDE", "A", pluginBytes({ flags: FLAG_ESM | FLAG_MEDIUM, masters: ["Starfield.esm"], groups: [grp("GBFM", [0x00054511])] })],
     ["E_RANGE", "A", pluginBytes({ flags: FLAG_ESM | FLAG_MEDIUM, masters: ["Starfield.esm"], groups: [grp("GBFM", [own("medium0", 0x1190)])] })],
+    ["E_RANGE", "A", pluginBytes({ flags: FLAG_ESM | FLAG_MEDIUM, masters: ["Starfield.esm"], groups: [grp("GBFM", [own("medium0", 0xc800)])] })],
     ["E_FLAGS", "B", pluginBytes({ flags: FLAG_ESM | FLAG_MEDIUM, masters: ["Starfield.esm"], groups: [grp("GBFM", [own("medium0", 0x1181)])] })],
     ["E_FLAGS", "A", pluginBytes({ flags: FLAG_ESM | FLAG_MEDIUM | BLUEPRINT, masters: ["Starfield.esm"], groups: [grp("GBFM", [own("medium0", 0x1101)])] })],
     ["E_MASTER", "proto", pluginBytes({ flags: FLAG_ESM | FLAG_MEDIUM, masters: ["Starfield.esm", "SkipTracer.esm"], groups: [] })],

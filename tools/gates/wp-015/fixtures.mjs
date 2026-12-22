@@ -8,12 +8,13 @@
 //   tests/gates/WP-015/fixtures/badbuild/    the windowless bor steps gone wrong (controls of check-bor-evidence.mjs)
 //   tests/gates/WP-015/fixtures/pilot/<case>/ b24: ships logs for the fight controls (decide.mjs fightControls)
 //   tests/gates/WP-015/fixtures/fullcell/<case>/ b26: ships logs for the full-cell controls (decide.mjs fullCellControls)
+//   tests/gates/WP-015/fixtures/board/<case>/  b27: ships logs for the boarding check (decide.mjs board, BOARD_CASES)
 // The fixtures are generated, committed and checked for freshness: node tools/gates/wp-015/fixtures.mjs --check
-// prints FIXTURES FRESH trees=6 files=<n>; without --check it rewrites them.
+// prints FIXTURES FRESH trees=7 files=<n>; without --check it rewrites them.
 import fs from "node:fs";
 import path from "node:path";
 import { FIXTURES, USER_LOG, rel } from "./lib.mjs";
-import { PILOT_CASES, FULL_CELL_CASES } from "./decide.mjs";
+import { PILOT_CASES, FULL_CELL_CASES, BOARD_CASES } from "./decide.mjs";
 
 const F = (x) => Number(x).toFixed(6);
 const files = new Map();
@@ -45,31 +46,56 @@ function boot(log, when, k, program) {
 }
 const space = (log) => log.l(`space|ok=yes how=debug_go_to_space waited=${F(6)} ship=FF000D2A aboard=yes sit=3`);
 
-// b23: the copies as the ship tool now reports them (Builder.Build): childless copies of both blueprint cells, the
-// written ship's FLFM links (shipCellLinks) read back from the file. Source cell sizes as bor b23 reported them.
-const SOURCE = { camulus: { refs: 11142, nav: 0, src: "054511:Starfield.esm", cells: ["0426CDF6", "0426CDF7"] },
-  cutter: { refs: 1898, nav: 0, src: "02CC6C:Starfield.esm", cells: ["04015A1C", "04015A1D"] } };
+// b27 (D235): the copies as the ship tool now reports them (Builder.Build): FULL copies by default, both blueprint cells
+// keeping their children (the written cells' counts in shipCellLinks), the cells' template locations copied, each copy in
+// its own range (shipRanges: the cutter in shipping slot tier1, the Camulus in a dev-only range); plugin A also holds the
+// explicit childless cutter (the negative control) in the plugin's own range. Source counts as bor b26 reported them.
+const SOURCE = { camulus: { refs: 11142, nav: 1, src: "054511:Starfield.esm", cells: ["0426CDF6", "0426CDF7"], split: [4410, 6732], snaps: [0, 638], locs: ["0426CDF8", "0426CDFA"] },
+  cutter: { refs: 1898, nav: 1, src: "02CC6C:Starfield.esm", cells: ["04042D73", "04042D75"], split: [891, 1007], snaps: [0, 30], locs: ["04042D74", "04042D76"] } };
+const RANGE = { camulus: [0x2000, 0x4fff], cutter: [0xc000, 0xc7ff] };
 function copiesOf(file, first) {
-  let id = first;
-  const hex = () => (id++).toString(16).toUpperCase().padStart(6, "0") + ":" + file;
-  return ["camulus", "cutter"].map((key) => {
-    const ship = hex();
-    const cells = SOURCE[key].cells.map((c, i) => ({ source: `${c}:BlueprintShips-Starfield.esm`, copy: hex(), kind: i ? "Exterior" : "Interior" }));
-    const captain = hex();
-    return { key, source: SOURCE[key].src, sourceVersion: "winner", ship, captain, captainSource: "0055E3:Starfield.esm", cells,
-      refs: 0, navmeshes: 0, snapLinks: 0, sourceRefs: SOURCE[key].refs, sourceNavmeshes: SOURCE[key].nav, sourceSnapLinks: 40,
+  const h = (n) => n.toString(16).toUpperCase().padStart(6, "0") + ":" + file;
+  const full = (key) => {
+    let id = RANGE[key][0];
+    const src = SOURCE[key];
+    const ship = h(id++);
+    const cells = src.cells.map((c, i) => ({ source: `${c}:BlueprintShips-Starfield.esm`, copy: h(id++), kind: i ? "Exterior" : "Interior" }));
+    id += src.refs + src.nav;
+    const locs = src.locs.map((l) => ({ source: `${l}:BlueprintShips-Starfield.esm`, copy: h(id++) }));
+    const captain = h(id++);
+    const used = id - RANGE[key][0];
+    return { key, source: src.src, sourceVersion: "winner", ship, captain, captainSource: "0055E3:Starfield.esm", cells,
+      refs: src.refs, navmeshes: src.nav, snapLinks: src.snaps[0] + src.snaps[1], sourceRefs: src.refs, sourceNavmeshes: src.nav, sourceSnapLinks: src.snaps[0] + src.snaps[1],
       cellLinksCleared: [], blueprintItems: 60, components: ["BlueprintComponent", "FormLinkDataComponent"], unresolvedCellLinks: [],
+      cellChildren: "full", range: RANGE[key].map((x) => x.toString(16).toUpperCase().padStart(6, "0")), idsUsed: used, childRecords: src.refs + src.nav,
+      locationsCopied: locs, refsDroppedExternalBase: 0, droppedBaseSamples: [], externalLinksCleared: 59, externalByPlugin: { "BlueprintShips-Starfield.esm": 59 },
+      externalByType: { Layer: 59 }, externalTargets: [{ formKey: "02215A:BlueprintShips-Starfield.esm", kind: "Layer", what: "Layer ShipLayer", links: 59 }], externalSamples: [],
+      shipCellLinks: cells.map((x, i) => ({ formKey: x.copy, own: true, inFile: true, refs: src.split[i], navmeshes: i ? 0 : src.nav, snapLinks: src.snaps[i] })),
+      pilot: captain, diffVsSource: { expected: ["Components[17 FullNameComponent].Name"], other: [] },
+      captainDiffVsPilot: { expected: ["Name"], other: [] }, captainDroppedScripts: [] };
+  };
+  // the explicit childless copy (plugin A only): ship, two childless cells, its captain, in the plugin's own range
+  const childless = () => {
+    let id = first;
+    const ship = h(id++);
+    const cells = SOURCE.cutter.cells.map((c, i) => ({ source: `${c}:BlueprintShips-Starfield.esm`, copy: h(id++), kind: i ? "Exterior" : "Interior" }));
+    const captain = h(id++);
+    return { key: "cutterChildless", source: SOURCE.cutter.src, sourceVersion: "winner", ship, captain, captainSource: "02CC6D:Starfield.esm", cells,
+      refs: 0, navmeshes: 0, snapLinks: 0, sourceRefs: SOURCE.cutter.refs, sourceNavmeshes: 1, sourceSnapLinks: 30,
+      cellLinksCleared: SOURCE.cutter.locs.map((l) => `${l}:BlueprintShips-Starfield.esm`), blueprintItems: 60, components: ["BlueprintComponent", "FormLinkDataComponent"], unresolvedCellLinks: [],
+      cellChildren: "childless", range: ["001100", "00117F"], idsUsed: 4, childRecords: 0, locationsCopied: [], externalLinksCleared: 0, externalByType: {}, externalTargets: [],
       shipCellLinks: cells.map((x) => ({ formKey: x.copy, own: true, inFile: true, refs: 0, navmeshes: 0, snapLinks: 0 })),
       pilot: captain, diffVsSource: { expected: ["Components[17 FullNameComponent].Name"], other: [] },
       captainDiffVsPilot: { expected: ["Name"], other: [] }, captainDroppedScripts: [] };
-  });
+  };
+  return [full("camulus"), full("cutter"), ...(file.startsWith("BlueprintShips-") ? [] : [childless()])];
 }
 
 // b24: plugin A's pilot variant (ships.plan.json pilotVariants): our Camulus copy flown by the vanilla pilot
 function variantOf(file, first) {
   const hex = (i) => (first + i).toString(16).toUpperCase().padStart(6, "0") + ":" + file;
   const cells = SOURCE.camulus.cells.map((c, i) => ({ source: `${c}:BlueprintShips-Starfield.esm`, copy: hex(i + 1), kind: i ? "Exterior" : "Interior" }));
-  return { key: "camulusVanillaPilot", variant: "pilot", source: SOURCE.camulus.src, sourceVersion: "winner", ship: hex(0), captain: null, captainSource: null, cells,
+  return { key: "camulusVanillaPilot", variant: "pilot", cellChildren: "childless", range: ["001100", "00117F"], idsUsed: 3, source: SOURCE.camulus.src, sourceVersion: "winner", ship: hex(0), captain: null, captainSource: null, cells,
     refs: 0, navmeshes: 0, snapLinks: 0, sourceRefs: SOURCE.camulus.refs, sourceNavmeshes: 0, sourceSnapLinks: 40, cellLinksCleared: [], blueprintItems: 60,
     components: ["BlueprintComponent", "FormLinkDataComponent"], unresolvedCellLinks: [],
     shipCellLinks: cells.map((x) => ({ formKey: x.copy, own: true, inFile: true, refs: 0, navmeshes: 0, snapLinks: 0 })),
@@ -105,10 +131,14 @@ function fullCellPlugin() {
 }
 
 function buildReport(bad) {
-  const plugin = (label, file, masters, extra = {}) => ({ label, file, blueprint: label === "B", records: label === "A" ? 11 : 9, own: label === "A" ? 11 : 9,
-    idsUsed: label === "A" ? 14 : 9, masters,
-    headerFlags: label === "B" ? "0xC01" : "0x401", linkOrigins: { "Starfield.esm": 900 }, staleLinks: [], formLists: [], unresolved: [],
-    copies: label === "A" ? [...copiesOf(file, 0x1103), variantOf(file, 0x110B)] : copiesOf(file, 0x1181), sha256: (label === "A" ? "a" : "b").repeat(64), ...extra });
+  const plugin = (label, file, masters, extra = {}) => {
+    const copies = label === "A" ? [...copiesOf(file, 0x1103), variantOf(file, 0x1107)] : copiesOf(file, 0x1181);
+    const n = (label === "A" ? 3 : 1) + copies.reduce((a, c) => a + c.idsUsed, 0);
+    return { label, file, blueprint: label === "B", records: n, own: n, idsUsed: n, masters,
+      shipRanges: { camulus: ["002000", "004FFF"], cutter: ["00C000", "00C7FF"] },
+      headerFlags: label === "B" ? "0xC01" : "0x401", linkOrigins: { "Starfield.esm": 900 }, staleLinks: [], formLists: [], unresolved: [],
+      copies, sha256: (label === "A" ? "a" : "b").repeat(64), ...extra };
+  };
   return { format: "sktr-wp015-build/1", source: "winner", resolved: {}, travel: [0, 1, 2, 3, 4].map((i) => ({ formKey: `0${i}0001:Starfield.esm`, space: `System${i}`, editorId: `ArrivalMarker${i}` })),
     landing: [
       { formKey: "100001:Starfield.esm", space: "JemisonFlatlands", editorId: null },
@@ -134,9 +164,25 @@ function ships(tree, bad, cut) {
     if (bad) log.l(`fight|tag=${t} ran=no`);
     else log.l(`fight|tag=${t} ran=yes seconds=${F(31)} combat=yes target_hull_start=${F(900)} target_hull_end=${F(120)} target_dead=no moved=${F(5321.5)} pilot=FF0010A1 pilotbase=FD010103 captain=FD010103 captain_ours=yes`);
   }
+  // b27: the default full cutter hurts the target, the explicit childless one does not (bad tree: neither)
+  log.l(`fight|tag=cutter_a ran=yes seconds=${F(9)} combat=yes target_hull_start=${F(469)} target_hull_end=${F(bad ? 469 : 0)} target_dead=${bad ? "no" : "yes"} moved=${F(1500)} pilot=FF0010A3 pilotbase=FD01C00F captain=None captain_ours=no`);
+  log.l(`fight|tag=cutter_childless ran=yes seconds=${F(60)} combat=yes target_hull_start=${F(469)} target_hull_end=${F(469)} target_dead=no moved=${F(900)} pilot=FF0010A4 pilotbase=FD011106 captain=None captain_ours=no`);
+  boardLines(log, bad ? "differs" : "same");
   log.l(`audit|phase=ships_end kw=0 live=0 aliases=0 persist=0 vars=0`);
   if (!cut) log.done("ships", 1, "end");
   session(tree, "ships", 1, log);
+}
+
+// b27: the boarding check lines (harness BoardCheck) for vanilla_cutter (positive control), cutter_a (the full copy) and
+// cutter_childless (negative control); the case decides what the full copy and the controls show
+function boardLines(log, kind) {
+  const ok = { doors: 1, ramps: 1, docked: "yes", docked_ships: 1, dock_door: "yes", aboard: "yes", loc_ship: "yes", seat: "yes", at_seat: "yes", seat_dist: F(0.6), back_home: "yes", released: "yes" };
+  const none = { ...ok, doors: 0, ramps: 0, dock_door: "no", aboard: "no", loc_ship: "no", seat: "no", at_seat: "no", seat_dist: F(-1) };
+  const line = (tag, f) => log.l(`boardcheck|tag=${tag} ran=yes ` + Object.entries(f).map(([k, v]) => `${k}=${v}`).join(" "));
+  if (kind === "not_run") { log.l(`boardcheck|tag=vanilla_cutter ran=no base=0002CC6C`); line("cutter_a", ok); line("cutter_childless", none); return; }
+  line("vanilla_cutter", kind === "pos_fails" ? { ...ok, aboard: "no", at_seat: "no" } : ok);
+  line("cutter_a", kind === "differs" ? { ...ok, doors: 0, dock_door: "no", seat: "no", at_seat: "no" } : ok);
+  line("cutter_childless", kind === "neg_boards" ? ok : none);
 }
 
 function dock(tree, bad, cut) {
@@ -379,6 +425,24 @@ function fullCellCase(name) {
 }
 for (const c of Object.keys(FULL_CELL_CASES)) fullCellCase(c);
 
+// b27: the boarding check (decide.mjs board), one ships log per case under board/<case>/ (BOARD_CASES):
+//   same        the full copy matches the vanilla Razorleaf, the childless copy fails (Yes)
+//   differs     the full copy has no door and no seat (No)
+//   neg_boards  the childless copy boards like the vanilla ship: the control did not hold (Partial)
+//   pos_fails   the vanilla Razorleaf could not be boarded: the check cannot judge (Partial)
+//   folded      same, as the game folds it (BOARDCHECK topic, capitalised words) (Yes)
+//   not_run     the vanilla control did not run (no answer)
+function boardCase(name) {
+  clock = 0;
+  const log = new Log(); boot(log, "start", 1, 1); space(log);
+  boardLines(log, name === "folded" ? "same" : name);
+  log.done("ships", 1, "end");
+  let text = log.text();
+  if (name === "folded") text = text.replace(/\|boardcheck\|/g, "|BOARDCHECK|").replace(/=([a-z][a-z0-9_]*)(?=\s|$)/gm, (m, v) => "=" + v[0].toUpperCase() + v.slice(1));
+  put(`board/${name}`, `ships/session-1/${USER_LOG}`, text);
+}
+for (const c of Object.keys(BOARD_CASES)) boardCase(c);
+
 tree("good", false, false);
 tree("bad", true, false);
 tree("incomplete", false, true);
@@ -393,7 +457,7 @@ for (const [rp, content] of files) {
 if (check) {
   const want = new Set([...files.keys()].map((k) => path.join(FIXTURES, k)));
   const walk = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]) : [];
-  for (const t of ["good", "bad", "incomplete", "badbuild", "pilot", "fullcell"]) for (const f of walk(path.join(FIXTURES, t))) if (!want.has(f)) stale.push(rel(f) + " (extra)");
+  for (const t of ["good", "bad", "incomplete", "badbuild", "pilot", "fullcell", "board"]) for (const f of walk(path.join(FIXTURES, t))) if (!want.has(f)) stale.push(rel(f) + " (extra)");
   if (stale.length) { for (const s of stale.slice(0, 20)) console.error("FAIL stale " + s); process.exit(1); }
-  console.log(`FIXTURES FRESH trees=6 files=${files.size}`);
-} else console.log(`FIXTURES WRITTEN trees=6 files=${files.size}`);
+  console.log(`FIXTURES FRESH trees=7 files=${files.size}`);
+} else console.log(`FIXTURES WRITTEN trees=7 files=${files.size}`);

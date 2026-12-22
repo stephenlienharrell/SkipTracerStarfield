@@ -1,0 +1,9 @@
+[12:00:07] SkTr_Harness015 log opened (PC-64)
+[12:00:14] SKTR|H015|START when=start session=1
+[12:00:21] SKTR|H015|ready|p3d=yes waited=3.000000
+[12:00:28] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=1 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
+[12:00:35] SKTR|H015|space|ok=yes how=debug_go_to_space waited=6.000000 ship=FF000D2A aboard=yes sit=3
+[12:00:42] SKTR|H015|boardcheck|tag=vanilla_cutter ran=yes doors=1 ramps=1 docked=yes docked_ships=1 dock_door=yes aboard=yes loc_ship=yes seat=yes at_seat=yes seat_dist=0.600000 back_home=yes released=yes
+[12:00:49] SKTR|H015|boardcheck|tag=cutter_a ran=yes doors=1 ramps=1 docked=yes docked_ships=1 dock_door=yes aboard=yes loc_ship=yes seat=yes at_seat=yes seat_dist=0.600000 back_home=yes released=yes
+[12:00:56] SKTR|H015|boardcheck|tag=cutter_childless ran=yes doors=0 ramps=0 docked=yes docked_ships=1 dock_door=no aboard=no loc_ship=no seat=no at_seat=no seat_dist=-1.000000 back_home=yes released=yes
+[12:01:03] SKTR|DONE|H015|program=ships session=1 next=end

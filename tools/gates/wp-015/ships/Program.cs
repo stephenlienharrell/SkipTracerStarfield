@@ -69,6 +69,8 @@ public static class Program
                                 if (c["diffError"] != null) Console.WriteLine($"COPY {c["key"]} diff_error={c["diffError"]}");
                                 if (c["cellChildren"]?.GetValue<string>() is { } cc && cc != "childless")
                                     Console.WriteLine($"CELLS {c["key"]} children={cc} refs={c["refs"]} navmeshes={c["navmeshes"]} snap_links={c["snapLinks"]} source_refs={c["sourceRefs"]} dropped_base={c["refsDroppedExternalBase"]} external_cleared={c["externalLinksCleared"]} weapon_slots=[{string.Join(" ", c["weaponSlots"]!.AsArray().Select(x => x!.ToString()))}] slot_refs={c["sourceWeaponSlotRefs"]!.ToJsonString()} part_origin_refs={c["sourcePartOriginRefs"]} file_cells=[{string.Join(" ", c["shipCellLinks"]!.AsArray().Select(l => $"{l!["refs"]}/{l["navmeshes"]}/{l["snapLinks"]}"))}]");
+                                if (c["cellChildren"]?.GetValue<string>() is { } cc2 && cc2 != "childless")
+                                    Console.WriteLine($"EXTERNAL {c["key"]} cleared={c["externalLinksCleared"]} locations_copied={c["locationsCopied"]!.AsArray().Count} by_type={c["externalByType"]!.ToJsonString()} targets={c["externalTargets"]!.AsArray().Count} ids={c["idsUsed"]} range={c["range"]![0]}-{c["range"]![1]}");
                                 Console.WriteLine($"COPY {c["key"]} pilot={c["pilot"]} diff_other={(other == null ? "?" : other.Count + (other.Count > 0 ? " [" + string.Join(" ", other.Take(12)) + "]" : ""))}"
                                     + (cap == null ? " captain=none" : $" captain_diff_other={cap.Count}{(cap.Count > 0 ? " [" + string.Join(" ", cap.Take(12)) + "]" : "")} dropped_scripts={c["captainDroppedScripts"]!.AsArray().Count}"));
                             }
@@ -162,6 +164,22 @@ public sealed class GameData : IDisposable
     }
 
     public T? Winner<T>(FormKey fk) where T : class, IMajorRecordGetter => Versions<T>(fk).Select(v => v.Record).LastOrDefault();
+
+    Dictionary<FormKey, IMajorRecordGetter>? _defined;
+
+    /// <summary>b27: "Type EditorID" of a record defined in a plugin other than Starfield.esm (the blueprint plugin), for
+    /// the external-link report; one pass over that plugin's records, then lookups. Null when it is not found.</summary>
+    public string? Describe(FormKey fk)
+    {
+        if (fk.ModKey == Program.Starfield) return null;
+        if (_defined == null)
+        {
+            _defined = new Dictionary<FormKey, IMajorRecordGetter>();
+            foreach (var m in Mods.Where(m => m.ModKey != Program.Starfield))
+                foreach (var r in m.EnumerateMajorRecords()) if (r.FormKey.ModKey == m.ModKey) _defined.TryAdd(r.FormKey, r);
+        }
+        return _defined.TryGetValue(fk, out var rec) ? $"{rec.GetType().Name.Replace("BinaryOverlay", "")} {rec.EditorID ?? "-"}" : null;
+    }
 
     public T? Base<T>(FormKey fk) where T : class, IMajorRecordGetter =>
         Versions<T>(fk).Where(v => v.Mod.ModKey == fk.ModKey).Select(v => v.Record).FirstOrDefault();
@@ -433,6 +451,27 @@ public static class Builder
             var file = p["file"]!.GetValue<string>();
             var mod = new StarfieldMod(ModKey.FromFileName(file), Program.Release);
             var ids = new IdAllocator(mod.ModKey, Program.Hex(p["first"]), Program.Hex(p["last"]));
+            // b27 (D235): a full copy takes about as many IDs as its source cells hold refs, so each ship can have its own
+            // range ("shipRanges": {"<key>": ["first", "last"]}); the plugin's own range keeps the FormLists and the ships
+            // without one. Ranges may not overlap each other or the plugin's own range (E_PLAN).
+            var shipIds = new Dictionary<string, IdAllocator>();
+            var rangeOf = new Dictionary<string, (uint First, uint Last)>();
+            if (p["shipRanges"] is JsonObject sr)
+            {
+                var spans = new List<(string Key, uint First, uint Last)> { ("(plugin)", Program.Hex(p["first"]), Program.Hex(p["last"])) };
+                foreach (var (k, v) in sr)
+                {
+                    var a = v!.AsArray();
+                    var span = (k, Program.Hex(a[0]), Program.Hex(a[1]));
+                    if (span.Item2 > span.Item3 || span.Item3 > 0xFFFF) throw new ArgumentException($"E_PLAN: plugin {label} shipRanges.{k} {a[0]}-{a[1]} is not a range inside 000000-00FFFF");
+                    foreach (var o in spans)
+                        if (span.Item2 <= o.Last && o.First <= span.Item3) throw new ArgumentException($"E_PLAN: plugin {label} shipRanges.{k} overlaps {o.Key}");
+                    spans.Add(span);
+                    shipIds[k] = new IdAllocator(mod.ModKey, span.Item2, span.Item3);
+                    rangeOf[k] = (span.Item2, span.Item3);
+                }
+            }
+            var cellsDefault = plan["cellsDefault"]?.GetValue<string>() ?? "full";
             var lists = new List<FormList>();
             foreach (var flName in p["formLists"]!.AsArray())
             {
@@ -454,13 +493,17 @@ public static class Builder
                 // b26: full-cell variants ("variant": "cells") only with "fullCellVariants": true
                 var option = s["variant"]?.GetValue<string>() == "cells" ? "fullCellVariants" : "pilotVariants";
                 if (s["variant"] != null && plan[option]?.GetValue<bool>() != true) { skipped.Add(key); continue; }
-                var children = (s["cells"]?.GetValue<string>() ?? "childless") switch
+                // b27 (D235): a ship without "cells" takes the plan's cellsDefault (full); "childless" only when named
+                var cellsMode = s["cells"]?.GetValue<string>() ?? cellsDefault;
+                var children = cellsMode switch
                 {
                     "childless" => CellChildren.None,
                     "full" => CellChildren.All,
                     "exterior" => CellChildren.ExteriorOnly,
                     var x => throw new ArgumentException($"E_PLAN: ship {key} cells={x} (childless, full, exterior)"),
                 };
+                var shipAlloc = shipIds.TryGetValue(key, out var ownIds) ? ownIds : ids;
+                var usedBefore = shipAlloc.Used;
                 var vanillaPilot = s["pilot"]?.GetValue<string>() == "vanilla";
                 var fk = Program.Key(s["source"]!.GetValue<string>());
                 var src = (source == "base" ? game.Base<IGenericBaseFormGetter>(fk) : game.Winner<IGenericBaseFormGetter>(fk))
@@ -476,10 +519,13 @@ public static class Builder
                     CaptainEditorId = vanillaPilot || s["captainEditorId"] == null ? null : s["captainEditorId"]!.GetValue<string>() + "_" + label,
                     CaptainName = s["captainName"]?.GetValue<string>(),
                     Children = children,
-                }, ids);
+                    LocationSource = l => game.Winner<ILocationGetter>(l),
+                    Describe = game.Describe,
+                }, shipAlloc);
                 allResults.Add(res);
                 replaced.Add(src.FormKey);
                 replaced.AddRange(res.Cells.Select(c => c.Source));
+                replaced.AddRange(res.LocationsCopied.Select(c => c.Source));
                 if (res.CaptainSource != null) replaced.Add(res.CaptainSource.Value);
                 // b26: a kept cell's source children are replaced too (a link left on one is a missed remap)
                 if (res.Children.Count > 0)
@@ -512,7 +558,13 @@ public static class Builder
                     ["components"] = new JsonArray(res.Components.Select(c => (JsonNode)JsonValue.Create(c)).ToArray()),
                     ["unresolvedCellLinks"] = new JsonArray(res.UnresolvedCellLinks.Select(c => (JsonNode)JsonValue.Create(c.ToString())).ToArray()),
                     // b26: what the blueprint cells keep (childless by default) and the weapon evidence from the source cells
-                    ["cellChildren"] = s["cells"]?.GetValue<string>() ?? "childless",
+                    ["cellChildren"] = cellsMode,
+                    // b27: the ship's own ID range (shipRanges) or the plugin's, and how many IDs this copy took
+                    ["range"] = rangeOf.TryGetValue(key, out var rg) ? new JsonArray(rg.First.ToString("X6"), rg.Last.ToString("X6")) : new JsonArray(p["first"]!.GetValue<string>(), p["last"]!.GetValue<string>()),
+                    ["idsUsed"] = (int)(shipAlloc.Used - usedBefore),
+                    ["locationsCopied"] = new JsonArray(res.LocationsCopied.Select(l => (JsonNode)new JsonObject { ["source"] = l.Source.ToString(), ["copy"] = l.Copy.ToString() }).ToArray()),
+                    ["externalByType"] = ToJson(new SortedDictionary<string, int>(res.ExternalByType, StringComparer.Ordinal)),
+                    ["externalTargets"] = new JsonArray(res.ExternalTargets.Select(t => (JsonNode)new JsonObject { ["formKey"] = t.Target.ToString(), ["kind"] = t.Kind, ["what"] = t.What, ["links"] = t.Links }).ToArray()),
                     ["childRecords"] = res.Children.Count,
                     ["refsDroppedExternalBase"] = res.RefsDroppedExternalBase,
                     ["droppedBaseSamples"] = new JsonArray(res.DroppedBaseSamples.Select(x => (JsonNode)JsonValue.Create(x)).ToArray()),
@@ -616,7 +668,8 @@ public static class Builder
                 ["last"] = p["last"]!.GetValue<string>(),
                 ["records"] = records.Count,
                 ["own"] = own,
-                ["idsUsed"] = ids.Used,
+                ["idsUsed"] = (int)(ids.Used + shipIds.Values.Sum(x => (long)x.Used)),
+                ["shipRanges"] = p["shipRanges"]?.DeepClone(),
                 ["masters"] = new JsonArray(back.ModHeader.MasterReferences.Select(m => (JsonNode)JsonValue.Create(m.Master.FileName.String)).ToArray()),
                 ["headerFlags"] = $"0x{ReadHeaderFlags(path):X}",
                 ["linkOrigins"] = ToJson(ShipCopier.LinkOrigins(back, mine2)),

@@ -13,6 +13,11 @@
 //   node tools/gates/wp-015/check-session.mjs --full-cell-controls
 //     b26: the full-cell controls (decide.mjs fullCellControls) on tests/gates/WP-015/fixtures/fullcell/<case>: each case
 //     gives its verdict (FULL_CELL_CASES); combat=yes with no damage is not damage -> FULL CELL CONTROLS OK cases=6 ...
+//   node tools/gates/wp-015/check-session.mjs --board-controls
+//     b27: the boarding check (decide.mjs board) on tests/gates/WP-015/fixtures/board/<case>: each case gives its answer
+//     (BOARD_CASES): the full copy like the vanilla Razorleaf Yes, the full copy without door and seat No, a failed
+//     negative or positive control Partial, the folded log Yes, a control that did not run no answer
+//     -> BOARD CONTROLS OK cases=6 same=Yes differs=No neg_boards=Partial pos_fails=Partial folded=Yes not_run=none
 //   node tools/gates/wp-015/check-session.mjs --g04-controls
 //     b26: g04 on copies of the good tree: unchanged Yes; the copies in combat with 0 damage (b23-b25) not Yes; the pilot
 //     variant's deliberate vanilla-pilot stale link in plugin A still Yes (allow-list); any other stale link not Yes
@@ -21,7 +26,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { decide, fightControls, fullCellControls, FULL_CELL_CASES, PILOT_CASES, QUESTIONS } from "./decide.mjs";
+import { board, BOARD_CASES, decide, fightControls, fullCellControls, FULL_CELL_CASES, PILOT_CASES, QUESTIONS } from "./decide.mjs";
 import { EVIDENCE, FIXTURES, REPO, opt } from "./lib.mjs";
 
 const argv = process.argv.slice(2);
@@ -52,6 +57,21 @@ if (argv.includes("--full-cell-controls")) {
   if (ext !== "hurts" || ext0 !== "no_damage") fails.push(`exterior: cells case ${ext} (want hurts), not_cells case ${ext0} (want no_damage)`);
   if (fails.length) { for (const f of fails) console.error("FAIL " + f); process.exit(1); }
   console.log(`FULL CELL CONTROLS OK cases=${Object.keys(FULL_CELL_CASES).length} cells=cells not_cells=not_cells combat_only=not_cells folded=cells controls=not_run exterior=${ext}/${ext0}`);
+  process.exit(0);
+}
+
+if (argv.includes("--board-controls")) {
+  const fails = [];
+  const got = {};
+  for (const [c, want] of Object.entries(BOARD_CASES)) {
+    const r = board(path.join(FIXTURES, "board", c));
+    got[c] = r.answer ?? "none";
+    console.log(`${c.padEnd(11)} ANSWER board ${r.answer ?? "none"} differs=${(r.facts.differs || []).join(",") || "-"} missing=${r.missing.join(";") || "-"}`);
+    if (r.answer !== want) fails.push(`${c}: answer ${r.answer}, want ${want}`);
+    if (want === null && !r.missing.length) fails.push(`${c}: no answer but nothing named missing`);
+  }
+  if (fails.length) { for (const f of fails) console.error("FAIL " + f); process.exit(1); }
+  console.log(`BOARD CONTROLS OK cases=${Object.keys(BOARD_CASES).length} ${Object.entries(got).map(([k, v]) => `${k}=${v}`).join(" ")}`);
   process.exit(0);
 }
 

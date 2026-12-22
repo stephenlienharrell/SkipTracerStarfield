@@ -35,6 +35,11 @@
    "first": "001000",
    "last": "0011FF",
    "allocated": "2026-12-20 by the orchestrator (WP-015 brief, wave 2); so far only dev-only test plugins use it: 001000-0010FF SkTr_Proto_WP015 (tests/gates/WP-015/bor/proto), 001100-0011FF the ship tool's copies (tools/gates/wp-015/ships)"
+  },
+  "WP-015-ships": {
+   "first": "00C000",
+   "last": "00FFFF",
+   "allocated": "2026-12-22 proposed by the WP-015 builder (b27, D235: hunter ships are full copies of a vanilla hull with every blueprint-cell child, about 1,905 IDs per Razorleaf-size ship): 8 slots of 2,048 IDs (tier1-4 00C000-00DFFF, boss1-4 00E000-00FFFF), the top of the medium range so the 256-ID per-WP blocks keep growing up from 000800 (000800-0016FF taken on all branches on 2026-12-22, tests/gates/WP-015/formid-blocks-seen.json); written by the ship tool (tools/gates/wp-015/ships), never by the records planner; layout and checks in tests/gates/WP-015/bor/ships/ships.plan.json \"shipping\" and tools/gates/wp-015/check-budget.mjs; the orchestrator confirms or moves it before any hand-off save"
   }
  },
  "mutagen": "0.54.4",

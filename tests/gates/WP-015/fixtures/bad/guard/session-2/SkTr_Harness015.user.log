@@ -1,7 +1,7 @@
-[12:07:56] SkTr_Harness015 log opened (PC-64)
-[12:08:03] SKTR|H015|START when=load session=2
-[12:08:10] SKTR|H015|ready|p3d=yes waited=3.000000
-[12:08:17] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=3 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
-[12:08:24] SKTR|H015|guard|case=pilot step=after_load home=FF0010D0 home_is_cutter=yes enabled=yes cargo=777 owned_count=2
-[12:08:31] SKTR|H015|audit|phase=guard_after_load kw=1 live=1 aliases=0 persist=0 vars=0
-[12:08:38] SKTR|DONE|H015|program=guard session=2 next=end
+[12:08:31] SkTr_Harness015 log opened (PC-64)
+[12:08:38] SKTR|H015|START when=load session=2
+[12:08:45] SKTR|H015|ready|p3d=yes waited=3.000000
+[12:08:52] SKTR|H015|forms|aliases=10 a=FD010100 a_count=14 b=FD020180 b_count=4 travel=5 landing=8 mode=080011F0 program=3 pilotkw=5627 engine=2B1F3A crew=2B1F3B npckw=13794
+[12:08:59] SKTR|H015|guard|case=pilot step=after_load home=FF0010D0 home_is_cutter=yes enabled=yes cargo=777 owned_count=2
+[12:09:06] SKTR|H015|audit|phase=guard_after_load kw=1 live=1 aliases=0 persist=0 vars=0
+[12:09:13] SKTR|DONE|H015|program=guard session=2 next=end

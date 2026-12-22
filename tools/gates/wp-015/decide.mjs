@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { readSessions, readJson, is, yes, num, hexOk, SHIPS_PLAN } from "./lib.mjs";
 
-export const QUESTIONS = ["g04", "records", "companion", "g20", "guard", "g13", "probe", "long", "g60", "g61", "hail"];
+export const QUESTIONS = ["g04", "records", "companion", "g20", "guard", "g13", "probe", "long", "g60", "g61", "hail", "board"];
 const ALLOWED_MASTERS = ["Starfield.esm", "SFBGS003.esm"];
 const KB100 = 100 * 1024;
 
@@ -112,7 +112,13 @@ export function fullCellControls(dir) {
     if (v.ran && v.hurt) return "not_cells";
     return "unclear";
   };
-  const bases = { camulus: base("camulus_full", "pilot_vanilla", "vanilla_camulus"), cutter: base("cutter_full", "cutter_a", "vanilla_cutter") };
+  // b27: plugin A's cutter is a full copy by default; the childless Razorleaf is cutter_childless when that fight ran
+  const cutterChildless = s && s.log && one(s.log, "fight", (f) => f.tag === "cutter_childless") ? "cutter_childless" : "cutter_a";
+  if (cutterChildless === "cutter_childless") {
+    const l = one(s.log, "fight", (f) => f.tag === "cutter_childless"), o = fightOk(l.f);
+    rows.cutter_childless = { ran: yes(l.f.ran), damage: o.damage, hurt: o.fights, combat: o.combat, wanted_pilot: o.ours, pilotbase: l.f.pilotbase };
+  }
+  const bases = { camulus: base("camulus_full", "pilot_vanilla", "vanilla_camulus"), cutter: base("cutter_full", cutterChildless, "vanilla_cutter") };
   const vals = Object.values(bases), ran = vals.filter((v) => v !== "not_run");
   let verdict = "unclear";
   if (vals.includes("cells")) verdict = "cells";
@@ -121,6 +127,50 @@ export function fullCellControls(dir) {
   const e = rows.cutter_exterior;
   const exterior = !e.ran || !e.wanted_pilot ? "not_run" : e.hurt ? "hurts" : "no_damage";
   return { verdict, bases, exterior, rows };
+}
+
+// b27 (D235): the full copy is plugin A's default; the explicit childless copy is the negative control. Facts only (g04
+// notes): full_fights (cutter_a, full by default, hurts the target and cutter_childless does not), childless_fights
+// (the childless copy hurts too: the control did not hold), no_damage (cutter_a did no damage), not_run (a fight is missing).
+export function defaultCopyControls(dir) {
+  const s = readSessions(path.join(dir, "ships"))[0];
+  const get = (tag) => { const l = s && s.log ? one(s.log, "fight", (f) => f.tag === tag) : null; return l ? fightOk(l.f) : null; };
+  const full = get("cutter_a"), bare = get("cutter_childless");
+  const verdict = !full || !bare ? "not_run" : !full.fights ? "no_damage" : bare.fights ? "childless_fights" : "full_fights";
+  return { verdict, cutter_a: full, cutter_childless: bare };
+}
+
+// b27: the boarding check of the ships session (harness BoardCheck): the vanilla Razorleaf is the positive control (it
+// must dock, show its dock door, board, put the player in a ship-interior location and seat them), our childless copy the
+// negative control (b25: doors=0 ramps=0; it must fail somewhere), our full copy (cutter_a, the shipping default) the
+// test: Yes when it matches the vanilla ship in every boarding fact; No when it differs; Partial when a control did not
+// hold (the check cannot judge); no answer when a boardcheck line is missing or did not run.
+export const BOARD_FIELDS = ["doors", "ramps", "docked", "dock_door", "aboard", "loc_ship", "seat", "at_seat"];
+export const BOARD_CASES = { same: "Yes", differs: "No", neg_boards: "Partial", pos_fails: "Partial", folded: "Yes", not_run: null };
+export function board(dir) {
+  const c = ctx(dir), r = result("board");
+  const s = single(c, "ships", r);
+  if (!s || r.missing.length) return r;
+  const row = (tag) => {
+    const l = one(s.log, "boardcheck", (f) => f.tag === tag);
+    if (!l) return null;
+    const f = l.f;
+    return { ran: yes(f.ran), doors: num(f.doors), ramps: num(f.ramps), docked: yes(f.docked), dock_door: yes(f.dock_door), aboard: yes(f.aboard),
+      loc_ship: yes(f.loc_ship), seat: yes(f.seat), at_seat: yes(f.at_seat), back_home: yes(f.back_home), released: yes(f.released) };
+  };
+  const v = row("vanilla_cutter"), full = row("cutter_a"), neg = row("cutter_childless");
+  r.facts = { vanilla_cutter: v, cutter_a: full, cutter_childless: neg };
+  for (const [n, x] of [["vanilla_cutter", v], ["cutter_a", full], ["cutter_childless", neg]]) if (!x || !x.ran) r.missing.push(`boardcheck ${n} (ran=yes)`);
+  if (r.missing.length) return r;
+  const boards = (x) => x.doors > 0 && x.docked && x.aboard && x.seat && x.at_seat;
+  const posOk = boards(v) && v.back_home && v.released, negOk = !boards(neg);
+  const diff = BOARD_FIELDS.filter((k) => full[k] !== v[k]);
+  r.facts.differs = diff;
+  if (!posOk) { r.answer = "Partial"; r.branch = "the vanilla Razorleaf (positive control) was not docked, boarded and seated by script and brought back: the check cannot judge the copy"; return r; }
+  if (!negOk) { r.answer = "Partial"; r.branch = "the childless copy (negative control) boarded like the vanilla ship: the check does not tell full and childless copies apart"; return r; }
+  if (!diff.length && full.back_home && full.released) { r.answer = "Yes"; r.branch = "the full copy docks, shows its dock door, boards, is a ship interior and seats the player like the vanilla Razorleaf, the childless copy does not: docking and boarding kept (D235)"; }
+  else { r.answer = "No"; r.branch = `the full copy differs from the vanilla Razorleaf in ${diff.join(",") || "the way back or the release"}: boarding needs a fix in the copier (report the boardcheck lines)`; }
+  return r;
 }
 
 // b26: stale links a dev-only variant makes on purpose. The pilot variant ("variant": "pilot") keeps the vanilla pilot
@@ -171,6 +221,10 @@ export function g04(dir) {
   const fcc = fullCellControls(dir);
   r.facts.fullCellControls = fcc;
   r.notes.push(`full cell verdict=${fcc.verdict} camulus=${fcc.bases.camulus} cutter=${fcc.bases.cutter} exterior=${fcc.exterior}`);
+  // b27: the default full copy against the explicit childless one, facts only
+  const dcc = defaultCopyControls(dir);
+  r.facts.defaultCopyControls = dcc;
+  r.notes.push(`default copy verdict=${dcc.verdict}`);
   const full = (x) => x.spawns && x.flies && x.fights && x.ours && x.cleanFile;
   const works = (x) => x.spawns && x.flies && x.fights;
   if (full(per.a) || full(per.b)) {
@@ -476,7 +530,7 @@ export function hail(dir) {
   return r;
 }
 
-export const DECIDERS = { g04, records, companion, g20, guard, g13, probe, long, g60, g61, hail };
+export const DECIDERS = { g04, records, companion, g20, guard, g13, probe, long, g60, g61, hail, board };
 
 export function decide(question, dir) {
   const f = DECIDERS[question];

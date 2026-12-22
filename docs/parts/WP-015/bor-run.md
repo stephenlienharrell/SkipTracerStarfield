@@ -243,6 +243,78 @@ or `unclear`; `exterior=hurts|no_damage|not_run` says whether the exterior cell'
 b26: g04 now counts a fight only when the target's hull dropped or it died (combat alone is not enough), so with the
 b25 numbers the answer is `ANSWER g04 No`; nothing new is needed from Stephen.
 
+### B1d full copy default run (b27; PC free, about 35 min: build 15-20 min windowless, then one ships session about 12 min)
+
+b26 proved that copies whose blueprint cells keep their children fight (`full cell verdict=cells`; camulus_full killed
+the target in 7 s) and childless ones do not; Stephen chose full copies with smaller hulls (D235). So the ship tool now
+writes **full copies by default** into plugins A and B: `camulus` and `cutter` keep every ref, navmesh and snap link of
+both blueprint cells (new FormIDs, links remapped) and each cell's **template location** is copied too (b26 cleared it:
+its special-reference list names the pilot seat, doors, crew spawn and land-deck markers). Each copy takes its IDs from
+its own range (`ships.plan.json` `shipRanges`): the cutter from shipping slot tier1 `00C000-00C7FF` of the new block
+`WP-015-ships` (`00C000-00FFFF`, 8 slots of 2,048 IDs, `check-budget.mjs`), the Camulus from the dev-only
+`002000-004FFF` of these test files. `"cells": "childless"` is now only an explicit test option: plugin A's
+`cutterChildless` is the negative control. `pilotVariants` and `fullCellVariants` are off (b25 and b26 answered them),
+so plugin C is not built or enabled. The ships session adds the childless fight and a **boarding check**
+(`boardcheck`) on the vanilla Razorleaf (positive control), our full Razorleaf copy and the childless copy: doors and
+ramps, `InstantDock` with the home ship, the dock door (a door linked to the home ship), the player moved aboard
+(`MoveTo` the ship), whether the player's location is a ship interior, the pilot seat found and the player moved to it,
+then back to the home ship's seat, undock and release through the guard. Build, compile and deploy are windowless (MO2
+closed for deploy); only `run` needs the PC free. Gates: B20
+```
+git fetch origin
+git checkout wp-015-ships
+git pull --ff-only
+node tools\gates\wp-015\run-dotnet-tests.mjs
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py build-ships
+type tests\gates\WP-015\evidence\build-ships.txt
+node tools\gates\wp-015\check-bor-evidence.mjs --build-ships
+node tools\gates\wp-015\check-budget.mjs
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py build-proto
+node tools\gates\wp-015\check-plugins.mjs --dir E:\SkipTracerDev\scratch\WP015\out --only proto,A,B
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py compile
+node tools\gates\wp-015\check-bor-evidence.mjs --compile
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py deploy
+node tools\gates\wp-015\check-bor-evidence.mjs --deploy
+.venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program ships
+node tools\gates\wp-015\check-bor-evidence.mjs --sessions ships
+node tools\gates\wp-015\check-session.mjs --question g04
+node tools\gates\wp-015\check-session.mjs --question board
+node tools\gates\wp-015\record-answer.mjs --write
+node tools\gates\wp-015\record-answer.mjs --question g04,board --check
+```
+Expected: `DOTNET SHIPS TESTS PASSED facts=18`; `BUILD SHIPS OK (evidence\build-ships.json)`; in build-ships.txt
+`PLUGIN SkTr_Proto_WP015_Ships.esm records=<about 13,061> masters=["Starfield.esm"] stale=0` and
+`PLUGIN BlueprintShips-SkTr_Proto_WP015.esm records=<about 13,055> masters=["Starfield.esm"] stale=0` (no plugin C
+line), for each full copy a `CELLS` line (`CELLS camulus children=full refs=11142 navmeshes=1 snap_links=638 ...`,
+`CELLS cutter children=full refs=1898 navmeshes=1 snap_links=30 ...`, `dropped_base=0`) and an `EXTERNAL` line:
+`EXTERNAL camulus cleared=<n> locations_copied=2 by_type={...} targets=<k> ids=<about 11149> range=002000-004FFF` and
+`EXTERNAL cutter cleared=<n> locations_copied=2 by_type={...} targets=<k> ids=<about 1905> range=00C000-00C7FF`
+(`cleared` should be b26's 584 and 61 minus the location links now copied; `by_type` names what the rest point at:
+report the four EXTERNAL lines word for word, they answer the open part of the external-links finding,
+`docs\parts\WP-015\external-links.md`), the `COPY` lines (`COPY cutterChildless pilot=<00117x id> ...`, captains
+inside their copy's range), then `BUILD SHIPS OK plugins=2 source=winner`, `SHIPS BUILD EVIDENCE OK plugins=2
+masters=Starfield.esm`, `SHIP BUDGET OK block=00C000-00FFFF slots=8x2048 razorleaf=1905 headroom=143 camulus=11149
+camulus_slots=6 medium_free=43264` (the numbers now read from this build: report them if they differ),
+`BUILD PROTO OK ...`, `PLUGINS OK files=3 masters=Starfield.esm blueprintMaster=no`, `COMPILE OK`,
+`COMPILE EVIDENCE OK`, `DEPLOY OK SkTr-Proto-WP015`, `DEPLOY EVIDENCE OK`, `RUN DONE ships sessions=1`,
+`SESSIONS OK ships sessions=1`. If the tool stops with `E_BLOCK_FULL`, `E_PLAN` or any `E_` error, report it and stop
+(do not edit the plan). In the user log: `SKTR|H015|forms|... a_count=17 ...`, `ship|tag=cutter_a ... doors=1 ramps=1`
+(b25's childless copy had 0 and 0), `ship|tag=cutter_childless ... doors=0 ramps=0`, `fight|tag=copy_a ...
+captain_ours=yes` with `target_hull_end` below `target_hull_start`, `fight|tag=cutter_a` and
+`fight|tag=cutter_childless` (expected: no damage), and three lines
+`SKTR|H015|boardcheck|tag=<vanilla_cutter|cutter_a|cutter_childless> ran=yes doors=<n> ramps=<n> docked=<yes|no>
+docked_ships=<n> dock_door=<yes|no> aboard=<yes|no> loc_ship=<yes|no> seat=<yes|no> at_seat=<yes|no> seat_dist=<f>
+back_home=<yes|no> released=<yes|no>`. check-session g04 prints `ANSWER g04 Yes` when our Camulus copy hurt the target
+with our captain and plugin A is clean (`No` with facts otherwise; report them), with the notes
+`fight controls verdict=copies_fight` and `default copy verdict=full_fights` (the full cutter hurts, the childless one
+does not; `childless_fights`, `no_damage` or `not_run` are findings to report). check-session board prints
+`ANSWER board Yes` when the full copy matches the vanilla Razorleaf in doors, ramps, dock, dock door, boarding,
+ship-interior location and pilot seat while the childless copy fails, `No` with the differing facts, or `Partial` when
+a control did not hold (the vanilla ship could not be boarded by script, or the childless copy boarded). Then
+`ANSWERS WRITTEN ...` and `ANSWER RECORDED g04=<answer> board=<answer>`. A session that stops early ends
+`RUN STOPPED` (or a watchdog kill): report it with `evidence\ships\session-1\` (the last line names the step).
+Nothing in B1d needs Stephen.
+
 ### B2 dock: G-20 (1 session, about 4 min)
 ```
 .venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py run --program dock
@@ -308,7 +380,7 @@ three buttons; the game then quits itself. Nothing else is needed. Gates: C3
 .venv\Scripts\python.exe tests\gates\WP-015\bor\wp015_runs.py sizes
 node tools\gates\wp-015\check-bor-evidence.mjs --sizes
 node tools\gates\wp-015\record-answer.mjs --write
-node tools\gates\wp-015\record-answer.mjs --question g04,g20,guard,g13,probe --check
+node tools\gates\wp-015\record-answer.mjs --question g04,g20,guard,g13,probe,board --check
 node tools\gates\wp-015\record-answer.mjs --question records,companion,g60,g61,hail --check
 node tools\gates\wp-015\check-hygiene.mjs
 ```

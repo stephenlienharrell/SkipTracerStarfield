@@ -11,6 +11,8 @@
      "flies": true,
      "fights": true,
      "ours": true,
+     "combat": true,
+     "damage": 780,
      "plugin": {
       "file": "SkTr_Proto_WP015_Ships.esm",
       "masters": [
@@ -19,6 +21,7 @@
       "extraMasters": [],
       "ownOnly": true,
       "stale": 0,
+      "staleAllowed": 0,
       "headerFlags": "0x401",
       "unresolved": 0
      },
@@ -29,6 +32,8 @@
      "flies": true,
      "fights": true,
      "ours": true,
+     "combat": true,
+     "damage": 780,
      "plugin": {
       "file": "BlueprintShips-SkTr_Proto_WP015.esm",
       "masters": [
@@ -37,14 +42,142 @@
       "extraMasters": [],
       "ownOnly": true,
       "stale": 0,
+      "staleAllowed": 0,
       "headerFlags": "0xC01",
       "unresolved": 0
      },
      "cleanFile": true
     },
-    "vanilla_camulus": true
+    "vanilla_camulus": true,
+    "fightControls": {
+     "verdict": "copies_fight",
+     "rows": {
+      "vanilla_camulus": {
+       "ran": false
+      },
+      "copy_a": {
+       "ran": true,
+       "damage": 780,
+       "dead": false,
+       "moved": 5321.5,
+       "pilotbase": "FD010103",
+       "wanted_pilot": true,
+       "combat": true
+      },
+      "copy_b": {
+       "ran": true,
+       "damage": 780,
+       "dead": false,
+       "moved": 5321.5,
+       "pilotbase": "FD010103",
+       "wanted_pilot": true,
+       "combat": true
+      },
+      "cutter_a": {
+       "ran": true,
+       "damage": 469,
+       "dead": true,
+       "moved": 1500,
+       "pilotbase": "FD01C00F",
+       "wanted_pilot": false,
+       "combat": true
+      },
+      "pilot_vanilla": {
+       "ran": false
+      }
+     }
+    },
+    "fullCellControls": {
+     "verdict": "not_run",
+     "bases": {
+      "camulus": "not_run",
+      "cutter": "not_run"
+     },
+     "exterior": "not_run",
+     "rows": {
+      "vanilla_camulus": {
+       "ran": false,
+       "damage": 0,
+       "hurt": false,
+       "combat": false,
+       "wanted_pilot": false
+      },
+      "pilot_vanilla": {
+       "ran": false,
+       "damage": 0,
+       "hurt": false,
+       "combat": false,
+       "wanted_pilot": false
+      },
+      "camulus_full": {
+       "ran": false,
+       "damage": 0,
+       "hurt": false,
+       "combat": false,
+       "wanted_pilot": false
+      },
+      "vanilla_cutter": {
+       "ran": false,
+       "damage": 0,
+       "hurt": false,
+       "combat": false,
+       "wanted_pilot": false
+      },
+      "cutter_a": {
+       "ran": true,
+       "damage": 469,
+       "hurt": true,
+       "combat": true,
+       "wanted_pilot": false,
+       "pilotbase": "FD01C00F"
+      },
+      "cutter_full": {
+       "ran": false,
+       "damage": 0,
+       "hurt": false,
+       "combat": false,
+       "wanted_pilot": false
+      },
+      "cutter_exterior": {
+       "ran": false,
+       "damage": 0,
+       "hurt": false,
+       "combat": false,
+       "wanted_pilot": false
+      },
+      "cutter_childless": {
+       "ran": true,
+       "damage": 0,
+       "hurt": false,
+       "combat": true,
+       "wanted_pilot": false,
+       "pilotbase": "FD011106"
+      }
+     }
+    },
+    "defaultCopyControls": {
+     "verdict": "full_fights",
+     "cutter_a": {
+      "flies": true,
+      "fights": true,
+      "ours": false,
+      "combat": true,
+      "damage": 469
+     },
+     "cutter_childless": {
+      "flies": true,
+      "fights": false,
+      "ours": false,
+      "combat": true,
+      "damage": 0
+     }
+    }
    },
-   "notes": [],
+   "notes": [
+    "fight controls verdict=copies_fight",
+    "full cell verdict=not_run camulus=not_run cutter=not_run exterior=not_run",
+    "default copy verdict=full_fights"
+   ],
    "missing": []
   },
   "records": {
@@ -60,6 +193,7 @@
       "extraMasters": [],
       "ownOnly": true,
       "stale": 0,
+      "staleAllowed": 0,
       "headerFlags": "0x401",
       "unresolved": 0
      },
@@ -75,6 +209,7 @@
       "extraMasters": [],
       "ownOnly": true,
       "stale": 0,
+      "staleAllowed": 0,
       "headerFlags": "0xC01",
       "unresolved": 0
      },
@@ -315,6 +450,54 @@
    "facts": {
     "shown": true,
     "reply": 1
+   },
+   "notes": [],
+   "missing": []
+  },
+  "board": {
+   "answer": "Yes",
+   "branch": "the full copy docks, shows its dock door, boards, is a ship interior and seats the player like the vanilla Razorleaf, the childless copy does not: docking and boarding kept (D235)",
+   "facts": {
+    "vanilla_cutter": {
+     "ran": true,
+     "doors": 1,
+     "ramps": 1,
+     "docked": true,
+     "dock_door": true,
+     "aboard": true,
+     "loc_ship": true,
+     "seat": true,
+     "at_seat": true,
+     "back_home": true,
+     "released": true
+    },
+    "cutter_a": {
+     "ran": true,
+     "doors": 1,
+     "ramps": 1,
+     "docked": true,
+     "dock_door": true,
+     "aboard": true,
+     "loc_ship": true,
+     "seat": true,
+     "at_seat": true,
+     "back_home": true,
+     "released": true
+    },
+    "cutter_childless": {
+     "ran": true,
+     "doors": 0,
+     "ramps": 0,
+     "docked": true,
+     "dock_door": false,
+     "aboard": false,
+     "loc_ship": false,
+     "seat": false,
+     "at_seat": false,
+     "back_home": true,
+     "released": true
+    },
+    "differs": []
    },
    "notes": [],
    "missing": []

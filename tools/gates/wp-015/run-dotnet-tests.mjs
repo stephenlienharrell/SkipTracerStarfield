@@ -2,10 +2,10 @@
 // WP-015: builds the ship tool and runs its xunit tests (tools/gates/wp-015/ships.Tests; in-memory, no game files)
 // with the .NET 10 SDK, and reads the results from a TRX file (every [Fact] by name, so a skipped or missing test
 // counts as not passed).
-//   default     the real sources: every one of the fifteen facts must pass -> DOTNET SHIPS TESTS PASSED facts=15
+//   default     the real sources: every one of the eighteen facts must pass -> DOTNET SHIPS TESTS PASSED facts=18
 //   --mutant    positive control: a temp copy of the tool with the link remap in ShipCopier.cs taken out
 //               (rec.RemapLinks(map) deleted) must make CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks and (b26)
-//               FullCellCopyKeepsEveryChildUnderNewKeysAndRemapsInnerLinks fail
+//               FullCellCopyKeepsEveryChildUnderNewKeysAndRemapsInnerLinks and (b27) DefaultCopyKeepsFullCellsAndCopiesTheTemplateLocation fail
 //               -> DOTNET SHIPS MUTANT FLAGGED failed=<required> also=<other failed facts or ->
 // Needs dotnet on PATH (or DOTNET_ROOT); the first restore downloads the pinned NuGet packages.
 import fs from "node:fs";
@@ -26,8 +26,12 @@ const FACTS = [
   // b26: dev-only full-cell copies (the blueprint cells keep their refs, navmeshes and snap links under new keys)
   "FullCellCopyKeepsEveryChildUnderNewKeysAndRemapsInnerLinks", "ExteriorOnlyCopyKeepsTheExteriorChildrenAndClearsLinksIntoTheChildlessInterior",
   "FullCellVariantsAreBuiltOnlyWithThePlanOptionIntoTheirOwnPlugin",
+  // b27 (D235): full copies are the default (template locations copied, external links classified, per-ship ID ranges)
+  "DefaultCopyKeepsFullCellsAndCopiesTheTemplateLocation", "ExternalLinksAreClassifiedByTargetType",
+  "ShipsTakeIdsFromTheirPlanRangesAndChildlessIsOnlyExplicit",
 ];
-const MUTANT_MUST_FAIL = ["CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks", "FullCellCopyKeepsEveryChildUnderNewKeysAndRemapsInnerLinks"];
+const MUTANT_MUST_FAIL = ["CopyOwnsChildlessBlueprintCellsAndRemapsTheShipLinks", "FullCellCopyKeepsEveryChildUnderNewKeysAndRemapsInnerLinks",
+  "DefaultCopyKeepsFullCellsAndCopiesTheTemplateLocation"];
 
 function copyDir(src, dst) {
   fs.mkdirSync(dst, { recursive: true });
